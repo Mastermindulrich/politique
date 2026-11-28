@@ -19,14 +19,14 @@ What is native:
   - iPhone: a **VoIP push** (PushKit) wakes the app and **CallKit** shows the native call screen
     (`CallManager.swift`, plugin `PolitiqueCall`). The VoIP token is saved as
     `https://native.invalid/ios-voip/<token>`; it is used for calls only (one push to ring, one to
-    stop). It uses the same APNs key as normal push (topic `org.prototypex.politique.voip`).
+    stop). It uses the same APNs key as normal push (topic `com.politiqueci.app.voip`).
   - When the app is already on screen, the page rings by itself and the native screen is skipped.
 - Icon, splash screen, status bar, Android back button, notification channels
   ("Messages" and "Activité"), tap on a notification opens the right page.
 - Links to other sites open in the phone's browser; `www/offline.html` shows when there is no
   connection.
 
-App id (both stores): `org.prototypex.politique`.
+App id (both stores): `com.politiqueci.app`.
 
 ## Build
 
@@ -47,7 +47,7 @@ Locally: `npm ci && npx cap sync`, then `npx cap open android` (Android Studio) 
 ### 1. Firebase (Android push), free
 
 1. https://console.firebase.google.com → Add project "POLITIQUE" (Analytics not needed).
-2. Add an Android app with package name `org.prototypex.politique`. Download
+2. Add an Android app with package name `com.politiqueci.app`. Download
    `google-services.json` and save its content as the GitHub secret `GOOGLE_SERVICES_JSON`.
 3. Project settings → Service accounts → Generate new private key. Put the whole JSON in the
    Vercel env var `FCM_SERVICE_ACCOUNT` (production + preview) of project `politique`.
@@ -56,11 +56,11 @@ Locally: `npm ci && npx cap sync`, then `npx cap open android` (Android Studio) 
 
 1. Enrol at https://developer.apple.com/programs/ (as an organisation this needs a D-U-N-S
    number; as an individual it's faster).
-2. Certificates, IDs & Profiles → Identifiers → register App ID `org.prototypex.politique`
+2. Certificates, IDs & Profiles → Identifiers → register App ID `com.politiqueci.app`
    with **Push Notifications** enabled.
 3. Keys → create a key with **Apple Push Notifications service (APNs)**. Download the `.p8`
    (only once). Vercel env vars: `APNS_KEY` (file content), `APNS_KEY_ID`, `APNS_TEAM_ID`
-   (`APNS_BUNDLE_ID` defaults to `org.prototypex.politique`).
+   (`APNS_BUNDLE_ID` defaults to `com.politiqueci.app`).
 4. App Store Connect → create the app "POLITIQUE" with that bundle id, then an
    **App Store Connect API key** with the **Admin** role (Users and Access → Integrations →
    App Store Connect API). Add GitHub secrets `APPSTORE_API_KEY_ID`, `APPSTORE_API_ISSUER_ID`,

@@ -1,4 +1,4 @@
-package org.prototypex.politique;
+package com.politiqueci.app;
 
 import android.app.ActivityManager;
 import androidx.annotation.NonNull;

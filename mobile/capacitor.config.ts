@@ -13,7 +13,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 const SITE = process.env.POLITIQUE_URL || "https://www.politique-ci.com";
 
 const config: CapacitorConfig = {
-  appId: "org.prototypex.politique",
+  appId: "com.politiqueci.app",
   appName: "POLITIQUE",
   webDir: "www",
   // The site reads this to know it runs inside the app (no "add to Home Screen" tips, native push).
