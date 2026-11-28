@@ -65,7 +65,7 @@ export function BrandBar({ size = 56 }: { size?: number }) {
         <img src={icon} width={size} height={size} />
         <div style={{ fontFamily: "Space Grotesk", fontWeight: 700, fontSize: size * 0.62, letterSpacing: size * 0.13 }}>POLITIQUE</div>
       </div>
-      <div style={{ fontSize: 24, color: muted }}>politique.prototypex.org</div>
+      <div style={{ fontSize: 24, color: muted }}>politique-ci.com</div>
     </div>
   );
 }

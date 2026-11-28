@@ -23,7 +23,7 @@ where u.email = 'redaction@prototypex.org'
 insert into profiles (id, handle, display_name, bio, website, avatar_url, account_type, verified, verified_at, onboarded_at)
 select u.id, 'politique', 'La rédaction POLITIQUE',
   'Compte officiel de la plateforme. Nous documentons les défis et les projets de chaque territoire, sources à l''appui. Élus : répondez depuis votre compte de fonction.',
-  'https://politique.prototypex.org', 'https://politique.prototypex.org/icons/icon-512.png', 'institution', true, now(), now()
+  'https://www.politique-ci.com', 'https://www.politique-ci.com/icons/icon-512.png', 'institution', true, now(), now()
 from auth.users u
 where u.email = 'redaction@prototypex.org'
 on conflict do nothing;

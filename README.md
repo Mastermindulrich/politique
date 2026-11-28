@@ -79,7 +79,9 @@ Setup: environment variables `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`
 
 ## Hosting
 
-Deployed on Vercel. Two ways to put it under prototypex.org:
+Deployed on Vercel (team PROTOTYPE, project `politique`) at **https://www.politique-ci.com**.
 
-- **Subdomain** `politique.prototypex.org` (recommended for an app with accounts): add the domain to the Vercel project and one CNAME at the DNS host. No change to the main site. Leave `NEXT_PUBLIC_BASE_PATH` empty.
-- **Path** `prototypex.org/politique`: set `NEXT_PUBLIC_BASE_PATH=/politique` here and add a rewrite from `/politique/:path*` to this project in the prototype-x repo.
+- `www.politique-ci.com` is the main domain; `politique-ci.com` redirects to it (308).
+- The old address `politique.prototypex.org` stays on the project and redirects to `www.politique-ci.com` with the path kept, so old links and shared posts keep working.
+- `SITE_URL` on Vercel must match the main domain (canonical links, sitemap, share images). Leave `NEXT_PUBLIC_BASE_PATH` empty.
+- Login e-mails go out from `AUTH_EMAIL_FROM` (default `POLITIQUE <politique@prototypex.org>`). To send from the new domain, verify `politique-ci.com` in Resend first, then set `AUTH_EMAIL_FROM=POLITIQUE <politique@politique-ci.com>`.
