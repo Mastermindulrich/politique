@@ -2,7 +2,7 @@
 #
 # Every run uploads an installable Android test app (APK) as a build artifact.
 # With the optional secrets below it also produces store-ready builds:
-#   GOOGLE_SERVICES_JSON          Firebase Android config (enables push on Android)
+#   GOOGLE_SERVICES_JSON          optional: overrides the committed mobile/android/app/google-services.json
 #   ANDROID_KEYSTORE_BASE64       upload keystore (base64), plus
 #   ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
 #                                 -> signed .aab for Google Play
@@ -53,8 +53,10 @@ jobs:
           if [ -n "$GOOGLE_SERVICES_JSON" ]; then
             printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
             echo "google-services.json written"
+          elif [ -f android/app/google-services.json ]; then
+            echo "using the committed google-services.json"
           else
-            echo "::warning::GOOGLE_SERVICES_JSON secret not set: the app builds, but Android push stays off."
+            echo "::warning::No google-services.json: the app builds, but Android push stays off."
           fi
       - run: npx cap sync android
       - name: Test app (APK)

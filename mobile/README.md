@@ -48,7 +48,8 @@ Locally: `npm ci && npx cap sync`, then `npx cap open android` (Android Studio) 
 
 1. https://console.firebase.google.com → Add project "POLITIQUE" (Analytics not needed).
 2. Add an Android app with package name `com.politiqueci.app`. Download
-   `google-services.json` and save its content as the GitHub secret `GOOGLE_SERVICES_JSON`.
+   `google-services.json` to `android/app/` (done: project `politique-42372`; it is a public
+   config file, not a secret). The secret `GOOGLE_SERVICES_JSON` can override it.
 3. Project settings → Service accounts → Generate new private key. Put the whole JSON in the
    Vercel env var `FCM_SERVICE_ACCOUNT` (production + preview) of project `politique`.
 
