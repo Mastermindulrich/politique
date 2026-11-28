@@ -2,7 +2,7 @@
   "name": "politique-mobile",
   "version": "1.0.0",
   "private": true,
-  "description": "POLITIQUE for Android and iOS: a Capacitor shell around https://www.politique-ci.com with native push.",
+  "description": "POLITIQUE for Android and iOS: a Capacitor shell around https://politique.prototypex.org with native push.",
   "scripts": {
     "sync": "cap sync",
     "assets": "capacitor-assets generate --iconBackgroundColor '#16181C' --iconBackgroundColorDark '#16181C' --splashBackgroundColor '#16181C' --splashBackgroundColorDark '#0e0f11'",

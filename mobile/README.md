@@ -1,7 +1,7 @@
 # POLITIQUE for Android and iOS
 
 The apps are a [Capacitor](https://capacitorjs.com) shell around the live site
-(`https://www.politique-ci.com`). Everything deployed to Vercel reaches the apps at once;
+(`https://politique.prototypex.org`). Everything deployed to Vercel reaches the apps at once;
 only changes inside this folder (native code, plugins, icons, splash) need a new store build.
 
 What is native:
@@ -77,7 +77,7 @@ Locally: `npm ci && npx cap sync`, then `npx cap open android` (Android Studio) 
 
 ### Store listing checklist
 
-Privacy policy URL `https://www.politique-ci.com/confidentialite`, support e-mail,
+Privacy policy URL `https://politique.prototypex.org/confidentialite`, support e-mail,
 screenshots (phone), short and long description (FR + EN), content rating questionnaire,
 data safety form (e-mail, voting place kept private, user content), account deletion
 (in app: Paramètres → Supprimer mon compte), user reporting and blocking (present).

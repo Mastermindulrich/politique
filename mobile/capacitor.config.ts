@@ -10,7 +10,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
  *
  * Only a change to this folder (native code, plugins, icons) needs a new store build.
  */
-const SITE = process.env.POLITIQUE_URL || "https://www.politique-ci.com";
+const SITE = process.env.POLITIQUE_URL || "https://politique.prototypex.org";
 
 const config: CapacitorConfig = {
   appId: "org.prototypex.politique",
@@ -24,7 +24,7 @@ const config: CapacitorConfig = {
     // Shown when the phone is offline or the site cannot be reached.
     errorPath: "offline.html",
     // Supabase storage serves photos and documents; everything else opens in the phone's browser.
-    allowNavigation: ["www.politique-ci.com", "politique-ci.com", "politique.prototypex.org", "*.supabase.co"],
+    allowNavigation: ["politique.prototypex.org", "*.supabase.co"],
   },
   android: {
     allowMixedContent: false,
