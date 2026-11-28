@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { createServiceClient } from "@/lib/supabase/server";
 
 /**
@@ -16,6 +16,32 @@ type Outcome = "sent" | "no_account" | "rate" | "failed";
 
 const hash = (email: string) => createHash("sha256").update(email).digest("hex");
 
+/**
+ * App-store review account (Google Play, Apple). Reviewers cannot read our e-mails, so one
+ * address set in REVIEW_LOGIN_EMAIL logs in with the fixed code REVIEW_LOGIN_CODE instead.
+ * Both unset (the default) turns this off. It only ever opens that one account.
+ */
+export function reviewLogin(email: string) {
+  const addr = process.env.REVIEW_LOGIN_EMAIL?.trim().toLowerCase();
+  const code = process.env.REVIEW_LOGIN_CODE?.trim();
+  if (!addr || !code || !/^\d{6,8}$/.test(code)) return null;
+  return email.trim().toLowerCase() === addr ? code : null;
+}
+
+export function sameCode(a: string, b: string) {
+  const x = createHash("sha256").update(a).digest();
+  const y = createHash("sha256").update(b).digest();
+  return timingSafeEqual(x, y);
+}
+
+/** A real one-time code for the review account, issued without sending any e-mail. */
+export async function reviewOtp(email: string) {
+  const admin = createServiceClient();
+  if (!admin) return null;
+  const link = await admin.auth.admin.generateLink({ type: "magiclink", email });
+  return link.error ? null : link.data.properties?.email_otp ?? null;
+}
+
 /** At most one code a minute and five an hour per address. */
 async function allowed(admin: NonNullable<ReturnType<typeof createServiceClient>>, email: string) {
   const { data, error } = await admin.rpc("auth_email_allowed", { h: hash(email) });
@@ -26,7 +52,8 @@ async function allowed(admin: NonNullable<ReturnType<typeof createServiceClient>
 export async function sendCode(email: string, kind: "login" | "signup", lang: "fr" | "en", meta?: Record<string, unknown>): Promise<Outcome> {
   const admin = createServiceClient();
   if (!admin) return "failed";
-  if (!(await allowed(admin, email))) return "rate";
+  const review = Boolean(reviewLogin(email));
+  if (!review && !(await allowed(admin, email))) return "rate";
 
   let link = await admin.auth.admin.generateLink({ type: "magiclink", email });
   if (link.error && kind === "signup" && link.error.status === 404) {
@@ -39,6 +66,8 @@ export async function sendCode(email: string, kind: "login" | "signup", lang: "f
   if (link.error) return link.error.status === 404 ? "no_account" : link.error.status === 429 ? "rate" : "failed";
   const code = link.data.properties?.email_otp;
   if (!code) return "failed";
+  // The review account types its fixed code instead: nothing to send.
+  if (review) return "sent";
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",

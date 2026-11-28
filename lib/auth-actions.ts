@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { departmentById, communeById, regionById } from "@/lib/ci-geo";
 import { createClient, supabaseConfigured } from "@/lib/supabase/server";
-import { ownMailer, sendCode } from "@/lib/auth-email";
+import { ownMailer, reviewLogin, reviewOtp, sameCode, sendCode } from "@/lib/auth-email";
 import { getSettings } from "@/lib/settings";
 import { cleanName, nameOk } from "@/lib/names";
 
@@ -106,7 +106,16 @@ export async function verifyCode(email: string, token: string, signup?: z.infer<
   const code = token.replace(/\s+/g, "");
   if (!/^\d{6,8}$/.test(code)) return { ok: false, error: "code" };
   const supabase = await createClient();
-  const { error } = await supabase.auth.verifyOtp({ email: email.toLowerCase(), token: code, type: "email" });
+  // App-store review account: its fixed code is swapped for a fresh one-time code.
+  const fixed = reviewLogin(email);
+  let otp = code;
+  if (fixed) {
+    if (!sameCode(code, fixed)) return { ok: false, error: "code" };
+    const fresh = await reviewOtp(email.toLowerCase());
+    if (!fresh) return { ok: false, error: "failed" };
+    otp = fresh;
+  }
+  const { error } = await supabase.auth.verifyOtp({ email: email.toLowerCase(), token: otp, type: "email" });
   if (error) return { ok: false, error: "code" };
   const s = signup ? signupSchema.safeParse(signup) : null;
   const meta = s?.success
