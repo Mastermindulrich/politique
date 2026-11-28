@@ -9,7 +9,7 @@ import http2 from "node:http2";
  * iPhone goes straight to Apple (APNs, token auth):
  *   APNS_KEY             the .p8 key text (raw, base64, or with \n escapes)
  *   APNS_KEY_ID, APNS_TEAM_ID
- *   APNS_BUNDLE_ID       default org.prototypex.politique
+ *   APNS_BUNDLE_ID       default com.politiqueci.app
  *   APNS_ENV             "production" or "sandbox"; unset tries production, then sandbox
  *
  * Devices are stored in push_subscriptions with endpoint https://native.invalid/<android|ios>/<token>.
@@ -49,7 +49,9 @@ export function parseNative(endpoint: string): { platform: NativePlatform; token
 function secretText(v: string | undefined) {
   if (!v) return "";
   const t = v.trim();
-  if (t.startsWith("{") || t.startsWith("-----")) return t.replace(/\\n/g, "\n");
+  // Raw JSON keeps its own "\n" escapes (JSON.parse reads them); a pasted PEM key may have literal "\n".
+  if (t.startsWith("{")) return t;
+  if (t.startsWith("-----")) return t.replace(/\\n/g, "\n");
   try {
     return Buffer.from(t, "base64").toString("utf8").trim();
   } catch {
@@ -209,7 +211,7 @@ function apnsRequest(host: string, token: string, headers: Record<string, string
   });
 }
 
-const bundleId = () => process.env.APNS_BUNDLE_ID || "org.prototypex.politique";
+const bundleId = () => process.env.APNS_BUNDLE_ID || "com.politiqueci.app";
 
 export async function sendApns(token: string, m: NativeMessage): Promise<NativeResult> {
   return apnsSend(

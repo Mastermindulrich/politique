@@ -1,4 +1,4 @@
-package org.prototypex.politique;
+package com.politiqueci.app;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;

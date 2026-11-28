@@ -1,4 +1,4 @@
-package org.prototypex.politique;
+package com.politiqueci.app;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -29,9 +29,9 @@ import java.util.Set;
 public final class CallNotifier {
 
     static final String CHANNEL = "calls";
-    static final String ACTION_ANSWER = "org.prototypex.politique.ANSWER_CALL";
-    static final String ACTION_SHOW = "org.prototypex.politique.SHOW_CALL";
-    static final String ACTION_DECLINE = "org.prototypex.politique.DECLINE_CALL";
+    static final String ACTION_ANSWER = "com.politiqueci.app.ANSWER_CALL";
+    static final String ACTION_SHOW = "com.politiqueci.app.SHOW_CALL";
+    static final String ACTION_DECLINE = "com.politiqueci.app.DECLINE_CALL";
     /** Same as RING_TIMEOUT on the site, plus a little margin. */
     static final long RING_MS = 50_000;
 
