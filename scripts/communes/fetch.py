@@ -16,7 +16,7 @@ import urllib.request
 
 API = "https://fr.wikipedia.org/w/api.php"
 WD = "https://www.wikidata.org/w/api.php"
-UA = "POLITIQUE-communes/1.0 (https://politique.prototypex.org)"
+UA = "POLITIQUE-communes/1.0 (https://www.politique-ci.com)"
 OUT = "data/communes/sources"
 HERE = os.path.dirname(__file__)
 

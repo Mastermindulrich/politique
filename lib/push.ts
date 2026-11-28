@@ -16,7 +16,7 @@ function webPushConfigured() {
   const pub = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
   const priv = process.env.VAPID_PRIVATE_KEY;
   if (!pub || !priv) return (ready = false);
-  webpush.setVapidDetails(process.env.VAPID_SUBJECT || "https://politique.prototypex.org", pub, priv);
+  webpush.setVapidDetails(process.env.VAPID_SUBJECT || "https://www.politique-ci.com", pub, priv);
   return (ready = true);
 }
 

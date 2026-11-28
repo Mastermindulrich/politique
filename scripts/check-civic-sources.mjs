@@ -16,7 +16,7 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
   }
 }
 
-const UA = "Mozilla/5.0 (compatible; POLITIQUE source check; +https://politique.prototypex.org)";
+const UA = "Mozilla/5.0 (compatible; POLITIQUE source check; +https://www.politique-ci.com)";
 async function check(url) {
   for (const method of ["HEAD", "GET"]) {
     try {

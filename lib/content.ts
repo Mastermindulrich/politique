@@ -2,7 +2,7 @@ export type Lang = "fr" | "en";
 
 export const site = {
   name: "POLITIQUE",
-  origin: process.env.SITE_URL || "https://politique.prototypex.org",
+  origin: process.env.SITE_URL || "https://www.politique-ci.com",
   parent: { name: "Prototype X", url: "https://prototypex.org" },
   /** Public contact address for privacy and moderation requests. Falls back to the parent site. */
   contact: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",

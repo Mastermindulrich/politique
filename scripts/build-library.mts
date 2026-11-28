@@ -94,8 +94,8 @@ ${part === "cover" ? `<section class="cover"><div class="band"></div>
 <div class="kicker">Bibliothèque de l'État · Édition POLITIQUE</div>
 <h1>${esc(e.title.replace("Constitution de la République de Côte d’Ivoire", "Constitution de la République de Côte d'Ivoire"))}</h1>
 <div class="ref">${esc(e.reference)}</div>
-<div class="foot"><span>${esc(version)}</span><span>politique.prototypex.org</span></div>
-</section>` : `<section class="notice"><h2>Avertissement</h2><p>${esc(EDITION_NOTICE)}</p><p>Texte établi d'après : ${esc(e.source)}. Mise en page : POLITIQUE, ${month}. Signalez toute erreur depuis la page du texte sur politique.prototypex.org/bibliotheque.</p></section>
+<div class="foot"><span>${esc(version)}</span><span>politique-ci.com</span></div>
+</section>` : `<section class="notice"><h2>Avertissement</h2><p>${esc(EDITION_NOTICE)}</p><p>Texte établi d'après : ${esc(e.source)}. Mise en page : POLITIQUE, ${month}. Signalez toute erreur depuis la page du texte sur politique-ci.com/bibliotheque.</p></section>
 <section class="toc-page"><h2>Sommaire</h2>${contents(e.blocks)}</section>
 ${body(e.blocks)}`}
 </body></html>`;
@@ -136,7 +136,7 @@ await browser.close();
 
 const zip = path.join(out, "politique-bibliotheque.zip");
 rmSync(zip, { force: true });
-writeFileSync(path.join(out, "LISEZMOI.txt"), `Bibliothèque de l'État, éditions POLITIQUE (${month}).\r\n\r\n${EDITION_NOTICE}\r\n\r\nTextes : ${library.filter((x) => x.edition).map((x) => x.title).join(" ; ")}.\r\nSource et mises à jour : https://politique.prototypex.org/bibliotheque\r\n`);
+writeFileSync(path.join(out, "LISEZMOI.txt"), `Bibliothèque de l'État, éditions POLITIQUE (${month}).\r\n\r\n${EDITION_NOTICE}\r\n\r\nTextes : ${library.filter((x) => x.edition).map((x) => x.title).join(" ; ")}.\r\nSource et mises à jour : https://www.politique-ci.com/bibliotheque\r\n`);
 execFileSync("zip", ["-q", "-X", "-j", zip, ...files.map((f) => path.join(out, f)), path.join(out, "LISEZMOI.txt")]);
 rmSync(path.join(out, "LISEZMOI.txt"));
 built.archive.bytes = statSync(zip).size;
