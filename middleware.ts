@@ -9,7 +9,17 @@ const LANDING = ["/", "/en"];
 
 const within = (path: string, list: string[]) => list.some((p) => path === p || path.startsWith(p + "/"));
 
+// Old address: pages move to the main domain (path and query kept). /api stays served here
+// so callers that do not follow redirects (the database's push dispatcher, webhooks) keep working.
+const OLD_HOSTS = ["politique.prototypex.org"];
+const MAIN_HOST = "www.politique-ci.com";
+
 export async function middleware(req: NextRequest) {
+  const host = (req.headers.get("host") || "").toLowerCase();
+  if (OLD_HOSTS.includes(host) && !req.nextUrl.pathname.startsWith("/api/")) {
+    const to = new URL(req.nextUrl.pathname + req.nextUrl.search, `https://${MAIN_HOST}`);
+    return NextResponse.redirect(to, 308);
+  }
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   let res = NextResponse.next({ request: req });
