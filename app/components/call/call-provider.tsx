@@ -6,6 +6,7 @@ import { callText } from "@/lib/call-i18n";
 import { AUDIO_CONSTRAINTS, CallSession, VIDEO_CONSTRAINTS, callsSupported, newDeviceId, type Sig } from "@/lib/call-session";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { flushTrace, trace } from "@/lib/call-trace";
+import { endNativeCall, initNativeCalls, takePendingAnswer } from "@/lib/native-call";
 import { CallScreen } from "./call-screen";
 import { playHangupTone, setAudioMode, startRingback, startRingtone, unlockAudio } from "./tones";
 
@@ -75,6 +76,10 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
   const seen = useRef<Set<string>>(new Set());
   const wakeLock = useRef<{ release: () => Promise<void> } | null>(null);
   const failTimer = useRef<number | null>(null);
+  // Apps: a call answered on the phone's own call screen, picked up as soon as its ring arrives.
+  const pendingAnswer = useRef<string | null>(null);
+  const acceptRef = useRef<() => void>(() => {});
+  const endRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     deviceId.current = newDeviceId();
@@ -130,6 +135,7 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
   const finish = useCallback((reason: EndReason | null, sendHangup = true, site = "") => {
     const cid = callRef.current?.id ?? session.current?.callId;
     trace(cid, "finish", { reason, site, phase: viewRef.current.phase });
+    if (cid) endNativeCall(cid);
     flushTrace(cid);
     silence();
     clearTimers();
@@ -345,6 +351,13 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
         const s: CallSession = new CallSession(payload.call_id, viewerId, deviceId.current, handlers(() => s));
         session.current = s;
         void s.join().catch(() => {});
+        if (pendingAnswer.current === payload.call_id) {
+          // Already answered on the phone's call screen (app): no ringing, pick up at once.
+          pendingAnswer.current = null;
+          trace(payload.call_id, "native-answer", {}, "callee");
+          acceptRef.current();
+          return;
+        }
         stopSound.current = startRingtone();
         later(() => {
           if (session.current === s && viewRef.current.phase === "incoming") finish(null, false);
@@ -413,6 +426,34 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
     }
     finish("ended", true);
   }, [finish]);
+
+  // Apps (Android and iPhone): answer and hang up from the phone's own call screen.
+  useEffect(() => {
+    acceptRef.current = () => void accept();
+    endRef.current = () => (viewRef.current.phase === "incoming" ? decline() : hangup());
+  }, [accept, decline, hangup]);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let stop = () => {};
+    let gone = false;
+    const answered = (id: string) => {
+      if (callRef.current?.id === id && viewRef.current.phase === "incoming") acceptRef.current();
+      else if (!callRef.current) pendingAnswer.current = id;
+    };
+    void takePendingAnswer().then((id) => id && answered(id));
+    void initNativeCalls({
+      answer: answered,
+      end: (id) => {
+        if (callRef.current?.id === id) endRef.current();
+        if (pendingAnswer.current === id) pendingAnswer.current = null;
+      },
+    }).then((s) => (gone ? s() : (stop = s)));
+    return () => {
+      gone = true;
+      stop();
+    };
+  }, [enabled]);
 
   const toggleMic = useCallback(() => {
     const track = local.current?.getAudioTracks()[0];

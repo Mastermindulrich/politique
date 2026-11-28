@@ -7,7 +7,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        // Incoming calls: register for VoIP pushes and CallKit as early as possible (a VoIP push can launch the app).
+        CallManager.shared.start()
         return true
     }
 

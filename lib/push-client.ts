@@ -3,6 +3,7 @@
 /** Browser side of Web Push: service worker, permission, subscription. Inside the Android/iOS app, native push (lib/native.ts) takes over. */
 
 import { disableNativePush, enableNativePush, forgetNativeDevice, isNativeApp, nativePushState, syncNativePush } from "./native";
+import { forgetVoip } from "./native-call";
 
 const VAPID = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || "";
 
@@ -83,7 +84,10 @@ export async function disablePush(): Promise<PushState> {
 
 /** On sign-out: this browser stops receiving the account's notifications at once. */
 export async function forgetDevice() {
-  if (isNativeApp()) return forgetNativeDevice();
+  if (isNativeApp()) {
+    await Promise.all([forgetNativeDevice(), forgetVoip()]);
+    return;
+  }
   if (!pushSupported()) return;
   const reg = await navigator.serviceWorker.getRegistration("/");
   const sub = await reg?.pushManager.getSubscription();
