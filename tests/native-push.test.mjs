@@ -50,4 +50,32 @@ assert.equal(await m.sendNative("https://native.invalid/android/dead", msg), "go
 // The OAuth token is reused, not fetched for every message.
 assert.equal(calls.filter((x) => x.url.includes("oauth2")).length, 1);
 
+// Calls: Android rings from a data-only message; the end of the call stops it.
+assert.deepEqual(m.parseNative("https://native.invalid/ios-voip/ffee"), { platform: "ios-voip", token: "ffee" });
+const ring = { ...msg, type: "call", tag: "call-1", ttlSeconds: 60, call: { id: "c1", caller: "Awa", video: true, ringing: true } };
+const fr = m.fcmCallMessage("tok1", ring);
+assert.equal(fr.notification, undefined, "no notification block: the app rings by itself");
+assert.equal(fr.data.type, "call");
+assert.equal(fr.data.call_id, "c1");
+assert.equal(fr.data.video, "1");
+assert.equal(fr.android.priority, "high");
+assert.ok(Object.values(fr.data).every((v) => typeof v === "string"), "FCM data values are strings");
+assert.equal(m.fcmCallMessage("tok1", { ...ring, call: { ...ring.call, ringing: false } }).data.type, "call_cancel");
+calls.length = 0;
+assert.equal(await m.sendNative("https://native.invalid/android/tok1", ring), "ok");
+assert.equal(JSON.parse(calls.at(-1).init.body).message.data.type, "call");
+// Missed: stop ringing, then the "missed call" notification.
+calls.length = 0;
+await m.sendNative("https://native.invalid/android/tok1", { ...ring, type: "message", call: { ...ring.call, ringing: false } });
+const sent = calls.filter((x) => x.url.includes("messages:send")).map((x) => JSON.parse(x.init.body).message);
+assert.equal(sent.length, 2);
+assert.equal(sent[0].data.type, "call_cancel");
+assert.ok(sent[1].notification);
+// Declined or busy: stop ringing only.
+calls.length = 0;
+await m.sendNative("https://native.invalid/android/tok1", { ...ring, type: "message", call: { ...ring.call, ringing: false, cancelOnly: true } });
+assert.equal(calls.filter((x) => x.url.includes("messages:send")).length, 1);
+assert.deepEqual(m.voipPayload(ring), { type: "call", call_id: "c1", caller: "Awa", video: "1", url: "/messages/1" });
+assert.equal(m.voipPayload({ ...ring, call: { ...ring.call, ringing: false } }).type, "call_cancel");
+
 console.log("native push: all checks passed");

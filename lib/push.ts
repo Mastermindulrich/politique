@@ -22,7 +22,20 @@ function webPushConfigured() {
 
 type Row = { id: string; user_id: string; actor_id: string | null; type: NotifType; post_id: string | null; ref_id: string | null; created_at: string };
 type Sub = { id: string; user_id: string; endpoint: string; p256dh: string; auth: string };
-export type PushPayload = { title: string; body: string; url: string; tag: string; icon?: string; badge?: string; ts: number; type: NotifType | "call"; unread?: number };
+export type PushPayload = {
+  title: string;
+  body: string;
+  url: string;
+  tag: string;
+  icon?: string;
+  badge?: string;
+  ts: number;
+  type: NotifType | "call";
+  unread?: number;
+  /** Calls only: lets the apps ring natively (and stop). `first` is the first ring of the call. */
+  call?: CallInfo & { ringing: boolean };
+};
+export type CallInfo = { id: string; caller: string; video: boolean; first?: boolean; cancelOnly?: boolean };
 
 const URGENT: NotifType[] = ["message", "reply", "mention", "quote", "official_post", "interpellation_answer", "moderation", "verification"];
 
@@ -31,8 +44,17 @@ async function sendTo(subs: Sub[], payload: PushPayload) {
   const svc = createServiceClient();
   const gone: string[] = [];
   const used: string[] = [];
+  const call = payload.call;
+  const voip = (s: Sub) => s.endpoint.startsWith(`${NATIVE_PREFIX}ios-voip/`);
+  const hasVoip = subs.some(voip);
   await Promise.all(
     subs.map(async (s) => {
+      // iPhone VoIP tokens are for calls only: one push to ring (CallKit), one to stop.
+      if (voip(s) && (!call || (call.ringing && !call.first))) return;
+      // That iPhone rings through CallKit, so no "incoming call" banner on top of it.
+      if (call && hasVoip && s.endpoint.startsWith(`${NATIVE_PREFIX}ios/`) && (call.ringing || call.cancelOnly)) return;
+      // "Stop ringing" only means something to the apps that ring natively.
+      if (call?.cancelOnly && !voip(s) && !s.endpoint.startsWith(`${NATIVE_PREFIX}android/`)) return;
       // Android and iOS apps: native push (FCM / APNs).
       if (s.endpoint.startsWith(NATIVE_PREFIX)) {
         const r = await sendNative(s.endpoint, {
@@ -44,6 +66,7 @@ async function sendTo(subs: Sub[], payload: PushPayload) {
           urgent: payload.type === "call" || URGENT.includes(payload.type),
           ttlSeconds: payload.type === "call" ? 60 : payload.type === "message" ? 60 * 60 * 24 : 60 * 60 * 12,
           badge: payload.unread,
+          call,
         });
         if (r === "ok") used.push(s.id);
         else if (r === "gone") gone.push(s.id);
@@ -157,7 +180,7 @@ export async function sendTestPush(userId: string, lang: Lang) {
  * Incoming call (or missed call) on a member's phones. Same tag for both, so "missed" replaces "ringing".
  * Respects the member's "messages on my devices" switch.
  */
-export async function pushCall(userId: string, p: { title: string; body: string; url: string; tag: string; icon?: string | null; ringing: boolean }) {
+export async function pushCall(userId: string, p: { title: string; body: string; url: string; tag: string; icon?: string | null; ringing: boolean; call?: CallInfo }) {
   const svc = createServiceClient();
   if (!svc || !pushConfigured()) return { sent: 0, removed: 0 };
   const [{ data: subs }, { data: pref }] = await Promise.all([
@@ -165,5 +188,5 @@ export async function pushCall(userId: string, p: { title: string; body: string;
     svc.from("notification_prefs").select("push").eq("user_id", userId).maybeSingle(),
   ]);
   if ((pref as { push?: Record<string, boolean> } | null)?.push?.messages === false) return { sent: 0, removed: 0 };
-  return sendTo((subs ?? []) as Sub[], { title: p.title, body: p.body, url: p.url, tag: p.tag, icon: p.icon || "/icons/icon-192.png", badge: "/icons/badge-96.png", ts: Date.now(), type: p.ringing ? "call" : "message" });
+  return sendTo((subs ?? []) as Sub[], { title: p.title, body: p.body, url: p.url, tag: p.tag, icon: p.icon || "/icons/icon-192.png", badge: "/icons/badge-96.png", ts: Date.now(), type: p.ringing ? "call" : "message", call: p.call ? { ...p.call, ringing: p.ringing } : undefined });
 }

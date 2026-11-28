@@ -63,6 +63,7 @@ export async function startCall(conversationId: string, video: boolean): Promise
     tag: `call-${callId}`,
     icon: c.viewer.avatar_url,
     ringing: true,
+    call: { id: callId, caller: c.viewer.display_name, video: Boolean(video), first: true },
   }).catch(() => {});
   return { ok: true, callId, ice, peer: { id: c.other.id, display_name: c.other.display_name, handle: c.other.handle, avatar_url: c.other.avatar_url } };
 }
@@ -87,6 +88,7 @@ export async function ringAgain(callId: string, conversationId: string, video: b
       tag: `call-${callId}`,
       icon: c.viewer.avatar_url,
       ringing: true,
+      call: { id: callId, caller: c.viewer.display_name, video: Boolean(video) },
     }).catch(() => {});
   }
   return { ok: true };
@@ -98,10 +100,18 @@ export async function endRing(callId: string, conversationId: string, missed: bo
   const c = await check(conversationId);
   if (!c.ok) return { ok: false };
   await broadcast(inboxTopic(c.other.id), "cancel", { call_id: callId });
-  if (missed) {
-    const t = callText(c.other.lang);
-    await pushCall(c.other.id, { title: t.missedFrom(c.viewer.display_name), body: t.pushMissed, url: `/messages/${conversationId}`, tag: `call-${callId}`, icon: c.viewer.avatar_url, ringing: false }).catch(() => {});
-  }
+  // Missed: a "missed call" notification (and the apps stop ringing). Declined or busy: the apps
+  // only stop ringing.
+  const t = callText(c.other.lang);
+  await pushCall(c.other.id, {
+    title: t.missedFrom(c.viewer.display_name),
+    body: t.pushMissed,
+    url: `/messages/${conversationId}`,
+    tag: `call-${callId}`,
+    icon: c.viewer.avatar_url,
+    ringing: false,
+    call: { id: callId, caller: c.viewer.display_name, video: false, cancelOnly: !missed },
+  }).catch(() => {});
   return { ok: true };
 }
 

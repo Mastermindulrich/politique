@@ -13,6 +13,9 @@ import http2 from "node:http2";
  *   APNS_ENV             "production" or "sandbox"; unset tries production, then sandbox
  *
  * Devices are stored in push_subscriptions with endpoint https://native.invalid/<android|ios>/<token>.
+ * iPhones also store a VoIP token (https://native.invalid/ios-voip/<token>) used only for incoming
+ * calls: it wakes the app and CallKit rings like a phone call (mobile/ios/App/App/CallManager.swift).
+ * Android rings from a data-only FCM message (mobile/android/.../CallNotifier.java).
  */
 
 export const NATIVE_PREFIX = "https://native.invalid/";
@@ -26,16 +29,20 @@ export type NativeMessage = {
   urgent: boolean;
   ttlSeconds: number;
   badge?: number;
+  /** Incoming call (ringing) or its end (caller gave up, nobody answered). */
+  call?: { id: string; caller: string; video: boolean; ringing: boolean; cancelOnly?: boolean };
 };
+
+export type NativePlatform = "android" | "ios" | "ios-voip";
 
 /** "ok" delivered, "gone" the token is dead (remove it), "error" anything else. */
 export type NativeResult = "ok" | "gone" | "error";
 
-export function parseNative(endpoint: string): { platform: "android" | "ios"; token: string } | null {
+export function parseNative(endpoint: string): { platform: NativePlatform; token: string } | null {
   if (!endpoint.startsWith(NATIVE_PREFIX)) return null;
   const [platform, ...rest] = endpoint.slice(NATIVE_PREFIX.length).split("/");
   const token = rest.join("/");
-  if ((platform === "android" || platform === "ios") && token) return { platform, token };
+  if ((platform === "android" || platform === "ios" || platform === "ios-voip") && token) return { platform, token };
   return null;
 }
 
@@ -93,7 +100,18 @@ async function fcmAccessToken(a: ServiceAccount) {
   return j.access_token;
 }
 
-export async function sendFcm(token: string, m: NativeMessage): Promise<NativeResult> {
+/** Data-only messages for calls: the app's own Firebase service rings (or stops) natively. */
+export function fcmCallMessage(token: string, m: NativeMessage) {
+  const c = m.call!;
+  if (!c.ringing) return { token, data: { type: "call_cancel", call_id: c.id }, android: { priority: "high", ttl: "60s" } };
+  return {
+    token,
+    data: { type: "call", call_id: c.id, url: m.url, caller: c.caller, title: m.title, body: m.body, video: c.video ? "1" : "0" },
+    android: { priority: "high", ttl: `${m.ttlSeconds}s` },
+  };
+}
+
+async function fcmPost(message: unknown): Promise<NativeResult> {
   const a = fcmAccount();
   if (!a) return "error";
   try {
@@ -101,26 +119,7 @@ export async function sendFcm(token: string, m: NativeMessage): Promise<NativeRe
     const r = await fetch(`https://fcm.googleapis.com/v1/projects/${a.project_id}/messages:send`, {
       method: "POST",
       headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: {
-          token,
-          notification: { title: m.title, body: m.body },
-          data: { url: m.url, type: m.type, tag: m.tag },
-          android: {
-            priority: m.urgent ? "high" : "normal",
-            ttl: `${m.ttlSeconds}s`,
-            collapse_key: m.tag.slice(0, 64),
-            notification: {
-              tag: m.tag,
-              channel_id: m.type === "message" ? "messages" : "general",
-              icon: "ic_stat_politique",
-              color: "#F07C00",
-              default_sound: true,
-              notification_count: m.badge,
-            },
-          },
-        },
-      }),
+      body: JSON.stringify({ message }),
     });
     if (r.ok) return "ok";
     const text = await r.text();
@@ -132,6 +131,33 @@ export async function sendFcm(token: string, m: NativeMessage): Promise<NativeRe
     console.error("fcm failed", (e as Error).message);
     return "error";
   }
+}
+
+export async function sendFcm(token: string, m: NativeMessage): Promise<NativeResult> {
+  if (m.call?.ringing) return fcmPost(fcmCallMessage(token, m));
+  // A missed call: stop the native ringing first, then leave the usual "missed call" notification.
+  if (m.call) {
+    const r = await fcmPost(fcmCallMessage(token, m));
+    if (r === "gone" || m.call.cancelOnly) return r;
+  }
+  return fcmPost({
+    token,
+    notification: { title: m.title, body: m.body },
+    data: { url: m.url, type: m.type, tag: m.tag },
+    android: {
+      priority: m.urgent ? "high" : "normal",
+      ttl: `${m.ttlSeconds}s`,
+      collapse_key: m.tag.slice(0, 64),
+      notification: {
+        tag: m.tag,
+        channel_id: m.type === "message" ? "messages" : "general",
+        icon: "ic_stat_politique",
+        color: "#F07C00",
+        default_sound: true,
+        notification_count: m.badge,
+      },
+    },
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -183,23 +209,56 @@ function apnsRequest(host: string, token: string, headers: Record<string, string
   });
 }
 
+const bundleId = () => process.env.APNS_BUNDLE_ID || "org.prototypex.politique";
+
 export async function sendApns(token: string, m: NativeMessage): Promise<NativeResult> {
-  if (!apnsConfigured()) return "error";
-  try {
-    const headers: Record<string, string> = {
-      authorization: `bearer ${apnsToken()}`,
-      "apns-topic": process.env.APNS_BUNDLE_ID || "org.prototypex.politique",
+  return apnsSend(
+    token,
+    {
+      "apns-topic": bundleId(),
       "apns-push-type": "alert",
       "apns-priority": m.urgent ? "10" : "5",
       "apns-expiration": String(Math.floor(Date.now() / 1000) + m.ttlSeconds),
       "apns-collapse-id": m.tag.slice(0, 64),
-      "content-type": "application/json",
-    };
-    const body = JSON.stringify({
+    },
+    {
       aps: { alert: { title: m.title, body: m.body }, sound: "default", "thread-id": m.tag, ...(typeof m.badge === "number" ? { badge: m.badge } : {}) },
       url: m.url,
       type: m.type,
-    });
+    },
+  );
+}
+
+/**
+ * VoIP push (PushKit) for an incoming call, or for its end. The app must show every VoIP push
+ * to CallKit, so this is sent once per call to ring, and once more to stop.
+ */
+export function voipPayload(m: NativeMessage) {
+  const c = m.call!;
+  return c.ringing
+    ? { type: "call", call_id: c.id, caller: c.caller, video: c.video ? "1" : "0", url: m.url }
+    : { type: "call_cancel", call_id: c.id, caller: c.caller, video: c.video ? "1" : "0", url: m.url };
+}
+
+export async function sendVoip(token: string, m: NativeMessage): Promise<NativeResult> {
+  if (!m.call) return "error";
+  return apnsSend(
+    token,
+    {
+      "apns-topic": `${bundleId()}.voip`,
+      "apns-push-type": "voip",
+      "apns-priority": "10",
+      "apns-expiration": String(Math.floor(Date.now() / 1000) + (m.call.ringing ? m.ttlSeconds : 30)),
+    },
+    voipPayload(m),
+  );
+}
+
+async function apnsSend(token: string, extra: Record<string, string>, payload: unknown): Promise<NativeResult> {
+  if (!apnsConfigured()) return "error";
+  try {
+    const headers: Record<string, string> = { authorization: `bearer ${apnsToken()}`, "content-type": "application/json", ...extra };
+    const body = JSON.stringify(payload);
     const env = process.env.APNS_ENV;
     const hosts = env === "sandbox" ? ["api.sandbox.push.apple.com"] : env === "production" ? ["api.push.apple.com"] : ["api.push.apple.com", "api.sandbox.push.apple.com"];
     let last = { status: 0, reason: "" };
@@ -221,5 +280,6 @@ export async function sendApns(token: string, m: NativeMessage): Promise<NativeR
 export async function sendNative(endpoint: string, m: NativeMessage): Promise<NativeResult> {
   const n = parseNative(endpoint);
   if (!n) return "error";
-  return n.platform === "android" ? sendFcm(n.token, m) : sendApns(n.token, m);
+  if (n.platform === "android") return sendFcm(n.token, m);
+  return n.platform === "ios-voip" ? sendVoip(n.token, m) : sendApns(n.token, m);
 }

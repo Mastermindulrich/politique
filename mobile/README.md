@@ -1,7 +1,7 @@
 # POLITIQUE for Android and iOS
 
 The apps are a [Capacitor](https://capacitorjs.com) shell around the live site
-(`https://politique.prototypex.org`). Everything deployed to Vercel reaches the apps at once;
+(`https://www.politique-ci.com`). Everything deployed to Vercel reaches the apps at once;
 only changes inside this folder (native code, plugins, icons, splash) need a new store build.
 
 What is native:
@@ -11,6 +11,16 @@ What is native:
   push (`lib/native.ts`). Devices are saved in `politique.push_subscriptions` with the endpoint
   `https://native.invalid/<android|ios>/<token>`, and `lib/native-push.ts` sends to them. No
   database change was needed.
+- **Incoming calls ring like a phone call**, even on a locked phone:
+  - Android: a data-only FCM message (`type: "call"`) makes the app show a full-screen call
+    notification with Answer / Decline and the ringtone (`CallNotifier.java`,
+    `CallMessagingService.java`). "Answer" opens the conversation with `?call=<id>&answer=1` and
+    the site picks the call up (`lib/native-call.ts`, `call-provider.tsx`). `call_cancel` stops it.
+  - iPhone: a **VoIP push** (PushKit) wakes the app and **CallKit** shows the native call screen
+    (`CallManager.swift`, plugin `PolitiqueCall`). The VoIP token is saved as
+    `https://native.invalid/ios-voip/<token>`; it is used for calls only (one push to ring, one to
+    stop). It uses the same APNs key as normal push (topic `org.prototypex.politique.voip`).
+  - When the app is already on screen, the page rings by itself and the native screen is skipped.
 - Icon, splash screen, status bar, Android back button, notification channels
   ("Messages" and "Activité"), tap on a notification opens the right page.
 - Links to other sites open in the phone's browser; `www/offline.html` shows when there is no
@@ -75,9 +85,19 @@ Locally: `npm ci && npx cap sync`, then `npx cap open android` (Android Studio) 
    base64 -i upload.jks | pbcopy   # macOS; on Linux: base64 -w0 upload.jks
    ```
 
+### Calls and the stores
+
+- Apple: enable **Push Notifications** on the App ID (VoIP pushes need nothing more with a .p8
+  key). The app declares the `voip` and `audio` background modes; App Review accepts them because
+  the app makes real voice and video calls. Explain in the review notes: "Voice and video calls
+  between members; incoming calls ring through CallKit."
+- Google Play: the app uses `USE_FULL_SCREEN_INTENT` for incoming calls. In Play Console →
+  App content → **Full-screen intent**, choose "Calling" (Android 14+ only grants it to calling
+  and alarm apps).
+
 ### Store listing checklist
 
-Privacy policy URL `https://politique.prototypex.org/confidentialite`, support e-mail,
+Privacy policy URL `https://www.politique-ci.com/confidentialite`, support e-mail,
 screenshots (phone), short and long description (FR + EN), content rating questionnaire,
 data safety form (e-mail, voting place kept private, user content), account deletion
 (in app: Paramètres → Supprimer mon compte), user reporting and blocking (present).
