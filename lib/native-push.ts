@@ -49,7 +49,9 @@ export function parseNative(endpoint: string): { platform: NativePlatform; token
 function secretText(v: string | undefined) {
   if (!v) return "";
   const t = v.trim();
-  if (t.startsWith("{") || t.startsWith("-----")) return t.replace(/\\n/g, "\n");
+  // Raw JSON keeps its own "\n" escapes (JSON.parse reads them); a pasted PEM key may have literal "\n".
+  if (t.startsWith("{")) return t;
+  if (t.startsWith("-----")) return t.replace(/\\n/g, "\n");
   try {
     return Buffer.from(t, "base64").toString("utf8").trim();
   } catch {
