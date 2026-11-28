@@ -212,11 +212,7 @@ export default function Landing({ lang }: { lang: Lang }) {
           <div className="flex flex-col gap-2">
             <Wordmark />
             <p>
-              {t.footer.madeBy}{" "}
-              <a href={site.parent.url} className="font-semibold text-ink underline-offset-4 hover:underline">
-                {site.parent.name}
-              </a>
-              . © {new Date().getFullYear()} {t.footer.rights}
+              © {new Date().getFullYear()} POLITIQUE. {t.footer.rights}
             </p>
           </div>
           <nav aria-label={lang === "fr" ? "Liens du pied de page" : "Footer links"} className="grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:gap-y-2">
