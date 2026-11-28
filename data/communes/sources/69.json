@@ -41,6 +41,18 @@
    "description": "C'est la piste de brousse conduisant à la commune de Taï - Crédit Photo: Thierry FABBIAN"
   },
   {
+   "file": "File:Amorphophallus barthlottii.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Amorphophallus_barthlottii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Amorphophallus_barthlottii.jpg",
+   "width": 683,
+   "height": 1024,
+   "artist": "Alexey Yakovlev",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Amorphophallus barthlottii Ittenb. &amp; Lobin, 1997 (Araceae). Taï National Park, Ivory Coast",
+   "via": "commons-search"
+  },
+  {
    "file": "File:Piste de Taï.JPG",
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Piste_de_Ta%C3%AF.JPG/1280px-Piste_de_Ta%C3%AF.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File:Piste_de_Ta%C3%AF.JPG",
@@ -122,18 +134,6 @@
    "license": "CC BY-SA 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "description": "Taï National Park, Ivory Coast.",
-   "via": "commons-search"
-  },
-  {
-   "file": "File:Pilz 2 Nationalpark Tai.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Pilz_2_Nationalpark_Tai.jpg/1280px-Pilz_2_Nationalpark_Tai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Pilz_2_Nationalpark_Tai.jpg",
-   "width": 4896,
-   "height": 3672,
-   "artist": "Gregor Rom",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "description": "Pilz im Nationalpark Tai",
    "via": "commons-search"
   }
  ]
