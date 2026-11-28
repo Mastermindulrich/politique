@@ -110,11 +110,14 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
   }
 
   // --- City view or default -----------------------------------------------------
-  const [trendsRes, cityPosts, officialsRes] = await Promise.all([
+  const [trendsRes, cityPosts, officialsRes, suggRes] = await Promise.all([
     supabase.rpc("trending_hashtags", { cid: cityId, lim: 10 }),
     cityId ? fetchByCommune(supabase, cityId, viewer?.id ?? null) : Promise.resolve([]),
     cityId ? supabase.from("officials").select("*").eq("commune_id", cityId).limit(6) : supabase.from("officials").select("*").not("profile_id", "is", null).limit(6),
+    // "Who to follow" lives in the right rail on wide screens; phones and tablets get it here.
+    cityId ? Promise.resolve({ data: [] }) : supabase.rpc("suggested_profiles", { lim: 4 }),
   ]);
+  const suggestions = ((suggRes.data ?? []) as Profile[]).filter((p) => p.id !== viewer?.id);
   const trends = (trendsRes.data ?? []) as { tag: string; posts_24h: number; posts_total: number }[];
   const officials = (officialsRes.data ?? []) as Official[];
   const cityName = cityId ? communeById.get(cityId)?.name : null;
@@ -179,6 +182,26 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
                     <span className="block truncate text-[13px] text-muted">{o.title ?? t.officials.mandates[o.mandate]}</span>
                   </span>
                 </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {suggestions.length > 0 && (
+        <section className="border-b border-line lg:hidden">
+          <h2 className="px-4 pt-3 font-display text-[19px] font-bold">{t.explore.whoToFollow}</h2>
+          <ul className="py-1">
+            {suggestions.map((p) => (
+              <li key={p.id} className="flex items-center gap-3 px-4 py-2.5">
+                <Link href={`/u/${p.handle}`} className="flex min-w-0 flex-1 items-center gap-3">
+                  <Avatar src={p.avatar_url} name={p.display_name} size={40} />
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-1 text-[15px] font-bold"><span className="truncate">{p.display_name}</span><NameBadge p={p} size={16} lang={lang} /></span>
+                    <span className="block truncate text-[13px] text-muted">@{p.handle}</span>
+                  </span>
+                </Link>
+                <FollowButton userId={p.id} initial={false} lang={lang} signedIn={Boolean(viewer)} />
               </li>
             ))}
           </ul>

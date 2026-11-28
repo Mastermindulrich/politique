@@ -167,10 +167,11 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
   // Everything that does not fit in the bar lives in the menu sheet, so a phone reaches every page.
   const more: Item[] = signedIn
     ? [
+        // Same order as the desktop sidebar.
         { href: "/decouvertes", label: lang === "fr" ? "Découvertes" : "Discoveries", icon: "pin" },
-        { href: `/u/${handle}`, label: t.profile, icon: "user" },
-        { href: "/signets", label: t.bookmarks, icon: "bookmark" },
         { href: "/bibliotheque", label: lang === "fr" ? "Bibliothèque" : "Library", icon: "book" },
+        { href: "/signets", label: t.bookmarks, icon: "bookmark" },
+        { href: `/u/${handle}`, label: t.profile, icon: "user" },
         { href: "/barometre", label: lang === "fr" ? "Baromètre" : "Barometer", icon: "chart" },
         { href: "/idees", label: lang === "fr" ? "Boîte à idées" : "Idea box", icon: "bulb" },
         { href: "/parametres", label: t.settings, icon: "settings" },
@@ -220,7 +221,8 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
             </Link>
             <div className="mx-3 my-1 border-t border-line" />
             <ul>
-              {more.slice(1).map((it) => {
+              {/* The profile already heads the sheet; every other entry is listed (Découvertes first). */}
+              {more.filter((it) => it.href !== `/u/${handle}`).map((it) => {
                 const Icon = I[it.icon];
                 const on = active(pathname, it);
                 return (
