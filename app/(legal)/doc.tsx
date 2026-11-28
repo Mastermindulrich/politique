@@ -20,15 +20,13 @@ export function DocPage({ doc, lang }: { doc: Doc; lang: "fr" | "en" }) {
           )}
         </section>
       ))}
-      <section className="mt-9 rounded-2xl bg-paper px-5 py-4 text-[15px] leading-relaxed">
-        <b>{lang === "fr" ? "Nous écrire" : "Contact us"}</b>
-        <br />
-        {site.contact ? (
+      {site.contact && (
+        <section className="mt-9 rounded-2xl bg-paper px-5 py-4 text-[15px] leading-relaxed">
+          <b>{lang === "fr" ? "Nous écrire" : "Contact us"}</b>
+          <br />
           <a href={`mailto:${site.contact}`} className="font-semibold text-green-deep hover:underline">{site.contact}</a>
-        ) : (
-          <a href={site.parent.url} className="font-semibold text-green-deep hover:underline">{site.parent.url.replace("https://", "")}</a>
-        )}
-      </section>
+        </section>
+      )}
     </article>
   );
 }

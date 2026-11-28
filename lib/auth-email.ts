@@ -3,12 +3,12 @@ import { createServiceClient } from "@/lib/supabase/server";
 
 /**
  * POLITIQUE sends its own login codes through Resend, as "POLITIQUE", so the
- * shared Supabase project keeps "Prototype X" as the sender for Prototype X.
+ * shared Supabase project keeps its own sender for the other site.
  * Supabase still creates and checks the codes; we only deliver the email.
  * Without RESEND_API_KEY or the service key, callers fall back to Supabase's mailer.
  */
 
-const FROM = process.env.AUTH_EMAIL_FROM || "POLITIQUE <politique@prototypex.org>";
+const FROM = process.env.AUTH_EMAIL_FROM || "POLITIQUE <connexion@politique-ci.com>";
 
 export const ownMailer = () => Boolean(process.env.RESEND_API_KEY && process.env.SUPABASE_SERVICE_ROLE_KEY);
 
