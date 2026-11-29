@@ -7,18 +7,22 @@ import { fetchFollowing, fetchForYou } from "@/lib/data/posts";
 import { loadFollowing, loadForYou } from "@/lib/feed-actions";
 import { t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
+import { DiscoveriesBrowser } from "../decouvertes/browser";
 import { HomeComposer } from "./home-composer";
 
 export const metadata: Metadata = { title: "Accueil" };
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ fil?: string }> }) {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ fil?: string; district?: string; q?: string }> }) {
   const viewer = await getViewer();
   if (!viewer) redirect("/connexion");
-  const { fil } = await searchParams;
+  const { fil, district, q } = await searchParams;
   const following = fil === "abonnements";
+  // Third tab on phones: the commune showcases, a key feature, one tap from home. Wider screens
+  // already have Découvertes in the sidebar, so the tab is hidden there.
+  const discover = fil === "decouvertes";
   const t = dict(viewer.lang);
   const supabase = await createClient();
-  const posts = following ? await fetchFollowing(supabase, viewer.id) : await fetchForYou(supabase, viewer.id);
+  const posts = discover ? [] : following ? await fetchFollowing(supabase, viewer.id) : await fetchForYou(supabase, viewer.id);
 
   return (
     <>
@@ -32,30 +36,37 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <Tabs
           label="Fils"
           items={[
-            { href: "/accueil", label: t.feed.forYou, on: !following },
+            { href: "/accueil", label: t.feed.forYou, on: !following && !discover },
             { href: "/accueil?fil=abonnements", label: t.feed.following, on: following },
+            { href: "/accueil?fil=decouvertes", label: viewer.lang === "fr" ? "Découvertes" : "Discoveries", on: discover, phoneOnly: true },
           ]}
         />
       </div>
 
-      <div className="hidden gap-3 border-b border-line px-4 py-3 sm:flex">
-        <Avatar src={viewer.avatar_url} name={viewer.display_name} size={40} />
-        <div className="min-w-0 flex-1">
-          <HomeComposer lang={viewer.lang} defaultCommuneId={null} />
-        </div>
-      </div>
+      {discover ? (
+        <DiscoveriesBrowser viewer={viewer} lang={viewer.lang} path="/accueil" fil="decouvertes" district={district} q={q} />
+      ) : (
+        <>
+          <div className="hidden gap-3 border-b border-line px-4 py-3 sm:flex">
+            <Avatar src={viewer.avatar_url} name={viewer.display_name} size={40} />
+            <div className="min-w-0 flex-1">
+              <HomeComposer lang={viewer.lang} defaultCommuneId={null} />
+            </div>
+          </div>
 
-      <Feed
-        key={following ? "following" : "foryou"}
-        initial={posts}
-        viewerId={viewer.id}
-        lang={viewer.lang}
-        lowData={viewer.low_data}
-        isModerator={viewer.is_moderator || viewer.is_admin}
-        showReason={!following}
-        loadMore={following ? loadFollowing : loadForYou}
-        empty={following ? t.feed.emptyFollowing : t.feed.empty}
-      />
+          <Feed
+            key={following ? "following" : "foryou"}
+            initial={posts}
+            viewerId={viewer.id}
+            lang={viewer.lang}
+            lowData={viewer.low_data}
+            isModerator={viewer.is_moderator || viewer.is_admin}
+            showReason={!following}
+            loadMore={following ? loadFollowing : loadForYou}
+            empty={following ? t.feed.emptyFollowing : t.feed.empty}
+          />
+        </>
+      )}
     </>
   );
 }
