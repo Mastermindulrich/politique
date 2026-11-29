@@ -17,7 +17,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   if (!viewer) redirect("/connexion");
   const { fil, district, q } = await searchParams;
   const following = fil === "abonnements";
-  // Third tab: the commune showcases, a key feature, one tap from home.
+  // Third tab on phones: the commune showcases, a key feature, one tap from home. Wider screens
+  // already have Découvertes in the sidebar, so the tab is hidden there.
   const discover = fil === "decouvertes";
   const t = dict(viewer.lang);
   const supabase = await createClient();
@@ -37,7 +38,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           items={[
             { href: "/accueil", label: t.feed.forYou, on: !following && !discover },
             { href: "/accueil?fil=abonnements", label: t.feed.following, on: following },
-            { href: "/accueil?fil=decouvertes", label: viewer.lang === "fr" ? "Découvertes" : "Discoveries", on: discover },
+            { href: "/accueil?fil=decouvertes", label: viewer.lang === "fr" ? "Découvertes" : "Discoveries", on: discover, phoneOnly: true },
           ]}
         />
       </div>
