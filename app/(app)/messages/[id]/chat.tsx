@@ -141,8 +141,12 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
   // conversation, so read the latest messages again instead of trusting it.
   useEffect(() => {
     void catchUp();
+    // The kept page did not mark the conversation read on the server this time.
+    void markConversationRead(conversationId);
     const onShow = () => {
-      if (document.visibilityState === "visible") void catchUp();
+      if (document.visibilityState !== "visible") return;
+      void catchUp();
+      void markConversationRead(conversationId);
     };
     document.addEventListener("visibilitychange", onShow);
     window.addEventListener("pageshow", onShow);
@@ -152,7 +156,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
       window.removeEventListener("pageshow", onShow);
       window.removeEventListener("online", onShow);
     };
-  }, [catchUp]);
+  }, [catchUp, conversationId]);
 
   // Signals expire on their own if the other person stops without sending.
   const typingNow = Object.entries(typing).filter(([, v]) => v.until > Date.now());
