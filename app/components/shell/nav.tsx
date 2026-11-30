@@ -266,7 +266,8 @@ export function ComposeFab({ lang }: { lang: Lang }) {
   const pathname = usePathname();
   const t = dict(lang);
   useDialog(open, () => setOpen(false));
-  if (pathname.startsWith("/messages/") || pathname.startsWith("/parametres") || pathname.startsWith("/controle") || pathname.startsWith("/admin")) return null;
+  // A post page has its own reply box at the bottom; the button would cover it and invite a new post instead of a reply.
+  if (pathname.startsWith("/p/") || pathname.startsWith("/messages/") || pathname.startsWith("/parametres") || pathname.startsWith("/controle") || pathname.startsWith("/admin")) return null;
   return (
     <>
       <button

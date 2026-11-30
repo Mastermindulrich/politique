@@ -290,8 +290,8 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               <span><b className="text-ink">{formatCount(post.view_count, lang)}</b> {t.post.views}</span>
               <span>·</span>
               <span><b className="text-ink">{formatCount(replies, lang)}</b> {replies === 1 ? t.post.replyOne : t.post.replies.toLowerCase()}</span>
-              {reposts > 0 && <span><b className="text-ink">{formatCount(reposts, lang)}</b> {t.post.repost.toLowerCase()}s</span>}
-              {post.quote_count > 0 && <span><b className="text-ink">{post.quote_count}</b> {t.post.quote.toLowerCase()}s</span>}
+              {reposts > 0 && <><span>·</span><span><b className="text-ink">{formatCount(reposts, lang)}</b> {reposts === 1 ? t.post.repostOne : t.post.repostMany}</span></>}
+              {post.quote_count > 0 && <><span>·</span><span><b className="text-ink">{formatCount(post.quote_count, lang)}</b> {post.quote_count === 1 ? t.post.quoteOne : t.post.quoteMany}</span></>}
             </div>
           )}
 
@@ -306,7 +306,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
             </button>
             {canAct && (
               <button type="button" onClick={() => setQuote(true)} className="tap flex items-center gap-1.5 rounded-full p-2 text-[13px] hover:bg-green-soft hover:text-green-deep active:scale-90 active:bg-green-soft" aria-label={t.post.quote}>
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round"><path d="M7 7h10M7 11h6" /><path d="M4 4h16v12H9l-5 4z" /></svg>
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M10 7H6.5A1.5 1.5 0 0 0 5 8.5V12h5V7zM10 12c0 3-1.5 5-4.5 5.5" /><path d="M19 7h-3.5A1.5 1.5 0 0 0 14 8.5V12h5V7zM19 12c0 3-1.5 5-4.5 5.5" /></svg>
               </button>
             )}
             <button type="button" onClick={like} aria-pressed={liked} className={`tap flex items-center gap-1.5 rounded-full p-2 text-[13px] hover:bg-orange-soft hover:text-orange active:scale-90 active:bg-orange-soft ${liked ? "text-orange" : ""}`} aria-label={t.post.like}>
