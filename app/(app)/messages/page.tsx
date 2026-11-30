@@ -10,6 +10,7 @@ import { fetchConversations } from "@/lib/data/messages";
 import { t as dict, timeAgo } from "@/lib/i18n";
 import { social } from "@/lib/i18n-social";
 import { createClient, getViewer } from "@/lib/supabase/server";
+import { KeepFresh } from "./keep-fresh";
 
 export const metadata: Metadata = { title: "Messages" };
 
@@ -22,6 +23,7 @@ export default async function MessagesPage() {
   const conversations = await fetchConversations(await createClient(), viewer.id);
   return (
     <>
+      <KeepFresh renderedAt={Date.now()} />
       <PageHeader title={t.messages.title}>
         <Link href="/messages/nouveau" aria-label={s.messages.new} title={s.messages.new} className="tap -mr-2 flex h-9 w-9 flex-none items-center justify-center rounded-full text-green-deep hover:bg-green-soft">
           <S.compose className="h-[21px] w-[21px]" />

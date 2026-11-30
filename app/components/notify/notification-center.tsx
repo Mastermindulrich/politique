@@ -139,6 +139,8 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
             // The conversation on screen is read as it arrives: no badge, no banner.
             if (!openChat && !path.current.startsWith("/messages")) unreadStore.set((u) => ({ ...u, messages: u.messages + 1 }));
             if (openChat) return;
+            // The conversation list on screen shows the new message at once.
+            if (path.current === "/messages") router.refresh();
           } else if (path.current === "/notifications") {
             // Already looking at the list: it refreshes, no badge.
             router.refresh();
