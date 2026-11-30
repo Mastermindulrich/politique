@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { joinHref } from "@/lib/join";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { deletePost, toggleBookmark, toggleLike, toggleRepost } from "@/lib/actions";
 import { pinPost } from "@/lib/social-actions";
 import { formatCount, t as dict, timeAgo } from "@/lib/i18n";
@@ -48,6 +48,10 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   const [report, setReport] = useState(false);
   const [quote, setQuote] = useState(false);
   const [replying, setReplying] = useState(false);
+  // Replies posted from this card count at once; the server's number takes over on the next refresh.
+  const [replyDelta, setReplyDelta] = useState(0);
+  useEffect(() => setReplyDelta(0), [post.reply_count]);
+  const replies = post.reply_count + replyDelta;
   const [gone, setGone] = useState(false);
   const [copied, setCopied] = useState(false);
   const [body, setBody] = useState({ text: post.text, edited_at: post.edited_at, link: post.link ?? null });
@@ -284,15 +288,17 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               )}
               <span>·</span>
               <span><b className="text-ink">{formatCount(post.view_count, lang)}</b> {t.post.views}</span>
+              <span>·</span>
+              <span><b className="text-ink">{formatCount(replies, lang)}</b> {replies === 1 ? t.post.replyOne : t.post.replies.toLowerCase()}</span>
               {reposts > 0 && <span><b className="text-ink">{formatCount(reposts, lang)}</b> {t.post.repost.toLowerCase()}s</span>}
               {post.quote_count > 0 && <span><b className="text-ink">{post.quote_count}</b> {t.post.quote.toLowerCase()}s</span>}
             </div>
           )}
 
           <div className={`-ml-2 flex items-center justify-between ${detail ? "mt-1 max-w-md" : "mt-2 max-w-sm"} text-muted`}>
-            <button type="button" onClick={() => (canAct ? setReplying((r) => !r) : router.push(joinHref()))} className="tap flex items-center gap-1.5 rounded-full p-2 text-[13px] hover:bg-green-soft hover:text-green-deep active:scale-90 active:bg-green-soft" aria-label={t.post.reply}>
+            <button type="button" onClick={() => (canAct ? setReplying((r) => !r) : router.push(joinHref()))} className="tap flex items-center gap-1.5 rounded-full p-2 text-[13px] hover:bg-green-soft hover:text-green-deep active:scale-90 active:bg-green-soft" aria-label={`${t.post.reply} (${replies})`}>
               <I.reply className="h-[18px] w-[18px]" />
-              {post.reply_count > 0 && <span>{formatCount(post.reply_count, lang)}</span>}
+              <span>{formatCount(replies, lang)}</span>
             </button>
             <button type="button" onClick={repost} aria-pressed={reposted} className={`tap flex items-center gap-1.5 rounded-full p-2 text-[13px] hover:bg-green-soft hover:text-green-deep active:scale-90 active:bg-green-soft ${reposted ? "text-green-deep" : ""}`} aria-label={reposted ? t.post.unrepost : t.post.repost}>
               <span key={reposted ? "on" : "off"} className={reposted ? "pop" : ""}><I.repost className="h-[18px] w-[18px]" /></span>
@@ -321,7 +327,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
 
           {replying && viewerId && (
             <div className="mt-2 border-t border-line pt-3" onClick={(e) => e.stopPropagation()}>
-              <Composer lang={lang} parentId={post.id} replyTo={post.author.handle} autoFocus onPosted={() => { setReplying(false); router.refresh(); }} compact />
+              <Composer lang={lang} parentId={post.id} replyTo={post.author.handle} autoFocus onPosted={() => { setReplying(false); setReplyDelta((n) => n + 1); router.refresh(); }} compact />
             </div>
           )}
         </div>
