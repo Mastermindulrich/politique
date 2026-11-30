@@ -32,6 +32,7 @@ await db.exec(readFileSync(new URL("../supabase/migrations/0006_dm_attachments.s
 // 0008 (speed) also runs here so every RLS check below exercises the rewritten rules; it runs
 // again after 0007 further down, like in production where 0007 is already applied.
 await db.exec(readFileSync(new URL("../supabase/migrations/0008_speed.sql", import.meta.url), "utf8"));
+await db.exec(readFileSync(new URL("../supabase/migrations/0013_push_likes_reposts.sql", import.meta.url), "utf8"));
 await db.exec(readFileSync(new URL("../supabase/seed/ci_geo.sql", import.meta.url), "utf8"));
 await db.exec(`set search_path = politique, public`);
 
@@ -276,9 +277,13 @@ assert((await sql(`select count(*)::int n from notifications where user_id=$1 an
 await sql(`insert into mutes (muter_id, muted_id) values ($1, $2)`, [nb, nc]);
 await sql(`insert into posts (author_id, text) values ($1, 'salut @notifb')`, [nc]);
 assert((await sql(`select count(*)::int n from notifications where user_id=$1 and type='mention'`, [nb])).rows[0].n === 0, "muted account's mention is dropped");
-// push defaults: replies yes, likes no; quiet hours all day silence push but not the app
+// push defaults: everything on (likes and reposts too); an explicit choice wins; quiet hours silence push but not the app
 assert((await sql(`select notif_wanted($1, 'reply', true) w`, [na])).rows[0].w === true, "replies pushed by default");
-assert((await sql(`select notif_wanted($1, 'like', true) w`, [na])).rows[0].w === false, "likes not pushed by default");
+assert((await sql(`select notif_wanted($1, 'like', true) w`, [na])).rows[0].w === true, "likes pushed by default");
+assert((await sql(`select notif_wanted($1, 'repost', true) w`, [na])).rows[0].w === true, "reposts pushed by default");
+assert((await sql(`select notif_wanted($1, 'following_post', true) w`, [na])).rows[0].w === true, "posts from followed accounts pushed by default");
+await sql(`update notification_prefs set push = '{"reposts": false}' where user_id = $1`, [nb]);
+assert((await sql(`select notif_wanted($1, 'repost', true) w`, [nb])).rows[0].w === false, "an explicit push choice wins");
 const hr = new Date().getUTCHours();
 await sql(`insert into notification_prefs (user_id, quiet_start, quiet_end) values ($1, $2, $3)`, [na, hr, (hr + 1) % 24]);
 assert((await sql(`select notif_wanted($1, 'reply', true) w`, [na])).rows[0].w === false, "quiet hours hold push");

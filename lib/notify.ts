@@ -27,8 +27,8 @@ export function categoryOf(t: NotifType): Category | "account" {
   }
 }
 
-/** Must match notif_default() in the database. */
-export const defaultPref = (c: Category, push: boolean) => !(push && (c === "likes" || c === "reposts"));
+/** Must match notif_default() in the database: every category is on, in the app and on devices. */
+export const defaultPref: (c: Category, push: boolean) => boolean = () => true;
 
 export type Prefs = {
   inapp: Partial<Record<Category, boolean>>;
