@@ -302,16 +302,17 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
             </button>
             <button type="button" onClick={repost} aria-pressed={reposted} className={`tap flex items-center gap-1.5 rounded-full p-2 text-[13px] hover:bg-green-soft hover:text-green-deep active:scale-90 active:bg-green-soft ${reposted ? "text-green-deep" : ""}`} aria-label={reposted ? t.post.unrepost : t.post.repost}>
               <span key={reposted ? "on" : "off"} className={reposted ? "pop" : ""}><I.repost className="h-[18px] w-[18px]" /></span>
-              {reposts > 0 && <span>{formatCount(reposts, lang)}</span>}
+              <span>{formatCount(reposts, lang)}</span>
             </button>
             {canAct && (
               <button type="button" onClick={() => setQuote(true)} className="tap flex items-center gap-1.5 rounded-full p-2 text-[13px] hover:bg-green-soft hover:text-green-deep active:scale-90 active:bg-green-soft" aria-label={t.post.quote}>
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M10 7H6.5A1.5 1.5 0 0 0 5 8.5V12h5V7zM10 12c0 3-1.5 5-4.5 5.5" /><path d="M19 7h-3.5A1.5 1.5 0 0 0 14 8.5V12h5V7zM19 12c0 3-1.5 5-4.5 5.5" /></svg>
+                <span>{formatCount(post.quote_count, lang)}</span>
               </button>
             )}
             <button type="button" onClick={like} aria-pressed={liked} className={`tap flex items-center gap-1.5 rounded-full p-2 text-[13px] hover:bg-orange-soft hover:text-orange active:scale-90 active:bg-orange-soft ${liked ? "text-orange" : ""}`} aria-label={t.post.like}>
               <span key={liked ? "on" : "off"} className={liked ? "pop" : ""}><I.heart className="h-[18px] w-[18px]" filled={liked} /></span>
-              {likes > 0 && <span>{formatCount(likes, lang)}</span>}
+              <span>{formatCount(likes, lang)}</span>
             </button>
             {!detail && (
               <span className="flex items-center gap-1.5 p-2 text-[13px]" title={t.post.views}>
