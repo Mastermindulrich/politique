@@ -19,6 +19,17 @@ export function voiceSupported() {
   return typeof window !== "undefined" && Boolean(navigator.mediaDevices?.getUserMedia) && typeof MediaRecorder !== "undefined";
 }
 
+/** Safari's Audio Session API (iOS 16.4+); other browsers do not have it. */
+function setAudioSession(type: "auto" | "play-and-record") {
+  const nav = typeof navigator === "undefined" ? null : (navigator as unknown as { audioSession?: { type: string } });
+  if (!nav?.audioSession) return;
+  try {
+    nav.audioSession.type = type;
+  } catch {
+    // read-only on some versions
+  }
+}
+
 export type VoiceNote = { blob: Blob; mime: string; duration: number; peaks: number[] };
 
 /** Squeeze any number of loudness samples into `n` bars scaled 8-100. */
@@ -53,6 +64,7 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
   const timer = useRef<number | null>(null);
   const ctx = useRef<AudioContext | null>(null);
   const finish = useRef<((v: VoiceNote | null) => void) | null>(null);
+  const finalizeRef = useRef<(() => void) | null>(null);
   const limitCb = useRef(onLimit);
   limitCb.current = onLimit;
 
@@ -66,6 +78,8 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
     void ctx.current?.close().catch(() => {});
     ctx.current = null;
     rec.current = null;
+    finalizeRef.current = null;
+    setAudioSession("auto");
     banked.current = 0;
     runStart.current = 0;
     paused.current = false;
@@ -80,31 +94,55 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
   const start = useCallback(async () => {
     if (!voiceSupported()) throw new Error("unsupported");
     setState("starting");
+    // iPhone: a ringtone or chime may have left Safari's audio in "playback" mode, where the
+    // microphone is refused or records silence. Ask for recording mode first.
+    setAudioSession("play-and-record");
     let s: MediaStream;
     try {
       s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-    } catch {
+    } catch (e) {
       setState("idle");
-      throw new Error("denied");
+      setAudioSession("auto");
+      const name = (e as { name?: string })?.name;
+      throw new Error(name === "NotAllowedError" || name === "SecurityError" ? "denied" : name === "NotFoundError" ? "unsupported" : "denied");
     }
     stream.current = s;
     const mime = pickMime();
-    const r = mime ? new MediaRecorder(s, { mimeType: mime, audioBitsPerSecond: 48000 }) : new MediaRecorder(s);
+    let r: MediaRecorder;
+    try {
+      r = mime ? new MediaRecorder(s, { mimeType: mime, audioBitsPerSecond: 48000 }) : new MediaRecorder(s);
+    } catch {
+      // Some versions list a format but refuse it here: let the browser choose.
+      try {
+        r = new MediaRecorder(s);
+      } catch {
+        cleanup();
+        throw new Error("unsupported");
+      }
+    }
     chunks.current = [];
     samples.current = [];
-    r.ondataavailable = (e) => e.data.size && chunks.current.push(e.data);
-    r.onstop = () => {
-      const type = (r.mimeType || mime || "audio/webm").split(";")[0];
+    let done = false;
+    /** Build the note once, from onstop or from the safety timer in stop(). */
+    const finalize = () => {
+      if (done) return;
+      done = true;
+      const type = (r.mimeType || mime || "audio/mp4").split(";")[0] || "audio/mp4";
       const duration = elapsed();
       const blob = new Blob(chunks.current, { type });
-      const done = finish.current;
+      const resolve = finish.current;
       finish.current = null;
       const peaks = bars(samples.current);
       cleanup();
       const note = blob.size ? { blob, mime: type, duration, peaks } : null;
-      if (done) done(note);
+      if (resolve) resolve(note);
       else if (note) limitCb.current?.(note);
     };
+    finalizeRef.current = finalize;
+    r.ondataavailable = (e) => {
+      if (e.data && e.data.size) chunks.current.push(e.data);
+    };
+    r.onstop = () => finalize();
     // Loudness, ~12 times a second: the live waveform and the one stored with the note.
     try {
       const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -178,9 +216,22 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
           return resolve(null);
         }
         finish.current = resolve;
-        r.stop();
+        // Freeze the length now: the stop event can come a moment later.
+        banked.current = elapsed();
+        paused.current = true;
+        const finalize = finalizeRef.current;
+        try {
+          // Flush the last second of sound before stopping (Safari sometimes drops it otherwise).
+          if (r.state === "recording") r.requestData();
+          r.stop();
+        } catch {
+          finalize?.();
+          return;
+        }
+        // Safari has been seen not to fire "stop": never leave the send button hanging.
+        window.setTimeout(() => finalize?.(), 2500);
       }),
-    [cleanup],
+    [cleanup, elapsed],
   );
 
   const cancel = useCallback(() => {

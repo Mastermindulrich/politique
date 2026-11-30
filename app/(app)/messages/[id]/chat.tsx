@@ -26,10 +26,27 @@ type Typing = { kind: "text" | "voice"; until: number };
 
 const samePaths = (a: unknown, b: unknown) => attachmentsOf(a).map((x) => x.path).join("|") === attachmentsOf(b).map((x) => x.path).join("|");
 
+/** A "sending…" copy that this stored row replaces. */
+const isEcho = (tmp: Message, row: Message) => tmp.id.startsWith("tmp-") && tmp.sender_id === row.sender_id && tmp.text === row.text && samePaths(tmp.media, row.media);
+
+/**
+ * Put the stored rows together with what is on screen: one copy of each message, oldest first.
+ * Messages still being sent stay until their stored row arrives.
+ */
+function mergeMessages(current: Message[], rows: Message[]): Message[] {
+  const byId = new Map<string, Message>();
+  for (const m of current) byId.set(m.id, m);
+  for (const r of rows) byId.set(r.id, r);
+  const all = Array.from(byId.values()).filter((m) => !m.id.startsWith("tmp-") || !rows.some((r) => isEcho(m, r)));
+  return all.sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
+}
+
 export function Chat({ conversationId, viewerId, lang, initial, initialUrls, members }: Props) {
   const t = dict(lang);
   const [messages, setMessages] = useState(initial);
   const [urls, setUrls] = useState<Record<string, string>>(initialUrls);
+  const urlsRef = useRef(urls);
+  urlsRef.current = urls;
   const [text, setText] = useState("");
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [menu, setMenu] = useState(false);
@@ -56,6 +73,25 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
     setCanVoice(voiceSupported());
   }, []);
 
+  /** Read the latest stored messages and add any that are not on screen yet. */
+  const catchUp = useCallback(async () => {
+    const { data, error } = await supabaseBrowser()
+      .from("messages")
+      .select("*")
+      .eq("conversation_id", conversationId)
+      .is("deleted_at", null)
+      .order("created_at", { ascending: false })
+      .limit(100);
+    if (error || !data) return;
+    const rows = (data as Message[]).reverse();
+    setMessages((m) => mergeMessages(m, rows));
+    const paths = rows.flatMap((r) => attachmentsOf(r.media).map((a) => a.path));
+    if (paths.length) {
+      const missing = Array.from(new Set(paths.filter((p) => !urlsRef.current[p])));
+      if (missing.length) void signPaths(missing, DM_URL_TTL).then((signed) => setUrls((v) => ({ ...signed, ...v })));
+    }
+  }, [conversationId]);
+
   // Live delivery: new rows in this conversation arrive over Supabase Realtime.
   useEffect(() => {
     const supabase = supabaseBrowser();
@@ -74,11 +110,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
       })
       .on("postgres_changes", { event: "INSERT", schema: "politique", table: "messages", filter: `conversation_id=eq.${conversationId}` }, (payload: { new: Message }) => {
         const row = payload.new;
-        setMessages((m) => {
-          if (m.some((x) => x.id === row.id)) return m;
-          const rest = m.filter((x) => !(x.id.startsWith("tmp-") && x.sender_id === row.sender_id && x.text === row.text && samePaths(x.media, row.media)));
-          return [...rest, row];
-        });
+        setMessages((m) => (m.some((x) => x.id === row.id) ? m : mergeMessages(m, [row])));
         const missing = attachmentsOf(row.media).map((a) => a.path);
         if (missing.length) {
           void signPaths(missing, DM_URL_TTL).then((signed) => setUrls((u) => ({ ...signed, ...u })));
@@ -93,13 +125,34 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
           });
         }
       })
-      .subscribe();
+      // Each (re)connection may have missed rows: fetch them.
+      .subscribe((status: string) => {
+        if (status === "SUBSCRIBED") void catchUp();
+      });
     channelRef.current = channel;
     return () => {
       channelRef.current = null;
       supabase.removeChannel(channel);
     };
-  }, [conversationId, viewerId]);
+  }, [conversationId, viewerId, catchUp]);
+
+  // Coming back to the conversation (the browser keeps pages for 30 s, see next.config.js) or
+  // back to the app after the phone was locked: the page on screen can be older than the
+  // conversation, so read the latest messages again instead of trusting it.
+  useEffect(() => {
+    void catchUp();
+    const onShow = () => {
+      if (document.visibilityState === "visible") void catchUp();
+    };
+    document.addEventListener("visibilitychange", onShow);
+    window.addEventListener("pageshow", onShow);
+    window.addEventListener("online", onShow);
+    return () => {
+      document.removeEventListener("visibilitychange", onShow);
+      window.removeEventListener("pageshow", onShow);
+      window.removeEventListener("online", onShow);
+    };
+  }, [catchUp]);
 
   // Signals expire on their own if the other person stops without sending.
   const typingNow = Object.entries(typing).filter(([, v]) => v.until > Date.now());
@@ -193,7 +246,15 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
 
   async function sendVoice(note: VoiceNote | null) {
     signal("stop");
-    if (!note || note.duration < 0.8) return;
+    // Never fail in silence: say why nothing was sent.
+    if (!note) {
+      setError(t.messages.voiceEmpty);
+      return;
+    }
+    if (note.duration < 0.8 && note.blob.size < 4000) {
+      setError(t.messages.voiceShort);
+      return;
+    }
     setSendingVoice(true);
     setError(null);
     try {
@@ -203,7 +264,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
       setUrls((u) => ({ ...u, [att.path]: URL.createObjectURL(note.blob) }));
       const tmp: Message = { id: `tmp-${Date.now()}`, conversation_id: conversationId, sender_id: viewerId, text: "", media: [att], created_at: new Date().toISOString(), deleted_at: null };
       setMessages((m) => [...m, tmp]);
-      const r = await sendMessage(conversationId, "", [att]);
+      const r = await sendMessage(conversationId, "", [att]).catch(() => ({ ok: false as const, error: "network" }));
       if (!r.ok) {
         setMessages((m) => m.filter((x) => x.id !== tmp.id));
         void removeUploaded(att.path);
@@ -258,7 +319,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
     if (areaRef.current) areaRef.current.style.height = "";
     setDrafts((d) => d.filter((x) => x.status === "error"));
     start(async () => {
-      const r = await sendMessage(conversationId, body, media);
+      const r = await sendMessage(conversationId, body, media).catch(() => ({ ok: false as const, error: "network" }));
       if (!r.ok) {
         setError(t.common.error);
         setMessages((m) => m.filter((x) => x.id !== tmp.id));
