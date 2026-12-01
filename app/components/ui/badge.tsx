@@ -44,12 +44,12 @@ export function OwnerBadge({ size = 18, lang = "fr" }: { size?: number; lang?: B
 type Badged = { verified?: boolean | null; is_owner?: boolean | null; account_type: AccountType };
 
 /**
- * The badge shown after a name. The owner gets the POLITIQUE badge instead of the verified tick;
- * everyone else gets the verified tick when verified.
+ * The badge shown after a name: the verified tick when verified. The owner's POLITIQUE badge
+ * shows only in his own profile header (pass `ownerBadge`), not next to his name elsewhere.
  */
-export function NameBadge({ p, size = 18, lang = "fr", verifiedTitle }: { p: Badged; size?: number; lang?: BadgeLang | string; verifiedTitle?: string }) {
+export function NameBadge({ p, size = 18, lang = "fr", verifiedTitle, ownerBadge = false }: { p: Badged; size?: number; lang?: BadgeLang | string; verifiedTitle?: string; ownerBadge?: boolean }) {
   const l: BadgeLang = lang === "en" ? "en" : "fr";
-  if (p.is_owner) return <OwnerBadge size={size} lang={l} />;
+  if (p.is_owner && ownerBadge) return <OwnerBadge size={size} lang={l} />;
   if (p.verified) return <VerifiedBadge type={p.account_type} size={size} title={verifiedTitle ?? (l === "en" ? "Verified account" : "Compte vérifié")} />;
   return null;
 }
