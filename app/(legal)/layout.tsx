@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Wordmark } from "../components/wordmark";
 import { getLang } from "@/lib/lang";
+import { site } from "@/lib/content";
 
 export default async function LegalLayout({ children }: { children: React.ReactNode }) {
   const lang = await getLang();
@@ -18,7 +19,8 @@ export default async function LegalLayout({ children }: { children: React.ReactN
       <main className="mx-auto max-w-3xl px-4 py-10 sm:py-14">{children}</main>
       <footer className="border-t border-line">
         <p className="mx-auto max-w-3xl px-4 py-6 text-[13px] text-muted">
-          © {new Date().getFullYear()} POLITIQUE
+          © {new Date().getFullYear()} POLITIQUE ·{" "}
+          <a href={`mailto:${site.contact}`} className="hover:underline">{site.contact}</a>
         </p>
       </footer>
     </div>
