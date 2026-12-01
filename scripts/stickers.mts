@@ -47,6 +47,15 @@ const icons: Record<PolitiqueSticker["icon"], string> = {
   hand: `<path d="M20 58c-6-4-12-14-12-22 0-3 4-4 6-1l6 8V12a4 4 0 0 1 8 0v18-22a4 4 0 0 1 8 0v22-18a4 4 0 0 1 8 0v20-14a4 4 0 0 1 8 0v24c0 10-6 18-14 18z" fill="#FFC531" stroke="#16181C" stroke-width="3" stroke-linejoin="round"/>`,
   sun: `<circle cx="32" cy="32" r="13" fill="#FFC531" stroke="#fff" stroke-width="3"/>${Array.from({ length: 8 }, (_, i) => { const a = (i * Math.PI) / 4; return `<line x1="${32 + 19 * Math.cos(a)}" y1="${32 + 19 * Math.sin(a)}" x2="${32 + 28 * Math.cos(a)}" y2="${32 + 28 * Math.sin(a)}" stroke="#FFC531" stroke-width="5" stroke-linecap="round"/>`; }).join("")}`,
   moon: `<path d="M44 6a26 26 0 1 0 14 40A22 22 0 0 1 44 6z" fill="#FFE08A" stroke="#fff" stroke-width="3"/><circle cx="14" cy="14" r="3" fill="#fff"/><circle cx="54" cy="22" r="2" fill="#fff"/>`,
+  phone: `<rect x="17" y="4" width="30" height="56" rx="7" fill="#16181C" stroke="#fff" stroke-width="3"/><rect x="21" y="11" width="22" height="38" rx="2" fill="#7FD1AE"/><circle cx="32" cy="54" r="2.5" fill="#fff"/><path d="M50 14a12 12 0 0 1 0 16M55 9a19 19 0 0 1 0 26" fill="none" stroke="#F07C00" stroke-width="3.5" stroke-linecap="round"/>`,
+  gift: `<rect x="8" y="26" width="48" height="32" rx="4" fill="#E8344E" stroke="#fff" stroke-width="3"/><rect x="5" y="17" width="54" height="12" rx="3" fill="#F25C73" stroke="#fff" stroke-width="3"/><rect x="28" y="17" width="8" height="41" fill="#FFC531"/><path d="M32 17c-4-10-16-12-16-4s12 4 16 4c4 0 16 4 16-4s-12-6-16 4z" fill="#FFC531" stroke="#fff" stroke-width="2.5"/>`,
+  flame: `<path d="M32 4c4 12 18 18 18 34a18 18 0 0 1-36 0c0-9 5-14 9-18 0 7 3 10 6 11-2-10 1-19 3-27z" fill="#FF6A1A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M32 30c2 7 9 10 9 18a9 9 0 0 1-18 0c0-6 5-9 9-18z" fill="#FFC531"/>`,
+  chat: `<path d="M8 12h48a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H28L16 56V46H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="#fff" stroke="#16181C" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="29" r="3.5" fill="#F07C00"/><circle cx="32" cy="29" r="3.5" fill="#16181C"/><circle cx="44" cy="29" r="3.5" fill="#0A7A4A"/>`,
+  car: `<path d="M6 40l5-14c1-3 3-5 7-5h28c4 0 6 2 7 5l5 14v10H6z" fill="#F07C00" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M15 32l3-7h28l3 7z" fill="#BFE6F5"/><circle cx="18" cy="50" r="6" fill="#16181C" stroke="#fff" stroke-width="2.5"/><circle cx="46" cy="50" r="6" fill="#16181C" stroke="#fff" stroke-width="2.5"/>`,
+  plate: `<circle cx="32" cy="34" r="24" fill="#fff" stroke="#16181C" stroke-width="3"/><circle cx="32" cy="34" r="15" fill="#FFE08A"/><circle cx="27" cy="31" r="5" fill="#F07C00"/><circle cx="37" cy="37" r="4" fill="#0A7A4A"/><circle cx="35" cy="28" r="2.5" fill="#E8344E"/>`,
+  megaphone: `<path d="M8 26h10l26-14v40L18 38H8z" fill="#fff" stroke="#16181C" stroke-width="3" stroke-linejoin="round"/><path d="M14 38l4 16h8l-3-16" fill="#F07C00" stroke="#16181C" stroke-width="3" stroke-linejoin="round"/><path d="M51 24a10 10 0 0 1 0 16M56 18a18 18 0 0 1 0 28" fill="none" stroke="#FFC531" stroke-width="4" stroke-linecap="round"/>`,
+  question: `<circle cx="32" cy="32" r="28" fill="#F07C00" stroke="#fff" stroke-width="3"/><path d="M23 24a9 9 0 1 1 13 8c-3 2-4 3-4 7" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="48" r="4" fill="#fff"/>`,
+  tree: `<path d="M32 4l14 18h-7l12 15h-8l12 15H9l12-15h-8l12-15h-7z" fill="#0A7A4A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect x="28" y="52" width="8" height="9" fill="#8B5A2B"/><circle cx="32" cy="5" r="4" fill="#FFC531"/><circle cx="26" cy="30" r="2.5" fill="#E8344E"/><circle cx="39" cy="42" r="2.5" fill="#FFC531"/><circle cx="24" cy="46" r="2.5" fill="#F07C00"/>`,
   bolt: `<path d="M36 4L10 36h18l-4 24 26-34H32z" fill="#FFC531" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`,
 };
 const card = (s: PolitiqueSticker, i: number) => {
@@ -64,7 +73,7 @@ const html = `<!doctype html><html><head><style>
 @font-face { font-family: G; src: url(data:font/ttf;base64,${font("SpaceGrotesk-Bold.ttf")}); }
 html, body { margin: 0; background: transparent; }
 .st { width: 320px; height: 320px; display: flex; align-items: center; justify-content: center; }
-.card { position: relative; box-sizing: border-box; width: 252px; min-height: 160px; padding: 26px 22px 34px; border-radius: 40px;
+.card { position: relative; box-sizing: border-box; width: 252px; min-height: 160px; padding: 26px 34px 34px 22px; border-radius: 40px;
   background: var(--bg); color: var(--fg); border: 9px solid #fff;
   box-shadow: 0 10px 18px rgba(0,0,0,.22), 0 2px 4px rgba(0,0,0,.18); display: flex; flex-direction: column; justify-content: center; }
 .txt { display: block; max-width: 100%; font-family: G; overflow-wrap: normal; word-break: normal; hyphens: none; line-height: .98; letter-spacing: -1.5px; text-wrap: balance; }
