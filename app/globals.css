@@ -330,4 +330,15 @@ html.chat-open body {
 @keyframes dock-sheet { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
 .send-pop { animation: send-pop 160ms cubic-bezier(.2,.9,.3,1.4); }
 @keyframes send-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .dock-sheet, .send-pop { animation: none; } }
+/* Message reactions: the menu springs from the message, a new reaction pops in. */
+.react-dim { animation: react-dim 160ms ease-out; }
+@keyframes react-dim { from { opacity: 0; } to { opacity: 1; } }
+.react-bar { animation: react-bar 200ms cubic-bezier(.2,.9,.3,1.25); }
+@keyframes react-bar { from { opacity: 0; transform: translateY(6px) scale(.9); } to { opacity: 1; transform: none; } }
+.react-emoji { animation: react-emoji 260ms cubic-bezier(.2,.9,.3,1.5) both; }
+@keyframes react-emoji { from { opacity: 0; transform: translateY(8px) scale(.4); } to { opacity: 1; transform: none; } }
+.react-pop { animation: react-pop 220ms cubic-bezier(.2,.9,.3,1.6); }
+@keyframes react-pop { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+/* A long press on a message opens its reactions, not the phone's own text menu. */
+.no-callout { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+@media (prefers-reduced-motion: reduce) { .dock-sheet, .send-pop, .react-dim, .react-bar, .react-emoji, .react-pop { animation: none; } }

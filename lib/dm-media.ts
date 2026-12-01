@@ -1,6 +1,7 @@
 // Shared helpers for photos and files in direct messages (no videos, by choice: 2026-11-14).
 // Safe to import from server and client code.
-import type { DmAttachment } from "./types";
+import type { DmAttachment, DmGif, DmSticker } from "./types";
+import { stickerEmoji } from "./stickers";
 
 export const DM_BUCKET = "politique-dm";
 export const DM_MAX_FILES = 10;
@@ -42,6 +43,29 @@ export function attachmentsOf(media: unknown): DmAttachment[] {
   return Array.isArray(media) ? media.filter(isDmAttachment) : [];
 }
 
+/** The sticker a message carries, if it is a sticker message. */
+export function stickerOf(media: unknown): DmSticker | null {
+  const m = Array.isArray(media) && media.length === 1 ? (media[0] as DmSticker) : null;
+  return m && m.type === "sticker" && typeof m.id === "string" ? m : null;
+}
+
+/** The GIF a message carries, if it is a GIF message. Only GIPHY addresses are trusted. */
+export function gifOf(media: unknown): DmGif | null {
+  const m = Array.isArray(media) && media.length === 1 ? (media[0] as DmGif) : null;
+  return m && m.type === "gif" && typeof m.url === "string" && /^https:\/\/(media[0-9]?|i)\.giphy\.com\//.test(m.url) ? m : null;
+}
+
+/** A text of one to three emoji and nothing else is shown big, without a bubble. */
+const LETTERS = new RegExp("[\\p{L}\\p{N}]", "u");
+const PICTO = new RegExp("\\p{Extended_Pictographic}|\\p{Regional_Indicator}", "u");
+export function isJumboEmoji(text: string) {
+  const t = text.replace(/\s+/g, "");
+  if (!t || t.length > 40 || LETTERS.test(t)) return false;
+  if (typeof Intl === "undefined" || !("Segmenter" in Intl)) return false;
+  const seg = Array.from(new Intl.Segmenter().segment(t));
+  return seg.length <= 3 && seg.every((x) => PICTO.test(x.segment));
+}
+
 export function formatSize(bytes: number | undefined, lang: "fr" | "en") {
   if (!bytes && bytes !== 0) return "";
   const unit = lang === "fr" ? ["o", "Ko", "Mo", "Go"] : ["B", "KB", "MB", "GB"];
@@ -59,6 +83,9 @@ export function formatDuration(seconds: number) {
 
 /** "🎤 Message vocal (0:12)", "📷 Photo", "📷 3 photos", "📎 Programme.pdf": used in pushes, toasts and the conversation list. */
 export function attachmentLabel(media: unknown, lang: "fr" | "en"): string {
+  const sticker = stickerOf(media);
+  if (sticker) return `${stickerEmoji(sticker.id) ?? "🏷️"} Sticker`;
+  if (gifOf(media)) return "🎞️ GIF";
   const list = attachmentsOf(media);
   if (!list.length) return "";
   const fr = lang === "fr";

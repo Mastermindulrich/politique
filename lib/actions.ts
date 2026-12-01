@@ -6,9 +6,10 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { createClient, createServiceClient, getViewer } from "@/lib/supabase/server";
 import { DM_MAX_FILES } from "@/lib/dm-media";
+import { stickerFile } from "@/lib/stickers";
 import { attachLink } from "@/lib/social-actions";
 import { cleanName, nameOk } from "@/lib/names";
-import type { DmAttachment, Media } from "@/lib/types";
+import type { DmMedia, Media } from "@/lib/types";
 
 type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
 
@@ -468,13 +469,24 @@ const dmAttachment = z.object({
   peaks: z.array(z.number().int().min(0).max(100)).max(64).optional(),
 });
 
-export async function sendMessage(conversationId: string, text: string, media: DmAttachment[] = []): Promise<Result<{ id: string }>> {
+const dmSticker = z.object({ type: z.literal("sticker"), id: z.string().max(60).refine((id) => stickerFile(id) !== null) });
+const dmGif = z.object({
+  type: z.literal("gif"),
+  id: z.string().max(80),
+  url: z.string().max(400).regex(/^https:\/\/(media[0-9]?|i)\.giphy\.com\/[A-Za-z0-9_./?=&%-]+$/),
+  width: z.number().int().positive().max(2000).optional(),
+  height: z.number().int().positive().max(2000).optional(),
+  title: z.string().max(140).optional(),
+});
+
+export async function sendMessage(conversationId: string, text: string, media: DmMedia[] = []): Promise<Result<{ id: string }>> {
   const viewer = await viewerOrFail();
-  const parsed = z.array(dmAttachment).max(DM_MAX_FILES).safeParse(media);
+  // Photos and files (up to 10), or exactly one sticker or one GIF.
+  const parsed = z.union([z.array(dmAttachment).max(DM_MAX_FILES), z.tuple([dmSticker]), z.tuple([dmGif])]).safeParse(media);
   if (!parsed.success) return { ok: false, error: "invalid" };
   // Attachments must sit in the sender's own folder of this conversation (the database checks it too).
   const prefix = `${conversationId}/${viewer.id}/`;
-  if (parsed.data.some((m) => !m.path.startsWith(prefix) || m.path.slice(prefix.length).includes("/"))) return { ok: false, error: "invalid" };
+  if (parsed.data.some((m) => "path" in m && (!m.path.startsWith(prefix) || m.path.slice(prefix.length).includes("/")))) return { ok: false, error: "invalid" };
   if (!text.trim() && !parsed.data.length) return { ok: false, error: "empty" };
   const supabase = await createClient();
   const { data, error } = await supabase

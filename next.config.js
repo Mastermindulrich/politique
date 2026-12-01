@@ -16,6 +16,12 @@ module.exports = {
   outputFileTracingIncludes: { "/**/*": ["./lib/og/fonts/*.ttf"] },
   // The service worker must always be fresh so fixes to notifications reach every device.
   async headers() {
-    return [{ source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }, { key: "Content-Type", value: "application/javascript; charset=utf-8" }] }];
+    // Stickers and the emoji list change only with a release: phones keep them a day.
+    const keep = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
+    return [
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }, { key: "Content-Type", value: "application/javascript; charset=utf-8" }] },
+      { source: "/stickers/:path*", headers: keep },
+      { source: "/emoji/:path*", headers: keep },
+    ];
   },
 };

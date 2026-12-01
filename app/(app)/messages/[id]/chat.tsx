@@ -4,17 +4,20 @@ import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
 import { markConversationRead, sendMessage } from "@/lib/actions";
-import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, isVideo } from "@/lib/dm-media";
+import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, stickerOf } from "@/lib/dm-media";
 import { prepare, removeUploaded, signPaths, tooBig, upload } from "@/lib/dm-upload";
 import { t as dict } from "@/lib/i18n";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { type VoiceNote, useVoiceRecorder, voiceSupported } from "@/lib/voice-recorder";
 import { VoicePanel } from "./voice-panel";
-import type { DmAttachment, FeedPost, Message } from "@/lib/types";
+import type { DmAttachment, DmGif, DmMedia, FeedPost, Message, MessageReaction } from "@/lib/types";
 import { Lightbox, MessageAttachments } from "./attachments";
 import { TypingBubble } from "./typing";
+import { ComposerPanel, type PanelTab } from "./composer-panel";
+import { ReactionChips, ReactionDetails, ReactionMenu } from "./reactions";
+import { StickerView } from "./sticker";
 
-type Props = { conversationId: string; viewerId: string; lang: "fr" | "en"; initial: Message[]; initialUrls: Record<string, string>; members: FeedPost["author"][] };
+type Props = { conversationId: string; viewerId: string; lang: "fr" | "en"; initial: Message[]; initialUrls: Record<string, string>; initialReactions: MessageReaction[]; gifs: boolean; members: FeedPost["author"][] };
 
 /** An attachment waiting in the tray above the message box. */
 type Draft = { key: string; preview: string; name: string; kind: DmAttachment["type"]; status: "uploading" | "done" | "error"; att?: DmAttachment; file: File };
@@ -24,7 +27,11 @@ const TYPING_TTL = 4500;
 const TYPING_EVERY = 2500;
 type Typing = { kind: "text" | "voice"; until: number };
 
-const samePaths = (a: unknown, b: unknown) => attachmentsOf(a).map((x) => x.path).join("|") === attachmentsOf(b).map((x) => x.path).join("|");
+/** What a message carries, as one string: its files, sticker or GIF. */
+const mediaKey = (media: unknown) => (Array.isArray(media) ? (media as DmMedia[]).map((x) => ("path" in x ? x.path : "url" in x ? x.url : x.id)).join("|") : "");
+const samePaths = (a: unknown, b: unknown) => mediaKey(a) === mediaKey(b);
+/** How long a finger stays on a message before its reactions open. */
+const LONG_PRESS = 420;
 
 /** A "sending…" copy that this stored row replaces. */
 const isEcho = (tmp: Message, row: Message) => tmp.id.startsWith("tmp-") && tmp.sender_id === row.sender_id && tmp.text === row.text && samePaths(tmp.media, row.media);
@@ -41,7 +48,21 @@ function mergeMessages(current: Message[], rows: Message[]): Message[] {
   return all.sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
 }
 
-export function Chat({ conversationId, viewerId, lang, initial, initialUrls, members }: Props) {
+/** One member's reaction to one message set to an emoji, or removed (null). */
+function applyReaction(list: MessageReaction[], messageId: string, userId: string, emoji: string | null): MessageReaction[] {
+  const rest = list.filter((r) => !(r.message_id === messageId && r.user_id === userId));
+  return emoji ? [...rest, { message_id: messageId, user_id: userId, emoji }] : rest;
+}
+
+function KeyboardIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2.5" y="6" width="19" height="12" rx="2.5" /><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8" />
+    </svg>
+  );
+}
+
+export function Chat({ conversationId, viewerId, lang, initial, initialUrls, initialReactions, gifs, members }: Props) {
   const t = dict(lang);
   const [messages, setMessages] = useState(initial);
   const [urls, setUrls] = useState<Record<string, string>>(initialUrls);
@@ -53,6 +74,11 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
   const [touch, setTouch] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [viewing, setViewing] = useState<DmAttachment | null>(null);
+  const [reactions, setReactions] = useState<MessageReaction[]>(initialReactions);
+  const [panel, setPanel] = useState<PanelTab | null>(null);
+  const [menuFor, setMenuFor] = useState<{ id: string; rect: DOMRect } | null>(null);
+  const [detailsFor, setDetailsFor] = useState<string | null>(null);
+  const press = useRef<{ timer: number; x: number; y: number; fired: boolean } | null>(null);
   const [, start] = useTransition();
   const log = useRef<HTMLDivElement>(null);
   const libraryRef = useRef<HTMLInputElement>(null);
@@ -85,6 +111,15 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
     if (error || !data) return;
     const rows = (data as Message[]).reverse();
     setMessages((m) => mergeMessages(m, rows));
+    // The reactions of those messages, as stored now (a removal may have been missed).
+    const ids = rows.filter((r) => !r.id.startsWith("tmp-")).map((r) => r.id);
+    if (ids.length) {
+      void supabaseBrowser().from("message_reactions").select("message_id, user_id, emoji").eq("conversation_id", conversationId).in("message_id", ids).then(({ data: rx, error: rxErr }: { data: MessageReaction[] | null; error: unknown }) => {
+        if (rxErr || !rx) return;
+        const seen = new Set(ids);
+        setReactions((cur) => [...cur.filter((r) => !seen.has(r.message_id)), ...rx]);
+      });
+    }
     const paths = rows.flatMap((r) => attachmentsOf(r.media).map((a) => a.path));
     if (paths.length) {
       const missing = Array.from(new Set(paths.filter((p) => !urlsRef.current[p])));
@@ -95,6 +130,11 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
   // Live delivery: new rows in this conversation arrive over Supabase Realtime.
   useEffect(() => {
     const supabase = supabaseBrowser();
+    const onReactionRow = (payload: { new: Partial<MessageReaction> }) => {
+      const r = payload.new;
+      if (!r?.message_id || !r.user_id || !r.emoji || r.user_id === viewerId) return;
+      setReactions((cur) => applyReaction(cur, r.message_id!, r.user_id!, r.emoji!));
+    };
     const channel = supabase
       .channel(`conv-${conversationId}`, { config: { broadcast: { self: false } } })
       // "Typing" and "recording a voice note" signals: ephemeral, never stored.
@@ -108,6 +148,14 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
           return next;
         });
       })
+      // Reactions: set, changed or removed by another member (removals only travel this way).
+      .on("broadcast", { event: "reaction" }, ({ payload }: { payload: { message_id?: string; user_id?: string; emoji?: string | null } }) => {
+        const { message_id, user_id } = payload ?? {};
+        if (!message_id || !user_id || user_id === viewerId) return;
+        setReactions((cur) => applyReaction(cur, message_id, user_id, typeof payload.emoji === "string" ? payload.emoji : null));
+      })
+      .on("postgres_changes", { event: "INSERT", schema: "politique", table: "message_reactions", filter: `conversation_id=eq.${conversationId}` }, onReactionRow)
+      .on("postgres_changes", { event: "UPDATE", schema: "politique", table: "message_reactions", filter: `conversation_id=eq.${conversationId}` }, onReactionRow)
       .on("postgres_changes", { event: "INSERT", schema: "politique", table: "messages", filter: `conversation_id=eq.${conversationId}` }, (payload: { new: Message }) => {
         const row = payload.new;
         setMessages((m) => (m.some((x) => x.id === row.id) ? m : mergeMessages(m, [row])));
@@ -190,6 +238,12 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
     const el = log.current;
     if (typingCount && el && el.scrollHeight - el.scrollTop - el.clientHeight < 160) el.scrollTop = el.scrollHeight;
   }, [typingCount]);
+
+  // Opening or closing the emoji panel resizes the list: stay at the newest message.
+  useEffect(() => {
+    const el = log.current;
+    if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 480) requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; });
+  }, [panel]);
 
   // A photo that finishes loading near the bottom keeps the newest message in view.
   const onMediaLoaded = useCallback(() => {
@@ -336,6 +390,95 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
     });
   }
 
+  /** The viewer's reaction: the same emoji again removes it, another one replaces it. */
+  async function react(messageId: string, emoji: string | null) {
+    if (messageId.startsWith("tmp-")) return;
+    const before = reactions;
+    const current = before.find((r) => r.message_id === messageId && r.user_id === viewerId)?.emoji ?? null;
+    const next = emoji && emoji !== current ? emoji : null;
+    setReactions((cur) => applyReaction(cur, messageId, viewerId, next));
+    if (next && typeof navigator.vibrate === "function") navigator.vibrate(8);
+    const { error: err } = await supabaseBrowser().rpc("set_message_reaction", { mid: messageId, reaction: next });
+    if (err) {
+      setReactions(before);
+      setError(t.messages.reactError);
+      return;
+    }
+    void channelRef.current?.send({ type: "broadcast", event: "reaction", payload: { message_id: messageId, user_id: viewerId, emoji: next } });
+  }
+
+  /** A sticker or a GIF goes at once, as its own message. */
+  function sendSpecial(item: DmMedia) {
+    setError(null);
+    signal("stop");
+    const tmp: Message = { id: `tmp-${Date.now()}`, conversation_id: conversationId, sender_id: viewerId, text: "", media: [item], created_at: new Date().toISOString(), deleted_at: null };
+    setMessages((m) => [...m, tmp]);
+    start(async () => {
+      const r = await sendMessage(conversationId, "", [item]).catch(() => ({ ok: false as const, error: "network" }));
+      if (!r.ok) {
+        setError(t.common.error);
+        setMessages((m) => m.filter((x) => x.id !== tmp.id));
+        return;
+      }
+      const id = r.data!.id;
+      setMessages((m) => (m.some((x) => x.id === id) ? m.filter((x) => x.id !== tmp.id) : m.map((x) => (x.id === tmp.id ? { ...x, id } : x))));
+    });
+  }
+
+  /** Put an emoji where the cursor was. On phones the keyboard stays closed while the panel is open. */
+  function insertEmoji(e: string) {
+    const el = areaRef.current;
+    const at = el ? [el.selectionStart ?? text.length, el.selectionEnd ?? text.length] : [text.length, text.length];
+    const value = (text.slice(0, at[0]) + e + text.slice(at[1])).slice(0, 4000);
+    setText(value);
+    signal("text");
+    requestAnimationFrame(() => {
+      if (!el) return;
+      const caret = at[0] + e.length;
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 148) + "px";
+      if (!touch) el.focus();
+      el.setSelectionRange(caret, caret);
+    });
+  }
+
+  // Long press on a phone: the reactions open where the finger is, the phone's own menu does not.
+  const pressStart = (id: string) => (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType === "mouse" || id.startsWith("tmp-")) return;
+    const target = e.currentTarget;
+    const timer = window.setTimeout(() => {
+      if (!press.current) return;
+      press.current.fired = true;
+      if (typeof navigator.vibrate === "function") navigator.vibrate(10);
+      (document.activeElement as HTMLElement | null)?.blur?.();
+      setPanel(null);
+      setMenuFor({ id, rect: target.getBoundingClientRect() });
+    }, LONG_PRESS);
+    press.current = { timer, x: e.clientX, y: e.clientY, fired: false };
+  };
+  const pressMove = (e: React.PointerEvent) => {
+    const p = press.current;
+    if (p && !p.fired && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 10) {
+      window.clearTimeout(p.timer);
+      press.current = null;
+    }
+  };
+  const pressEnd = () => {
+    const p = press.current;
+    if (p && !p.fired) {
+      window.clearTimeout(p.timer);
+      press.current = null;
+    }
+  };
+  // The tap that ends a long press must not also open a photo.
+  const pressClick = (e: React.MouseEvent) => {
+    if (press.current?.fired) {
+      e.preventDefault();
+      e.stopPropagation();
+      press.current = null;
+    }
+  };
+
   const fmtDay = (iso: string) => new Date(iso).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long" });
   const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString(lang === "fr" ? "fr-FR" : "en-GB", { hour: "2-digit", minute: "2-digit" });
   // Messages from the same person within 5 minutes form one group: tight spacing,
@@ -354,6 +497,10 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
             const first = !sameGroup(prev, m);
             const last = !sameGroup(m, next);
             const atts = attachmentsOf(m.media);
+            const sticker = stickerOf(m.media);
+            const gif = gifOf(m.media);
+            const jumbo = !atts.length && isJumboEmoji(m.text);
+            const rx = reactions.filter((r) => r.message_id === m.id);
             const pending = m.id.startsWith("tmp-");
             // Corner on the sender's side: round at the top of a group, flat in the middle, tail at the end.
             const corner = mine
@@ -364,12 +511,42 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
                 {showDay && (
                   <span className="my-4 self-center rounded-full bg-paper px-3 py-1 text-[12px] font-semibold text-muted">{fmtDay(m.created_at)}</span>
                 )}
-                <div className={`flex max-w-[78%] flex-col gap-0.5 ${mine ? "items-end self-end" : "items-start self-start"} ${pending ? "opacity-60" : ""}`}>
+                <div className={`group/msg relative flex max-w-[78%] flex-col gap-0.5 ${mine ? "items-end self-end" : "items-start self-start"} ${pending ? "opacity-60" : ""} ${rx.length && !last ? "mb-1.5" : ""}`}>
                   {isGroup && !mine && first && byId.get(m.sender_id) && <span className="mb-0.5 ml-3 inline-flex items-center gap-1 text-[12px] font-medium text-muted">{byId.get(m.sender_id)!.display_name}<NameBadge p={byId.get(m.sender_id)!} size={12} lang={lang} /></span>}
-                  {atts.length > 0 && <MessageAttachments items={atts} urls={urls} mine={mine} lang={lang} onOpen={setViewing} onLoaded={onMediaLoaded} />}
-                  {m.text && (
-                    <p className={`whitespace-pre-wrap break-words rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}>{m.text}</p>
-                  )}
+                  <div
+                    className={`relative flex flex-col gap-0.5 ${mine ? "items-end" : "items-start"} ${touch ? "no-callout" : ""} ${menuFor?.id === m.id ? "z-[81] scale-[1.02] transition-transform" : ""}`}
+                    onPointerDown={pressStart(m.id)}
+                    onPointerMove={pressMove}
+                    onPointerUp={pressEnd}
+                    onPointerCancel={pressEnd}
+                    onClickCapture={pressClick}
+                    onContextMenu={(e) => { if (touch) e.preventDefault(); }}
+                  >
+                    {sticker && <StickerView id={sticker.id} size={136} />}
+                    {gif && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={gif.url} alt={gif.title || t.messages.gif} loading="lazy" draggable={false} onLoad={onMediaLoaded} className={`max-w-[240px] rounded-[20px] bg-paper object-cover ${corner}`} style={{ width: Math.min(240, gif.width ?? 200), aspectRatio: gif.width && gif.height ? `${gif.width} / ${gif.height}` : undefined }} />
+                    )}
+                    {atts.length > 0 && <MessageAttachments items={atts} urls={urls} mine={mine} lang={lang} onOpen={setViewing} onLoaded={onMediaLoaded} />}
+                    {m.text && (jumbo ? (
+                      <p className="px-1 text-[46px] leading-[1.15]">{m.text.trim()}</p>
+                    ) : (
+                      <p className={`whitespace-pre-wrap break-words rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}>{m.text}</p>
+                    ))}
+                    {/* On a computer: a smiley beside the message on hover opens the reactions. */}
+                    {!touch && !pending && (
+                      <button
+                        type="button"
+                        aria-label={t.messages.react}
+                        title={t.messages.react}
+                        onClick={(e) => setMenuFor({ id: m.id, rect: (e.currentTarget.parentElement as HTMLElement).getBoundingClientRect() })}
+                        className={`absolute top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-bg text-muted opacity-0 shadow-sm ring-1 ring-line/70 transition hover:text-ink focus:opacity-100 group-hover/msg:opacity-100 ${mine ? "right-full mr-2" : "left-full ml-2"}`}
+                      >
+                        <I.smile className="h-[18px] w-[18px]" />
+                      </button>
+                    )}
+                  </div>
+                  {rx.length > 0 && <ReactionChips items={rx} viewerId={viewerId} mine={mine} lang={lang} onOpen={() => setDetailsFor(m.id)} />}
                   {last && (
                     <span className={`mt-0.5 px-1 text-[11px] text-muted ${mine ? "text-right" : ""}`}>
                       {pending ? t.messages.sending : fmtTime(m.created_at)}
@@ -437,6 +614,10 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
           </div>
         )}
 
+        {panel && !recording && (
+          <ComposerPanel lang={lang} tab={panel} setTab={setPanel} gifs={gifs} onEmoji={insertEmoji} onSticker={(id) => sendSpecial({ type: "sticker", id })} onGif={(g: DmGif) => { sendSpecial(g); setPanel(null); }} />
+        )}
+
         <input ref={libraryRef} type="file" accept="image/*" multiple hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} />
         <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} />
         <input ref={fileRef} type="file" multiple hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} />
@@ -458,7 +639,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
                 aria-label={menu ? t.messages.attachClose : t.messages.attach}
                 aria-expanded={menu}
                 disabled={drafts.length >= DM_MAX_FILES}
-                onClick={() => setMenu((x) => !x)}
+                onClick={() => { setPanel(null); setMenu((x) => !x); }}
                 className={`mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full transition ${menu ? "bg-green text-white" : "text-green-deep hover:bg-green-soft"} disabled:opacity-40`}
               >
                 <I.plus className={`h-[22px] w-[22px] transition-transform duration-200 ${menu ? "rotate-45" : ""}`} />
@@ -478,7 +659,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
                   if (e.target.value.trim()) signal("text");
                   else signal("stop");
                 }}
-                onFocus={() => setMenu(false)}
+                onFocus={() => { setMenu(false); if (touch) setPanel(null); }}
                 onBlur={() => !text.trim() && signal("stop")}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey && !window.matchMedia("(pointer: coarse)").matches) {
@@ -489,6 +670,25 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
                 placeholder={t.messages.placeholder}
                 className="max-h-[148px] min-h-[44px] min-w-0 flex-1 resize-none bg-transparent px-2 py-[11px] text-[16px] leading-[22px] text-ink placeholder:text-muted focus:outline-none"
               />
+              <button
+                type="button"
+                aria-label={panel ? t.messages.emojiClose : t.messages.emojiOpen}
+                aria-expanded={Boolean(panel)}
+                onClick={() => {
+                  setMenu(false);
+                  if (panel) {
+                    setPanel(null);
+                    if (touch) areaRef.current?.focus();
+                  } else {
+                    // On a phone the panel takes the keyboard's place, like WhatsApp.
+                    if (touch) areaRef.current?.blur();
+                    setPanel("emoji");
+                  }
+                }}
+                className={`mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full transition active:scale-90 ${panel ? "bg-green-soft text-green-deep" : "text-muted hover:bg-green-soft hover:text-green-deep"}`}
+              >
+                {panel && touch ? <KeyboardIcon /> : <I.smile className="h-[22px] w-[22px]" />}
+              </button>
               {canVoice && !text.trim() && !drafts.length ? (
                 <button type="button" aria-label={t.messages.record} onClick={startVoice} disabled={sendingVoice} className="mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full text-green-deep transition hover:bg-green-soft active:scale-90">
                   {sendingVoice ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-green/30 border-t-green" /> : <I.mic className="h-[22px] w-[22px]" />}
@@ -503,6 +703,27 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, mem
         </form>
       </div>
 
+      {menuFor && (
+        <ReactionMenu
+          anchor={menuFor.rect}
+          mine={messages.find((x) => x.id === menuFor.id)?.sender_id === viewerId}
+          current={reactions.find((r) => r.message_id === menuFor.id && r.user_id === viewerId)?.emoji ?? null}
+          text={messages.find((x) => x.id === menuFor.id)?.text ?? ""}
+          lang={lang}
+          onPick={(e) => void react(menuFor.id, e)}
+          onClose={() => setMenuFor(null)}
+        />
+      )}
+      {detailsFor && (
+        <ReactionDetails
+          items={reactions.filter((r) => r.message_id === detailsFor)}
+          viewerId={viewerId}
+          people={byId}
+          lang={lang}
+          onRemove={() => void react(detailsFor, null)}
+          onClose={() => setDetailsFor(null)}
+        />
+      )}
       {viewing && urls[viewing.path] && <Lightbox a={viewing} url={urls[viewing.path]} lang={lang} onClose={() => setViewing(null)} />}
     </>
   );
