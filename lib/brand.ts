@@ -38,7 +38,7 @@ export function markSvg(mono?: string) {
 }
 
 /** A sparser mark that stays readable at 16 and 32 pixels (browser tabs, bookmarks). */
-function smallMarkSvg(mono?: string) {
+export function smallMarkSvg(mono?: string) {
   return `${seats([[205, 3], [355, 5]], 66, 512, 700, mono)}<rect x="402" y="626" width="220" height="140" rx="40" fill="${mono ?? brand.white}"/>`;
 }
 
