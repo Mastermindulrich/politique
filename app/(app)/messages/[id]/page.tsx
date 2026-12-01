@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Avatar } from "@/app/components/ui/avatar";
 import { GroupAvatar } from "@/app/components/ui/group-avatar";
 import { NameBadge } from "@/app/components/ui/badge";
-import { fetchConversation, signAttachments } from "@/lib/data/messages";
+import { fetchConversation, fetchReactions, signAttachments } from "@/lib/data/messages";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import { CallButtons } from "@/app/components/call/call-buttons";
 import { social } from "@/lib/i18n-social";
@@ -22,7 +22,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
   const supabase = await createClient();
   const data = await fetchConversation(supabase, id, viewer.id);
   if (!data) notFound();
-  const urls = await signAttachments(supabase, data.messages);
+  const [urls, reactions] = await Promise.all([signAttachments(supabase, data.messages), fetchReactions(supabase, id, data.messages)]);
   await supabase.from("conversation_members").update({ last_read_at: new Date().toISOString() }).eq("conversation_id", id).eq("user_id", viewer.id);
   const others = data.conversation.members.filter((m) => m.user_id !== viewer.id);
   const other = others[0]?.profile;
@@ -59,7 +59,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
         )}
         {!group && others.length === 1 && other && <CallButtons conversationId={id} peer={{ id: other.id, display_name: other.display_name, handle: other.handle, avatar_url: other.avatar_url }} lang={viewer.lang} />}
       </div>
-      <Chat conversationId={id} viewerId={viewer.id} lang={viewer.lang} initial={data.messages} initialUrls={urls} members={data.conversation.members.map((m) => m.profile)} />
+      <Chat conversationId={id} viewerId={viewer.id} lang={viewer.lang} initial={data.messages} initialUrls={urls} initialReactions={reactions} gifs={Boolean(process.env.GIPHY_API_KEY)} members={data.conversation.members.map((m) => m.profile)} />
     </ChatViewport>
   );
 }

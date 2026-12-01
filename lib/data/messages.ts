@@ -1,5 +1,5 @@
 import type { Db as SupabaseClient } from "@/lib/supabase/schema";
-import type { Conversation, Message } from "@/lib/types";
+import type { Conversation, Message, MessageReaction } from "@/lib/types";
 import { DM_BUCKET, DM_URL_TTL, attachmentsOf } from "@/lib/dm-media";
 import { fetchAuthors } from "./people";
 
@@ -57,4 +57,12 @@ export async function signAttachments(supabase: SupabaseClient, messages: Messag
     if (row.path && row.signedUrl && !row.error) out[row.path] = row.signedUrl;
   }
   return out;
+}
+
+/** Reactions to these messages (RLS: members only). Empty if anything goes wrong: never blocks the chat. */
+export async function fetchReactions(supabase: SupabaseClient, conversationId: string, messages: Message[]): Promise<MessageReaction[]> {
+  const ids = messages.map((m) => m.id);
+  if (!ids.length) return [];
+  const { data, error } = await supabase.from("message_reactions").select("message_id, user_id, emoji").eq("conversation_id", conversationId).in("message_id", ids);
+  return error ? [] : ((data ?? []) as MessageReaction[]);
 }

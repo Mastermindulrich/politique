@@ -20,6 +20,7 @@ export const I = {
   shield: (p: P) => base(p, <><path d="M12 2.5 20 6v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z" /><path d="m9 12 2 2 4-4" /></>),
   reply: (p: P) => base(p, <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z" />),
   repost: (p: P) => base(p, <><path d="M17 2.5 21 6.5l-4 4" /><path d="M3 11V8.5a2 2 0 0 1 2-2h16" /><path d="M7 21.5l-4-4 4-4" /><path d="M21 13v2.5a2 2 0 0 1-2 2H3" /></>),
+  smile: (p: P) => base(p, <><circle cx="12" cy="12" r="9" /><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0" /><path d="M9 9.5h.01M15 9.5h.01" strokeWidth={2.6} /></>),
   heart: (p: P) => base(p, <path d="M12 20.5s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 3.1c0 5.8-8 10.4-8 10.4z" />, true),
   share: (p: P) => base(p, <><path d="M12 3v13" /><path d="m7 8 5-5 5 5" /><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" /></>),
   more: (p: P) => base(p, <><circle cx="5" cy="12" r="1.6" fill="currentColor" /><circle cx="12" cy="12" r="1.6" fill="currentColor" /><circle cx="19" cy="12" r="1.6" fill="currentColor" /></>),

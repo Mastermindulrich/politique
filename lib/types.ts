@@ -237,12 +237,22 @@ export type DmAttachment = {
   peaks?: number[];
 };
 
+/** A sticker shipped with the site: "noto/1f602" (animated emoji) or "politique/akwaba". */
+export type DmSticker = { type: "sticker"; id: string };
+/** A GIF from GIPHY, shown from GIPHY's servers. */
+export type DmGif = { type: "gif"; id: string; url: string; width?: number; height?: number; title?: string };
+/** Anything a message can carry: photos and files, or one sticker, or one GIF. */
+export type DmMedia = DmAttachment | DmSticker | DmGif;
+
+/** One member's reaction to a message (one per member and message). */
+export type MessageReaction = { message_id: string; user_id: string; emoji: string };
+
 export type Message = {
   id: string;
   conversation_id: string;
   sender_id: string;
   text: string;
-  media: DmAttachment[];
+  media: DmMedia[];
   created_at: string;
   deleted_at: string | null;
 };
