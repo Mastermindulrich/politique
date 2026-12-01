@@ -24,7 +24,7 @@ export type PolitiqueSticker = {
   /** What it means, for screen readers and English readers. */
   en: string;
   look: "orange" | "green" | "light" | "dark";
-  icon: "check" | "heart" | "star" | "ballot" | "mark" | "hand" | "sun" | "moon" | "bolt";
+  icon: "check" | "heart" | "star" | "ballot" | "mark" | "hand" | "sun" | "moon" | "bolt" | "phone" | "gift" | "flame" | "chat" | "car" | "plate" | "megaphone" | "question" | "tree";
 };
 
 /** POLITIQUE's own stickers: everyday Ivorian expressions and civic ones, in the brand colours. */
@@ -45,6 +45,31 @@ export const POLITIQUE_STICKERS: PolitiqueSticker[] = [
   { name: "respect", fr: "Respect", en: "Respect", look: "orange", icon: "mark" },
   { name: "felicitations", fr: "Félicitations !", en: "Congratulations!", look: "light", icon: "star" },
   { name: "bonne-nuit", fr: "Bonne nuit", en: "Good night", look: "dark", icon: "moon" },
+  // Second batch (Ulrich, 2026-12-01)
+  { name: "ahi", fr: "Ahi !", en: "Wow!", look: "orange", icon: "bolt" },
+  { name: "on-dit-quoi", fr: "On dit quoi ?", en: "What's up?", look: "green", icon: "chat" },
+  { name: "doucement", fr: "Doucement !", en: "Easy now!", look: "light", icon: "hand" },
+  { name: "tranquille", fr: "Tranquille", en: "All good", look: "dark", icon: "sun" },
+  { name: "cest-chaud", fr: "C'est chaud !", en: "That's intense!", look: "orange", icon: "flame" },
+  { name: "ca-cest-fort", fr: "Ça c'est fort !", en: "That's impressive!", look: "green", icon: "star" },
+  { name: "gbe-est-mieux-que-drap", fr: "Gbê est mieux que drap", en: "Truth beats lies", look: "dark", icon: "check" },
+  { name: "je-suis-dedans", fr: "Je suis dedans", en: "Count me in", look: "light", icon: "hand" },
+  { name: "faut-pas-facher", fr: "Faut pas fâcher", en: "Don't be upset", look: "orange", icon: "heart" },
+  { name: "pardon", fr: "Pardon", en: "Sorry", look: "light", icon: "heart" },
+  { name: "dieu-merci", fr: "Dieu merci", en: "Thank God", look: "green", icon: "sun" },
+  { name: "je-suis-en-route", fr: "Je suis en route", en: "On my way", look: "dark", icon: "car" },
+  { name: "bien-recu", fr: "Bien reçu", en: "Got it", look: "light", icon: "check" },
+  { name: "a-demain", fr: "À demain", en: "See you tomorrow", look: "green", icon: "moon" },
+  { name: "bon-appetit", fr: "Bon appétit", en: "Enjoy your meal", look: "orange", icon: "plate" },
+  { name: "je-tappelle", fr: "Je t'appelle", en: "I'll call you", look: "dark", icon: "phone" },
+  { name: "joyeux-noel", fr: "Joyeux Noël", en: "Merry Christmas", look: "green", icon: "tree" },
+  { name: "bonne-annee", fr: "Bonne année !", en: "Happy New Year!", look: "dark", icon: "star" },
+  { name: "bonne-fete", fr: "Bonne fête !", en: "Happy celebration!", look: "orange", icon: "gift" },
+  { name: "le-peuple-a-parle", fr: "Le peuple a parlé", en: "The people have spoken", look: "orange", icon: "megaphone" },
+  { name: "mon-elu-on-attend", fr: "Mon élu, on attend", en: "Dear official, we're waiting", look: "light", icon: "mark" },
+  { name: "inscris-toi-pour-voter", fr: "Inscris-toi pour voter", en: "Register to vote", look: "green", icon: "ballot" },
+  { name: "promesse-tenue", fr: "Promesse tenue ?", en: "Promise kept?", look: "dark", icon: "question" },
+  { name: "debat-ouvert", fr: "Débat ouvert", en: "Open debate", look: "light", icon: "megaphone" },
 ];
 
 export type StickerPack = { key: "noto" | "politique"; items: { id: string; label: string; emoji?: string }[] };
