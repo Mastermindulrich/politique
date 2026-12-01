@@ -99,7 +99,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
           <div className="mt-3">
             <h2 className="flex items-center gap-1.5 font-display text-[22px] font-bold leading-tight">
               {profile.display_name}
-              <NameBadge p={profile} size={22} lang={lang} verifiedTitle={t.profile.verified} ownerBadge />
+              <NameBadge p={profile} size={22} lang={lang} verifiedTitle={t.profile.verified} profileHeader />
             </h2>
             <div className="flex flex-wrap items-center gap-2 text-[15px] text-muted">
               <span>@{profile.handle}</span>

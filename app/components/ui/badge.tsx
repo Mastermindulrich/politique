@@ -23,18 +23,38 @@ export function TypeChip({ type, label }: { type: AccountType; label: string }) 
   return <span className={`chip ${cls}`}>{label}</span>;
 }
 
-export const OWNER_LABEL = { fr: "Badge POLITIQUE", en: "POLITIQUE badge" } as const;
+export const OWNER_LABEL = { fr: "Fondateur de POLITIQUE", en: "Founder of POLITIQUE" } as const;
 type BadgeLang = keyof typeof OWNER_LABEL;
 
+function Crown({ color = "#F5B800" }: { color?: string }) {
+  return <path fill={color} d="M6.2 15.6 5 8.6l3.6 2.8L12 6l3.4 5.4L19 8.6l-1.2 7z M6.6 16.9h10.8v1.6H6.6z" />;
+}
+
 /**
- * The owner's badge: the POLITIQUE Hémicycle mark (the sparse version that stays readable at
- * 16 px, from lib/brand.ts) on an ink seal. Only one account can ever show it: it reads
- * profiles.is_owner, which the database lets no one set or change (see migration 0005_owner_badge.sql).
+ * The founder's badge: a gold crown on an ink seal with a gold ring. Only one account can
+ * ever show it: it reads profiles.is_owner, which the database lets no one set or change
+ * (see migration 0005_owner_badge.sql).
  */
 export function OwnerBadge({ size = 18, lang = "fr" }: { size?: number; lang?: BadgeLang }) {
   return (
     <svg role="img" aria-label={OWNER_LABEL[lang]} viewBox="0 0 24 24" width={size} height={size} className="inline-block flex-none align-text-bottom">
       <title>{OWNER_LABEL[lang]}</title>
+      <circle cx="12" cy="12" r="10.6" fill="#16181C" stroke="#F5B800" strokeWidth="1.8" />
+      <Crown />
+    </svg>
+  );
+}
+
+export const LOGO_BADGE_LABEL = { fr: "Badge POLITIQUE", en: "POLITIQUE badge" } as const;
+
+/**
+ * The POLITIQUE logo badge (the Hémicycle mark from lib/brand.ts on an ink seal). Shown only
+ * in the owner's own profile header; next to his name elsewhere he keeps the founder crown.
+ */
+export function LogoBadge({ size = 18, lang = "fr" }: { size?: number; lang?: BadgeLang }) {
+  return (
+    <svg role="img" aria-label={LOGO_BADGE_LABEL[lang]} viewBox="0 0 24 24" width={size} height={size} className="inline-block flex-none align-text-bottom">
+      <title>{LOGO_BADGE_LABEL[lang]}</title>
       <circle cx="12" cy="12" r="11.2" fill={brand.ink} stroke="#3A3F47" strokeWidth="0.8" />
       <g transform="translate(12 12.2) scale(.0205) translate(-512 -522)" dangerouslySetInnerHTML={{ __html: smallMarkSvg() }} />
     </svg>
@@ -44,12 +64,13 @@ export function OwnerBadge({ size = 18, lang = "fr" }: { size?: number; lang?: B
 type Badged = { verified?: boolean | null; is_owner?: boolean | null; account_type: AccountType };
 
 /**
- * The badge shown after a name: the verified tick when verified. The owner's POLITIQUE badge
- * shows only in his own profile header (pass `ownerBadge`), not next to his name elsewhere.
+ * The badge shown after a name. The founder gets the crown instead of the verified tick,
+ * except in his own profile header (`profileHeader`), where he gets the POLITIQUE logo badge.
+ * Everyone else gets the verified tick when verified.
  */
-export function NameBadge({ p, size = 18, lang = "fr", verifiedTitle, ownerBadge = false }: { p: Badged; size?: number; lang?: BadgeLang | string; verifiedTitle?: string; ownerBadge?: boolean }) {
+export function NameBadge({ p, size = 18, lang = "fr", verifiedTitle, profileHeader = false }: { p: Badged; size?: number; lang?: BadgeLang | string; verifiedTitle?: string; profileHeader?: boolean }) {
   const l: BadgeLang = lang === "en" ? "en" : "fr";
-  if (p.is_owner && ownerBadge) return <OwnerBadge size={size} lang={l} />;
+  if (p.is_owner) return profileHeader ? <LogoBadge size={size} lang={l} /> : <OwnerBadge size={size} lang={l} />;
   if (p.verified) return <VerifiedBadge type={p.account_type} size={size} title={verifiedTitle ?? (l === "en" ? "Verified account" : "Compte vérifié")} />;
   return null;
 }
