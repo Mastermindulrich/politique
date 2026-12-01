@@ -42,6 +42,7 @@ export function CodeStep({ email, lang, onDone, onResend, onBack, signup }: { em
           onChange={(e) => setCode(e.target.value.replace(/[^\d ]/g, ""))}
         />
       </label>
+      <p className="text-[13px] text-muted">{t.auth.spamHint}</p>
       {error && <p role="alert" className="text-[14px] font-medium text-orange">{error}</p>}
       <button type="submit" className="btn-primary" disabled={pending || code.replace(/\s/g, "").length < 6}>{pending && <Spinner />}<span>{t.auth.verify}</span></button>
       <div className="flex items-center justify-between text-[14px]">
