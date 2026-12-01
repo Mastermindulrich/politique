@@ -33,7 +33,7 @@ create policy message_reactions_read on message_reactions for select to authenti
 
 -- Read only for members; every change goes through the function below.
 revoke all on message_reactions from anon;
-revoke insert, update, delete on message_reactions from authenticated;
+revoke all on message_reactions from authenticated;
 grant select on message_reactions to authenticated;
 grant all on message_reactions to service_role;
 
