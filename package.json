@@ -24,6 +24,7 @@
     "@supabase/supabase-js": "^2.119.0",
     "lottie-web": "^5.13.0",
     "next": "^15.5.28",
+    "postal-mime": "^2.7.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "resend": "^6.38.1",

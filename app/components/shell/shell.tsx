@@ -2,6 +2,7 @@ import { unstable_cache } from "next/cache";
 import Link from "next/link";
 import { Suspense } from "react";
 import { t as dict } from "@/lib/i18n";
+import { site } from "@/lib/content";
 import { createClient, createPublicClient, supabaseConfigured } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
 import { communeById } from "@/lib/ci-geo";
@@ -105,7 +106,7 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
           </Suspense>
           <LangSwitch lang={lang} className="self-start" />
           <p className="px-1 text-[12px] leading-relaxed text-muted">
-            © {new Date().getFullYear()} POLITIQUE · <Link href="/regles" className="hover:underline">{lang === "fr" ? "Règles" : "Rules"}</Link> · <Link href="/confidentialite" className="hover:underline">{lang === "fr" ? "Confidentialité" : "Privacy"}</Link>
+            © {new Date().getFullYear()} POLITIQUE · <Link href="/regles" className="hover:underline">{lang === "fr" ? "Règles" : "Rules"}</Link> · <Link href="/confidentialite" className="hover:underline">{lang === "fr" ? "Confidentialité" : "Privacy"}</Link> · <a href={`mailto:${site.contact}`} className="hover:underline">Contact</a>
           </p>
         </aside>
       )}

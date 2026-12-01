@@ -342,7 +342,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 }
 
 async function seedCivic(db) {
-  const r = await db.query(`insert into auth.users (email, raw_user_meta_data) values ('redaction@prototypex.org', '{"app":"politique"}') returning id`);
+  const r = await db.query(`insert into auth.users (email, raw_user_meta_data) values ('redaction@politique-ci.com', '{"app":"politique"}') returning id`);
   const id = r.rows[0].id;
   // The production script also creates the auth user; here only its POLITIQUE half applies.
   const sql = readFileSync(new URL("supabase/seed/editorial_account.sql", root), "utf8");

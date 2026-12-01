@@ -219,6 +219,7 @@ export default function Landing({ lang }: { lang: Lang }) {
             <Link href="/elus" className="hover:text-ink">{t.footer.directory}</Link>
             <Link href="/regles" className="hover:text-ink">{t.footer.rules}</Link>
             <Link href="/confidentialite" className="hover:text-ink">{t.footer.privacy}</Link>
+            <a href={`mailto:${site.contact}`} className="hover:text-ink">{t.footer.contact}</a>
           </nav>
           <LangSwitch lang={lang} hrefs={{ fr: "/", en: "/en" }} className="self-start" />
         </div>

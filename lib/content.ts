@@ -3,9 +3,10 @@ export type Lang = "fr" | "en";
 export const site = {
   name: "POLITIQUE",
   origin: process.env.SITE_URL || "https://www.politique-ci.com",
-  /** Public contact address for privacy and moderation requests. Falls back to the parent site. */
-  contact: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  /** Public contact address shown to members (help, privacy and moderation requests). */
+  contact: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@politique-ci.com",
 };
+
 
 type Feature = { title: string; body: string; icon: IconName };
 export type IconName =
@@ -35,7 +36,7 @@ export type Content = {
   how: { title: string; body: string; steps: { title: string; body: string }[] };
   faq: { title: string; items: { q: string; a: string }[] };
   cta: { title: string; body: string; button: string; login: string };
-  footer: { rights: string; rules: string; privacy: string; directory: string };
+  footer: { rights: string; rules: string; privacy: string; directory: string; contact: string };
 };
 
 const fr: Content = {
@@ -166,7 +167,7 @@ const fr: Content = {
     button: "Créer mon compte",
     login: "J'ai déjà un compte",
   },
-  footer: { rights: "Tous droits réservés.", rules: "Règles de la communauté", privacy: "Confidentialité", directory: "Annuaire des élus" },
+  footer: { rights: "Tous droits réservés.", rules: "Règles de la communauté", privacy: "Confidentialité", directory: "Annuaire des élus", contact: "Nous contacter" },
 };
 
 const en: Content = {
@@ -297,7 +298,7 @@ const en: Content = {
     button: "Create my account",
     login: "I already have an account",
   },
-  footer: { rights: "All rights reserved.", rules: "Community rules", privacy: "Privacy", directory: "Officials directory" },
+  footer: { rights: "All rights reserved.", rules: "Community rules", privacy: "Privacy", directory: "Officials directory", contact: "Contact us" },
 };
 
 export const content: Record<Lang, Content> = { fr, en };

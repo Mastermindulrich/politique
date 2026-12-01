@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { signOut } from "@/lib/actions";
 import { t as dict } from "@/lib/i18n";
+import { site } from "@/lib/content";
 import { useUnread } from "@/lib/unread-store";
 import { Composer } from "../composer";
 import { LangSwitch } from "../lang-switch";
@@ -245,6 +246,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
               <span className="flex gap-4 text-[13px] text-muted">
                 <Link href="/regles" className="hover:underline">{lang === "fr" ? "Règles" : "Rules"}</Link>
                 <Link href="/confidentialite" className="hover:underline">{lang === "fr" ? "Confidentialité" : "Privacy"}</Link>
+                <a href={`mailto:${site.contact}`} className="hover:underline">Contact</a>
               </span>
               <form action={signOut} data-signout>
                 <button type="submit" className="tap flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-semibold text-muted hover:bg-paper active:bg-line/60">
