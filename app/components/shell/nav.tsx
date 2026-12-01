@@ -30,12 +30,13 @@ function items(lang: Lang, handle: string | null, unread: Unread, isModerator: b
   const pub: Item[] = [
     { href: signedIn ? "/accueil" : "/explorer", label: signedIn ? t.home : t.explore, icon: signedIn ? "home" : "search" },
   ];
-  if (!signedIn) return [...pub, { href: "/decouvertes", label: lang === "fr" ? "Découvertes" : "Discoveries", icon: "pin" }, { href: "/elus", label: t.officials, icon: "landmark" }, { href: "/bibliotheque", label: lang === "fr" ? "Bibliothèque" : "Library", icon: "book" }];
+  if (!signedIn) return [...pub, { href: "/decouvertes", label: lang === "fr" ? "Découvertes" : "Discoveries", icon: "pin" }, { href: "/elus", label: t.officials, icon: "landmark" }, { href: "/demarches", label: lang === "fr" ? "Démarches" : "Procedures", icon: "clipboard" }, { href: "/bibliotheque", label: lang === "fr" ? "Bibliothèque" : "Library", icon: "book" }];
   return [
     ...pub,
     { href: "/explorer", label: t.explore, icon: "search", match: ["/explorer", "/t/"] },
     { href: "/decouvertes", label: lang === "fr" ? "Découvertes" : "Discoveries", icon: "pin" },
     { href: "/mes-elus", label: t.myOfficials, icon: "landmark", match: ["/mes-elus", "/elus", "/interpellations", "/barometre", "/idees"] },
+    { href: "/demarches", label: lang === "fr" ? "Démarches" : "Procedures", icon: "clipboard" },
     { href: "/bibliotheque", label: lang === "fr" ? "Bibliothèque" : "Library", icon: "book" },
     { href: "/notifications", label: t.notifications, icon: "bell", badge: unread.notifications },
     { href: "/messages", label: t.messages, icon: "mail", badge: unread.messages },
@@ -161,6 +162,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
         { href: "/explorer", label: t.explore, icon: "search" },
         { href: "/decouvertes", label: lang === "fr" ? "Découvertes" : "Discoveries", icon: "pin" },
         { href: "/elus", label: t.officials, icon: "landmark" },
+        { href: "/demarches", label: lang === "fr" ? "Démarches" : "Procedures", icon: "clipboard" },
         { href: "/bibliotheque", label: lang === "fr" ? "Bibliothèque" : "Library", icon: "book" },
         { href: "/connexion", label: t.login, icon: "user" },
       ];
@@ -170,6 +172,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
     ? [
         // Same order as the desktop sidebar.
         { href: "/decouvertes", label: lang === "fr" ? "Découvertes" : "Discoveries", icon: "pin" },
+        { href: "/demarches", label: lang === "fr" ? "Démarches" : "Procedures", icon: "clipboard" },
         { href: "/bibliotheque", label: lang === "fr" ? "Bibliothèque" : "Library", icon: "book" },
         { href: "/signets", label: t.bookmarks, icon: "bookmark" },
         { href: `/u/${handle}`, label: t.profile, icon: "user" },

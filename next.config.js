@@ -14,6 +14,13 @@ module.exports = {
   },
   // Share images read their fonts from disk; make sure the files ship with those functions.
   outputFileTracingIncludes: { "/**/*": ["./lib/og/fonts/*.ttf"] },
+  // The procedures left the library for their own section (/demarches): old links still work.
+  async redirects() {
+    return [
+      { source: "/bibliotheque/demarches", destination: "/demarches", permanent: true },
+      { source: "/bibliotheque/demarches/:id", destination: "/demarches/:id", permanent: true },
+    ];
+  },
   // The service worker must always be fresh so fixes to notifications reach every device.
   async headers() {
     // Stickers and the emoji list change only with a release: phones keep them a day.
