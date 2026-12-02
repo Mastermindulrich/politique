@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { verifyCode } from "@/lib/auth-actions";
 import { t as dict } from "@/lib/i18n";
+import { formatPhone } from "@/lib/phone";
 import { Spinner } from "@/app/components/ui/spinner";
 
 /** Second half of both log-in and sign-up: type the code received by email. */
@@ -12,6 +13,7 @@ export function CodeStep({ email, lang, onDone, onResend, onBack, signup }: { em
   const [error, setError] = useState<string | null>(null);
   const [resent, setResent] = useState(false);
   const [pending, start] = useTransition();
+  const byPhone = !email.includes("@");
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,10 +28,10 @@ export function CodeStep({ email, lang, onDone, onResend, onBack, signup }: { em
   return (
     <form onSubmit={submit} className="flex flex-col gap-4">
       <p className="text-[15px] text-muted">
-        {t.auth.codeSent} <b className="break-all text-ink">{email}</b>.
+        {t.auth.codeSent} <b className="break-all text-ink">{byPhone ? formatPhone(email) : email}</b>{byPhone ? (lang === "fr" ? " par WhatsApp ou SMS" : " by WhatsApp or SMS") : ""}.
       </p>
       <label>
-        <span className="label">{t.auth.code}</span>
+        <span className="label">{byPhone ? (lang === "fr" ? "Code reçu" : "Code received") : t.auth.code}</span>
         <input
           className="input text-center font-display text-[22px] tracking-[0.3em]"
           inputMode="numeric"
@@ -42,7 +44,7 @@ export function CodeStep({ email, lang, onDone, onResend, onBack, signup }: { em
           onChange={(e) => setCode(e.target.value.replace(/[^\d ]/g, ""))}
         />
       </label>
-      <p className="text-[13px] text-muted">{t.auth.spamHint}</p>
+      {!byPhone && <p className="text-[13px] text-muted">{t.auth.spamHint}</p>}
       {error && <p role="alert" className="text-[14px] font-medium text-orange">{error}</p>}
       <button type="submit" className="btn-primary" disabled={pending || code.replace(/\s/g, "").length < 6}>{pending && <Spinner />}<span>{t.auth.verify}</span></button>
       <div className="flex items-center justify-between text-[14px]">
