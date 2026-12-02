@@ -11,17 +11,6 @@
  },
  "people": [
   {
-   "qid": "Q111843867",
-   "name": "Youssouf Bath",
-   "description": "peintre ivoirien",
-   "occupations": "artiste peintre",
-   "born": "1949-01-01",
-   "died": "",
-   "fr": "https://fr.wikipedia.org/wiki/Youssouf_Bath",
-   "en": "",
-   "sitelinks": 1
-  },
-  {
    "qid": "Q2956322",
    "name": "Chantal Taïba",
    "description": "chanteuse ivoirienne",
@@ -40,6 +29,17 @@
    "born": "1976-09-23",
    "died": "",
    "fr": "https://fr.wikipedia.org/wiki/Petit_Denis",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q111843867",
+   "name": "Youssouf Bath",
+   "description": "peintre ivoirien",
+   "occupations": "artiste peintre",
+   "born": "1949-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Youssouf_Bath",
    "en": "",
    "sitelinks": 1
   },

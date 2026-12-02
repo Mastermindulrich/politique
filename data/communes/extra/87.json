@@ -24,7 +24,7 @@
    "qid": "Q3328109",
    "name": "Muriel Diallo",
    "description": "écrivaine ivoirienne",
-   "occupations": "écrivain ou écrivaine, artiste peintre, auteur ou autrice de littérature pour la jeunesse, illustrateur ou illustratrice",
+   "occupations": "écrivain ou écrivaine, illustrateur ou illustratrice, artiste peintre, auteur ou autrice de littérature pour la jeunesse",
    "born": "1967-05-19",
    "died": "",
    "fr": "https://fr.wikipedia.org/wiki/Muriel_Diallo",
@@ -43,17 +43,6 @@
    "sitelinks": 2
   },
   {
-   "qid": "Q136779325",
-   "name": "Jessica Bamba",
-   "description": "présentatrice, maîtresse de cérémonie, productrice et actrice ivoirienne",
-   "occupations": "acteur ou actrice, entrepreneur ou entrepreneuse, producteur ou productrice de cinéma, MC, animateur ou animatrice de télévision",
-   "born": "",
-   "died": "",
-   "fr": "https://fr.wikipedia.org/wiki/Jessica_Bamba",
-   "en": "",
-   "sitelinks": 1
-  },
-  {
    "qid": "Q3284838",
    "name": "Mamadou Koné",
    "description": "magistrat et homme politique ivoirien",
@@ -61,6 +50,17 @@
    "born": "1952-09-18",
    "died": "2024-04-08",
    "fr": "https://fr.wikipedia.org/wiki/Mamadou_Kon%C3%A9_(homme_politique)",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q136779325",
+   "name": "Jessica Bamba",
+   "description": "présentatrice, maîtresse de cérémonie, productrice et actrice ivoirienne",
+   "occupations": "acteur ou actrice, entrepreneur ou entrepreneuse, animateur ou animatrice de télévision, producteur ou productrice de cinéma, MC",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jessica_Bamba",
    "en": "",
    "sitelinks": 1
   }
