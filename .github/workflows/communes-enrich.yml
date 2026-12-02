@@ -1,0 +1,55 @@
+name: Communes enrich
+# Fetches more public sources for the Découvertes showcases (more Commons photos, Wikidata
+# facts, notable people, places, English Wikipedia) into data/communes/extra/, see
+# scripts/communes/enrich.py, and commits them on the same branch.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Commune ids, comma-separated (empty = all)
+        required: false
+  push:
+    paths:
+      - scripts/communes/enrich.py
+      - .github/workflows/communes-enrich.yml
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python3 scripts/communes/enrich.py
+        env:
+          SHARD: ${{ matrix.shard }}/4
+          ONLY: ${{ github.event.inputs.only }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extra-${{ matrix.shard }}
+          path: data/communes/extra
+          if-no-files-found: ignore
+  commit:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/extra
+      - name: Commit sources
+        run: |
+          mkdir -p data/communes/extra
+          for d in /tmp/extra/extra-*; do cp -r "$d"/. data/communes/extra/; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/communes/extra
+          git diff --cached --quiet || git commit -m "Communes: more public sources fetched"
+          git pull --rebase -q || true
+          git push
