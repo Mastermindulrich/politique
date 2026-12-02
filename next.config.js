@@ -27,6 +27,8 @@ module.exports = {
     const keep = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
     return [
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }, { key: "Content-Type", value: "application/javascript; charset=utf-8" }] },
+      // iPhone reads this to open politique-ci.com links straight in the app (universal links).
+      { source: "/.well-known/apple-app-site-association", headers: [{ key: "Content-Type", value: "application/json" }] },
       { source: "/stickers/:path*", headers: keep },
       { source: "/emoji/:path*", headers: keep },
     ];

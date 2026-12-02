@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8MAGM65JVY.com.politiqueci.app"],
+        "components": [
+          { "/": "/api/*", "exclude": true },
+          { "/": "/*" }
+        ]
+      }
+    ]
+  }
+}
