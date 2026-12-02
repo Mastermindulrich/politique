@@ -1,0 +1,40 @@
+{
+ "id": 35,
+ "name": "Madinani",
+ "department": "Madinani",
+ "region": "Kabadougou",
+ "wikidata": "Q3276081",
+ "facts": {
+  "commonsCategory": "Madinani"
+ },
+ "people": [],
+ "places": [],
+ "en": {
+  "title": "Madinani",
+  "url": "https://en.wikipedia.org/wiki/Madinani",
+  "text": "Madinani is a town in north-western Ivory Coast. It is a sub-prefecture and the seat of Madinani Department in Kabadougou Region, Denguélé District. Madinani is also a commune. The town is centered between two major settlements in both the Denguélé and Savanes Districts: Odienné, located 40 kilometres (25 mi) west, and Boundiali, located 25 kilometres (16 mi) to the east.\nIn 2014, the population of the sub-prefecture of Madinani was 25,054. \n\n\n== Villages ==\nThe 18 villages of the sub-prefecture of Madinani and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Madinani (département)",
+  "url": "https://fr.wikipedia.org/wiki/Madinani_(d%C3%A9partement)",
+  "text": "Le département de Madinani est un département de Côte d'Ivoire. \n\n\n== Géographie ==\nLe département de Madinani fait partie de la région du Kabadougou, frontalière du Mali et de la Guinée. Il comprend trois sous-préfectures (Fengolo, N'Goloblasso et Madinani) avec un total d'environ 33 villages, campements et villes dans le département. Madinani se situe à 850 km d’Abidjan, la capitale économique et la plus grande ville du pays et à 500 km de Yamoussoukro, la capitale politique.\n\n\n== Notes et références ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Le braiseur de viande.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Le_braiseur_de_viande.jpg/1280px-Le_braiseur_de_viande.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_braiseur_de_viande.jpg",
+   "width": 3120,
+   "height": 4160,
+   "artist": "Biloumar",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Chez le vendeur de la viande braisée.",
+   "date": "2017-11-27 12:39:22",
+   "categories": [
+    "Madinani au travail",
+    "Rotisserie in Côte d'Ivoire"
+   ]
+  }
+ ]
+}

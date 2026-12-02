@@ -1,0 +1,1296 @@
+{
+ "id": 97,
+ "name": "Bouaké",
+ "department": "Bouaké",
+ "region": "Gbêkê",
+ "wikidata": "Q271000",
+ "facts": {
+  "area_km2": 1170.0,
+  "elevation_m": 312.0,
+  "inception": "1899-00-00",
+  "commonsCategory": "Bouaké",
+  "twinTowns": [
+   "Reutlingen",
+   "Brescia",
+   "Villeneuve-sur-Lot",
+   "Mopti",
+   "Beer-Sheva",
+   "Zimnicea"
+  ]
+ },
+ "people": [
+  {
+   "qid": "Q184277",
+   "name": "Yaya Touré",
+   "description": "footballeur ivoirien",
+   "occupations": "entraîneur ou entraîneuse de football, footballeur ou footballeuse",
+   "born": "1983-05-13",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Yaya_Tour%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Yaya_Tour%C3%A9",
+   "sitelinks": 76
+  },
+  {
+   "qid": "Q147589",
+   "name": "Kolo Touré",
+   "description": "footballeur ivoirien",
+   "occupations": "entraîneur ou entraîneuse de football, footballeur ou footballeuse",
+   "born": "1981-03-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kolo_Tour%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Kolo_Tour%C3%A9",
+   "sitelinks": 61
+  },
+  {
+   "qid": "Q1190924",
+   "name": "Ibrahim Touré",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1985-09-27",
+   "died": "2014-06-19",
+   "fr": "https://fr.wikipedia.org/wiki/Ibrahim_Tour%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Ibrahim_Tour%C3%A9_(footballer,_born_1985)",
+   "sitelinks": 27
+  },
+  {
+   "qid": "Q125805788",
+   "name": "Bazoumana Touré",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2006-03-02",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bazoumana_Tour%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Bazoumana_Tour%C3%A9",
+   "sitelinks": 25
+  },
+  {
+   "qid": "Q21512260",
+   "name": "Cheick Cissé",
+   "description": "taekwondoïste ivoirien",
+   "occupations": "taekwondoïste",
+   "born": "1993-09-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Cheick_Ciss%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Cheick_Sallah_Ciss%C3%A9",
+   "sitelinks": 24
+  },
+  {
+   "qid": "Q247730",
+   "name": "Abdul Razak",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1992-11-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abdul_Razak_(football)",
+   "en": "https://en.wikipedia.org/wiki/Abdul_Razak_(footballer)",
+   "sitelinks": 22
+  },
+  {
+   "qid": "Q17441500",
+   "name": "Moussa Doumbia",
+   "description": "footballeur malien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-08-15",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Moussa_Doumbia_(football,_1994)",
+   "en": "https://en.wikipedia.org/wiki/Moussa_Doumbia_(footballer,_born_1994)",
+   "sitelinks": 18
+  },
+  {
+   "qid": "Q454785",
+   "name": "Amara Essy",
+   "description": "diplomate ivoirien",
+   "occupations": "personnalité politique, ministre, diplomate",
+   "born": "1944-12-20",
+   "died": "2025-04-08",
+   "fr": "https://fr.wikipedia.org/wiki/Essy_Amara",
+   "en": "https://en.wikipedia.org/wiki/Amara_Essy",
+   "sitelinks": 16
+  },
+  {
+   "qid": "Q23800037",
+   "name": "Blati Touré",
+   "description": "footballeur burkinabé",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-08-04",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Blati_Tour%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Blati_Tour%C3%A9",
+   "sitelinks": 16
+  },
+  {
+   "qid": "Q16234018",
+   "name": "Mehdi Khalil",
+   "description": "joueur de football libanais",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-09-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mehdi_Khalil",
+   "en": "https://en.wikipedia.org/wiki/Mehdi_Khalil",
+   "sitelinks": 12
+  },
+  {
+   "qid": "Q49166170",
+   "name": "Abou Ouattara",
+   "description": "footballeur burkinabé",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-12-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abou_Ouattara",
+   "en": "https://en.wikipedia.org/wiki/Abou_Ouattara",
+   "sitelinks": 12
+  },
+  {
+   "qid": "Q541774",
+   "name": "Sékou Touré",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1934-05-01",
+   "died": "2003-04-02",
+   "fr": "https://fr.wikipedia.org/wiki/S%C3%A9kou_Tour%C3%A9_(football)",
+   "en": "https://en.wikipedia.org/wiki/S%C3%A9kou_Tour%C3%A9_(footballer)",
+   "sitelinks": 11
+  },
+  {
+   "qid": "Q2066451",
+   "name": "Ahmed Douhou",
+   "description": "French sprinter of Ivorian descent",
+   "occupations": "athlète",
+   "born": "1976-12-14",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ahmed_Douhou",
+   "en": "https://en.wikipedia.org/wiki/Ahmed_Douhou",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q2759217",
+   "name": "Lassina Diabaté",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1974-09-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Lassina_Diabat%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Lassina_Diabat%C3%A9",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q2959525",
+   "name": "Charles Koffi Diby",
+   "description": "économiste et politicien ivoirien",
+   "occupations": "personnalité politique, ministre, économiste",
+   "born": "1957-09-07",
+   "died": "2019-12-07",
+   "fr": "https://fr.wikipedia.org/wiki/Charles_Koffi_Diby",
+   "en": "https://en.wikipedia.org/wiki/Charles_Koffi_Diby",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q18922885",
+   "name": "Fabrice Elysée Kouadio Kouakou",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-10-03",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kouadio_Manucho",
+   "en": "https://en.wikipedia.org/wiki/Manucho_(Ivorian_footballer)",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q104709472",
+   "name": "Ibrahim Diabate",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-11-17",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Ibrahim_Diabate",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q58258",
+   "name": "Youssouf Bakayoko",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre, diplomate",
+   "born": "1943-04-19",
+   "died": "2023-09-30",
+   "fr": "https://fr.wikipedia.org/wiki/Youssouf_Bakayoko",
+   "en": "https://en.wikipedia.org/wiki/Youssouf_Bakayoko",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q121380794",
+   "name": "Mohamed Bamba",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2001-12-10",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mohamed_Bamba_(football)",
+   "en": "https://en.wikipedia.org/wiki/Mohamed_Bamba_(footballer,_born_2001)",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q2930053",
+   "name": "Bétika",
+   "description": "chanteuse et actrice ivoirienne",
+   "occupations": "acteur ou actrice, chanteur ou chanteuse",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/B%C3%A9tika",
+   "en": "https://en.wikipedia.org/wiki/B%C3%A9tika",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q3134584",
+   "name": "Hervé Lybohy",
+   "description": "footballeur nigérien, ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1983-07-24",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Herv%C3%A9_Lybohy",
+   "en": "https://en.wikipedia.org/wiki/Herv%C3%A9_Lybohy",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q49500308",
+   "name": "Célestine Olibé Trazéré",
+   "description": "femme politique Ivoirienne",
+   "occupations": "personnalité politique",
+   "born": "1967-04-06",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/C%C3%A9lestine_Olib%C3%A9_Traz%C3%A9r%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/C%C3%A9lestine_Olib%C3%A9_Traz%C3%A9r%C3%A9",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q111223572",
+   "name": "Valérie Kaboré",
+   "description": "femme politique burkinabé",
+   "occupations": "personnalité politique, réalisateur ou réalisatrice de cinéma",
+   "born": "1965-12-31",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Val%C3%A9rie_Kabor%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Val%C3%A9rie_Kabor%C3%A9",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q2880188",
+   "name": "Bakaré Koné",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-04-15",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bakar%C3%A9_Kon%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Bakare_Kone",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q110392405",
+   "name": "Moudja Sié Ouattara",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-05-20",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Moudja_Si%C3%A9_Ouattara",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q18414787",
+   "name": "Michelle Lora",
+   "description": "universitaire et littératrice ivoirienne",
+   "occupations": "universitaire",
+   "born": "1968-08-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Michelle_Lora",
+   "en": "https://en.wikipedia.org/wiki/Michelle_Lora",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q31804548",
+   "name": "Kadhy Touré",
+   "description": "actrice ivoirienne",
+   "occupations": "acteur ou actrice, réalisateur ou réalisatrice de cinéma",
+   "born": "1988-09-13",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kadhy_Tour%C3%A9",
+   "en": "",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3528129",
+   "name": "Tiburce Koffi",
+   "description": "écrivain, musicien, dramaturge et journaliste ivoirien",
+   "occupations": "écrivain ou écrivaine, enseignant ou enseignante, dramaturge, journaliste",
+   "born": "1955-04-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Tiburce_Koffi",
+   "en": "",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3166641",
+   "name": "Jean-Louis Billon",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1964-12-08",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Louis_Billon",
+   "en": "https://en.wikipedia.org/wiki/Jean-Louis_Billon",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q25382778",
+   "name": "Euphrasie Yao",
+   "description": "ministre ivoirienne de la Promotion de la femme, de la famille et de la protection de l'enfant",
+   "occupations": "personnalité politique, ministre, fonctionnaire",
+   "born": "1964-04-18",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Euphrasie_Yao",
+   "en": "https://en.wikipedia.org/wiki/Euphrasie_Kouassi_Yao",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q122409399",
+   "name": "Euphrasie Yao",
+   "description": "femme politique ivoirienne",
+   "occupations": "fonctionnaire",
+   "born": "1964-04-18",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Euphrasie_Kouassi_Yao",
+   "en": "",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3219302",
+   "name": "Laurent Jorio",
+   "description": "artiste français",
+   "occupations": "artiste",
+   "born": "1973-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Laurent_Jorio",
+   "en": "",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3433036",
+   "name": "Jean Stéphane Yao Yao",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-10-06",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Jean_St%C3%A9phane_Yao_Yao",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q4680086",
+   "name": "Adama Fofana",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-12-20",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Adama_Fofana_(footballer,_born_1989)",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q11766915",
+   "name": "Mamadou Coulibaly",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1980-05-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mamadou_Coulibaly_(football,_1980)",
+   "en": "https://en.wikipedia.org/wiki/Mamadou_Coulibaly_(footballer,_born_1980)",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q56809210",
+   "name": "Ousmane Sylla",
+   "description": "footballeur burkinabé",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-12-30",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Ousmane_Sylla_(Burkinab%C3%A9_footballer)",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q98449502",
+   "name": "Inès Konan",
+   "description": "joueuse de football ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-01-08",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/In%C3%A8s_Konan",
+   "en": "https://en.wikipedia.org/wiki/In%C3%A8s_Konan",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q121363085",
+   "name": "Ange Ahoussou",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2003-12-22",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ange_Ahoussou",
+   "en": "https://en.wikipedia.org/wiki/Ange_Ahoussou",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3501875",
+   "name": "Stéphane Konaté",
+   "description": "joueur de basket-ball ivoirien , professeur de sport physique",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1980-08-23",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/St%C3%A9phane_Konat%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/St%C3%A9phane_Konat%C3%A9",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q1655964",
+   "name": "Ibrahim Coulibaly",
+   "description": "militaire ivoirien",
+   "occupations": "soldat",
+   "born": "1964-02-24",
+   "died": "2011-04-27",
+   "fr": "https://fr.wikipedia.org/wiki/Ibrahim_Coulibaly",
+   "en": "https://en.wikipedia.org/wiki/Ibrahim_Coulibaly",
+   "sitelinks": 4
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q1132986",
+   "name": "stade de la Paix de Bouaké",
+   "description": "stade en Côte d'Ivoire",
+   "type": "stade",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Stade_de_la_Paix_de_Bouak%C3%A9",
+   "sitelinks": 18
+  },
+  {
+   "qid": "Q3551369",
+   "name": "Université Alassane-Ouattara",
+   "description": "université publique de Côte d'Ivoire",
+   "type": "université",
+   "image": "CITE UNIVERSTAIRE-1.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Universit%C3%A9_Alassane-Ouattara",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q2942507",
+   "name": "cathédrale Sainte-Thérèse de Bouaké",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "cathédrale catholique",
+   "image": "Cathédrale Sainte Thérèse de Bouaké.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Sainte-Th%C3%A9r%C3%A8se-de-l%27Enfant-J%C3%A9sus_de_Bouak%C3%A9",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3198376",
+   "name": "Koko",
+   "description": "commune de Bouaké, Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Koko_(Bouak%C3%A9)",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q65160505",
+   "name": "Institut Pierre Richet",
+   "description": "",
+   "type": "institut de recherche",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Institut_Pierre_Richet",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3096025",
+   "name": "Bouaké",
+   "description": "gare ferroviaire ivoirienne",
+   "type": "gare ferroviaire",
+   "image": "Gare Sitarail 2.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Gare_ferroviaire_de_Bouak%C3%A9",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q111207691",
+   "name": "Camp pénal de Bouaké",
+   "description": "",
+   "type": "prison",
+   "image": "Camp pénal de Bouaké 1.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Camp_p%C3%A9nal_de_Bouak%C3%A9",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q141576078",
+   "name": "Mairie de Bouaké",
+   "description": "mairie de la ville de Bouaké en Côte d'Ivoire",
+   "type": "hôtel de ville",
+   "image": "Mairie de Bouaké 2.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Mairie_de_Bouak%C3%A9",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q2384749",
+   "name": "N’drannouan",
+   "description": "commune de Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/N%E2%80%99drannouan",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131430528",
+   "name": "Centre hospitalier universitaire de Bouaké",
+   "description": "centre de santé de troisième niveau au centre de la Côte d'Ivoire dans la ville de Bouaké",
+   "type": "hôpital",
+   "image": "CHU bouaké.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Centre_hospitalier_universitaire_de_Bouak%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131549431",
+   "name": "Centre hospitalier régional de Bouaké",
+   "description": "deuxième centre sanitaire le plus important dans la région de Gbêkê",
+   "type": "hôpital",
+   "image": "CHR de Bouaké 2.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Centre_hospitalier_r%C3%A9gional_de_Bouak%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131643635",
+   "name": "N'Zikpli",
+   "description": "peuple constituant un sous-groupe des Baoulés, qui sont l'une des principales ethnies de Côte d'Ivoire",
+   "type": "peuple",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/N%27Zikpli",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141593084",
+   "name": "Centre culturel Jacques Aka",
+   "description": "Centre culturel situé à Bouaké",
+   "type": "centre culturel",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Centre_culturel_Jacques_Aka",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141934075",
+   "name": "Marché de gros de Bouaké",
+   "description": "marché de gros",
+   "type": "marché de gros",
+   "image": "Entrée du marché de gros de Bouaké.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/March%C3%A9_de_gros_de_Bouak%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q142084525",
+   "name": "Marché d'Ahougnanssou",
+   "description": "marché urbain et espace commercial",
+   "type": "marché",
+   "image": "Marché d'Ahougnanssou 2.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/March%C3%A9_d%27Ahougnanssou",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q6898428",
+   "name": "Monastère Bénédictin Sainte-Marie",
+   "description": "bedectidine monastery established in 1960",
+   "type": "structure architecturale",
+   "image": "",
+   "fr": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q134700725",
+   "name": "TV Notre Patrie",
+   "description": "Television channel",
+   "type": "pirate television",
+   "image": "",
+   "fr": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q30295222",
+   "name": "Institut de Recherche pour le Développement",
+   "description": "government organization in Bouaké, Ivory Coast",
+   "type": "agence publique",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q80567728",
+   "name": "grand marché de Bouaké",
+   "description": "marché de Côte d'Ivoire",
+   "type": "marché",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q112883419",
+   "name": "université Peleforo GON COULIBALY",
+   "description": "université publique de Côte d'Ivoire",
+   "type": "université",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q126476499",
+   "name": "Centre hospitalier universitaire de Bouaké",
+   "description": "centre hospitalier universitaire ivoirien",
+   "type": "centre hospitalier universitaire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q126478491",
+   "name": "Lycée classique de Bouaké",
+   "description": "établissement d'enseignement secondaire ivoirien",
+   "type": "lycée",
+   "image": "Lycée classique bouaké.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141526094",
+   "name": "Pouponnière de Bouaké",
+   "description": "établissement qui héberge des enfants en bas âge, généralement de la naissance à 3 ans La pouponnière de Bouaké",
+   "type": "établissement public",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141680963",
+   "name": "Seen RanHotel Bouaké",
+   "description": "complexe hôtelier",
+   "type": "hôtel",
+   "image": "Seen Ranhotel 2.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141935389",
+   "name": "Grande Mosquée de Bouaké",
+   "description": "mosquée en Côte d'Ivoire",
+   "type": "mosquée",
+   "image": "Mosqué à bouaké.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141935491",
+   "name": "Abattoirs de Bouake",
+   "description": "équipement dans lequel les animaux sont abattus",
+   "type": "abattoir",
+   "image": "Abattoirs municipale de Bouaké.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141935526",
+   "name": "Monument du vieux Gbêkê",
+   "description": "Statut",
+   "type": "monument",
+   "image": "Vieux du Gbêkê 1.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q142085728",
+   "name": "Centre d’entomologie médicale et vétérinaire",
+   "description": "institut de recherche et de formation",
+   "type": "institut de recherche",
+   "image": "Portail du CEMV.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q142085766",
+   "name": "Lycée technique de Bouaké",
+   "description": "formation technique",
+   "type": "école secondaire",
+   "image": "Lycee tecnique de Bouake.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q142086377",
+   "name": "Cour d'appel de Bouaké",
+   "description": "institution judiciaire publique",
+   "type": "cour d'appel",
+   "image": "Cour d'Appel de Bouaké 2.jpg",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Bouaké",
+  "url": "https://en.wikipedia.org/wiki/Bouak%C3%A9",
+  "text": "Bouaké (or Bwake, N’ko: ߓߐ߰ߞߍ߫ Bɔ̀ɔkɛ́) is the second-largest city in Ivory Coast, with a population of 740,000 (2021 census). It is the seat of three levels of subdivision—Vallée du Bandama District, Gbêkê Region, and Bouaké Department. The city is located in the central part of Ivory Coast about 50 kilometres (31 mi) northeast of Lake Kossou, the country's largest lake. It is approximately 350 kilometres (220 mi) north of Abidjan on the Abidjan-Niger Railway and about 100 kilometres (62 mi) northeast of Yamoussoukro, the capital of the country.\n\n\n== Name ==\nFor the name of the city Bouaké, there are two possible origins:\n\nThe corruption of the chief name Kwa Gbéké that made the foundations of the city of Bouaké.\nThe name Bouaké coming from two Baoulé words: \"Boua\" which means sheep and \"Ké\" which means dry. Thus it is the place where sheep are dried, as they would have seen Jula drying sheep skins when they arrived in Bouaké.\n\n\n== Demographics ==\n\n\n== History ==\nIn the 1800s a group related to the Akan, the Assabou and Baoulé settled in the vicinity of where Bouaké was, initially the village was named Gbèkèkro, so named after the leader of the Baoulé, Gossan Kwa Gbeke and kro meaning town or settlement of.\nBouaké was established as a French military post in 1899 and has been an administrative center since 1914.\nFrench and United Nations peacekeepers currently reside in the city as part of an enforced ceasefire between the rebel-held north and the government-held south.  After the attempt to overthrow the president Laurent Gbagbo had failed, the rebel forces FN (forces nouvelles) led by Guillaume Soro made Bouaké their center of control.  Subsequently, Bouaké University, opened in 1996, was closed down in September 2002.  Financed by Unesco, the university reopened in April, 2005.\nOn 4 November 2004, governmental forces used Sukhoi-25s to raid the city as an opening movement towards \"territorial liberation\", according to Captain Jean-Noël Abbey of the Côte d'Ivoire army. Korhogo, 225 kilometres (140 miles) north of Bouaké, was also targeted.\nIn 2014, the population of the sub-prefecture of Bouaké-SP was 71,949.\n\n\n== Climate ==\nKöppen-Geiger climate classification system classifies Bouaké's climate as tropical wet and dry (Aw). The city features a lengthy wet season spanning the months of March through October, and a shorter harmattan-influenced dry season that covers the remaining 4 months. Despite the lengthy wet season, Bouaké does not see the level of rainfall experienced in Abidjan. Bouaké on average sees roughly 1,100 millimetres (43 in) of precipitation annually.\n\n\n== Economy ==\n\nTobacco products, building materials, and textiles are produced, and cotton sisal and rice are processed. Gold, mercury, and manganese are found nearby.  The overall economy was shaken during the near decade long rebel rule that started in 2002.  Many companies either shut down or relocated to Abidjan, Ivory Coast's coastal economic hub.  These events resulted in the 60% reduction in formal employment.  For example, the city's biggest textile mill, the Gonfreville Establishment, saw an employment decrease of 1200 workers, an 80% reduction. Economic recovery was slow until the early 2010s.  After the State took back control of Bouake after the 2010-2011 election, the economy moved into a state of reconstruction.  Roads were repaved after years of neglect, which allowed the transportation of goods to become an easier task.  Cash crops such as cotton and cashews started to be transported in higher quantities to be processed in Bouake.  Singapore-based Olam opened a cashew processing plant in Bouake in 2012, which accounts for nearly 2400 jobs.  The agribusiness as a whole is beginning to turn to its original state before the rebel conflict.  Additionally, banks have opened new branches and supermarkets have returned to normal operation.  The government is stimulating this regrowth through policies, such as price floors, and projects to increase trade, including the construction of a highway to connect Bouake to the nation's capital, Yamoussoukro.\n\n\n== Transports ==\n\nThe city has the Bouaké Airport located north-west of the city with a 3,300 metres (10,800 ft) runway.\nLocated on the line of the railway which connects Abidjan to Ouagadougou in Burkina Faso, the city has the Railway Station Bouaké operated by Sitarail.\nThe roads that connect Bouaké are the A3 and the A8 going clockwise from the north the A3 connects Katiola and with Korhogo on the A12 eastwards with further destinations in Burkina Faso and Mali. Eastwards the A10 starts in Bouaké and connects to Ghana and to Bondoukou via the A1 northwards and Abengourou southwards. The A8 connects to Abengourou northwards on the A1 and Abidjan southwards. A3 Southbound connects to the political capital Yamoussoukro and the economic capital Abidjan. A8 westbound goes to Beoumi and Lake Kossou continuing to Man and Danané with further destinations in Liberia and Guinea.\n\n\n== Education ==\nThe Université Alassane Ouattara was founded in 1992.\n\n\n== Places of worship ==\nThe most common places of worship are Muslim mosques. There are also Christian churches and temples : Roman Catholic Archdiocese of Bouaké (Catholic Church), United Methodist Church Ivory Coast (World Methodist Council), Union of Missionary Baptist Churches in Ivory Coast (Baptist World Alliance), Assemblies of God.\n\n\n== Administration ==\n\n\n=== Subdivisions ===\nThe city itself is a sub-prefectures of Bouaké Department; the surrounding suburbs that are outside of the city limits are also organised into a sub-prefecture known as \"Bouaké-SP\". Bouaké is also a commune.\nThe subdivision of the city is as follows\nNorth East:- Dougouba, Liberté, Kodiakoffikro, Attienkro, Dar-es-salam 2 and 3, Camp Militaire, Belleville 1 and 2, Sokoura, IDESSA, Kanakro\nNorth West:- Koko, Lycée Municipal, Zone industrielle, Tièrèkro, Gonfreville, Niankoukro, Aéroport, Konankankro, Allokokro, Mamianou, Kamounoukro, Dar-es-salam 1, Tolla Kouadiokro, Beaufort\nSouth East:- Nimbo, Air France 1 2 and 3, N'Gouatanoukro, Kennedy\nSouth West:- N'Gattakro, Ahougnanssou, Broukro 1 and 2, Houphouët-ville, N'Dakro\nCenter:- Commerce\n\n\n== Sport ==\n\nThe local stadium of Bouaké is the Stade de la Paix (in English, \"Stadium of Peace\"). It was constructed in 1984 for the 1984 Africa Cup of Nations, and was one of the host stadiums for the 2023 Africa Cup of Nations. Renovation on the stadium started in 2020 in preparation for the event. The renovations increased the stadium's capacity from 35,000 to 40,000 for the event.\nThe local team is called Bouaké FC and plays in the Stade de la Paix.\nPeople that have represented the Ivorian national football team that were born in Bouaké are the Brothers Kolo Touré and Yaya Toure, Abdul Razak (footballer) and Lassina Diabaté.\n\n\n== International relations ==\n\n\n=== Twin towns – Sister cities ===\nBouaké is twinned with:\n\n Mopti, Mali\n Brescia, Italy\n Beersheba, Israel\n Villeneuve-sur-Lot, France\n Reutlingen, Germany\n Zimnicea, Romania\n\n\n== Villages ==\nThe 130 villages of the sub-prefecture of Bouaké-SP and their population in 2014 are:\n\n\n== Notable people ==\nMehdi Khalil (born 1991), footballer\n\n\n== References ==\n\n\n== External links ==\n\nBouaké Travel Guide from World66"
+ },
+ "departmentArticle": {
+  "title": "Bouaké (département)",
+  "url": "https://fr.wikipedia.org/wiki/Bouak%C3%A9_(d%C3%A9partement)",
+  "text": "Le département de Bouaké est un département de Côte d'Ivoire. La ville de Bouaké en est le chef-lieu.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "frFull": "Bouaké, appelée Gbêkêkro jusqu'en 1900, est une ville du centre de la Côte d'Ivoire, située entre 342 km et 347 km au nord-nord-ouest d'Abidjan par la route et à seulement 288 km à vol d'oiseau. Capitale du district de la Vallée du Bandama et chef-lieu du département homonyme et de la région du Gbêkê, la grande commune affiche lors du recensement de 2021 une population de 832 371 habitants répartie sur 1 770 km2, mais l'aire urbaine dense de la ville limitée à 71,788 km2 comprend 740 000 habitants. Son aire d'attractivité englobe environ 1,5 million d'habitants en comptant toutes les localités agglomérées qui y sont rattachées. Bouaké est la deuxième ville la plus peuplée du pays après Abidjan.\nDesservie par la ligne des chemins de fer Abidjan-Niger qui relie Abidjan à Ouagadougou au Burkina Faso, Bouaké constitue un carrefour commercial important et le plus important pôle de transport de l'arrière-pays : il abrite à cet effet un marché de gros de renommée sous-régionale, le seul d'Afrique de l'Ouest. La grande ville, nœud de communication ferroviaire, routier et aéroportuaire dispose aussi d'un réseau de transports urbains moderne qui comprend des bus et des taxis.\nLa population bouakéenne (ou bouakoise) dont la langue véhiculaire ou du marché est majoritairement le dioula, est constituée essentiellement de Baoulés , peuple autochtone, dont les puissants groupements, à pratiques exogamiques, venus du Royaume Ashanti au XVIIIe siècle, ont fini par peupler densément la savane boisée environnante. Appelée capitale des populations d'ethnie baoulé, Bouaké était restée, de 2002 à l’élection présidentielle de fin 2010, sous le contrôle des Forces armées des forces nouvelles, et était devenue la capitale de la rébellion. La ville s'est également rendue célèbre à travers son carnaval, événement culturel fortement médiatisé jusqu'à une date récente. La ville renaît et connaît un développement.\n\n\n== Géographie ==\n\n\n=== Situation ===\n\nLa ville de Bouaké se trouve au centre de la Côte d'Ivoire, sur un relief plat et peu élevé à 312 mètres d'altitude, avec une importante constellation de villages autour d'elle : 143 villages sont dénombrés dans un rayon de 20 kilomètres. Bouaké est recouverte d'une savane boisée et traversée par la rivière Kan, affluent du N'Zi. Le Centre de la Côte d'Ivoire étant un peu plus « touffu » que le Nord, cela explique la présence de plantations de cacaoyers et de caféiers dans la région bouakéenne, y compris l'anacarde.\nBouaké, située à la latitude 7°69 N et à la longitude 5°03 O, s'étend sur une superficie d'environ 72 km2. Desservie par les autoroutes A3 et A8, elle se situe au nord des villes de Tiébissou et Didiévi, au sud de Dabakala et Katiola, à l'est de Béoumi, Botro et Sakassou et à l'ouest de Brobo et M'bahiakro sur l'A8, Satama-Sokoro et Satama-Sokoura sur l'A10.\n\n\n=== Climat ===\nBouaké est influencée par un climat tropical humide. Bouaké possède un climat plus « sain » qu'Abidjan. Le climat du Nord est plus contrasté que celui du Sud : l'amplitude thermique est plus élevée (22e à 35e = 13). L'ensoleillement est plus constant et l'hygrométrie (pluies) plus faible qu'au sud.\nOn distingue deux saisons pour le climat du nord, la saison des pluies allant de mai à novembre et la saison sèche allant de novembre à mai. L'harmattan, le vent du Sahara ou du Sahel, intervient dans la saison sèche vers janvier-février, transportant du sable et desséchant tout sur son passage. La période la plus confortable pour voyager est celle de novembre à mars : le ciel est bleu, l'air sec et les nuits plus fraîches. On distingue quatre saisons pour la ville de Bouaké : saison chaude, sèche et non pluvieuse (novembre à février) ; saison chaude, humide et pluvieuse (mars à juin) ; saison fraîche, humide et peu pluvieuse (juillet à août) ; saison fraîche, humide et pluvieuse (septembre et octobre).\nLes précipitations moyennes annuelles avoisinent 1 200 mm d'eau de fin mars à novembre dans les années 2010. Le barrage sur la rivière Loka, formant une retenue optimale de 33 millions de mètres cubes depuis sa construction en 1964, 25 km à l'ouest, assure d'ordinaire les trois quart de la ressource en eau de la ville. L'ancien barrage sur la rivière Kan au sud de la ville est quatre fois plus modeste en étendue. L'évaporation intense surtout en début d'année, cumulée à des mauvaises recharges pluriannuelles, peut entrainer des pénuries importantes en eau, ainsi les sécheresses successives amènent la pénurie d'eau dramatique du printemps 2018.\n\n\n=== Géologie et pédologie ===\nSur le vaste plateau du massif libérien, d'âge précambrien qui forme l'intérieur du pays, il est rare d'apercevoir les roches sous-jacentes, à savoir les schistes cristallins ou orthogneiss. Au nord de Bouaké, il existe aussi une zone de schistes et quartzites fortement redressés, par plissement. Les roches schisteuses fortement dégradées donnent naissance, soit par formation locale de latérites qui amenuisent les bancs de quartz, à des éluvions, soit, par mobilisation et transport par l'eau, à des alluvions : les éluvions demeurant in situ et les alluvions des rivières peuvent être exceptionnellement aurifères. Les pegmatites de Bouaké sont aussi susceptibles de fournir des plaques de micas blancs ou muscovite. Des couches de minerais à base de chalcopyrites peuvent être exploitées dans le pays baoulé.\nLes sols autour de Bouaké, et d'une manière générale du Baoulé, dans le triangle formé par la Bandama à l'ouest et le N'Zi à l'est, sont des terrains argileux et poreux, qui supportent une végétation de savane arborée et de lambeaux de forêts sèches, en conséquence de bois et de savane herbeuse, cette dernière après une longue dégradation anthropique. L'exploitation abusive des sables du bassin de la rivière Loka, au cours de la croissance de la ville, explique la faiblesse du ruissellement des eaux de surface des divers affluents à faible marnage, parfois leur disparition temporaire, entrainant la diminution irrémédiable du débit de la rivière collectrice Loka. L'interdiction des sablières ou autres carrières de sable dans les anciens lits de rivières est mieux appliquée depuis la fin des années 2010. En période de sécheresse, la multiplication des forages assez profonds apportant une ressource en eau modeste reste une solution onéreuse.\n\n\n== Toponymie ==\n\nAvant la fin du XIXe siècle, le nom de la ville était Gbékékro. Kro signifiant un \"endroit habité et protégé\", soit au choix une ville ou une agglomération, un village ou un campement en baoulé, Gbékékro signifie donc la « ville de Gbéké » en référence au chef Gossan Gbéké, ancien roi de Gbékékro au XIXe siècle. S'agissant du nom actuel, Bouaké, deux hypothèses peuvent être formulées. Le nom du chef Kwa Gbéké a connu des déformations successives pour devenir Bouaké ; Gbouéké est cité comme le roi de race baoulé qui fonde la ville en 1865, le nom Bouaké proviendrait selon une tradition populaire de deux mots baoulés : « Boua » qui signifie mouton et « Ké » qui signifie sec. En effet, « Boua ké », était un carrefour commercial du village de Gbêkêkro où des commerçants Dioulas faisaient sécher des peaux et viande de moutons. Ce simple carrefour commercial, s’est progressivement développé grâce à l’installation de commerçants, notamment dioula, ainsi que de populations venues des régions voisines, du Mali et du Burkina Faso. Cette expansion a fini par englober le village de Gbêkêkro, dont le nom a peu à peu été supplanté par celui de Bouaké, devenu plus reconnu et référentiel, et occupe une place en terme economique pour cette.\n\n\n== Histoire ==\nLa savane boisée des Baoulés du XXe siècle, ce \"pays baoulé\" charnière entre terres arborées de plantations et cultures villageoises, n'a pas toujours existé. De nombreux indices, sans mentionner les mythes de \"petits hommes\" premiers habitants, témoignent de la présence d'une grande forêt dense et humide.\n\n\n=== Histoire précoloniale ===\nCe recul forestier aurait duré des millénaires et explique l'importance cruciale des échanges au nord entre les amonts des fleuves Sénégal et Niger, et la position complètement marginale de la contrée étudiée aux temps des florissantes entités successives (royaume de Ghâna vers l'an mil, l'empire musulman du Mâli vers 1300 et l'empire Songhai vers 1500). Mais il ne faudrait nullement en conclure, du fait de l'ancienne variété des paysages et de l'adaptation des techniques plurimillénaires, à un effacement ou une moindre puissance des groupements ashantis.En dépit d'un premier désenclavement maritime du Golfe de Guinée par les navigateurs portugais, à la fin du XVe siècle (à l'initiative du prince Henri le Navigateur), l'économie régionale, marquée longtemps par des axes fluviaux médiocres et des routes caravanières secondaires, reste invariablement tournée vers l'arrière-pays, apportant du nord le sel et la poudre. Avant le XIXe siècle, l'agglomération initiale devenue Bouaké est une des multiples stations des routes caravanières, alimentant également au Sud un important marché aux esclaves des Portugais dans le cadre du commerce triangulaire.\nDès le début du XVIIIe siècle, les Akans, qu'ils soient Agni ou Baoulé, investissent irrésistiblement le sud-est de l'actuelle Côte d'Ivoire, égrenant royaumes et chefferies vers 1715 au son du grand tam-tam et apportant leurs trois grandes divinités \"Firmament, Terre et Ancêtres\". Au cours de ce siècle, dans les environs de Bouaké, les derniers villageois sénoufos et mandés (Gouro) sont refoulés par les Baoulés, qui prennent, par leurs rois, artisans et paysans, le contrôle de la région. Les ethnologues ont remarqué la variation des traits caractéristiques des Baoulés migrant vers l'ouest : ils changent insensiblement par un long métissage autant génétique que culturelle. Les forgerons baoulés ne fabriquent pas seulement la lance du guerrier et la hache du bûcheron, ils sont aussi souvent après spécialisation, maître charpentier ou sculpteur, orfèvre expérimenté confectionnant des bijoux en or (plaquettes, épingles à cheveux, petits masques) ou fondeur de métaux précieux pour les échanges monétaires (sombé). Mentionnons l'art subtil de la poterie baoulée, avec les divers récipients à eau type canari ou à cuisson. Les ragoûts, à l'instar du Kédjénou, mijotent toujours dans ces derniers récipients, autrefois aussi en cuveaux sculptés en bois d'iroko, fermés par des feuilles de bananiers ou de palme.\n\nLes masques sculptés par ces artisans polyvalents, sont généralement en bois dur, ornés de pigments naturels et décorés par des tissus, des coquillages, des plumes, de fleurs et autres éléments colorés. Ils restent souvent associés à un type de cérémonie ou même à une occasion rituelle précise, et gardent une grande importance dans la culture et la religion baoulées. Ces pièces souvent uniques, en termes de design ou de détails, et non en termes d'intercession avec les ancêtres et les esprits, sont souvent considérées aujourd'hui comme des œuvres d'art à part entière.\n\n\n=== XIXe siècle ===\n\nC'est en 1858 qu'est fondé le marché rural de Gbékékro, avec celui de Kotia Kofikro. Son chef est Gossan Kwa Gbeke, roi baoulé et chef charismatique de guerre, sage légendaire connu pour l'autorité exercée sur son peuple, c'est-à-dire ses partisans, de la tribu des Assabous (groupe Akan). Il aurait succédé à la reine Pokou et à sa nièce Akwa Boni, connues pour leur grande épopée légendaire à travers la savane baoulé jusqu'à l'installation définitive de la famille royale baoulé dans la région de Oualébo à la fin du XVIIIe siècle.\nLe vieux Gossan Kwa Gbeke, s'inventant, avec le chef Kotia Kofi, fondateur du village de kotia koffikro, un rôle d'arbitre et de médiateur avec l'appui des « Touré » à savoir Mori Touré Fondateur de Marabadiassa et de Souleymane Touré son frère et son successeur, préside la cérémonie officielle de conclusion du traité de non-agression avec Samory Touré dans le village de Kotia Kofikro appelé communément Koutchakro ( situé au Nord actuel de Bouaké) en 1893. À la mort de Gossan Kwa Gbeke en 1897, Kouassi Blé lui succède.\nÀ la suite de l'accord de non-agression, le marché agro-pastoral de Kotia Kofikro (quartier actuel de Koutchakro) est transformé en un important marché d'esclaves ou ( captifs) à partir de 1894. Jusqu'en 1898, tous les captifs des guerres samoriennes (pouvant aller jusqu'à plusieurs centaines par jour) étaient conduits à ce marché pour y être vendus, principalement aux chefs baoulés et gouro.\nJouant la concurrence avec les troupes anglaises qui ont soumis le Ghana voisin, la France a décidé de contrôler au plus vite les pistes et les rivières qui mènent vers le nord, à partir du port français de Grand-Bassam. Émerge ainsi le rôle stratégique de Bouaké et du pays baoulé. Les premiers Français atteignant Bouaké sont le capitaine Jean-Baptiste Marchand et ses tirailleurs qui y passent en décembre 1893 (débarqués en mai 1893 à Grand Lahou). Puis, en février 1895, un tirailleur venu du Soudan français est envoyé comme \"garde-pavillon\" auprès du chef Kwa Gbeke, qui repart en juin 1895. Mi-1896, un poste militaire français est installé à Gbékékro par le capitaine Braulot (accompagné de tirailleurs et de l'administrateur colonial Maurice Delafosse), puis il est évacué en octobre 1896.\nLa victoire des Français est finalement acquise sur le front soudanais contre l'Almamy Samory Touré par quelques forces d'infanterie venues à pied du Sénégal et des troupes d'infanterie de marine venues de Grand Bassam, avec un vigoureux appui décisif de populations menacées ou hostiles à ces chefferies autant traditionnelles qu'esclavagistes. Délaissant les autres centres de chefferie du nord à la vindicte villageoise, la minuscule armée française décide de conquérir, puis de s'installer et pacifier la ville fondée par Gossan.\nEn 1898, le centre d'important trafic entre nord et sud, qui deviendra Bouaké, lieu d'implantation d'un nouveau poste colonial, compte 600 habitants. Les Baoulés se sont enrichis pendant les récents conflits en fournissant, à des taux de change avantageux, armes et poudres à l'Almany, recevant foule de captifs aussitôt envoyés vers le sud, vers les gisements aurifères ou les exploitations de caoutchouc lianes.\nEn août 1898, l'armée française sous la conduite du capitaine Paul Auguste Benoit, mandaté par son supérieur, le commandant Pineau, implante un poste militaire, actuel camp du 3e bataillon de Bouaké, à l'ouest du village de Gbêkêkro dit \"Gbêkêklo\". Il s'agit de la 8e compagnie du Régiment de tirailleurs Soudanais arrivant de Bobo-Dioulasso par Kong puis Satama-Sokoura. Le vaste camp retranché, construit par les soldats, aidés par une foule d'anciens esclaves de Samory et des nombreux réfugiés des régions pillés de Katiola et Dabakala, est installé sur une colline à proximité du grand marché d'esclaves Kotia Kofikro et de la chefferie Faafoué. Il bénéficie d'importants soutiens récents de communautés, notamment marchandes en particulier de Marabadiassa, dans le nord du pays baoulé, qui justifie l'ordre du commandant Pineau. Mais diverses escarmouches sanglantes éclatent entre troupes françaises et une fraction hostile de la population gbékékroise, car la guerre contre Samory n'a point encore été gagnée et le chef de Gbêkêkro, Kouassi Blé a refusé ouvertement l'installation prévue du capitaine. La courageuse rébellion gbékékroise se solde par une terrible défaite : le village de Gbêkêkro est passé aux flammes par la troupe soudanaise, le chef Kouassi Blé, instigateur est paradoxalement épargné, relégué à une douzaine de kilomètres à l'est de Gbêkêkro. Kouassi Blé y crée Kouassi-Blékro, où siège désormais paisiblement la grande chefferie Gossan de Bouaké. Ce déplacement de la chefferie, associé à la récente capture de Samory, est un évènement important parce qu'il donne les mains libres aux militaires coloniaux pour administrer les terres de Bouaké dès la fin de la construction du camp en octobre 1898 : le pouvoir coutumier et l'ancien droit de propriété foncière se sont évanouis . Fin 1898, le marché d'esclaves de Kotia Kofikro est fermé et son chef Kotia Koffi exécuté. Le quartier \"Liberté\" est construit pour y loger les esclaves libérés. Ce quartier, rapidement dépourvu des contraintes de clôture, existe nominalement encore à Bouaké : il est également nommé \"Djambourou\". De 1898 à 1900, l'insécurité règne néanmoins car se poursuivent les derniers soubresauts de cette longue guerre.\nDès 1899, pour susciter la sédentarisation des commerçants musulmans passant par Bouaké pour relier le sud ou le nord de la colonie, les militaires français encouragent la création d'une mosquée dont les premiers imams sont Amadou Cissé, puis Makan Diallo à partir de 1905, au quartier Djambourou. Les Français cherchent à rallier les musulmans à leur cause et donnent aux Dioula le monopole du commerce entre Tiassalé et le Soudan français. C'est ainsi la naissance du quartier Dougouba où ces commerçants s'installent également.\n\n\n=== XXe siècle ===\n\n\n==== Naissance de la moderne Bouaké ====\nÀ la suite de la défaite, quelques colons français s'installent à la suite d'une chétive administration civile, mais aussi une foule de populations diverses des anciennes chefferies, venues servir les nouveaux maîtres. À Bouaké, au début du XXe siècle, existait seulement un poste militaire, un quartier européen (quartier Commerce, créé en 1910 par le gouverneur Gabriel Angoulvant) et trois villages : celui des représentants baoulés (sur la route allant à Maraba-Dyassa), celui de Liberté (500 habitants), et celui Mandés-Djoulas de Dougouba (400-500 habitants). Bouaké accueille l'une des dix-huit écoles de village françaises créées en 1903. Elle comporte trente-huit élèves encadrés par deux instituteurs francophones. En 1905, Bouaké désigne une des cinq conscriptions du cercle du Baoulé, la plus au nord, les autres postes ou conscriptions sont Toumodi, le chef-lieu du cercle, Tiassalé la plus méridionale, Ouossou et Kodiokofi/Kouadiokofi dont les centres sont respectivement au nord-est et au sud du chef-lieu. Cette même année, les postes militaires sont supprimés en pays baoulé, alors que la pacification de la colonie n'est officiellement achevée qu'en 1915. Le terrain en concession urbaine à Bouaké est classée en troisième catégorie, imposant une redevance annuelle de 40 centimes par are.\nLes colons français décident de fonder une ville nouvelle, administrée et structurée. Déjà, en 1900, des liaisons s'établissent entre Bouaké, Toumodi, Tiassalé, M'Bahiakro, Béoumi, Sakassou, Marabadiassa, Katiola. Quatre ans plus tard, s'ouvre le premier bureau de poste de Gbékékro. En 1907, des liaisons télégraphiques sont établies. C'est en 1910 que le site de Gbékékro prend une forme de ville européenne et devient l'embryon de la moderne Bouaké, avec l'instauration d'une parcellisation du foncier. Cette même année, William Merlaud-Ponty, gouverneur-général de l'Afrique-Occidentale française, met en place l'approbation du premier plan de lotissement de Bouaké dont les travaux seront conduits par le capitaine Colomb. La mosquée est également déplacée en 1910 du quartier Djambourou au quartier Dougouba pour rapprocher les musulmans, et leurs activités commerciales, de la future gare. Deux ans plus tard, les Français mettent en place la ligne de chemins de fer, du fait de sa prolongation entre Dimbokro et Bouaké. L'arrivée du chemin de fer en 1912 explique l'essor de la ville. Désormais, les commerçants baoulés n'ont plus de réticences à la présence française. Tisserands et teinturiers, hommes forgerons et femmes potiers, cordonniers et travailleurs du cuir, menuisiers et bijoutiers commencent à s'installer en ville. Une ambulance sanitaire, avec assistance médicale et lutte contre les épidémies, est installée à Bouaké.\n\n\n==== Grande Guerre ====\n\nLes premières routes, en particulier l'axe Bouaké-Fergéssédougou-Bobo Dioulasso, sont construites ou achevées pendant la Grande guerre. Plus tard, le grand axe routier Abidjan-Bobo-Dioulasso est associé à des transversales vers le chemin de fer telle que Bondoukou-Bouaké-Séguéla-Man. Une usine d'égrenage, avec égreneuses et presses à coton est installée à Bouaké dès 1914. La culture du coton est reconnue pour être très ancienne, ce qui n'est pas le cas dans l'ensemble de l'AOF. Une ferme cotonnière est fondée à Bouaké et à Fergéssédougou, pour améliorer les cultures existantes et sélectionner les variétés. Les schistes métamorphiques parsemés de pyrites et de minces filons d'or du massif du Koukombo, dans le cercle de N'Zi-Comoé continuent d'attirer en saison des foules du pays baoulé voisin, venues y chercher la fièvre de l'or, à défaut de richesses, en s'appliquant à un rude orpaillage traditionnel.\nLes écoles primaires françaises se transforment, l'école de Bouaké évolue et prend un statut d'école régionale, l'essaimage d'école de village se poursuit lentement car il n'y a aucune formation supérieure disponible, à moins de gagner la métropole, ce qui est un frein drastique à la formation de maîtres locaux\n\n\n==== Entre-deux-guerres ====\nHalte importante entre Abidjan et le Soudan, carrefour de routes importantes ou principales, Bouaké ne cesse d'aimanter diverses missions des pères missionnaires depuis deux décennies. Le père Gorju décrit en 1920 un observatoire de pilote où doit s'exercer la vigilance missionnaire, vers les contrées baoulées et les pays voisins. En 1925, les Missions africaines s'installent à Bouaké. C'est l'origine de l'institution scolaire saint Viateur.\nEn 1921, le cercle de Baoulé affichait une densité de 12 habitants par km carré, soit 216 499 habitants pour 18 011 km carré. Une estimation de la population s'élève 3 600 habitants, la partie française et coloniale, avec le quartier du commerce, les magasins et restaurants haut de gamme et la poste centrale, est rigoureusement disposée en plans carrés que la voie ferrée sépare des quartiers indigènes à l'organisation libre et aléatoire.\nLa gare de Bouaké est restée un point terminus à 316 km du littoral. Le trajet depuis Abidjan s'effectue en une journée. Le fret du train, en dehors des produits alimentaires ou ligneux locaux, se compose principalement de sel, de tissus de coton, d'ouvrages en fer, de machines et de vins importés. Les travaux ferroviaires vers le soudan (Haute-Volta) se poursuivent après la Guerre, ainsi que l'amélioration très lente des routes. S'il est vrai que la saison sèche de novembre à avril facilite les déplacements sur les routes menant à Bouaké, une seule route automobile, celle de Béoumi à Bouaké, est classée en première catégorie grâce à ses ponts en dur. Les routes de seconde catégorie, c'est-à-dire sans empierrement, disposant de ponts en bois et permettant des convois automobiles, sont encore restreintes : de Bouaké on peut accéder à Séguéla, Tafiré et au-delà gagner Korhogo et Odienné, sans oublier Dabakala et Bondoukou. Routes et chemins, avec des raccourcis de vieilles pistes, sont largement empruntés en saison sèche par une foule impressionnante de marcheurs, parfois des familles ou des groupes villageois en entier.\nLe cercle de Bouaké, dit aussi Baoulé, englobe les subdivisions de Béoumi, Thiébessou et M'Bahïakro : le recensement de 1930 indique pour l'ensemble  214 286 habitants indigènes et 177 Européens. Selon le recensement de 1929, Bouaké, chef-lieu du cercle baoulé, compte 5 786 habitants permanents et seulement 93 européens. Selon le recensement de 1930, Bouaké probablement étendue en accord avec les commissions consultatives de voirie, d'hygiène et d'assainissement, bondit à 10 118 habitants en incluant 164 européens. Pour justifier ce chiffre surprenant supérieur à celui d'Abidjan, la statistique mentionne que \"Bouaké, située au milieu des fertiles régions du Baoulé, dans d'excellentes conditions climatériques, prend chaque jour une extension plus grande\". Le périmètre de la ville sera néanmoins réduit, en accord avec le rôle capital que doit jouer le Sud. La ville est accessible, en théorie par tous les temps, par huit routes calibrées, officiellement toujours en voie d'amélioration. L'école française est désormais plurielle à Bouaké, les missionnaires de saint Viateur l'associent à l'action catholique alors que l'administration coloniale s'efforce de garantir une lente progression de l'école publique\nLe service zootechnique du gouvernement de la Côte d'Ivoire, ainsi que le service textile créés par arrêté du 4 janvier 1924, sont installés à Bouaké, pour des raisons pratiques. Un centre de sélection spécifique de la belle race bovine baoulé, forte de 8 000 têtes, s'est implanté à Bouaké. Les moutons et les chèvres à robes blanche et noire sont présents presque partout aux abords des villages. Le cercle baoulé avec 26000 caprins compterait une moitié de la population de capridés de la zone moyenne de Côte d'Ivoire, de même latitude. Les ânes, souvent itinérants, sont de faciles victimes des maladies à trypanosomes ou trypanosomiases. Les bœufs zébus venus du nord, Macina, Mossi ou Sahel, sont souvent infectés de manière similaire en chemin et les bovidés survivants ne parviennent souvent à Bouaké que dans un état de maigreur extrême. Le pays baoulé demeure au cœur des échanges ou croisements de bestiaux entre Nord et Sud. La peste bovine, virulente en 1911, 1913, 1918 et 1922, a fait périr les trois quart du cheptel ivoirien. Le Cercle baoulé, de loin le plus peuplé, a perdu 12000 têtes de bovins. Des agents locaux de police sanitaire et vétérinaire, appliquant souvent des soins infirmiers, pansements et sérums préventifs, ont été formés au service zootechnique de Bouaké pour assurer le contrôle sanitaire, au niveau des points cruciaux des routes de migration. La \"ferme de Bouaké\" n'est pas uniquement avisée sur les bovins, elle étudie et soigne avec application les espèces caprines, ovines et porcines.\nDes concessions de bois ont été accordées, pour favoriser la production de la liane gohine (sic) et, à partir de son latex, du caoutchouc nigger. Des petites plantations villageoises de teck sont favorisées en milieu rural autour de Bouaké. Des cultures du colatier sont entreprises, afin d'exporter la noix de colas vers le Sénégal. D'une manière générale, la croissance commerciale en Côte d'Ivoire, qui manque de plus en plus de main d'œuvre, est spectaculaire : entre 1919 et 1929, elle est multipliée par 10. Cette croissance, dopée par l'exportation prédatrice des essences nobles de bois du Sud forestier, est en partie trompeuse. Pour fournir une main d'œuvre servile aux coupeurs de bois, une foire aux hommes est installée à Bouaké. Un flux d'émigration de plus en plus conséquent, pour échapper aux contraintes militaires ou administratives, voire aux abus des colons entrepreneurs activant une nouvelle économie de traite négrière, se dirige vers les pays anglo-saxons, jugés plus prospères, à commencer pour le pays baoulé vers la Côte d'or voisine qui partage une même culture Agni-ashanti.\nBouaké, important centre ferroviaire sur la ligne Abidjan/Ouagadougou passant par Bobo-Djoulasso, permet un important flux des travailleurs saisonniers du nord vers le sud, drainant également la main d'œuvre de la Haute-Volta et de ses marges vers les plantations de cultures tropicales ivoiriennes. La ville se met aussi avec application à l'heure industrielle au cours de l'entre-deux-guerres : usine de transformation agro-alimentaire, centre de collecte du sisal, usines à vapeur pour assurer le pressage et l'égrenage du coton aux établissements Robert Gonfreville et à l'association cotonnière coloniale, filatures de coton employant une main d'œuvre féminine fondées dans les années vingt qui rejoignent, avec quelques tissages, au cours des années cinquante le groupe Boussac. Les filatures de Bouaké dans le quartier Gonfreville forment encore une image classique des livres de géographie Nathan d'après-guerre aux années 1970.\nBouaké accueille la 3e compagnie du 5e bataillon de tirailleurs sénégalais. Il existe un collège de garçons à Bouaké dès la fin des années trente.\nL'administration française mise surtout sur le développement de la frange méridionale, la plus humide et boisée, de la Côte d'Ivoire, desservie par des zones portuaires, favorables à l'importation de la métropole et à l'exportation de denrées coloniales, selon le modèle standard de domination de l'Empire britannique. Bouaké, dans cette logique économique étroite, doit drainer au mieux les ressources disponibles du nord, ce qui n'empêche le départ de sa fulgurante croissance démographique due à l'excellence et à la variété de ses productions agricoles. Les ignames, faciles à cultiver avec un bon rendement en pays baoulé, constituaient la base de l'alimentation sommaire au début du siècle. Ils sont désormais associés, bien plus souvent, au manioc, au taro, au riz de montagne, au maïs, au mil, aux arachides, à l'huile de palmiste, aux variétés de haricots et de légumes, aux diverses sortes de condiments, à la banane plantain et autres fruits, amandes, etc..\n\n\n==== Seconde guerre mondiale ====\nEn 1939, Bouaké compte a minima dans son cœur urbain 6 300 habitants. Lorsqu'après la défaite de 1940, les importations africaines, notamment ivoiriennes, ne parviennent plus au port de Marseille, des quartiers de la grande ville française commencent, dès septembre, à souffrir de la faim et au fil des mois de détester les promesses inconsistantes du régime de Vichy. Le cercle de Bouaké exporte ainsi des milliers de tonnes d'ignames vers le sud. La filature de Bouaké produit des toiles de coton de bonne qualité. En 1945, la ville accueille en incluant sa proche périphérie 22 000 habitants.\nLe quartier populaire du Koko, au nord de la voie ferrée, abrite déjà le grand marché, où transitent des noix de cola, du poisson séché et des bovins, un des points forts du commerce dioula. Autour de la grande mosquée, se trouve ainsi ce marché typique aux couleurs vives, l'un des plus grands du pays. La zone résidentielle commence à se muer plus à l'ouest en habitat précaire ou bidonville. Par contre, à l'est du vieux centre, s'élabore une zone résidentielle réservée aux privilégiés. Le quartier européen, où se concentrent les administrations et les magasins, attirent généralement dans son voisinage au nord de la voie ferrée, un flux continu de migrants ruraux qui multiplient les quartiers d'habitation en lotissement ordonné ou en aménagement précaire ou spontané et insensiblement commence à créer une grande ville.\n\n\n==== Après le milieu du XXe siècle ====\nLa ferme modèle de Bouaké participe à la lutte contre les épizooties, un accroissement, en quantité et en qualité, de la viande de boucherie est observé sur les étals de la ville et de ses environs. Une politique de construction scolaire, nettement plus volontaire et structurée, est lancée après guerre, et Bouaké compte déjà un collège de garçon et multiplie les formations techniques. L'IRCT ou institut de recherche sur les cotons et les textiles connaît un développement indéniable après une cruelle éclipse : la reprise des cultures du coton en 1947-48, à la suite de leurs abandons pendant la guerre, lui donne un second souffle. La station cotonnière réputée de Bouaké retrouve le succès avec la variété N'Kourala adoptée par les vigoureux cultivateurs baoulés. Le centre ville de Bouaké, selon les statistiques coloniales encore ouvertement discriminantes vers 1950, compte plus de 25 000 habitants contre seulement 850 Européens.\nL'essor du transport aérien après guerre est précoce, du fait de la difficulté du transport sur les routes et pistes. L'aéroport, à 7 km de Bouaké, avec deux pistes latéritiques disposées en X de 1 200 m de long et 40 m de large à la fin des années quarante, développe des lignes régulières avec Abidjan et Bobo-Dioulasso. Le transport ferroviaire, en dehors du fret, n'a plus qu'un rôle local ou limité aux migrations des travailleurs saisonniers.\n\nLe projet du barrage de Kossou, à une centaine de kilomètres sur le fleuve Bandama, est étudié dès 1950. Les autorités ivoiriennes le réalisent presque vingt ans plus tard, pleinement conscientes des effets prévisibles de ce grand chantier chassant 100 000 habitants et inondant de vastes superficies de terres arables. La prise en charge d'une réorganisation économique s'effectue en créant l'AVB, c'est-à-dire l'autorité pour l'aménagement du Bandama. L'AVB doit surtout empêcher un glissement systématique de la population évacuée vers Abidjan et promouvoir divers centres locaux de relogement, en particulier renforcer le rôle directeur de Bouaké. D'un point de vue technocratique, commun dans les années cinquante, le barrage hydroélectrique est une vraie solution pour produire de l'énergie transportable à faible coût, étendre les réserves en eau pour lutter contre les sécheresses, et même renforcer une activité de pêche lacustre, avec des pêcheurs baoulés. Après 1969 et la naissance d'une écologie scientifique et politique, la même réalisation paraît revue en suite de désastres annoncée, d'abord sur les écosystèmes et leur biodiversité, ensuite sur les modestes paysans déplacés relogés ou parqués sur des hauteurs souvent incultes ou vite asséchées.\n\nDe 1952 à 1966, le centre connaît déjà une forte densification, la ville s'étend au nord et à l'ouest, certaines localités comme Koko ou Liberté étant transformées en lotissements. En 1957, le maire de Bouaké, Djibo Sounkalo et le maire de Villeneuve-sur-Lot Jacques Raphaël-Leygues expriment leur volonté de faire un partenariat des deux villes : le 27 juillet 1957, cette expression de partenariat se solde par un jumelage des deux municipalités. De 1966 à 1982, Bouaké, nouvellement entrée dans la période indépendante, connaît des modifications spatiales importantes avec l'absorption de nouveaux villages. Des localités périphériques intègrent la ville : il s'agit de Belleville, Broukro, Konankankro. Dans cette atmosphère d'expansion, des riverains ruraux des quartiers péri-centraux sont déplacés afin de permettre la réalisation d'importants programmes de voirie. En 1960, Bouaké atteint 12 000 habitants. En 1971, le Centre du riz pour l'Afrique est créé et installe son siège dans la ville. Les champs de riz bordent le quartier N'Gattakro.\nDans les années 1980, la transformation de Bouaké atteint sa « phase finale » et conduit à sa configuration actuelle. Bouaké, ville parfois cosmopolite avec ses quartiers haoussa et mossi, ses bouchers mauritaniens, ses vendeurs de tissus senoufos... dispose d'une belle cathédrale catholique et d'une grande mosquée. Dans le quartier N'Gattakro, d'anciens paysans baoulés maîtrisent la sculpture sur bois traditionnelle. Le rayon d'extension de Bouaké est de 7,6 kilomètres ; tous les villages figurant dans cet espace sont intégrés à Bouaké. Depuis 1980, la ville s'est étendue de plus de 1 200 hectares. À la fin des années 1990, plus de 4000 personnes sont encore employées dans le secteur textile, pourtant soumis à la concurrence mondiale. Les usines de coton, ainsi que les fabriques d'anacarde (noix de colas), de tabac (cigarettes) et d'alcool sont pleinement actives. Les instituts de recherches sur l'élevage et les fibres textiles tropicales acquièrent une grande renommée.\nPolitiquement, de 1960 à 2000, Bouaké vit au rythme de la Côte d'Ivoire : trente-trois ans de « règne » de Félix Houphouët-Boigny, succession d'Henri Konan Bédié en 1993, puis coup d'État de Noël 1999, fomenté par Robert Guéï qui destitue H.K. Bédié à la tête du « pays d'Éburnie ».\n\n\n=== XXIe siècle ===\n\n\n==== Élections de 2000 ====\nEn 2000, Laurent Gbagbo remporte l’élection présidentielle avec 59 % des suffrages face à Robert Guéï, qui refuse d'admettre sa défaite et reste en fonction. À Abidjan, une révolte populaire éclate en faveur de Laurent Gbagbo, ce qui lui permet, sous cette pression populaire, de devenir président de la République, le 26 octobre, alors que le général Guéï ne reconnaît sa légitimité que le 13 novembre. Lors des élections législatives organisées le 10 décembre suivant, le FPI apporte au nouveau président élu une confortable majorité de 91 sièges, contre 70 au PDCI-RDA, l'ancien parti unique qui a dirigé le pays pendant plus de trente ans, et 16 indépendants. La Côte d'Ivoire, et notamment sa capitale économique et principale métropole, Abidjan, est le théâtre, pendant ces élections, d'agitations retentissantes suivies de violents affrontements. Pour sa part, Bouaké, tout en prêtant une oreille attentive aux évènements, ne vibre pas au « son violent et sanguinaire » d'Abidjan.\n\n\n==== 2002 : la prise de Bouaké ====\nDeux ans plus tard, Bouaké devient le bastion des rebelles opposés au gouvernement central d'Abidjan qui occupent la moitié nord du pays. Le 19 septembre, des soldats rebelles venus du Burkina Faso tentent de prendre le contrôle de la ville d'Abidjan. Après l'échec de leur tentative, les putschistes sont repoussés et se replient sur Bouaké et les villes ivoiriennes du nord. La rébellion militaire, qui prend quelques mois plus tard le nom de Forces nouvelles, occupe progressivement la moitié nord du pays, le coupant ainsi en deux : \n\nle Sud tenu par les Forces armées nationales de Côte d’Ivoire (FANCI) et\nle Nord tenu par les Forces nouvelles.\nBouaké, la plus peuplée des villes sous le contrôle de la rébellion en 2002, devient alors la « capitale des rebelles ».\n\n\n==== Bouaké, capitale des rebelles et rivale d'Abidjan ====\nDès cet instant, Bouaké est symboliquement opposée à Abidjan, cette dernière devenant « Abidjan, capitale des loyalistes et du sud » et « Bouaké, capitale des rebelles et du pays nordique » (le territoire occupé par les rebelles représente 60 % du territoire national ivoirien). Bouaké qui n'a pas connu la violence des derniers mois de 2000, observe des combats entre rebelles et forces gouvernementales, et passe de mains en mains ; des exécutions sommaires se multiplient, de chaque côté. Les Forces nouvelles exécutent des centaines de militaires loyalistes notamment au Stade de Bouaké qui connaît alors sa « période noire ». Des recrutements de forces sont opérés chez les adolescents bouakéens afin d'intégrer les Forces armées des Forces nouvelles. Durant les jours suivants et jusqu'au mois de novembre, de nombreux syndicalistes, étudiants, opposants politiques du RDR ou des partis proches du RDR, soupçonnés d'être à l'origine de la rébellion, ou militants d'organisations communistes sont exécutés par les forces de l'ordre ou par des miliciens. Trois cents personnes au total ont ainsi été assassinées à l'automne 2002. Des centaines d'étrangers ou de personnes suspectes sont également massacrées par les FANCI ou les mercenaires libériens.\n\nPour répondre à ces massacres loyalistes, des scènes similaires ont lieu à Bouaké entraînant la fuite vers le sud d'un million d'Ivoiriens alors appelés « déplacés de guerre ». Parmi les principaux dirigeants des rebelles, Guillaume Soro, chef du Mouvement patriotique de Côte d'Ivoire (MPCI), parti principal des rebelles, est issu du syndicat étudiant proche du FPI de Laurent Koudou Gbagbo, mais a aussi été colistier d'une candidate RDR aux élections législatives de 2000, Henriette Diabaté. Les soutiens augmentent progressivement : Ouagadougou se positionne derrière Bouaké tandis que Pretoria se range derrière Abidjan.\n\n\n==== Tentative de retour de paix ====\nLe 26 janvier 2003, les accords Kléber (dits « de Marcoussis »), sont signés et très vite contestés à Abidjan. Le 27 février 2004, dans sa résolution 1528, le Conseil de sécurité des Nations unies autorise la formation de l'Opération des Nations unies en Côte d'Ivoire (ONUCI), qui regroupe les forces françaises et celle de la CEDEAO (Communauté économique des États de l'Afrique de l'Ouest) (ECOMOG), pour une durée initiale de douze mois à compter du 4 avril 2004.\n\n\n==== Exactions et crimes ====\nBien que le nord de la Côte d'Ivoire soit considéré par les rebelles comme libéré, de nombreuses exactions ont été commises un peu partout dès l'automne 2002. Plusieurs massacres ont été commis dans la ville et les environs de Bouaké, provoquant la fuite d'habitants. Plusieurs charniers et fosses communes ont été trouvés par l'ONU et des organisations non gouvernementales comme Amnesty International.\nParallèlement, les rebelles mettent à sac les banques de la Banque centrale des États de l'Afrique de l'Ouest (BCEAO) de Bouaké. Bien que le butin ne soit pas connu avec précision, il est estimé à plusieurs milliards de francs CFA (un milliard de francs CFA = un million et demi d'euros). Plusieurs militaires français de l'opération Licorne sont arrêtés pour avoir ramassé des sacs remplis de billets abandonnés par les pillards.\n\n\n==== Retour des tensions ====\n\n\n===== Signe de tensions =====\nDès octobre 2004, la tension remonte entre Bouaké et Abidjan et des signes indiquent que les deux camps désirent en découdre à nouveau. Des soldats de l'ONU ouvrent le feu sur des manifestants défavorables au désarmement des rebelles le 11 octobre. Les Forces nouvelles (FN), annoncent le 13 octobre leur refus de se laisser désarmer face aux achats massifs d'armes des Forces armées nationales de Côte d'Ivoire (FANCI). Elles ont en effet intercepté deux camions des FANCI chargés d'armes lourdes faisant route vers la ligne de démarcation. Le 28 octobre, elles décrètent l'état d'urgence dans le nord du pays.\n\n\n=== Opération Dignité ===\nAbidjan décide d’une contre-offensive, baptisée opération Dignité (parfois appelée opération César). Un film de propagande soutient que cette opération s'est faite avec l'accord de l'Élysée, mais sur ce point, les commentateurs politiques ne sont pas d'accord. Didier Fassio et Elio Comarin, dans leur reportage La bataille d'Abidjan, diffusé sur Arte, en 2006, affirment que Paris était d’accord. Le journal L'Express soutient le contraire. De son côte, le Nouvel Observateur suppose que cet accord de la France serait un malentendu entre Laurent Gbagbo et Jacques Chirac.\nLa responsabilité de la prise de décision du bombardement n’est toujours pas établie. Le site Abidjan.net laisse, cependant, entendre que c’est le Chef d’État-Major ivoirien qui aurait décidé seul d’attaquer l’armée française. L'information est relayée par Bakchich info. Le 4 novembre, l'aviation récente des FANCI commence des bombardements sur Bouaké. Des combats opposent les forces terrestres les jours suivants mais les FANCI ne parviennent pas à percer. Au total, les Forces nouvelles annoncent la mort de 85 civils lors des raids aériens du 4 et 5 novembre de l'armée ivoirienne. Les forces terrestres écrasent ensuite le bastion rebelle au cours de longs combats dans les jours qui suivent.\n\n\n==== Journées du 6 au 9 novembre ====\nLe 6 novembre 2004 a lieu le bombardement de Bouaké : bombardement par l'aviation ivoirienne d'une position de l'armée française située dans l'enceinte du lycée Descartes (lycée français de Bouaké) qui fait neuf morts et 39 blessés parmi les militaires du contingent français. Un scientifique américain du Centre du riz pour l'Afrique est également tué. L'armée française neutralise complètement l'aviation ivoirienne dans les jours qui suivent. S'ensuivent de violents affrontements entre Jeunes Patriotes et armée française à Abidjan. Face à cette situation, Charles Blé Goudé fait une déclaration solennelle dans les médias, c'est l'appel du 6 novembre.\n\n\n==== Marche vers la paix ====\nCourant décembre, le président Gbagbo relance le processus de modification de la Constitution prévu dans les différents accords, de Marcoussis comme d'Accra III. Le 17 décembre 2004, le projet est adopté par l'Assemblée nationale, 179 députés ayant voté oui contre 19 députés ayant voté non. Cette modification ne porte que sur un mot de l'article 35 : la phrase « Le candidat doit […] être exclusivement de nationalité ivoirienne, né de père et de mère ivoirien d’origine » devenant « Le candidat doit […] être exclusivement de nationalité ivoirienne, né de père ou de mère ivoirien d’origine » ce qui ouvre sa candidature à l'élection présidentielle. En novembre 2004, le président sud-africain Thabo Mbeki est mandaté par l'Union africaine comme médiateur.\n\n\n==== Accords historiques de Ouagadougou ====\n\nLe 4 mars, de nouveaux accords de paix sont signés à Ouagadougou. À la différence des précédents accords, un dialogue direct s'est établi entre les deux parties avec comme seuls médiateurs le président Blaise Compaoré, désigné comme facilitateur, et la communauté catholique Sant'Egidio qui a œuvré très discrètement depuis les accords de Marcoussis.\n\nCet accord a conduit le président Laurent Gbagbo à nommer le 29 mars Guillaume Soro, secrétaire général du MPCI, chef d'un gouvernement de transition dont la liste des membres est fixée par décret le 7 avril. Dans la perspective d'une sortie de crise, une ordonnance est publiée le 12 avril. Elle proclame une amnistie sauf pour les infractions économiques. Un des principaux points de l'accord de Ouagadougou est la mise en place d'une procédure de révision des listes électorales qui devrait permettre l’inscription de trois millions de nouveaux électeurs.\nLa « zone de confiance », qui désignait la zone de séparation entre zone rebelle et zone loyaliste, est progressivement démantelée à partir du 16 avril, comme prévu dans ces accords.\n\n\n==== Attentat du 29 juin ====\n\nLe 29 juin 2007, Guillaume Soro (Premier ministre ivoirien) échappe à un attentat à la roquette lors de l'atterrissage de l'avion dans lequel il était à l'aéroport de Bouaké. Quatre passagers sont décédés (deux gardes de corps de Soro, un membre de son cabinet et un journaliste) et plusieurs sont grièvement blessés.\n\n\n==== Flamme de la paix ====\n\nLe 30 juillet 2007, pour sceller la paix en Côte d’Ivoire, la cérémonie de la Flamme de la paix est organisée pour la première fois au stade municipal de Bouaké rebaptisé à ce jour « stade de la Paix ». Ce jour est supposé férié dans le calendrier ivoirien.\n\n\n== Administration ==\nLa grande ville est membre de l'Union des villes et communes de Côte d’Ivoire, de l'Union des villes africaines et de l'Association internationale des maires francophones, présidée en particulier par des maires de Paris, Bertrand Delanoë puis Anne Hidalgo. Elle est également membre de la Fédération Mondiale des Cités Unies (FMCU).\nLa municipalité est officiellement autonome depuis 1969. En janvier 1978 une loi confirme et institue 27 communes de plein exercice sur le territoire du pays. C'est en application de cette nouvelle organisation que Michel Konan Blédou du PDCI-RDA est élu maire en 1980 pour succéder à Djibo Sounkalo (PDCI-RDA). Il est réélu en 1985 pour un second et dernier mandat. En 1990, Antoine Konan, du même parti politique, lui succède en tant que maire de Bouaké. Cinq plus tard, Denis Konan Konan, également membre du PDCI-RDA, est élu maire de Bouaké. Aux élections municipales de 2000, Fanny Ibrahima, du RDR, gagne la mairie de la ville, devenant ainsi le premier maire n'appartenant pas au PDCI-RDA, l'ancien parti unique au pouvoir dans le pays pendant trente-cinq ans. Aux élections locales de 2013, les premières autorisées depuis la fin de la crise politico-militaire en Côte d'Ivoire, Nicolas Youssouf Djibo, candidat indépendant, fils du premier maire de la ville Djibo Sounkalo, est à son tour élu maire.\n\nLa crise politico-militaire s'étend sur dix années de 2002 à 2011. Bouaké et la majeure partie des localités du Centre, sont placées sous l'administration du MPCI, puis des Forces nouvelles de Côte d'Ivoire. Bouaké se trouvait de fait sous l'autorité unique d'un « commandant de zone » (« com-zone »), désigné par le secrétaire général des Forces nouvelles de Côte d'Ivoire puis premier ministre, Guillaume Soro, à l'instar de chacun des dix secteurs de la zone nord ivoirienne : Bouaké est désignée « zone no 3 » depuis 2006. En 2008, cette autorité militaire a été confiée à Chérif Ousmane, lequel a succédé à Tuo Fozié. Cette autorité transitoire cohabite avec celle des fonctionnaires de l'État, préfets et sous-préfets, revenus dans la région, avant le retour démocratique de mars/avril 2013.\n\nLe département, collectivité territoriale, est administré par un conseil général conduit par son président en vertu de la loi no 2001-477 du 9 août 2001 relative à l'organisation des départements en Côte d'Ivoire.\n\nLa région de Gbêkê, avec trente autres collectivités Territoriales Régionales, est créée en 2013 par le décret n° 2013-294 du 2 mai 2013.\nAprès la longue crise post-électorale, sont organisées en mars 2013 les élections régionales en application du nouveau du Decret-n°2013-477-du-02-07-2013 fixant les modalités de fonctionnement des bureaux des municipalités et des conseils régionaux. Ces élections sont remportées par Jean-Louis Abonoua, candidat du groupement politique RHDP. En 2018, Jacques Mangoua, candidat du Pdci-Rda est élu président du conseil régional du Gbêkê. Mais, confronté à des ennuis judiciaires quelques mois après son élection qui finissent par le conduire en prison, il est suspendu en janvier 2022. Dès sa sortie de prison, le conseil régional du Gbêkê est placé sous contrôle étatique, et sous l'autorité locale du préfet Tuo Fozié, afin de remédier aux dysfonctionnements internes. En septembre 2023, Jacques Konan Assahoré est élu président de ce conseil régional, toujours supervisé par une commission étatique. En 2025, la population régionale du Gbêkê, qui concentrait en 2021 la plus forte densité du corps électoral ivoirien après le grand district autonome d'Abidjan, avoisine 1,35 million d’habitants.\nÁ l'image de la plupart des villes et villages africains, une organisation traditionnelle, dite coutumière, coexiste avec celle de l'État : c'est ainsi qu'un « conseil des anciens », dirigé par le « chef de canton », siège périodiquement ou occasionnellement sous l’« arbre à palabres ».\n\n\n== Représentation politique ==\n\nL'Assemblée nationale de Côte d'Ivoire compte 223 députés élus pour cinq ans. La ville de Bouaké comporte trois circonscriptions.\n\nLe mandat de l’Assemblée nationale élue en 2001 s'achevait le 16 décembre 2005. Mais, en raison de la crise politico-militaire de 2002, les élections législatives n'ont pas eu lieu et l’Assemblée nationale en place est demeurée en fonction. En 2023, Nicolas Youssouf Djibo devient le maire de Bouaké sous la casquette de parti politique RDR.\n\n\n== Société ==\n\n\n=== Démographie ===\nÀ la création de la ville, en 1910, Bouaké est d'abord essentiellement peuplée des marchands musulmans itinérants nommés \"dioulas\" encadrés par quelques administrateurs français, ainsi que divers groupes africains réfugiés, amenés par les troupes coloniales, composées le plus souvent de soldats africains engagés sous l'uniforme français, ces derniers étant le plus souvent en mouvement ou en manœuvre, puis rentrant chez eux après leurs périodes de service. Les mesures de clémence après la courte guerre avaient déjà permis le timide retour aux villages des autochtones baoulés, ainsi que d'autres Africains émigrés, même si le courant migratoire, orienté vers l'est, à commencer par la Gold Coast, était amplement défavorable à la région. Si la croissance lors des trois décennies suivantes est assurément locale, essentiellement venue des campagnes voisines baoulées, les migrations allogènes ou en effet retour, venues du Sénégal, du Soudan français (devenu Mali), de Haute-Volta (appelée par la suite Burkina-Faso), de Guinée française (dénommée ensuite Guinée-Conakry), du Togo ou du Dahomey (devenu Bénin) ne sont nullement négligeables.\nAu moment de l'indépendance de la Côte d'Ivoire, en 1960, les habitants sont plus de 60 000. Dix ans plus tard, cette population a doublé grâce à une immigration issue des pays voisins (Guinée-Conakry, Mali, Burkina Faso, Niger et Sénégal) et à une forte natalité. Selon l'Encyclopædia Universalis, Bouaké englobe 19000 habitants en 1946, 113000 en 1969, 333000 en 1988 et 573700 en 2005. Selon la revue de géographie Dalogéo, la population est passée de 84 846 habitants en 1965 à 536184 habitants en 2014. En 2021 la Bouaké compte  une population de 832 371 habitants.\nLa population bouakéenne, est constituée en grande partie de Baoulés, dont les principaux marqueurs culturels sont originaires du Ghana du XVIIIe siècle. Étant la deuxième ville la plus peuplée de la Côte d'Ivoire, Bouaké a bénéficié d'une immigration extra-nationale et d'une assez forte immigration régionale des peuples dioula, agni, akyé, bété, mossi, Sénoufos…\n\n\n=== Langues ===\n\nLa langue traditionnelle de la ville, néanmoins marquée par une précoce bigarrure linguistique du fait des mélanges de populations lors des premières périodes de croissance, était le baoulé. Aujourd'hui, la langue usuelle, la plus commune vient du nord : il s'agit du dioula, langue véhiculaire, parlée et comprise en particulier par la majeure partie de la population commerçante de Bouaké.\nDepuis l'indépendance, la langue officielle écrite à Bouaké et dans toute la Côte d'Ivoire est le français. Le français parlé à Bouaké, comme à Abidjan, est le français populaire ivoirien, FPI ou français de moussa. Celui-ci se distingue du français standard par la prononciation et l'apport de mots et d'expressions de migrants du Mali, de Guinée et du Burkina Faso. Une autre forme marginale de français parlé ou FPI à Bouaké ou Abidjan est le nouchi qui est une sorte d'argot parlé surtout par les jeunes.\nLa seconde ville du pays, à l'instar de la capitale économique Abidjan, est toujours marquée par une grande dispersion linguistique : elle a accueilli et accueille de nombreux Ivoiriens issus de toutes les régions du pays et en pratique, toutes les langues vernaculaires du pays, environ une soixantaine, y sont pratiquées : l'attié, l'agni, le bété, le wobé…\n\n\n=== Éducation ===\nC'est à Elima, dans le sud du pays, qu'est créée la première école officielle française en Côte d'Ivoire, le 8 août 1887 avec pour instituteur Fritz-Émile Jeand'heur venu d'Algérie. Elle comptait alors 33 élèves africains qui seront les premiers lecteurs en langue française.\nL'école catholique saint Viateur s'installe durant l'entre-deux-guerres dans la partie favorisée du quartier N'Gattakro.\n\nJusqu'au début des années 1950, il n'existait pas d'école secondaire dans la colonie.\n\nEn 2008, la ville compte une université et le département comporte vingt-sept lycées et 316 écoles primaires.\n\nEn Côte d'Ivoire, le taux de scolarisation est de 74 % et l'accès à l'enseignement secondaire est réglé par un concours d'entrée en sixième à l'issue duquel un tiers des élèves est admis à poursuivre ses études.\nÀ tous les niveaux d'enseignement, c'est l'usage du français qui prévaut en vertu de l'article 1 de la constitution de 1960 qui a fait du français la seule langue officielle. Au primaire, les élèves doivent obligatoirement parler français « sous peine d'amende », y compris pendant les récréations. Les autorités affirment qu'au terme de leurs six années d'études primaires, les enfants ivoiriens auraient une maîtrise suffisante de la langue française. Au secondaire, l'anglais a été introduit comme seconde langue obligatoire ; au deuxième cycle, les élèves doivent apprendre une autre langue étrangère, l'espagnol ou l'allemand. Il en résulte que 40 % de la population est déjà « francisée », ce qui fait de la Côte d'Ivoire l'un des pays d'Afrique les plus « francophonisés ».\nLe département compte aussi trois institutions de formation et d'éducation féminine situées au chef-lieu, soit trois des 90 centres de cette nature existant dans le pays. Cette institution a pour objet de permettre aux femmes analphabètes, aux jeunes filles non scolarisées ou déscolarisées, aux femmes agricultrices de trouver une opportunité pour le développement d'aptitudes nouvelles permettant leur insertion ou leur autonomie.\n\n\n=== Santé ===\nLa ville dispose d'une offre de soins complète. Outre, les centres de tradipratiques et de médecine traditionnelle, les officines illégales de ventes de médicaments en pleine rue, il existe plusieurs centres de santé et des pharmacies. La ville comporte des polycliniques, et des établissements spécialisés (vétérinaire, dermatologie, dentiste, optométrie, maternité, psychologie, pédiatrie, etc.).\nBouaké est par ailleurs la ville où a été fondée l'Association Saint-Camille-de-Lellis dans les années 1990. Cette association a à Bouaké 4 centres spécialisés en psychiatrie communautaire et un hôpital général. Bouaké dispose également d'un hôpital psychiatrique public.\n\n\n=== Urbanisme et habitat ===\nLa ville de Bouaké est composée de plusieurs quartiers et de quelques villages alentour. Ces villages, du fait des facteurs démographiques sont progressivement phagocytés par certains quartiers. Les différents quartiers de la ville sont les suivants :\n\nAu nord-est : Dougouba ; Liberté ; Kodiakoffikro ; Attienkro ; Dar-es-salam 2 et 3 ; Camp Militaire ; Belleville 1 et 2 ; Sokoura ; IDESSA ; Kanakro ;\nAu nord-ouest : Koko ; Lycée Municipal ; Zone industrielle ; Tièrèkro ; Gonfreville (tirant son nom des usines de textile de Robert Gonfreville) ; Niankoukro ; Aéroport ; Konankankro ; Allokokro ; Mamianou ; Kamounoukro ; Dar-es-salam 1, 2 et 3 ; Tolla Kouadiokro ; Beaufort ;\nAu sud-est : Nimbo ; Air France 1, 2 et 3 (devant leur nom à l'agence Air France de Bouaké) ; N'Gouatanoukro ; Kennedy ;\nAu sud-ouest : N'Gattakro ; Ahougnanssou ; Broukro 1 et 2 ; Houphouët-ville ; N'Dakro ;\nAu centre : Commerce.\n\n\n== Lieux de culte, d'études religieuses ou de prières ==\n\nParmi les lieux de culte, il y a principalement diverses mosquées musulmanes. La grande mosquée de Bouaké, emblématique de l'esprit pacifique et cosmopolite de la ville, impose son double élancement architectural vers le ciel, avec ses arches en ogives et ses claustra ornés de motifs stylisés. Elle est confiée au neuvième imam de Bouaké, El Hadj Touré Bajawari.\nIl y a aussi diverses églises et divers temples chrétiens : la cathédrale Sainte-Thérèse de l'enfant Jésus, siège de l'Archidiocèse de Bouaké sous la direction de Mgr Assanvo Ahiwa, nommé en 2020 par le pape François pour l'Église catholique, à proximité de l'effervescence du grand marché, ainsi que les autres lieux de culte de l'Église méthodiste unie Côte d'Ivoire (Conseil méthodiste mondial), de l'Union des Églises baptistes missionnaires en Côte d'Ivoire (Alliance baptiste mondiale), et des Assemblées de Dieu.\nL'ordre bénédictin est présent à Bouaké, avec pour les moines le monastère Sainte Marie de Bouaké, fondé entre 1959 et 1960 et les moniales du monastère de La Bonne Nouvelle, installé entre 1962 et 1963 dans la savane baoulée en périphérie de la ville. En 2015, les Bénédictins, actifs aussi dans des activités agro-pastorales, l'élevage de poulets de race spécifique, la production de confitures de fruits, de thé de Gambie, de miel et de spécialités laitières fermentées, mais aussi les services d'hôtellerie, sont à l'origine d'une association d'entraide et de bien-être, qui apporte une assistance concrète, médico-sociale avec des soins infirmiers, sans distinction d'origine ou de religion, à la population vulnérable du quartier voisin d’Oliénou.\n\n\n== Économie ==\n\nL'économie de la ville, ainsi que son rôle tertiaire formateur et universitaire auprès de la jeunesse régionale, a été fortement sinistrée par ces années de crise militaro-politique, entraînant un pernicieux effilochement structurel. Il n'y a pas eu de grand plan de relance de l'économie urbaine, pour combler les affres de la période de 2002 à 2008, comme le déplorait le maire Nicolas Djibo. Cependant, Bouaké resterait le troisième pôle économique du pays, loin après Abidjan et San-Pédro. Le PIB de Bouaké est de 0,758 milliards de dollars soit un peu plus de 3 % du PIB ivoirien.\nLa ville de Bouaké est en effet située au carrefour des grands axes routiers et ferroviaires, et à la lisière de deux grandes zones à économies complémentaires, une situation géographique faisant d'elle un lieu privilégié d'échanges. Elle possède le seul marché de gros d'Afrique de l'Ouest, app",
+ "images": [
+  {
+   "file": "File:Vendeur d'aubergines à Bouaké 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Vendeur_d%27aubergines_%C3%A0_Bouak%C3%A9_01.jpg/1280px-Vendeur_d%27aubergines_%C3%A0_Bouak%C3%A9_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeur_d%27aubergines_%C3%A0_Bouak%C3%A9_01.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "BorisAhonon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image with the theme \"Farm to Plate\" from:",
+   "date": "2025-03-15 09:56:36",
+   "categories": [
+    "Bouaké",
+    "Eggplants in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Station Bouake.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Station_Bouake.jpg/1280px-Station_Bouake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Station_Bouake.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Berete225",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "un appercu de la station Pétro Ivoire de Bouaké",
+   "date": "2026-10-24 02:03:13",
+   "categories": [
+    "Bouaké"
+   ]
+  },
+  {
+   "file": "File:Autoroute principale à Bouaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Autoroute_principale_%C3%A0_Bouak%C3%A9.jpg/1280px-Autoroute_principale_%C3%A0_Bouak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Autoroute_principale_%C3%A0_Bouak%C3%A9.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "K. Rehoboth",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Bitume, voiture et moto",
+   "date": "2026-10-23 22:28:53",
+   "categories": [
+    "Bouaké",
+    "Roads in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Abattoirs de bouaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Abattoirs_de_bouak%C3%A9.jpg/1280px-Abattoirs_de_bouak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Abattoirs_de_bouak%C3%A9.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "K. Rehoboth",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Entrée principale de l'abattoirs",
+   "date": "2026-10-23 22:18:28",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Boutique de vente à la place de la paix de Bouaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Boutique_de_vente_%C3%A0_la_place_de_la_paix_de_Bouak%C3%A9.jpg/1280px-Boutique_de_vente_%C3%A0_la_place_de_la_paix_de_Bouak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boutique_de_vente_%C3%A0_la_place_de_la_paix_de_Bouak%C3%A9.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "boutique de vente à la place de la paix de Bouaké",
+   "date": "2026-10-23 01:43:15",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Bâtiment 1 place de la paix de Bouaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/B%C3%A2timent_1_place_de_la_paix_de_Bouak%C3%A9.jpg/1280px-B%C3%A2timent_1_place_de_la_paix_de_Bouak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:B%C3%A2timent_1_place_de_la_paix_de_Bouak%C3%A9.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "bâtiment 1 place de la paix de Bouaké",
+   "date": "2026-10-23 01:41:40",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Banque Bouake.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Banque_Bouake.jpg/1280px-Banque_Bouake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Banque_Bouake.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Berete225",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "une vue globale d'une banque de Bouake",
+   "date": "2026-10-24 02:09:14",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Banque Bouaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Banque_Bouak%C3%A9.jpg/1280px-Banque_Bouak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Banque_Bouak%C3%A9.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Berete225",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "vue générale de la Banque",
+   "date": "2026-10-24 02:13:46",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Boulangerie Bouaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Boulangerie_Bouak%C3%A9.jpg/1280px-Boulangerie_Bouak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boulangerie_Bouak%C3%A9.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Berete225",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Vue gbole de la boulangerie Lara Bouake",
+   "date": "2026-10-24 02:21:23",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Baobab à Bouaké 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Baobab_%C3%A0_Bouak%C3%A9_1.jpg/1280px-Baobab_%C3%A0_Bouak%C3%A9_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Baobab_%C3%A0_Bouak%C3%A9_1.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Bamba225",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Vue de l'agence Baobab",
+   "date": "2026-10-23 23:53:33",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:CHR de Bouaké 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/CHR_de_Bouak%C3%A9_1.jpg/1280px-CHR_de_Bouak%C3%A9_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CHR_de_Bouak%C3%A9_1.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "façade d'entrée du CHR de Bouaké",
+   "date": "2026-10-22 19:40:25",
+   "categories": [
+    "Buildings in Bouaké",
+    "Health centers in Bouaké"
+   ]
+  },
+  {
+   "file": "File:CHR de Bouaké 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/CHR_de_Bouak%C3%A9_2.jpg/1280px-CHR_de_Bouak%C3%A9_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CHR_de_Bouak%C3%A9_2.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Entrée du CHR de Bouaké",
+   "date": "2026-10-22 19:41:40",
+   "categories": [
+    "Buildings in Bouaké",
+    "Health centers in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Cité can.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Cit%C3%A9_can.jpg/1280px-Cit%C3%A9_can.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cit%C3%A9_can.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jonathankipre",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "entrée principale de la cité",
+   "date": "2026-10-22 21:00:44",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Cité can 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cit%C3%A9_can_2.jpg/1280px-Cit%C3%A9_can_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cit%C3%A9_can_2.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jonathankipre",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "entrée principale de la cité",
+   "date": "2026-10-22 21:01:02",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Clinique principale CHR Bouaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Clinique_principale_CHR_Bouak%C3%A9.jpg/1280px-Clinique_principale_CHR_Bouak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Clinique_principale_CHR_Bouak%C3%A9.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "entrée de la Clinique principale du CHR Bouaké",
+   "date": "2026-10-22 20:17:39",
+   "categories": [
+    "Buildings in Bouaké",
+    "Health centers in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Centre commercial de Bouake.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Centre_commercial_de_Bouake.jpg/1280px-Centre_commercial_de_Bouake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Centre_commercial_de_Bouake.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Berete225",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "vue générale de quelques grandes boutiques a Bouake",
+   "date": "2026-10-24 01:52:32",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:CHR 1 de Bouaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/CHR_1_de_Bouak%C3%A9.jpg/1280px-CHR_1_de_Bouak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CHR_1_de_Bouak%C3%A9.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "service d'oxygène médicale du CHR de Bouaké",
+   "date": "2026-10-22 20:14:06",
+   "categories": [
+    "Buildings in Bouaké",
+    "Health centers in Bouaké"
+   ]
+  },
+  {
+   "file": "File:CHR de Bouaké 4.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/CHR_de_Bouak%C3%A9_4.jpg/1280px-CHR_de_Bouak%C3%A9_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CHR_de_Bouak%C3%A9_4.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Bâtiment du CHR de Bouaké",
+   "date": "2026-10-22 20:11:07",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:CHR de Bouaké 6.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/CHR_de_Bouak%C3%A9_6.jpg/1280px-CHR_de_Bouak%C3%A9_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CHR_de_Bouak%C3%A9_6.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "service de gynécologie du CHR de Bouaké",
+   "date": "2026-10-22 20:06:44",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:CHR de Bouaké 7.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/CHR_de_Bouak%C3%A9_7.jpg/1280px-CHR_de_Bouak%C3%A9_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CHR_de_Bouak%C3%A9_7.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "service de gynécologie du CHR de Bouaké",
+   "date": "2026-10-22 20:06:40",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:CHR de Bouaké 8.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/CHR_de_Bouak%C3%A9_8.jpg/1280px-CHR_de_Bouak%C3%A9_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CHR_de_Bouak%C3%A9_8.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "service de gynécologie du CHR de Bouaké",
+   "date": "2026-10-22 20:06:07",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:CHR de Bouaké 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/CHR_de_Bouak%C3%A9_10.jpg/1280px-CHR_de_Bouak%C3%A9_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CHR_de_Bouak%C3%A9_10.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Service de Maternité du CHR de Bouaké",
+   "date": "2026-10-22 20:04:17",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:CHR de Bouaké 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/CHR_de_Bouak%C3%A9_12.jpg/1280px-CHR_de_Bouak%C3%A9_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CHR_de_Bouak%C3%A9_12.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Bâtiment du CHR de Bouaké",
+   "date": "2026-10-22 20:02:16",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:CHR de Bouaké 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/CHR_de_Bouak%C3%A9_14.jpg/1280px-CHR_de_Bouak%C3%A9_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CHR_de_Bouak%C3%A9_14.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Bâtiment du CHR de Bouaké",
+   "date": "2026-10-22 20:00:12",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:CHR de Bouaké 23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/CHR_de_Bouak%C3%A9_23.jpg/1280px-CHR_de_Bouak%C3%A9_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CHR_de_Bouak%C3%A9_23.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Parking de motos du CHR de Bouaké",
+   "date": "2026-10-22 19:40:40",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:CHR de Bouaké 22.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/CHR_de_Bouak%C3%A9_22.jpg/1280px-CHR_de_Bouak%C3%A9_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CHR_de_Bouak%C3%A9_22.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Beky2",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "service acceuil du CHR de Bouaké",
+   "date": "2026-10-22 19:42:30",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Entrée du marché de gros de Bouaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Entr%C3%A9e_du_march%C3%A9_de_gros_de_Bouak%C3%A9.jpg/1280px-Entr%C3%A9e_du_march%C3%A9_de_gros_de_Bouak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_du_march%C3%A9_de_gros_de_Bouak%C3%A9.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "K. Rehoboth",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Vu de face du pont bascule",
+   "date": "2026-10-23 23:51:14",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Grand marché.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Grand_march%C3%A9.jpg/1280px-Grand_march%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Grand_march%C3%A9.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jonathankipre",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "vue de l'extérieur d'un bâtiment",
+   "date": "2026-10-23 02:28:35",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Grande mairie de Bouake 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Grande_mairie_de_Bouake_2.jpg/1280px-Grande_mairie_de_Bouake_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Grande_mairie_de_Bouake_2.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "Chichane",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Façade de la grande mairie de Bouake 2",
+   "date": "2026-10-21 10:55:29",
+   "categories": [
+    "Bouaké"
+   ]
+  },
+  {
+   "file": "File:Agence BCEAO Bouaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Agence_BCEAO_Bouak%C3%A9.jpg/1280px-Agence_BCEAO_Bouak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agence_BCEAO_Bouak%C3%A9.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "GKAIN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "vue Générale de l\"agence BCEAO",
+   "date": "2026-10-21 09:07:35",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Boulevard Stade de Bouaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Boulevard_Stade_de_Bouak%C3%A9.jpg/1280px-Boulevard_Stade_de_Bouak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boulevard_Stade_de_Bouak%C3%A9.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "GKAIN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Boulevard Stade de Bouaké n'gattakro",
+   "date": "2026-10-21 09:16:05",
+   "categories": [
+    "Buildings in Bouaké",
+    "Streets in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Entrée Aéroport Bouaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Entr%C3%A9e_A%C3%A9roport_Bouak%C3%A9.jpg/1280px-Entr%C3%A9e_A%C3%A9roport_Bouak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_A%C3%A9roport_Bouak%C3%A9.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "GKAIN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Entrée Aéroport Bouaké",
+   "date": "2026-10-21 11:43:35",
+   "categories": [
+    "Aéroport de Bouaké"
+   ]
+  },
+  {
+   "file": "File:Agence Nationale d'Appui au Développement Rural.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Agence_Nationale_d%27Appui_au_D%C3%A9veloppement_Rural.jpg/1280px-Agence_Nationale_d%27Appui_au_D%C3%A9veloppement_Rural.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agence_Nationale_d%27Appui_au_D%C3%A9veloppement_Rural.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "GKAIN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "vue de face du portail de l'Agence Nationale d'Appui au Développement Rural",
+   "date": "2026-10-21 12:11:42",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Agence Nationale d'Appui au Développement Rural 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Agence_Nationale_d%27Appui_au_D%C3%A9veloppement_Rural_1.jpg/1280px-Agence_Nationale_d%27Appui_au_D%C3%A9veloppement_Rural_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agence_Nationale_d%27Appui_au_D%C3%A9veloppement_Rural_1.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "GKAIN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Agence Nationale d'Appui au Développement Rural vue de profil",
+   "date": "2026-10-21 12:11:44",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Agence Nationale d'Appui au Développement Rural 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Agence_Nationale_d%27Appui_au_D%C3%A9veloppement_Rural_2.jpg/1280px-Agence_Nationale_d%27Appui_au_D%C3%A9veloppement_Rural_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agence_Nationale_d%27Appui_au_D%C3%A9veloppement_Rural_2.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "GKAIN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Portail d'Agence Nationale d'Appui au Développement Rural Bouaké",
+   "date": "2026-10-21 12:11:45",
+   "categories": [
+    "Buildings in Bouaké",
+    "Signs in Bouaké"
+   ]
+  },
+  {
+   "file": "File:American Corner center.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/American_Corner_center.jpg/1280px-American_Corner_center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:American_Corner_center.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "Sako225",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Bâtiment centre Corner",
+   "date": "2026-10-21 09:58:16",
+   "categories": [
+    "Buildings in Bouaké"
+   ]
+  }
+ ]
+}

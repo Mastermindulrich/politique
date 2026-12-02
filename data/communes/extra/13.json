@@ -1,0 +1,218 @@
+{
+ "id": 13,
+ "name": "Songon",
+ "department": "Abidjan",
+ "region": "District autonome d'Abidjan",
+ "wikidata": "Q3490368",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q1397583",
+   "name": "Laurent Akran Mandjo",
+   "description": "prélat catholique ivoirien",
+   "occupations": "prêtre catholique, évêque catholique",
+   "born": "1940-11-05",
+   "died": "2020-08-25",
+   "fr": "https://fr.wikipedia.org/wiki/Laurent_Akran_Mandjo",
+   "en": "https://en.wikipedia.org/wiki/Laurent_Akran_Mandjo",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q3163816",
+   "name": "Jean-Baptiste Akassou",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1985-11-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Baptiste_Akassou",
+   "en": "https://en.wikipedia.org/wiki/Jean-Baptiste_Akassou",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q136940730",
+   "name": "Doubi Bi  Appolinaire",
+   "description": "homme politicien ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1982-12-14",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3199088",
+   "name": "Kossihouen",
+   "description": "localité du district d'Abidjan, au sud de la Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kossihouen",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q130564765",
+   "name": "Abadjin-Doumé",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abadjin-Doum%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564829",
+   "name": "Adiopodoumé",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Adiopodoum%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564855",
+   "name": "Abadjin-Kouté",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abadjin-Kout%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130600391",
+   "name": "Bago",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bago_(C%C3%B4te_d%27Ivoire)",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130607972",
+   "name": "Anguédégou",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Angu%C3%A9d%C3%A9gou",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130629907",
+   "name": "Songon Dagbé",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q130629986",
+   "name": "Ayéwahi",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q130629999",
+   "name": "Godoumé",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q130630000",
+   "name": "Abiaté 2",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q130630004",
+   "name": "Adiapoté",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q130630008",
+   "name": "Songon Kassemblé",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q130630013",
+   "name": "Songon-Té",
+   "description": "village situé de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Songon",
+  "url": "https://en.wikipedia.org/wiki/Songon",
+  "text": "Songon is a town in southeastern Ivory Coast. It is a suburb of Abidjan and is one of four sub-prefectures of Abidjan Autonomous District. Songon is also a commune. The town is located about 20 kilometres west of Abidjan city.\nVillages in the sub-prefecture include Kossihouen.\n\n\n== Notes =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Rue Débrimou (Songon).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Rue_D%C3%A9brimou_%28Songon%29.jpg/1280px-Rue_D%C3%A9brimou_%28Songon%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rue_D%C3%A9brimou_(Songon).jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Koume marcel",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Rue Débrimou dans la commune de Songon (Côte d'Ivoire)",
+   "date": "2026-09-25 16:56:15",
+   "categories": [
+    "WikiNewComers 2026",
+    "Wikimedia Côte d’Ivoire in 2026"
+   ]
+  },
+  {
+   "file": "File:Rue Bondoukou (Songon).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Rue_Bondoukou_%28Songon%29.jpg/1280px-Rue_Bondoukou_%28Songon%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rue_Bondoukou_(Songon).jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Koume marcel",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Rue Bondoukou dans la commune de Songon (Côte d'Ivoire)",
+   "date": "2026-09-26 08:27:24",
+   "categories": [
+    "WikiNewComers 2026",
+    "Wikimedia Côte d’Ivoire in 2026"
+   ]
+  },
+  {
+   "file": "File:Rue N'Té Adjamé (Songon).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Rue_N%27T%C3%A9_Adjam%C3%A9_%28Songon%29.jpg/1280px-Rue_N%27T%C3%A9_Adjam%C3%A9_%28Songon%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rue_N%27T%C3%A9_Adjam%C3%A9_(Songon).jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Koume marcel",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Rue N'Té Adjamé dans la commune de Songon (Côte d'Ivoire)",
+   "date": "2026-09-26 08:26:32",
+   "categories": [
+    "WikiNewComers 2026",
+    "Wikimedia Côte d’Ivoire in 2026"
+   ]
+  }
+ ]
+}

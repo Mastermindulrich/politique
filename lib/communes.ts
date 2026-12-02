@@ -37,6 +37,14 @@ export type Showcase = {
   coords: { lat: number; lon: number } | null;
   sources: { l: string; u: string }[];
   featured?: boolean;
+  /** History and identity, a few short paragraphs. */
+  story: string[];
+  /** Key facts ("Peuples", "Superficie", "Depuis Abidjan"...). */
+  facts: { l: string; v: string }[];
+  /** The commune's strengths, one sentence each. */
+  assets: string[];
+  /** Notable people born in or linked to the commune, with their Wikipedia article. */
+  people: { n: string; d: string; u?: string }[];
 };
 
 export const showcases = built as Showcase[];
@@ -99,6 +107,8 @@ export const formatPopulation = (n: number, lang: "fr" | "en") => new Intl.Numbe
 
 /** A photo at one of Wikimedia's standard thumbnail widths (500 for cards, 960 for the cover). */
 export function photoUrl(p: Photo, w: 250 | 500 | 960) {
+  // Openverse photos (Flickr and other free sources): its own small thumbnail for cards, the original otherwise.
+  if (p.file.startsWith("Openverse:")) return w < 960 ? `https://api.openverse.org/v1/images/${p.file.slice(10)}/thumb/` : p.thumb;
   const clean = p.thumb.split("?")[0]!;
   if (p.width && p.width <= w) return clean;
   return clean.replace(/\/\d+px-/, `/${w}px-`);

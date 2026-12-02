@@ -1,0 +1,380 @@
+{
+ "id": 86,
+ "name": "Zuénoula",
+ "department": "Zuénoula",
+ "region": "Marahoué",
+ "wikidata": "Q23090991",
+ "facts": {
+  "elevation_m": 207.0,
+  "commonsCategory": "Zuénoula"
+ },
+ "people": [
+  {
+   "qid": "Q111356678",
+   "name": "Guy Kalou",
+   "description": "acteur, réalisateur et producteur ivoirien",
+   "occupations": "acteur ou actrice, producteur ou productrice de cinéma, réalisateur ou réalisatrice de cinéma",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Guy_Kalou",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q138075861",
+   "name": "Zoma Lidé Anne",
+   "description": "ancienne athlète burkinabè",
+   "occupations": "",
+   "born": "1959-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Anne_Lid%C3%A9_Ouoba_Zoma",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q136945305",
+   "name": "Nangore Bi Doua Augustin",
+   "description": "mouvement Progressiste de Côte d'Ivoire",
+   "occupations": "personnalité politique",
+   "born": "1961-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q136945765",
+   "name": "Doua Augustin",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1961-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q139604630",
+   "name": "Tagro Danielle Sylvie",
+   "description": "journaliste web ivoirienne",
+   "occupations": "journaliste",
+   "born": "1979-11-24",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q136941995",
+   "name": "Soumahoro Mamadou",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1985-09-30",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Zuénoula",
+  "url": "https://en.wikipedia.org/wiki/Zu%C3%A9noula",
+  "text": "Zuénoula is a town in central Ivory Coast. It is a sub-prefecture of and the seat of Zuénoula Department in Marahoué Region, Sassandra-Marahoué District. Zuénoula is also a commune.\nIn 2021, the population of the sub-prefecture of Zuénoula was 78,613.\n\n\n== Villages ==\nThe 36 villages of the sub-prefecture of Zuénoula and their population in 2014 are: \n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Zuénoula (département)",
+  "url": "https://fr.wikipedia.org/wiki/Zu%C3%A9noula_(d%C3%A9partement)",
+  "text": "Le département de Zuénoula est un département de Côte d'Ivoire.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Nom d'avenue de la ville de Zuénoula en 2023 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Nom_d%27avenue_de_la_ville_de_Zu%C3%A9noula_en_2023_02.jpg/1280px-Nom_d%27avenue_de_la_ville_de_Zu%C3%A9noula_en_2023_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Nom_d%27avenue_de_la_ville_de_Zu%C3%A9noula_en_2023_02.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Nom d'avenue de la ville de Zuénoula en 2023",
+   "date": "2023-12-20 13:18:40",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Le fleuve Bandama à Zuénoula en 2023 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_01.jpg/1280px-Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_01.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le fleuve Bandama à Zuénoula dans la région de la Marahoué 01",
+   "date": "2023-12-20 13:25:24",
+   "categories": [
+    "Bandama",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Le fleuve Bandama à Zuénoula en 2023 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_02.jpg/1280px-Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_02.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le fleuve Bandama à Zuénoula dans la région de la Marahoué 02",
+   "date": "2023-12-20 13:27:49",
+   "categories": [
+    "Bandama",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Le fleuve Bandama à Zuénoula en 2023 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_03.jpg/1280px-Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_03.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le fleuve Bandama à Zuénoula dans la région de la Marahoué 03",
+   "date": "2023-12-20 13:28:04",
+   "categories": [
+    "Bandama",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Le fleuve Bandama à Zuénoula en 2023 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_05.jpg/1280px-Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_05.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le fleuve Bandama à Zuénoula dans la région de la Marahoué 05",
+   "date": "2023-12-20 13:28:28",
+   "categories": [
+    "Bandama",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Le fleuve Bandama à Zuénoula en 2023 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_04.jpg/1280px-Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_04.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le fleuve Bandama à Zuénoula dans la région de la Marahoué 04",
+   "date": "2023-12-20 13:28:21",
+   "categories": [
+    "Bandama",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Le fleuve Bandama à Zuénoula en 2023 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_06.jpg/1280px-Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_06.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le fleuve Bandama à Zuénoula dans la région de la Marahoué 06",
+   "date": "2023-12-20 13:29:15",
+   "categories": [
+    "Bandama",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Le fleuve Bandama à Zuénoula en 2023 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_15.jpg/1280px-Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_15.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le fleuve Bandama à Zuénoula dans la région de la Marahoué 15",
+   "date": "2023-12-20 13:29:20",
+   "categories": [
+    "Bandama",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Le fleuve Bandama à Zuénoula en 2023 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_07.jpg/1280px-Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_07.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le fleuve Bandama à Zuénoula dans la région de la Marahoué 07",
+   "date": "2023-12-20 13:29:18",
+   "categories": [
+    "Bandama",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Le fleuve Bandama à Zuénoula en 2023 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_12.jpg/1280px-Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_12.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le fleuve Bandama à Zuénoula dans la région de la Marahoué 12",
+   "date": "2023-12-20 13:29:35",
+   "categories": [
+    "Bandama",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Le fleuve Bandama à Zuénoula en 2023 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_13.jpg/1280px-Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_13.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le fleuve Bandama à Zuénoula dans la région de la Marahoué 13",
+   "date": "2023-12-20 13:29:32",
+   "categories": [
+    "Bandama",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Le fleuve Bandama à Zuénoula en 2023 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_11.jpg/1280px-Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_11.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le fleuve Bandama à Zuénoula dans la région de la Marahoué 11",
+   "date": "2023-12-20 13:29:41",
+   "categories": [
+    "Bandama",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Le fleuve Bandama à Zuénoula en 2023 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_09.jpg/1280px-Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_fleuve_Bandama_%C3%A0_Zu%C3%A9noula_en_2023_09.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le fleuve Bandama à Zuénoula dans la région de la Marahoué 09",
+   "date": "2023-12-20 13:29:48",
+   "categories": [
+    "Bandama",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Pont sur le Bandama à Zuénoula en 2023.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Pont_sur_le_Bandama_%C3%A0_Zu%C3%A9noula_en_2023.jpg/1280px-Pont_sur_le_Bandama_%C3%A0_Zu%C3%A9noula_en_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_sur_le_Bandama_%C3%A0_Zu%C3%A9noula_en_2023.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Pont sur le Bandama à Zuénoula en 2023",
+   "date": "2023-12-20 13:35:06",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Avenue de Zuénoula en 2023 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Avenue_de_Zu%C3%A9noula_en_2023_03.jpg/1280px-Avenue_de_Zu%C3%A9noula_en_2023_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Avenue_de_Zu%C3%A9noula_en_2023_03.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Avenue de Zuénoula en 2023 06",
+   "date": "2023-12-20 13:37:44",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Avenue de Zuénoula en 2023.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Avenue_de_Zu%C3%A9noula_en_2023.jpg/1280px-Avenue_de_Zu%C3%A9noula_en_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Avenue_de_Zu%C3%A9noula_en_2023.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Avenue de Zuénoula en 2023",
+   "date": "2023-12-20 13:37:47",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Hôpital général de Zuénoula en 2023.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/H%C3%B4pital_g%C3%A9n%C3%A9ral_de_Zu%C3%A9noula_en_2023.jpg/1280px-H%C3%B4pital_g%C3%A9n%C3%A9ral_de_Zu%C3%A9noula_en_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4pital_g%C3%A9n%C3%A9ral_de_Zu%C3%A9noula_en_2023.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Hôpital général de Zuénoula en 2023",
+   "date": "2023-12-20 13:40:18",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023",
+    "Zuénoula"
+   ]
+  },
+  {
+   "file": "File:Zuénoula.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Zu%C3%A9noula.jpg/1280px-Zu%C3%A9noula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Zu%C3%A9noula.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Yameflo",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La mairie de zuénoula",
+   "date": "2024-08-18 13:12:47",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2025",
+    "Wikipedia Pages Wanting Photos 2025 in Côte d'Ivoire"
+   ]
+  }
+ ]
+}

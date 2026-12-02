@@ -1,0 +1,88 @@
+{
+ "id": 54,
+ "name": "Bocanda",
+ "department": "Bocanda",
+ "region": "N'Zi",
+ "wikidata": "Q2908271",
+ "facts": {
+  "elevation_m": 115.0
+ },
+ "people": [
+  {
+   "qid": "Q2536087",
+   "name": "Venance Konan",
+   "description": "journaliste, écrivain et homme de médias ivoirien",
+   "occupations": "écrivain ou écrivaine, journaliste",
+   "born": "1958-12-12",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Venance_Konan",
+   "en": "https://en.wikipedia.org/wiki/Venance_Konan",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q112684510",
+   "name": "Lataille N’Guessan Koffi",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1963-04-12",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Lataille_N%E2%80%99Guessan_Koffi",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3085441",
+   "name": "François N'Guessan Kouakou",
+   "description": "sociologue ivoirien",
+   "occupations": "sociologue",
+   "born": "1944-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_N%27Guessan_Kouakou",
+   "en": "",
+   "sitelinks": 1
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Bocanda",
+  "url": "https://en.wikipedia.org/wiki/Bocanda",
+  "text": "Bocanda is a town in east-central Ivory Coast. It is a sub-prefecture of and seat of Bocanda Department in N'Zi Region, Lacs District. Bocanda is also a commune.\nIn 2014, the population of the sub-prefecture of Bocanda was 60,183.\n\n\n== Villages ==\nThe 56 villages of the sub-prefecture of Bocanda and their population in 2014 are:\n\n\n== Economy ==\nThough Bocanda cultivated coffee and cocoa, agriculture in the region is currently considered underdeveloped, which has implications for local economic growth.\n\n\n== Landmarks ==\nThe town has a small regional medical center, a mayor's office, an active marketplace, a petrol station, a high school, five primary schools, a Catholic church, several Protestant churches, and a mosque.\n\n\n== Demographics ==\nThe traditional residents are of the Baoulé tribe, though there is a large Dyula population.\n\n\n== Notable people ==\nAndré Silver Konan, journalist and writer\nDodo Akissi Madeleine, politician\nYves Marie Koissi, politician, head of the administrative council of Bocanda\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de Bocanda",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Bocanda",
+  "text": "Le département de Bocanda est un département de Côte d'Ivoire. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Station Total à Bocanda.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/44/Station_Total_%C3%A0_Bocanda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Station_Total_%C3%A0_Bocanda.jpg",
+   "width": 1280,
+   "height": 960,
+   "artist": "EBENEZER ESDRAS",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Dimbokro",
+   "date": "04-04-2026",
+   "categories": [
+    "Atelier de Contribution sur Wikiquote 2026 - WikiClub Korhogo"
+   ]
+  },
+  {
+   "file": "File:Pompe à motricité humaine à Tomlou Bocanda.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Pompe_%C3%A0_motricit%C3%A9_humaine_%C3%A0_Tomlou_Bocanda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Pompe_%C3%A0_motricit%C3%A9_humaine_%C3%A0_Tomlou_Bocanda.jpg",
+   "width": 960,
+   "height": 1280,
+   "artist": "EBENEZER ESDRAS",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Bocanda",
+   "date": "04-04-2026",
+   "categories": [
+    "Atelier de Contribution sur Wikiquote 2026 - WikiClub Korhogo"
+   ]
+  }
+ ]
+}

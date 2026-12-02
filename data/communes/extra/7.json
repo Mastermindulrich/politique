@@ -1,0 +1,679 @@
+{
+ "id": 7,
+ "name": "Plateau",
+ "department": "Abidjan",
+ "region": "District autonome d'Abidjan",
+ "wikidata": "Q960327",
+ "facts": {
+  "elevation_m": 20.0,
+  "website": "https://www.communeduplateau.ci/",
+  "commonsCategory": "Plateau, Ivory Coast"
+ },
+ "people": [],
+ "places": [
+  {
+   "qid": "Q1999706",
+   "name": "stade Félix-Houphouët-Boigny",
+   "description": "stade en Côte d'Ivoire",
+   "type": "stade",
+   "image": "StadeFHB.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Stade_F%C3%A9lix-Houphou%C3%ABt-Boigny",
+   "sitelinks": 25
+  },
+  {
+   "qid": "Q3212063",
+   "name": "La Pyramide",
+   "description": "édifice à Abidjan, Côte d'Ivoire",
+   "type": "immeuble de grande hauteur",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/La_Pyramide_(%C3%A9difice)",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3149042",
+   "name": "immeuble CCIA",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "immeuble de grande hauteur",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Immeuble_CCIA",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3533159",
+   "name": "Tour Postel 2001",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "immeuble de grande hauteur",
+   "image": "Tour SAICA et tour Postel.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Tour_Postel_2001",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q125967874",
+   "name": "HEC Paris, Abidjan",
+   "description": "école de commerce à Abidjan",
+   "type": "école de commerce",
+   "image": "École des hautes études commerciales de Paris le 20 août 2013 - 4.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Bureau_d%E2%80%99Abidjan_de_HEC_Paris",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3149041",
+   "name": "immeuble CAISTAB",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "immeuble de grande hauteur",
+   "image": "Tour SAICA et tour Postel.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Immeuble_Caistab",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3149064",
+   "name": "immeuble SCIAM",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "immeuble de grande hauteur",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Immeuble_SCIAM",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q112863646",
+   "name": "Ministère de l’Education Nationale, de l'Alphabétisation et de l’Enseignement Technique",
+   "description": "Ministère du gouvernement ivoirien",
+   "type": "ministère",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Minist%C3%A8re_de_l%E2%80%99%C3%89ducation_nationale_et_de_l%E2%80%99Alphab%C3%A9tisation_(C%C3%B4te_d%E2%80%99Ivoire)",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q136001291",
+   "name": "Parlement des jeunes de Côte d'Ivoire",
+   "description": "Organisation non gouvernementale des jeunes pour le droit civique, la culture et l'education",
+   "type": "Q58895992",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Le Plateau, Abidjan",
+  "url": "https://en.wikipedia.org/wiki/Le_Plateau,_Abidjan",
+  "text": "The Plateau is the central business district of Abidjan, the economic capital of Côte d'Ivoire. It is one of the 10 urban communes of the city. The Plateau is surrounded by the municipality of Yopougon to the west, to the south by the Ébrié Lagoon. As a central business district, it brings together most of the city's administrative and commercial activities.\nNumerous media-related businesses, including production houses, television stations, and advertising agencies, are located directly in the Plateaux district. Most of the large Ivorian firms have their headquarters in Plateau. It also has a very lively market.\nNicknamed by some the \"Little Paris\" or \"Little Manhattan\", the Plateau with its towers and buildings overlooks the Ébrié Lagoon. Since the creation of the railway district, to accommodate the terminus of the Abidjan-Niger railway line, the Plateau has rapidly developed to become the administrative, commercial and financial center of Côte d'Ivoire, and holds an important place in West Africa.\nThe area is also home to Félix Houphouët-Boigny Stadium and the cathédrale Saint-Paul.\nA notable feature is the population of thousands of bats after dark, which gather above the lagoon to hunt mosquitoes and other insects.\n\n\n== Architecture ==\nThe commune of Plateau has many office towers, hosts of ministries and several companies. Its architecture varies between modernism, for certain monuments such as the cathédrale Saint-Paul or the Presidential Palace and several other buildings, and functionalism, for the majority of buildings. The Plateau is a model of town planning typical of the 1960s and 70s.\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Le Plateau depuis le jardin de la Cathédrale Saint-Paul d'Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Le_Plateau_depuis_le_jardin_de_la_Cath%C3%A9drale_Saint-Paul_d%27Abidjan.jpg/1280px-Le_Plateau_depuis_le_jardin_de_la_Cath%C3%A9drale_Saint-Paul_d%27Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Plateau_depuis_le_jardin_de_la_Cath%C3%A9drale_Saint-Paul_d%27Abidjan.jpg",
+   "width": 8160,
+   "height": 4592,
+   "artist": "Edison McCullen",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le Plateau depuis le jardin de la Cathédrale Saint-Paul d'Abidjan. C'est l'immeuble CCIA qui est au centre de la photo.",
+   "date": "2026-02-21 14:07:59",
+   "categories": [
+    "CCIA Building",
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:PlateauSudAbidjanMai2016 2.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/PlateauSudAbidjanMai2016_2.JPG/1280px-PlateauSudAbidjanMai2016_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:PlateauSudAbidjanMai2016_2.JPG",
+   "width": 6016,
+   "height": 4016,
+   "artist": "Citizen59",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Vue du sud du quartier 'Le Plateau' d'Abdijan",
+   "date": "2016-05-14 16:19:16",
+   "categories": [
+    "Buildings in Abidjan",
+    "Plateau, Ivory Coast",
+    "Views of Abidjan"
+   ]
+  },
+  {
+   "file": "File:PlateauSudAbidjanMai2016 1.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/PlateauSudAbidjanMai2016_1.JPG/1280px-PlateauSudAbidjanMai2016_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:PlateauSudAbidjanMai2016_1.JPG",
+   "width": 6016,
+   "height": 4016,
+   "artist": "Citizen59",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Vue du sud du quartier 'Le Plateau' d'Abdijan",
+   "date": "2016-05-14 16:19:03",
+   "categories": [
+    "Buildings in Abidjan",
+    "Plateau, Ivory Coast",
+    "Views of Abidjan"
+   ]
+  },
+  {
+   "file": "File:PlateauSudAbidjanMai2016 3.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/PlateauSudAbidjanMai2016_3.JPG/1280px-PlateauSudAbidjanMai2016_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:PlateauSudAbidjanMai2016_3.JPG",
+   "width": 6016,
+   "height": 4016,
+   "artist": "Citizen59",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Vue du sud du quartier 'Le Plateau' d'Abdijan",
+   "date": "2016-05-14 16:24:11",
+   "categories": [
+    "Great Mosque, Abidjan",
+    "Plateau, Ivory Coast",
+    "Views of Abidjan"
+   ]
+  },
+  {
+   "file": "File:PlateauSudAbidjanMai2016 4.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/PlateauSudAbidjanMai2016_4.JPG/1280px-PlateauSudAbidjanMai2016_4.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:PlateauSudAbidjanMai2016_4.JPG",
+   "width": 6016,
+   "height": 4016,
+   "artist": "Citizen59",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Vue du sud du quartier 'Le Plateau' d'Abdijan",
+   "date": "2016-05-14 16:24:22",
+   "categories": [
+    "Great Mosque, Abidjan",
+    "Plateau, Ivory Coast",
+    "Views of Abidjan"
+   ]
+  },
+  {
+   "file": "File:PlateauSudAbidjanMai2016 5.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/PlateauSudAbidjanMai2016_5.JPG/1280px-PlateauSudAbidjanMai2016_5.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:PlateauSudAbidjanMai2016_5.JPG",
+   "width": 6016,
+   "height": 4016,
+   "artist": "Citizen59",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Vue du sud du quartier 'Le Plateau' d'Abdijan",
+   "date": "2016-05-14 16:29:45",
+   "categories": [
+    "Buildings in Abidjan",
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Le Plateau depuis Treichville – Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Le_Plateau_depuis_Treichville_%E2%80%93_Abidjan.jpg/1280px-Le_Plateau_depuis_Treichville_%E2%80%93_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Plateau_depuis_Treichville_%E2%80%93_Abidjan.jpg",
+   "width": 5940,
+   "height": 2225,
+   "artist": "Edison McCullen",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le Plateau depuis Treichville à Abidjan",
+   "date": "2026-02-22 20:18:45",
+   "categories": [
+    "Abidjan in the 2020s",
+    "Buildings in Abidjan",
+    "Night in Abidjan",
+    "Plateau, Ivory Coast",
+    "Views of Abidjan"
+   ]
+  },
+  {
+   "file": "File:Le Plateau depuis le Pont ADO – Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Le_Plateau_depuis_le_Pont_ADO_%E2%80%93_Abidjan.jpg/1280px-Le_Plateau_depuis_le_Pont_ADO_%E2%80%93_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Plateau_depuis_le_Pont_ADO_%E2%80%93_Abidjan.jpg",
+   "width": 5831,
+   "height": 2756,
+   "artist": "Edison McCullen",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le Plateau depuis le Pont ADO à Abidjan",
+   "date": "2026-02-19 21:38:57",
+   "categories": [
+    "Abidjan in the 21st century",
+    "Buildings in Abidjan",
+    "Night in Abidjan",
+    "Plateau, Ivory Coast",
+    "Views of Abidjan"
+   ]
+  },
+  {
+   "file": "File:Librairie de France Plateau.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Librairie_de_France_Plateau.JPG/1280px-Librairie_de_France_Plateau.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Librairie_de_France_Plateau.JPG",
+   "width": 5616,
+   "height": 3744,
+   "artist": "Jmkonin",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Façade de la boutique principale Librairie de France au Plateau, à Abidjan",
+   "date": "2012-10-08 16:59:50",
+   "categories": [
+    "Buildings in Abidjan",
+    "Companies of Ivory Coast",
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Plateau vue depuis Treichville 02.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Plateau_vue_depuis_Treichville_02.JPG/1280px-Plateau_vue_depuis_Treichville_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plateau_vue_depuis_Treichville_02.JPG",
+   "width": 5456,
+   "height": 3632,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les buildings du Plateau vue depuis le palais de la culture de Treichville",
+   "date": "2015-10-17 20:15:21",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Plateau vue depuis Treichville 01.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Plateau_vue_depuis_Treichville_01.JPG/1280px-Plateau_vue_depuis_Treichville_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plateau_vue_depuis_Treichville_01.JPG",
+   "width": 5456,
+   "height": 3632,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les buildings du Plateau vue depuis le palais de la culture de Treichville",
+   "date": "2015-10-17 20:15:28",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Plateau vue depuis Treichville 07.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Plateau_vue_depuis_Treichville_07.JPG/1280px-Plateau_vue_depuis_Treichville_07.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plateau_vue_depuis_Treichville_07.JPG",
+   "width": 5456,
+   "height": 3632,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les buildings du Plateau vue depuis le palais de la culture de Treichville",
+   "date": "2015-10-17 20:14:18",
+   "categories": [
+    "Bridges in Abidjan",
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Plateau vue depuis Treichville 10.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Plateau_vue_depuis_Treichville_10.JPG/1280px-Plateau_vue_depuis_Treichville_10.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plateau_vue_depuis_Treichville_10.JPG",
+   "width": 5456,
+   "height": 3632,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les buildings du Plateau vue depuis le palais de la culture de Treichville",
+   "date": "2015-10-17 20:13:50",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Plateau vue depuis Treichville 12.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Plateau_vue_depuis_Treichville_12.JPG/1280px-Plateau_vue_depuis_Treichville_12.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plateau_vue_depuis_Treichville_12.JPG",
+   "width": 5456,
+   "height": 3632,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les buildings du Plateau vue depuis le palais de la culture de Treichville",
+   "date": "2015-10-17 20:13:31",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Plateau vue depuis Treichville 13.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Plateau_vue_depuis_Treichville_13.JPG/1280px-Plateau_vue_depuis_Treichville_13.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plateau_vue_depuis_Treichville_13.JPG",
+   "width": 5456,
+   "height": 3632,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les buildings du Plateau vue depuis le palais de la culture de Treichville",
+   "date": "2015-10-17 20:13:25",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Plateau vue depuis Treichville 14.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Plateau_vue_depuis_Treichville_14.JPG/1280px-Plateau_vue_depuis_Treichville_14.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plateau_vue_depuis_Treichville_14.JPG",
+   "width": 5456,
+   "height": 3632,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les buildings du Plateau vue depuis le palais de la culture de Treichville",
+   "date": "2015-10-17 18:21:14",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Plateau vue depuis Treichville 15.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Plateau_vue_depuis_Treichville_15.JPG/1280px-Plateau_vue_depuis_Treichville_15.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plateau_vue_depuis_Treichville_15.JPG",
+   "width": 5456,
+   "height": 3632,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les buildings du Plateau vue depuis le palais de la culture de Treichville",
+   "date": "2015-10-17 18:20:52",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Plateau vue depuis Treichville 16.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Plateau_vue_depuis_Treichville_16.JPG/1280px-Plateau_vue_depuis_Treichville_16.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plateau_vue_depuis_Treichville_16.JPG",
+   "width": 5456,
+   "height": 3632,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les buildings du Plateau vue depuis le palais de la culture de Treichville",
+   "date": "2015-10-17 18:20:38",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Plateau, Abidjan, Côte d'Ivoire.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Plateau%2C_Abidjan%2C_C%C3%B4te_d%27Ivoire.JPG/1280px-Plateau%2C_Abidjan%2C_C%C3%B4te_d%27Ivoire.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plateau,_Abidjan,_C%C3%B4te_d%27Ivoire.JPG",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Gillian Zouzoukov",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "vue en hauteur du centre des affaires de la capitale économique de la Côte d'Ivoire.",
+   "date": "2013-09-06 07:51:02",
+   "categories": [
+    "Plateau, Ivory Coast",
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Plateau, Abidjan,Sud de la Côte d'Ivoire.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Plateau%2C_Abidjan%2CSud_de_la_C%C3%B4te_d%27Ivoire.JPG/1280px-Plateau%2C_Abidjan%2CSud_de_la_C%C3%B4te_d%27Ivoire.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plateau,_Abidjan,Sud_de_la_C%C3%B4te_d%27Ivoire.JPG",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Gillian Zouzoukov",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "vue en hauteur du centre des affaires de la capitale économique de la Côte d'Ivoire.",
+   "date": "2013-09-06 07:54:16",
+   "categories": [
+    "Abidjan in the 2010s",
+    "Banks in Ivory Coast",
+    "Buildings in Abidjan",
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Plateau, Côte d'Ivoire.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Plateau%2C_C%C3%B4te_d%27Ivoire.JPG/1280px-Plateau%2C_C%C3%B4te_d%27Ivoire.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plateau,_C%C3%B4te_d%27Ivoire.JPG",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Gillian Zouzoukov",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "vue en hauteur du centre des affaires de la capitale économique de la Côte d'Ivoire.",
+   "date": "2013-09-06 07:53:26",
+   "categories": [
+    "Buildings in Abidjan",
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Siege de BICICI au Plateau 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Siege_de_BICICI_au_Plateau_2.jpg/1280px-Siege_de_BICICI_au_Plateau_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Siege_de_BICICI_au_Plateau_2.jpg",
+   "width": 5152,
+   "height": 3888,
+   "artist": "Ericcoul",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Siege de la Banque BICICI situé dans la commune du Plateau",
+   "date": "2022-06-13 14:46:50",
+   "categories": [
+    "Buildings in Ivory Coast",
+    "Plateau, Ivory Coast",
+    "Streets in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Siege de BICICI au Plateau 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Siege_de_BICICI_au_Plateau_3.jpg/1280px-Siege_de_BICICI_au_Plateau_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Siege_de_BICICI_au_Plateau_3.jpg",
+   "width": 5152,
+   "height": 3888,
+   "artist": "Ericcoul",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Siege de la Banque BICICI situé dans la commune du Plateau",
+   "date": "2022-06-13 14:47:32",
+   "categories": [
+    "Buildings in Ivory Coast",
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:QuartierBanquesAbidjan2016.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/QuartierBanquesAbidjan2016.jpg/1280px-QuartierBanquesAbidjan2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:QuartierBanquesAbidjan2016.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Citizen59",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Quartier des banques au plateau à Abidjan",
+   "date": "2016-01-11 13:15:40",
+   "categories": [
+    "Banks in Ivory Coast",
+    "Buildings in Abidjan",
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:SiegeSIBAbidjan2016.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/SiegeSIBAbidjan2016.JPG/1280px-SiegeSIBAbidjan2016.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:SiegeSIBAbidjan2016.JPG",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Citizen59",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Siège de la Société ivoirienne de banque (SIB) à Abidjan",
+   "date": "2016-01-11 15:35:11",
+   "categories": [
+    "Banks in Ivory Coast",
+    "Buildings in Abidjan",
+    "Henri Chomette (architect)",
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:TribunalPremiereInstanceAbidjanMars2016.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/TribunalPremiereInstanceAbidjanMars2016.JPG/1280px-TribunalPremiereInstanceAbidjanMars2016.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:TribunalPremiereInstanceAbidjanMars2016.JPG",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Citizen59",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Le tribunal de première instance d'Abidjan situé au plateau en face de la cathédrale Saint Paul.",
+   "date": "2016-03-25 18:32:51",
+   "categories": [
+    "Buildings in Abidjan",
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Incursion dans la commune du plateau 34.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Incursion_dans_la_commune_du_plateau_34.jpg/1280px-Incursion_dans_la_commune_du_plateau_34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Incursion_dans_la_commune_du_plateau_34.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licene libre.",
+   "date": "2023-09-20 07:19:31",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Incursion dans la commune du plateau 35.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Incursion_dans_la_commune_du_plateau_35.jpg/1280px-Incursion_dans_la_commune_du_plateau_35.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Incursion_dans_la_commune_du_plateau_35.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licene libre.",
+   "date": "2023-09-20 07:19:33",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Incursion dans la commune du plateau 36.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Incursion_dans_la_commune_du_plateau_36.jpg/1280px-Incursion_dans_la_commune_du_plateau_36.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Incursion_dans_la_commune_du_plateau_36.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licene libre.",
+   "date": "2023-09-20 09:06:35",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Incursion dans la commune du plateau 40.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Incursion_dans_la_commune_du_plateau_40.jpg/1280px-Incursion_dans_la_commune_du_plateau_40.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Incursion_dans_la_commune_du_plateau_40.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licene libre.",
+   "date": "2023-09-24 09:53:03",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Incursion dans la commune du plateau 41.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Incursion_dans_la_commune_du_plateau_41.jpg/1280px-Incursion_dans_la_commune_du_plateau_41.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Incursion_dans_la_commune_du_plateau_41.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licene libre.",
+   "date": "2023-09-24 09:53:04",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Incursion dans la commune du plateau 42.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Incursion_dans_la_commune_du_plateau_42.jpg/1280px-Incursion_dans_la_commune_du_plateau_42.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Incursion_dans_la_commune_du_plateau_42.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licene libre.",
+   "date": "2023-09-24 09:54:42",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Incursion dans la commune du plateau 43.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Incursion_dans_la_commune_du_plateau_43.jpg/1280px-Incursion_dans_la_commune_du_plateau_43.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Incursion_dans_la_commune_du_plateau_43.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licene libre.",
+   "date": "2023-09-24 09:54:43",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Incursion dans la commune du plateau 44.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Incursion_dans_la_commune_du_plateau_44.jpg/1280px-Incursion_dans_la_commune_du_plateau_44.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Incursion_dans_la_commune_du_plateau_44.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licene libre.",
+   "date": "2023-09-24 09:54:44",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Incursion dans la commune du plateau 45.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Incursion_dans_la_commune_du_plateau_45.jpg/1280px-Incursion_dans_la_commune_du_plateau_45.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Incursion_dans_la_commune_du_plateau_45.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licene libre.",
+   "date": "2023-09-20 09:39:09",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:La commune du Plateau - Abidjan 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/La_commune_du_Plateau_-_Abidjan_03.jpg/1280px-La_commune_du_Plateau_-_Abidjan_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_commune_du_Plateau_-_Abidjan_03.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre",
+   "date": "2023-09-22 17:49:44",
+   "categories": [
+    "Plateau, Ivory Coast"
+   ]
+  }
+ ]
+}

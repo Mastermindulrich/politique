@@ -1,0 +1,477 @@
+{
+ "id": 38,
+ "name": "Gagnoa",
+ "department": "Gagnoa",
+ "region": "Gôh",
+ "wikidata": "Q18592055",
+ "facts": {
+  "website": "http://www.mairiedegagnoa.ci",
+  "commonsCategory": "Gagnoa"
+ },
+ "people": [
+  {
+   "qid": "Q179242",
+   "name": "Laurent Gbagbo",
+   "description": "historien, écrivain et homme d'État ivoirien",
+   "occupations": "écrivain ou écrivaine, personnalité politique, professeur d'université",
+   "born": "1945-05-31",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Laurent_Gbagbo",
+   "en": "https://en.wikipedia.org/wiki/Laurent_Gbagbo",
+   "sitelinks": 73
+  },
+  {
+   "qid": "Q28970899",
+   "name": "Habib Maïga",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Habib_Ma%C3%AFga",
+   "en": "https://en.wikipedia.org/wiki/Habib_Ma%C3%AFga",
+   "sitelinks": 19
+  },
+  {
+   "qid": "Q510355",
+   "name": "Bi Goua Gohou",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-12-29",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/G%C3%A9rard_Gohou",
+   "en": "https://en.wikipedia.org/wiki/Gerard_Gohou",
+   "sitelinks": 16
+  },
+  {
+   "qid": "Q2564927",
+   "name": "Alain Gouaméné",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1966-06-15",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Alain_Gouam%C3%A9n%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Alain_Gouam%C3%A9n%C3%A9",
+   "sitelinks": 15
+  },
+  {
+   "qid": "Q2646122",
+   "name": "Rosvitha Okou",
+   "description": "athlète franco-ivoirienne",
+   "occupations": "athlète",
+   "born": "1986-09-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Rosvitha_Okou",
+   "en": "https://en.wikipedia.org/wiki/Rosvitha_Okou",
+   "sitelinks": 13
+  },
+  {
+   "qid": "Q923824",
+   "name": "Samassi Abou",
+   "description": "footballeur français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1973-04-04",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Samassi_Abou",
+   "en": "https://en.wikipedia.org/wiki/Samassi_Abou",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q3557157",
+   "name": "Victor Biaka Boda",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1913-02-25",
+   "died": "1950-01-28",
+   "fr": "https://fr.wikipedia.org/wiki/Victor_Biaka_Boda",
+   "en": "https://en.wikipedia.org/wiki/Victor_Biaka_Boda",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q3027135",
+   "name": "Didier Otokoré",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1969-03-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Didier_Otokor%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Didier_Otokor%C3%A9",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q3367518",
+   "name": "Pascal Miézan",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1959-04-03",
+   "died": "2006-07-31",
+   "fr": "https://fr.wikipedia.org/wiki/Pascal_Mi%C3%A9zan",
+   "en": "https://en.wikipedia.org/wiki/Pascal_Mi%C3%A9zan",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q58494979",
+   "name": "Caleb Zady Sery",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-12-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Caleb_Zady_Sery",
+   "en": "https://en.wikipedia.org/wiki/Caleb_Zady_Sery",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q1496748",
+   "name": "Gbaya Boniface Ziri",
+   "description": "prélat catholique ivoirien",
+   "occupations": "prêtre catholique, évêque catholique",
+   "born": "1949-12-31",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Gbaya_Boniface_Ziri",
+   "en": "",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q15804148",
+   "name": "Cynthia Djohoré",
+   "description": "volleyeuse et footballeuse ivoirienne",
+   "occupations": "footballeur ou footballeuse, volleyeur ou volleyeuse",
+   "born": "1987-12-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Cynthia_Djohor%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Cynthia_Djohore",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q18414787",
+   "name": "Michelle Lora",
+   "description": "universitaire et littératrice ivoirienne",
+   "occupations": "universitaire",
+   "born": "1968-08-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Michelle_Lora",
+   "en": "https://en.wikipedia.org/wiki/Michelle_Lora",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3309781",
+   "name": "Michel Gohou",
+   "description": "artiste producteur, réalisateur, scénariste, acteur et comédien ivoirien",
+   "occupations": "scénariste, acteur ou actrice, producteur ou productrice de cinéma, réalisateur ou réalisatrice de cinéma",
+   "born": "1959-03-18",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Michel_Gohou",
+   "en": "",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3260315",
+   "name": "Louis-André Dacoury-Tabley",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1945-09-14",
+   "died": "2026-10-17",
+   "fr": "https://fr.wikipedia.org/wiki/Louis-Andr%C3%A9_Dacoury-Tabley",
+   "en": "https://en.wikipedia.org/wiki/Louis-Andr%C3%A9_Dacoury-Tabley",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q5429204",
+   "name": "Fadel Keïta",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1977-07-05",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Fadel_Ke%C3%AFta",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q28873170",
+   "name": "Joseph Bléziri",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1943-01-01",
+   "died": "2001-08-05",
+   "fr": "https://fr.wikipedia.org/wiki/Joseph_Bl%C3%A9ziri",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q84171842",
+   "name": "Aboubacar Kone",
+   "description": "joueur de football belge",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2001-03-28",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Aboubacar_Kone",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q5574044",
+   "name": "Gnagno Philibert Fagnidi",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, diplomate",
+   "born": "1953-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Gnagno_Philibert_Fagnidi",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3368458",
+   "name": "Moïse Koré",
+   "description": "joueur de basket-ball et pasteur ivoirien",
+   "occupations": "pasteur, joueur ou joueuse de basket-ball",
+   "born": "1956-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mo%C3%AFse_Kor%C3%A9",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q94981918",
+   "name": "Gnato Gbala",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1964-06-04",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Gnato_Gbala",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q104434323",
+   "name": "Cedric Elysée Kodjo",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1993-02-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Cedric_Elys%C3%A9e_Kodjo",
+   "en": "https://en.wikipedia.org/wiki/C%C3%A9dric_Elys%C3%A9e_Kodjo",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q108549493",
+   "name": "Evrard Zag",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-05-14",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Evrard_Zag",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q111748186",
+   "name": "Boris Anselme Takoué",
+   "description": "écrivain ivoirien",
+   "occupations": "écrivain ou écrivaine, journaliste",
+   "born": "1990-04-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Boris_Anselme_Takou%C3%A9",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q1064191",
+   "name": "Charles Désiré Noël Laurent Dallo",
+   "description": "politician from Ivory Coast",
+   "occupations": "personnalité politique",
+   "born": "1955-12-23",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3033112",
+   "name": "Djéni Kobina",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1937-08-08",
+   "died": "1998-10-19",
+   "fr": "https://fr.wikipedia.org/wiki/Dj%C3%A9ni_Kobina",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q115973745",
+   "name": "Soro Badrissa",
+   "description": "marionnettiste ivoirien",
+   "occupations": "marionnettiste",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Soro_Badrissa",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130758515",
+   "name": "Zirignon Grobli",
+   "description": "Ivorian psychoanalyst, painter and art therapist (1939-)",
+   "occupations": "écrivain ou écrivaine",
+   "born": "1939-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137371072",
+   "name": "Sylvestre Ouréga",
+   "description": "écrivain ivoirien",
+   "occupations": "écrivain ou écrivaine",
+   "born": "1970-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q103315298",
+   "name": "Simeon Ehui",
+   "description": "économiste ivoirien",
+   "occupations": "économiste",
+   "born": "1957-11-12",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137066843",
+   "name": "Naki Gohou Abel",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1972-02-22",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q21008113",
+   "name": "cathédrale Sainte-Anne de Gagnoa",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "cathédrale catholique",
+   "image": "Cathgagnoa.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Sainte-Anne_de_Gagnoa",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q138603050",
+   "name": "Centre hospitalier régional de Gagnoa",
+   "description": "centre de santé",
+   "type": "hôpital",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Gagnoa",
+  "url": "https://en.wikipedia.org/wiki/Gagnoa",
+  "text": "Gagnoa is a city in south-central Ivory Coast. It is the seat of both Gôh-Djiboua District and Gôh Region. It is also the seat of and a sub-prefecture of Gagnoa Department. Gagnoa is also a commune. In the 2014 census, the city had a population of 160,465, making it the seventh-largest city in the country.\nGagnoa is the seat of the Roman Catholic Archdiocese of Gagnoa, and contains its cathedral.\n\n\n== Villages ==\nThe 37 villages of the sub-prefecture of Gagnoa and their population in 2014 are: \n\n\n== Climate ==\nGagnoa has a tropical savanna climate (Köppen Aw) with a lengthy although not particularly intense wet season from February/March to November, and a short dry season centred upon December and January.\n\n\n== Notable people ==\nFrench rapper Vegedream's father as well as fellow performer and uncle Ziké are from Gagnoa, and Vegedream, famously the artist in the song Ramenez la coupe à la maison, says the French phrase Et ça c'est Vegedream de Gagnoa, meaning \"And that is Vegedream of Gagnoa\", in each song. He got that phrase when he visited Gagnoa as a child. He is therefore also named Vegedream de Gagnoa.\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de Gagnoa",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Gagnoa",
+  "text": "Le département de Gagnoa est un département de Côte d'Ivoire.\n\n\n== Chefs-lieux ==\nGagnoa\nGuibéroua\nOuaragahio\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Fraternité monastique Jésus Eucharistie.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Fraternit%C3%A9_monastique_J%C3%A9sus_Eucharistie.jpg/1280px-Fraternit%C3%A9_monastique_J%C3%A9sus_Eucharistie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fraternit%C3%A9_monastique_J%C3%A9sus_Eucharistie.jpg",
+   "width": 5312,
+   "height": 2988,
+   "artist": "Stephanekb",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "une photo de famille a la communauté monastique de Gagnoa",
+   "date": "2017-09-08",
+   "categories": [
+    "Catholicism",
+    "Gagnoa"
+   ]
+  },
+  {
+   "file": "File:DIDIA centre de santé Laurent Gbagbo - panoramio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/DIDIA_centre_de_sant%C3%A9_Laurent_Gbagbo_-_panoramio.jpg/1280px-DIDIA_centre_de_sant%C3%A9_Laurent_Gbagbo_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:DIDIA_centre_de_sant%C3%A9_Laurent_Gbagbo_-_panoramio.jpg",
+   "width": 3072,
+   "height": 2304,
+   "artist": "arno B",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "DIDIA centre de santé Laurent Gbagbo",
+   "date": "Taken on 16 January ",
+   "categories": [
+    "Signs in Gagnoa"
+   ]
+  },
+  {
+   "file": "File:Cathgagnoa.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Cathgagnoa.jpg/1280px-Cathgagnoa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cathgagnoa.jpg",
+   "width": 1502,
+   "height": 1127,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Cathédrale Sainte-Anne de Gagnoa",
+   "date": "2009-04-05",
+   "categories": [
+    "St. Ann Cathedral, Gagnoa"
+   ]
+  },
+  {
+   "file": "File:Route de ziplignan - panoramio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Route_de_ziplignan_-_panoramio.jpg/1280px-Route_de_ziplignan_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Route_de_ziplignan_-_panoramio.jpg",
+   "width": 3072,
+   "height": 2304,
+   "artist": "arno B",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "route de ziplignan",
+   "date": "Taken on 16 January ",
+   "categories": [
+    "Gagnoa"
+   ]
+  },
+  {
+   "file": "File:DIDIA docteur Kabaco - panoramio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/DIDIA_docteur_Kabaco_-_panoramio.jpg/1280px-DIDIA_docteur_Kabaco_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:DIDIA_docteur_Kabaco_-_panoramio.jpg",
+   "width": 3072,
+   "height": 2304,
+   "artist": "arno B",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "DIDIA docteur Kabaco",
+   "date": "Taken on 16 January ",
+   "categories": [
+    "Signs in Gagnoa"
+   ]
+  },
+  {
+   "file": "File:Ziplignan Cacao - panoramio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Ziplignan_Cacao_-_panoramio.jpg/1280px-Ziplignan_Cacao_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ziplignan_Cacao_-_panoramio.jpg",
+   "width": 3072,
+   "height": 2304,
+   "artist": "arno B",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Ziplignan Cacao",
+   "date": "Taken on 16 January ",
+   "categories": [
+    "Gagnoa"
+   ]
+  }
+ ]
+}

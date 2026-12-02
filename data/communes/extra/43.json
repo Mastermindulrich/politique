@@ -1,0 +1,643 @@
+{
+ "id": 43,
+ "name": "Toumodi",
+ "department": "Toumodi",
+ "region": "Bélier",
+ "wikidata": "Q3532934",
+ "facts": {
+  "elevation_m": 159.0,
+  "commonsCategory": "Toumodi"
+ },
+ "people": [
+  {
+   "qid": "Q113123787",
+   "name": "Mory Gbane",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2000-12-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mory_Gbane",
+   "en": "https://en.wikipedia.org/wiki/Mory_Gbane",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q96992724",
+   "name": "Rosemonde Kouassi",
+   "description": "joueuse de football ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2001-12-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Rosemonde_Kouassi",
+   "en": "https://en.wikipedia.org/wiki/Rosemonde_Kouassi",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q2934840",
+   "name": "Camille Alliali",
+   "description": "homme politique ivoirien",
+   "occupations": "ministre, personnalité politique",
+   "born": "1926-11-23",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Camille_Alliali",
+   "en": "https://en.wikipedia.org/wiki/Camille_Alliali",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q133748295",
+   "name": "Q133748295",
+   "description": "",
+   "occupations": "auteur ou autrice",
+   "born": "1998-03-11",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q130240202",
+   "name": "Yobouébo",
+   "description": "village ivoirien",
+   "type": "établissement humain",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Yobou%C3%A9bo",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q134126146",
+   "name": "Kokoumbo",
+   "description": "Sous-préfecture ou commune du département de Toumodi",
+   "type": "commune",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137302631",
+   "name": "Kadjokro",
+   "description": "village in Toumodi, Lacs, Ivory Coast",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Toumodi",
+  "url": "https://en.wikipedia.org/wiki/Toumodi",
+  "text": "Toumodi is a town in south-central Ivory Coast. It is a sub-prefecture of and the seat of Toumodi Department in Bélier Region, Lacs District. Toumodi is also a commune.\nIn 2021, the population of the sub-prefecture of Toumodi was 88,580.\n\n\n== Villages ==\nThe 30 villages of the sub-prefecture of Toumodi and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Toumodi (département)",
+  "url": "https://fr.wikipedia.org/wiki/Toumodi_(d%C3%A9partement)",
+  "text": "Le département de Toumodi est un département de Côte d'Ivoire portant le nom de son chef-lieu, la ville de Toumodi. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Denisart. Projet de voyage de Toumodi (Côte-d'Ivoire) à Dakar à travers la Haute-Côte-d'Ivoire et la Haute-Guinée, Toumodi, 20 avril 1907 (12 p. dactylographiées), et 3 lettres de recommandation... - btv1b108748583 (04 of 12).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Denisart._Projet_de_voyage_de_Toumodi_%28C%C3%B4te-d%27Ivoire%29_%C3%A0_Dakar_%C3%A0_travers_la_Haute-C%C3%B4te-d%27Ivoire_et_la_Haute-Guin%C3%A9e%2C_Toumodi%2C_20_avril_1907_%2812_p._dactylographi%C3%A9es%29%2C_et_3_lettres_de_recommandation..._-_btv1b108748583_%2804_of_12%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Denisart._Projet_de_voyage_de_Toumodi_(C%C3%B4te-d%27Ivoire)_%C3%A0_Dakar_%C3%A0_travers_la_Haute-C%C3%B4te-d%27Ivoire_et_la_Haute-Guin%C3%A9e,_Toumodi,_20_avril_1907_(12_p._dactylographi%C3%A9es),_et_3_lettres_de_recommandation..._-_btv1b108748583_(04_of_12).jpg",
+   "width": 7210,
+   "height": 5379,
+   "artist": "Denisart. Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Côte d'Ivoire Guinée Française Sénégal Appartient à l’ensemble documentaire : MssSGE1 Clozel, François-Joseph (1860-1918). Auteur de lettres Couverture : Côte d'Ivoire Guinée Sénégal Langue : français",
+   "date": "1907date QS:P571,+19",
+   "categories": [
+    "Denisart. Projet de voyage de Toumodi (Côte-d'Ivoire) à Dakar à travers la Haute-Côte-d'Ivoire et la Haute-Guinée, Toumodi, 20 avril 1907 (12 p. dactylographiées), et 3 lettres de recommandation... - btv1b108748583"
+   ]
+  },
+  {
+   "file": "File:Denisart. Projet de voyage de Toumodi (Côte-d'Ivoire) à Dakar à travers la Haute-Côte-d'Ivoire et la Haute-Guinée, Toumodi, 20 avril 1907 (12 p. dactylographiées), et 3 lettres de recommandation... - btv1b108748583 (06 of 12).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Denisart._Projet_de_voyage_de_Toumodi_%28C%C3%B4te-d%27Ivoire%29_%C3%A0_Dakar_%C3%A0_travers_la_Haute-C%C3%B4te-d%27Ivoire_et_la_Haute-Guin%C3%A9e%2C_Toumodi%2C_20_avril_1907_%2812_p._dactylographi%C3%A9es%29%2C_et_3_lettres_de_recommandation..._-_btv1b108748583_%2806_of_12%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Denisart._Projet_de_voyage_de_Toumodi_(C%C3%B4te-d%27Ivoire)_%C3%A0_Dakar_%C3%A0_travers_la_Haute-C%C3%B4te-d%27Ivoire_et_la_Haute-Guin%C3%A9e,_Toumodi,_20_avril_1907_(12_p._dactylographi%C3%A9es),_et_3_lettres_de_recommandation..._-_btv1b108748583_(06_of_12).jpg",
+   "width": 7210,
+   "height": 5379,
+   "artist": "Denisart. Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Côte d'Ivoire Guinée Française Sénégal Appartient à l’ensemble documentaire : MssSGE1 Clozel, François-Joseph (1860-1918). Auteur de lettres Couverture : Côte d'Ivoire Guinée Sénégal Langue : français",
+   "date": "1907date QS:P571,+19",
+   "categories": [
+    "Denisart. Projet de voyage de Toumodi (Côte-d'Ivoire) à Dakar à travers la Haute-Côte-d'Ivoire et la Haute-Guinée, Toumodi, 20 avril 1907 (12 p. dactylographiées), et 3 lettres de recommandation... - btv1b108748583"
+   ]
+  },
+  {
+   "file": "File:Denisart. Projet de voyage de Toumodi (Côte-d'Ivoire) à Dakar à travers la Haute-Côte-d'Ivoire et la Haute-Guinée, Toumodi, 20 avril 1907 (12 p. dactylographiées), et 3 lettres de recommandation... - btv1b108748583 (05 of 12).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Denisart._Projet_de_voyage_de_Toumodi_%28C%C3%B4te-d%27Ivoire%29_%C3%A0_Dakar_%C3%A0_travers_la_Haute-C%C3%B4te-d%27Ivoire_et_la_Haute-Guin%C3%A9e%2C_Toumodi%2C_20_avril_1907_%2812_p._dactylographi%C3%A9es%29%2C_et_3_lettres_de_recommandation..._-_btv1b108748583_%2805_of_12%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Denisart._Projet_de_voyage_de_Toumodi_(C%C3%B4te-d%27Ivoire)_%C3%A0_Dakar_%C3%A0_travers_la_Haute-C%C3%B4te-d%27Ivoire_et_la_Haute-Guin%C3%A9e,_Toumodi,_20_avril_1907_(12_p._dactylographi%C3%A9es),_et_3_lettres_de_recommandation..._-_btv1b108748583_(05_of_12).jpg",
+   "width": 7194,
+   "height": 5379,
+   "artist": "Denisart. Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Côte d'Ivoire Guinée Française Sénégal Appartient à l’ensemble documentaire : MssSGE1 Clozel, François-Joseph (1860-1918). Auteur de lettres Couverture : Côte d'Ivoire Guinée Sénégal Langue : français",
+   "date": "1907date QS:P571,+19",
+   "categories": [
+    "Denisart. Projet de voyage de Toumodi (Côte-d'Ivoire) à Dakar à travers la Haute-Côte-d'Ivoire et la Haute-Guinée, Toumodi, 20 avril 1907 (12 p. dactylographiées), et 3 lettres de recommandation... - btv1b108748583"
+   ]
+  },
+  {
+   "file": "File:Denisart. Projet de voyage de Toumodi (Côte-d'Ivoire) à Dakar à travers la Haute-Côte-d'Ivoire et la Haute-Guinée, Toumodi, 20 avril 1907 (12 p. dactylographiées), et 3 lettres de recommandation... - btv1b108748583 (10 of 12).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Denisart._Projet_de_voyage_de_Toumodi_%28C%C3%B4te-d%27Ivoire%29_%C3%A0_Dakar_%C3%A0_travers_la_Haute-C%C3%B4te-d%27Ivoire_et_la_Haute-Guin%C3%A9e%2C_Toumodi%2C_20_avril_1907_%2812_p._dactylographi%C3%A9es%29%2C_et_3_lettres_de_recommandation..._-_btv1b108748583_%2810_of_12%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Denisart._Projet_de_voyage_de_Toumodi_(C%C3%B4te-d%27Ivoire)_%C3%A0_Dakar_%C3%A0_travers_la_Haute-C%C3%B4te-d%27Ivoire_et_la_Haute-Guin%C3%A9e,_Toumodi,_20_avril_1907_(12_p._dactylographi%C3%A9es),_et_3_lettres_de_recommandation..._-_btv1b108748583_(10_of_12).jpg",
+   "width": 5379,
+   "height": 6714,
+   "artist": "Denisart. Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Côte d'Ivoire Guinée Française Sénégal Appartient à l’ensemble documentaire : MssSGE1 Clozel, François-Joseph (1860-1918). Auteur de lettres Couverture : Côte d'Ivoire Guinée Sénégal Langue : français",
+   "date": "1907date QS:P571,+19",
+   "categories": [
+    "Denisart. Projet de voyage de Toumodi (Côte-d'Ivoire) à Dakar à travers la Haute-Côte-d'Ivoire et la Haute-Guinée, Toumodi, 20 avril 1907 (12 p. dactylographiées), et 3 lettres de recommandation... - btv1b108748583"
+   ]
+  },
+  {
+   "file": "File:Denisart. Projet de voyage de Toumodi (Côte-d'Ivoire) à Dakar à travers la Haute-Côte-d'Ivoire et la Haute-Guinée, Toumodi, 20 avril 1907 (12 p. dactylographiées), et 3 lettres de recommandation... - btv1b108748583 (11 of 12).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Denisart._Projet_de_voyage_de_Toumodi_%28C%C3%B4te-d%27Ivoire%29_%C3%A0_Dakar_%C3%A0_travers_la_Haute-C%C3%B4te-d%27Ivoire_et_la_Haute-Guin%C3%A9e%2C_Toumodi%2C_20_avril_1907_%2812_p._dactylographi%C3%A9es%29%2C_et_3_lettres_de_recommandation..._-_btv1b108748583_%2811_of_12%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Denisart._Projet_de_voyage_de_Toumodi_(C%C3%B4te-d%27Ivoire)_%C3%A0_Dakar_%C3%A0_travers_la_Haute-C%C3%B4te-d%27Ivoire_et_la_Haute-Guin%C3%A9e,_Toumodi,_20_avril_1907_(12_p._dactylographi%C3%A9es),_et_3_lettres_de_recommandation..._-_btv1b108748583_(11_of_12).jpg",
+   "width": 5379,
+   "height": 6794,
+   "artist": "Denisart. Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Côte d'Ivoire Guinée Française Sénégal Appartient à l’ensemble documentaire : MssSGE1 Clozel, François-Joseph (1860-1918). Auteur de lettres Couverture : Côte d'Ivoire Guinée Sénégal Langue : français",
+   "date": "1907date QS:P571,+19",
+   "categories": [
+    "Denisart. Projet de voyage de Toumodi (Côte-d'Ivoire) à Dakar à travers la Haute-Côte-d'Ivoire et la Haute-Guinée, Toumodi, 20 avril 1907 (12 p. dactylographiées), et 3 lettres de recommandation... - btv1b108748583"
+   ]
+  },
+  {
+   "file": "File:Denisart. Projet de voyage de Toumodi (Côte-d'Ivoire) à Dakar à travers la Haute-Côte-d'Ivoire et la Haute-Guinée, Toumodi, 20 avril 1907 (12 p. dactylographiées), et 3 lettres de recommandation... - btv1b108748583 (12 of 12).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Denisart._Projet_de_voyage_de_Toumodi_%28C%C3%B4te-d%27Ivoire%29_%C3%A0_Dakar_%C3%A0_travers_la_Haute-C%C3%B4te-d%27Ivoire_et_la_Haute-Guin%C3%A9e%2C_Toumodi%2C_20_avril_1907_%2812_p._dactylographi%C3%A9es%29%2C_et_3_lettres_de_recommandation..._-_btv1b108748583_%2812_of_12%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Denisart._Projet_de_voyage_de_Toumodi_(C%C3%B4te-d%27Ivoire)_%C3%A0_Dakar_%C3%A0_travers_la_Haute-C%C3%B4te-d%27Ivoire_et_la_Haute-Guin%C3%A9e,_Toumodi,_20_avril_1907_(12_p._dactylographi%C3%A9es),_et_3_lettres_de_recommandation..._-_btv1b108748583_(12_of_12).jpg",
+   "width": 5379,
+   "height": 6810,
+   "artist": "Denisart. Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Côte d'Ivoire Guinée Française Sénégal Appartient à l’ensemble documentaire : MssSGE1 Clozel, François-Joseph (1860-1918). Auteur de lettres Couverture : Côte d'Ivoire Guinée Sénégal Langue : français",
+   "date": "1907date QS:P571,+19",
+   "categories": [
+    "Denisart. Projet de voyage de Toumodi (Côte-d'Ivoire) à Dakar à travers la Haute-Côte-d'Ivoire et la Haute-Guinée, Toumodi, 20 avril 1907 (12 p. dactylographiées), et 3 lettres de recommandation... - btv1b108748583"
+   ]
+  },
+  {
+   "file": "File:Feronnier soudeur 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Feronnier_soudeur_01.jpg/1280px-Feronnier_soudeur_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Feronnier_soudeur_01.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un jeune ferronnier soudeur en activité, dans son atelier, à Toumodi, une localité du Centre de la Côte d'Ivoire.",
+   "date": "2017-11-25 11:01:34",
+   "categories": [
+    "Male ironworkers in Ivory Coast",
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Feronnier soudeur 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Feronnier_soudeur_02.jpg/1280px-Feronnier_soudeur_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Feronnier_soudeur_02.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un jeune ferronnier soudeur en activité, dans son atelier, à Toumodi, une localité du Centre de la Côte d'Ivoire.",
+   "date": "2017-11-25 11:01:31",
+   "categories": [
+    "Male ironworkers in Ivory Coast",
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Feronnier soudeur 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Feronnier_soudeur_03.jpg/1280px-Feronnier_soudeur_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Feronnier_soudeur_03.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un jeune ferronnier soudeur en activité, dans son atelier, à Toumodi, une localité du Centre de la Côte d'Ivoire.",
+   "date": "2017-11-25 11:01:51",
+   "categories": [
+    "Male ironworkers in Ivory Coast",
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Feronnier soudeur 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Feronnier_soudeur_04.jpg/1280px-Feronnier_soudeur_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Feronnier_soudeur_04.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un jeune ferronnier soudeur en activité, dans son atelier, à Toumodi, une localité du Centre de la Côte d'Ivoire.",
+   "date": "2017-11-25 11:02:00",
+   "categories": [
+    "Male ironworkers in Ivory Coast",
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Tisserand_au_travail_%C3%A0_Toumodi_02.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_02.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:28:25",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Tisserand_au_travail_%C3%A0_Toumodi_01.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_01.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:26:40",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Tisserand_au_travail_%C3%A0_Toumodi_03.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_03.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:35:12",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Tisserand_au_travail_%C3%A0_Toumodi_04.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_04.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:34:53",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Tisserand_au_travail_%C3%A0_Toumodi_06.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_06.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:27:20",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Tisserand_au_travail_%C3%A0_Toumodi_05.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_05.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:34:48",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Tisserand_au_travail_%C3%A0_Toumodi_07.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_07.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:27:16",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Tisserand_au_travail_%C3%A0_Toumodi_08.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_08.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:27:50",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Tisserand_au_travail_%C3%A0_Toumodi_09.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_09.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:27:12",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Tisserand_au_travail_%C3%A0_Toumodi_10.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_10.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:28:16",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Tisserand_au_travail_%C3%A0_Toumodi_11.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_11.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:28:36",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Tisserand_au_travail_%C3%A0_Toumodi_12.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_12.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:33:42",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Tisserand_au_travail_%C3%A0_Toumodi_13.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_13.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:33:50",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Tisserand_au_travail_%C3%A0_Toumodi_15.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_15.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:34:11",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Tisserand_au_travail_%C3%A0_Toumodi_14.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_14.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:34:00",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 16.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Tisserand_au_travail_%C3%A0_Toumodi_16.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_16.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:26:09",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Tisserand au travail à Toumodi 20.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Tisserand_au_travail_%C3%A0_Toumodi_20.jpg/1280px-Tisserand_au_travail_%C3%A0_Toumodi_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tisserand_au_travail_%C3%A0_Toumodi_20.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un tissserand de pagne baoulé au travai, dans son atelier, à Toumodi, dans le Centre de la Côte d’Ivoire.",
+   "date": "2017-11-25 10:28:44",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Cirucit de shooting photo 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Cirucit_de_shooting_photo_02.jpg/1280px-Cirucit_de_shooting_photo_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cirucit_de_shooting_photo_02.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Mouahé",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Samedi 25 novembre 2017. À l'étape de Toumodi. Dans le cadre du circuit de shooting photo Abidjan-Toumodi-Yamoussoukro-Kossou-Abidjan, à l'occasion de de la 4e édition de Wiki Loves Africa.",
+   "date": "2017-11-25 10:11:35",
+   "categories": [
+    "Toumodi",
+    "Wiki Loves Africa 2017 Events in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Enfants vendeurs route Toumodi Abidjan.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Enfants_vendeurs_route_Toumodi_Abidjan.JPG/1280px-Enfants_vendeurs_route_Toumodi_Abidjan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Enfants_vendeurs_route_Toumodi_Abidjan.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "COHNANT",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "children selling fuits with their mothers on the roadside",
+   "date": "2012-12-22 12:52:37",
+   "categories": [
+    "Abidjan"
+   ]
+  },
+  {
+   "file": "File:Un fabricant de mortier 18.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Un_fabricant_de_mortier_18.jpg/1280px-Un_fabricant_de_mortier_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_fabricant_de_mortier_18.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Modjou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un fabricant de mortier en pleine journée de travail à Toumodi, une ville située au Centre de la Côte d'Ivoire. La ville est à environ 201 km d'Abidjan, la capitale économique ivoirienne.",
+   "date": "2017-11-25 12:19:20",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Un fabricant de mortier 19.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Un_fabricant_de_mortier_19.jpg/1280px-Un_fabricant_de_mortier_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_fabricant_de_mortier_19.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Modjou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un fabricant de mortier en pleine journée de travail à Toumodi, une ville située au Centre de la Côte d'Ivoire. La ville est à environ 201 km d'Abidjan, la capitale économique ivoirienne.",
+   "date": "2017-11-25 12:19:20",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Un fabricant de mortier 20.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Un_fabricant_de_mortier_20.jpg/1280px-Un_fabricant_de_mortier_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_fabricant_de_mortier_20.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Modjou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un fabricant de mortier en pleine journée de travail à Toumodi, une ville située au Centre de la Côte d'Ivoire. La ville est à environ 201 km d'Abidjan, la capitale économique ivoirienne.",
+   "date": "2017-11-25 12:19:20",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Un fabricant de mortier 21.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Un_fabricant_de_mortier_21.jpg/1280px-Un_fabricant_de_mortier_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_fabricant_de_mortier_21.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Modjou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un fabricant de mortier en pleine journée de travail à Toumodi, une ville située au Centre de la Côte d'Ivoire. La ville est à environ 201 km d'Abidjan, la capitale économique ivoirienne.",
+   "date": "2017-11-25 12:19:20",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Un fabricant de mortier 22.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Un_fabricant_de_mortier_22.jpg/1280px-Un_fabricant_de_mortier_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_fabricant_de_mortier_22.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Modjou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un fabricant de mortier en pleine journée de travail à Toumodi, une ville située au Centre de la Côte d'Ivoire. La ville est à environ 201 km d'Abidjan, la capitale économique ivoirienne.",
+   "date": "2017-11-25 12:19:20",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Un fabricant de mortier 23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Un_fabricant_de_mortier_23.jpg/1280px-Un_fabricant_de_mortier_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_fabricant_de_mortier_23.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Modjou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un fabricant de mortier en pleine journée de travail à Toumodi, une ville située au Centre de la Côte d'Ivoire. La ville est à environ 201 km d'Abidjan, la capitale économique ivoirienne.",
+   "date": "2017-11-25 12:19:20",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  },
+  {
+   "file": "File:Un fabricant de mortier 24.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Un_fabricant_de_mortier_24.jpg/1280px-Un_fabricant_de_mortier_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_fabricant_de_mortier_24.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Modjou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un fabricant de mortier en pleine journée de travail à Toumodi, une ville située au Centre de la Côte d'Ivoire. La ville est à environ 201 km d'Abidjan, la capitale économique ivoirienne.",
+   "date": "2017-11-25 12:19:20",
+   "categories": [
+    "Toumodi au travail"
+   ]
+  }
+ ]
+}

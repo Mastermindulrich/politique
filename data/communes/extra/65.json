@@ -1,0 +1,548 @@
+{
+ "id": 65,
+ "name": "Alépé",
+ "department": "Alépé",
+ "region": "La Mé",
+ "wikidata": "Q2840741",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q58009696",
+   "name": "Wilfried Eza",
+   "description": "association football player",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-12-28",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Wilfried_Eza",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q135271981",
+   "name": "Hermann Aboa",
+   "description": "journaliste ivoirien",
+   "occupations": "journaliste",
+   "born": "",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q126871475",
+   "name": "Réserve naturelle de Mabi-Yaya",
+   "description": "réserve naturelle en Côte d'Ivoire",
+   "type": "réserve naturelle",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/R%C3%A9serve_naturelle_de_Mabi-Yaya",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130581721",
+   "name": "Mopodji",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mopodji",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Alépé",
+  "url": "https://en.wikipedia.org/wiki/Al%C3%A9p%C3%A9",
+  "text": "Alépé is a town in south-eastern Ivory Coast. It is a sub-prefecture of and the seat of Alépé Department in La Mé Region, Lagunes District. Alépé is also  a commune.\n\n\n== Notable people ==\nWilfried Eza, footballer\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Alepe (11) (12352834125).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Alepe_%2811%29_%2812352834125%29.jpg/1280px-Alepe_%2811%29_%2812352834125%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Alepe_(11)_(12352834125).jpg",
+   "width": 5520,
+   "height": 3680,
+   "artist": "governadoreduardocampos",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Foto: Eduardo Braga/SEI",
+   "date": "2014-02-03 03:38",
+   "categories": [
+    "Eduardo Campos in 2014"
+   ]
+  },
+  {
+   "file": "File:Alepe (10) (12353295294).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Alepe_%2810%29_%2812353295294%29.jpg/1280px-Alepe_%2810%29_%2812353295294%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Alepe_(10)_(12353295294).jpg",
+   "width": 5520,
+   "height": 3680,
+   "artist": "governadoreduardocampos",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Foto: Eduardo Braga/SEI",
+   "date": "2014-02-03 03:36",
+   "categories": [
+    "Eduardo Campos in 2014"
+   ]
+  },
+  {
+   "file": "File:Alepe (9) (12353011293).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Alepe_%289%29_%2812353011293%29.jpg/1280px-Alepe_%289%29_%2812353011293%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Alepe_(9)_(12353011293).jpg",
+   "width": 5520,
+   "height": 3680,
+   "artist": "governadoreduardocampos",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Foto: Eduardo Braga/SEI",
+   "date": "2014-02-03 03:35",
+   "categories": [
+    "Eduardo Campos in 2014"
+   ]
+  },
+  {
+   "file": "File:Alepe (8) (12353011763).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Alepe_%288%29_%2812353011763%29.jpg/1280px-Alepe_%288%29_%2812353011763%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Alepe_(8)_(12353011763).jpg",
+   "width": 5520,
+   "height": 3680,
+   "artist": "governadoreduardocampos",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Foto: Eduardo Braga/SEI",
+   "date": "2014-02-03 03:35",
+   "categories": [
+    "Eduardo Campos in 2014"
+   ]
+  },
+  {
+   "file": "File:Alepe (7) (12353012013).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Alepe_%287%29_%2812353012013%29.jpg/1280px-Alepe_%287%29_%2812353012013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Alepe_(7)_(12353012013).jpg",
+   "width": 5520,
+   "height": 3680,
+   "artist": "governadoreduardocampos",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Foto: Eduardo Braga/SEI",
+   "date": "2014-02-03 03:35",
+   "categories": [
+    "Eduardo Campos in 2014"
+   ]
+  },
+  {
+   "file": "File:Alepe (6) (12353296374).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Alepe_%286%29_%2812353296374%29.jpg/1280px-Alepe_%286%29_%2812353296374%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Alepe_(6)_(12353296374).jpg",
+   "width": 5520,
+   "height": 3680,
+   "artist": "governadoreduardocampos",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Foto: Eduardo Braga/SEI",
+   "date": "2014-02-03 02:46",
+   "categories": [
+    "Eduardo Campos in 2014"
+   ]
+  },
+  {
+   "file": "File:Alepe (5) (12353011493).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Alepe_%285%29_%2812353011493%29.jpg/1280px-Alepe_%285%29_%2812353011493%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Alepe_(5)_(12353011493).jpg",
+   "width": 5520,
+   "height": 3680,
+   "artist": "governadoreduardocampos",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Foto: Eduardo Braga/SEI",
+   "date": "2014-02-03 02:43",
+   "categories": [
+    "Eduardo Campos in 2014"
+   ]
+  },
+  {
+   "file": "File:Alepe (4) (12352835525).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Alepe_%284%29_%2812352835525%29.jpg/1280px-Alepe_%284%29_%2812352835525%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Alepe_(4)_(12352835525).jpg",
+   "width": 4877,
+   "height": 3142,
+   "artist": "governadoreduardocampos",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Foto: Eduardo Braga/SEI",
+   "date": "2014-02-03 02:31",
+   "categories": [
+    "Eduardo Campos in 2014"
+   ]
+  },
+  {
+   "file": "File:Alepe (3) (12353296624).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Alepe_%283%29_%2812353296624%29.jpg/1280px-Alepe_%283%29_%2812353296624%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Alepe_(3)_(12353296624).jpg",
+   "width": 5520,
+   "height": 3680,
+   "artist": "governadoreduardocampos",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Foto: Eduardo Braga/SEI",
+   "date": "2014-02-03 02:27",
+   "categories": [
+    "Eduardo Campos in 2014"
+   ]
+  },
+  {
+   "file": "File:Alepe (2) (12353013303).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Alepe_%282%29_%2812353013303%29.jpg/1280px-Alepe_%282%29_%2812353013303%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Alepe_(2)_(12353013303).jpg",
+   "width": 5520,
+   "height": 3680,
+   "artist": "governadoreduardocampos",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Foto: Eduardo Braga/SEI",
+   "date": "2014-02-03 02:22",
+   "categories": [
+    "Eduardo Campos in 2014"
+   ]
+  },
+  {
+   "file": "File:Alepe (1) (12353013543).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Alepe_%281%29_%2812353013543%29.jpg/1280px-Alepe_%281%29_%2812353013543%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Alepe_(1)_(12353013543).jpg",
+   "width": 5520,
+   "height": 3680,
+   "artist": "governadoreduardocampos",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Foto: Eduardo Braga/SEI",
+   "date": "2014-02-03 02:22",
+   "categories": [
+    "Government of Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Foto Paulo Dutra - ALEPE.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Foto_Paulo_Dutra_-_ALEPE.jpg/1280px-Foto_Paulo_Dutra_-_ALEPE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Foto_Paulo_Dutra_-_ALEPE.jpg",
+   "width": 5342,
+   "height": 3561,
+   "artist": "Israleal86",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Deputado Estadual Professor Paulo Dutra discursando durante sua posse na Assembleia Legislativa de Pernambuco",
+   "date": "2019-02-11",
+   "categories": [
+    "Male politicians of Pernambuco",
+    "State deputies of Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Palácio Joaquim Nabuco-acervo-alepe.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Pal%C3%A1cio_Joaquim_Nabuco-acervo-alepe.jpg/1280px-Pal%C3%A1cio_Joaquim_Nabuco-acervo-alepe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Joaquim_Nabuco-acervo-alepe.jpg",
+   "width": 1772,
+   "height": 1181,
+   "artist": "iWeb Alepe",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "palacio-joaquim-nabuco-acervo-alepe",
+   "date": "2015-05-19 09:28",
+   "categories": [
+    "Interiors"
+   ]
+  },
+  {
+   "file": "File:Edifício Miguel Arraes-Alepe.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Edif%C3%ADcio_Miguel_Arraes-Alepe.jpg/1280px-Edif%C3%ADcio_Miguel_Arraes-Alepe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Miguel_Arraes-Alepe.jpg",
+   "width": 3543,
+   "height": 2362,
+   "artist": "iWeb Alepe",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Edifício Miguel Arraes-Alepe / Foto: Rinaldo Marques/Arquivo Alepe",
+   "date": "2017-06-29 17:21",
+   "categories": [
+    "Buildings"
+   ]
+  },
+  {
+   "file": "File:La Paroisse de GRAND ALEPE en 1896.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e9/La_Paroisse_de_GRAND_ALEPE_en_1896.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:La_Paroisse_de_GRAND_ALEPE_en_1896.jpg",
+   "width": 1080,
+   "height": 1800,
+   "artist": "Didierwiki",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ces photos ont été prises sur le tableau des archives du sanctuaire Saint-Joseph de Memni",
+   "date": "2022-05-28 12:19:40",
+   "categories": [
+    "Glam-Wiki CIV",
+    "Projet 130ans des frontières de la Côte d'Ivoire",
+    "Source images du voyage dans le sud de la Côte d'Ivoire (Région de la Mé)",
+    "Voyage dans le sud de la Côte d'Ivoire (Région de la Mé)"
+   ]
+  },
+  {
+   "file": "File:Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias (52148899976).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852148899976%29.jpg/1280px-Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852148899976%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Assinatura_de_termo_de_compromisso_entre_Alepe,_MPPE,_TJPE_e_Pol%C3%ADcias_(52148899976).jpg",
+   "width": 1620,
+   "height": 1080,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias",
+   "date": "2022-06-15 06:24",
+   "categories": [
+    "Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias (52147879662).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852147879662%29.jpg/1280px-Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852147879662%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Assinatura_de_termo_de_compromisso_entre_Alepe,_MPPE,_TJPE_e_Pol%C3%ADcias_(52147879662).jpg",
+   "width": 1620,
+   "height": 1080,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias",
+   "date": "2022-06-15 06:24",
+   "categories": [
+    "Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias (52149389450).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149389450%29.jpg/1280px-Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149389450%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Assinatura_de_termo_de_compromisso_entre_Alepe,_MPPE,_TJPE_e_Pol%C3%ADcias_(52149389450).jpg",
+   "width": 1620,
+   "height": 1080,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias",
+   "date": "2022-06-15 05:59",
+   "categories": [
+    "Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias (52148916898).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852148916898%29.jpg/1280px-Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852148916898%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Assinatura_de_termo_de_compromisso_entre_Alepe,_MPPE,_TJPE_e_Pol%C3%ADcias_(52148916898).jpg",
+   "width": 1620,
+   "height": 1080,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias",
+   "date": "2022-06-15 06:02",
+   "categories": [
+    "Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias (52148900691).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852148900691%29.jpg/1280px-Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852148900691%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Assinatura_de_termo_de_compromisso_entre_Alepe,_MPPE,_TJPE_e_Pol%C3%ADcias_(52148900691).jpg",
+   "width": 1620,
+   "height": 1080,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias",
+   "date": "2022-06-15 06:03",
+   "categories": [
+    "Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias (52149741940).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149741940%29.jpg/1280px-Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149741940%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Assinatura_de_termo_de_compromisso_entre_Alepe,_MPPE,_TJPE_e_Pol%C3%ADcias_(52149741940).jpg",
+   "width": 1620,
+   "height": 1080,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias",
+   "date": "2022-06-15 06:05",
+   "categories": [
+    "Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias (52149253946).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149253946%29.jpg/1280px-Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149253946%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Assinatura_de_termo_de_compromisso_entre_Alepe,_MPPE,_TJPE_e_Pol%C3%ADcias_(52149253946).jpg",
+   "width": 1620,
+   "height": 1080,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias",
+   "date": "2022-06-15 06:05",
+   "categories": [
+    "Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias (52149269733).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149269733%29.jpg/1280px-Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149269733%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Assinatura_de_termo_de_compromisso_entre_Alepe,_MPPE,_TJPE_e_Pol%C3%ADcias_(52149269733).jpg",
+   "width": 1620,
+   "height": 1080,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias",
+   "date": "2022-06-15 06:05",
+   "categories": [
+    "Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias (52149269773).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149269773%29.jpg/1280px-Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149269773%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Assinatura_de_termo_de_compromisso_entre_Alepe,_MPPE,_TJPE_e_Pol%C3%ADcias_(52149269773).jpg",
+   "width": 1620,
+   "height": 1080,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias",
+   "date": "2022-06-15 06:06",
+   "categories": [
+    "Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias (52149742280).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149742280%29.jpg/1280px-Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149742280%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Assinatura_de_termo_de_compromisso_entre_Alepe,_MPPE,_TJPE_e_Pol%C3%ADcias_(52149742280).jpg",
+   "width": 1620,
+   "height": 1080,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias",
+   "date": "2022-06-15 06:07",
+   "categories": [
+    "Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias (52149254281).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149254281%29.jpg/1280px-Assinatura_de_termo_de_compromisso_entre_Alepe%2C_MPPE%2C_TJPE_e_Pol%C3%ADcias_%2852149254281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Assinatura_de_termo_de_compromisso_entre_Alepe,_MPPE,_TJPE_e_Pol%C3%ADcias_(52149254281).jpg",
+   "width": 1620,
+   "height": 1080,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Assinatura de termo de compromisso entre Alepe, MPPE, TJPE e Polícias",
+   "date": "2022-06-15 06:11",
+   "categories": [
+    "Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Visita PGJ à Alepe - Assembleia Legislativa do Estado de Pernambuco (48829672326).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Visita_PGJ_%C3%A0_Alepe_-_Assembleia_Legislativa_do_Estado_de_Pernambuco_%2848829672326%29.jpg/1280px-Visita_PGJ_%C3%A0_Alepe_-_Assembleia_Legislativa_do_Estado_de_Pernambuco_%2848829672326%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visita_PGJ_%C3%A0_Alepe_-_Assembleia_Legislativa_do_Estado_de_Pernambuco_(48829672326).jpg",
+   "width": 4757,
+   "height": 3151,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Foto: Priscilla Buhr/AMCS",
+   "date": "2019-10-01 18:58",
+   "categories": [
+    "Legislative Assembly of Pernambuco",
+    "Ministério Público de Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Visita PGJ à Alepe - Assembleia Legislativa do Estado de Pernambuco (48829838792).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Visita_PGJ_%C3%A0_Alepe_-_Assembleia_Legislativa_do_Estado_de_Pernambuco_%2848829838792%29.jpg/1280px-Visita_PGJ_%C3%A0_Alepe_-_Assembleia_Legislativa_do_Estado_de_Pernambuco_%2848829838792%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visita_PGJ_%C3%A0_Alepe_-_Assembleia_Legislativa_do_Estado_de_Pernambuco_(48829838792).jpg",
+   "width": 4928,
+   "height": 3264,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Foto: Priscilla Buhr/AMCS",
+   "date": "2019-10-01 19:02",
+   "categories": [
+    "Legislative Assembly of Pernambuco",
+    "Ministério Público de Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Visita PGJ à Alepe - Assembleia Legislativa do Estado de Pernambuco (48829297708).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Visita_PGJ_%C3%A0_Alepe_-_Assembleia_Legislativa_do_Estado_de_Pernambuco_%2848829297708%29.jpg/1280px-Visita_PGJ_%C3%A0_Alepe_-_Assembleia_Legislativa_do_Estado_de_Pernambuco_%2848829297708%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visita_PGJ_%C3%A0_Alepe_-_Assembleia_Legislativa_do_Estado_de_Pernambuco_(48829297708).jpg",
+   "width": 4928,
+   "height": 3264,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Foto: Priscilla Buhr/AMCS",
+   "date": "2019-10-01 19:00",
+   "categories": [
+    "Legislative Assembly of Pernambuco",
+    "Ministério Público de Pernambuco"
+   ]
+  },
+  {
+   "file": "File:Visita PGJ à Alepe - Assembleia Legislativa do Estado de Pernambuco (48829296988).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Visita_PGJ_%C3%A0_Alepe_-_Assembleia_Legislativa_do_Estado_de_Pernambuco_%2848829296988%29.jpg/1280px-Visita_PGJ_%C3%A0_Alepe_-_Assembleia_Legislativa_do_Estado_de_Pernambuco_%2848829296988%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visita_PGJ_%C3%A0_Alepe_-_Assembleia_Legislativa_do_Estado_de_Pernambuco_(48829296988).jpg",
+   "width": 4928,
+   "height": 3264,
+   "artist": "Ministério Público de Pernambuco",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Foto: Priscilla Buhr/AMCS",
+   "date": "2019-10-01 18:59",
+   "categories": [
+    "Legislative Assembly of Pernambuco",
+    "Ministério Público de Pernambuco"
+   ]
+  },
+  {
+   "file": "File:ERIBERTO - ALEPE.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9a/ERIBERTO_-_ALEPE.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:ERIBERTO_-_ALEPE.png",
+   "width": 984,
+   "height": 656,
+   "artist": "Lucas Vinícius G. Ferreira",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Deputado estadual Eriberto Medeiros (PP-PE) — Foto: Heluizio Almeida/Alepe/Divulgação",
+   "date": "2021-10-20",
+   "categories": []
+  },
+  {
+   "file": "File:Copale åbe sapinrece (pin d' Alepe).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Copale_%C3%A5be_sapinrece_%28pin_d%27_Alepe%29.jpg/1280px-Copale_%C3%A5be_sapinrece_%28pin_d%27_Alepe%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Copale_%C3%A5be_sapinrece_(pin_d%27_Alepe).jpg",
+   "width": 1765,
+   "height": 1415,
+   "artist": "Lucyin",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Copale d' èn åbe sapinrece (pin d' Alepe).",
+   "date": "2014-02-26 16:34:13",
+   "categories": [
+    "Pinus halepensis",
+    "Pinus halepensis cones",
+    "Pinus halepensis in Morocco"
+   ]
+  }
+ ]
+}

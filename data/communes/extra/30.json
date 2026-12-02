@@ -1,0 +1,43 @@
+{
+ "id": 30,
+ "name": "Tiapoum",
+ "department": "Tiapoum",
+ "region": "Sud-Comoé",
+ "wikidata": "Q3528056",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q3033027",
+   "name": "Masouratou Djiré Youssouf",
+   "description": "joueuse de basket-ball ivoirienne",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1984-11-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Masouratou_Djir%C3%A9_Youssouf",
+   "en": "https://en.wikipedia.org/wiki/Djir%C3%A9_Massourata",
+   "sitelinks": 3
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3080417",
+   "name": "Frambo",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Frambo",
+   "sitelinks": 3
+  }
+ ],
+ "en": {
+  "title": "Tiapoum",
+  "url": "https://en.wikipedia.org/wiki/Tiapoum",
+  "text": "Tiapoum is a town in south-eastern Ivory Coast. It is a sub-prefecture of and the seat of Tiapoum Department in Sud-Comoé Region, Comoé District. Tiapoum is also a commune. The town sits on the north shore of the Tano River, which in this area forms the border between Ivory Coast and Ghana. In 2014, the population of the sub-prefecture of Tiapoum was 25,072. \n\n\n== Villages ==\nThe eighteen villages of the sub-prefecture of Tiapoum and their population in 2014 were:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Tiapoum (département)",
+  "url": "https://fr.wikipedia.org/wiki/Tiapoum_(d%C3%A9partement)",
+  "text": "Le département de Tiapoum est un département de Côte d'Ivoire. Son chef-lieu est Tiapoum. Ce département est composé de 3 sous-préfectures, à savoir celle de Tiapoum, de Noé et celle de Nouamou.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

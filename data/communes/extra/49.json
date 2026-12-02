@@ -1,0 +1,43 @@
+{
+ "id": 49,
+ "name": "Prikro",
+ "department": "Prikro",
+ "region": "Iffou",
+ "wikidata": "Q3403125",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q100529296",
+   "name": "Herman Kakou",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-12-28",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Herman_Kakou",
+   "sitelinks": 2
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q2839347",
+   "name": "Alounamouenou",
+   "description": "",
+   "type": "localité",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Alounamou%C3%A9nou",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Prikro",
+  "url": "https://en.wikipedia.org/wiki/Prikro",
+  "text": "Prikro is a town in east-central Ivory Coast. It is a sub-prefecture of and the seat of Prikro Department in Iffou Region, Lacs District. Prikro is also a commune. Bouaké is 50 kilometres to the west.\nIn 2014, the population of the sub-prefecture of Prikro was 33,242. \n\n\n== Villages ==\nThe 25 villages of the sub-prefecture of Prikro and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Prikro (département)",
+  "url": "https://fr.wikipedia.org/wiki/Prikro_(d%C3%A9partement)",
+  "text": "Le département de Prikro est un département de Côte d'Ivoire.\nIssu de la scission du département de M'Bahiakro, le département de Prikro a été créé par le décret numéro 2005-251 du 07 Juillet 2005 et est fonctionnel depuis le 30 juin 2007.\nIl comprend cinq sous-préfectures, à savoir Prikro, ouverte en février 1964, Koffi Amonkro, ouverte le 30 juillet 2001, Famienkro, ouverte le 4 octobre 2010 et les sous-préfectures de Nafana et Anianou. Il couvre une superficie de 2 400 km2 et est limité au nord par le département de Dabakala, au sud par celui de Daoukro, à l'est par le département de Sandégué et à l'ouest par celui de M'Bahiakro.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

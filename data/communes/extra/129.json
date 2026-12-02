@@ -1,0 +1,843 @@
+{
+ "id": 129,
+ "name": "Rubino",
+ "department": "Agboville",
+ "region": "Agnéby-Tiassa",
+ "wikidata": "Q2171641",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q3588427",
+   "name": "Émile Constant Bombet",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1941-03-04",
+   "died": "2026-07-22",
+   "fr": "https://fr.wikipedia.org/wiki/%C3%89mile_Constant_Bombet",
+   "en": "https://en.wikipedia.org/wiki/%C3%89mile_Constant_Bombet",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q63969478",
+   "name": "Salvatore Magnoni",
+   "description": "politicien italien",
+   "occupations": "personnalité politique",
+   "born": "1824-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137106953",
+   "name": "Ettien Koffi Marie-Claude",
+   "description": "femme politique ivoirienne",
+   "occupations": "",
+   "born": "1979-12-23",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q130564854",
+   "name": "Gouabo",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Gouabo",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564889",
+   "name": "Amangbeu",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Amangbeu",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Rubino, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/Rubino,_Ivory_Coast",
+  "text": "Rubino is a town in southeastern Ivory Coast. It is a sub-prefecture and commune of Agboville Department in Agnéby-Tiassa Region, Lagunes District.\nIn 2021, the population of the sub-prefecture of Rubino was 32,775.\n\n\n== Villages ==\nThe 12 villages of the sub-prefecture of Rubino and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Giorgio Rubino B10.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/83/Giorgio_Rubino_B10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Giorgio_Rubino_B10.jpg",
+   "width": 992,
+   "height": 694,
+   "artist": "Francisco Gonçalves",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Italian fans cheer on Giorgio Rubino as he runs in the 20 kilometers march final at the Barcelona 2010 European Athletics Championships.",
+   "date": "2010-07-27 09:28:32",
+   "categories": [
+    "2010 European Championships in Athletics",
+    "Giorgio Rubino"
+   ]
+  },
+  {
+   "file": "File:Rubino p1 approaching Port of Rotterdam, Holland 25-Jan-2007.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Rubino_p1_approaching_Port_of_Rotterdam%2C_Holland_25-Jan-2007.jpg/1280px-Rubino_p1_approaching_Port_of_Rotterdam%2C_Holland_25-Jan-2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rubino_p1_approaching_Port_of_Rotterdam,_Holland_25-Jan-2007.jpg",
+   "width": 3488,
+   "height": 2616,
+   "artist": "AlfvanBeem",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Rubino approaching Port of Rotterdam, Holland 25-Jan-2007.",
+   "date": "2007-01-25 13:30:37",
+   "categories": [
+    "Rubino (ship, 1992)",
+    "Ships entering Port of Rotterdam",
+    "Watercraft in Port of Rotterdam photographed in 2007"
+   ]
+  },
+  {
+   "file": "File:Rubino p2 approaching Port of Rotterdam, Holland 25-Jan-2007.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Rubino_p2_approaching_Port_of_Rotterdam%2C_Holland_25-Jan-2007.jpg/1280px-Rubino_p2_approaching_Port_of_Rotterdam%2C_Holland_25-Jan-2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rubino_p2_approaching_Port_of_Rotterdam,_Holland_25-Jan-2007.jpg",
+   "width": 3488,
+   "height": 2616,
+   "artist": "AlfvanBeem",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Rubino approaching Port of Rotterdam, Holland 25-Jan-2007.",
+   "date": "2007-01-25 13:31:11",
+   "categories": [
+    "Rubino (ship, 1992)",
+    "Ships entering Port of Rotterdam",
+    "Watercraft in Port of Rotterdam photographed in 2007"
+   ]
+  },
+  {
+   "file": "File:Rubino p4 approaching Port of Rotterdam, Holland 25-Jan-2007.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Rubino_p4_approaching_Port_of_Rotterdam%2C_Holland_25-Jan-2007.jpg/1280px-Rubino_p4_approaching_Port_of_Rotterdam%2C_Holland_25-Jan-2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rubino_p4_approaching_Port_of_Rotterdam,_Holland_25-Jan-2007.jpg",
+   "width": 3488,
+   "height": 2616,
+   "artist": "AlfvanBeem",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Rubino approaching Port of Rotterdam, Holland 25-Jan-2007.",
+   "date": "2007-01-25 13:32:41",
+   "categories": [
+    "Rubino (ship, 1992)",
+    "Ships entering Port of Rotterdam",
+    "Watercraft in Port of Rotterdam photographed in 2007"
+   ]
+  },
+  {
+   "file": "File:Rubino p6 approaching Port of Rotterdam, Holland 25-Jan-2007.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Rubino_p6_approaching_Port_of_Rotterdam%2C_Holland_25-Jan-2007.jpg/1280px-Rubino_p6_approaching_Port_of_Rotterdam%2C_Holland_25-Jan-2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rubino_p6_approaching_Port_of_Rotterdam,_Holland_25-Jan-2007.jpg",
+   "width": 3488,
+   "height": 2616,
+   "artist": "AlfvanBeem",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Rubino approaching Port of Rotterdam, Holland 25-Jan-2007.",
+   "date": "2007-01-25 13:35:13",
+   "categories": [
+    "Rubino (ship, 1992)",
+    "Ships entering Port of Rotterdam",
+    "Watercraft in Port of Rotterdam photographed in 2007"
+   ]
+  },
+  {
+   "file": "File:Wolfsoniana, sala della mostra su antonio rubino e le stanze della fantasia 01.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Wolfsoniana%2C_sala_della_mostra_su_antonio_rubino_e_le_stanze_della_fantasia_01.JPG/1280px-Wolfsoniana%2C_sala_della_mostra_su_antonio_rubino_e_le_stanze_della_fantasia_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Wolfsoniana,_sala_della_mostra_su_antonio_rubino_e_le_stanze_della_fantasia_01.JPG",
+   "width": 3456,
+   "height": 2304,
+   "artist": "Sailko",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Wolfsoniana",
+   "date": "2016-02-11 15:26:37",
+   "categories": [
+    "Child's bedroom by Antonio Rubino"
+   ]
+  },
+  {
+   "file": "File:Miguel C. Rubino por J. Peluffo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Miguel_C._Rubino_por_J._Peluffo.jpg/1280px-Miguel_C._Rubino_por_J._Peluffo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Miguel_C._Rubino_por_J._Peluffo.jpg",
+   "width": 4088,
+   "height": 5032,
+   "artist": "J. Peluffo",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Retrato del médico veterinario uruguayo Miguel C. Rubino (1886-1945), firmado por J. Peluffo. Probablemente se refiera al pintor de Durazno, Juan Peluffo (1868-1957).",
+   "date": "1948",
+   "categories": [
+    "Collection of Aníbal Barrios Pintos",
+    "Juan Peluffo",
+    "Miguel C. Rubino"
+   ]
+  },
+  {
+   "file": "File:Renzo Rubino Sanremo 2018.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/11/Renzo_Rubino_Sanremo_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Renzo_Rubino_Sanremo_2018.jpg",
+   "width": 833,
+   "height": 833,
+   "artist": "Bart ryker",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Renzo Rubino al festival di Sanremo 2018",
+   "date": "2018-02-10",
+   "categories": [
+    "2018 Sanremo Music Festival",
+    "Renzo Rubino"
+   ]
+  },
+  {
+   "file": "File:Castello Rubino 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Castello_Rubino_01.jpg/1280px-Castello_Rubino_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Castello_Rubino_01.jpg",
+   "width": 2112,
+   "height": 2816,
+   "artist": "Patafisik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "castello di Andrate",
+   "date": "2013-03-16 18:29:10",
+   "categories": [
+    "Castello Rubino"
+   ]
+  },
+  {
+   "file": "File:Castello Rubino 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Castello_Rubino_02.jpg/1280px-Castello_Rubino_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Castello_Rubino_02.jpg",
+   "width": 2816,
+   "height": 2112,
+   "artist": "Patafisik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "castello di Andrate",
+   "date": "2013-03-16 18:29:24",
+   "categories": [
+    "Castello Rubino"
+   ]
+  },
+  {
+   "file": "File:Winifred Cecil of Show Boat, by Charles E. Rubino - Radio Guide March 14, 1936.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Winifred_Cecil_of_Show_Boat%2C_by_Charles_E._Rubino_-_Radio_Guide_March_14%2C_1936.jpg/1280px-Winifred_Cecil_of_Show_Boat%2C_by_Charles_E._Rubino_-_Radio_Guide_March_14%2C_1936.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Winifred_Cecil_of_Show_Boat,_by_Charles_E._Rubino_-_Radio_Guide_March_14,_1936.jpg",
+   "width": 1570,
+   "height": 1994,
+   "artist": "Charles E. Rubino (1896-1973)",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Winifred Cecil of Show Boat, by Charles E. Rubino - Radio Guide March 14, 1936",
+   "date": "1936-03",
+   "categories": [
+    "1936 portrait paintings of women",
+    "Charles E. Rubino",
+    "Radio Guide, 1936",
+    "Radio Guide covers",
+    "Winifred Cecil"
+   ]
+  },
+  {
+   "file": "File:Virginia Verrill by Charles E Rubino, Radio Guide July 1937.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/59/Virginia_Verrill_by_Charles_E_Rubino%2C_Radio_Guide_July_1937.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Virginia_Verrill_by_Charles_E_Rubino,_Radio_Guide_July_1937.jpg",
+   "width": 1275,
+   "height": 1651,
+   "artist": "Charles E. Rubino (1896-1973)",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Virginia Verrill by Charles E. Rubino - Radio Guide July 1937",
+   "date": "1937-07",
+   "categories": [
+    "1937 portrait paintings of women",
+    "Charles E. Rubino",
+    "Radio Guide, 1937",
+    "Radio Guide covers",
+    "Virginia Verrill"
+   ]
+  },
+  {
+   "file": "File:Gertrude Niesen by Charles E. Rubino, Radio Guide, May 1937.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Gertrude_Niesen_by_Charles_E._Rubino%2C_Radio_Guide%2C_May_1937.jpg/1280px-Gertrude_Niesen_by_Charles_E._Rubino%2C_Radio_Guide%2C_May_1937.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gertrude_Niesen_by_Charles_E._Rubino,_Radio_Guide,_May_1937.jpg",
+   "width": 1566,
+   "height": 2015,
+   "artist": "Charles E. Rubino (1896-1973)",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Gertrude Niesen by Charles E. Rubino - Radio Guide May 1937",
+   "date": "1937-05",
+   "categories": [
+    "1937 portrait paintings of women",
+    "Charles E. Rubino",
+    "Gertrude Niesen",
+    "Radio Guide, 1937",
+    "Radio Guide covers"
+   ]
+  },
+  {
+   "file": "File:Dorothy Page by Charles E. Rubino, Radio Guide April 1937.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Dorothy_Page_by_Charles_E._Rubino%2C_Radio_Guide_April_1937.jpg/1280px-Dorothy_Page_by_Charles_E._Rubino%2C_Radio_Guide_April_1937.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dorothy_Page_by_Charles_E._Rubino,_Radio_Guide_April_1937.jpg",
+   "width": 1506,
+   "height": 1970,
+   "artist": "Charles E. Rubino (1896-1973)",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Dorothy Page by Charles E. Rubino - Radio Guide April 1937",
+   "date": "1937-04",
+   "categories": [
+    "1937 portrait paintings of women",
+    "Charles E. Rubino",
+    "Dorothy Page (actress)",
+    "Radio Guide, 1937",
+    "Radio Guide covers"
+   ]
+  },
+  {
+   "file": "File:Rubino (apple) jm123571 ji.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Rubino_%28apple%29_jm123571_ji.jpg/1280px-Rubino_%28apple%29_jm123571_ji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rubino_(apple)_jm123571_ji.jpg",
+   "width": 5749,
+   "height": 4039,
+   "artist": "joergens.mi",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Querschnitte durch die Früchte",
+   "date": "2019-11-25 18:40:47",
+   "categories": [
+    "November 2019 in Baden-Württemberg",
+    "Rubino (apple)"
+   ]
+  },
+  {
+   "file": "File:Brazil-01041 - Sculptor Eduardo Rubino (48985044776).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Brazil-01041_-_Sculptor_Eduardo_Rubino_%2848985044776%29.jpg/1280px-Brazil-01041_-_Sculptor_Eduardo_Rubino_%2848985044776%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Brazil-01041_-_Sculptor_Eduardo_Rubino_(48985044776).jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Antonio Alice",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sculptor Eduardo Rubino, by Antonio Alice, 1913.",
+   "date": "1913",
+   "categories": [
+    "2019 in Rio de Janeiro",
+    "Argentinian paintings in the Museu Nacional de Belas Artes",
+    "Edoardo Rubino",
+    "Works by Antonio Alice"
+   ]
+  },
+  {
+   "file": "File:Castello Rubino 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Castello_Rubino_2.jpg/1280px-Castello_Rubino_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Castello_Rubino_2.jpg",
+   "width": 5184,
+   "height": 3888,
+   "artist": "Plumbago Capensis",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Il Castello Rubino di Andrate",
+   "date": "2020-10-29",
+   "categories": [
+    "Castello Rubino"
+   ]
+  },
+  {
+   "file": "File:Castello Rubino 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Castello_Rubino_1.jpg/1280px-Castello_Rubino_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Castello_Rubino_1.jpg",
+   "width": 5184,
+   "height": 3888,
+   "artist": "Plumbago Capensis",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Il Castello Rubino di Andrate",
+   "date": "2020-10-29",
+   "categories": [
+    "Castello Rubino"
+   ]
+  },
+  {
+   "file": "File:Castello Rubino 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Castello_Rubino_3.jpg/1280px-Castello_Rubino_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Castello_Rubino_3.jpg",
+   "width": 3888,
+   "height": 5184,
+   "artist": "Plumbago Capensis",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Il Castello Rubino di Andrate",
+   "date": "2020-10-29",
+   "categories": [
+    "Castello Rubino"
+   ]
+  },
+  {
+   "file": "File:Rubino, Giuseppe, Year- 1921 - DPLA - eaf111af84de40e6a5aa31e82c1dd6b4.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Rubino%2C_Giuseppe%2C_Year-_1921_-_DPLA_-_eaf111af84de40e6a5aa31e82c1dd6b4.jpg/1280px-Rubino%2C_Giuseppe%2C_Year-_1921_-_DPLA_-_eaf111af84de40e6a5aa31e82c1dd6b4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rubino,_Giuseppe,_Year-_1921_-_DPLA_-_eaf111af84de40e6a5aa31e82c1dd6b4.jpg",
+   "width": 1548,
+   "height": 946,
+   "artist": "U.S. District Court for the Western District of New York. 1900",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "",
+   "categories": [
+    "Rubino (surname)"
+   ]
+  },
+  {
+   "file": "File:Dr Miguel C Rubino 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Dr_Miguel_C_Rubino_2.jpg/1280px-Dr_Miguel_C_Rubino_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dr_Miguel_C_Rubino_2.jpg",
+   "width": 1488,
+   "height": 1940,
+   "artist": "Desconocido",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fotografía restaurada del Dr. Miguel C. Rubino, tomada por el periódico El Día, en Montevideo.",
+   "date": "1934-07-15",
+   "categories": [
+    "Miguel C. Rubino"
+   ]
+  },
+  {
+   "file": "File:Renzo Rubino Funweek.it 2024.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Renzo_Rubino_Funweek.it_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Renzo_Rubino_Funweek.it_2024.png",
+   "width": 1080,
+   "height": 1080,
+   "artist": "Funweek.it",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Italian pop singer Renzo Rubino interviewed by Funweek.it",
+   "date": "2024-04-19",
+   "categories": [
+    "Images from Funweek.it",
+    "Men of Italy in 2024",
+    "Renzo Rubino"
+   ]
+  },
+  {
+   "file": "File:Edoardo rubino, il risveglio, 01,0.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Edoardo_rubino%2C_il_risveglio%2C_01%2C0.jpg/1280px-Edoardo_rubino%2C_il_risveglio%2C_01%2C0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Edoardo_rubino,_il_risveglio,_01,0.jpg",
+   "width": 3260,
+   "height": 1540,
+   "artist": "Francesco Bini",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Media uploaded for Public Domain Day 2025",
+   "date": "2016-02-11 12:34:07",
+   "categories": [
+    "Edoardo Rubino",
+    "Sculptures in the Museo Frugone"
+   ]
+  },
+  {
+   "file": "File:Monumento a Edmondo de Amicis (Edoardo Rubino 1914).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Monumento_a_Edmondo_de_Amicis_%28Edoardo_Rubino_1914%29.jpg/1280px-Monumento_a_Edmondo_de_Amicis_%28Edoardo_Rubino_1914%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Monumento_a_Edmondo_de_Amicis_(Edoardo_Rubino_1914).jpg",
+   "width": 1874,
+   "height": 2452,
+   "artist": "Arkelin",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Monument to Edmondo de Amicis, Torino, by Edoardo Rubino, 1914",
+   "date": "2025-06-09",
+   "categories": [
+    "Edoardo Rubino",
+    "Fondazione Torino Musei - Fondo Gabinio - Monumento a Edmondo De Amicis (Turin)"
+   ]
+  },
+  {
+   "file": "File:Edoardo Rubino firma sul Monumento a Edmondo de Amicis.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Edoardo_Rubino_firma_sul_Monumento_a_Edmondo_de_Amicis.jpg/1280px-Edoardo_Rubino_firma_sul_Monumento_a_Edmondo_de_Amicis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Edoardo_Rubino_firma_sul_Monumento_a_Edmondo_de_Amicis.jpg",
+   "width": 1998,
+   "height": 1630,
+   "artist": "Arkelin",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Artists signature on the monument to Edmondo de Amicis, Torino, by Edoardo Rubino, 1914",
+   "date": "2025-06-09",
+   "categories": [
+    "Edoardo Rubino",
+    "Fondazione Torino Musei - Fondo Gabinio - Monumento a Edmondo De Amicis (Turin)",
+    "Signatures of sculptors from Italy"
+   ]
+  },
+  {
+   "file": "File:Rubino di Cantavenna b.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Rubino_di_Cantavenna_b.jpg/1280px-Rubino_di_Cantavenna_b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rubino_di_Cantavenna_b.jpg",
+   "width": 2404,
+   "height": 1977,
+   "artist": "Betty&amp;Giò",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Rubino di Cantavenna 2021",
+   "date": "2025-07-26 13:44:33",
+   "categories": [
+    "Rubino di Cantavenna"
+   ]
+  },
+  {
+   "file": "File:Rubino di Cantavenna a.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Rubino_di_Cantavenna_a.jpg/1280px-Rubino_di_Cantavenna_a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rubino_di_Cantavenna_a.jpg",
+   "width": 2230,
+   "height": 3605,
+   "artist": "Betty&amp;Giò",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Rubino di Cantavenna 2021",
+   "date": "2025-07-26 13:35:33",
+   "categories": [
+    "Rubino di Cantavenna"
+   ]
+  },
+  {
+   "file": "File:Antonio Rubino - signature.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Antonio_Rubino_-_signature.jpg/1280px-Antonio_Rubino_-_signature.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Antonio_Rubino_-_signature.jpg",
+   "width": 4320,
+   "height": 800,
+   "artist": "Antonio Rubino",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Antonio Rubino - signature",
+   "date": "1934",
+   "categories": [
+    "Antonio Rubino"
+   ]
+  },
+  {
+   "file": "File:Gennaro rubino.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Gennaro_rubino.jpg/1280px-Gennaro_rubino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gennaro_rubino.jpg",
+   "width": 1400,
+   "height": 1750,
+   "artist": "Unknown photographer",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Gennaro Rubino (English bio)",
+   "date": "Taken in 1894; Origi",
+   "categories": [
+    "Gennaro Rubino"
+   ]
+  },
+  {
+   "file": "File:Edoardo rubino, il risveglio, 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Edoardo_rubino%2C_il_risveglio%2C_01.jpg/1280px-Edoardo_rubino%2C_il_risveglio%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Edoardo_rubino,_il_risveglio,_01.jpg",
+   "width": 3260,
+   "height": 1540,
+   "artist": "Sailko",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Edoardo rubino, il risveglio. Il parco e i musei di Nervi",
+   "date": "2016-02-11 12:34:07",
+   "categories": [
+    "20th-century statues in Genoa",
+    "Awakening humans in art",
+    "Edoardo Rubino",
+    "Sculptures in the Museo Frugone"
+   ]
+  },
+  {
+   "file": "File:Edoardo rubino, il risveglio, 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Edoardo_rubino%2C_il_risveglio%2C_02.jpg/1280px-Edoardo_rubino%2C_il_risveglio%2C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Edoardo_rubino,_il_risveglio,_02.jpg",
+   "width": 2304,
+   "height": 2632,
+   "artist": "Sailko",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Il parco e i musei di Nervi",
+   "date": "2016-02-11 12:34:21",
+   "categories": [
+    "20th-century statues in Genoa",
+    "Awakening humans in art",
+    "Edoardo Rubino",
+    "Sculptures in the Museo Frugone"
+   ]
+  },
+  {
+   "file": "File:Edoardo rubino, nudo femminile 02.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Edoardo_rubino%2C_nudo_femminile_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Edoardo_rubino,_nudo_femminile_02.jpg",
+   "width": 1124,
+   "height": 3060,
+   "artist": "Sailko",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Il parco e i musei di Nervi",
+   "date": "2016-02-11 12:34:46",
+   "categories": [
+    "20th-century statues in Genoa",
+    "Bronzes in the Museo Frugone (Genoa)",
+    "Edoardo Rubino"
+   ]
+  },
+  {
+   "file": "File:Edoardo rubino, nudo femminile 01.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/64/Edoardo_rubino%2C_nudo_femminile_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Edoardo_rubino,_nudo_femminile_01.jpg",
+   "width": 1120,
+   "height": 3140,
+   "artist": "Sailko",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Il parco e i musei di Nervi",
+   "date": "2016-02-11 12:34:35",
+   "categories": [
+    "20th-century statues in Genoa",
+    "Bronzes in the Museo Frugone (Genoa)",
+    "Edoardo Rubino",
+    "Statues of Flora"
+   ]
+  },
+  {
+   "file": "File:8 vasi di Sergio Rubino nel Metropolitan Museum of Art, New York.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/cf/8_vasi_di_Sergio_Rubino_nel_Metropolitan_Museum_of_Art%2C_New_York.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:8_vasi_di_Sergio_Rubino_nel_Metropolitan_Museum_of_Art,_New_York.jpg",
+   "width": 805,
+   "height": 1178,
+   "artist": "Sergio Rubino",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Sergio Rubino in 1993 realized 8 huge vases (3,9ft x 3,9ft), decorated with historical scenes, commissioned by the Metropolitan Museum of Art, New York, which are now standing in the Robert-Lehman-Foundation in the complex of the Florentine Gardens.",
+   "date": "1993",
+   "categories": [
+    "Interior of Metropolitan Museum of Art"
+   ]
+  },
+  {
+   "file": "File:Theaterplatz Aschaffenburg, Sergio Rubino.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/94/Theaterplatz_Aschaffenburg%2C_Sergio_Rubino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Theaterplatz_Aschaffenburg,_Sergio_Rubino.jpg",
+   "width": 897,
+   "height": 691,
+   "artist": "Sergio Rubino",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "The artist Sergio Rubino carried out the wishes of the \"Interessengemeinschaft Theaterplatz Aschaffenburg\" by creating four drawings to be used as submission to the city council for the renovation of the Theaterfassade and Theater Plaza in Aschaffenburg, Germany.",
+   "date": "2002-03-28",
+   "categories": [
+    "Aschaffenburg",
+    "Stadttheater Aschaffenburg",
+    "Theaterplatz (Aschaffenburg)"
+   ]
+  },
+  {
+   "file": "File:Anacapri, Piazza Diaz, panchine maiolicate, realizzate da Sergio Rubino, 1979 (1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Anacapri%2C_Piazza_Diaz%2C_panchine_maiolicate%2C_realizzate_da_Sergio_Rubino%2C_1979_%281%29.jpg/1280px-Anacapri%2C_Piazza_Diaz%2C_panchine_maiolicate%2C_realizzate_da_Sergio_Rubino%2C_1979_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Anacapri,_Piazza_Diaz,_panchine_maiolicate,_realizzate_da_Sergio_Rubino,_1979_(1).jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Sergio Rubino",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Anacapri, Piazza Diaz, Ceramic Benches, made by Sergio Rubino, 1979",
+   "date": "2017-06-15 15:41:40",
+   "categories": [
+    "Anacapri",
+    "Maiolica in Italy"
+   ]
+  },
+  {
+   "file": "File:Anacapri, Piazza Diaz, panchine maiolicate, realizzate da Sergio Rubino, 1979 (2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Anacapri%2C_Piazza_Diaz%2C_panchine_maiolicate%2C_realizzate_da_Sergio_Rubino%2C_1979_%282%29.jpg/1280px-Anacapri%2C_Piazza_Diaz%2C_panchine_maiolicate%2C_realizzate_da_Sergio_Rubino%2C_1979_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Anacapri,_Piazza_Diaz,_panchine_maiolicate,_realizzate_da_Sergio_Rubino,_1979_(2).jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Sergio Rubino",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Anacapri, Piazza Diaz, Ceramic Benches, made by Sergio Rubino, 1979",
+   "date": "2017-06-15 15:42:16",
+   "categories": [
+    "Anacapri",
+    "Maiolica in Italy"
+   ]
+  },
+  {
+   "file": "File:Anacapri, Piazza Diaz, panchine maiolicate, realizzate da Sergio Rubino, 1979.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Anacapri%2C_Piazza_Diaz%2C_panchine_maiolicate%2C_realizzate_da_Sergio_Rubino%2C_1979.jpg/1280px-Anacapri%2C_Piazza_Diaz%2C_panchine_maiolicate%2C_realizzate_da_Sergio_Rubino%2C_1979.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Anacapri,_Piazza_Diaz,_panchine_maiolicate,_realizzate_da_Sergio_Rubino,_1979.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Sergio Rubino",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Anacapri, Piazza Diaz, Ceramic Benches, made by Sergio Rubino, 1979",
+   "date": "2017-06-15 15:44:30",
+   "categories": [
+    "Anacapri",
+    "Maiolica in Italy"
+   ]
+  },
+  {
+   "file": "File:Tomaso Monicelli e Antonio Rubino - Il piccolo viandante - La Lampada Mondadori 1913.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Tomaso_Monicelli_e_Antonio_Rubino_-_Il_piccolo_viandante_-_La_Lampada_Mondadori_1913.jpg/1280px-Tomaso_Monicelli_e_Antonio_Rubino_-_Il_piccolo_viandante_-_La_Lampada_Mondadori_1913.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tomaso_Monicelli_e_Antonio_Rubino_-_Il_piccolo_viandante_-_La_Lampada_Mondadori_1913.jpg",
+   "width": 1849,
+   "height": 2072,
+   "artist": "Tomaso Monicelli",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Copertina de Il piccolo viandante di Tomaso Monicelli, con illustrazioni di Antonio Rubino. Il libro per ragazzi inaugura la collana La lampada (1913).",
+   "date": "",
+   "categories": [
+    "1913 book covers",
+    "Antonio Rubino",
+    "Books published by Arnoldo Mondadori Editore",
+    "Children' books from Italy",
+    "Children's books",
+    "Italian-language book covers",
+    "Media from Archivi Mondadori",
+    "Tomaso Monicelli"
+   ]
+  },
+  {
+   "file": "File:Palazzo elettricità Torino Rubino.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Palazzo_elettricit%C3%A0_Torino_Rubino.jpg/1280px-Palazzo_elettricit%C3%A0_Torino_Rubino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Palazzo_elettricit%C3%A0_Torino_Rubino.jpg",
+   "width": 3120,
+   "height": 4160,
+   "artist": "Valeria Mosca (P900)",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Gruppo scultoreo di Edoardo Rubino sulla facciata del Palazzo dell'elettricità di Torino",
+   "date": "2021-03-17 12:54:07",
+   "categories": [
+    "Palazzo Enel (Turin)"
+   ]
+  },
+  {
+   "file": "File:Dr Miguel C Rubino.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Dr_Miguel_C_Rubino.jpg/1280px-Dr_Miguel_C_Rubino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dr_Miguel_C_Rubino.jpg",
+   "width": 2424,
+   "height": 3176,
+   "artist": "Desconocido",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fotografía del Dr. Miguel C. Rubino, tomada por el periódico El Día, en Montevideo.",
+   "date": "1934-07-15",
+   "categories": [
+    "Miguel C. Rubino"
+   ]
+  },
+  {
+   "file": "File:Eduardo Rubiño en el pleno del Ayuntamiento de Madrid.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Eduardo_Rubi%C3%B1o_en_el_pleno_del_Ayuntamiento_de_Madrid.jpg/1280px-Eduardo_Rubi%C3%B1o_en_el_pleno_del_Ayuntamiento_de_Madrid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eduardo_Rubi%C3%B1o_en_el_pleno_del_Ayuntamiento_de_Madrid.jpg",
+   "width": 4070,
+   "height": 3207,
+   "artist": "Davidarenal",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photograph of Más Madrid councilor Eduardo Rubiño in the plenary session of the Madrid City Council on December 22, 2023",
+   "date": "2023-12-22 16:04:32",
+   "categories": [
+    "Eduardo Fernández Rubiño",
+    "Maricón (text)",
+    "Más Madrid"
+   ]
+  },
+  {
+   "file": "File:Edoardo Rubino.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Edoardo_Rubino.jpg/1280px-Edoardo_Rubino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Edoardo_Rubino.jpg",
+   "width": 2558,
+   "height": 3046,
+   "artist": "Pmk58",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Tomba di Edoardo Rubino",
+   "date": "2025-12-28 11:24:19",
+   "categories": [
+    "Edoardo Rubino"
+   ]
+  },
+  {
+   "file": "File:Antonio Rubino's signature.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Antonio_Rubino%27s_signature.png/1280px-Antonio_Rubino%27s_signature.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Antonio_Rubino%27s_signature.png",
+   "width": 4294,
+   "height": 546,
+   "artist": "Antonio Rubino",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Antonio Rubino's signature",
+   "date": "1934",
+   "categories": [
+    "Antonio Rubino"
+   ]
+  },
+  {
+   "file": "File:Anarchist Rubino led to the police post (L'Illustration, 1902).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/33/Anarchist_Rubino_led_to_the_police_post_%28L%27Illustration%2C_1902%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Anarchist_Rubino_led_to_the_police_post_(L%27Illustration,_1902).jpg",
+   "width": 1043,
+   "height": 1501,
+   "artist": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Anarchist Rubino led to the police post (L'Illustration, 1902)",
+   "date": "1902-11",
+   "categories": [
+    "1902-11-22",
+    "1902 title pages",
+    "Assassination attempt on Leopold II of Belgium",
+    "L'Illustration, 1902"
+   ]
+  },
+  {
+   "file": "File:THE BRUSSELS ATTACK - Rubino firing on the procession, in the Rue Royale (L'Illustration, 1902).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/THE_BRUSSELS_ATTACK_-_Rubino_firing_on_the_procession%2C_in_the_Rue_Royale_%28L%27Illustration%2C_1902%29.jpg/1280px-THE_BRUSSELS_ATTACK_-_Rubino_firing_on_the_procession%2C_in_the_Rue_Royale_%28L%27Illustration%2C_1902%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:THE_BRUSSELS_ATTACK_-_Rubino_firing_on_the_procession,_in_the_Rue_Royale_(L%27Illustration,_1902).jpg",
+   "width": 1609,
+   "height": 1104,
+   "artist": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "THE BRUSSELS ATTACK - Rubino firing on the procession, in the Rue Royale (L'Illustration, 1902)",
+   "date": "1902-11",
+   "categories": [
+    "Assassination attempt on Leopold II of Belgium",
+    "L'Illustration, 1902"
+   ]
+  },
+  {
+   "file": "File:Rubino Kitchen, Inworth - geograph.org.uk - 8435774.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Rubino_Kitchen%2C_Inworth_-_geograph.org.uk_-_8435774.jpg/1280px-Rubino_Kitchen%2C_Inworth_-_geograph.org.uk_-_8435774.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rubino_Kitchen,_Inworth_-_geograph.org.uk_-_8435774.jpg",
+   "width": 3956,
+   "height": 2888,
+   "artist": "David Howard",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Rubino Kitchen, Inworth",
+   "date": "2026-10-17",
+   "categories": [
+    "Messing-cum-Inworth"
+   ]
+  }
+ ]
+}

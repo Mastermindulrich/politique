@@ -1,0 +1,648 @@
+{
+ "id": 41,
+ "name": "Guitry",
+ "department": "Guitry",
+ "region": "Lôh-Djiboua",
+ "wikidata": "Q3120701",
+ "facts": {
+  "elevation_m": 36.0
+ },
+ "people": [
+  {
+   "qid": "Q11969986",
+   "name": "François Yabré",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-05-10",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Yabr%C3%A9",
+   "sitelinks": 4
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Guitry, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/Guitry,_Ivory_Coast",
+  "text": "Guitry (also spelled Guitri) is a town in southern Ivory Coast. It is a sub-prefecture of and the seat of Guitry Department in Lôh-Djiboua Region, Gôh-Djiboua District. Guitry is also a commune.\nIn 2014, the population of the sub-prefecture of Guitry was 147,000.\n\n\n== Villages ==\nThe 19 villages of the sub-prefecture of Guitry and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de Guitry",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Guitry",
+  "text": "Le département de Guitry est un département de Côte d'Ivoire. \n\n\n== Histoire ==\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Sacha Guitry et sa femme aux obsèques de Lucien Guitry - btv1b9024746h.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Sacha_Guitry_et_sa_femme_aux_obs%C3%A8ques_de_Lucien_Guitry_-_btv1b9024746h.jpg/1280px-Sacha_Guitry_et_sa_femme_aux_obs%C3%A8ques_de_Lucien_Guitry_-_btv1b9024746h.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sacha_Guitry_et_sa_femme_aux_obs%C3%A8ques_de_Lucien_Guitry_-_btv1b9024746h.jpg",
+   "width": 7000,
+   "height": 5059,
+   "artist": "Agence de presse Meurisse. Agence photographique (commanditaire)",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Référence bibliographique : Meurisse, 25777 A Appartient à l’ensemble documentaire : Pho20Meu Image de presse Couverture : 11 août 1925 Langue : français Éditeur : diff. par l'Agence Meurisse (Paris)",
+   "date": "1925date QS:P571,+19",
+   "categories": [
+    "Black and white photographs from Gallica",
+    "Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Tombe de Lucien Guitry et de Sacha Guitry 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Tombe_de_Lucien_Guitry_et_de_Sacha_Guitry_1.jpg/1280px-Tombe_de_Lucien_Guitry_et_de_Sacha_Guitry_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tombe_de_Lucien_Guitry_et_de_Sacha_Guitry_1.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Antoine Rex",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "La tombe du comédien Lucien Guitry et de son fils l'acteur et réalisateur Sacha Guitry au cimetière de Montmartre à Paris. (Division 1)",
+   "date": "2025-09-07 08:36:44",
+   "categories": [
+    "Grave of Lucien and Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Tombe de Lucien Guitry et de Sacha Guitry 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Tombe_de_Lucien_Guitry_et_de_Sacha_Guitry_3.jpg/1280px-Tombe_de_Lucien_Guitry_et_de_Sacha_Guitry_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tombe_de_Lucien_Guitry_et_de_Sacha_Guitry_3.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Antoine Rex",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "La tombe du comédien Lucien Guitry et de son fils l'acteur et réalisateur Sacha Guitry au cimetière de Montmartre à Paris. (Division 1)",
+   "date": "2025-09-07 08:37:18",
+   "categories": [
+    "Grave of Lucien and Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Tombe de Lucien Guitry et de Sacha Guitry 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Tombe_de_Lucien_Guitry_et_de_Sacha_Guitry_2.jpg/1280px-Tombe_de_Lucien_Guitry_et_de_Sacha_Guitry_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tombe_de_Lucien_Guitry_et_de_Sacha_Guitry_2.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Antoine Rex",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "La tombe du comédien Lucien Guitry et de son fils l'acteur et réalisateur Sacha Guitry au cimetière de Montmartre à Paris. (Division 1)",
+   "date": "2025-09-07 08:36:59",
+   "categories": [
+    "Grave of Lucien and Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Tombe de Lucien Guitry et de Sacha Guitry 4.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Tombe_de_Lucien_Guitry_et_de_Sacha_Guitry_4.jpg/1280px-Tombe_de_Lucien_Guitry_et_de_Sacha_Guitry_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tombe_de_Lucien_Guitry_et_de_Sacha_Guitry_4.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Antoine Rex",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "La tombe du comédien Lucien Guitry et de son fils l'acteur et réalisateur Sacha Guitry au cimetière de Montmartre à Paris. (Division 1)",
+   "date": "2025-09-07 08:37:38",
+   "categories": [
+    "Grave of Lucien and Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Square Sacha Guitry - Villepinte (FR93) - 2023-04-08 - 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Square_Sacha_Guitry_-_Villepinte_%28FR93%29_-_2023-04-08_-_2.jpg/1280px-Square_Sacha_Guitry_-_Villepinte_%28FR93%29_-_2023-04-08_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Square_Sacha_Guitry_-_Villepinte_(FR93)_-_2023-04-08_-_2.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Chabe01",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Square Sacha-Guitry, Villepinte en Seine-Saint-Denis.",
+   "date": "2023-04-08 13:56:59",
+   "categories": [
+    "April 2023 in Villepinte (Seine-Saint-Denis)",
+    "Square Sacha-Guitry (Villepinte, Seine-Saint-Denis)"
+   ]
+  },
+  {
+   "file": "File:Square Sacha Guitry - Villepinte (FR93) - 2023-04-08 - 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Square_Sacha_Guitry_-_Villepinte_%28FR93%29_-_2023-04-08_-_1.jpg/1280px-Square_Sacha_Guitry_-_Villepinte_%28FR93%29_-_2023-04-08_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Square_Sacha_Guitry_-_Villepinte_(FR93)_-_2023-04-08_-_1.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Chabe01",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Square Sacha-Guitry, Villepinte en Seine-Saint-Denis.",
+   "date": "2023-04-08 13:56:57",
+   "categories": [
+    "April 2023 in Villepinte (Seine-Saint-Denis)",
+    "Square Sacha-Guitry (Villepinte, Seine-Saint-Denis)"
+   ]
+  },
+  {
+   "file": "File:Sacha Guitry et Yvonne Printemps 1919.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Sacha_Guitry_et_Yvonne_Printemps_1919.jpg/1280px-Sacha_Guitry_et_Yvonne_Printemps_1919.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sacha_Guitry_et_Yvonne_Printemps_1919.jpg",
+   "width": 3970,
+   "height": 3965,
+   "artist": "Agence de presse Meurisse",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sacha Guitry and Yvonne Printemps on their wedding day, with Sarah Bernhardt on the right.",
+   "date": "1919-04-10",
+   "categories": [
+    "1919 weddings",
+    "Chinchilla (clothing)",
+    "Fashion in 1919",
+    "Females wearing fur",
+    "Fur coats",
+    "Fur fashion in 1919",
+    "Muffs",
+    "Photographs of Sarah Bernhardt",
+    "Sacha Guitry",
+    "Sarah Bernhardt in 1919",
+    "Sarah Bernhardt wearing fur",
+    "Yvonne Printemps"
+   ]
+  },
+  {
+   "file": "File:Recueil. \"Vive l'empereur\" de Sacha Guitry - btv1b105094856 (06 of 35).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Recueil._%22Vive_l%27empereur%22_de_Sacha_Guitry_-_btv1b105094856_%2806_of_35%29.jpg/1280px-Recueil._%22Vive_l%27empereur%22_de_Sacha_Guitry_-_btv1b105094856_%2806_of_35%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Recueil._%22Vive_l%27empereur%22_de_Sacha_Guitry_-_btv1b105094856_(06_of_35).jpg",
+   "width": 3639,
+   "height": 3943,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Contient : coupures de presse, programme. - Concerne : représentation du 9 mai 1941 au Théâtre de la Madeleine Langue : français",
+   "date": "1941date QS:P571,+19",
+   "categories": [
+    "Geneviève Guitry",
+    "Marguerite Pierry",
+    "Recueil. \"Vive l'empereur\" de Sacha Guitry - btv1b105094856",
+    "Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Sacha Guitry, citation.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Sacha_Guitry%2C_citation.jpg/1280px-Sacha_Guitry%2C_citation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sacha_Guitry,_citation.jpg",
+   "width": 3319,
+   "height": 1411,
+   "artist": "Cjp24",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Citation de Sacha Guitry peinte sur la façade d'une maison : « L'amour, c'est des grands mots avant, des petits mots pendant, des gros mots après… » ; La Charité-sur-Loire, Nièvre, France. De nombreuses citations d'écrivains et de personnalités sont peintes sur les façades d'habitations ou de commerces de cette ville.",
+   "date": "2020-09-08 17:25:03",
+   "categories": [
+    "French-language signs in France",
+    "Plaques in Nièvre",
+    "Quotations on plaques",
+    "Sacha Guitry",
+    "Sculptures of love",
+    "Signs in La Charité-sur-Loire"
+   ]
+  },
+  {
+   "file": "File:Plaque Sacha Guitry, 10 place Edouard VII.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Plaque_Sacha_Guitry%2C_10_place_Edouard_VII.jpg/1280px-Plaque_Sacha_Guitry%2C_10_place_Edouard_VII.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plaque_Sacha_Guitry,_10_place_Edouard_VII.jpg",
+   "width": 3312,
+   "height": 4323,
+   "artist": "Tangopaso",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Plaque on a wall of the theater Edouard VII where the French writer Sacha Guitry created several of his pieces of theater : 10 place Edouard-VII, Paris 9th arrond.",
+   "date": "2011-05-10",
+   "categories": [
+    "10 (house number) in Paris",
+    "Here-worked plaques in Paris",
+    "Place Édouard-VII (Paris)",
+    "Plaques in Paris 9e arrondissement",
+    "Plaques referencing 1920 in Paris",
+    "Plaques referencing 1948 in Paris",
+    "Sacha Guitry",
+    "Signs in Paris 9e arrondissement"
+   ]
+  },
+  {
+   "file": "File:Sacha Guitry 1931 (1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sacha_Guitry_1931_%281%29.jpg/1280px-Sacha_Guitry_1931_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sacha_Guitry_1931_(1).jpg",
+   "width": 3266,
+   "height": 3953,
+   "artist": "Agence de presse Meurisse",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "French actor, director, screenwriter and playwright Sacha Guitry (1885-1957).",
+   "date": "1931",
+   "categories": [
+    "Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Portrait de Sacha Guitry (1885-1957), acteur et auteur dramatique. PH9098.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Portrait_de_Sacha_Guitry_%281885-1957%29%2C_acteur_et_auteur_dramatique._PH9098.jpg/1280px-Portrait_de_Sacha_Guitry_%281885-1957%29%2C_acteur_et_auteur_dramatique._PH9098.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Portrait_de_Sacha_Guitry_(1885-1957),_acteur_et_auteur_dramatique._PH9098.jpg",
+   "width": 3204,
+   "height": 4853,
+   "artist": "Gerschel, Charles (France, en 1871 - France, en 1948), photographe",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Auteur(s): Gerschel, Charles (France, en 1871 - France, en 1948), photographe Date de production: Vers 1905 — 1915 Type(s) d'objet(s): Photographie, Arts graphiques Dénomination(s): Photographie Dimensions - Oeuvre: Hauteur : 22.6 cm Largeur : 15 cm Dimensions - Montage d'origine: Hauteur : 31.4 cm Largeur : 21.6 cm Dimensions - Passe-partout du musée: Hauteur : 40 cm Largeur : 30 cm Marques, inscriptions, poinçons: Signature de l'exécutant - Au recto sous l'image, en bas à droite, imprimée à l'",
+   "date": "Vers 1905 — 1915",
+   "categories": [
+    "Portraits in the Musée Carnavalet",
+    "Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Sacha Guitry tombe.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Sacha_Guitry_tombe.jpg/1280px-Sacha_Guitry_tombe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sacha_Guitry_tombe.jpg",
+   "width": 3072,
+   "height": 4080,
+   "artist": "ManoSolo13241324",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tombe de Sacha Guitry",
+   "date": "2018-04-01 11:56:19",
+   "categories": [
+    "Grave of Lucien and Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Sacha Guitry incarné par Denis Podalydès à la Cinémathèque française.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Sacha_Guitry_incarn%C3%A9_par_Denis_Podalyd%C3%A8s_%C3%A0_la_Cin%C3%A9math%C3%A8que_fran%C3%A7aise.jpg/1280px-Sacha_Guitry_incarn%C3%A9_par_Denis_Podalyd%C3%A8s_%C3%A0_la_Cin%C3%A9math%C3%A8que_fran%C3%A7aise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sacha_Guitry_incarn%C3%A9_par_Denis_Podalyd%C3%A8s_%C3%A0_la_Cin%C3%A9math%C3%A8que_fran%C3%A7aise.jpg",
+   "width": 3008,
+   "height": 2000,
+   "artist": "Romanceor",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Denis Podalydès personifying Sacha Guitry in the Cinémathèque Française. Paris, France.",
+   "date": "2007-12-15",
+   "categories": [
+    "Denis Podalydès",
+    "Events at Cinémathèque française",
+    "Public speaking",
+    "Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Grave of Lucien and Sacha Guitry (Montmartre, division 1).01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Grave_of_Lucien_and_Sacha_Guitry_%28Montmartre%2C_division_1%29.01.jpg/1280px-Grave_of_Lucien_and_Sacha_Guitry_%28Montmartre%2C_division_1%29.01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Grave_of_Lucien_and_Sacha_Guitry_(Montmartre,_division_1).01.jpg",
+   "width": 3000,
+   "height": 4000,
+   "artist": "Nenea hartia",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grave of Lucien and Sacha Guitry, and of Lana Marconi, in the Montmartre Cemetery (division 1).",
+   "date": "2025-10-12 12:17:48",
+   "categories": [
+    "Grave of Lucien and Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Recueil. \"Florence\" de Sacha Guitry - btv1b10508128k (15 of 32).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Recueil._%22Florence%22_de_Sacha_Guitry_-_btv1b10508128k_%2815_of_32%29.jpg/1280px-Recueil._%22Florence%22_de_Sacha_Guitry_-_btv1b10508128k_%2815_of_32%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Recueil._%22Florence%22_de_Sacha_Guitry_-_btv1b10508128k_(15_of_32).jpg",
+   "width": 2573,
+   "height": 3877,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Ceux de chez nous (film) Contient : texte extrait de \"Candide\" du 7 février 1940, coupures de presse. - Concerne également : \"Ceux de chez nous\" film de Sacha Guitry, sorti le 17 novembre 1939 (second recueil uniquement) Langue : français",
+   "date": "1940date QS:P571,+19",
+   "categories": [
+    "Geneviève Guitry",
+    "Recueil. \"Florence\" de Sacha Guitry - btv1b10508128k"
+   ]
+  },
+  {
+   "file": "File:Recueil. \"Quadrille\", film de Sacha Guitry - btv1b10507427x (11 of 32).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Recueil._%22Quadrille%22%2C_film_de_Sacha_Guitry_-_btv1b10507427x_%2811_of_32%29.jpg/1280px-Recueil._%22Quadrille%22%2C_film_de_Sacha_Guitry_-_btv1b10507427x_%2811_of_32%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Recueil._%22Quadrille%22,_film_de_Sacha_Guitry_-_btv1b10507427x_(11_of_32).jpg",
+   "width": 2553,
+   "height": 3898,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Quadrille Contient : coupures de presse Langue : français",
+   "date": "1938date QS:P571,+19",
+   "categories": [
+    "Recueil. \"Quadrille\", film de Sacha Guitry - btv1b10507427x",
+    "Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Recueil. \"Donne-moi tes yeux\" film de Sacha Guitry - btv1b105127768 (15 of 38).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Recueil._%22Donne-moi_tes_yeux%22_film_de_Sacha_Guitry_-_btv1b105127768_%2815_of_38%29.jpg/1280px-Recueil._%22Donne-moi_tes_yeux%22_film_de_Sacha_Guitry_-_btv1b105127768_%2815_of_38%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Recueil._%22Donne-moi_tes_yeux%22_film_de_Sacha_Guitry_-_btv1b105127768_(15_of_38).jpg",
+   "width": 2541,
+   "height": 3752,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Donne-moi tes yeux (film) Contient : coupures de presse Langue : français",
+   "date": "1943date QS:P571,+19",
+   "categories": [
+    "Geneviève Guitry",
+    "Recueil. \"Donne-moi tes yeux\" film de Sacha Guitry - btv1b105127768",
+    "Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Recueil. \"Aux deux colombes\" de Sacha Guitry - btv1b10524542g (15 of 84).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Recueil._%22Aux_deux_colombes%22_de_Sacha_Guitry_-_btv1b10524542g_%2815_of_84%29.jpg/1280px-Recueil._%22Aux_deux_colombes%22_de_Sacha_Guitry_-_btv1b10524542g_%2815_of_84%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Recueil._%22Aux_deux_colombes%22_de_Sacha_Guitry_-_btv1b10524542g_(15_of_84).jpg",
+   "width": 2489,
+   "height": 3958,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Contient : coupures de presse. - Concerne : représentation du 9 octobre 1948 au Théâtre des Variétés Langue : français",
+   "date": "1948date QS:P571,+19",
+   "categories": [
+    "Recueil. \"Aux deux colombes\" de Sacha Guitry - btv1b10524542g",
+    "Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Sacha Guitry 1931 (2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Sacha_Guitry_1931_%282%29.jpg/1280px-Sacha_Guitry_1931_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sacha_Guitry_1931_(2).jpg",
+   "width": 2455,
+   "height": 3037,
+   "artist": "Agence de presse Meurisse",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "French actor, director, screenwriter and playwright Sacha Guitry (1885-1957).",
+   "date": "1931",
+   "categories": [
+    "Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Lucien Guitry Le Théatre 1910.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Lucien_Guitry_Le_Th%C3%A9atre_1910.jpg/1280px-Lucien_Guitry_Le_Th%C3%A9atre_1910.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lucien_Guitry_Le_Th%C3%A9atre_1910.jpg",
+   "width": 2430,
+   "height": 3402,
+   "artist": "Auguste Bert",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Portrait photographique de Lucien Guitry, photographe Auguste Bert (1853-?). Revue Le Théatre numéro 263, mars 1910. Dimensions originales : 21 x 27,5 cm.",
+   "date": "1910",
+   "categories": [
+    "1910 black and white portrait photographs of men",
+    "Actors from France in 1910",
+    "Auguste Bert",
+    "Le Théatre (magazine, 1910)",
+    "Lucien Guitry"
+   ]
+  },
+  {
+   "file": "File:Mairie de Guitry.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Mairie_de_Guitry.jpg/1280px-Mairie_de_Guitry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mairie_de_Guitry.jpg",
+   "width": 2272,
+   "height": 1704,
+   "artist": "ThomasCuerq",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Mairie de la commune de Guitry",
+   "date": "2010-07-21 14:55:58",
+   "categories": [
+    "Guitry (Eure)"
+   ]
+  },
+  {
+   "file": "File:Recueil BnF Le Bien-Aimé Guitry p.2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Recueil_BnF_Le_Bien-Aim%C3%A9_Guitry_p.2.jpg/1280px-Recueil_BnF_Le_Bien-Aim%C3%A9_Guitry_p.2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Recueil_BnF_Le_Bien-Aim%C3%A9_Guitry_p.2.jpg",
+   "width": 2238,
+   "height": 1728,
+   "artist": "Source gallica.bnf.fr",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "A scene from the play \"Le Bien-Aimé\" (The Beloved), photo published in the newspaper \"Le Petit Parisien\", 31-10-1940.",
+   "date": "2014-09-29",
+   "categories": [
+    "Collections from Gallica",
+    "Images collections from Gallica",
+    "Plays by Sacha Guitry",
+    "Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:M. Sacha Guitry - btv1b532421326.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/M._Sacha_Guitry_-_btv1b532421326.jpg/1280px-M._Sacha_Guitry_-_btv1b532421326.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:M._Sacha_Guitry_-_btv1b532421326.jpg",
+   "width": 1936,
+   "height": 3024,
+   "artist": "Atelier Nadar. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Portraits de studio -- 20e siècle Langue : français",
+   "date": "between 1902 and 190",
+   "categories": [
+    "Portrait photographs of men by Nadar",
+    "Sacha Guitry",
+    "Sepia photographs of men from Gallica",
+    "Valued images from Bibliothèque nationale de France"
+   ]
+  },
+  {
+   "file": "File:NIKAIA-Guitry-2007-05-01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/NIKAIA-Guitry-2007-05-01.jpg/1280px-NIKAIA-Guitry-2007-05-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:NIKAIA-Guitry-2007-05-01.jpg",
+   "width": 1800,
+   "height": 1200,
+   "artist": "Patrice Semeria",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Nice-Carabacel vue sur immeuble Rue Gioffredo 55 - construit en 1870 pour Félix Titanty par Annibale Carlo qui le surélève en 1928",
+   "date": "28-04-2007 (jj-mm-aa",
+   "categories": [
+    "Immeuble 55 rue Gioffredo (Nice)",
+    "Rue Sacha-Guitry (Nice)"
+   ]
+  },
+  {
+   "file": "File:Sacha Guitry pierre tombale.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Sacha_Guitry_pierre_tombale.jpg/1280px-Sacha_Guitry_pierre_tombale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sacha_Guitry_pierre_tombale.jpg",
+   "width": 1760,
+   "height": 2640,
+   "artist": "ManoSolo13241324",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Pierre tombale de Sacha Guitry",
+   "date": "2018-04-01 11:56:12",
+   "categories": [
+    "Grave of Lucien and Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Lucien Guitry as Le colonel Eulin by Charles Gerschel.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Lucien_Guitry_as_Le_colonel_Eulin_by_Charles_Gerschel.png/1280px-Lucien_Guitry_as_Le_colonel_Eulin_by_Charles_Gerschel.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lucien_Guitry_as_Le_colonel_Eulin_by_Charles_Gerschel.png",
+   "width": 1757,
+   "height": 2292,
+   "artist": "Charles Gerschel",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Photograph of Lucien Guitry as colonel Eulin in Servir by French playwright Henri Lavedan",
+   "date": "Published in 1913",
+   "categories": [
+    "Charles Gerschel",
+    "Lucien Guitry"
+   ]
+  },
+  {
+   "file": "File:Plaque Lucien & Sacha Guitry, 18 avenue Élisée-Reclus, Paris 7.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Plaque_Lucien_%26_Sacha_Guitry%2C_18_avenue_%C3%89lis%C3%A9e-Reclus%2C_Paris_7.jpg/1280px-Plaque_Lucien_%26_Sacha_Guitry%2C_18_avenue_%C3%89lis%C3%A9e-Reclus%2C_Paris_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plaque_Lucien_%26_Sacha_Guitry,_18_avenue_%C3%89lis%C3%A9e-Reclus,_Paris_7.jpg",
+   "width": 1340,
+   "height": 990,
+   "artist": "Wikimedia Commons / Mu",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Plaque commémorative, 18 avenue Élisée-Reclus, Paris 7e. « Ici s'élevait l'hôtel particulier où vécurent Lucien Guitry de 1910 à 1925 et Sacha Guitry de 1925 à 1957. »",
+   "date": "2010-04-16",
+   "categories": [
+    "Avenue Élisée-Reclus (Paris)",
+    "Charles Mewès",
+    "Here-lived plaques in Paris",
+    "Lucien Guitry",
+    "Plaques in Paris 7e arrondissement",
+    "Plaques referencing 1910 in Paris",
+    "Plaques referencing 1925 in France",
+    "Plaques referencing 1957 in France",
+    "Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Sarah Bernhardt Sacha Guitry Yvonne Printemps.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Sarah_Bernhardt_Sacha_Guitry_Yvonne_Printemps.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Sarah_Bernhardt_Sacha_Guitry_Yvonne_Printemps.jpg",
+   "width": 1280,
+   "height": 912,
+   "artist": "Thomon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Sarah Bernhardt (2e à gauche) le jour du mariage en 1919 de Sacha Guitry avec Yvonne Printemps (à droite). Georges Feydeau à gauche. Bibliothèque nationale de France, département des estampes et de la photographie. Présentée à l'exposition Sarah Bernhardt du Petit Palais de Paris (avril-août 2023).",
+   "date": "2023-04-30",
+   "categories": [
+    "Georges Feydeau",
+    "Sacha Guitry",
+    "Sarah Bernhardt. Et la femme créa la star",
+    "Sarah Bernhardt in 1919",
+    "Yvonne Printemps"
+   ]
+  },
+  {
+   "file": "File:Atelier Nadar - Lucien Guitry (1860-1925), Schauspieler; Vater von Sacha Guitry (Zeno Fotografie).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/51/Atelier_Nadar_-_Lucien_Guitry_%281860-1925%29%2C_Schauspieler%3B_Vater_von_Sacha_Guitry_%28Zeno_Fotografie%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Atelier_Nadar_-_Lucien_Guitry_(1860-1925),_Schauspieler;_Vater_von_Sacha_Guitry_(Zeno_Fotografie).jpg",
+   "width": 1256,
+   "height": 1659,
+   "artist": "Atelier Nadar",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Atelier Nadar: Lucien Guitry (1860-1925), Schauspieler; Vater von Sacha Guitry",
+   "date": "Unknown date",
+   "categories": [
+    "Lucien Guitry",
+    "Portraits by Nadar"
+   ]
+  },
+  {
+   "file": "File:Signature Sacha Guitry.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Signature_Sacha_Guitry.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Signature_Sacha_Guitry.png",
+   "width": 918,
+   "height": 249,
+   "artist": "Sacha Guitry",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Signature de Sacha Guitry (1885-1957), dramaturge, acteur, metteur en scène, réalisateur et scénariste français.",
+   "date": "1906",
+   "categories": [
+    "Sacha Guitry"
+   ]
+  },
+  {
+   "file": "File:Edouard Vuillard Sacha Guitry dans la loge.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/60/Edouard_Vuillard_Sacha_Guitry_dans_la_loge.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Edouard_Vuillard_Sacha_Guitry_dans_la_loge.png",
+   "width": 800,
+   "height": 612,
+   "artist": "Édouard Vuillard",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Edouard Vuillard Sacha Guitry dans la loge, 1911-1912, pastel sur papier, 75 x 98 cm",
+   "date": "between 1911 and 191",
+   "categories": [
+    "1911 in Paris",
+    "Artists' dressing rooms in art",
+    "Paintings by Édouard Vuillard",
+    "Paintings of theaters",
+    "Sacha Guitry",
+    "Striped walls",
+    "Théâtre de la Renaissance"
+   ]
+  },
+  {
+   "file": "File:M. Lucien Guitry - dans L'aiglon dans le rôle de Flambeau, par Paul Boyer, KBR, (recto).jpeg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/M._Lucien_Guitry_-_dans_L%27aiglon_dans_le_r%C3%B4le_de_Flambeau%2C_par_Paul_Boyer%2C_KBR%2C_%28recto%29.jpeg/1280px-M._Lucien_Guitry_-_dans_L%27aiglon_dans_le_r%C3%B4le_de_Flambeau%2C_par_Paul_Boyer%2C_KBR%2C_%28recto%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:M._Lucien_Guitry_-_dans_L%27aiglon_dans_le_r%C3%B4le_de_Flambeau,_par_Paul_Boyer,_KBR,_(recto).jpeg",
+   "width": 2391,
+   "height": 3552,
+   "artist": "Paul Boyer",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "",
+   "categories": [
+    "Images in Fonds Yves Becko",
+    "Lucien Guitry"
+   ]
+  },
+  {
+   "file": "File:M. Lucien Guitry - dans L'aiglon dans le rôle de Flambeau, par Paul Boyer, KBR, (verso).jpeg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/M._Lucien_Guitry_-_dans_L%27aiglon_dans_le_r%C3%B4le_de_Flambeau%2C_par_Paul_Boyer%2C_KBR%2C_%28verso%29.jpeg/1280px-M._Lucien_Guitry_-_dans_L%27aiglon_dans_le_r%C3%B4le_de_Flambeau%2C_par_Paul_Boyer%2C_KBR%2C_%28verso%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:M._Lucien_Guitry_-_dans_L%27aiglon_dans_le_r%C3%B4le_de_Flambeau,_par_Paul_Boyer,_KBR,_(verso).jpeg",
+   "width": 2391,
+   "height": 3552,
+   "artist": "Paul Boyer",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "",
+   "categories": [
+    "Images in Fonds Yves Becko",
+    "Lucien Guitry"
+   ]
+  },
+  {
+   "file": "File:Sacha Guitry par Sem.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Sacha_Guitry_par_Sem.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Sacha_Guitry_par_Sem.jpg",
+   "width": 1141,
+   "height": 1275,
+   "artist": "Sem",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Caricature",
+   "date": "1911-12",
+   "categories": [
+    "Georges Goursat",
+    "Sacha Guitry"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": 148,
+ "name": "Djébonoua",
+ "department": "Bouaké",
+ "region": "Gbêkê",
+ "wikidata": "Q3033097",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q16231758",
+   "name": "Adama Koné",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1987-04-04",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Adama_Kon%C3%A9",
+   "sitelinks": 3
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q131869837",
+   "name": "Poste de péage de Djébonoua",
+   "description": "infrastructure du réseau routier national de Côte d'Ivoire",
+   "type": "poste de péage",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Poste_de_p%C3%A9age_de_Dj%C3%A9bonoua",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "N'Djébonouan",
+  "url": "https://en.wikipedia.org/wiki/N%27Dj%C3%A9bonouan",
+  "text": "N'Djébonouan is a town in central Ivory Coast. It is a sub-prefecture and commune of Bouaké Department in Gbêkê Region, Vallée du Bandama District.\nIn 2014, the population of the sub-prefecture of N'Djébonouan was 30,821. \n\n\n== Villages ==\nThe 47 villages of the sub-prefecture of N'Djébonouan and their population in 2014 are\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Bouaké (département)",
+  "url": "https://fr.wikipedia.org/wiki/Bouak%C3%A9_(d%C3%A9partement)",
+  "text": "Le département de Bouaké est un département de Côte d'Ivoire. La ville de Bouaké en est le chef-lieu.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

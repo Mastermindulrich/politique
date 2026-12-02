@@ -1,0 +1,952 @@
+{
+ "id": 10,
+ "name": "Yopougon",
+ "department": "Abidjan",
+ "region": "District autonome d'Abidjan",
+ "wikidata": "Q1470529",
+ "facts": {
+  "elevation_m": 55.0,
+  "website": "http://www.yopougon.ci/",
+  "commonsCategory": "Yopougon"
+ },
+ "people": [
+  {
+   "qid": "Q136038808",
+   "name": "Christ Inao Oulaï",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2006-04-06",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Christ_Inao_Oula%C3%AF",
+   "en": "https://en.wikipedia.org/wiki/Christ_Inao_Oula%C3%AF",
+   "sitelinks": 23
+  },
+  {
+   "qid": "Q2372879",
+   "name": "Priscilla Gneto",
+   "description": "judokate française",
+   "occupations": "judoka",
+   "born": "1991-08-03",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Priscilla_Gneto",
+   "en": "https://en.wikipedia.org/wiki/Priscilla_Gneto",
+   "sitelinks": 20
+  },
+  {
+   "qid": "Q935241",
+   "name": "DJ Arafat",
+   "description": "chanteur et realisateur ivoirien",
+   "occupations": "chanteur ou chanteuse, disc jockey, chorégraphe",
+   "born": "1986-01-26",
+   "died": "2019-08-12",
+   "fr": "https://fr.wikipedia.org/wiki/DJ_Arafat",
+   "en": "https://en.wikipedia.org/wiki/DJ_Arafat",
+   "sitelinks": 15
+  },
+  {
+   "qid": "Q27736740",
+   "name": "Jean-Eudes Aholou",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-03-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Eudes_Aholou",
+   "en": "https://en.wikipedia.org/wiki/Jean-Eudes_Aholou",
+   "sitelinks": 14
+  },
+  {
+   "qid": "Q88069926",
+   "name": "Mohammed Diomande",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2001-10-30",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mohammed_Diomande",
+   "en": "https://en.wikipedia.org/wiki/Mohamed_Diomande",
+   "sitelinks": 14
+  },
+  {
+   "qid": "Q26255338",
+   "name": "Adriel d’Avila Ba Loua",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-07-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Adriel_Ba_Loua",
+   "en": "https://en.wikipedia.org/wiki/Adriel_Ba_Loua",
+   "sitelinks": 12
+  },
+  {
+   "qid": "Q24005780",
+   "name": "Chris Bedia",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-03-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Chris_B%C3%A9dia",
+   "en": "https://en.wikipedia.org/wiki/Chris_Bedia",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q15792735",
+   "name": "Binta Diakité",
+   "description": "footballeuse ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1985-05-07",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Binta_Diakit%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Binta_Diakit%C3%A9",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q4680088",
+   "name": "Adama Ouédraogo",
+   "description": "nageur burkinais",
+   "occupations": "nageur ou nageuse",
+   "born": "1987-04-03",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Adama_Ouedraogo",
+   "en": "https://en.wikipedia.org/wiki/Adama_Ouedraogo",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q120277996",
+   "name": "Yaya Fofana",
+   "description": "joueur de football malien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2004-06-12",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Yaya_Fofana",
+   "en": "https://en.wikipedia.org/wiki/Yaya_Fofana",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q132130306",
+   "name": "Patrick Zabi",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2006-09-24",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Patrick_Zabi",
+   "en": "https://en.wikipedia.org/wiki/Patrick_Zabi",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q64763169",
+   "name": "Astride Gneto",
+   "description": "judokate française",
+   "occupations": "judoka",
+   "born": "1996-04-24",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Astride_Gneto",
+   "en": "https://en.wikipedia.org/wiki/Astride_Gneto",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q2215012",
+   "name": "Salomon Lezoutié",
+   "description": "évêque ivoirien",
+   "occupations": "évêque catholique, prêtre catholique",
+   "born": "1958-04-08",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean_Salomon_Lezouti%C3%A9",
+   "en": "",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q124077727",
+   "name": "Emmanuel Biumla",
+   "description": "footballeur français et camerounais",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2005-05-08",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Emmanuel_Biumla",
+   "en": "https://en.wikipedia.org/wiki/Emmanuel_Biumla",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q110063088",
+   "name": "Charly Keita",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-06-16",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Charly_Keita",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q15623176",
+   "name": "Rachel Bancouly",
+   "description": "footballeuse ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1983-04-11",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3048748",
+   "name": "Edwige Djedjemel",
+   "description": "joueuse de basket-ball ivoirienne",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1988-10-29",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Edwige_Djedjemel",
+   "en": "https://en.wikipedia.org/wiki/Edwige_Djedjemel",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3048748",
+   "name": "Edwige Djedjemel",
+   "description": "joueuse de basket-ball ivoirienne",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1988-10-28",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Edwige_Djedjemel",
+   "en": "https://en.wikipedia.org/wiki/Edwige_Djedjemel",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q17386004",
+   "name": "H Magnum",
+   "description": "rappeur et chanteur ivoirien",
+   "occupations": "chanteur ou chanteuse, rappeur ou rappeuse",
+   "born": "1984-12-30",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/H_Magnum",
+   "en": "https://en.wikipedia.org/wiki/H_Magnum",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q112194679",
+   "name": "Nin'wlou Ariel Ménélik",
+   "description": "poète-slameur ivoirien",
+   "occupations": "écrivain ou écrivaine, poète ou poétesse, slammeur",
+   "born": "1991-11-13",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Nin%27wlou_Ariel_M%C3%A9n%C3%A9lik",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q6755510",
+   "name": "Marc Dion Sédé",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1987-09-10",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Marc_Dion_S%C3%A9d%C3%A9",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q26405579",
+   "name": "Daouda Konaté",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-12-14",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Daouda_Konat%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q27906215",
+   "name": "Franck Emmanuel Zolobe",
+   "description": "athlète de badminton",
+   "occupations": "badiste",
+   "born": "2000-10-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q122254462",
+   "name": "Daddy Schekina",
+   "description": "pasteur évangélique ivoirien",
+   "occupations": "chanteur ou chanteuse, pasteur",
+   "born": "1989-10-21",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q135171998",
+   "name": "Cadjessy",
+   "description": "chanteur ivoirien",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1998-10-10",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q115767892",
+   "name": "Zunon Eunice",
+   "description": "humoriste et influenceuse ivoirienne",
+   "occupations": "humoriste, influenceur ou influenceuse numérique",
+   "born": "1995-05-21",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q138603131",
+   "name": "Diomandé Vassadia",
+   "description": "Député ivoirien",
+   "occupations": "député ivoirien ou députée ivoirienne",
+   "born": "1961-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q136704924",
+   "name": "Abib Alabi",
+   "description": "joueur ivoirien de Scrabble",
+   "occupations": "",
+   "born": "1982-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137004864",
+   "name": "Landry Wilfried Kouassi",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1990-06-25",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137095514",
+   "name": "Louoba Michaël",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1985-08-14",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q139997438",
+   "name": "Canalisation des eaux pluviales de Yopougon",
+   "description": "infrastructure de gestion des eaux pluviales de la Côte d'Ivoire",
+   "type": "égout pluvial",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Canalisation_des_eaux_pluviales_de_Yopougon",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q2942302",
+   "name": "cathédrale Saint-André de Yopougon",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "cathédrale catholique",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Saint-Andr%C3%A9_de_Yopougon",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q18642451",
+   "name": "centrale thermique d'Azito",
+   "description": "",
+   "type": "centrale électrique au gaz",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Centrale_thermique_d%27Azito",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q105802286",
+   "name": "1949",
+   "description": "feminist library in Yopougon, Abidjan",
+   "type": "bibliothèque",
+   "image": "",
+   "fr": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141566387",
+   "name": "Pouponnière de Yopougon-Attié",
+   "description": "établissement qui héberge des enfants en bas âge, généralement de la naissance à 5 ans",
+   "type": "établissement public",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Yopougon",
+  "url": "https://en.wikipedia.org/wiki/Yopougon",
+  "text": "Yopougon (French pronunciation: [jɔpuɡɔ̃]), also known colloquially as Yop City, is a suburb of Abidjan, Ivory Coast. It is the most populous of the 10 urban communes of Abidjan and covers most of the western territory of the city. Yopougon is the only commune of Abidjan that spans both north and south sides of Ébrié Lagoon.\nYopougon is the seat of the Roman Catholic Diocese of Yopougon. The diocese's cathedral is the Cathédrale Saint-André.\nThe suburb was the scene of violence following the 2010 Ivorian presidential election and in 2020 as a reaction to the announcement that a COVID-19 testing centre would be built in Yopougon.\n\n\n== Notable people ==\nEmmanuel Biumla (born 2005), French-Cameroonian footballer\nMohamed Diomande, footballer\nAdama Ouedraogo (born 1987), Burkinabè swimmer\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Centre Polyvalent Saint Laurent.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Centre_Polyvalent_Saint_Laurent.JPG/1280px-Centre_Polyvalent_Saint_Laurent.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Centre_Polyvalent_Saint_Laurent.JPG",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Emmanuel Dabo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Centre Polyvalent Saint Laurent est situé dans la commune de Yopougon au sein du village de Kouté",
+   "date": "2016-02-04 17:04:13",
+   "categories": [
+    "Yopougon"
+   ]
+  },
+  {
+   "file": "File:Fresque de la paroisse Saint Laurent.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Fresque_de_la_paroisse_Saint_Laurent.JPG/1280px-Fresque_de_la_paroisse_Saint_Laurent.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresque_de_la_paroisse_Saint_Laurent.JPG",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Emmanuel Dabo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Fresque de la paroisse Saint Laurent de Yopougon (Kouté) dans le diocèse de Yopougon.",
+   "date": "2016-02-04 17:07:28",
+   "categories": [
+    "Churches in Ivory Coast",
+    "Yopougon"
+   ]
+  },
+  {
+   "file": "File:Paroisse Saint Laurent.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Paroisse_Saint_Laurent.JPG/1280px-Paroisse_Saint_Laurent.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Saint_Laurent.JPG",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Emmanuel Dabo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Paroisse Saint Laurent de Yopougon (Kouté) dans le diocèse de Yopougon.",
+   "date": "2016-02-04 17:05:13",
+   "categories": [
+    "Churches in Ivory Coast",
+    "Yopougon"
+   ]
+  },
+  {
+   "file": "File:Vendeuse de couches.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Vendeuse_de_couches.jpg/1280px-Vendeuse_de_couches.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeuse_de_couches.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Metchyves",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2014-10-24 00:54:56",
+   "categories": [
+    "Female vendors in Ivory Coast",
+    "Shops in Abidjan",
+    "Yopougon"
+   ]
+  },
+  {
+   "file": "File:Quartier Yopougon BAE.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Quartier_Yopougon_BAE.jpg/1280px-Quartier_Yopougon_BAE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Quartier_Yopougon_BAE.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Gmpapa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Rue menant à la cité Yopougon BAE toits rouges",
+   "date": "2023-10-14",
+   "categories": [
+    "Yopougon"
+   ]
+  },
+  {
+   "file": "File:20240521 - Station-service Yopougon Banco nord.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/20240521_-_Station-service_Yopougon_Banco_nord.jpg/1280px-20240521_-_Station-service_Yopougon_Banco_nord.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:20240521_-_Station-service_Yopougon_Banco_nord.jpg",
+   "width": 4000,
+   "height": 3000,
+   "artist": "Fabricio Cardenas",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La station service Yopougon Banco nord à Abidjan.",
+   "date": "2024-05-21 09:30:35",
+   "categories": [
+    "TotalEnergies petrol stations in Ivory Coast",
+    "Yopougon"
+   ]
+  },
+  {
+   "file": "File:Village CAN 23 du Quartier millionnaire de Yopougon 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Village_CAN_23_du_Quartier_millionnaire_de_Yopougon_02.jpg/1280px-Village_CAN_23_du_Quartier_millionnaire_de_Yopougon_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Village_CAN_23_du_Quartier_millionnaire_de_Yopougon_02.jpg",
+   "width": 3936,
+   "height": 1728,
+   "artist": "Safikan1948",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Panneau de signalisation du village CAN du quartier millionnaire de yopougon",
+   "date": "2024-01-30 12:39:24",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Village CAN 23 du Quartier millionnaire de Yopougon.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Village_CAN_23_du_Quartier_millionnaire_de_Yopougon.jpg/1280px-Village_CAN_23_du_Quartier_millionnaire_de_Yopougon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Village_CAN_23_du_Quartier_millionnaire_de_Yopougon.jpg",
+   "width": 3936,
+   "height": 1728,
+   "artist": "Safikan1948",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "vue panoramique du village CAN23 du Quartier millionnaire de Yopougon",
+   "date": "2024-01-30 12:39:24",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Panneau de signalisation du village CAN 23 de la CEDEAO 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Panneau_de_signalisation_du_village_CAN_23_de_la_CEDEAO_02.jpg/1280px-Panneau_de_signalisation_du_village_CAN_23_de_la_CEDEAO_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Panneau_de_signalisation_du_village_CAN_23_de_la_CEDEAO_02.jpg",
+   "width": 3936,
+   "height": 1728,
+   "artist": "Safikan1948",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Tableau de signalisation de la CEDEAO dans le quartier millionnaire de yopougon",
+   "date": "2024-01-30 12:39:24",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Panneau de signalisation du village CAN 23 de la CEDEAO 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Panneau_de_signalisation_du_village_CAN_23_de_la_CEDEAO_03.jpg/1280px-Panneau_de_signalisation_du_village_CAN_23_de_la_CEDEAO_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Panneau_de_signalisation_du_village_CAN_23_de_la_CEDEAO_03.jpg",
+   "width": 3936,
+   "height": 1728,
+   "artist": "Safikan1948",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "vue panoramique du panneau de signalisation du village de la CAN 23 de la CEDEAO dans un quartier de Yopougon",
+   "date": "2024-01-30 12:39:24",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Pont à péage de Yopougon à Adjamé.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Pont_%C3%A0_p%C3%A9age_de_Yopougon_%C3%A0_Adjam%C3%A9.jpg/1280px-Pont_%C3%A0_p%C3%A9age_de_Yopougon_%C3%A0_Adjam%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_%C3%A0_p%C3%A9age_de_Yopougon_%C3%A0_Adjam%C3%A9.jpg",
+   "width": 3072,
+   "height": 3072,
+   "artist": "Blessingedi76",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Pont à péage de Yopougon à Adjamé",
+   "date": "2026-03-26 15:59:53",
+   "categories": [
+    "Armorial district d'Abidjan",
+    "Wikimedia Côte d’Ivoire in 2026",
+    "Yopougon"
+   ]
+  },
+  {
+   "file": "File:Charretier à Yopougon.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Charretier_%C3%A0_Yopougon.jpg/1280px-Charretier_%C3%A0_Yopougon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Charretier_%C3%A0_Yopougon.jpg",
+   "width": 3008,
+   "height": 2000,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-10-20 14:56:33",
+   "categories": [
+    "Yopougon"
+   ]
+  },
+  {
+   "file": "File:Laveur de vehicule à Yopougon.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Laveur_de_vehicule_%C3%A0_Yopougon.jpg/1280px-Laveur_de_vehicule_%C3%A0_Yopougon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Laveur_de_vehicule_%C3%A0_Yopougon.jpg",
+   "width": 3008,
+   "height": 2000,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-10-20 14:55:26",
+   "categories": [
+    "Car washing",
+    "Taxis in Ivory Coast",
+    "Toyota Corolla (E100) sedan",
+    "Transport in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Supporteurs à l'intérieur de Fan Zone FIGAYO Yopougon 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_09.jpg/1280px-Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_09.jpg",
+   "width": 2560,
+   "height": 950,
+   "artist": "Belysee65",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Supporteurs ivoiriens qui se promènent sur l'espace FIGAYO",
+   "date": "2024-01-18 17:54:30",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Carrefour Saint André Yopougon.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Carrefour_Saint_Andr%C3%A9_Yopougon.jpg/1280px-Carrefour_Saint_Andr%C3%A9_Yopougon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Saint_Andr%C3%A9_Yopougon.jpg",
+   "width": 1920,
+   "height": 2560,
+   "artist": "Joelleoka05",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "UN CAREFFOUR SITUE PRES DE L'EGLISE EPONYME",
+   "date": "2023-10-11 17:12:13",
+   "categories": [
+    "Yopougon"
+   ]
+  },
+  {
+   "file": "File:Entrée principale du Fan Zone de Cosmos à yopougon 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_03.jpg/1280px-Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_03.jpg",
+   "width": 1920,
+   "height": 2159,
+   "artist": "Dodoalexis",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan-Zone de yopougon cosmos lors de la CAN 23 à Abidjan",
+   "date": "2024-01-18 18:23:09",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Entrée principale du Fan Zone de Cosmos à yopougon 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_01.jpg/1280px-Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_01.jpg",
+   "width": 1920,
+   "height": 1065,
+   "artist": "Dodoalexis",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan-Zone de yopougon cosmos lors de la CAN 23 à Abidjan",
+   "date": "2024-01-18 18:23:09",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Entrée principale du Fan Zone de Cosmos à yopougon 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_02.jpg/1280px-Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_02.jpg",
+   "width": 1920,
+   "height": 1532,
+   "artist": "Dodoalexis",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan-Zone de yopougon cosmos lors de la CAN 23 à Abidjan",
+   "date": "2024-01-18 18:23:09",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Entrée principale du Fan Zone de Cosmos à yopougon 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_04.jpg/1280px-Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_04.jpg",
+   "width": 1920,
+   "height": 1939,
+   "artist": "Dodoalexis",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan-Zone de yopougon cosmos lors de la CAN 23 à Abidjan",
+   "date": "2024-01-18 18:23:09",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Entrée principale du Fan Zone de Cosmos à yopougon 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_05.jpg/1280px-Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_05.jpg",
+   "width": 1920,
+   "height": 1706,
+   "artist": "Dodoalexis",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan-Zone de yopougon cosmos lors de la CAN 23 à Abidjan",
+   "date": "2024-01-18 18:23:09",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Entrée principale du Fan Zone de Cosmos à yopougon 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_06.jpg/1280px-Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_06.jpg",
+   "width": 1920,
+   "height": 1873,
+   "artist": "Dodoalexis",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan-Zone de yopougon cosmos lors de la CAN 23 à Abidjan",
+   "date": "2024-01-18 18:23:09",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Entrée principale du Fan Zone de Cosmos à yopougon 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_07.jpg/1280px-Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_07.jpg",
+   "width": 1920,
+   "height": 2105,
+   "artist": "Dodoalexis",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan-Zone de yopougon cosmos lors de la CAN 23 à Abidjan",
+   "date": "2024-01-18 18:23:09",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Entrée principale du Fan Zone de Cosmos à yopougon 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_08.jpg/1280px-Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_08.jpg",
+   "width": 1920,
+   "height": 2139,
+   "artist": "Dodoalexis",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan-Zone de yopougon cosmos lors de la CAN 23 à Abidjan",
+   "date": "2024-01-18 18:23:09",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Entrée principale du Fan Zone de Cosmos à yopougon 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_09.jpg/1280px-Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_principale_du_Fan_Zone_de_Cosmos_%C3%A0_yopougon_09.jpg",
+   "width": 1920,
+   "height": 2560,
+   "artist": "Dodoalexis",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan-Zone de yopougon cosmos lors de la CAN 23 à Abidjan",
+   "date": "2024-01-18 18:23:09",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Supporteurs à l'intérieur de Fan Zone FIGAYO Yopougon 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_02.jpg/1280px-Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_02.jpg",
+   "width": 1920,
+   "height": 1599,
+   "artist": "Belysee65",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Supporteurs assis à l'intérieur de Fan Zone FIGAYO Yopougon",
+   "date": "2024-01-18 17:54:30",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon",
+    "Fan zone"
+   ]
+  },
+  {
+   "file": "File:Supporteurs à l'intérieur de Fan Zone FIGAYO Yopougon 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_01.jpg/1280px-Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_01.jpg",
+   "width": 1920,
+   "height": 1997,
+   "artist": "Belysee65",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Supporteurs à l'intérieur de Fan Zone FIGAYO Yopougon-Abidjan, pendant un match de la CAN 2023",
+   "date": "2024-01-18 17:54:30",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Supporteurs à l'intérieur de Fan Zone FIGAYO Yopougon 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_03.jpg/1280px-Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_03.jpg",
+   "width": 1920,
+   "height": 2227,
+   "artist": "Belysee65",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Supporteurs arrêtés devant le podium à l'intérieur de Fan Zone FIGAYO Yopougon",
+   "date": "2024-01-18 17:54:30",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Supporteurs à l'intérieur de Fan Zone FIGAYO Yopougon 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_04.jpg/1280px-Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_04.jpg",
+   "width": 1920,
+   "height": 1782,
+   "artist": "Belysee65",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Supporteurs assis devant le podium à l'intérieur de Fan Zone FIGAYO Yopougon",
+   "date": "2024-01-18 17:54:30",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Supporteurs à l'intérieur de Fan Zone FIGAYO Yopougon 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_05.jpg/1280px-Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_05.jpg",
+   "width": 1920,
+   "height": 2560,
+   "artist": "Belysee65",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le podium de projection des matchs",
+   "date": "2024-01-18 17:54:30",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Supporteurs à l'intérieur de Fan Zone FIGAYO Yopougon 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_06.jpg/1280px-Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_06.jpg",
+   "width": 1920,
+   "height": 1333,
+   "artist": "Belysee65",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Supporteurs ivoiriens assis devant le podium",
+   "date": "2024-01-18 17:54:30",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Supporteurs à l'intérieur de Fan Zone FIGAYO Yopougon 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_07.jpg/1280px-Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_07.jpg",
+   "width": 1920,
+   "height": 1920,
+   "artist": "Belysee65",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Supporteurs arrêtés et concentrés suivent le match de la côte d'ivoire",
+   "date": "2024-01-18 17:54:30",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:Supporteurs à l'intérieur de Fan Zone FIGAYO Yopougon 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_08.jpg/1280px-Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Supporteurs_%C3%A0_l%27int%C3%A9rieur_de_Fan_Zone_FIGAYO_Yopougon_08.jpg",
+   "width": 1920,
+   "height": 1943,
+   "artist": "Belysee65",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Supporteurs discutent d'un match que la Côte d'ivoire à perdu",
+   "date": "2024-01-18 17:54:30",
+   "categories": [
+    "2023 Africa Cup of Nations in Yopougon"
+   ]
+  },
+  {
+   "file": "File:StLaurentCI.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/StLaurentCI.JPG/1280px-StLaurentCI.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:StLaurentCI.JPG",
+   "width": 1600,
+   "height": 1200,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Paroisse catholique Saint-Laurent de Yopougon, Côte d'Ivoire",
+   "date": "2009-06-09",
+   "categories": [
+    "Churches in Ivory Coast photographed in 2009",
+    "Modernist churches in Ivory Coast",
+    "Yopougon"
+   ]
+  },
+  {
+   "file": "File:Petit immeuble à Yopougon.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Petit_immeuble_%C3%A0_Yopougon.jpg/1280px-Petit_immeuble_%C3%A0_Yopougon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Petit_immeuble_%C3%A0_Yopougon.jpg",
+   "width": 1600,
+   "height": 1200,
+   "artist": "Willy Stephane Awaho",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Un petit immeuble résidentiel, le soir dans la commune de Yopougon à Abidjan.",
+   "date": "2009-10-16 18:26:27",
+   "categories": [
+    "Abidjan"
+   ]
+  },
+  {
+   "file": "File:L'église de mon quartier Sicogi.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/47/L%27%C3%A9glise_de_mon_quartier_Sicogi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:L%27%C3%A9glise_de_mon_quartier_Sicogi.jpg",
+   "width": 1040,
+   "height": 780,
+   "artist": "APALO FRANCK STEPHANE",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Une image de léglise de mon quartier à yopougon sicogi",
+   "date": "2024-05-06",
+   "categories": [
+    "Yopougon"
+   ]
+  },
+  {
+   "file": "File:Yopougon - panoramio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Yopougon_-_panoramio.jpg/1280px-Yopougon_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Yopougon_-_panoramio.jpg",
+   "width": 3488,
+   "height": 2616,
+   "artist": "arno B",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Yopougon",
+   "date": "Taken on 12 February",
+   "categories": [
+    "Abidjan"
+   ]
+  }
+ ]
+}

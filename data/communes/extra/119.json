@@ -1,0 +1,598 @@
+{
+ "id": 119,
+ "name": "Tanda",
+ "department": "Tanda",
+ "region": "Gontougo",
+ "wikidata": "Q25247807",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q50738811",
+   "name": "Hussein El Dor",
+   "description": "joueur de football libanais",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-01-18",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Hussein_El_Dor",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q115514915",
+   "name": "Ama Séwa",
+   "description": "écrivaine ivoirienne",
+   "occupations": "écrivain ou écrivaine",
+   "born": "1959-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Tanda, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/Tanda,_Ivory_Coast",
+  "text": "Tanda is a town in eastern Ivory Coast. It is a sub-prefecture and the seat of Tanda Department in Gontougo Region, Zanzan District. Tanda is also a commune.\nIn 2021, the population of the sub-prefecture of Tanda was 69,597.\n\n\n== Villages ==\nThe 34 villages of the sub-prefecture of Tanda and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Mercu Tanda Kenangan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Mercu_Tanda_Kenangan.jpg/1280px-Mercu_Tanda_Kenangan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercu_Tanda_Kenangan.jpg",
+   "width": 6588,
+   "height": 4391,
+   "artist": "Pangalau",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Mercu Tanda Kenangan on 8 January 2025.",
+   "date": "2025-01-08 16:17:29",
+   "categories": [
+    "Mercu Tanda Kenangan"
+   ]
+  },
+  {
+   "file": "File:Mercu Tanda Kenangan in Tutong, Brunei (DSCF2102).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Mercu_Tanda_Kenangan_in_Tutong%2C_Brunei_%28DSCF2102%29.jpg/1280px-Mercu_Tanda_Kenangan_in_Tutong%2C_Brunei_%28DSCF2102%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercu_Tanda_Kenangan_in_Tutong,_Brunei_(DSCF2102).jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Yu Chu Chin",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Mercu Tanda Kenangan in Tutong, Brunei.",
+   "date": "2026-02-08",
+   "categories": [
+    "Jalan Penyurat Haji Abu Bakar",
+    "Malay-language road signs in Brunei",
+    "Mercu Tanda Kenangan"
+   ]
+  },
+  {
+   "file": "File:Mercu Tanda Kenangan in Tutong, Brunei (DSCF2103).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Mercu_Tanda_Kenangan_in_Tutong%2C_Brunei_%28DSCF2103%29.jpg/1280px-Mercu_Tanda_Kenangan_in_Tutong%2C_Brunei_%28DSCF2103%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercu_Tanda_Kenangan_in_Tutong,_Brunei_(DSCF2103).jpg",
+   "width": 5378,
+   "height": 3585,
+   "artist": "Yu Chu Chin",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Mercu Tanda Kenangan in Tutong, Brunei.",
+   "date": "2026-02-08",
+   "categories": [
+    "Mercu Tanda Kenangan"
+   ]
+  },
+  {
+   "file": "File:Mercu Tanda Kenangan in Tutong, Brunei (DSCF2101).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Mercu_Tanda_Kenangan_in_Tutong%2C_Brunei_%28DSCF2101%29.jpg/1280px-Mercu_Tanda_Kenangan_in_Tutong%2C_Brunei_%28DSCF2101%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercu_Tanda_Kenangan_in_Tutong,_Brunei_(DSCF2101).jpg",
+   "width": 5377,
+   "height": 3584,
+   "artist": "Yu Chu Chin",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Mercu Tanda Kenangan in Tutong, Brunei.",
+   "date": "2026-02-08",
+   "categories": [
+    "Jalan Penyurat Haji Abu Bakar",
+    "Malay-language street signs in Brunei",
+    "Mercu Tanda Kenangan"
+   ]
+  },
+  {
+   "file": "File:Tanda Dam, Kohat .jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Tanda_Dam%2C_Kohat_.jpg/1280px-Tanda_Dam%2C_Kohat_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda_Dam,_Kohat_.jpg",
+   "width": 5312,
+   "height": 2988,
+   "artist": "Farazud",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Tanda Dam, Shahpur hills",
+   "date": "12 May 2018 (accordi",
+   "categories": [
+    "Tanda Dam"
+   ]
+  },
+  {
+   "file": "File:Tanda Dam, Kohat 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Tanda_Dam%2C_Kohat_2.jpg/1280px-Tanda_Dam%2C_Kohat_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda_Dam,_Kohat_2.jpg",
+   "width": 5312,
+   "height": 2988,
+   "artist": "Farazud",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Tanda Dam, Shahpur hills",
+   "date": "12 May 2018 (accordi",
+   "categories": [
+    "Tanda Dam"
+   ]
+  },
+  {
+   "file": "File:Tanda Dam, Kohat.jpeg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Tanda_Dam%2C_Kohat.jpeg/1280px-Tanda_Dam%2C_Kohat.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda_Dam,_Kohat.jpeg",
+   "width": 5312,
+   "height": 2988,
+   "artist": "Farazud",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Tanda Dam, Shahpur hills",
+   "date": "12 May 2018 (accordi",
+   "categories": [
+    "Tanda Dam"
+   ]
+  },
+  {
+   "file": "File:Tanda Dam a beautiful view.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Tanda_Dam_a_beautiful_view.jpg/1280px-Tanda_Dam_a_beautiful_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda_Dam_a_beautiful_view.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Fidakhan 1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Tanda dam is an irrigation reservoir in Kohat district in KPK Pakistan",
+   "date": "2015-05-17 06:48:43",
+   "categories": [
+    "Tanda Dam"
+   ]
+  },
+  {
+   "file": "File:Tanda Dam Lake Kohat.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Tanda_Dam_Lake_Kohat.jpg/1280px-Tanda_Dam_Lake_Kohat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda_Dam_Lake_Kohat.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Fidakhan 1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Tanda dam is an irrigation lake reservoir in Kohat district in KPK Pakistan - It has1730 ft height from sea level. Lake can store 78,400 Acre ft of water. Maximum depth of 100ft. Its a beautiful picnic spot for visitors across Pakistan and local areas.",
+   "date": "2015-05-17 07:00:14",
+   "categories": [
+    "Tanda Dam",
+    "Tanda Lake"
+   ]
+  },
+  {
+   "file": "File:Papan tanda Bilik Gerakan Perikatan Nasional.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Papan_tanda_Bilik_Gerakan_Perikatan_Nasional.jpg/1280px-Papan_tanda_Bilik_Gerakan_Perikatan_Nasional.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Papan_tanda_Bilik_Gerakan_Perikatan_Nasional.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Zahirulnukman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Papan tanda Bilik Gerakan Perikatan Nasional DUN Lenggeng di daerah mengundi Pantai.",
+   "date": "6 August 2023 (accor",
+   "categories": [
+    "2023 State Elections in Malaysia",
+    "Perikatan Nasional"
+   ]
+  },
+  {
+   "file": "File:Papan tanda batu tanda jalan K126.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Papan_tanda_batu_tanda_jalan_K126.jpg/1280px-Papan_tanda_batu_tanda_jalan_K126.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Papan_tanda_batu_tanda_jalan_K126.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Lawantetaplawan",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Papan tanda maklumat jarak tempat di laluan negeri K126.",
+   "date": "2024-02-10 16:20:10",
+   "categories": [
+    "Road kilometer signs in Malaysia"
+   ]
+  },
+  {
+   "file": "File:Batu tanda jalan dan papan tanda jarak K181.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Batu_tanda_jalan_dan_papan_tanda_jarak_K181.jpg/1280px-Batu_tanda_jalan_dan_papan_tanda_jarak_K181.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Batu_tanda_jalan_dan_papan_tanda_jarak_K181.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Lawantetaplawan",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Papan tanda maklumat jarak tempat di laluan negeri K126.",
+   "date": "2025-01-11 13:46:36",
+   "categories": [
+    "Kedah state route signs"
+   ]
+  },
+  {
+   "file": "File:Les Habitations dans le village de Rountoua Tanda.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Les_Habitations_dans_le_village_de_Rountoua_Tanda.jpg/1280px-Les_Habitations_dans_le_village_de_Rountoua_Tanda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_Habitations_dans_le_village_de_Rountoua_Tanda.jpg",
+   "width": 3968,
+   "height": 2976,
+   "artist": "Fhadel ALOU",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les habitations du village de Rountoua Tanda",
+   "date": "2023-07-05 11:08:26",
+   "categories": [
+    "Protected areas of Niger",
+    "Tanda, Niger"
+   ]
+  },
+  {
+   "file": "File:Tanda Pembangunan Talud Jalan Di Karang Jambu Sruweng Kebumen.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Tanda_Pembangunan_Talud_Jalan_Di_Karang_Jambu_Sruweng_Kebumen.jpg/1280px-Tanda_Pembangunan_Talud_Jalan_Di_Karang_Jambu_Sruweng_Kebumen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda_Pembangunan_Talud_Jalan_Di_Karang_Jambu_Sruweng_Kebumen.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "SATELIT BM9",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tanda Pembangunan Talud Jalan Di Karang Jambu Kec.Sruweng Kab.Kebumen Jateng Indonesia",
+   "date": "2023-03-25",
+   "categories": [
+    "Tanda Pembangunan Talud Jalan Di Karang Jambu Sruweng"
+   ]
+  },
+  {
+   "file": "File:Tanda-001.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Tanda-001.jpg/1280px-Tanda-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda-001.jpg",
+   "width": 3072,
+   "height": 2304,
+   "artist": "Aftabbanoori",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Tanda lake in monsoon",
+   "date": "2007-06-24 12:38:08",
+   "categories": [
+    "Monsoon in Pakistan",
+    "Tanda Dam",
+    "Tanda Lake",
+    "Trees in Pakistan"
+   ]
+  },
+  {
+   "file": "File:Titik tengah alun alun kab.kebumen dengan tanda sebuah pohon beringin.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Titik_tengah_alun_alun_kab.kebumen_dengan_tanda_sebuah_pohon_beringin.jpg/1280px-Titik_tengah_alun_alun_kab.kebumen_dengan_tanda_sebuah_pohon_beringin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Titik_tengah_alun_alun_kab.kebumen_dengan_tanda_sebuah_pohon_beringin.jpg",
+   "width": 2592,
+   "height": 1944,
+   "artist": "DARMAS BUDI SANTOSO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Titik tengah alun alun kebumen dengan sebuah pohon beringin",
+   "date": "2022-04-14",
+   "categories": [
+    "Alun-Alun Kebumen",
+    "Tanda"
+   ]
+  },
+  {
+   "file": "File:Marka jalan atau tanda jalan dengan cat warna putih pada jalan raya.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Marka_jalan_atau_tanda_jalan_dengan_cat_warna_putih_pada_jalan_raya.jpg/1280px-Marka_jalan_atau_tanda_jalan_dengan_cat_warna_putih_pada_jalan_raya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Marka_jalan_atau_tanda_jalan_dengan_cat_warna_putih_pada_jalan_raya.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "MASDAR BS9",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Marka jalan atau tanda jalan dengan cat warna putih pada jalan raya",
+   "date": "2021-11-23",
+   "categories": [
+    "Marka jalan tanda lalu lintas",
+    "Unidentified subjects in Indonesia"
+   ]
+  },
+  {
+   "file": "File:Tanda Jarak Jalan Raya Di Ayah Kebumen.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Tanda_Jarak_Jalan_Raya_Di_Ayah_Kebumen.jpg/1280px-Tanda_Jarak_Jalan_Raya_Di_Ayah_Kebumen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda_Jarak_Jalan_Raya_Di_Ayah_Kebumen.jpg",
+   "width": 2448,
+   "height": 3264,
+   "artist": "SATELIT BM9",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tanda Jarak Jalan Raya DiAyah Kab.Kebumen Jateng Indonesia",
+   "date": "2023-03-08",
+   "categories": [
+    "Tanda Jarak Jalan Raya Di Ayah Kab.Kebumen"
+   ]
+  },
+  {
+   "file": "File:Tanda Tanah Masih Milik PT.KAI Di Sruweng Kebumen.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Tanda_Tanah_Masih_Milik_PT.KAI_Di_Sruweng_Kebumen.jpg/1280px-Tanda_Tanah_Masih_Milik_PT.KAI_Di_Sruweng_Kebumen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda_Tanah_Masih_Milik_PT.KAI_Di_Sruweng_Kebumen.jpg",
+   "width": 2448,
+   "height": 3264,
+   "artist": "SATELIT BM9",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tanda Tanah Masih Milik PT.KAI Di Sruweng Kec.Sruweng Kab.Kebumen Jateng Indonesia",
+   "date": "2023-03-25",
+   "categories": [
+    "Kebumen",
+    "Tanda Tanah Masih Milik PT.KAI Di Sruweng Kebumen"
+   ]
+  },
+  {
+   "file": "File:Tanda-01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Tanda-01.jpg/1280px-Tanda-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda-01.jpg",
+   "width": 2363,
+   "height": 1884,
+   "artist": "Aftabbanoori",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Tanda lake, Kohat, Pakistan",
+   "date": "2008-05-25 15:13:39",
+   "categories": [
+    "Boys of Pakistan",
+    "People of Khyber Pakhtunkhwa",
+    "Tanda Lake"
+   ]
+  },
+  {
+   "file": "File:Papan Tanda Pintu B Stesen LRT Kerjaya.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Papan_Tanda_Pintu_B_Stesen_LRT_Kerjaya.jpg/1280px-Papan_Tanda_Pintu_B_Stesen_LRT_Kerjaya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Papan_Tanda_Pintu_B_Stesen_LRT_Kerjaya.jpg",
+   "width": 1800,
+   "height": 1350,
+   "artist": "Qhairy",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Papan Tanda Pintu B Stesen LRT Kerjaya.",
+   "date": "2026-07-09 17:37:57",
+   "categories": [
+    "Kerjaya LRT Station"
+   ]
+  },
+  {
+   "file": "File:Papan Tanda Pintu A Stesen LRT Kerjaya.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Papan_Tanda_Pintu_A_Stesen_LRT_Kerjaya.jpg/1280px-Papan_Tanda_Pintu_A_Stesen_LRT_Kerjaya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Papan_Tanda_Pintu_A_Stesen_LRT_Kerjaya.jpg",
+   "width": 1601,
+   "height": 1201,
+   "artist": "Qhairy",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Papan Tanda Pintu A Stesen LRT Kerjaya.",
+   "date": "2026-07-09 17:37:49",
+   "categories": [
+    "Kerjaya LRT Station"
+   ]
+  },
+  {
+   "file": "File:Sant Sevalal Jagdamba Temple Narsapur Tanda Utnoor Adilabad.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Sant_Sevalal_Jagdamba_Temple_Narsapur_Tanda_Utnoor_Adilabad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Sant_Sevalal_Jagdamba_Temple_Narsapur_Tanda_Utnoor_Adilabad.jpg",
+   "width": 1224,
+   "height": 1224,
+   "artist": "RATHOD SRAVAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Sant Sevalal Jagdamba Temple Narsapur Tanda Utnoor Adilabad",
+   "date": "2024-11-16",
+   "categories": [
+    "Adilabad district",
+    "Lambadi People",
+    "Telangana",
+    "Temples"
+   ]
+  },
+  {
+   "file": "File:Gurus of the Sikhs. Fresco from Dera Nirmala, Tanda-Hoshiarpur.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Gurus_of_the_Sikhs._Fresco_from_Dera_Nirmala%2C_Tanda-Hoshiarpur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Gurus_of_the_Sikhs._Fresco_from_Dera_Nirmala,_Tanda-Hoshiarpur.jpg",
+   "width": 1024,
+   "height": 726,
+   "artist": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Gurus of the Sikhs. Fresco from Dera Nirmala, Tanda-Hoshiarpur. [In the lower row are, possibly, Bhai Mardana, Baba Buddha, Bhai Bala, and the Panj Pyare.] URL: https://www.instagram.com/p/CFtt7ZTsXF4/",
+   "date": "likely 19th century",
+   "categories": [
+    "Panj Pyare",
+    "Sikh art",
+    "Sikh gurus"
+   ]
+  },
+  {
+   "file": "File:StateLibQld 1 170307 Tanda (ship).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/11/StateLibQld_1_170307_Tanda_%28ship%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:StateLibQld_1_170307_Tanda_(ship).jpg",
+   "width": 1000,
+   "height": 499,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Tanda (ship) Former British-India liner. (Description supplied with photograph.).",
+   "date": "",
+   "categories": [
+    "Black and white photographs of Queensland",
+    "Ships in Queensland",
+    "Tanda (ship, 1914)"
+   ]
+  },
+  {
+   "file": "File:StateLibQld 1 171775 Tanda (ship).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/25/StateLibQld_1_171775_Tanda_%28ship%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:StateLibQld_1_171775_Tanda_(ship).jpg",
+   "width": 1000,
+   "height": 623,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Tanda (ship) Tanda at New Farm, Brisbane. (Description supplied with photograph.).",
+   "date": "",
+   "categories": [
+    "Black and white photographs of Brisbane",
+    "Ships in Brisbane",
+    "Tanda (ship, 1914)"
+   ]
+  },
+  {
+   "file": "File:Papan Tanda Amaran Berpotensi Dilanda Banjir 2020.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/05/Papan_Tanda_Amaran_Berpotensi_Dilanda_Banjir_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Papan_Tanda_Amaran_Berpotensi_Dilanda_Banjir_2020.jpg",
+   "width": 960,
+   "height": 1280,
+   "artist": "HarimauMalayaHM",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Signs indicate that residential and surrounding park areas are at risk of flooding.",
+   "date": "2020-01-16",
+   "categories": [
+    "Amaran",
+    "Banjir",
+    "Malaysia",
+    "Papan Tanda Malaysia",
+    "Terengganu"
+   ]
+  },
+  {
+   "file": "File:Tanda Dam lake view.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Tanda_Dam_lake_view.jpg/1280px-Tanda_Dam_lake_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda_Dam_lake_view.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Fidakhan 1",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Tanda dam Lake Kohat",
+   "date": "2015-05-17 07:45:46",
+   "categories": [
+    "Tanda Dam"
+   ]
+  },
+  {
+   "file": "File:Tanda Niger RN35.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Tanda_Niger_RN35.jpg/1280px-Tanda_Niger_RN35.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda_Niger_RN35.jpg",
+   "width": 3672,
+   "height": 2065,
+   "artist": "Mbaiodji @ Mapillary",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tanda Niger RN35",
+   "date": "2023-08-30",
+   "categories": [
+    "Route Nationale 35, Niger",
+    "Tanda, Niger"
+   ]
+  },
+  {
+   "file": "File:Kobki Tanda 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Kobki_Tanda_02.jpg/1280px-Kobki_Tanda_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kobki_Tanda_02.jpg",
+   "width": 3364,
+   "height": 1892,
+   "artist": "Mbaiodji @ Mapillary",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kobki Tanda",
+   "date": "2023-05-11",
+   "categories": [
+    "Kobki Tanda",
+    "Roads in Niger"
+   ]
+  },
+  {
+   "file": "File:Kobki Tanda 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Kobki_Tanda_01.jpg/1280px-Kobki_Tanda_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kobki_Tanda_01.jpg",
+   "width": 3007,
+   "height": 1691,
+   "artist": "Mbaiodji @ Mapillary",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kobki Tanda",
+   "date": "2023-06-19",
+   "categories": [
+    "Kobki Tanda"
+   ]
+  },
+  {
+   "file": "File:Tanda foto.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Tanda_foto.JPG/1280px-Tanda_foto.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda_foto.JPG",
+   "width": 2816,
+   "height": 2112,
+   "artist": "Jose Quirino Vargas",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Foto de Tanda",
+   "date": "2008-08-15",
+   "categories": [
+    "Tanda, Tarañes",
+    "Trees in Asturias"
+   ]
+  },
+  {
+   "file": "File:Tanda fall.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Tanda_fall.jpg/1280px-Tanda_fall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda_fall.jpg",
+   "width": 2296,
+   "height": 4080,
+   "artist": "Satyam Shukla 28",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Tanda",
+   "date": "2025-10-11 13:57:32",
+   "categories": [
+    "People in Science images from Wiki Science Competition 2025 in India"
+   ]
+  },
+  {
+   "file": "File:Tanda tangan bapak.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Tanda_tangan_bapak.png/1280px-Tanda_tangan_bapak.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tanda_tangan_bapak.png",
+   "width": 2210,
+   "height": 2211,
+   "artist": "Hikam Poetra",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tanda tangan wan",
+   "date": "2018-08-01",
+   "categories": [
+    "Unidentified signatures"
+   ]
+  },
+  {
+   "file": "File:StateLibQld 1 169575 Tanda (ship).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/30/StateLibQld_1_169575_Tanda_%28ship%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:StateLibQld_1_169575_Tanda_(ship).jpg",
+   "width": 1000,
+   "height": 639,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Steamship Tanda",
+   "date": "",
+   "categories": [
+    "Black and white photographs of ships",
+    "Tanda (ship, 1914)"
+   ]
+  }
+ ]
+}

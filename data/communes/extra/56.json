@@ -1,0 +1,671 @@
+{
+ "id": 56,
+ "name": "Agboville",
+ "department": "Agboville",
+ "region": "Agnéby-Tiassa",
+ "wikidata": "Q2080938",
+ "facts": {
+  "elevation_m": 35.0,
+  "commonsCategory": "Agboville"
+ },
+ "people": [
+  {
+   "qid": "Q3140836",
+   "name": "Hortense Aka-Anghui",
+   "description": "femme politique ivoirienne",
+   "occupations": "maire, personnalité politique, ministre, pharmacien ou pharmacienne",
+   "born": "1933-12-18",
+   "died": "2017-09-30",
+   "fr": "https://fr.wikipedia.org/wiki/Hortense_Aka-Anghui",
+   "en": "https://en.wikipedia.org/wiki/Hortense_Aka-Anghui",
+   "sitelinks": 11
+  },
+  {
+   "qid": "Q3337358",
+   "name": "Nayanka Bell",
+   "description": "chanteuse ivoirienne",
+   "occupations": "chanteur ou chanteuse, musicien ou musicienne",
+   "born": "1963-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Nayanka_Bell",
+   "en": "https://en.wikipedia.org/wiki/Nayanka_Bell",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q3337358",
+   "name": "Nayanka Bell",
+   "description": "chanteuse ivoirienne",
+   "occupations": "chanteur ou chanteuse, musicien ou musicienne",
+   "born": "1954-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Nayanka_Bell",
+   "en": "https://en.wikipedia.org/wiki/Nayanka_Bell",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q5622223",
+   "name": "Guy Edi",
+   "description": "joueur de basket-ball français",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1988-12-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Guy_Edi",
+   "en": "https://en.wikipedia.org/wiki/Guy_Edi",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q7288548",
+   "name": "Ram Ouédraogo",
+   "description": "homme politique burkinabé",
+   "occupations": "personnalité politique",
+   "born": "1950-01-02",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ram_Ou%C3%A9draogo",
+   "en": "https://en.wikipedia.org/wiki/Ram_Ou%C3%A9draogo",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q3411871",
+   "name": "Pépito Elhorga",
+   "description": "joueur français et ivoirien de rugby à XV",
+   "occupations": "joueur ou joueuse de rugby à XV",
+   "born": "1978-01-06",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/P%C3%A9pito_Elhorga",
+   "en": "https://en.wikipedia.org/wiki/P%C3%A9pito_Elhorga",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q116449149",
+   "name": "Chantal Camara",
+   "description": "juge ivoirienne",
+   "occupations": "juge, avocat ou avocate",
+   "born": "1954-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Chantal_Camara",
+   "en": "https://en.wikipedia.org/wiki/Chantal_Camara",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q10316563",
+   "name": "Laurent Aké Assi",
+   "description": "botaniste et professeur d'université ivoirien (1931-2014)",
+   "occupations": "professeur d'université, collectionneur ou collectionneuse de plantes, botaniste, collectionneur ou collectionneuse scientifique",
+   "born": "1931-08-10",
+   "died": "2014-01-14",
+   "fr": "https://fr.wikipedia.org/wiki/Laurent_Ak%C3%A9_Assi",
+   "en": "",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3056853",
+   "name": "Ernest Boka",
+   "description": "homme politique et diplomate ivoirien",
+   "occupations": "juge, personnalité politique, diplomate",
+   "born": "1928-12-07",
+   "died": "1964-04-06",
+   "fr": "https://fr.wikipedia.org/wiki/Ernest_Boka",
+   "en": "https://en.wikipedia.org/wiki/Ernest_Boka",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q59161830",
+   "name": "Koffi Dakoi",
+   "description": "joueur de football mexicain",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-08-26",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Koffi_Dakoi",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3479205",
+   "name": "Serge Bilé",
+   "description": "journaliste et écrivain franco-ivoirien",
+   "occupations": "écrivain ou écrivaine, journaliste, réalisateur ou réalisatrice",
+   "born": "1960-06-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Serge_Bil%C3%A9",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q133449763",
+   "name": "Gbané Karamoko Sidiki",
+   "description": "bibliothécaire et écrivain ivoirien",
+   "occupations": "écrivain ou écrivaine, bibliothécaire, humoriste",
+   "born": "1966-12-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Sidney_Karams",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3271529",
+   "name": "Léonard Offoumou Yapo",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1927-01-01",
+   "died": "2006-12-05",
+   "fr": "https://fr.wikipedia.org/wiki/L%C3%A9onard_Offoumou_Yapo",
+   "en": "https://en.wikipedia.org/wiki/L%C3%A9onard_Offoumou_Yapo",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q116268119",
+   "name": "Habib Sylla",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-02-12",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Habib_Sylla",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q66041877",
+   "name": "David Monsoh",
+   "description": "homme d'affaires ivoirien",
+   "occupations": "producteur musical",
+   "born": "1973-06-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/David_Monsoh",
+   "en": "https://en.wikipedia.org/wiki/David_Monsoh",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q119480510",
+   "name": "Hyacinthe Kakou",
+   "description": "écrivain ivoirien",
+   "occupations": "écrivain ou écrivaine",
+   "born": "1953-09-10",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q135272132",
+   "name": "Alafé Wakili",
+   "description": "journaliste et écrivain ivoirien",
+   "occupations": "écrivain ou écrivaine, journaliste",
+   "born": "1971-07-09",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Alaf%C3%A9_Wakili",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q2087503",
+   "name": "Philippe Attey",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, fonctionnaire",
+   "born": "1951-10-10",
+   "died": "2019-07-26",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3047817",
+   "name": "Edmond Edouard N'Gouan",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1953-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Edmond_Edouard_N%27Gouan",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q2836564",
+   "name": "Alice Dekessa",
+   "description": "chanteuse ivoirienne",
+   "occupations": "chanteur ou chanteuse",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Alice_Dekessa",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q20723835",
+   "name": "Nago Seck",
+   "description": "journaliste sénégalais",
+   "occupations": "journaliste, réalisateur ou réalisatrice de cinéma",
+   "born": "1953-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Nago_Seck",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q28045673",
+   "name": "Haridiata Dakouré",
+   "description": "magistrate burkinabè",
+   "occupations": "magistrat ou magistrate",
+   "born": "1959-12-31",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Haridiata_Dakour%C3%A9",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141501417",
+   "name": "Jérôme Abroba Aké",
+   "description": "fonctionnaire ivoirien",
+   "occupations": "colonel",
+   "born": "1964-10-06",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141501110",
+   "name": "Youssouf Sylla",
+   "description": "Directeur d’une PME ivoirienne",
+   "occupations": "président-directeur général ou présidente-directrice générale",
+   "born": "1950-11-03",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q127868517",
+   "name": "Egnankou Kouamé Joannes",
+   "description": "",
+   "occupations": "chercheur ou chercheuse",
+   "born": "1939-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q2875068",
+   "name": "Azaguié",
+   "description": "sous-préfecture d'Agboville, Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Azagui%C3%A9",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q21008110",
+   "name": "cathédrale Saint-Jean-Marie-Vianney d'Agboville",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "cathédrale",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Saint-Jean-Marie-Vianney_d%27Agboville",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q130564551",
+   "name": "Grand-Moutcho",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Grand-Moutcho",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564716",
+   "name": "Laoguié",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Laogui%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564804",
+   "name": "Boussoukro",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Boussoukro",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564840",
+   "name": "Gbéssé",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Gb%C3%A9ss%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564910",
+   "name": "Gbalékro",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Gbal%C3%A9kro",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564919",
+   "name": "Offoriguié",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Offorigui%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564917",
+   "name": "Banguié 1",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bangui%C3%A9_1",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131585541",
+   "name": "Amanikro",
+   "description": "localité rurale sud de la Côte d'Ivoire dans la région de l'Agnéby-Tiassa",
+   "type": "établissement humain",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Amanikro",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131640253",
+   "name": "Okouguié",
+   "description": "localité rurale sud de la Côte d'Ivoire dans la région de l'Agnéby-Tiassa",
+   "type": "établissement humain",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Okougui%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131676334",
+   "name": "Babiahan",
+   "description": "localité rurale sud de la Côte d'Ivoire dans la région de l'Agnéby-Tiassa",
+   "type": "établissement humain",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Babiahan",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131744068",
+   "name": "Yadio",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Yadio",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564923",
+   "name": "Ery-Makouguié 2",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q133980685",
+   "name": "Ottopé",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q133980838",
+   "name": "Anno",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q133981135",
+   "name": "Laoguié",
+   "description": "village ivorien",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q133981233",
+   "name": "Arraguié",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q133981249",
+   "name": "Mbérié",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q133981300",
+   "name": "Amanbo",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q133981360",
+   "name": "Banguié",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q138601003",
+   "name": "Centre hospitalier régional d’Agboville",
+   "description": "centre de santé",
+   "type": "hôpital",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Agboville",
+  "url": "https://en.wikipedia.org/wiki/Agboville",
+  "text": "Agboville is the town in south-eastern Ivory Coast. It is a sub-prefecture of and the seat of Agboville Department. It is also a commune and the seat of Agnéby-Tiassa Region in Lagunes District.\nAgboville is situated 79 km north of Abidjan. The local ethnic group is the Abbey. The Abbey is one of over 60 ethnic groups in Ivory Coast, and are usually considered to be an Akan subgroup. The Abbey people have many traditions related to family and friends. One important holiday for the Abbeys is \"La fête des ignames\" or the \"Yam Festival\". Historically, the festival is a celebration of a good harvest of yams because yams have been the greatest resource for the Abbey region of Agboville.\nAgboville is the seat of the Roman Catholic Diocese of Agboville.\n\n\n== History ==\nAgboville was the seat of the Agneby region from 1997 to 2011.\n\n\n== Transport ==\nAgboville is served by a station of the national railway system.\n\n\n== References ==\n\n\n== See also ==\nAgnéby-Tiassa Region\nLagunes District\nRoman Catholic Diocese of Agboville\nAkan"
+ },
+ "departmentArticle": null,
+ "frFull": "Agboville est un département et le chef-lieu de la région de l'Agnéby-Tiassa dans le district des Lagunes. La ville située dans le Sud-Est de la Côte d'Ivoireet compte 135 082 habitants selon le recensement général de la population et de l'habitat de 2021 et est à 79 km d'Abidjan. On y retrouve majoritairement des Abés, Krobou et Attiés, qui font partie du grand groupe Akan. Le maire actuel de la ville d'Agboville est N’cho Acho Albert.\n\n\n== Historique et géopolitique ==\nAgboville est située à 79 km de route bitumée au nord de la capitale économique du pays, Abidjan.\nLes ressources naturelles sont le bois et les cultures vivrières sont le cacao, le café, l'or. Elle accueille des multinationales surtout grâce à la présence du chemin de fer Abidjan-Niger. Ses habitants sont en majorité de l'ethnie Abé et Krobou (un sous-groupe des Abés) et Attiés, qui font partie du grand groupe Akan, appartenant au groupe ashanti (présent au Ghana). L'abé est une variante du groupe linguistique Kwa. En dehors de ces peuples, les populations allogènes sont nombreux, faisant de la ville, une cité cosmopolite. En effet, Agboville est un Connecteur Économique Local à vocation agricole où prédomine le binôme café-cacao. C'est également une zone de production de la banane douce, qui est traversée par le chemin de fer Abidjan-Niger et l'autoroute du Nord sur près de 100 Km.\nLes secteurs d'activités priorisés par les populations et le politique dans la région sont entre autres l'agriculture, l'agro-industrie, les ressources animales, l'industrie du bois et le tourisme.\n\n\n== Histoire ==\n\n\n=== Histoire de la migration ===\n\nLes Abés, originaires du Ghana, sont les descendants des Agoua que les Agnis Brafe N’Denié et Moronou auraient trouvé sur le chemin pendant leur exode vers la Côte d’Ivoire, entre le XVIIe et le XVIIIe siècle.\nD'autres sources parlent d'un trajet du Bénin vers le Ghana puis la Côte d'Ivoire : « Le roi Behanzin envoya les Abès à la recherche de l'ivoire ; ceux-ci furent alors arrivés au Ghana pour la mission. Ils continuèrent enfin leur exode en Ivoire-de-Côte pour s'y installer définitivement. » L'onomastique des Abés, leur langue et leur culture sont proches de celles de leurs cousins Ashantis, Akans du Bénin et Togolais voisins.\nLe premier ancêtre des Abés serait Kery-Kery. Après le règne de Kery-Kery, son fils Attobra lui succéda. Celui-ci fut, à son tour, remplacé par son fils Kouassan dont les successeurs furent Kery-Kery, Abobia et Akossou.\nC’est pendant le règne d'Akossou que les Abés, menacés par leurs voisins, les Konogos et les Ashantis, décident de quitter le Ghana pour des terres paisibles. Leur exode fut conduit, probablement vers le XVIIIe siècle, par Patchibo, fils d’Akossou et de Nana Yah Abobia. Les Abés franchissent la Tanoé, puis le Comoé et s’arrêtèrent entre Adzopé et Agboville, où Patchibo créa le village Douda, appelé, aujourd’hui, Grand-Morié.\nPoursuivant son chemin, Patchibo alla installer son peuple à une quinzaine de kilomètres de l’Agnéby pour créer le village Allahin, connu, aujourd’hui, sous le nom de Loviguié.\nÀ partir de Douda et Allahin, les Abés repoussèrent les Attiés, leurs voisins de l’Est. C’est ce qui explique l’existence de villages Abés dans la sous-préfecture de Bingerville. Ils évoluèrent également vers l’Ouest, du côté du fleuve Bandama d'où la présence de plus de huit villages Abés dans la Sous-Préfecture de Tiassalé.\nL'histoire raconte également que d’autres Abés, partis du village de Douda, se seraient installés au-delà de Tiassalé pour former les Didas. Ce sous groupe Didas a passé une alliance indéniable, inamovible et immortelle dont la nature s'appelle toukpè qui veut dire alliance de paix. Ce qui expliquerait le souvenir de cette séparation ethnique.\nLe département d’Agboville est peuplé de deux ethnies, les Abés et les Abés-Krobous. Cette population autochtone cohabite avec une population d’allogènes et d’étrangers de toutes nationalités. Il compte 104 villages avec une trentaine (30) de campements répartis entre cinq cantons, dont quatre : Morié, Abé-évé, Tchoffo, Khos, du groupe ethnique Abés et un canton Krobou, du groupe ethnique Krobou plus anciennement installé (12000 ans av. J.-C.), et un sixième groupe ethniquement séparé au milieu du XVIIIe siècle que sont les Didas.\n\n\n=== Époque coloniale ===\nLa révolte des Abés de 1910 (période de 1905 à 1918) est un des épisodes marquants de la résistance importante à la colonisation française dans la région, une des plus farouches et des plus éprouvantes pour les colons en particulier, à cause du tracé du chemin de fer Abidjan-Niger.\nLa répression est suivie d'une déportation punitive d'hommes non-libres dans des villages de libertés. La déportation, une doctrine coloniale : l'administration coloniale appliquait la doctrine de Gabriel Angoulvant, gouverneur du territoire jusqu'en 1915 : à la période de « pénétration pacifique » (1893-1908) succèdent le douloureux laminage des Abés, leur déportation au Congo-Brazzaville, en Centrafrique et dans d'autres pays d'Afrique centrale, puis « la pacification par la manière forte » (1908, 1910, 1915).\nAgboville est l'une des rares villes créées par les colons, forcés de quitter le village d‘Erymakouguié à cause d'une épidémie de malaria. Rapidement, cette petite cité devient le principal poste militaire du canton Abé. La cité devient en 1916, le chef-lieu d'Agnéby et d'Adzopé.\nLe Syndicat agricole africain (SAA) est créé à Agboville en 1944, précisément dans les campements agricoles d'Anoma sur la voie d'Agboville-Tiassalé. Il sera la base de création en 1946 du parti unique, le PDCI-RDA, par les pionniers Gabriel Dadié, Joseph Anoma et Félix Houphouët-Boigny (résidents), Houezzin Coulibaly, etc. Le docteur Ernest Boka († 1964), originaire d'Agboville, au retour de sa mission aux États-Unis, aura beaucoup inspiré Houphouët quant à la création et aux principes démocratiques d'un tel parti politique.\n\n\n=== Après l'indépendance ===\nEn 1964, Ernest Boka, homme politique très proche de Félix Houphouët-Boigny, meurt en détention. La région bascule durablement dans l'opposition au parti unique PDCI jusqu'à la législature du 11 décembre 2011 où la droite représentée par le Rassemblement des républicains de Côte d'Ivoire (RDR), PDCI-RDA, l'Union pour la démocratie et la paix en Côte d'Ivoire (UDPCI), Mouvement des forces d'Avenir (MFA), s'installe dans cette région et son chef-lieu.\nEn 1971, le roi M'bassidjé François disparaît et la royauté est suspendue jusqu'à ce jour. En 1972, l'organisation de la première et dernière foire de l'Agnéby est marquée par une foudre inédite sur le président de l'assemblée nationale de l'époque, Philippe Yacé, représentant le président Houphouët.\nEn 1996, le président Henri Konan Bédié vient à Agboville inaugurer le mausolée d'Ernest Boka à Grand Morié.\nEn janvier 2003, la rébellion contre le régime de Gbagbo tente de s'emparer de la ville, mais le projet est mis en échec par la mobilisation des autochtones Abés et Attiés laissant de nombreuses pertes humaines. Le centre de la ville subit des destructions significatives. Le 2 octobre 2005 se tient la célébration nationale du front patriotique en présence du président de la république Laurent Gbagbo accompagné de Charles Blé Goudé (président du Congrès panafricain des jeunes patriotes).\nEn 2005, la multinationale COTIVO, usine de transformation du coton en divers vêtements GYN, wax, etc., avec ses 2 000 employés environ, subit de plein fouet les affres de la crise militaro-politique et cesse son activité, laquelle sera reprise au cours de l'année 2015.\nLe mois de décembre 2006 est marqué par le décès à Paris de Léonard Offoumou Yapo, vice-président mondial du scoutisme, et premier député-maire élu démocratiquement de la cité d'Agboville. En 2009, Gaston Boka Mené, le dernier doyen en âge, meurt. En août 2010 est célébrée le centenaire de la révolte des Abés de 1910. La même année (2010), Agboville reçoit la visite du président Gbagbo.\nEn novembre 2011, la région de l'Agneby ayant Agboville comme chef-lieu, devient région Agnéby-Tiassa et se détache politiquement d'Adzopé capitale de la nouvelle région des Attié, baptisée Région du Mê ou Messan. Les principales villes de l'Agnéby-Tiassa sont Agboville (chef-lieu de région), Tiassalé, Sikensi et Taabo (chefs-lieux de département).\nEn décembre 2011, Agboville bascule à droite en votant pour les partis RDR et PDCI-RDA coalisés au sein du RHDP. Et le ministre Adama Bictogo devient l'un des principaux porte-paroles des Abés à l'Assemblée nationale.\nLa caravane de la paix sillonnant le pays Abé en février 2012, Charles Konan Banny, ancien premier ministre et président de la  Commission dialogue, vérité et réconciliation a exhorté la population à s’inscrire résolument dans le processus de la réconciliation, gage d'une nation forte.\nEn mai 2015 a lieu une visite historique du président Alassane Ouattara à Agboville. Le président Alassane Ouattara a été fait chef supérieur Abé sous le nom de règne « Nanan Obodji Soboa II », par les autorités traditionnelles d’Agboville.\n\n\n== Organisation administrative ==\nLa population Abé est répartie sur cinq cantons : Morié, Tchoffo, Koss, Abè-Vé (ou Abè-éwè) et Krobou. Une sixième subdivision historiquement admise, inamovible et indéniable, est le sous-groupe ethniquement détaché au milieu de XVIIIe siècle appelé les Toupkès ou Didas.\nBénéficiant de la présence de la voie ferrée, Agboville devient très vite une importante place économique car toutes les charges coloniales y étaient regroupées. En 1953, Agboville devient commune de moyen exercice.\n\n\n== Politique et administration ==\n\nÀ l'indépendance en 1961, elle devient sous-préfecture puis préfecture en 1968. En 1975 puis 1980, deux nouvelles sous-préfectures sont créées : Rubino et celle d'Azaguié, ville d'où est issu Mamadou Koulibaly président de l'Assemblée Nationale de Côte d'Ivoire de 2000 à janvier 2012. En 2005, la sous préfecture de Grand Morié et de nouvelles communes rurales sont décrétées par l'État.\nEn 1980, la ville est érigée en commune de plein exercice avec pour premier maire élu, Léonard Offoumou Yapo. En 1985, les villes de Rubino et d'Azaguié sont également érigées en commune. En 1997, lors de la tournée présidentielle effectuée par le président d'alors Henri Konan Bédié, d'autres localités furent érigées en sous-préfectures : Grand-Morié, Céchi et Oress-Krobou.\nUne loi de 1978 a institué 27 communes de plein exercice sur le territoire du pays. En 2012, 197 communes reconnues par le gouvernement Ouattara.\n\n\n== Représentation politique et députation ==\n\nNombre national de sièges en décembre 2011 : 254\nNombre régional de sièges : 8 dont département d'Agboville = 4 ; département de Tiassalé = 2 ;  département de Sikensi = 1 ; département de Taabo = 1.\n\n\n== Démographie ==\nLa population d'Agboville comptait 95 093 habitants selon le dernier recensement en 2014, ce qui en fait la plus grande ville proche d'Abidjan.\nLes populations autochtones sont les Abés quasi majoritaires et les Krobous, tous du groupe Akan, des lagunaires de tradition patrilinéaire. Outre ces populations, Agboville compte de nombreux allogènes qui font de la ville une cité cosmopolite.\nLe département, d'une superficie de 3 850 km2, selon le dernier recensement en 2014, comptait 292 109 habitants.\n\n\n== Géographie ==\n\n\n=== Situation ===\n\n\n== Éducation ==\nPlusieurs établissements scolaires sont présents à Agboville : quatre établissements d'enseignement primaire public (Obodjikro, Cotivo, Artisanal et Plateau), quatre établissements scolaires d'enseignement secondaire publics (le lycée Moderne, le collège Moderne et le Centre de Formation et d'Apprentissage des métiers féminins) ainsi que cinq établissements scolaires d'enseignement secondaire privés (le lycée moderne Eyemon Niangoran Michel, le lycée Jacques Aka, l'Institut Nakoi, le collège Moderne EDEN et le collège Daouda Coulibaly).\n\n\n== Religion ==\n\nAgboville est le siège d'un évêché catholique créé le 14 octobre 2006.\nLa religion dominante est le christianisme.\n\n\n== Personnalités liées à la commune ==\nObodji Soboa (vers 1886 – 1952), roi des Abbey et premier chef supérieur en Côte d’Ivoire coloniale, originaire d’Agboville. Dirigeant politique, entrepreneur et leader religieux, il incarne une figure marquante de l’histoire du pays abbey. En 1944, il participe activement à l’implantation du Syndicat agricole africain (SAA) à Agboville;\nM'bassidjé François, dernier roi, régna de 1944 jusqu'à l'indépendance de la Côte d'Ivoire, et jusqu'en 1971, date de son décès ;\nGaston Boka Mené, ancien élève de Gorée au Sénégal, médecin de profession, membre fondateur du PDCI-RDA et député élu de 1960 à 1980. Il est l'un des membres fondateurs du Parti démocratique de Côte d'Ivoire. Ce doyen témoin de l'histoire de la cité s'éteint à plus 100 ans en 2009 ;\nErnest Boka, est un homme politique ivoirien né en 1927, avocat, l'un des premiers docteurs en droit et polyglotte (dont le français, l'anglais, le russe, l'arabe, le portugais, l'espagnol). Il fut recruté par le cabinet d'avocats de François Mitterrand. Il fut aussi membre du cabinet du gouverneur colonial, et ministre en 1957. En sa qualité de ministre, entre 1960-1964, il crée les Collèges d'enseignement général CEG, le Lycée Classique d'Abidjan et d'autres, l'école normale d'administration ENA, la  cour suprême pour la jeune république. Président de la cour suprême de Côte d'Ivoire. Il est tragiquement mort en 1964, en détention dans des circonstances non élucidées ;\nLéonard Offoumou Yapo, né dans le village d'Attobrou en 1923, homme politique ivoirien ;\nLaurent Gbagbo débuta ses études à l'école primaire publique Plateau à Agboville où son père exerçait sa profession ;\nPépito Elhorga, joueur de rugby à XV en France, est né à Agboville ;\nDenis Ossey Gnassou, homme politique centrafricain d'origine ivoirienne plus précisément d'ethnie abé, fut ministre d'État et conseiller spécial du président François Bozizé au pays de l'empereur Bokassa Ier (République Centrafricaine). Il fut député-maire élu dans la cité en 1985 mais aussi conseiller dans l'ère Félix Houphouët-Boigny ;\nMamadou Koulibaly, natif et originaire du village d'Azaguié, est un homme politique, fondateur du parti politique LIDER, ancien président de l'assemblée nationale de Côte d'Ivoire et écrivain\nAdama Dahico, Comédien, acteur, humouriste et citoyen d’honneur de la commune d’Agboville en septembre 2005 ;\nLaurent Pokou, ex-footballeur international (club de [Rennes] ...) Footballeur ivoirien, il monte par deux fois sur le podium du Ballon d'or africain, en 1970 et 1973. Il décède le 13 novembre 2016 à 69 ans ;\nBernard Claude Assamoi, ingénieur financier de formation, consultant formateur en Audit interne et marchés des capitaux. Membre de l'union francophone des auditeurs internes (UFAI), membre de l'institut des auditeurs internes de Côte d'ivoire. Auteur des livres \"Mise en place d'un dispositif référentiel du contrôle interne\" et \"l'origine des Abbey\". Membre fondateur de la Fédération Estudiantine et Scolaire de Côte d'ivoire (FESCI), membre fondateur de la jeunesse du front populaire Ivoirien (JFPI),1er secrétaire Fédéral élu de la JFPI d'Agboville, 1er vice-président du Front Patriotique Révolutionnaire. Candidat malchanceux aux élections législatives passées du 06 mars 2021. Ex-Secrétaire général et vice-président de la mutuelle de Grand-Morié. Membre du comité central du PPA-CI pour le compte de cellule des fonctionnaires et agents de l'état militants du PPA-CI, 2ème vice-président exécutif de la CAE-PPA-CI ; Actuel vice-président du Cri-Pafricain,en charge de la vie du parti et de la stratégie ;\nAspro Bernard : Bernard Assovié alias Aspro Bernard du nom commercial d'un médicament américain associé au chanteur pour la publicité pendant des dizaines d'années. Aspro Bernard est un artiste, compositeur, chanteur, guitariste de renom de la promotion des artistes comme Amédée Pierre, Mamadou Doumbiya, Okon Séka Athanase qui ont marqué la chanson ivoirienne et africaine. L'artiste s'est éteint à 78 ans ;\nSeigneur Ekissi Pierre, artiste, compositeur, chanteur avec sa chanson 900 kg d'amour, devint le deuxième pionnier artiste abbey après Aspro Bernard. Natif d'Agboville (précisément de Loviguié), il s’est forgé dès l’âge de quinze ans une personnalité d’artiste musicien et lead vocal au sein de l’orchestre Agnéby Jazz de Aspro Bernard dans lequel il se produisit jusqu'en 1960. Invitations, voyages et autres tournées en Afrique et à travers le monde ont permis à l’artiste de se frotter à des sommités musicales tels que James Brown, les Jackson Five, Johnny Hallyday, Elvis Presley, les Beatles, Manu Dibango, Le Seigneur Rochereau, Miriam Makeba, G. G. Vickey, feu Mamadou Doumbia et feu Amédée Pierre. Lors d’une de ses prestations sur les Champs-Élysées, l’épouse du Président français Georges Pompidou a dû esquisser des pas de danse. Avec l’orchestre « rythmes d’Agboville » il glana des lauriers, avec un sac-cadeau du feu le Président Amani Diori du Niger. C'est avec une pluie d'hommages que ce dernier dinosaure de la musique moderne afroivoirienne, « Seigneur » Ekissi Pierre meurt le 5 juin 2011 à 85 ans ;\nNayanka Bell, artiste compositrice, est ivoirienne d'ethnie Abbey et née à Danané : une des belles voix d'Afrique ;\nJoelle Séka alias Joèlle C, de son vrai nom Joèlle Yaba Séka, est une artiste chanteuse ivoirienne de la grande famille d'artistes dont Marcellin Okoi et Okoi Séka Athanase. Dotée d'un don vocal exceptionnel de son temps, Joèlle C. est partie très tôt à 37 ans de vie en emportant avec elle toute sa voix d'or qui a longtemps émerveillé les radios et télévisions africaines dans les années 2000. Joèlle C. laisse derrière elle, un vide musical de son genre en Afrique ;\nAlice Dekessa : née à Agboville en Côte d’Ivoire, Alice Dekessa est d'ethnie wobé. Elle cultive et chante le mapouka contrôlé né du mapouka originel, lequel donne naissance au mapouka nouveau anglophone de Saint-Martin. Elle vit en France depuis l’âge de 17 ans ;\nHortense Aka-Anghui (1933-2017), femme politique, y est née.\nAlafé Wakili, journaliste, y est né en 1971\n\n\n== Grandes organisations coopératives ==\n\nCOOPARA : Coopérative Régionale de l'Agnéby-Tiassa\nCOMAG : Coopérative moderne d'Agboville\n3CA : Coopérative café-cacao d'Agboville\n\n\n== Sports ==\nLes compétitions sportives se déroulent exclusivement au chef-lieu du département, les autres localités ne disposant d'aucune infrastructure dédiée : la ville dispose de 2 clubs de football, l'Agnéby sports d'Agboville relégué en D3, qui évolue en MTN Ligue 2 et le Asafa d’Agboville, qui évolue en Championnat de Division Régionale, équivalent d'une « 4e division ». Comme dans la plupart des villes du pays, il est organisé, de façon informelle, des tournois de football à 7 joueurs qui, très populaires en Côte d'Ivoire, sont dénommés Maracanas.\n\n\n== Démocratie locale et associations ==\nL'A.R.A.F : Association des Ressortissants d'Agboville née en France, est l'un des principaux mouvements valorisant la culture Akan à Paris et en Europe ;\nL'A.D.L.D : l'Agnéby pour la Démocratie, la Liberté et le Développement est une association de brassage multiethnique et d'émergence pour la promotion démocratique et la relance économique de la région. Elle est née en France, année 2011 ;\nL'AGEEA : Amicale Générale des Élèves et Étudiants d'Agboville est une fédération des associations estudiantines du département œuvrant à l'union et à la cohésion des fils d'agboville en vue du développement ;\nL'association ADRHI-CI pour la formation professionnelle, le développement de l'Informatique, l'Internet et des technologies numériques, créée en France, siège autonome basé en Agboville, est active depuis 2004 ;\nLa fondation M'BOLO, du nom du député Martin M'bolo pour la santé ;\nA.D.I : Association de Développement local d'Agboville, actions sociales et caritatives.\n\n\n== Départements, sous-préfectures et communes rattachés ==\n\n\n== Appartenance au district des Lagunes ==\nElle est composée de trois régions lagunaires :\n\nL'Agnéby-tiassa ;\nLes Grands-Ponts ;\nLa Mê ou La Messan.\n\n\n== Principales villes environnantes ==\n\n\n== Prononciation / phonique en abé ==\nAgboville se dit en langue abé « Ogboba », c'est-à-dire sur la rive du fleuve Ogba (le fleuve Agneby étant Ogbo ou Agbo, et ba  la rive, la zone à côté du fleuve).\n\n\n== Références ==\n\n\n== Bibliographie ==\nBenoit Lootvoet, L'artisanat et le petit commerce dans l'économie ivoirienne - Éléments pour une analyse à partir de l'étude de quatre villes de l'intérieur : Agboville, Bouaké, Dimbokro, Katiola, éditions de l'ORSTOM ;\nL’histoire de la déportation forcée du peuple guerrier Abbey. Sources : 1- J. SURET- CANAL, Afrique noire l’ère coloniale 1900-1945 à la page 143. 2- Archives nationales de Côte d’Ivoire, documents des séries 1EE, 2EE, RR, OO et QQ concernant les cercles des lagunes et de l’Agnéby. 3- Ch. WONDJI, enquêtes orales en pays Abé (Abbey), septembre 1977. 4- Les colonies Françaises du Petit Manchot, A.EF 1 (1908-1958) ;\nLe Journal des Voyages : Revue - Deuxième Série - N°733 - La Révolte des Abbeys À La Côte D'ivoire Par R. Autard, À Suivre. - Tourisme hors France - 01/01/1910 ;\nL'Histoire des Abbeys, des origines à la colonisation Française : L'Histoire des Abbeys de Côte d'Ivoire, Presses Académiques Francophones : Détails du livre : (ISBN 978-3-8381-4930-1 et 3838149300), Langue du Livre : Français de (auteur) : Julie Eunice Brou-Moustapha ; Nombre de pages : 328 ; publié le : 05.12.2014 ; Catégorie : Histoire.\n\n\n== Liens externes ==\n« Site de la préfecture d'Agboville »(Archive.org • Wikiwix • Que faire ?)\n(fr) Histoire d'Agboville ; Mémoire des Hommes et témoignages\n\n Portail de la Côte d’Ivoire",
+ "images": [
+  {
+   "file": "File:Trichilia megalantha-NMNH-14828304.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Trichilia_megalantha-NMNH-14828304.jpg/1280px-Trichilia_megalantha-NMNH-14828304.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Trichilia_megalantha-NMNH-14828304.jpg",
+   "width": 6827,
+   "height": 8985,
+   "artist": "NMNH",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "*Trichilia megalantha Object Details Biogeographical Region 22 - West Tropical Africa Collector Boris Alexander Krukoff Record Last Modified 12 Jul 2019 Specimen Count 1 Collection Date Transcribed d/m/y: 6/2/30 Barcode 03323524 USNM Number 1715158 Place West Africa. Ivory Coast. Cie Des Scieries Africaines Chantier Gorke Kin 82 Agboville., Ivory Coast, Africa Published Name Trichilia megalantha Taxonomy Plantae Dicotyledonae Sapindales Meliaceae NMNH - Botany Dept. Record ID nmnhbotany_14828304",
+   "date": "2019-07-12",
+   "categories": [
+    "Agboville",
+    "Flora of Ivory Coast",
+    "Plants in the National Museum of Natural History, USA",
+    "Trichilia megalantha"
+   ]
+  },
+  {
+   "file": "File:Axe Divo-Agboville.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Axe_Divo-Agboville.jpg/1280px-Axe_Divo-Agboville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Axe_Divo-Agboville.jpg",
+   "width": 3433,
+   "height": 1774,
+   "artist": "Gabelllaud",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Road in Agboville area, Côte d'Ivoire.",
+   "date": "2008-01-14",
+   "categories": [
+    "Agboville",
+    "Road transport in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:La Mairie d’Agboville 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/La_Mairie_d%E2%80%99Agboville_02.jpg/1280px-La_Mairie_d%E2%80%99Agboville_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_Mairie_d%E2%80%99Agboville_02.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Entrée de la Mairie d’Agboville",
+   "date": "2024-08-20 11:53:04",
+   "categories": [
+    "Agboville"
+   ]
+  },
+  {
+   "file": "File:La Mairie d’Agboville 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/La_Mairie_d%E2%80%99Agboville_01.jpg/1280px-La_Mairie_d%E2%80%99Agboville_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_Mairie_d%E2%80%99Agboville_01.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Entrée de la Mairie d’Agboville",
+   "date": "2024-08-20 11:52:56",
+   "categories": [
+    "Agboville"
+   ]
+  },
+  {
+   "file": "File:La Mairie d’Agboville 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/La_Mairie_d%E2%80%99Agboville_05.jpg/1280px-La_Mairie_d%E2%80%99Agboville_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_Mairie_d%E2%80%99Agboville_05.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Entrée de la Mairie d’Agboville",
+   "date": "2024-08-20 11:53:35",
+   "categories": [
+    "Agboville"
+   ]
+  },
+  {
+   "file": "File:La Mairie d’Agboville 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/La_Mairie_d%E2%80%99Agboville_06.jpg/1280px-La_Mairie_d%E2%80%99Agboville_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_Mairie_d%E2%80%99Agboville_06.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Entrée de la Mairie d’Agboville",
+   "date": "2024-08-20 11:53:36",
+   "categories": [
+    "Agboville"
+   ]
+  },
+  {
+   "file": "File:La Mairie d’Agboville 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/La_Mairie_d%E2%80%99Agboville_04.jpg/1280px-La_Mairie_d%E2%80%99Agboville_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_Mairie_d%E2%80%99Agboville_04.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Entrée de la Mairie d’Agboville",
+   "date": "2024-08-20 11:53:22",
+   "categories": [
+    "Agboville"
+   ]
+  },
+  {
+   "file": "File:La Mairie d’Agboville 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/La_Mairie_d%E2%80%99Agboville_07.jpg/1280px-La_Mairie_d%E2%80%99Agboville_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_Mairie_d%E2%80%99Agboville_07.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Entrée de la Mairie d’Agboville",
+   "date": "2024-08-20 11:53:56",
+   "categories": [
+    "Agboville"
+   ]
+  },
+  {
+   "file": "File:La Mairie d’Agboville 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/La_Mairie_d%E2%80%99Agboville_03.jpg/1280px-La_Mairie_d%E2%80%99Agboville_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_Mairie_d%E2%80%99Agboville_03.jpg",
+   "width": 2152,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Entrée de la Mairie d’Agboville",
+   "date": "2024-08-20 11:53:04",
+   "categories": [
+    "Agboville"
+   ]
+  },
+  {
+   "file": "File:Château d'eau de Guéssiguié.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Ch%C3%A2teau_d%27eau_de_Gu%C3%A9ssigui%C3%A9.jpg/1280px-Ch%C3%A2teau_d%27eau_de_Gu%C3%A9ssigui%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_d%27eau_de_Gu%C3%A9ssigui%C3%A9.jpg",
+   "width": 1728,
+   "height": 3072,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier est une prise de vue du château d'eau du village de Guéssiguié, chef-lieu de commune de la région de l'Agnéby-Tiassa (Agboville). Nous souhaitons mettre ce fichier sous licence libre afin de l'utiliser pour l'amélioration de l'article Wikipedia dudit chef-lieu.",
+   "date": "2019-12-28 18:03:44",
+   "categories": [
+    "Lagunes District",
+    "Water towers in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Le clocher de la mission catholique d'Adzopé.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Le_clocher_de_la_mission_catholique_d%27Adzop%C3%A9.jpg/1280px-Le_clocher_de_la_mission_catholique_d%27Adzop%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_clocher_de_la_mission_catholique_d%27Adzop%C3%A9.jpg",
+   "width": 1716,
+   "height": 3096,
+   "artist": "Didierwiki",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le clocher de la mission catholique d'Adzopé",
+   "date": "2022-03-19 16:34:09",
+   "categories": [
+    "Charles Borromeo churches",
+    "Lagunes District",
+    "Roman Catholic Diocese of Agboville",
+    "Roman Catholic churches in Ivory Coast",
+    "Source images du voyage dans le sud de la Côte d'Ivoire (Région de la Mé)"
+   ]
+  }
+ ]
+}

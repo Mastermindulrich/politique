@@ -1,0 +1,457 @@
+{
+ "id": 11,
+ "name": "Anyama",
+ "department": "Abidjan",
+ "region": "District autonome d'Abidjan",
+ "wikidata": "Q613795",
+ "facts": {
+  "elevation_m": 95.0,
+  "commonsCategory": "Anyama",
+  "twinTowns": [
+   "Pontault-Combault"
+  ]
+ },
+ "people": [
+  {
+   "qid": "Q208025",
+   "name": "Gervinho",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1987-05-27",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Gervinho",
+   "en": "https://en.wikipedia.org/wiki/Gervinho",
+   "sitelinks": 56
+  },
+  {
+   "qid": "Q314789",
+   "name": "Arouna Koné",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1983-11-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Arouna_Kon%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Arouna_Kon%C3%A9",
+   "sitelinks": 36
+  },
+  {
+   "qid": "Q321315",
+   "name": "Brou Benjamin Angoua",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1986-11-28",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Benjamin_Brou_Angoua",
+   "en": "https://en.wikipedia.org/wiki/Benjamin_Angoua",
+   "sitelinks": 28
+  },
+  {
+   "qid": "Q471682",
+   "name": "Marc-André Zoro",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1983-12-27",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Marc-Andr%C3%A9_Zoro",
+   "en": "https://en.wikipedia.org/wiki/Marco_Zoro",
+   "sitelinks": 22
+  },
+  {
+   "qid": "Q3866506",
+   "name": "Moussa Koné",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-02-12",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Moussa_Kon%C3%A9_(football,_1990)",
+   "en": "https://en.wikipedia.org/wiki/Moussa_Kon%C3%A9_(Ivorian_footballer)",
+   "sitelinks": 12
+  },
+  {
+   "qid": "Q2093075",
+   "name": "Pierre-Marie Coty",
+   "description": "prélat catholique ivoirien",
+   "occupations": "prêtre catholique, évêque catholique",
+   "born": "1927-11-22",
+   "died": "2020-07-17",
+   "fr": "https://fr.wikipedia.org/wiki/Pierre-Marie_Coty",
+   "en": "https://en.wikipedia.org/wiki/Pierre-Marie_Coty",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q3479617",
+   "name": "Serges Deblé",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-10-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Serges_Debl%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Serges_D%C3%A9bl%C3%A9",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q609004",
+   "name": "Vincent Angban",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1985-02-15",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Vincent_Angban",
+   "en": "https://en.wikipedia.org/wiki/Vincent_Angban",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q609004",
+   "name": "Vincent Angban",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1985-02-02",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Vincent_Angban",
+   "en": "https://en.wikipedia.org/wiki/Vincent_Angban",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q773046",
+   "name": "Bakary Soro",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1985-12-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bakary_Soro",
+   "en": "https://en.wikipedia.org/wiki/Bakary_Soro",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q3358544",
+   "name": "Oussou Konan",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-01-23",
+   "died": "2022-01-03",
+   "fr": "https://fr.wikipedia.org/wiki/Oussou_Konan",
+   "en": "https://en.wikipedia.org/wiki/Oussou_Konan_Anicet",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q26706854",
+   "name": "Amas Daniel",
+   "description": "lutteur nigérian",
+   "occupations": "lutteur",
+   "born": "1990-04-26",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Amas_Daniel",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q594688",
+   "name": "Didié Angan",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1974-12-27",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Didi%C3%A9_Angan",
+   "en": "https://en.wikipedia.org/wiki/Didi%C3%A9_Angan",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q2658303",
+   "name": "Adolph Tohoua",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1983-12-09",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Adolph_Tohoua",
+   "en": "https://en.wikipedia.org/wiki/Adolphe_Tohoua",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q7636162",
+   "name": "Suleyman Camara",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1984-04-10",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Suleyman_Camara",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q8004191",
+   "name": "William Aho Abou",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1992-12-30",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/William_Aho_Abou",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q118520094",
+   "name": "Lato Crespino",
+   "description": "artiste chanteur ivoirien évoluant dans le style musical zouglou",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1984-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Lato_Crespino",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q105480913",
+   "name": "Marc Goua",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-11-02",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Marc_Goua_(football)",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q106983335",
+   "name": "Tiécoura Coulibaly",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-05-04",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Ti%C3%A9coura_Coulibaly",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q125499786",
+   "name": "Bamba Fatima",
+   "description": "femme politique ivoirienne",
+   "occupations": "personnalité politique",
+   "born": "1983-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q131352173",
+   "name": "Monné Bou",
+   "description": "peintre ivoirien",
+   "occupations": "artiste peintre",
+   "born": "",
+   "died": "2024-11-17",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q2959420",
+   "name": "Charles Irié",
+   "description": "joueur de tennis ivoirien",
+   "occupations": "joueur ou joueuse de tennis",
+   "born": "1985-07-07",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3334074",
+   "name": "M’bonoua",
+   "description": "commune de Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/M%E2%80%99bonoua",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q123600788",
+   "name": "Ébimpé",
+   "description": "village intra-urbain de la commune d'Anyama (Abidjan)",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/%C3%89bimp%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q125871178",
+   "name": "Azaguié-Blida",
+   "description": "village intra-urbain de la commune d'Anyama (Abidjan)",
+   "type": "village urbain",
+   "image": "Sortie de sabres chez les Abbey.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Azagui%C3%A9-Blida",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564813",
+   "name": "Thomasset",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Thomasset_(village)",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564979",
+   "name": "Akeikoi",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Akeikoi",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141103181",
+   "name": "lycée technique et professionnel d'Ébimpé",
+   "description": "lycée de Côte d'Ivoire",
+   "type": "établissement scolaire",
+   "image": "Lycée technique et professionnel Ebimpé (0) (cropped).jpg",
+   "fr": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3364324",
+   "name": "parc des sports de Rio",
+   "description": "",
+   "type": "parc sportif",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Anyama, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/Anyama,_Ivory_Coast",
+  "text": "Anyama is a city in south-eastern Ivory Coast. It is a suburb of Abidjan and is one of four sub-prefectures of Abidjan Autonomous District. Anyama is also a commune. The city is located about 20 kilometres north of Abidjan.\nVillages in the sub-prefecture include Akoupé-Zeudji, Attinguié, and M'Bonoua.\n\n\n== Sport ==\nAnyama is represented in football by Rio Sport d'Anyama.\n\n\n== Notable people ==\nGervinho, Ivorian international footballer\nArouna Koné, Ivorian international footballer\nSerges Déblé, footballer\n\n\n== Notes =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:RCI-Anyama-Marché des Marmites et une vendeuse.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/RCI-Anyama-March%C3%A9_des_Marmites_et_une_vendeuse.jpg/1280px-RCI-Anyama-March%C3%A9_des_Marmites_et_une_vendeuse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RCI-Anyama-March%C3%A9_des_Marmites_et_une_vendeuse.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "WILLAV-FR",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image with the theme \"Home + Habitat in Africa\" from:",
+   "date": "2014-01-25 12:45:19",
+   "categories": [
+    "Anyama",
+    "Markets in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Vue du village - anyama debarcadere.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Vue_du_village_-_anyama_debarcadere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Vue_du_village_-_anyama_debarcadere.jpg",
+   "width": 1280,
+   "height": 960,
+   "artist": "AigleroyaleCommons",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "vue d'ensemble du village",
+   "date": "2022-05-03",
+   "categories": [
+    "Anyama"
+   ]
+  },
+  {
+   "file": "File:Pont ferraille d'Anyama.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/78/Pont_ferraille_d%27Anyama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferraille_d%27Anyama.jpg",
+   "width": 1080,
+   "height": 1541,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous voudrions mettre ce fichier sous licence libre.",
+   "date": "2022-12-29 19:06:17",
+   "categories": [
+    "Anyama",
+    "Bridges in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Le village - Anyama debarcadere.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Le_village_-_Anyama_debarcadere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_village_-_Anyama_debarcadere.jpg",
+   "width": 1024,
+   "height": 768,
+   "artist": "AigleroyaleCommons",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "activités commerciales du village",
+   "date": "2022-05-03",
+   "categories": [
+    "Anyama"
+   ]
+  },
+  {
+   "file": "File:Rue Aké Étienne Gauzi( Anyama).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/79/Rue_Ak%C3%A9_%C3%89tienne_Gauzi%28_Anyama%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Rue_Ak%C3%A9_%C3%89tienne_Gauzi(_Anyama).jpg",
+   "width": 960,
+   "height": 1280,
+   "artist": "Aimerique",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Rue Aké Étienne Gauzi à Abidjan en Côte d'Ivoire 2026",
+   "date": "2026-10-19",
+   "categories": [
+    "WikiNewComers 2026"
+   ]
+  },
+  {
+   "file": "File:Boulevard Mohamed VI( Anyama).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Boulevard_Mohamed_VI%28_Anyama%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Boulevard_Mohamed_VI(_Anyama).jpg",
+   "width": 960,
+   "height": 1280,
+   "artist": "Aimerique",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Boulevard Mohamed IV à Abidjan Côte d'Ivoire 2026",
+   "date": "2026-10-20",
+   "categories": [
+    "WikiNewComers 2026"
+   ]
+  },
+  {
+   "file": "File:Joueur ivoirien de trombone.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Joueur_ivoirien_de_trombone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Joueur_ivoirien_de_trombone.jpg",
+   "width": 800,
+   "height": 631,
+   "artist": "Papischou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-08-12 13:30:05",
+   "categories": [
+    "Abidjan in the 21st century",
+    "Anyama"
+   ]
+  },
+  {
+   "file": "File:Fanfare abidjanaise.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Fanfare_abidjanaise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Fanfare_abidjanaise.jpg",
+   "width": 800,
+   "height": 536,
+   "artist": "Papischou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-08-12 13:29:59",
+   "categories": [
+    "Abidjan in the 21st century",
+    "Anyama",
+    "Ivory Coast in the 21st century",
+    "Male musicians in Ivory Coast"
+   ]
+  }
+ ]
+}

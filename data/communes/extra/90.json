@@ -1,0 +1,883 @@
+{
+ "id": 90,
+ "name": "Korhogo",
+ "department": "Korhogo",
+ "region": "Poro",
+ "wikidata": "Q985627",
+ "facts": {
+  "elevation_m": 386.0,
+  "commonsCategory": "Korhogo"
+ },
+ "people": [
+  {
+   "qid": "Q518746",
+   "name": "Yssouf Koné",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1982-02-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Yssouf_Kon%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Yssouf_Kon%C3%A9",
+   "sitelinks": 18
+  },
+  {
+   "qid": "Q743817",
+   "name": "Bamba Bakary",
+   "description": "acteur, humoriste ivoirien",
+   "occupations": "acteur ou actrice",
+   "born": "1948-11-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bamba_Bakary",
+   "en": "https://en.wikipedia.org/wiki/Bamba_Bakary",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q19958427",
+   "name": "Amidou Mir",
+   "description": "cycliste français",
+   "occupations": "coureur ou coureuse cycliste",
+   "born": "1995-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Amidou_Mir",
+   "en": "https://en.wikipedia.org/wiki/Amidou_Mir",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q107266901",
+   "name": "Nasseneba Touré Diané",
+   "description": "femme politique ivoirienne",
+   "occupations": "personnalité politique",
+   "born": "1972-09-24",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Nasseneba_Tour%C3%A9_Dian%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Nasseneba_Tour%C3%A9_Dian%C3%A9",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q1343255",
+   "name": "Issa Malick Coulibaly",
+   "description": "médecin et homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1953-08-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Issa_Malick_Coulibaly",
+   "en": "",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q2154847",
+   "name": "Kinapeya Kone",
+   "description": "judoka ivoirien",
+   "occupations": "judoka",
+   "born": "1979-09-01",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Kinapeya_Kone",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q34224477",
+   "name": "Yoyaga Dit Coulibaly",
+   "description": "sprinteur ivoirien",
+   "occupations": "coureur de demi-fond",
+   "born": "1939-01-20",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Yoyaga_Coulibaly",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q115863619",
+   "name": "Luc Marius Ibriga",
+   "description": "homme d’État burkinabè",
+   "occupations": "juriste, professeur d'université",
+   "born": "1956-09-27",
+   "died": "2022-12-25",
+   "fr": "https://fr.wikipedia.org/wiki/Luc_Marius_Ibriga",
+   "en": "https://en.wikipedia.org/wiki/Luc_Marius_Ibriga",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q111356489",
+   "name": "Salimata Kamaté",
+   "description": "actrice ivoirienne",
+   "occupations": "acteur ou actrice, acteur ou actrice de théâtre",
+   "born": "1964-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Salimata_Kamat%C3%A9",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q19281914",
+   "name": "Pierre Djibril Coulibaly",
+   "description": "inventeur ivoirien",
+   "occupations": "personnalité du monde des affaires, informaticien ou informaticienne",
+   "born": "1957-06-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Pierre_Djibril_Coulibaly",
+   "en": "https://en.wikipedia.org/wiki/Pierre_Djibril_Coulibaly",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q2824041",
+   "name": "Adama Coulibaly",
+   "description": "économiste et homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1942-06-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Adama_Coulibaly_(ministre)",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3472182",
+   "name": "Sangafowa Coulibaly",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1964-12-10",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mamadou_Sangafowa_Coulibaly",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3491241",
+   "name": "Soro Solo",
+   "description": "journaliste et animateur de radio ivoirien",
+   "occupations": "animateur ou animatrice de radio, journaliste",
+   "born": "1950-09-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Soro_Solo",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q131555645",
+   "name": "Lass Pr",
+   "description": "homme politique ivoirien",
+   "occupations": "maire, personnalité politique",
+   "born": "1965-07-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Lass_Pr",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q2881045",
+   "name": "Balla Keita",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1938-07-28",
+   "died": "2002-08-01",
+   "fr": "https://fr.wikipedia.org/wiki/Balla_K%C3%A9ita",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q114787839",
+   "name": "Mamadou Gnénéma Coulibaly",
+   "description": "homme politique ivorien (1962 - 2026)",
+   "occupations": "personnalité politique, magistrat ou magistrate",
+   "born": "1962-08-10",
+   "died": "2026-10-22",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Gn%C3%A9n%C3%A9ma_Coulibaly_Mamadou",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q139504959",
+   "name": "Daouda Soukpafolo Koné",
+   "description": "homme d'affaires ivoirien",
+   "occupations": "personnalité du monde des affaires",
+   "born": "",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q131778385",
+   "name": "Q131778385",
+   "description": "",
+   "occupations": "auteur ou autrice",
+   "born": "1970-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q48965470",
+   "name": "stade Amadou Gon Coulibaly",
+   "description": "stade en Côte d'Ivoire",
+   "type": "stade",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Stade_Amadou-Gon-Coulibaly",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q3198378",
+   "name": "Koko",
+   "description": "commune de Korhogo, Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Koko_(Korhogo)",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3321908",
+   "name": "Mont Korhogo",
+   "description": "colline située dans le centre de la ville de Korhogo, Côte d’Ivoire",
+   "type": "colline",
+   "image": "Le Mont Korhogo 01.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Mont_Korhogo",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q16887597",
+   "name": "Musée Régional Peleforo Gbon Coulibaly",
+   "description": "musée en Côte d'Ivoire",
+   "type": "musée",
+   "image": "Musée Péléforo de Korhogo 01.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Mus%C3%A9e_R%C3%A9gional_Peleforo_Gbon_Coulibaly",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q21008109",
+   "name": "cathédrale Saint-Jean-Baptiste de Korhogo",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "cathédrale",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Saint-Jean-Baptiste_de_Korhogo",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q16511660",
+   "name": "université Péléforo-Gbon-Coulibaly",
+   "description": "",
+   "type": "institution universitaire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Universit%C3%A9_P%C3%A9l%C3%A9foro-Gbon-Coulibaly",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q116691218",
+   "name": "MC BRIGIDA POSTORINO",
+   "description": "établissement préscolaire à Korhogo",
+   "type": "école préélémentaire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q135470519",
+   "name": "Eglise CMA de Korhogo, temple Emmanuel",
+   "description": "L'église est localisée au Sud de la ville de Korhogo, au quartier Sodepra",
+   "type": "bâtiment",
+   "image": "Pancarte du temple de CMA Korhogo.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141566398",
+   "name": "Hôtel la Rose Blanche Korhogo",
+   "description": "Hôtel à Korhogo",
+   "type": "hôtel",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Korhogo",
+  "url": "https://en.wikipedia.org/wiki/Korhogo",
+  "text": "Korhogo (N'Ko: ߞߙߐߞߐ߫, Krokо̄) is a city in northern Ivory Coast. It is the seat of both Savanes District and Poro Region. It is also a commune and the seat of and a sub-prefecture of Korhogo Department. In the 2014 census, the city had a population of 243,048, making it the fourth-largest city in the country and the largest in northern Ivory Coast.\nKorhogo produces goods such as cotton, kapok fibre, rice, millet, peanuts, corn, yams, sheep, goats and diamonds. The settlement was on an important pre-colonial trade route to the Atlantic coast. It is said to have been founded by Nangui, a 14th-century Senufo patriarch and still is the capital of the Senufo people.\nSights in Korhogo include the Péléforo Gbon Coulibaly Regional Museum and the woodcarvers' quarter. Korhogo is also home to an airport, a large market, a cinema, and a mosque.\nKorhogo's average annual rainfall is 1,243 mm, with the rainiest months being May to October. Its average year-round temperature is 26.6 degrees Celsius, with the hottest months being February to April. Korhogo's airport (Korhogo Airport) has the International Air Transport Association code HGO and the International Civil Aviation Organization code DIKO. Its one runway is 2,100 metres (6,900 ft) long, and receives domestic flights only.\nThe southwest quarter of the city is dominated by Mont-Korhogo.\n\n\n== History ==\nKorhogo was founded in the early 18th century by Nanguin, a warrior of Seku Watara. His sister's descendant Zwakognon was chief in 1892, when the advancing army of Babemba Traore captured Sinématiali and forced him to give his son Gbon Coulibaly as a hostage in 1892. Two years later Zwakognon died in a plague, and Gbon returned from Sikasso to assume the chieftainship. By careful diplomacy he managed to keep the town from being sacked either by Samory Toure or the French.\n\n\n=== Civil War ===\nOn 19 September 2002, Korhogo and Bouaké were seized by disaffected former soldiers, calling themselves \"Patriotic Movement of Côte d'Ivoire\" (Mouvement Patriotique de Côte d'Ivoire – MPCI),\nrebelling against the rule of President Laurent Gbagbo. The coup was allegedly led by Robert Guéï, the former military dictator overthrown in a popular uprising in 2000. Despite the formal cessation of hostilities between the government and rebels in 2003, Korhogo remains unstable, with continued fighting between rival political factions. In June 2004, forces loyal to rebel leader Guillaume Soro claimed that his Paris-based rival Ibrahim Coulibaly had attempted to assassinate Soro, leading to gun battles which left 22 dead in Korhogo. In August 2004, the United Nations' Ivorian mission announced that three mass graves, containing at least 99 bodies, had been discovered in the town.\nOn 29 November 2011, the Associated Press reported that Gbagbo had been placed under house arrest in Korhogo, awaiting extradition to The Hague to face charges at the International Criminal Court.\nIn 2014, the population of the sub-prefecture of Korhogo was 286,071.\n\n\n== Villages ==\nThe 62 villages of the sub-prefecture of Korhogo and their population in 2014 are:\n\n\n== See also ==\nKorhogo cloth\n\n\n== References ==\nAllRefer.com"
+ },
+ "departmentArticle": {
+  "title": "Département de Korhogo",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Korhogo",
+  "text": "Le département de Korhogo est un département de Côte d'Ivoire. \n\n\n== Patrimoine culturel ==\nRiche et varié est le répertoire culturel de la région du Poro. \nLes populations sont restées le pied ancré dans la tradition, bien que la ville ait amorcé aujourd’hui un développement fulgurant et remarquable.\nL’école de formation traditionnelle à la vie par excellence du Sénoufo est le Poro.\nPluriel est le folklore à Korhogo.\nLes fêtes que sont : Boloye, Wambélé, danses des forgerons et du balafon, les populations y vivent au rythme initiatique et cyclique.\nLa lutte traditionnelle pratiquée au clair de lune par les jeunes garçons est appelée Gbinhou.\nLes jeunes filles, elles, pratiquent le Katohô.\nCes deux pratiques visent à exister le rapprochement entre les fils et filles de la région dans une dynamique sociologique et solidaire.\n\n\n== Royaume de Kong ==\nSékou Ouattara est né au début des années 1670 à Kong et a vécu à Ténéguera. Il reste rattaché à Daudabila pour son éducation et Karamogo Dibiqui pour l’initiation aux travaux champêtres, au tissage et sa formation militaire fut favorisée en le confiant Yirikuman.\nAprès un temps court passé dans l’armée régulière, il tente un coup d’État contre le pouvoir du Monarque Lassiri Gbambélé et échoue.\nExilé, il se convertit en commerçant et devient riche. De retour d'exil, il prend le pouvoir. Généreux, il finançait le voyage de plusieurs pèlerins pour la Mecque. Il a eu une douzaine d'enfants. On l'appelle par son peuple sous le titre de Génégéntigui ou Massa.\nIl est le fondateur de l'état moderne où plusieurs souverains se sont succédé (Louis Tauxier 2003. pp.49-52).\n\n\n== Croyances religieuses ==\nChez les Sénoufo, les morts ou « Koubélé » occupent une place importante.\nLes « morts ne sont pas morts », ils continuent d’exister avec nous sous des formes et de forces surnaturelles.  \nIls sont embarqués sur le chemin du voyage.\nDe façon imperceptible, ils sont en contact avec les vivants.\nIls ne sont pas coupés de notre univers quoiqu’invisibles.\nPar le truchement des visions, des songes et à travers la voix des devins, les morts sont de manière permanente, communiquent avec nous.\nIls agissent dans notre quotidien.\nLa dimension de leur puissance spirituelle se ressent selon leur humeur, leur joie et leur colère.\nLes morts et les vivants constituent la famille, pour le Sénoufo.\nL’ensemble des morts, pour le Sénoufo, c’est là que réside, son origine, ses fondements, sa force et son âme.\nDans leurs préoccupations, les vivant restent convaincus que les morts les observent.\nC’est la raison, le Sénoufo, s’il y a un décès, les volontés du disparu sont respectées par les vivants.\nEn consultant régulièrement les devins, les volontés des morts sont connues.\nLa réaction des ancêtres ne se fait pas attendre s’il y a violation de ses prescriptions.\nSous diverses formes, on peut constater la colère des ancêtres : intempéries, sécheresse, inondations, mort de bétail, maladie, décès…\nL’inhumation puis les funérailles sont les deux aspects que revêtent les funérailles en pays Sénoufo.\n\n\n== Funérailles en pays Sénoufo ==\nL’inhumation\nLe SIZANFOLO est le chef du bois sacré. C’est lui que le chef de famille en deuil informe immédiatement.\nÀ son tour, il fait taper un tambour spécial dans l’enceinte sacrée pour annoncer le malheur.\nDès l’audition de l’appel tambouriné, les initiés abandonnent toutes leurs occupations et accourent dans les SINZANG (bois sacré).\nDans tous les villages, le chef de famille endeuillé dépêche des émissaires pour porter la mauvaise nouvelle avec des précisions sur la date de l’inhumation aux amis et connaissances.\nLes TCHOLOBELE (membre de TCHOLOGO ou PORO) de certains villages se mettent en route aussitôt que les instructions sont données par leur supérieur.\nCeci en fonction des relations avec le défunt, ils viennent pour participer à l’inhumation.\nIl faut dire, 40 à 60 TCHOLOBELE voire plus peut être le nombre de participants aux cérémonies liturgiques de l’inhumation.\nCela peut être aussi lié à l’importance sociale du défunt et l’étendue de ses relations.\nDeux à trois jours après le décès, l’inhumation peut intervenir.\nLes THOLOBELE jouent de leurs instruments nuit et jour durant tout le temps des funérailles, sur la place publique du village et dans sa concession du défunt.\nC’est par la présentation publique des dons apportés par les parents et amis que commencent les cérémonies d’inhumation.\nAvant de citer les noms des donateurs, on déplie pendant des heures, dans toutes leur longueur, les dons constitués surtout de pagnes.\nLes pagnes provenant de la garde-robe du patrimoine du défunt même sont présentés toujours publiquement, pour clore cette première cérémonie.\nLes TCHOLOBELE ramassent les pagnes entassés.\nIls les transportent sur la place où le corps du défunt est enveloppé et exposé.\nLes non-initiés, dès ce instant précis, se retirent.\nÀ l’aide de leurs divers instruments de la musique, les TCHOLOBELE exécutent sous l’œil vigilant des anciens initiés et en compagnie de leurs camarades masqués, des rites bien précis et en conformités avec l’âge et le sexe du défunt.\nLes masques se retirent dans le SINZAN une fois cette cérémonie capitale achevée.\nAprès ces instants, la musique profane réoccupe les lieux.\nLes femmes et les non-initiés réapparaissent de leur cachette.\nTrois pièces de bois constituent le brancard servant à transporter le corps.\nDeux TCHOLOBELE le portent et penchent simultanément à droite puis à gauche trois fois la charge.\nSignification de ces gestes, le défunt demande aux vivants l’autorisation de les quitter pour l’au-delà.\nÀ ce moment, toute l’assistance prend la direction du cimetière et l’accompagne.\nLe chef de famille organise en honneur du défunt, des funérailles appelées KOUFFOR, pour lui manifester son attachement quand il s’en juge capable matériellement.\n\n\n== Le Kouffor ==\nAprès l’inhumation du défunt, les cérémonies appelées ‘‘ le Kouffor’’ peuvent avoir lieu une ou plusieurs années après.\nAprès les récoltes, en "
+ },
+ "frFull": "Korhogo est la plus grande ville du Nord de la Côte d'Ivoire. Avec une population de 440 926 habitants, elle est également l'une des communes les plus peuplées de la Côte d'Ivoire.\nSurnommée la « cité du Poro » et située à 635 km d'Abidjan, elle est la capitale du district des Savanes et le chef-lieu de la région du Poro. La ville est un point de passage stratégique vers le Mali et le Burkina Faso. Korhogo est la capitale du peuple Sénoufo. Korhogo signifie en Sénoufo « héritage ».\n\n\n== Localisation ==\nKorhogo est l'un des quatre départements de la région du Poro. Les trois autres départements sont les suivants : Sinématiali, M'Bengué et Dikodougou. Korhogo se situe à 635 km d’Abidjan qui est la capitale économique et plus grande ville du pays et à 330 km de Yamoussoukro, la capitale politique.\n\n\n== Géographie ==\nKorhogo est à 635 kilomètres d'Abidjan, la capitale économique et à 331 kilomètres de Yamoussoukro, la capitale politique. Le paysage végétal correspond au paysage de savane qui se rattache au domaine soudanais. Ce domaine est caractérisé par la prédominance de la savane avec une juxtaposition de forêt claire. La ville de Korhogo fait partie de la région des Savanes, frontalière du Mali et du Burkina Faso. Korhogo se situe à 635 km d’Abidjan, la capitale économique et plus grande ville du pays et à 331 km de Yamoussoukro, la capitale politique.\n\n\n=== Toponymie ===\nÉtymologiquement, Korhogo dérive de l'expression « kor-go » qui veut dire « héritage » en langue sénoufo.\n\n\n=== Relief ===\n\nSur un relief plat parsemé d'inselbergs, une « montagne » (terme utilisé par la population locale), le « mont Korhogo », domine la ville. Elle est d'origine volcanique et constitue le résultat géologique de la dorsale guinéenne, ligne de montagnes qui culmine au mont Nimba à 1 752 m.\n\n\n=== Climat ===\nLe climat est de type Aw selon la classification de Köppen : il est très chaud et très sec (du type du climat soudanais), avec, en décembre et janvier, l'harmattan, un vent puissant venu du Sahara, qui fait baisser considérablement la température. La grande saison sèche (octobre - mai) précède la saison des pluies marquée par deux pics pluviométriques, l'un en juin et l'autre en septembre.\n\n\n=== Flore ===\nLa végétation du département, comme celle de toute la région, est celle de la savane arborée ou Savane ouest soudanienne, selon la classification des écorégions définie par le World Wide Fund for Nature. Elle se caractérise par des arbres et arbustes, d'une hauteur comprise entre 8 et 12 m, disséminés avec une densité de couvert de l'ordre de 25 à 35 %.\nLes flamboyants et les hibiscus sont nombreux et la savane abrite des fromagers dont le bois grisé et léger est facile à travailler, des baobabs séculaires ainsi que des anacardiers, des nérés et des karités. Ces derniers sont désignés sous le nom d'arbres miracles dont le fruit peut se manger tel quel ou se préparer en « beurre » qui remplace l'huile et toutes les matières grasses dans les régions de savane et qui a aussi acquis depuis quelques années une grande réputation comme produit cosmétique.\nOn y retrouve aussi les habituels arbres à fleurs tropicaux tels que les frangipaniers, les bougainvilliers, les acacias ou les ananas roses ainsi que de multiples variétés d'orchidées, spécialité du pays.\n\n\n=== Faune ===\nDans la région vivent les calaos, animaux fétiches pour le peuple sénoufo. On y croise aussi de nombreux babouins, des guenons, des phacochères, des potamochères, des perdrix et des francolins ainsi que des antilopes, essentiellement des cobes de Buffon et des guib harnachés. On y trouve également beaucoup d'aulacodes dont la chair est très appréciée et les margouillats pullulent.\n\n\n== Histoire ==\n\n\n=== Histoire pré-coloniale ===\nJusqu'au XVe siècle, on ne connait pas de témoignage écrit sur le peuplement de la Côte d'Ivoire, contrairement aux royaumes situés plus au nord qui ont été décrits par les almoravides musulmans. Les spécialistes estiment toutefois que les Sénoufos, partis du nord-est de la Côte d'Ivoire depuis la ville de Kong à la recherche de bonnes terres, arrivèrent au premier millénaire dans la région où ils résident actuellement au XIVe siècle. Leur chef serait Nanguin Soro, un chef de tribu. Korhogo, protégée des incursions guerrières par le Bandama Blanc devint alors la capitale et le siège de la plus importante chefferie sénoufo.\n\n\n=== XIIe siècle ===\nLa venue par vagues, à partir du XIIe siècle, d’un groupe de chasseurs Dyeli (Jeri, Tchely) - « proto-mandé » alors non islamisés (Person,1966) originaires du Haut-Niger et dont les grandes familles Koné, Konaté, Kondé, Doumbia, Kuruma sont encore représentées, notamment au quartier Dielissokaha de Korhogo ; l’autre affirmant l’antériorité du peuplement Sénoufo, que celui-ci tienne à une migration.\nLa langue des Jéri (ou Diéli, Tyéli) est, jusqu'à présent, totalement inconnue du monde de la linguistique africaine.\n\n\n=== XIXe siècle ===\n\nÀ la fin du XIXe siècle, la région est conquise par les troupes de l'Almamy Samory Touré, fondateur de l'empire du Wassoulou, à qui Péléforo Gbon Soro, dit Gbon Coulibaly, a prêté allégeance. Mais Péléforo Gbon Soro choisit de se rallier aux Français. En contrepartie, ces derniers érigent Korhogo en chef-lieu de cercle (et deviendra après l'indépendance celui du département du nord en 1961, puis du département de Korhogo en 1969).\nLa Côte d'Ivoire n'a été réellement colonisée que tardivement comparée autres États de l'Afrique de l'Ouest. Jusqu'aux expéditions de Louis-Gustave Binger, Marchand (1887-1899), la zone forestière du centre était inconnue et le nord ne sera occupé qu'après la défaite de Samory Touré face à Gouraud, en 1898.\n\n\n=== XXe siècle ===\nBien que ses frontières aient été établies en 1904 à la suite de la fixation des règles sur les modalités du partage de l'Afrique entre les grandes puissances européennes qui a eu lieu au congrès de Berlin, la « pacification » n'est achevée qu'en 1915.\nDe 1932 à 1947, la Haute-Volta, aujourd'hui Burkina Faso, a été démembrée, son territoire étant partagé entre le Mali, le Niger et la Côte d'Ivoire. Cela conduira alors la France à distinguer administrativement la « Basse Côte d’Ivoire » au sud et la « Haute Côte d’Ivoire » au nord, cette dernière entité incluant le territoire de l'actuel département de Boundiali.\nTout au long du siècle, les habitants du département de Korhogo, comme tous ceux de l'AOF et de l'AEF, ont été soumis au travail forcé jusqu'à sa suppression en 1946 grâce à la « loi Houphouët-Boigny » qui satisfaisait les revendications du Syndicat Agricole Africain : était astreinte à 12 jours de travail annuel, toute personne de sexe masculin, de plus de 15 ans et de moins de 65 ans, et n'occupant pas de poste administratif ou militaire. De surcroit, la capitation, établie en 1901, qui devait théoriquement être perçue en argent, était souvent remplacée dans les faits par des journées de travail supplémentaire. C'est d'ailleurs, pour l'essentiel, dans le cadre de ce travail forcé que s'est développée l'immigration mossi, issue de la Haute-Volta, actuellement Burkina Faso.\nBeaucoup de jeunes seront également soustraits de leur village et enrôlés de force dans les régiments de tirailleurs sénégalais pour participer aux conflits sur les territoires européen, indochinois et algérien. De retour au pays, les survivants, minoritaires, sont devenus, des anciens combattants dont la pension, bien que faible et longtemps « gelée », et qui a très récemment été revalorisée à la suite du succès en France du film Indigènes, a fait vivre des familles entières dans les villages du département, phénomène qui, « par la force des choses », est en train de s'estomper. Il est vrai que beaucoup d'habitants du département vivent avec 15 000 francs CFA mensuels, soit environ 25 euros (moins de 1 euro par jour), parfois même avec moins.\n\n\n=== Crise politico-militaire en Côte d'Ivoire (2002-2011) ===\n\nDans le contexte de la crise politico-militaire en Côte d'Ivoire, la ville de Korhogo est prise le 19 septembre 2002 par les troupes du MPCI cherchant à renverser le président de la république élu en 2000, Laurent Gbagbo. Korhogo va devenir l'une des principales base arrière des Forces nouvelles.\nMalgré les appels au cessez-le-feu de 2003, la situation à Korhogo reste instable car son contrôle est disputé par deux factions rivales, celle de Guillaume Soro et celle de Ibrahim Coulibaly dit « IB ». Ainsi, en juin 2004, les forces loyales au chef rebelle Guillaume Soro accusent celles de IB de préparer l'assassinat du secrétaire général du MPCI. Ces accusations déclenchent des hostilités qui font 22 morts.\nEn août 2004, les militaires de l'ONU en Côte d’Ivoire découvrent trois charniers d'au moins 99 cadavres dans la ville.\nLe commandant de zone était Fofié Kouakou Martin et le délégué des FN de Korhogo Soro Kanigui Mamadou.\nQuelques jours après son arrestation survenue le 11 avril 2011 à Abidjan par les forces d'Alassane Ouattara, Laurent Gbagbo est assigné à résidence à Korhogo (son épouse Simone étant détenue dans une autre ville) dans la résidence présidentielle située sur les hauteurs de la ville.\n\n\n== Administration ==\n\nAvant l'indépendance du pays en 1960, tout le nord de la Côte d'Ivoire était placé sous l'autorité d'un « administrateur des colonies », le « commandant du cercle de Korhogo » qui administrait tout le territoire actuellement couvert par les départements de Korhogo, Ferkessédougou, Boundiali et Tingréla. Placé sous l'autorité du gouverneur, ce fonctionnaire administrait une région du pays appelée « cercle ». Le gouverneur était placé sous l'autorité du gouverneur général, lui-même dépendant du ministre des Colonies. L'actuel département de Korhogo était alors une « subdivision » du cercle de Korhogo après avoir été une subdivision du cercle de Sikasso, situé dans l'actuel Mali, jusqu'en 1902, les deux autres subdivisions étant celles de Boundiali et de Ferkessédougou.\nUne loi de 1978 institua 27 communes de plein exercice sur le territoire du pays.\nLe chef traditionnel du canton est Issa Coulibaly, vice-président de la Chambre des rois et chefs traditionnels de Côte d'Ivoire.\nLe département comporte plusieurs communes : Dikodougou, Guiembé, Karakoro, Komborodougou, Korhogo, M'Bengué, Napié, Niofoin, Sinématiali, Sirasso, Tioroniaradougou.\nIl comporte sept sous-préfectures : M’bengué, Niofoin, Sinématiali, Tioroniaradougou, Napié, Komboro et il comprend 846 localités rurales.\nAprès les évènements de 2002, la ville, comme toutes les localités du nord du pays, a été placée sous l'administration du MPCI, puis des Forces nouvelles de Côte d'Ivoire et se trouvait de fait sous l'autorité unique d'un « commandant de zone » (« com-zone »), Fofié Kouakou Martin, désigné en 2005 par le secrétaire général des Forces nouvelles de Côte d'Ivoire, Guillaume Soro, comme pour chacun des dix secteurs de la zone nord ivoirienne, Korhogo étant désignée depuis 2006 comme Zone no 10. Cette autorité existe toujours en 2008 et cohabite avec les fonctionnaires de l'état, préfet et sous-préfet, revenus dans la région.\n\n\n== Représentation politique ==\n\nLe mandat de l’Assemblée nationale élue en 2001 s'achevait le 16 décembre 2005. Mais, en raison de la crise politico-militaire de 2002, les élections législatives n'ont pas eu lieu et l’Assemblée nationale en place est demeurée en fonction et a conservé ses pouvoirs.\n\n\n== Société ==\n\n\n=== Démographie ===\n\nLa ville compte plus de 200 000 habitants en 2010. La population de Korhogo est constituée principalement de sénoufos et de malinkés .\n\n\n=== Population ===\nLes populations autochtones de Korhogo sont les Djelis au Sud-Ouest, certains au nord de Korhogo. 1500 (1990 R. Kastenholz). Population ethnique : 20.000 (1990 R. Kastenholz). Statut : 7 (déplacement). Noms alternatifs: Celle, Jeli Kuo dialectes: liés à Ligbi [lig] du Ghana et Tongon, un argot de forgeron disparu du Djimini Sénoufo. Classification : Niger-Congo, Mande, Ouest, Centre-Sud-Ouest, le Centre, Manding-Jogo, Jogo-Jeri la venue par vagues, à partir du XIIe siècle, d’un groupe de chasseurs Dyeli - « proto-mandé » alors non islamisés (Person, 1966) originaires du Haut-Niger et dont les grandes familles Koné, Konaté, Kondé, Doumbia, Kuruma sont encore représentées, notamment au quartier Dielissokaha de Korhogo ; l’autre affirmant l’antériorité du peuplement Sénoufo, que celui-ci tienne à une migration depuis. La langue des Jéri (ou Diéli, Tyéli) est, jusqu'à présent, totalement inconnue du monde de la linguistique africain. Les Jéri ou Jéli, Jélu ('cordonnier') ethnique de la Préfecture de Korhogo en Côte-d'lvoire Ou Tchelis.\n\n\n=== Langues ===\n\nDepuis l'indépendance, la langue officielle dans toute la Côte d'Ivoire est le français. La langue véhiculaire, parlée et comprise par la majeure partie de la population, est le dioula mais la langue vernaculaire de la région est le sénoufo.\nLe département de Korhogo accueillant de nombreux Ivoiriens issus de toutes les régions du pays, toutes les langues vernaculaires du pays, environ une soixantaine, y sont pratiquées. Avec la présence dans la région de nombreux Burkinabés venus travailler notamment dans les plantations de coton, on y parle aussi le moré, langue des Mossis.\n\n\n=== Éducation ===\nEn 1911, il y avait, en Côte d'Ivoire, un groupe scolaire central à Bingerville, 16 écoles régionales et 26 écoles de village dont deux seulement pour tout le nord du pays, à Odienné et à Korhogo.\nEn 2008, on dénombre dans tout le département 265 écoles primaires, 15 établissements secondaires et un établissement d'enseignement supérieur qui est une antenne délocalisée de l'université de Bouaké. Depuis 2012, l'ex-URES de Korhogo a fait place à l'université Péléforo-Gbon-Coulibaly à la suite de sa mutation en université le décret n° 2012-985 du 10 octobre 2012.\nLe 24 juillet 2020, la deuxième école de police de Côte d’Ivoire a ouvert à Korhogo, baptisée « École de police Amadou Gon Coulibaly » en mémoire de ce dernier.\n\nLe département de Korhogo compte aussi une Institution de formation et d'éducation féminine située au chef-lieu, l'un des 90 centres de cette nature existant dans le pays. Cette institution a pour objet de permettre aux femmes analphabètes, aux jeunes filles non scolarisées ou déscolarisées, aux femmes agricultrices de trouver une opportunité pour le développement d'aptitudes nouvelles permettant leur insertion ou leur autonomisation.\n\n\n== Enseignement supérieur ==\nL'enseignement supérieur comprend un établissement public et une dizaine de grandes écoles privées. L'université publique est l'université Péléforo-Gbon-Coulibaly fondée en 2012.\n\n\n== Lieux de culte ==\n\nParmi les lieux de culte, il y a principalement des églises et des temples chrétiens : archidiocèse de Korhogo (Église catholique), Église méthodiste unie Côte d'Ivoire (Conseil méthodiste mondial), Union des Églises baptistes missionnaires en Côte d'Ivoire (Alliance baptiste mondiale), Assemblées de Dieu. Il y a aussi des mosquées musulmanes.\n\n\n=== Santé ===\nLe département compte un centre hospitalier régional de 372 lits, un hôpital, 65 centres de santé, un centre de transfusion sanguine, un centre antituberculeux, des dispensaires et neuf pharmacies.Le manque de personnel qualifié se fait sentir, comme dans toute la région des Savanes puisque pour les quatre départements qui la constituent, ceux de Boundiali, Korhogo, Tingréla et Ferkessédougou, 45 médecins exerçaient en 2001 et seulement 23 en 2005 pour une population totale de 1 215 000 habitants. Le nombre des infirmiers a également baissé de 254 à 67 sur cette même période. Korhogo est aussi connu, au plan sanitaire, grâce à M. OUATTARA Djakaridja, tradipraticien ayant créé la célèbre formule aphrodisiaque ATTOTE dont la renommée est devenue internationale.\n\n\n== Économie ==\n\n\n=== Transports ===\n\nL'aéroport de Korhogo (code AITA : HGO, code OIAC DIKO) dispose d'une piste bitumée de 2 100 m et reçoit des vols intérieurs de la compagnie Air Côte d'Ivoire. Il met Abidjan à 2h30 de vol. Des autocars de différentes compagnies assurent le voyage régulier aller-retour de Korhogo vers les autres villes ivoiriennes et vers les villes du Burkina Faso. Les villes voisines sont aussi reliées à Korhogo à l'aide de taxis brousse. Les engins à deux roues occupent une place importante dans le transport interurbain de Korhogo\n\n\n=== Secteur primaire ===\n\n\n==== Agriculture ====\nLes habitants de la région sont soit agriculteurs soit éleveurs s'ils ne sont ni commerçants ni artisans ni fonctionnaires. Les aubergines, la salade, le piment, les tomates et les oignons sont les principales cultures maraîchères et alimentent pour commencer le marché local, qui en est gros consommateur. Ce secteur des cultures maraîchères fait essentiellement travailler des femmes. Le département est également un gros producteur de mangue et d'anacarde.\n\n\n==== Mines ====\nLe sous-sol de la région est riche de fer, d'or et de diamant et l'or.\n\n\n==== Carrières ====\nEn 2017, la production de granit concassés s’élevait à environ 3 700 000 tonnes. Une de ces carrières industrielles est celle de Gnambélégué, qui couvre une superficie de 60 hectares et produit 3 000 tonnes par mois. La moitié de la production est vendue sur le marché local, 30 % sur le marché intérieur et les 20 % dans la sous-région. A la frontière de la ville, une carrière de granit est également exploitée de façon artisanale dans des conditions difficiles par une trentaine de femmes.\n\n\n=== Secteur secondaire ===\nÀ la suite du désengagement de l'État ivoirien des activités productrices de coton et la privatisation de la Compagnie ivoirienne de développement du textile (CIDT), il a été créé le 23 août 1998 par le consortium IPS (WA) et la Société Paul Reinhart Ag, la société Ivoire Coton qui est propriétaire à Korhogo de deux usines d'égrenage de coton. Le coton constitue la principale richesse de la région, au point d'y être appelé l’« or blanc ».\nDe façon artisanale, de nombreux tisserands transforment le coton en pièces de tissu et les couturiers fabriquent ensuite des boubous, des pagnes et des vêtements de toute nature sur mesure à la demande des clients et clientes, la couture étant ici une activité pratiquée par la gent masculine. Dans le département, les artisans fabriquent aussi des « chaises sénoufo » et des « portes sénoufo » joliment décorées et stylisées.\n\n\n=== Secteur tertiaire ===\nLa position de carrefour de la ville de Korhogo correspond à son activité commerciale matérialisée par un marché important dont l'activité est permanente. Korhogo dispose ainsi d'un marché central \"tchédal\".\n\n\n=== Tourisme ===\nLa ville de Korhogo est la principale province du nord de la Côte d’Ivoire. Capitale du pays Sénoufo, elle est le lieu de nombreuses manifestations traditionnelles du Poro. Korhogo est l’endroit idéal pour découvrir l’artisanat. La ville possède des sites culturels importants tels que le Centre Culturel Womiengnon et le musée Péléféro Gon Coulibaly. Vous serez impressionnés par le mont Korhogo et les anciennes mosquées. Vous pourrez également apprécier les villages de tisserands comme Katia et Waraniéné, ainsi que ceux des forgerons comme Koni et Kasombarga. Emportez un souvenir de Fakaha, avec ses étoffes ornées de motifs sénoufos, connues pour avoir inspiré Pablo Picasso dans les années 1930 lors de son séjour discret dans la région.\n\n\n== Culture ==\n\nLa ville de Korhogo dispose d'une salle de cinéma fermée, à la différence de beaucoup de villes africaines dotées de cinémas en plein air. L'essentiel de sa programmation propose des films de karaté, des films égyptiens ou des films indiens venus de Bollywood. Comme dans la plupart des pays du tiers-monde, le cinéma indien est très apprécié en Afrique de l'Ouest. En 2003, le Festiko, festival international du film documentaire industriel et publicitaire, s'est tenu à Korhogo.\n\nLa ville dispose du centre culturel Womiengnon qui a fait l'objet d'importants travaux de rénovation. La ville compte un musée, le musée Régional Peleforo Gbon Coulibaly, qui a rouvert en janvier 2022 après dix ans de fermeture. Dans les années 1980 se déroulait à Korhogo un festival culturel, le Katana Festival, dont la première édition a eu lieu en janvier 1983 avec, parmi les invités étrangers, le Ballet national de Guinée. Parmi les personnalités invitées à ce festival figuraient Balla Keita, natif de la ville et alors ministre de l'éducation nationale, et Louis Le Pensec, alors ministre français de la mer.\nUn quartier entier de la ville, le quartier Koko, regroupe les nombreux sculpteurs de la ville qui fabriquent des objets en teck ou en bois de fromager, notamment des reproductions des objets traditionnels sénoufo.\n\n\n== Sports ==\nLes compétitions sportives se déroulent exclusivement au chef-lieu du département, les autres localités ne disposant d'aucune infrastructure dédiée : la ville de Korhogo dispose d'un club de football, le Club Omnisports de Korhogo, évoluant en MTN Ligue 2 et disputant ses matchs sur le terrain du stade municipal de Korhogo. Comme dans la plupart des villes du pays, de façon informelle, des tournois de football à 7 joueurs, très populaires en Côte d'Ivoire et dénommés Maracanas, sont organisés.\nLe handball est également pratiqué, particulièrement par les filles, élèves des lycées de la ville.\nEn 2008, Korhogo a constitué la ville d'arrivée du Tour de l'or blanc, de retour dans le nord du pays après plusieurs années d'absence en raison de la crise de 2002, et remporté par Issiaka Fofana, l'étape Korhogo-Ferkessédougou-Korhogo étant remportée par le burkinabé Abdul Wahab Sawadogo.\nEn 2023, Korhogo sera une des cinq villes de Côte d'Ivoire accueillant la Coupe d'Afrique des nations. Le stade de Korhogo, dans le nord de la Côte d’Ivoire, est en cours de construction sur une superficie de 20,17 hectares. Il aura une capacité d’accueil de 20 000 places assises. Toutes les tribunes seront couvertes. Son aire de jeu sera en gazon naturel. Ce stade est baptisé stade Amadou Gon Coulibaly, premier ministre ivoirien décédé en juillet 2020.\n\n\n== Région ==\n\n\n=== Traditions ===\n\nLes danses traditionnelles, exécutées à chaque cérémonie de la région, sont le N'Goron, danse sacrée, et le Boloye, également appelé « danse des hommes panthères » car l'habit du danseur imite fidèlement le pelage de ces félins, et qui est exécuté pour clore les rites initiatiques, particulièrement le Poro.\n\n\n=== Villages alentour ===\nKatia : village de tisserands.\nWaraniéné est le village de tisserands le plus proche de la ville.\nKasombarga : village de forgerons qui comporte une mosquée du XVIIe siècle.\nNatio : Natio ou Natyo Kobadara est un ancien village devenu un quartier de Korhogo. Le quartier est connu pour la fabrication du beurre de karité utilisé pour ses propriétés tant culinaires que cosmétiques.\nKoni : village de forgerons, avec les hauts-fourneaux traditionnels pour le travail du fer, très abondant dans la région.\nFakaha : ce village est célèbre pour ses toiles peintes faites de motifs sénoufos sur une étoffe de coton. Elles sont réputées avoir été une source d'inspiration de Pablo Picasso dans les années 1930, lors de son discret séjour dans la région.\nÀ 100 km au sud, Tortya est une ancienne mine de diamants abandonnée par les grandes compagnies il y a une trentaine d'années mais qui fait toujours l'objet d'une exploitation artisanale.\n\n\n== Personnalités liées à la région ==\nAïcha Koné, chanteuse, originaire de Gbon ;\nLanciné Gon Coulibaly, ancien député-maire de Korhogo et ancien ministre du tourisme ;\nBalla Keita, Ministre de l’Enseignement supérieur et de la recherche scientifique, ministre de l’Enseignement primaire, de l’Enseignement secondaire dans divers gouvernements de Félix Houphouët-Boigny.\nAmadou Gon Coulibaly, élu maire en 2001 ; le 11 janvier 2017 il est nommé Premier ministre en remplacement de Daniel Kablan Duncan.\nKassoum Coulibaly, député de Korhogo, président des transporteurs de Côte d’Ivoire ;\nSangafowa Coulibaly, homme politique né à Korhogo.\nIssa Malick Coulibaly, homme politique.\nGnenema Mamadou Coulibaly, homme politique, ancien ministre de la justice.\nGénéral Abdoulaye Coulibaly, ancien pilote, président du conseil d'administration d'Air Côte d'Ivoire.\nPierre Djibril Coulibaly, inventeur, homme politique ivoirien.\nSouleymane Coulibaly alias Soro Solo, animateur à la Radiodiffusion-Télévision ivoirienne, puis à France Inter.\nLaurent Dona Fologo, homme politique, ancien président du Conseil économique et social de Côte d'Ivoire.\nTiémoko Yadé Coulibaly, économiste, ancien haut fonctionnaire à la Bceao.\nN´Golo Coulibaly, économiste, homme politique, grand médiateur de la république de Côte d'Ivoire.\nGénéral Issa Coulibaly, directeur général des douanes ivoiriennes.\nTuo Fozié, militaire, adjudant dans les Forces armées nationales de Côte d'Ivoire, ancien ministre de la jeunesse et du service civique, au titre du MPCI.\nAdama Coulibaly, ancien maire de Korhogo et ancien ministre de l´équipement, du transport et du tourisme.\nLuc Marius Ibriga, homme d’État burkinabè.\nAlphonse Soro, homme politique ivoirien.\n\n\n== Distinction ==\n2015 : Prix d'excellence de la commune la plus propre.\n\n\n== Bibliographie ==\n Sources principales de l'article\n\n\n=== Romans et récits ===\nPatrick Grainville, Les Flamboyants, 1976\nPierre Frégeac, Carnaval sous les manguiers, Boulogne-Billancourt, Éditions Hagège, 1998, 234 p. (ISBN 2-912160-09-X) \nPhilippe de Baleine, Le petit train de la brousse, Paris, Filipacchi, 1985\nPhilippe de Baleine, Nouveau Voyage sur le petit train de la brousse, Paris, Filipacchi, 1992\n\n\n=== Korhogo ===\nAlain-Gérard Beaudou, Étude pédologique de la Région de Boundiali-Korhogo : Méthodologie et typologie détaillée, morphologie et caractères analytiques, Éditions de  l'ORSTOM\nSocio-Économie des villes africaines : Bobo et Korhogo dans les défis de la décentralisation, Paris, Karthala, 2002, 556 p. (ISBN 2-7099-1474-3)\nYers Keller, Carnets de route de Bassam à Korhogo, ASA\nLanciné Gon Coulibaly, Cote d'Ivoire : Au cœur du bois sacré, Paris/Budapest/Torino, L'Harmattan, 2005 (ISBN 2-7475-7814-3) \nCollectif, Etudes socio-économiques : Région de Bamako 1967 ; Région de Korhogo 1967; Région du sud-est 1968, Abidjan, Ministère du Plan\nTidiane Dem, Samory dans le pays sénoufo, Archives administratives de Korhogo\nPierre Kipré, Villes de Côte d'Ivoire 1893-1940 (2 tomes), Nouvelles Éd. Africaines, 1985\n\n\n=== Agriculture ===\nPh. Bernardet, Élevage et agriculture dans les savanes du Nord, in Politique africaine, n° 24 Côte-d'Ivoire, la société au quotidien, p. 29-40, 1986\nPhilippe Bernardet, Association agriculture-élevage en Afrique : les Peuls semi-transhumants de Côte d'Ivoire, Éditions L'HARMATTAN, 1984 (ISBN 2-915352-30-5)\nThomas Basset, Le coton des paysans. Une révolution agricole en Côte d'Ivoire (1880-1999), Paris, 2002 \nL' élevage peul dans le nord de la Cote d'Ivoire, Abidjan, Université d'Abidjan, 1975\n\n\n=== Langues ===\nMaurice Delafosse, Dictionnaire français-peul, Paris, Société française d'ethnographie, 1923\nMaurice Delafosse, Vocabulaires comparatifs de plus de 60 langues ou dialectes parlés à la Côte d'Ivoire et dans les régions limitrophes, Paris, E. Leroux, 1904, 284 p. (BNF 30312625), p. 284\nMaurice Delafosse, Essai de manuel pratique de la langue mandé ou mandingue. Étude grammaticale du dialecte dyoula. Vocabulaire français-dyoula. Histoire de Samori en mandé. Étude comparée des principaux dialectes mandé, Paris, Publications de l'INALCO, 1904, p. 304\n\n\n== Notes et références ==\n\n\n=== Notes ===\n\n\n=== Références ===\n\n\n== Liens externes ==\n\nSite du Conseil Général de Korhogo.\n[vidéo]Visite de Laurent Gbagbo à Korhogo.\n« Gestion coutumière dans la région de KORHOGO », sur korhogo.free.fr (consulté le 17 août 2026)\nArticle de Jeune Afrique.\n\n Portail de la Côte d’Ivoire   Portail de la géographie",
+ "images": [
+  {
+   "file": "File:Rocher sacré Korhogo 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Rocher_sacr%C3%A9_Korhogo_05.jpg/1280px-Rocher_sacr%C3%A9_Korhogo_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rocher_sacr%C3%A9_Korhogo_05.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Charles BCB",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Des rochers qui poussent dans le sol dans la ville de Korhogo au nord de la Côte d'Ivoire. ces rochers sont sur le site des rochers sacrés, aux alentours du rocher principal dédié aux sacrifices d'animaux pour exaucer un vœu. Faisant de ce site, un lieu touristique, au delà de son identité traditionnelle et sacrée",
+   "date": "2023-05-25 13:05:13",
+   "categories": [
+    "Nature of Korhogo",
+    "Wiki Loves Earth 2023 de Wiki Kouman"
+   ]
+  },
+  {
+   "file": "File:Rocher sacré Korhogo 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Rocher_sacr%C3%A9_Korhogo_02.jpg/1280px-Rocher_sacr%C3%A9_Korhogo_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rocher_sacr%C3%A9_Korhogo_02.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Charles BCB",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Des rochers qui poussent dans le sol dans la ville de Korhogo au nord de la Côte d'Ivoire. ces rochers sont sur le site des rochers sacrés, aux alentours du rocher principal dédié aux sacrifices d'animaux pour exaucer un vœu",
+   "date": "2023-07-12",
+   "categories": [
+    "Nature of Korhogo",
+    "Protected areas of Ivory Coast",
+    "Wiki Loves Earth 2023 de Wiki Kouman"
+   ]
+  },
+  {
+   "file": "File:Femmes à Moto.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Femmes_%C3%A0_Moto.jpg/1280px-Femmes_%C3%A0_Moto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Femmes_%C3%A0_Moto.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les femmes de Korhogo se déplacent de plus en plus à Moto",
+   "date": "2020-02-29 12:17:11",
+   "categories": [
+    "Motorcycles in Ivory Coast",
+    "People of Korhogo",
+    "Transport in Korhogo",
+    "Women of Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Korhogo, la ville des Motos.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Korhogo%2C_la_ville_des_Motos.jpg/1280px-Korhogo%2C_la_ville_des_Motos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Korhogo,_la_ville_des_Motos.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les Population de la ville de Korhogo se déplace en majorité à Moto",
+   "date": "2020-02-29 11:58:10",
+   "categories": [
+    "Motorcycles in Ivory Coast",
+    "People of Korhogo",
+    "Transport in Korhogo"
+   ]
+  },
+  {
+   "file": "File:Korhogo à Moto 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Korhogo_%C3%A0_Moto_01.jpg/1280px-Korhogo_%C3%A0_Moto_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Korhogo_%C3%A0_Moto_01.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les Population de la ville de Korhogo se déplace en majorité à Moto",
+   "date": "2020-02-29 11:56:12",
+   "categories": [
+    "Motorcycles in Ivory Coast",
+    "People of Korhogo",
+    "Streets in Korhogo",
+    "Transport in Korhogo"
+   ]
+  },
+  {
+   "file": "File:Le Mont Korhogo 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Le_Mont_Korhogo_02.jpg/1280px-Le_Mont_Korhogo_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Mont_Korhogo_02.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le Mont Korhogo vu de la pétite coline lors des RAN 2023",
+   "date": "2023-05-29 00:08:06",
+   "categories": [
+    "Nature of Korhogo"
+   ]
+  },
+  {
+   "file": "File:Le Mont Korhogo 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Le_Mont_Korhogo_01.jpg/1280px-Le_Mont_Korhogo_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Mont_Korhogo_01.jpg",
+   "width": 5142,
+   "height": 2793,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le Mont Korhogo vu de la pétite coline lors des RAN 2023",
+   "date": "2023-05-29 00:07:57",
+   "categories": [
+    "Nature of Korhogo"
+   ]
+  },
+  {
+   "file": "File:Rue de Korhogo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Rue_de_Korhogo.jpg/1280px-Rue_de_Korhogo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rue_de_Korhogo.jpg",
+   "width": 4624,
+   "height": 3468,
+   "artist": "KONE IF",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Situé face au complexe hôtelier Olympe Korhogo sur la voie fesant face à l'université.",
+   "date": "2024-08-04 14:49:50",
+   "categories": [
+    "Korhogo"
+   ]
+  },
+  {
+   "file": "File:Rue de korhogo la nuit.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Rue_de_korhogo_la_nuit.jpg/1280px-Rue_de_korhogo_la_nuit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rue_de_korhogo_la_nuit.jpg",
+   "width": 4624,
+   "height": 3468,
+   "artist": "KONE IF",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Situé en face du complexe hôtelier olympe",
+   "date": "2024-08-03 22:29:30",
+   "categories": [
+    "Korhogo"
+   ]
+  },
+  {
+   "file": "File:Champs de concombre après recolte à Korhogo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Champs_de_concombre_apr%C3%A8s_recolte_%C3%A0_Korhogo.jpg/1280px-Champs_de_concombre_apr%C3%A8s_recolte_%C3%A0_Korhogo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Champs_de_concombre_apr%C3%A8s_recolte_%C3%A0_Korhogo.jpg",
+   "width": 4624,
+   "height": 3468,
+   "artist": "KONE IF",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Champs de concombre après recolte à Korhogo",
+   "date": "2024-12-02",
+   "categories": [
+    "Korhogo"
+   ]
+  },
+  {
+   "file": "File:Plumbago auriculata ( Dentelaire du Cap).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Plumbago_auriculata_%28_Dentelaire_du_Cap%29.jpg/1280px-Plumbago_auriculata_%28_Dentelaire_du_Cap%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plumbago_auriculata_(_Dentelaire_du_Cap).jpg",
+   "width": 4624,
+   "height": 3468,
+   "artist": "KONE IF",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "La dentelaire du Cap est un arbuste sarmenteux vivace pouvant atteindre 2 m de haut. Les feuilles semi-persistantes sont elliptiques sur un pétiole court. Les fleurs bleu azur, au calice très collant, cèdent la place à des épis de graines brunes qui nuisent à l’aspect de la plante. À noter qu’il existe une variété horticole ‘Alba’ à fleurs blanches moins vigoureuse.",
+   "date": "2025-01-25 10:57:47",
+   "categories": [
+    "Korhogo"
+   ]
+  },
+  {
+   "file": "File:Éléphant Korhogo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/%C3%89l%C3%A9phant_Korhogo.jpg/1280px-%C3%89l%C3%A9phant_Korhogo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89l%C3%A9phant_Korhogo.jpg",
+   "width": 4624,
+   "height": 3468,
+   "artist": "KONE IF",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Situé en face du complexe hôtelier olympe",
+   "date": "2024-08-04 14:51:50",
+   "categories": [
+    "Korhogo",
+    "Statues of elephants in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Rond point de la mairie de korhogo 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Rond_point_de_la_mairie_de_korhogo_1.jpg/1280px-Rond_point_de_la_mairie_de_korhogo_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rond_point_de_la_mairie_de_korhogo_1.jpg",
+   "width": 4624,
+   "height": 3468,
+   "artist": "KONE IF",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Korhogo Town Hall Roundabout 1",
+   "date": "2025-07-12 16:19:49",
+   "categories": [
+    "Geography of Korhogo"
+   ]
+  },
+  {
+   "file": "File:Rond point de la mairie de korhogo 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Rond_point_de_la_mairie_de_korhogo_3.jpg/1280px-Rond_point_de_la_mairie_de_korhogo_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rond_point_de_la_mairie_de_korhogo_3.jpg",
+   "width": 4624,
+   "height": 3468,
+   "artist": "KONE IF",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Korhogo Town Hall Roundabout 3",
+   "date": "2025-07-12 16:19:31",
+   "categories": [
+    "Geography of Korhogo"
+   ]
+  },
+  {
+   "file": "File:Rond point de la mairie de korhogo 4.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Rond_point_de_la_mairie_de_korhogo_4.jpg/1280px-Rond_point_de_la_mairie_de_korhogo_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rond_point_de_la_mairie_de_korhogo_4.jpg",
+   "width": 4624,
+   "height": 3468,
+   "artist": "KONE IF",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Korhogo Town Hall Roundabout 4",
+   "date": "2025-07-12 16:19:20",
+   "categories": [
+    "Geography of Korhogo"
+   ]
+  },
+  {
+   "file": "File:Légende de statue devant le Musée Régional de Korhogo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/L%C3%A9gende_de_statue_devant_le_Mus%C3%A9e_R%C3%A9gional_de_Korhogo.jpg/1280px-L%C3%A9gende_de_statue_devant_le_Mus%C3%A9e_R%C3%A9gional_de_Korhogo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:L%C3%A9gende_de_statue_devant_le_Mus%C3%A9e_R%C3%A9gional_de_Korhogo.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Aristidek5maya",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Légende de la statue de PELOFORO GBON COULIBALY (chef de province de Korhogo de 1894 à 1962) et de son fils BEMA COULIBALY, devant le Musée Régional Peleforo Gbon Coulibaly de Korhogo.",
+   "date": "2018-06-01 18:35:58",
+   "categories": [
+    "Korhogo",
+    "Monuments and memorials in Ivory Coast",
+    "Plaques in Ivory Coast",
+    "Plaques referencing 1894 in Ivory Coast",
+    "Plaques referencing 1962 in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Intérieur du Musée régional de Korhogo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Int%C3%A9rieur_du_Mus%C3%A9e_r%C3%A9gional_de_Korhogo.jpg/1280px-Int%C3%A9rieur_du_Mus%C3%A9e_r%C3%A9gional_de_Korhogo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_du_Mus%C3%A9e_r%C3%A9gional_de_Korhogo.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Aristidek5maya",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Vue de l'intérieur du Musée régional PELEFORO GBON COULIBALY de Korhogo",
+   "date": "2018-06-01 18:29:49",
+   "categories": [
+    "Culture of Korhogo",
+    "Musée Régional Peleforo Gbon Coulibaly",
+    "Wood carving of Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Le Musée régional Pélèforo Gbon Coulibaly de Korhogo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Le_Mus%C3%A9e_r%C3%A9gional_P%C3%A9l%C3%A8foro_Gbon_Coulibaly_de_Korhogo.jpg/1280px-Le_Mus%C3%A9e_r%C3%A9gional_P%C3%A9l%C3%A8foro_Gbon_Coulibaly_de_Korhogo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Mus%C3%A9e_r%C3%A9gional_P%C3%A9l%C3%A8foro_Gbon_Coulibaly_de_Korhogo.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Aristidek5maya",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Achevé de construction en 1950, cet édifice qui dans son état actuel abrite le Musée régional de Korhogo, fut la résidence du patriarche PELEFORO SORO GBON COULIBALY (chef de province de Korhogo de 1894 à 1962) jusqu'à sa mort en 1962.",
+   "date": "2018-06-01 18:35:07",
+   "categories": [
+    "Buildings in Korhogo",
+    "Culture of Korhogo",
+    "Musée Régional Peleforo Gbon Coulibaly"
+   ]
+  },
+  {
+   "file": "File:Perlenkette02.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Perlenkette02.JPG/1280px-Perlenkette02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Perlenkette02.JPG",
+   "width": 4288,
+   "height": 2848,
+   "artist": "Angeoceane",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of Cultural Fashion or Adornment from",
+   "date": "2015-11-28 16:29:08",
+   "categories": [
+    "Beadwork from Africa",
+    "Jewellery of Ivory Coast",
+    "Korhogo",
+    "Waraniéné"
+   ]
+  },
+  {
+   "file": "File:Pharmacie du Nord KORHOGO.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Pharmacie_du_Nord_KORHOGO.jpg/1280px-Pharmacie_du_Nord_KORHOGO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pharmacie_du_Nord_KORHOGO.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Mrkievartiste",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "LA PHARMACIE DU NORD KORHOGO",
+   "date": "2023-03-23 12:14:40",
+   "categories": [
+    "Buildings in Korhogo",
+    "Pharmacies in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Les Rencontres Annuelles 2023 - Korhogo 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Les_Rencontres_Annuelles_2023_-_Korhogo_13.jpg/1280px-Les_Rencontres_Annuelles_2023_-_Korhogo_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_Rencontres_Annuelles_2023_-_Korhogo_13.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Abiba Pauline",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le rassemblement des Wikimediens de Côte d’Ivoire en vue de célébrer leurs réalisations et discuter des perspectives à venir.",
+   "date": "2023-05-27",
+   "categories": [
+    "Korhogo"
+   ]
+  },
+  {
+   "file": "File:Les Rencontres Annuelles 2023 - Korhogo 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Les_Rencontres_Annuelles_2023_-_Korhogo_14.jpg/1280px-Les_Rencontres_Annuelles_2023_-_Korhogo_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_Rencontres_Annuelles_2023_-_Korhogo_14.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Abiba Pauline",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le rassemblement des Wikimediens de Côte d’Ivoire en vue de célébrer leurs réalisations et discuter des perspectives à venir.",
+   "date": "2023-05-27",
+   "categories": [
+    "Culture of Ivory Coast",
+    "Korhogo"
+   ]
+  },
+  {
+   "file": "File:Les Rencontres Annuelles 2023 - Korhogo 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Les_Rencontres_Annuelles_2023_-_Korhogo_11.jpg/1280px-Les_Rencontres_Annuelles_2023_-_Korhogo_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_Rencontres_Annuelles_2023_-_Korhogo_11.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Abiba Pauline",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le rassemblement des Wikimediens de Côte d’Ivoire en vue de célébrer leurs réalisations et discuter des perspectives à venir.",
+   "date": "2023-05-27",
+   "categories": [
+    "Buildings in Korhogo"
+   ]
+  },
+  {
+   "file": "File:Braiseur de volailles de la ville de Korhogo 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Braiseur_de_volailles_de_la_ville_de_Korhogo_02.jpg/1280px-Braiseur_de_volailles_de_la_ville_de_Korhogo_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Braiseur_de_volailles_de_la_ville_de_Korhogo_02.jpg",
+   "width": 4000,
+   "height": 3000,
+   "artist": "African Hope",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-15 11:12:16",
+   "categories": [
+    "Economy of Korhogo",
+    "Male vendors in Ivory Coast",
+    "People of Korhogo"
+   ]
+  },
+  {
+   "file": "File:Braiseur de volailles de la ville de Korhogo 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Braiseur_de_volailles_de_la_ville_de_Korhogo_03.jpg/1280px-Braiseur_de_volailles_de_la_ville_de_Korhogo_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Braiseur_de_volailles_de_la_ville_de_Korhogo_03.jpg",
+   "width": 4000,
+   "height": 3000,
+   "artist": "African Hope",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-15 11:12:16",
+   "categories": [
+    "Economy of Korhogo",
+    "Male vendors in Ivory Coast",
+    "People of Korhogo"
+   ]
+  },
+  {
+   "file": "File:Braiseur de volailles de la ville de Korhogo 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Braiseur_de_volailles_de_la_ville_de_Korhogo_01.jpg/1280px-Braiseur_de_volailles_de_la_ville_de_Korhogo_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Braiseur_de_volailles_de_la_ville_de_Korhogo_01.jpg",
+   "width": 4000,
+   "height": 3000,
+   "artist": "African Hope",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-15 11:12:16",
+   "categories": [
+    "Male vendors in Ivory Coast",
+    "People of Korhogo"
+   ]
+  },
+  {
+   "file": "File:Rocher sacré Korhogo 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Rocher_sacr%C3%A9_Korhogo_01.jpg/1280px-Rocher_sacr%C3%A9_Korhogo_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rocher_sacr%C3%A9_Korhogo_01.jpg",
+   "width": 4000,
+   "height": 6000,
+   "artist": "Charles BCB",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Des rochers qui poussent dans le sol dans la ville de Korhogo au nord de la Côte d'Ivoire. ces rochers sont sur le site des rochers sacrés, aux alentours du rocher principal dédié aux sacrifices d'animaux pour exaucer un vœu",
+   "date": "2023-07-15",
+   "categories": [
+    "Nature of Korhogo",
+    "Wiki Loves Earth 2023 de Wiki Kouman"
+   ]
+  },
+  {
+   "file": "File:Rocher sacré Korhogo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Rocher_sacr%C3%A9_Korhogo.jpg/1280px-Rocher_sacr%C3%A9_Korhogo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rocher_sacr%C3%A9_Korhogo.jpg",
+   "width": 4000,
+   "height": 6000,
+   "artist": "Charles BCB",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce sont des Rochers de sacrifices et d'adoration de Korhogo situé au nord de la Côte d'Ivoire. Des personnes s'y rendent pour faire des sacrifices afin que le/les génie(s) du rocher exauce leurs vœux et leurs prières Traditionnellement. Le rituel consiste à égorger un poulet contre la roche et à verser le sang de l'animal en offrande en récitant son vœu, avant de recueillir une de ses plumes et un peu de sa chair pour les fixer sur la paroi du rocher dévolue à cet effet. Il faut également faire ",
+   "date": "2023-06-23",
+   "categories": [
+    "Nature of Korhogo",
+    "Wiki Loves Earth 2023 de Wiki Kouman"
+   ]
+  },
+  {
+   "file": "File:Rocher sacré Korhogo 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Rocher_sacr%C3%A9_Korhogo_04.jpg/1280px-Rocher_sacr%C3%A9_Korhogo_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rocher_sacr%C3%A9_Korhogo_04.jpg",
+   "width": 4000,
+   "height": 6000,
+   "artist": "Charles BCB",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Des rochers qui poussent dans le sol dans la ville de Korhogo au nord de la Côte d'Ivoire. ces rochers sont sur le site des rochers sacrés, aux alentours du rocher principal dédié aux sacrifices d'animaux pour exaucer un vœu",
+   "date": "2023-07-12",
+   "categories": [
+    "Nature of Korhogo",
+    "Protected areas of Ivory Coast",
+    "Wiki Loves Earth 2023 de Wiki Kouman"
+   ]
+  },
+  {
+   "file": "File:Rocher sacré Korhogo 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Rocher_sacr%C3%A9_Korhogo_03.jpg/1280px-Rocher_sacr%C3%A9_Korhogo_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rocher_sacr%C3%A9_Korhogo_03.jpg",
+   "width": 4000,
+   "height": 6000,
+   "artist": "Charles BCB",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Des rochers qui poussent dans le sol dans la ville de Korhogo au nord de la Côte d'Ivoire. ces rochers sont sur le site des rochers sacrés, aux alentours du rocher principal dédié aux sacrifices d'animaux pour exaucer un vœu",
+   "date": "2023-05-18",
+   "categories": [
+    "Nature of Korhogo",
+    "Protected areas of Ivory Coast",
+    "Wiki Loves Earth 2023 de Wiki Kouman"
+   ]
+  },
+  {
+   "file": "File:Rond point de la mairie de korhogo 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rond_point_de_la_mairie_de_korhogo_2.jpg/1280px-Rond_point_de_la_mairie_de_korhogo_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rond_point_de_la_mairie_de_korhogo_2.jpg",
+   "width": 4000,
+   "height": 3000,
+   "artist": "KONE IF",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Korhogo Town Hall Roundabout 2",
+   "date": "2025-07-12 16:19:43",
+   "categories": [
+    "Geography of Korhogo"
+   ]
+  },
+  {
+   "file": "File:Cérémonie de distinction des Enseignants-chercheurs et chercheurs de l'Université de Korhogo 2023 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27Universit%C3%A9_de_Korhogo_2023_01.jpg/1280px-C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27Universit%C3%A9_de_Korhogo_2023_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27Universit%C3%A9_de_Korhogo_2023_01.jpg",
+   "width": 3936,
+   "height": 1728,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Cérémonie de distinction des Enseignants-chercheurs et chercheurs de l'Université de Korhogo (Côte d'Ivoire), Promus du CAMES 2021, 2022, 2023.",
+   "date": "2023-11-09 09:42:42",
+   "categories": [
+    "Promus CAMES 2021, 2022 et 2023 Université Korhogo"
+   ]
+  },
+  {
+   "file": "File:Cérémonie de distinction des Enseignants-chercheurs et chercheurs de l'Université de Korhogo 2023 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27Universit%C3%A9_de_Korhogo_2023_05.jpg/1280px-C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27Universit%C3%A9_de_Korhogo_2023_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27Universit%C3%A9_de_Korhogo_2023_05.jpg",
+   "width": 3936,
+   "height": 1728,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Cérémonie de distinction des Enseignants-chercheurs et chercheurs de l'Université de Korhogo (Côte d'Ivoire), Promus du CAMES 2021, 2022, 2023.",
+   "date": "2023-11-09 09:43:45",
+   "categories": [
+    "Promus CAMES 2021, 2022 et 2023 Université Korhogo"
+   ]
+  },
+  {
+   "file": "File:Cérémonie de distinction des Enseignants-chercheurs et chercheurs de l'Université de Korhogo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27Universit%C3%A9_de_Korhogo.jpg/1280px-C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27Universit%C3%A9_de_Korhogo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27Universit%C3%A9_de_Korhogo.jpg",
+   "width": 3936,
+   "height": 1728,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Cérémonie de distinction des Enseignants-chercheurs et chercheurs de l'Université de Korhogo, Promus du CAMES Sessions 2021, 2022 et 2023.",
+   "date": "2023-11-08 10:36:20",
+   "categories": [
+    "Promus CAMES 2021, 2022 et 2023 Université Korhogo"
+   ]
+  },
+  {
+   "file": "File:Cérémonie de distinction des Enseignants-chercheurs et chercheurs de l'UPGC 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27UPGC_01.jpg/1280px-C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27UPGC_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27UPGC_01.jpg",
+   "width": 3936,
+   "height": 1728,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Cérémonie de distinction des Enseignants-chercheurs et chercheurs de l'Université de Korhogo, Promus CAMES 2021, 2022, 2023.",
+   "date": "2023-11-08 08:55:38",
+   "categories": [
+    "Promus CAMES 2021, 2022 et 2023 Université Korhogo"
+   ]
+  },
+  {
+   "file": "File:Cérémonie de distinction des Enseignants-chercheurs et chercheurs de l'UPGC 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27UPGC_04.jpg/1280px-C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27UPGC_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%A9r%C3%A9monie_de_distinction_des_Enseignants-chercheurs_et_chercheurs_de_l%27UPGC_04.jpg",
+   "width": 3936,
+   "height": 1728,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Cérémonie de distinction des Enseignants-chercheurs et chercheurs de l'Université de Korhogo, Promus CAMES 2021, 2022, 2023.",
+   "date": "2023-11-08 12:10:40",
+   "categories": [
+    "Promus CAMES 2021, 2022 et 2023 Université Korhogo"
+   ]
+  }
+ ]
+}

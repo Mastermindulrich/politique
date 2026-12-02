@@ -1,0 +1,845 @@
+{
+ "id": 16,
+ "name": "Sassandra",
+ "department": "Sassandra",
+ "region": "Gbôklé",
+ "wikidata": "Q586448",
+ "facts": {
+  "elevation_m": 38.0,
+  "commonsCategory": "Sassandra"
+ },
+ "people": [
+  {
+   "qid": "Q5257550",
+   "name": "Denis Ségui Kragbé",
+   "description": "athlète ivoirien",
+   "occupations": "athlète",
+   "born": "1938-04-10",
+   "died": "1998-07-04",
+   "fr": "https://fr.wikipedia.org/wiki/Denis_S%C3%A9gui_Kragb%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Denis_S%C3%A9gui_Kragb%C3%A9",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q3587684",
+   "name": "Éli Kroupi",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1979-10-18",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/%C3%89li_Kroupi",
+   "en": "https://en.wikipedia.org/wiki/%C3%89li_Kroupi",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q8078456",
+   "name": "Étienne Djaument",
+   "description": "homme politique franco-ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1911-11-11",
+   "died": "1989-01-15",
+   "fr": "https://fr.wikipedia.org/wiki/%C3%89tienne_Djaument",
+   "en": "https://en.wikipedia.org/wiki/%C3%89tienne_Djaument",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q27063531",
+   "name": "Moïse Mensah",
+   "description": "homme politique béninois",
+   "occupations": "personnalité politique",
+   "born": "1934-03-22",
+   "died": "2019-07-02",
+   "fr": "https://fr.wikipedia.org/wiki/Mo%C3%AFse_Mensah",
+   "en": "https://en.wikipedia.org/wiki/Mo%C3%AFse_Mensah",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q108344980",
+   "name": "Jean-Marie Kacou Gervais",
+   "description": "ministre des affaires étrangères de Côte d'Ivoire",
+   "occupations": "personnalité politique, ministre",
+   "born": "1983-10-07",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Marie_Kacou_Gervais",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q91334108",
+   "name": "Sami Reda",
+   "description": "médecin généraliste français mort du Covid-19",
+   "occupations": "médecin, médecin de l’équipe de hockey sur glace, praticien hospitalier ou praticienne hospitalière",
+   "born": "1957-04-11",
+   "died": "2020-03-26",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q23151143",
+   "name": "Niéga",
+   "description": "cours d'eau en Côte d'Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q139619736",
+   "name": "Pont Weygand",
+   "description": "Pont situé en Côte d'Ivoire",
+   "type": "pont",
+   "image": "Pont Weygand de Sassandra 2026 01 (cropped).jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141175160",
+   "name": "chefferie de Gaoulou sassandra",
+   "description": "Institution coutumière et traditionnelle de Côte d’Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "Chef de Gaoulou, Sassandra en 2026.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141175371",
+   "name": "Drewin",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141175393",
+   "name": "Débarcadère de Sassandra",
+   "description": "Site touristique culturel et économique",
+   "type": "village",
+   "image": "Paysage balnéaire à Sassandra en 2026 (8).jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141175410",
+   "name": "mangroves de Niéga",
+   "description": "site touristique en Côte d'Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "Mangroves de la lagune Niega.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141175417",
+   "name": "Mairie de sassandra",
+   "description": "lieu d'intérêt visité par les touristes en Côte d'Ivoire",
+   "type": "bâtiment",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141176043",
+   "name": "Lobakuya : École des colons",
+   "description": "École coloniale",
+   "type": "École coloniale",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141176110",
+   "name": "forêt de gaoulou",
+   "description": "forêt  ile",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141176148",
+   "name": "Cascade de Tradé",
+   "description": "site touristique",
+   "type": "site touristique",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141188617",
+   "name": "Maison du gouverneur de Sassandra",
+   "description": "site touristique en Côte d’Ivoire",
+   "type": "monument historique en Côte d'Ivoire",
+   "image": "Intérieur de la maison du gouverneur.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141188711",
+   "name": "Wharf de Sassandra",
+   "description": "lieu d’intérêt visités par des touristes en Côte d’Ivoire",
+   "type": "monument historique en Côte d'Ivoire",
+   "image": "Wharf de Sassandra en 2026.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141188832",
+   "name": "phare de Sassandra",
+   "description": "lieu d’intérêt visités par des touristes en Côte d’Ivoire",
+   "type": "monument historique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141190607",
+   "name": "CFAO sassandra",
+   "description": "lieu d'intérêt visité par les touristes en Côte d'Ivoire",
+   "type": "monument historique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141197764",
+   "name": "Gaoulou",
+   "description": "village en Côte d’Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141202789",
+   "name": "le Tunnel de la Honte",
+   "description": "site touristique en Côte d’Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "Tunnel de la honte.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141202814",
+   "name": "La source d'eau Seriko",
+   "description": "lieu d’intérêt visité par des touristes en Côte d’Ivoire",
+   "type": "source d'eau améliorée",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141202965",
+   "name": "l'embouchure de Sassandra",
+   "description": "Lieu d'intérêt visité par des touristes en Côte d’Ivoire",
+   "type": "embouchure",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Sassandra",
+  "url": "https://en.wikipedia.org/wiki/Sassandra",
+  "text": "Sassandra is a town in southern Ivory Coast. It is a sub-prefecture of and the seat of Sassandra Department. It is also a commune and the seat of Gbôklé Region in Bas-Sassandra District.\nSassandra lies on the Gulf of Guinea at the mouth of the Sassandra River. The town was founded by the Portuguese as Santo André and was later run by the British, then the French as a seaport for timber. The town declined in the 1960s after San Pédro's port was completed. Sassandra's main industry is now fishing.\nSassandra is known for its beaches and lighthouse, while the Gaoulou National Park lies nearby. It is served by Sassandra Airport.\nIn 2021, the population of the sub-prefecture of Sassandra was 87,945.\n\n\n== Villages ==\nThe thirty eight villages of the sub-prefecture of Sassandra and their population in 2014 are:  \n\n\n== Climate ==\nSassandra has a tropical savanna climate (Köppen Aw) with year-round very high humidity and extreme heat discomfort. Sassandra sees two rainy seasons: the main rains occur from April to July, with a second shorter and lighter rain period from October to December. There are two very distinct dry seasons: a foggy, cloudy, slightly cooler dry season in August and September and a longer dry period dominated by the harmattan wind from the Sahara between mid-December and mid-March, resulting in clearer skies than during any other part of the year.\n\n\n== External links ==\n(in French) Neyo project : Collaborative project on culture and language of Neyo people, from Sassandra (Côte d'Ivoire)\n Sassandra travel guide from Wikivoyage"
+ },
+ "departmentArticle": {
+  "title": "Sassandra (département)",
+  "url": "https://fr.wikipedia.org/wiki/Sassandra_(d%C3%A9partement)",
+  "text": "Le département de Sassandra est un département de Côte d'Ivoire.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Plage de Sassandra.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Plage_de_Sassandra.jpg/1280px-Plage_de_Sassandra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_de_Sassandra.jpg",
+   "width": 8160,
+   "height": 5626,
+   "artist": "LIPARUS18",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "des pêcheurs à la plage de Sassandra",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Paysage balnéaire (26) à Sassandra 2026 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Paysage_baln%C3%A9aire_%2826%29_%C3%A0_Sassandra_2026_01.jpg/1280px-Paysage_baln%C3%A9aire_%2826%29_%C3%A0_Sassandra_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paysage_baln%C3%A9aire_(26)_%C3%A0_Sassandra_2026_01.jpg",
+   "width": 8160,
+   "height": 6120,
+   "artist": "Asunachibi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Vue de profil des prêcheurs travaillants sur la baie de Sassandra en mai 2026",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Paysage balnéaire (27) à Sassandra 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Paysage_baln%C3%A9aire_%2827%29_%C3%A0_Sassandra_2026.jpg/1280px-Paysage_baln%C3%A9aire_%2827%29_%C3%A0_Sassandra_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paysage_baln%C3%A9aire_(27)_%C3%A0_Sassandra_2026.jpg",
+   "width": 8160,
+   "height": 5164,
+   "artist": "Asunachibi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Vue de profil des prêcheurs travaillants sur la baie de Sassandra en mai 2026",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Paysage balnéaire (28) à Sassandra 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Paysage_baln%C3%A9aire_%2828%29_%C3%A0_Sassandra_2026.jpg/1280px-Paysage_baln%C3%A9aire_%2828%29_%C3%A0_Sassandra_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paysage_baln%C3%A9aire_(28)_%C3%A0_Sassandra_2026.jpg",
+   "width": 8160,
+   "height": 5626,
+   "artist": "Asunachibi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Vue de profil des prêcheurs travaillants sur la baie de Sassandra et du wharf de Sassandra en mai 2026",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Paysage balnéaire (31) à Sassandra 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Paysage_baln%C3%A9aire_%2831%29_%C3%A0_Sassandra_2026.jpg/1280px-Paysage_baln%C3%A9aire_%2831%29_%C3%A0_Sassandra_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paysage_baln%C3%A9aire_(31)_%C3%A0_Sassandra_2026.jpg",
+   "width": 8160,
+   "height": 6120,
+   "artist": "Asunachibi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Vue de profil des participants et des prêcheurs travaillants sur la baie de Sassandra en mai 2026",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Pont Weygand de Sassandra 06 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Pont_Weygand_de_Sassandra_06_2026.jpg/1280px-Pont_Weygand_de_Sassandra_06_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_Weygand_de_Sassandra_06_2026.jpg",
+   "width": 8160,
+   "height": 6120,
+   "artist": "Asunachibi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Prise de vue de face du pont Weygand de Sassandra, Côte d'Ivoire en mai 2026",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Monuments and memorials in Ivory Coast",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Pont Weygand de Sassandra 04 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Pont_Weygand_de_Sassandra_04_2026.jpg/1280px-Pont_Weygand_de_Sassandra_04_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_Weygand_de_Sassandra_04_2026.jpg",
+   "width": 8160,
+   "height": 6120,
+   "artist": "Asunachibi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Prise de vue de face du pont Weygand de Sassandra, Côte d'Ivoire en mai 2026",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Monuments and memorials in Ivory Coast",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Wharf de Sassandra (03) en 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Wharf_de_Sassandra_%2803%29_en_2026.jpg/1280px-Wharf_de_Sassandra_%2803%29_en_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Wharf_de_Sassandra_(03)_en_2026.jpg",
+   "width": 8160,
+   "height": 6120,
+   "artist": "Asunachibi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Prise de vue de face du Wharf de Sassandra depuis sa première partie en mai 2026",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Paysage et plages dans le Bas-Sassandra 69.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Paysage_et_plages_dans_le_Bas-Sassandra_69.jpg/1280px-Paysage_et_plages_dans_le_Bas-Sassandra_69.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paysage_et_plages_dans_le_Bas-Sassandra_69.jpg",
+   "width": 8160,
+   "height": 6144,
+   "artist": "Néhémienathan",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Coucher de soleil sur la plage.",
+   "date": "2025-12-25 18:34:33",
+   "categories": [
+    "Retour à Commons 2025"
+   ]
+  },
+  {
+   "file": "File:Paysage et plages dans le Bas-Sassandra 93.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Paysage_et_plages_dans_le_Bas-Sassandra_93.jpg/1280px-Paysage_et_plages_dans_le_Bas-Sassandra_93.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paysage_et_plages_dans_le_Bas-Sassandra_93.jpg",
+   "width": 8160,
+   "height": 6144,
+   "artist": "Néhémienathan",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Un après-midi sur une plage à San-Pédro..",
+   "date": "2025-12-25 18:53:08",
+   "categories": [
+    "Retour à Commons 2025"
+   ]
+  },
+  {
+   "file": "File:La Rivière de S André sur la Coste des dents au sixième degré - dessin - btv1b69039123 (5 of 5).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/La_Rivi%C3%A8re_de_S_Andr%C3%A9_sur_la_Coste_des_dents_au_sixi%C3%A8me_degr%C3%A9_-_dessin_-_btv1b69039123_%285_of_5%29.jpg/1280px-La_Rivi%C3%A8re_de_S_Andr%C3%A9_sur_la_Coste_des_dents_au_sixi%C3%A8me_degr%C3%A9_-_dessin_-_btv1b69039123_%285_of_5%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_Rivi%C3%A8re_de_S_Andr%C3%A9_sur_la_Coste_des_dents_au_sixi%C3%A8me_degr%C3%A9_-_dessin_-_btv1b69039123_(5_of_5).jpg",
+   "width": 7648,
+   "height": 2864,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Côte d'Ivoire Sassandra (Côte d'Ivoire ; région) Paysages -- 17e siècle Référence bibliographique : Gaignières, 6453 Appartient à l’ensemble documentaire : Des17Gaig",
+   "date": "",
+   "categories": [
+    "La Rivière de S André sur la Coste des dents au sixième degré - dessin - btv1b69039123"
+   ]
+  },
+  {
+   "file": "File:La Rivière de S André sur la Coste des dents au sixième degré - dessin - btv1b69039123 (1 of 5).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/La_Rivi%C3%A8re_de_S_Andr%C3%A9_sur_la_Coste_des_dents_au_sixi%C3%A8me_degr%C3%A9_-_dessin_-_btv1b69039123_%281_of_5%29.jpg/1280px-La_Rivi%C3%A8re_de_S_Andr%C3%A9_sur_la_Coste_des_dents_au_sixi%C3%A8me_degr%C3%A9_-_dessin_-_btv1b69039123_%281_of_5%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_Rivi%C3%A8re_de_S_Andr%C3%A9_sur_la_Coste_des_dents_au_sixi%C3%A8me_degr%C3%A9_-_dessin_-_btv1b69039123_(1_of_5).jpg",
+   "width": 5040,
+   "height": 5256,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Côte d'Ivoire Sassandra (Côte d'Ivoire ; région) Paysages -- 17e siècle Référence bibliographique : Gaignières, 6453 Appartient à l’ensemble documentaire : Des17Gaig",
+   "date": "",
+   "categories": [
+    "La Rivière de S André sur la Coste des dents au sixième degré - dessin - btv1b69039123"
+   ]
+  },
+  {
+   "file": "File:Bâtiment historique à Sassandra 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/B%C3%A2timent_historique_%C3%A0_Sassandra_02.jpg/1280px-B%C3%A2timent_historique_%C3%A0_Sassandra_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:B%C3%A2timent_historique_%C3%A0_Sassandra_02.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Slick linda",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "image de l'une des piéces de la maison du premier gouverneur de Sassandra",
+   "date": "2026-05-01 13:19:18",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Bâtiment historique à Sassandra en 2026 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/B%C3%A2timent_historique_%C3%A0_Sassandra_en_2026_03.jpg/1280px-B%C3%A2timent_historique_%C3%A0_Sassandra_en_2026_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:B%C3%A2timent_historique_%C3%A0_Sassandra_en_2026_03.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Slick linda",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "image de l'une des piéces de la maison du premier gouverneur de Sassandra",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Bâtiment historique 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/B%C3%A2timent_historique_04.jpg/1280px-B%C3%A2timent_historique_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:B%C3%A2timent_historique_04.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Slick linda",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "l'une des pièces de la maison du gouverneur",
+   "date": "2026-05-01 13:20:04",
+   "categories": [
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Entrepôt de l'époque coloniale à Sassandra en 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Entrep%C3%B4t_de_l%27%C3%A9poque_coloniale_%C3%A0_Sassandra_en_2026.jpg/1280px-Entrep%C3%B4t_de_l%27%C3%A9poque_coloniale_%C3%A0_Sassandra_en_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entrep%C3%B4t_de_l%27%C3%A9poque_coloniale_%C3%A0_Sassandra_en_2026.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Negabe",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Prise de vue extérieure de l'entrepôt coloniale à Sassandra en mai 2026",
+   "date": "2026-05-02",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Paysage balnéaire à Sassandra en 2026 (8).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Paysage_baln%C3%A9aire_%C3%A0_Sassandra_en_2026_%288%29.jpg/1280px-Paysage_baln%C3%A9aire_%C3%A0_Sassandra_en_2026_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paysage_baln%C3%A9aire_%C3%A0_Sassandra_en_2026_(8).jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Slick linda",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "pêcheur dans la ville de sassandra, Côte d'Ivoire",
+   "date": "2026-05-01 12:28:27",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Voiture DG.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Voiture_DG.jpg/1280px-Voiture_DG.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Voiture_DG.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Negabe",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Image d'une voiture reconstruite de façon artisanale par un ferronier local",
+   "date": "2026-05-01 11:45:46",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Port de pêche de Sassandra.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Port_de_p%C3%AAche_de_Sassandra.jpg/1280px-Port_de_p%C3%AAche_de_Sassandra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Port_de_p%C3%AAche_de_Sassandra.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "LIPARUS18",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Port de pêche de sassandra vue de profil",
+   "date": "2026-05-01 12:40:14",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Regions of Côte d'Ivoire numbered (new 2011 regions).png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Regions_of_C%C3%B4te_d%27Ivoire_numbered_%28new_2011_regions%29.png/1280px-Regions_of_C%C3%B4te_d%27Ivoire_numbered_%28new_2011_regions%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Regions_of_C%C3%B4te_d%27Ivoire_numbered_(new_2011_regions).png",
+   "width": 4137,
+   "height": 4257,
+   "artist": "Good Olfactory",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Locator map for the 31 regions of Côte d'Ivoire. These are the second-level administrative subdivision regions that were created in 2011–12. The 14 first-level administrative subdivision districts are created by combining two to four regions; their borders are marked in red. Key: 1. Agnéby-Tiassa 2. Bafing 3. Bagoué 4. Bélier 5. Béré 6. Bounkani 7. Cavally 8. Folon 9. Gbeke 10. Gbôkle 11. Gôh 12. Gontougo 13. Grands Ponts 14. Guémon 15. Hambol 16. Haut-Sassandra 17. Iffou 18. Indénié-Djuablin 19",
+   "date": "2015-12-04",
+   "categories": [
+    "Maps of regions of Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Bâtiment historique réhabilité à Sassandra.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/B%C3%A2timent_historique_r%C3%A9habilit%C3%A9_%C3%A0_Sassandra.jpg/1280px-B%C3%A2timent_historique_r%C3%A9habilit%C3%A9_%C3%A0_Sassandra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:B%C3%A2timent_historique_r%C3%A9habilit%C3%A9_%C3%A0_Sassandra.jpg",
+   "width": 4096,
+   "height": 3072,
+   "artist": "Andelessc",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Architecture coloniale réhabilité à Sassandra",
+   "date": "2026-05-01 13:42:37",
+   "categories": [
+    "Architecture",
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Base de l’Unité de Gestion Forestière de niegre Sud à Sassandra.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Base_de_l%E2%80%99Unit%C3%A9_de_Gestion_Foresti%C3%A8re_de_niegre_Sud_%C3%A0_Sassandra.jpg/1280px-Base_de_l%E2%80%99Unit%C3%A9_de_Gestion_Foresti%C3%A8re_de_niegre_Sud_%C3%A0_Sassandra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Base_de_l%E2%80%99Unit%C3%A9_de_Gestion_Foresti%C3%A8re_de_niegre_Sud_%C3%A0_Sassandra.jpg",
+   "width": 4096,
+   "height": 3072,
+   "artist": "Andelessc",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Espace aménagé utilisé dans le cadre des activités de l’unité de gestion et d'exploitation forestière",
+   "date": "2026-05-01 11:12:39",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Eglise Catholique Saint André de Sassandra (2) en 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Eglise_Catholique_Saint_Andr%C3%A9_de_Sassandra_%282%29_en_2026.jpg/1280px-Eglise_Catholique_Saint_Andr%C3%A9_de_Sassandra_%282%29_en_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eglise_Catholique_Saint_Andr%C3%A9_de_Sassandra_(2)_en_2026.jpg",
+   "width": 4096,
+   "height": 3072,
+   "artist": "Asunachibi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Prise de vue de face de l'entrée de l'église catholique Saint André de Sassandra en mai 2026",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Bâtiments historiques à Sassandra 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/B%C3%A2timents_historiques_%C3%A0_Sassandra_01.jpg/1280px-B%C3%A2timents_historiques_%C3%A0_Sassandra_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:B%C3%A2timents_historiques_%C3%A0_Sassandra_01.jpg",
+   "width": 4096,
+   "height": 3072,
+   "artist": "Slick linda",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ruine des bâtiments historiques à Sassandra",
+   "date": "2026-05-01 13:04:44",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Nouveau marché de Sassandra en 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Nouveau_march%C3%A9_de_Sassandra_en_2026.jpg/1280px-Nouveau_march%C3%A9_de_Sassandra_en_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Nouveau_march%C3%A9_de_Sassandra_en_2026.jpg",
+   "width": 4096,
+   "height": 3072,
+   "artist": "Negabe",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Image du nouveau marché de Sassandra en mai 2026",
+   "date": "2026-05-01 12:09:14",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:La grande Mosquée de Sassandra.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/La_grande_Mosqu%C3%A9e_de_Sassandra.jpg/1280px-La_grande_Mosqu%C3%A9e_de_Sassandra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_grande_Mosqu%C3%A9e_de_Sassandra.jpg",
+   "width": 4096,
+   "height": 3072,
+   "artist": "Negabe",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Image extérieure de la grande mosquée de Sassandra prise en mai 2026",
+   "date": "2026-05-01 13:33:42",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Port de pêche de Sassandra en 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Port_de_p%C3%AAche_de_Sassandra_en_2026.jpg/1280px-Port_de_p%C3%AAche_de_Sassandra_en_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Port_de_p%C3%AAche_de_Sassandra_en_2026.jpg",
+   "width": 4096,
+   "height": 3072,
+   "artist": "Andelessc",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ancien espace commercial à Sassandra",
+   "date": "2026-05-01 12:59:02",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Port de pêche de Sassandra 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Port_de_p%C3%AAche_de_Sassandra_1.jpg/1280px-Port_de_p%C3%AAche_de_Sassandra_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Port_de_p%C3%AAche_de_Sassandra_1.jpg",
+   "width": 4096,
+   "height": 3072,
+   "artist": "LIPARUS18",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Port de pêche de Sassandra vue de profil",
+   "date": "2026-05-01 12:39:24",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Wharf de Sassandra (06) en 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Wharf_de_Sassandra_%2806%29_en_2026.jpg/1280px-Wharf_de_Sassandra_%2806%29_en_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Wharf_de_Sassandra_(06)_en_2026.jpg",
+   "width": 4096,
+   "height": 3072,
+   "artist": "Asunachibi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Prise de vue de profil du Wharf de Sassandra en mai 2026",
+   "date": "2026-05-01 12:31:24",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Brume à la mer à Sassandra.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Brume_%C3%A0_la_mer_%C3%A0_Sassandra.jpg/1280px-Brume_%C3%A0_la_mer_%C3%A0_Sassandra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Brume_%C3%A0_la_mer_%C3%A0_Sassandra.jpg",
+   "width": 4080,
+   "height": 3060,
+   "artist": "Andelessc",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Vue déserte sur le littoral de Sassandra",
+   "date": "01 mai 2026",
+   "categories": [
+    "Beaches",
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Camping en bord de plage à Sassandra.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Camping_en_bord_de_plage_%C3%A0_Sassandra.jpg/1280px-Camping_en_bord_de_plage_%C3%A0_Sassandra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Camping_en_bord_de_plage_%C3%A0_Sassandra.jpg",
+   "width": 4080,
+   "height": 3060,
+   "artist": "Andelessc",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Scène de camping installé à proximité de la plage offrant cadre naturel propice à la détente et aux activités de plein air.",
+   "date": "01 mai 2026",
+   "categories": [
+    "Campsites in Ivory Coast",
+    "Excursion à Sassandra en mai 2026",
+    "Picnic tables in Ivory Coast",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Eglise Catholique Saint André de Sassandra (4) en 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Eglise_Catholique_Saint_Andr%C3%A9_de_Sassandra_%284%29_en_2026.jpg/1280px-Eglise_Catholique_Saint_Andr%C3%A9_de_Sassandra_%284%29_en_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eglise_Catholique_Saint_Andr%C3%A9_de_Sassandra_(4)_en_2026.jpg",
+   "width": 4080,
+   "height": 3060,
+   "artist": "Asunachibi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Prise de vue de profil de l'église catholique Saint André de Sassandra en mai 2026",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra"
+   ]
+  },
+  {
+   "file": "File:Balade lagunaire à Niega, Sassandra 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Balade_lagunaire_%C3%A0_Niega%2C_Sassandra_03.jpg/1280px-Balade_lagunaire_%C3%A0_Niega%2C_Sassandra_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Balade_lagunaire_%C3%A0_Niega,_Sassandra_03.jpg",
+   "width": 4080,
+   "height": 3060,
+   "artist": "Slick linda",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Aperçu de la lagune Niega depuis une pirogue traditionnelle",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Balade lagunaire à Niega, Sassandra 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Balade_lagunaire_%C3%A0_Niega%2C_Sassandra_04.jpg/1280px-Balade_lagunaire_%C3%A0_Niega%2C_Sassandra_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Balade_lagunaire_%C3%A0_Niega,_Sassandra_04.jpg",
+   "width": 4080,
+   "height": 3060,
+   "artist": "Slick linda",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Vue d'une voie lagunaire depuis la pirogue traditionnelle",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Balade lagunaire à Niega, Sassandra 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Balade_lagunaire_%C3%A0_Niega%2C_Sassandra_05.jpg/1280px-Balade_lagunaire_%C3%A0_Niega%2C_Sassandra_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Balade_lagunaire_%C3%A0_Niega,_Sassandra_05.jpg",
+   "width": 4080,
+   "height": 3060,
+   "artist": "Slick linda",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "image d'un angle de la mangrove de Niega",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Balade lagunaire à Niega, Sassandra 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Balade_lagunaire_%C3%A0_Niega%2C_Sassandra_06.jpg/1280px-Balade_lagunaire_%C3%A0_Niega%2C_Sassandra_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Balade_lagunaire_%C3%A0_Niega,_Sassandra_06.jpg",
+   "width": 4080,
+   "height": 3060,
+   "artist": "Slick linda",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Aperçu des palétuviers à Niega",
+   "date": "2026-05-01",
+   "categories": [
+    "Excursion à Sassandra en mai 2026",
+    "Sassandra",
+    "Tourism in Ivory Coast"
+   ]
+  }
+ ]
+}

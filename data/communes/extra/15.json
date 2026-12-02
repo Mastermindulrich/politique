@@ -1,0 +1,36 @@
+{
+ "id": 15,
+ "name": "Attiégouakro",
+ "department": "Attiégouakro",
+ "region": "District autonome de Yamoussoukro",
+ "wikidata": "Q2870129",
+ "facts": {},
+ "people": [],
+ "places": [
+  {
+   "qid": "Q3214356",
+   "name": "Labokro",
+   "description": "commune de Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Labokro",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3324291",
+   "name": "Morokinkro",
+   "description": "commune de Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Morokinkro",
+   "sitelinks": 3
+  }
+ ],
+ "en": {
+  "title": "Attiégouakro",
+  "url": "https://en.wikipedia.org/wiki/Atti%C3%A9gouakro",
+  "text": "Attiégouakro is a town in central Ivory Coast. Since 2009 it has been the seat of and a sub-prefectures of Attiégouakro Department, Yamoussoukro Autonomous District.\nAttiégouakro was a commune until March 2012, when it became one of 1,126 communes nationwide that were abolished.\nVillages in the sub-prefecture include Labokro and Morokinkro.\n\n\n== Notes =="
+ },
+ "departmentArticle": null,
+ "images": []
+}

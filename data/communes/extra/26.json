@@ -1,0 +1,960 @@
+{
+ "id": 26,
+ "name": "Bettié",
+ "department": "Bettié",
+ "region": "Indénié-Djuablin",
+ "wikidata": "Q2900210",
+ "facts": {
+  "commonsCategory": "Bettié"
+ },
+ "people": [
+  {
+   "qid": "Q2756854",
+   "name": "Jean-Marie Adiaffi",
+   "description": "écrivain, scénariste, cinéaste et critique littéraire ivoirien",
+   "occupations": "scénariste, écrivain ou écrivaine, poète ou poétesse, cinéaste, réalisateur ou réalisatrice de cinéma, critique littéraire",
+   "born": "1941-01-01",
+   "died": "1999-11-15",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Marie_Adiaffi",
+   "en": "https://en.wikipedia.org/wiki/Jean-Marie_Adiaffi",
+   "sitelinks": 11
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Bettié",
+  "url": "https://en.wikipedia.org/wiki/Betti%C3%A9",
+  "text": "Bettié is a town in south-eastern Ivory Coast. It is a sub-prefecture of and seat of Bettié Department in Indénié-Djuablin Region, Comoé District. Bettié is also a commune. The town lies on the east bank of the river that forms the boundary between Comoé and Lagunes Districts.\nIn 2014, the population of the sub-prefecture of Bettié was 24,983.\n\n\n== History ==\nThe Kingdom of Bettié was founded in the 18th century by the Anyi people.\n\n\n== Villages ==\nThe ten villages of the sub-prefecture of Bettié and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Bettié (département)",
+  "url": "https://fr.wikipedia.org/wiki/Betti%C3%A9_(d%C3%A9partement)",
+  "text": "Le département de Bettié  est un département de Côte d'Ivoire. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire"
+ },
+ "images": [
+  {
+   "file": "File:Pg277 Habitation à l'européenne avec en palmes à Bettié.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Pg277_Habitation_%C3%A0_l%27europ%C3%A9enne_avec_en_palmes_%C3%A0_Betti%C3%A9.jpg/1280px-Pg277_Habitation_%C3%A0_l%27europ%C3%A9enne_avec_en_palmes_%C3%A0_Betti%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pg277_Habitation_%C3%A0_l%27europ%C3%A9enne_avec_en_palmes_%C3%A0_Betti%C3%A9.jpg",
+   "width": 1505,
+   "height": 1345,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "1892date QS:P571,+18",
+   "categories": [
+    "Du Niger au Golfe de Guinée par le pays de Kong et le Mossi"
+   ]
+  },
+  {
+   "file": "File:Bettie Page.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Bettie_Page.jpg/1280px-Bettie_Page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Page.jpg",
+   "width": 5034,
+   "height": 5543,
+   "artist": "CMG Worldwide",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Bettie Page TM is a Trademark of Bettie Page LLC www.BettiePage.com Licensed by CMG Worldwide, Inc. Photo released by CMG Worldwide for its free use (as shown in permission below)",
+   "date": "",
+   "categories": [
+    "Bettie Page"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert - Parkpop 2012.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Bettie_Serveert_-_Parkpop_2012.jpg/1280px-Bettie_Serveert_-_Parkpop_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_-_Parkpop_2012.jpg",
+   "width": 2860,
+   "height": 1996,
+   "artist": "Michiel1972",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Optreden op Parkpop 2012",
+   "date": "2012-06-24",
+   "categories": [
+    "Bettie Serveert",
+    "Parkpop 2012"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33014132940).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Bettie_Serveert_%2833014132940%29.jpg/1280px-Bettie_Serveert_%2833014132940%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33014132940).jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Herman Bunskoeke",
+   "date": "2017-03-10 21:41",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33014146450).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Bettie_Serveert_%2833014146450%29.jpg/1280px-Bettie_Serveert_%2833014146450%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33014146450).jpg",
+   "width": 4292,
+   "height": 3217,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 21:41",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33397284835).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Bettie_Serveert_%2833397284835%29.jpg/1280px-Bettie_Serveert_%2833397284835%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33397284835).jpg",
+   "width": 4266,
+   "height": 3198,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 21:44",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33356847236).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bettie_Serveert_%2833356847236%29.jpg/1280px-Bettie_Serveert_%2833356847236%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33356847236).jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk en Peter Visser",
+   "date": "2017-03-10 21:48",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (32583244233).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Bettie_Serveert_%2832583244233%29.jpg/1280px-Bettie_Serveert_%2832583244233%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(32583244233).jpg",
+   "width": 4419,
+   "height": 3314,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 21:47",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33269516231).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Bettie_Serveert_%2833269516231%29.jpg/1280px-Bettie_Serveert_%2833269516231%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33269516231).jpg",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 21:52",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33014244660).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Bettie_Serveert_%2833014244660%29.jpg/1280px-Bettie_Serveert_%2833014244660%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33014244660).jpg",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Bettie Serveert",
+   "date": "2017-03-10 21:52",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33269531281).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Bettie_Serveert_%2833269531281%29.jpg/1280px-Bettie_Serveert_%2833269531281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33269531281).jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 21:55",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (32583360513).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Bettie_Serveert_%2832583360513%29.jpg/1280px-Bettie_Serveert_%2832583360513%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(32583360513).jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 22:03",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33357009926).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Bettie_Serveert_%2833357009926%29.jpg/1280px-Bettie_Serveert_%2833357009926%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33357009926).jpg",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 22:04",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (32554620234).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Bettie_Serveert_%2832554620234%29.jpg/1280px-Bettie_Serveert_%2832554620234%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(32554620234).jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk en Peter Visser",
+   "date": "2017-03-10 22:06",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (32583472313).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Bettie_Serveert_%2832583472313%29.jpg/1280px-Bettie_Serveert_%2832583472313%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(32583472313).jpg",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 22:12",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33357170876).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Bettie_Serveert_%2833357170876%29.jpg/1280px-Bettie_Serveert_%2833357170876%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33357170876).jpg",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 22:18",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33241914912).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Bettie_Serveert_%2833241914912%29.jpg/1280px-Bettie_Serveert_%2833241914912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33241914912).jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 22:22",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33269847051).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Bettie_Serveert_%2833269847051%29.jpg/1280px-Bettie_Serveert_%2833269847051%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33269847051).jpg",
+   "width": 3294,
+   "height": 4393,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 22:23",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33269892141).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Bettie_Serveert_%2833269892141%29.jpg/1280px-Bettie_Serveert_%2833269892141%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33269892141).jpg",
+   "width": 3307,
+   "height": 4411,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 22:27",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33397636645).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Bettie_Serveert_%2833397636645%29.jpg/1280px-Bettie_Serveert_%2833397636645%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33397636645).jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 22:26",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (32583623283).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Bettie_Serveert_%2832583623283%29.jpg/1280px-Bettie_Serveert_%2832583623283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(32583623283).jpg",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Herman Bunskoeke",
+   "date": "2017-03-10 22:27",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33242036862).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Bettie_Serveert_%2833242036862%29.jpg/1280px-Bettie_Serveert_%2833242036862%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33242036862).jpg",
+   "width": 4234,
+   "height": 3174,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk en Peter Visser",
+   "date": "2017-03-10 22:30",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33397722975).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Bettie_Serveert_%2833397722975%29.jpg/1280px-Bettie_Serveert_%2833397722975%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33397722975).jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk en Herman Bunskoeke",
+   "date": "2017-03-10 22:31",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33242086442).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Bettie_Serveert_%2833242086442%29.jpg/1280px-Bettie_Serveert_%2833242086442%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33242086442).jpg",
+   "width": 4516,
+   "height": 3386,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 22:32",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33397824405).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Bettie_Serveert_%2833397824405%29.jpg/1280px-Bettie_Serveert_%2833397824405%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33397824405).jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 22:42",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (32583743773).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Bettie_Serveert_%2832583743773%29.jpg/1280px-Bettie_Serveert_%2832583743773%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(32583743773).jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 22:38",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33014812700).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Bettie_Serveert_%2833014812700%29.jpg/1280px-Bettie_Serveert_%2833014812700%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33014812700).jpg",
+   "width": 4400,
+   "height": 3299,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 22:46",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (32555056894).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Bettie_Serveert_%2832555056894%29.jpg/1280px-Bettie_Serveert_%2832555056894%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(32555056894).jpg",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Herman Bunskoeke",
+   "date": "2017-03-10 22:47",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33013941040).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Bettie_Serveert_%2833013941040%29.jpg/1280px-Bettie_Serveert_%2833013941040%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33013941040).jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk",
+   "date": "2017-03-10 22:59",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (32583042163).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Bettie_Serveert_%2832583042163%29.jpg/1280px-Bettie_Serveert_%2832583042163%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(32583042163).jpg",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Herman Bunskoeke",
+   "date": "2017-03-10 22:59",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert (33013923440).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Bettie_Serveert_%2833013923440%29.jpg/1280px-Bettie_Serveert_%2833013923440%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert_(33013923440).jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Eric de Redelijkheid from Utrecht, Netherlands",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Carol van Dijk en Herman Bunskoeke",
+   "date": "2017-03-10 23:00",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie-S-Planet-val-1994.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Bettie-S-Planet-val-1994.jpg/1280px-Bettie-S-Planet-val-1994.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie-S-Planet-val-1994.jpg",
+   "width": 1500,
+   "height": 1058,
+   "artist": "PeJuam",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Bettie Serveert en Planet Valencia (Albal) en 1994",
+   "date": "1994-05-14",
+   "categories": [
+    "Bettie Serveert"
+   ]
+  },
+  {
+   "file": "File:Bettie Page-2.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Bettie_Page-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Page-2.jpg",
+   "width": 1049,
+   "height": 1200,
+   "artist": "Bettie_Page.jpg: CMG Worldwide derivative work: Jan Arkesteijn",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Bettie Page TM is a Trademark of Bettie Page LLC www.BettiePage.com Licensed by CMG Worldwide, Inc. Photo released by CMG Worldwide for its free use (as shown in permission below)",
+   "date": "2012-03-28 15:19",
+   "categories": [
+    "Bettie Page"
+   ]
+  },
+  {
+   "file": "File:Harris, Bettie (2017) & Lewis (2011) 7185.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Harris%2C_Bettie_%282017%29_%26_Lewis_%282011%29_7185.jpg/1280px-Harris%2C_Bettie_%282017%29_%26_Lewis_%282011%29_7185.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Harris,_Bettie_(2017)_%26_Lewis_(2011)_7185.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Chris Light",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Porter (Rea) Cemetery, Potato Creek State Park.",
+   "date": "2021-09-17 11:42:47",
+   "categories": [
+    "Porter (Rea) Cemetery"
+   ]
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to Mary Lord Harrison, August 20, 1902 - DPLA - e3d1d08106cba9267fd1bc64885b42f9 (page 2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_August_20%2C_1902_-_DPLA_-_e3d1d08106cba9267fd1bc64885b42f9_%28page_2%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_August_20%2C_1902_-_DPLA_-_e3d1d08106cba9267fd1bc64885b42f9_%28page_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison,_August_20,_1902_-_DPLA_-_e3d1d08106cba9267fd1bc64885b42f9_(page_2).jpg",
+   "width": 4823,
+   "height": 5964,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "20 August 1902",
+   "categories": [
+    "Documents related to Benjamin Harrison"
+   ]
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to Mary Lord Harrison, April 12, 1901 - DPLA - 4930c356f8c9f41cb696d0a36c6fe35c (page 1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_April_12%2C_1901_-_DPLA_-_4930c356f8c9f41cb696d0a36c6fe35c_%28page_1%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_April_12%2C_1901_-_DPLA_-_4930c356f8c9f41cb696d0a36c6fe35c_%28page_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison,_April_12,_1901_-_DPLA_-_4930c356f8c9f41cb696d0a36c6fe35c_(page_1).jpg",
+   "width": 3068,
+   "height": 4865,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "12 April 1901",
+   "categories": [
+    "Documents related to Benjamin Harrison"
+   ]
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to Mary Lord Harrison, April 12, 1901 - DPLA - 4930c356f8c9f41cb696d0a36c6fe35c (page 2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_April_12%2C_1901_-_DPLA_-_4930c356f8c9f41cb696d0a36c6fe35c_%28page_2%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_April_12%2C_1901_-_DPLA_-_4930c356f8c9f41cb696d0a36c6fe35c_%28page_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison,_April_12,_1901_-_DPLA_-_4930c356f8c9f41cb696d0a36c6fe35c_(page_2).jpg",
+   "width": 6085,
+   "height": 4871,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "12 April 1901",
+   "categories": [
+    "Documents related to Benjamin Harrison"
+   ]
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to Mary Lord Harrison, April 12, 1901 - DPLA - 4930c356f8c9f41cb696d0a36c6fe35c (page 3).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_April_12%2C_1901_-_DPLA_-_4930c356f8c9f41cb696d0a36c6fe35c_%28page_3%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_April_12%2C_1901_-_DPLA_-_4930c356f8c9f41cb696d0a36c6fe35c_%28page_3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison,_April_12,_1901_-_DPLA_-_4930c356f8c9f41cb696d0a36c6fe35c_(page_3).jpg",
+   "width": 3185,
+   "height": 2554,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "12 April 1901",
+   "categories": [
+    "Documents related to Benjamin Harrison"
+   ]
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to Mary Lord Harrison, April 12, 1901 - DPLA - 4930c356f8c9f41cb696d0a36c6fe35c (page 4).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_April_12%2C_1901_-_DPLA_-_4930c356f8c9f41cb696d0a36c6fe35c_%28page_4%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_April_12%2C_1901_-_DPLA_-_4930c356f8c9f41cb696d0a36c6fe35c_%28page_4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison,_April_12,_1901_-_DPLA_-_4930c356f8c9f41cb696d0a36c6fe35c_(page_4).jpg",
+   "width": 3187,
+   "height": 2565,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "12 April 1901",
+   "categories": [
+    "Documents related to Benjamin Harrison"
+   ]
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to Benjamin Harrison, April 6, 1852 - DPLA - 505b010270059128fa593ccbbb21212f (page 1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Bettie_Harrison_Eaton_letter_to_Benjamin_Harrison%2C_April_6%2C_1852_-_DPLA_-_505b010270059128fa593ccbbb21212f_%28page_1%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_Benjamin_Harrison%2C_April_6%2C_1852_-_DPLA_-_505b010270059128fa593ccbbb21212f_%28page_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_Benjamin_Harrison,_April_6,_1852_-_DPLA_-_505b010270059128fa593ccbbb21212f_(page_1).jpg",
+   "width": 4790,
+   "height": 6034,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "6 April 1852",
+   "categories": [
+    "Documents related to Benjamin Harrison"
+   ]
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to Benjamin Harrison, April 6, 1852 - DPLA - 505b010270059128fa593ccbbb21212f (page 3).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Bettie_Harrison_Eaton_letter_to_Benjamin_Harrison%2C_April_6%2C_1852_-_DPLA_-_505b010270059128fa593ccbbb21212f_%28page_3%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_Benjamin_Harrison%2C_April_6%2C_1852_-_DPLA_-_505b010270059128fa593ccbbb21212f_%28page_3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_Benjamin_Harrison,_April_6,_1852_-_DPLA_-_505b010270059128fa593ccbbb21212f_(page_3).jpg",
+   "width": 4782,
+   "height": 6066,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "6 April 1852",
+   "categories": []
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to John Scott Harrison, December 22, 1877 - DPLA - bcbc231befa74398fe479abc52a9bb80 (page 1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1877_-_DPLA_-_bcbc231befa74398fe479abc52a9bb80_%28page_1%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1877_-_DPLA_-_bcbc231befa74398fe479abc52a9bb80_%28page_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison,_December_22,_1877_-_DPLA_-_bcbc231befa74398fe479abc52a9bb80_(page_1).jpg",
+   "width": 3112,
+   "height": 4895,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "22 December 1877",
+   "categories": [
+    "Documents related to Benjamin Harrison"
+   ]
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to John Scott Harrison, December 22, 1877 - DPLA - bcbc231befa74398fe479abc52a9bb80 (page 3).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1877_-_DPLA_-_bcbc231befa74398fe479abc52a9bb80_%28page_3%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1877_-_DPLA_-_bcbc231befa74398fe479abc52a9bb80_%28page_3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison,_December_22,_1877_-_DPLA_-_bcbc231befa74398fe479abc52a9bb80_(page_3).jpg",
+   "width": 3112,
+   "height": 4907,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "22 December 1877",
+   "categories": [
+    "Documents related to Benjamin Harrison"
+   ]
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to John Scott Harrison, December 22, 1868 - DPLA - 6bad89adc8abfae58eef9e3b58c2f976 (page 1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1868_-_DPLA_-_6bad89adc8abfae58eef9e3b58c2f976_%28page_1%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1868_-_DPLA_-_6bad89adc8abfae58eef9e3b58c2f976_%28page_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison,_December_22,_1868_-_DPLA_-_6bad89adc8abfae58eef9e3b58c2f976_(page_1).jpg",
+   "width": 3122,
+   "height": 4950,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "22 December 1868",
+   "categories": [
+    "Documents related to Benjamin Harrison"
+   ]
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to John Scott Harrison, December 22, 1868 - DPLA - 6bad89adc8abfae58eef9e3b58c2f976 (page 2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1868_-_DPLA_-_6bad89adc8abfae58eef9e3b58c2f976_%28page_2%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1868_-_DPLA_-_6bad89adc8abfae58eef9e3b58c2f976_%28page_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison,_December_22,_1868_-_DPLA_-_6bad89adc8abfae58eef9e3b58c2f976_(page_2).jpg",
+   "width": 6150,
+   "height": 4981,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "22 December 1868",
+   "categories": [
+    "Documents related to Benjamin Harrison"
+   ]
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to John Scott Harrison, December 22, 1868 - DPLA - 6bad89adc8abfae58eef9e3b58c2f976 (page 3).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1868_-_DPLA_-_6bad89adc8abfae58eef9e3b58c2f976_%28page_3%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1868_-_DPLA_-_6bad89adc8abfae58eef9e3b58c2f976_%28page_3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison,_December_22,_1868_-_DPLA_-_6bad89adc8abfae58eef9e3b58c2f976_(page_3).jpg",
+   "width": 3142,
+   "height": 4955,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "22 December 1868",
+   "categories": [
+    "Documents related to Benjamin Harrison"
+   ]
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to John Scott Harrison, December 22, 1868 - DPLA - 6bad89adc8abfae58eef9e3b58c2f976 (page 4).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1868_-_DPLA_-_6bad89adc8abfae58eef9e3b58c2f976_%28page_4%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1868_-_DPLA_-_6bad89adc8abfae58eef9e3b58c2f976_%28page_4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison,_December_22,_1868_-_DPLA_-_6bad89adc8abfae58eef9e3b58c2f976_(page_4).jpg",
+   "width": 3183,
+   "height": 1762,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "22 December 1868",
+   "categories": [
+    "Documents related to Benjamin Harrison"
+   ]
+  },
+  {
+   "file": "File:Nettie Bettie's coffee lounge in Neath town centre - geograph.org.uk - 5066086.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Nettie_Bettie%27s_coffee_lounge_in_Neath_town_centre_-_geograph.org.uk_-_5066086.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Nettie_Bettie%27s_coffee_lounge_in_Neath_town_centre_-_geograph.org.uk_-_5066086.jpg",
+   "width": 800,
+   "height": 797,
+   "artist": "Jaggery",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Nettie Bettie's coffee lounge in Neath town centre",
+   "date": "2016-05-10",
+   "categories": [
+    "Neath"
+   ]
+  },
+  {
+   "file": "File:Dr. Bettie M. Steinberg in laboratory.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/25/Dr._Bettie_M._Steinberg_in_laboratory.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Dr._Bettie_M._Steinberg_in_laboratory.jpg",
+   "width": 1221,
+   "height": 1457,
+   "artist": "Gnsteinberg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Dr. Bettie Steinberg, scientist, in her laboratory",
+   "date": "2023-08-15",
+   "categories": [
+    "Microbiologists from the United States"
+   ]
+  },
+  {
+   "file": "File:Bettie Weaver Elementary School.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Bettie_Weaver_Elementary_School.jpg/1280px-Bettie_Weaver_Elementary_School.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Weaver_Elementary_School.jpg",
+   "width": 3722,
+   "height": 3024,
+   "artist": "Packer1028",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Bettie Weaver Elementary School in Chesterfield County, Virginia.",
+   "date": "2024-04-01 14:56:29",
+   "categories": [
+    "Elementary schools of Chesterfield County Public Schools"
+   ]
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to John Scott Harrison, December 22, 1877 - DPLA - bcbc231befa74398fe479abc52a9bb80 (page 2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1877_-_DPLA_-_bcbc231befa74398fe479abc52a9bb80_%28page_2%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison%2C_December_22%2C_1877_-_DPLA_-_bcbc231befa74398fe479abc52a9bb80_%28page_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_John_Scott_Harrison,_December_22,_1877_-_DPLA_-_bcbc231befa74398fe479abc52a9bb80_(page_2).jpg",
+   "width": 6145,
+   "height": 4929,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "22 December 1877",
+   "categories": []
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to Mary Lord Harrison, August 20, 1902 - DPLA - e3d1d08106cba9267fd1bc64885b42f9 (page 4).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_August_20%2C_1902_-_DPLA_-_e3d1d08106cba9267fd1bc64885b42f9_%28page_4%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_August_20%2C_1902_-_DPLA_-_e3d1d08106cba9267fd1bc64885b42f9_%28page_4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison,_August_20,_1902_-_DPLA_-_e3d1d08106cba9267fd1bc64885b42f9_(page_4).jpg",
+   "width": 3194,
+   "height": 2491,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "20 August 1902",
+   "categories": []
+  },
+  {
+   "file": "File:Bettie Harrison Eaton letter to Mary Lord Harrison, August 20, 1902 - DPLA - e3d1d08106cba9267fd1bc64885b42f9 (page 5).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_August_20%2C_1902_-_DPLA_-_e3d1d08106cba9267fd1bc64885b42f9_%28page_5%29.jpg/1280px-Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison%2C_August_20%2C_1902_-_DPLA_-_e3d1d08106cba9267fd1bc64885b42f9_%28page_5%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Harrison_Eaton_letter_to_Mary_Lord_Harrison,_August_20,_1902_-_DPLA_-_e3d1d08106cba9267fd1bc64885b42f9_(page_5).jpg",
+   "width": 3170,
+   "height": 2471,
+   "artist": "Eaton, Bettie Harrison",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "20 August 1902",
+   "categories": []
+  },
+  {
+   "file": "File:Bettie Building at the University of Cape Town.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Bettie_Building_at_the_University_of_Cape_Town.jpg/1280px-Bettie_Building_at_the_University_of_Cape_Town.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Building_at_the_University_of_Cape_Town.jpg",
+   "width": 3072,
+   "height": 4080,
+   "artist": "Gogontsi",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Bettie Building at the University of Cape Town",
+   "date": "2025-10-08 13:24:40",
+   "categories": [
+    "Buildings of the University of Cape Town",
+    "Upper Campus, University of Cape Town"
+   ]
+  },
+  {
+   "file": "File:Bettie Building Undergarduate Reception at University of Cape Town.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Bettie_Building_Undergarduate_Reception_at_University_of_Cape_Town.jpg/1280px-Bettie_Building_Undergarduate_Reception_at_University_of_Cape_Town.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Building_Undergarduate_Reception_at_University_of_Cape_Town.jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Gogontsi",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Bettie Building Undergraduate Reception at the University of Cape Town",
+   "date": "2025-10-08 13:25:42",
+   "categories": [
+    "Building interiors of the University of Cape Town",
+    "Buildings of the University of Cape Town",
+    "Upper Campus, University of Cape Town"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert, Sint-Niklaas 04-03-2026-1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Bettie_Serveert%2C_Sint-Niklaas_04-03-2026-1.jpg/1280px-Bettie_Serveert%2C_Sint-Niklaas_04-03-2026-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert,_Sint-Niklaas_04-03-2026-1.jpg",
+   "width": 4000,
+   "height": 2252,
+   "artist": "Haggis MacHaggis",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Bettie Serveert concert in De Casino, Sint-Niklaas (Belgium)",
+   "date": "2026-03-04 22:12:09",
+   "categories": [
+    "2026 concerts in Belgium",
+    "Bettie Serveert",
+    "Events at Casino (Sint-Niklaas)"
+   ]
+  },
+  {
+   "file": "File:Bettie Serveert, Sint-Niklaas 04-03-2026-2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Bettie_Serveert%2C_Sint-Niklaas_04-03-2026-2.jpg/1280px-Bettie_Serveert%2C_Sint-Niklaas_04-03-2026-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettie_Serveert,_Sint-Niklaas_04-03-2026-2.jpg",
+   "width": 4000,
+   "height": 2252,
+   "artist": "Haggis MacHaggis",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Bettie Serveert concert in De Casino, Sint-Niklaas (Belgium)",
+   "date": "2026-03-04 22:12:12",
+   "categories": [
+    "2026 concerts in Belgium",
+    "Bettie Serveert",
+    "Events at Casino (Sint-Niklaas)"
+   ]
+  },
+  {
+   "file": "File:Struikelsteen voor Bettie Weijl (1923), Burg. Dijckmeesterweg 1, Zutphen.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/db/Struikelsteen_voor_Bettie_Weijl_%281923%29%2C_Burg._Dijckmeesterweg_1%2C_Zutphen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Struikelsteen_voor_Bettie_Weijl_(1923),_Burg._Dijckmeesterweg_1,_Zutphen.jpg",
+   "width": 1181,
+   "height": 1181,
+   "artist": "FakirNL",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Struikelsteen voor Bettie Weijl (1923), Burg. Dijckmeesterweg 1, Zutphen",
+   "date": "2026-03-18",
+   "categories": [
+    "2026 in Zutphen",
+    "Burg. Dijckmeesterweg (Zutphen)",
+    "Stolpersteine in Zutphen"
+   ]
+  },
+  {
+   "file": "File:Stolperstein voor Bettie Weijl (Zutphen).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/19/Stolperstein_voor_Bettie_Weijl_%28Zutphen%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Stolperstein_voor_Bettie_Weijl_(Zutphen).jpg",
+   "width": 1070,
+   "height": 1033,
+   "artist": "Kattiel",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Stolperstein voor Bettie Weijl (Zutphen)",
+   "date": "2026-04-27 13:24:12",
+   "categories": [
+    "Burg. Dijckmeesterweg (Zutphen)",
+    "Stolpersteine in Zutphen"
+   ]
+  },
+  {
+   "file": "File:Stolpersteine-zwolle-diezerstraat-90-leeuw-jacobs-dina-bettie-de.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Stolpersteine-zwolle-diezerstraat-90-leeuw-jacobs-dina-bettie-de.jpg/1280px-Stolpersteine-zwolle-diezerstraat-90-leeuw-jacobs-dina-bettie-de.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Stolpersteine-zwolle-diezerstraat-90-leeuw-jacobs-dina-bettie-de.jpg",
+   "width": 2582,
+   "height": 2582,
+   "artist": "Momfertje",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Opname van de Stolperstein gelegd ter herinnering aan Dina Bettie de Leeuw-Jacobs.",
+   "date": "2026-10-06",
+   "categories": [
+    "Stolpersteine in Zwolle",
+    "Struikelstenen in Nederland"
+   ]
+  },
+  {
+   "file": "Openverse:ff627f16-3c40-45c7-b3fb-df832306f690",
+   "thumb": "https://live.staticflickr.com/3117/2584620710_ddb9846f37_b.jpg",
+   "page": "https://www.flickr.com/photos/82883988@N00/2584620710",
+   "width": 1024,
+   "height": 819,
+   "artist": "annulla",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description": "P1011354",
+   "categories": [
+    "bettie",
+    "bettiepage",
+    "marilyn",
+    "marilynmonroe",
+    "tattoo",
+    "tourist"
+   ],
+   "provider": "flickr"
+  }
+ ]
+}

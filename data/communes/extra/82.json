@@ -1,0 +1,93 @@
+{
+ "id": 82,
+ "name": "Vavoua",
+ "department": "Vavoua",
+ "region": "Haut-Sassandra",
+ "wikidata": "Q12712267",
+ "facts": {
+  "area_km2": 6233.0,
+  "elevation_m": 276.0,
+  "commonsCategory": "Vavoua"
+ },
+ "people": [
+  {
+   "qid": "Q1893292",
+   "name": "Marcellin Yao Kouadio",
+   "description": "prélat catholique ivoirien",
+   "occupations": "prêtre catholique, théologien ou théologienne, évêque catholique",
+   "born": "1960-01-10",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Marcellin_Yao_Kouadio",
+   "en": "https://en.wikipedia.org/wiki/Marcellin_Yao_Kouadio",
+   "sitelinks": 11
+  },
+  {
+   "qid": "Q106936212",
+   "name": "Léonce Kouadio",
+   "description": "german-Ivorian footballer",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1998-12-27",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/L%C3%A9once_Kouadio",
+   "sitelinks": 2
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q140695111",
+   "name": "bouhitafla",
+   "description": "Village situé dans le département de vavoua",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q140695151",
+   "name": "Déma",
+   "description": "Village situé dans le département de vavoua",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q140695196",
+   "name": "Gouabafla",
+   "description": "Village situé dans le département de vavoua",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Vavoua",
+  "url": "https://en.wikipedia.org/wiki/Vavoua",
+  "text": "Vavoua is a city in west-central Ivory Coast. It is a sub-prefecture of and the seat of Vavoua Department in Haut-Sassandra Region, Sassandra-Marahoué District. Vavoua is also a commune. In the 2021 census, its population was 132,528.\nIn October 2018, the city elected Bonaventure Kalou, the former international Ivorian footballer, as its new mayor.\nIn 2021, the population of the sub-prefecture of Vavoua was 132,528.\n\n\n== Villages ==\nThe 14 villages of the sub-prefecture of Vavoua and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Vavoua (département)",
+  "url": "https://fr.wikipedia.org/wiki/Vavoua_(d%C3%A9partement)",
+  "text": "Le département de Vavoua est un département de Côte d'Ivoire. \n\n\n== Histoire ==\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Guessabo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Guessabo.jpg/1280px-Guessabo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Guessabo.jpg",
+   "width": 3120,
+   "height": 4160,
+   "artist": "Falletpaterne",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La grotte le dania",
+   "date": "Fallet",
+   "categories": [
+    "Buildings in Daloa",
+    "Vavoua"
+   ]
+  }
+ ]
+}

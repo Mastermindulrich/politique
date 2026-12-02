@@ -1,0 +1,691 @@
+{
+ "id": 8,
+ "name": "Port-Bouët",
+ "department": "Abidjan",
+ "region": "District autonome d'Abidjan",
+ "wikidata": "Q1491106",
+ "facts": {
+  "elevation_m": 9.0,
+  "commonsCategory": "Port-Bouët"
+ },
+ "people": [
+  {
+   "qid": "Q3577104",
+   "name": "Eugène Koffi Kouamé",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-02-07",
+   "died": "2017-07-10",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Koffi_Kouam%C3%A9",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q87470007",
+   "name": "Azata Soro",
+   "description": "actrice et réalisatrice burkinabè",
+   "occupations": "acteur ou actrice, réalisateur ou réalisatrice de cinéma",
+   "born": "1980-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Azata_Soro",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q1158198",
+   "name": "Damana Adia Pickass",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1970-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Damana_Pickass",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q137757508",
+   "name": "Angelo Papa",
+   "description": "chanteur ivoirien",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1972-03-03",
+   "died": "2025-12-03",
+   "fr": "https://fr.wikipedia.org/wiki/Angelo_Papa",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141484789",
+   "name": "Kaboré Abdoul Djalilou",
+   "description": "entrepreneur burkinabè",
+   "occupations": "entrepreneur ou entrepreneuse",
+   "born": "1997-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q136697998",
+   "name": "Gaston Demand Goh",
+   "description": "playwright",
+   "occupations": "dramaturge, comptable",
+   "born": "1940-09-06",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137107370",
+   "name": "Touré Adissa",
+   "description": "femme politique ivoirienne",
+   "occupations": "",
+   "born": "1970-07-11",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q1165280",
+   "name": "aéroport international Félix-Houphouët-Boigny",
+   "description": "aéroport desservant Abidjan, Cote D'Ivoire",
+   "type": "aérodrome recevant du trafic commercial régulier",
+   "image": "Felix HOUPHOUET-BOIGNY INT. AIRPORT. ABIDJAN - panoramio.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/A%C3%A9roport_international_F%C3%A9lix-Houphou%C3%ABt-Boigny",
+   "sitelinks": 37
+  },
+  {
+   "qid": "Q3563651",
+   "name": "Vridi",
+   "description": "quartier de Port-Bouët (Abidjan, Côte d'Ivoire)",
+   "type": "quartier",
+   "image": "Vridi1.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Vridi",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q108007905",
+   "name": "Anani-Amamou",
+   "description": "village de Port-Bouët, Abidjan",
+   "type": "établissement humain",
+   "image": "2021-08 Anani-Amamou by Benoit Soubeyran 01.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Anani-Amamou",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q19406854",
+   "name": "centrale thermique de Vridi",
+   "description": "",
+   "type": "centrale électrique au gaz",
+   "image": "",
+   "fr": "",
+   "sitelinks": 2
+  }
+ ],
+ "en": {
+  "title": "Port-Bouët",
+  "url": "https://en.wikipedia.org/wiki/Port-Bou%C3%ABt",
+  "text": "Port-Bouët is a suburb of Abidjan, Ivory Coast. It is one of the 10 urban communes of the city. Port-Bouët is one of four communes of Abidjan that are entirely south of Ébrié Lagoon, the others being Treichville, Koumassi, and Marcory.\nPort-Bouët had not been inhabited until around 1930. The Port Bouët/Petit Bassam lighthouse (French: Phare de Port Bouët (Petit Bassam)) was built in the early 1930s. \nFélix-Houphouët-Boigny International Airport (French: Aéroport international Félix Houphouët-Boigny or Aéroport international Abidjan) is located in Port-Bouët, as well as the Abidjan Exhibition Centre.\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Statue Horthense Aka Angui.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Statue_Horthense_Aka_Angui.jpg/1280px-Statue_Horthense_Aka_Angui.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Statue_Horthense_Aka_Angui.jpg",
+   "width": 16320,
+   "height": 12240,
+   "artist": "Le gracié",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Photographie de la statue de Hortense Aka Angui située dans la commune de Port-Bouët à Abidjan, en Côte d’Ivoire.",
+   "date": "2026-01-30 08:28:08",
+   "categories": [
+    "Buste de Hortense Aka Anghui"
+   ]
+  },
+  {
+   "file": "File:Boulevard Jean-Baptiste Mockey – Gonzagueville Abidjan 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Boulevard_Jean-Baptiste_Mockey_%E2%80%93_Gonzagueville_Abidjan_1.jpg/1280px-Boulevard_Jean-Baptiste_Mockey_%E2%80%93_Gonzagueville_Abidjan_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boulevard_Jean-Baptiste_Mockey_%E2%80%93_Gonzagueville_Abidjan_1.jpg",
+   "width": 6016,
+   "height": 4016,
+   "artist": "Edison McCullen",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Boulevard Jean-Baptiste Mockey à hauteur de Gonzagueville, aussi appelé Voie Express de Bassam",
+   "date": "2026-02-26 21:49:09",
+   "categories": [
+    "Abidjan in the 2020s",
+    "Light painting",
+    "Port-Bouët",
+    "Transport in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Boulevard Jean-Baptiste Mockey – Gonzagueville Abidjan - 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Boulevard_Jean-Baptiste_Mockey_%E2%80%93_Gonzagueville_Abidjan_-_2.jpg/1280px-Boulevard_Jean-Baptiste_Mockey_%E2%80%93_Gonzagueville_Abidjan_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boulevard_Jean-Baptiste_Mockey_%E2%80%93_Gonzagueville_Abidjan_-_2.jpg",
+   "width": 6016,
+   "height": 4016,
+   "artist": "Edison McCullen",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Boulevard Jean-Baptiste Mockey à hauteur de Gonzagueville, aussi appelé Voie Express de Bassam",
+   "date": "2026-02-26 21:58:33",
+   "categories": [
+    "Abidjan in the 2020s",
+    "Light painting",
+    "Port-Bouët",
+    "Transport in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Boulevard Jean-Baptiste Mockey – Gonzagueville Abidjan - 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Boulevard_Jean-Baptiste_Mockey_%E2%80%93_Gonzagueville_Abidjan_-_3.jpg/1280px-Boulevard_Jean-Baptiste_Mockey_%E2%80%93_Gonzagueville_Abidjan_-_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boulevard_Jean-Baptiste_Mockey_%E2%80%93_Gonzagueville_Abidjan_-_3.jpg",
+   "width": 6016,
+   "height": 4016,
+   "artist": "Edison McCullen",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Boulevard Jean-Baptiste Mockey à hauteur de Gonzagueville, aussi appelé Voie Express de Bassam",
+   "date": "2026-02-26 21:58:33",
+   "categories": [
+    "Abidjan in the 2020s",
+    "Light painting",
+    "Port-Bouët",
+    "Transport in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Jeux d'eau à Port Bouet avec pirogues et plongeurs - btv1b10103121m.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Jeux_d%27eau_%C3%A0_Port_Bouet_avec_pirogues_et_plongeurs_-_btv1b10103121m.jpg/1280px-Jeux_d%27eau_%C3%A0_Port_Bouet_avec_pirogues_et_plongeurs_-_btv1b10103121m.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Jeux_d%27eau_%C3%A0_Port_Bouet_avec_pirogues_et_plongeurs_-_btv1b10103121m.jpg",
+   "width": 5554,
+   "height": 3799,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Habitat Agronomie -- Histoire Côte d'Ivoire Populations et cultures Port Embarcation légère Abidjan Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1909date QS:P571,+19",
+   "categories": [
+    "1909 in Ivory Coast",
+    "Port-Bouët"
+   ]
+  },
+  {
+   "file": "File:Bord d'une plage à Port Bouët.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Bord_d%27une_plage_%C3%A0_Port_Bou%C3%ABt.jpg/1280px-Bord_d%27une_plage_%C3%A0_Port_Bou%C3%ABt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bord_d%27une_plage_%C3%A0_Port_Bou%C3%ABt.jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "une plage à Port Bouët",
+   "date": "2026-01-21 16:35:11",
+   "categories": [
+    "Retour à Commons 2025",
+    "Wikimedia Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Wôrô wôrô de Port-Bouët.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/W%C3%B4r%C3%B4_w%C3%B4r%C3%B4_de_Port-Bou%C3%ABt.jpg/1280px-W%C3%B4r%C3%B4_w%C3%B4r%C3%B4_de_Port-Bou%C3%ABt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:W%C3%B4r%C3%B4_w%C3%B4r%C3%B4_de_Port-Bou%C3%ABt.jpg",
+   "width": 4070,
+   "height": 2624,
+   "artist": "SYLLA Cheick 225",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Wôrô wôrô moyen de transport, qui assure au quotidien le déplacement des personnes,des biens et des marchandises",
+   "date": "2020-03-15 15:08:54",
+   "categories": [
+    "Motor vehicles in Ivory Coast",
+    "Port-Bouët"
+   ]
+  },
+  {
+   "file": "File:Entree de la mairie de port bouet.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Entree_de_la_mairie_de_port_bouet.jpg/1280px-Entree_de_la_mairie_de_port_bouet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entree_de_la_mairie_de_port_bouet.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Touremyriam01",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "mairie de la commune de port bouet",
+   "date": "2023-10-10 12:17:19",
+   "categories": [
+    "Port-Bouët"
+   ]
+  },
+  {
+   "file": "File:FAN zone SENY FOFANA PORT-BOUET 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/FAN_zone_SENY_FOFANA_PORT-BOUET_03.jpg/1280px-FAN_zone_SENY_FOFANA_PORT-BOUET_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:FAN_zone_SENY_FOFANA_PORT-BOUET_03.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone SENY FOFANA PORT-BOUET espace d'accueil des supporters pour les diffusions des matchs de la CAN 2023 en Côte d'Ivoire.",
+   "date": "2024-01-27 17:11:02",
+   "categories": [
+    "2023 Africa Cup of Nations in Port-Bouët"
+   ]
+  },
+  {
+   "file": "File:FAN zone SENY FOFANA PORT-BOUET 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/FAN_zone_SENY_FOFANA_PORT-BOUET_02.jpg/1280px-FAN_zone_SENY_FOFANA_PORT-BOUET_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:FAN_zone_SENY_FOFANA_PORT-BOUET_02.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone SENY FOFANA PORT-BOUET espace d'accueil des supporters pour les diffusions des matchs de la CAN 2023 en Côte d'Ivoire.",
+   "date": "2024-01-27 17:11:02",
+   "categories": [
+    "2023 Africa Cup of Nations in Port-Bouët"
+   ]
+  },
+  {
+   "file": "File:FAN zone SENY FOFANA PORT-BOUET 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/FAN_zone_SENY_FOFANA_PORT-BOUET_01.jpg/1280px-FAN_zone_SENY_FOFANA_PORT-BOUET_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:FAN_zone_SENY_FOFANA_PORT-BOUET_01.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone SENY FOFANA PORT-BOUET espace d'accueil des supporters pour les diffusions des matchs de la CAN 2023 en Côte d'Ivoire.",
+   "date": "2024-01-27 17:11:02",
+   "categories": [
+    "2023 Africa Cup of Nations in Port-Bouët"
+   ]
+  },
+  {
+   "file": "File:FAN zone SENY FOFANA PORT-BOUET 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/FAN_zone_SENY_FOFANA_PORT-BOUET_05.jpg/1280px-FAN_zone_SENY_FOFANA_PORT-BOUET_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:FAN_zone_SENY_FOFANA_PORT-BOUET_05.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone SENY FOFANA PORT-BOUET espace d'accueil des supporters pour les diffusions des matchs de la CAN 2023 en Côte d'Ivoire.",
+   "date": "2024-01-27 17:11:02",
+   "categories": [
+    "2023 Africa Cup of Nations in Port-Bouët"
+   ]
+  },
+  {
+   "file": "File:FAN zone SENY FOFANA PORT-BOUET 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/FAN_zone_SENY_FOFANA_PORT-BOUET_06.jpg/1280px-FAN_zone_SENY_FOFANA_PORT-BOUET_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:FAN_zone_SENY_FOFANA_PORT-BOUET_06.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone SENY FOFANA PORT-BOUET espace d'accueil des supporters pour les diffusions des matchs de la CAN 2023 en Côte d'Ivoire.",
+   "date": "2024-01-27 17:11:02",
+   "categories": [
+    "2023 Africa Cup of Nations in Port-Bouët",
+    "Fan zone"
+   ]
+  },
+  {
+   "file": "File:FAN zone SENY FOFANA PORT-BOUET 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/FAN_zone_SENY_FOFANA_PORT-BOUET_07.jpg/1280px-FAN_zone_SENY_FOFANA_PORT-BOUET_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:FAN_zone_SENY_FOFANA_PORT-BOUET_07.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone SENY FOFANA PORT-BOUET espace d'accueil des supporters pour les diffusions des matchs de la CAN 2023 en Côte d'Ivoire.",
+   "date": "2024-01-27 17:11:02",
+   "categories": [
+    "2023 Africa Cup of Nations in Port-Bouët",
+    "Fan zone"
+   ]
+  },
+  {
+   "file": "File:FAN zone SENY FOFANA PORT-BOUET 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/FAN_zone_SENY_FOFANA_PORT-BOUET_09.jpg/1280px-FAN_zone_SENY_FOFANA_PORT-BOUET_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:FAN_zone_SENY_FOFANA_PORT-BOUET_09.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone SENY FOFANA PORT-BOUET espace d'accueil des supporters pour les diffusions des matchs de la CAN 2023 en Côte d'Ivoire.",
+   "date": "2024-01-27 17:11:02",
+   "categories": [
+    "2023 Africa Cup of Nations in Port-Bouët"
+   ]
+  },
+  {
+   "file": "File:FAN zone SENY FOFANA PORT-BOUET 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/FAN_zone_SENY_FOFANA_PORT-BOUET_08.jpg/1280px-FAN_zone_SENY_FOFANA_PORT-BOUET_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:FAN_zone_SENY_FOFANA_PORT-BOUET_08.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone SENY FOFANA PORT-BOUET espace d'accueil des supporters pour les diffusions des matchs de la CAN 2023 en Côte d'Ivoire.",
+   "date": "2024-01-27 17:11:02",
+   "categories": [
+    "2023 Africa Cup of Nations in Port-Bouët"
+   ]
+  },
+  {
+   "file": "File:FAN zone SENY FOFANA PORT-BOUET 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/FAN_zone_SENY_FOFANA_PORT-BOUET_10.jpg/1280px-FAN_zone_SENY_FOFANA_PORT-BOUET_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:FAN_zone_SENY_FOFANA_PORT-BOUET_10.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone SENY FOFANA PORT-BOUET espace d'accueil des supporters pour les diffusions des matchs de la CAN 2023 en Côte d'Ivoire.",
+   "date": "2024-01-27 17:11:02",
+   "categories": [
+    "2023 Africa Cup of Nations in Port-Bouët"
+   ]
+  },
+  {
+   "file": "File:FAN zone SENY FOFANA PORT-BOUET 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/FAN_zone_SENY_FOFANA_PORT-BOUET_12.jpg/1280px-FAN_zone_SENY_FOFANA_PORT-BOUET_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:FAN_zone_SENY_FOFANA_PORT-BOUET_12.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone SENY FOFANA PORT-BOUET espace d'accueil des supporters pour les diffusions des matchs de la CAN 2023 en Côte d'Ivoire.",
+   "date": "2024-01-27 17:11:02",
+   "categories": [
+    "2023 Africa Cup of Nations in Port-Bouët"
+   ]
+  },
+  {
+   "file": "File:FAN zone SENY FOFANA PORT-BOUET 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/FAN_zone_SENY_FOFANA_PORT-BOUET_11.jpg/1280px-FAN_zone_SENY_FOFANA_PORT-BOUET_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:FAN_zone_SENY_FOFANA_PORT-BOUET_11.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone SENY FOFANA PORT-BOUET espace d'accueil des supporters pour les diffusions des matchs de la CAN 2023 en Côte d'Ivoire.",
+   "date": "2024-01-27 17:11:02",
+   "categories": [
+    "2023 Africa Cup of Nations in Port-Bouët"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_01.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_01.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:48:43",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_02.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_02.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:48:44",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_03.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_03.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:48:48",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_06.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_06.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:48:54",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_05.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_05.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:48:52",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_04.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_04.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:48:49",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_07.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_07.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:48:56",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_08.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_08.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:48:59",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_09.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_09.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:49:10",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_10.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_10.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:50:39",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_11.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_11.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:50:40",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_12.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_12.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:50:59",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_15.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_15.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:51:12",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_13.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_13.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:51:04",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 16.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_16.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_16.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:51:14",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Carrefour Akwaba aéroport Port-Bouët 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_14.jpg/1280px-Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrefour_Akwaba_a%C3%A9roport_Port-Bou%C3%ABt_14.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Carrefour Akwaba aéroport Port-Bouët",
+   "date": "2024-06-13 10:51:06",
+   "categories": [
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Riverains et secours autour des débris recueillis après le crash d’avion au Port Bouet, 14 octobre 2017.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Riverains_et_secours_autour_des_d%C3%A9bris_recueillis_apr%C3%A8s_le_crash_d%E2%80%99avion_au_Port_Bouet%2C_14_octobre_2017.jpg/1280px-Riverains_et_secours_autour_des_d%C3%A9bris_recueillis_apr%C3%A8s_le_crash_d%E2%80%99avion_au_Port_Bouet%2C_14_octobre_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Riverains_et_secours_autour_des_d%C3%A9bris_recueillis_apr%C3%A8s_le_crash_d%E2%80%99avion_au_Port_Bouet,_14_octobre_2017.jpg",
+   "width": 1920,
+   "height": 1080,
+   "artist": "Narita Namasté (VOA)",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Les riverains et les secours autour d’un débris d’appareil recueilli après le crash d’avion au Port Bouet, au large d’Abidjan, Côte d’ivoire, 14 octobre 2017. (VOA/Narita Namasté)",
+   "date": "2017-10-14",
+   "categories": [
+    "2017 Valan International Antonov An-26 crash",
+    "People of Abidjan"
+   ]
+  }
+ ]
+}

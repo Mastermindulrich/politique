@@ -1,0 +1,44 @@
+{
+ "id": 46,
+ "name": "Tiébissou",
+ "department": "Tiébissou",
+ "region": "Bélier",
+ "wikidata": "Q2437339",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q4916183",
+   "name": "Bireme Diouf",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1984-07-02",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Bireme_Diouf",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q40215652",
+   "name": "Yann Emmanuel Affi",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1995-11-11",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Yann_Emmanuel_Affi",
+   "sitelinks": 6
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Tiébissou",
+  "url": "https://en.wikipedia.org/wiki/Ti%C3%A9bissou",
+  "text": "Tiébissou is a town in central Ivory Coast. It is a sub-prefecture of and the seat of Tiébissou Department in Bélier Region, Lacs District. Tiébissou is also a commune.\nIn 2021, the population of the sub-prefecture of Tiébissou was 65,251.\n\n\n== Villages ==\nThe 37 villages of the sub-prefecture of Tiébissou and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Tiébissou (département)",
+  "url": "https://fr.wikipedia.org/wiki/Ti%C3%A9bissou_(d%C3%A9partement)",
+  "text": "Le département de Tiébissou est un département de Côte d'Ivoire.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

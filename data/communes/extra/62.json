@@ -1,0 +1,667 @@
+{
+ "id": 62,
+ "name": "Jacqueville",
+ "department": "Jacqueville",
+ "region": "Grands-Ponts",
+ "wikidata": "Q6121011",
+ "facts": {
+  "elevation_m": 12.0,
+  "commonsCategory": "Jacqueville"
+ },
+ "people": [
+  {
+   "qid": "Q110796062",
+   "name": "Jean-Sylvain Emien Mambé",
+   "description": "prélat catholique ivoirien",
+   "occupations": "prêtre catholique, évêque catholique",
+   "born": "1970-09-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Sylvain_Emien_Mamb%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Jean-Sylvain_Emien_Mamb%C3%A9",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q726911",
+   "name": "Philippe Yacé",
+   "description": "homme politique ivoirien",
+   "occupations": "juge, personnalité politique",
+   "born": "1920-01-23",
+   "died": "1998-11-29",
+   "fr": "https://fr.wikipedia.org/wiki/Philippe_Yac%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Philippe_Yac%C3%A9",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q56307598",
+   "name": "Bertin B. Doutéo",
+   "description": "haut fonctionnaire et écrivain ivoirien",
+   "occupations": "poète ou poétesse",
+   "born": "1927-06-20",
+   "died": "1990-11-15",
+   "fr": "https://fr.wikipedia.org/wiki/Bertin_B._Dout%C3%A9o",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q124622936",
+   "name": "Michel Thew Adjié",
+   "description": "écrivain et poète ivoirien",
+   "occupations": "poète ou poétesse, écrivain ou écrivaine",
+   "born": "1924-11-23",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Michel_Thew_Adji%C3%A9",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q136953696",
+   "name": "Q136953696",
+   "description": "conteur, musicien, acteur de la vie sociale (1947-2018)",
+   "occupations": "musicien ou musicienne, conteur ou conteuse",
+   "born": "1947-01-15",
+   "died": "2018-03-24",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q2821801",
+   "name": "Abraco",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abraco",
+   "sitelinks": 2
+  }
+ ],
+ "en": {
+  "title": "Jacqueville",
+  "url": "https://en.wikipedia.org/wiki/Jacqueville",
+  "text": "Jacqueville (French pronunciation: [ʒakvil]) is a coastal town in southern Ivory Coast. It is a sub-prefecture of and the seat of Jacqueville Department in Grands-Ponts Region, Lagunes District. Jacqueville is also a commune. The town is 40 kilometres west of Abidjan.\nJacqueville is so named because it was the first place in Ivory Coast where the Union Jack was raised when the British originally occupied the country. It grew as a French colonial slave port, but is now primarily a fishing port and seaside resort.\nJacqueville is virtually an island, separated from most of the country by the Ébrié Lagoon, its other shore being on the Gulf of Guinea. Until March 2015, when a 776-metre bridge was opened, the only way to reach the island involved taking a ferry across the lagoon.\nJacqueville is noteworthy for the local pineapples (\"ananas sauvage\"), which are long narrow and have completely white and very sweet flesh. When nitrate fertilisers are used in their cultivation they become yellow and taste much more like a conventional pineapple.\nIn 2014, the population of the sub-prefecture of Jacqueville was 32,288.\n\n\n== Villages ==\nThe 23 villages of the sub-prefecture of Jacqueville and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Espace Dirabou à Jacquevile en 2026 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Espace_Dirabou_%C3%A0_Jacquevile_en_2026_02.jpg/1280px-Espace_Dirabou_%C3%A0_Jacquevile_en_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Espace_Dirabou_%C3%A0_Jacquevile_en_2026_02.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Espace Dirabou à Jacquevile en 2026",
+   "date": "2025-12-04 10:27:26",
+   "categories": [
+    "Buildings in Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Espace Dirabou à Jacquevile en 2026 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Espace_Dirabou_%C3%A0_Jacquevile_en_2026_01.jpg/1280px-Espace_Dirabou_%C3%A0_Jacquevile_en_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Espace_Dirabou_%C3%A0_Jacquevile_en_2026_01.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Espace Dirabou à Jacquevile en 2026",
+   "date": "2025-12-04 10:24:57",
+   "categories": [
+    "Buildings in Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Espace Dirabou à Jacquevile en 2026 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Espace_Dirabou_%C3%A0_Jacquevile_en_2026_03.jpg/1280px-Espace_Dirabou_%C3%A0_Jacquevile_en_2026_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Espace_Dirabou_%C3%A0_Jacquevile_en_2026_03.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Espace Dirabou à Jacquevile en 2026",
+   "date": "2025-12-04 10:25:54",
+   "categories": [
+    "Buildings in Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Lycée municipal Jacqueville en 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Lyc%C3%A9e_municipal_Jacqueville_en_2026.jpg/1280px-Lyc%C3%A9e_municipal_Jacqueville_en_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lyc%C3%A9e_municipal_Jacqueville_en_2026.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Lycée municipal Jacqueville en 2026",
+   "date": "2025-12-04 10:54:21",
+   "categories": [
+    "School in Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Main road in Jacqueville.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Main_road_in_Jacqueville.jpg/1280px-Main_road_in_Jacqueville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Main_road_in_Jacqueville.jpg",
+   "width": 5712,
+   "height": 4284,
+   "artist": "Cca Raheem",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Voie principale à Jacqueville",
+   "date": "2026-05-21 09:33:18",
+   "categories": [
+    "Transport in Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Taxi moto Jacqueville.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Taxi_moto_Jacqueville.jpg/1280px-Taxi_moto_Jacqueville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Taxi_moto_Jacqueville.jpg",
+   "width": 5712,
+   "height": 4284,
+   "artist": "Cca Raheem",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Taxi moto de la commune de Jacqueville",
+   "date": "2026-05-21 10:23:11",
+   "categories": [
+    "Transport in Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Masque lors d'un festival.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Masque_lors_d%27un_festival.jpg/1280px-Masque_lors_d%27un_festival.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Masque_lors_d%27un_festival.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Zariott",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Masque béninois participant au Festival des 3A à Jacqueville",
+   "date": "2019-08-17 11:12:07",
+   "categories": [
+    "Culture in Jacqueville",
+    "Masks of Benin"
+   ]
+  },
+  {
+   "file": "File:Masque du Bénin.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Masque_du_B%C3%A9nin.jpg/1280px-Masque_du_B%C3%A9nin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Masque_du_B%C3%A9nin.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Zariott",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Célébration du Festival des 3A de Jacqueville",
+   "date": "2019-08-17 10:58:18",
+   "categories": [
+    "Culture in Jacqueville",
+    "Masks of Benin"
+   ]
+  },
+  {
+   "file": "File:Femmes de Jacqueville.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Femmes_de_Jacqueville.jpg/1280px-Femmes_de_Jacqueville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Femmes_de_Jacqueville.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Zariott",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Femmes de Jacqueville dansant lors du Festival des 3A",
+   "date": "2019-08-17 15:57:22",
+   "categories": [
+    "Culture in Jacqueville",
+    "Dance of Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Danseuses de Jacqueville.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Danseuses_de_Jacqueville.jpg/1280px-Danseuses_de_Jacqueville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danseuses_de_Jacqueville.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Zariott",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Femmes de Jacqueville dansant lors du Festival des 3A",
+   "date": "2019-08-17 15:57:53",
+   "categories": [
+    "Culture in Jacqueville",
+    "Dance of Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Tricycle ou Taxi-moto.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Tricycle_ou_Taxi-moto.jpg/1280px-Tricycle_ou_Taxi-moto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tricycle_ou_Taxi-moto.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Zariott",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image with the theme \"Africa on the Move or Transport\" from: Ivory Coast",
+   "date": "2019-08-17 12:05:39",
+   "categories": [
+    "Apsonic AP150",
+    "Auto-rickshaws in Ivory Coast",
+    "Transport in Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Lycée professionnel de Jacqueville.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Lyc%C3%A9e_professionnel_de_Jacqueville.jpg/1280px-Lyc%C3%A9e_professionnel_de_Jacqueville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lyc%C3%A9e_professionnel_de_Jacqueville.jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "ANIAMAN 21",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La cour du lycée professionnel de Jacqueville",
+   "date": "2026-02-17 17:46:09",
+   "categories": [
+    "Retour à Commons 2025"
+   ]
+  },
+  {
+   "file": "File:Lagune Ebrié à Jacqueville en 2026 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Lagune_Ebri%C3%A9_%C3%A0_Jacqueville_en_2026_03.jpg/1280px-Lagune_Ebri%C3%A9_%C3%A0_Jacqueville_en_2026_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lagune_Ebri%C3%A9_%C3%A0_Jacqueville_en_2026_03.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Lagune Ebrié à Jacqueville en 2026",
+   "date": "2026-05-21 10:29:54",
+   "categories": [
+    "Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Lagune Ebrié à Jacqueville en 2026 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Lagune_Ebri%C3%A9_%C3%A0_Jacqueville_en_2026_04.jpg/1280px-Lagune_Ebri%C3%A9_%C3%A0_Jacqueville_en_2026_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lagune_Ebri%C3%A9_%C3%A0_Jacqueville_en_2026_04.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Lagune Ebrié à Jacqueville en 2026",
+   "date": "2026-05-21 10:29:04",
+   "categories": [
+    "Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Lagune Ebrié à Jacqueville en 2026 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Lagune_Ebri%C3%A9_%C3%A0_Jacqueville_en_2026_01.jpg/1280px-Lagune_Ebri%C3%A9_%C3%A0_Jacqueville_en_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lagune_Ebri%C3%A9_%C3%A0_Jacqueville_en_2026_01.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Lagune Ebrié à Jacqueville en 2026",
+   "date": "2026-05-21 10:34:54",
+   "categories": [
+    "Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Lagune Ebrié à Jacqueville en 2026 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Lagune_Ebri%C3%A9_%C3%A0_Jacqueville_en_2026_02.jpg/1280px-Lagune_Ebri%C3%A9_%C3%A0_Jacqueville_en_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lagune_Ebri%C3%A9_%C3%A0_Jacqueville_en_2026_02.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Lagune Ebrié à Jacqueville en 2026",
+   "date": "2026-05-21 10:29:33",
+   "categories": [
+    "Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Espace vert du lycée professionnel de Jacqueville.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Espace_vert_du_lyc%C3%A9e_professionnel_de_Jacqueville.jpg/1280px-Espace_vert_du_lyc%C3%A9e_professionnel_de_Jacqueville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Espace_vert_du_lyc%C3%A9e_professionnel_de_Jacqueville.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "ChachaKone",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Espace vert du lycée professionnel de Jacqueville",
+   "date": "2026-05-21 09:58:50",
+   "categories": [
+    "Jacqueville",
+    "School in Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Station à Jacqueville en 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Station_%C3%A0_Jacqueville_en_2026.jpg/1280px-Station_%C3%A0_Jacqueville_en_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Station_%C3%A0_Jacqueville_en_2026.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Station à Jacqueville en 2026",
+   "date": "2026-05-21 09:11:07",
+   "categories": [
+    "Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Plage à Jacqueville en 2026 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Plage_%C3%A0_Jacqueville_en_2026_02.jpg/1280px-Plage_%C3%A0_Jacqueville_en_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_Jacqueville_en_2026_02.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Plage à Jacqueville en 2026",
+   "date": "2026-05-21 09:56:29",
+   "categories": [
+    "Beach at Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Plage à Jacqueville en 2026 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Plage_%C3%A0_Jacqueville_en_2026_03.jpg/1280px-Plage_%C3%A0_Jacqueville_en_2026_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_Jacqueville_en_2026_03.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Plage à Jacqueville en 2026",
+   "date": "2026-05-21 09:55:01",
+   "categories": [
+    "Beach at Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Plage à Jacqueville en 2026 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Plage_%C3%A0_Jacqueville_en_2026_01.jpg/1280px-Plage_%C3%A0_Jacqueville_en_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_Jacqueville_en_2026_01.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Plage à Jacqueville en 2026",
+   "date": "2026-05-21 09:57:53",
+   "categories": [
+    "Beach at Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Véhicule de l' ambulance de l'hôpital général de Jacqueville.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/V%C3%A9hicule_de_l%27_ambulance_de_l%27h%C3%B4pital_g%C3%A9n%C3%A9ral_de_Jacqueville.jpg/1280px-V%C3%A9hicule_de_l%27_ambulance_de_l%27h%C3%B4pital_g%C3%A9n%C3%A9ral_de_Jacqueville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:V%C3%A9hicule_de_l%27_ambulance_de_l%27h%C3%B4pital_g%C3%A9n%C3%A9ral_de_Jacqueville.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "ChachaKone",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Véhicule de l'ambulance de l'hôpital général de Jacqueville",
+   "date": "2026-05-21 09:24:07",
+   "categories": [
+    "Ambulances",
+    "Jacqueville",
+    "Transport in Jacqueville"
+   ]
+  },
+  {
+   "file": "File:Jacqueville-FR-77-abribus-1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Jacqueville-FR-77-abribus-1.jpg/1280px-Jacqueville-FR-77-abribus-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Jacqueville-FR-77-abribus-1.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "François GOGLINS",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Jacqueville (Seine-et-Marne, France)",
+   "date": "2015-12-22 11:38:23",
+   "categories": [
+    "Buildings in Amponville",
+    "Bus shelters in Seine-et-Marne",
+    "December 2015 in Seine-et-Marne",
+    "Jacqueville (Seine-et-Marne)"
+   ]
+  },
+  {
+   "file": "File:Jacqueville-FR-77-abribus-2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Jacqueville-FR-77-abribus-2.jpg/1280px-Jacqueville-FR-77-abribus-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Jacqueville-FR-77-abribus-2.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "François GOGLINS",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Jacqueville (Seine-et-Marne, France)",
+   "date": "2015-12-22 11:39:55",
+   "categories": [
+    "Buildings in Amponville",
+    "Bus shelters in Seine-et-Marne",
+    "December 2015 in Seine-et-Marne",
+    "Jacqueville (Seine-et-Marne)"
+   ]
+  },
+  {
+   "file": "File:Jacqueville-FR-77-panneau d'agglomération-1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Jacqueville-FR-77-panneau_d%27agglom%C3%A9ration-1.jpg/1280px-Jacqueville-FR-77-panneau_d%27agglom%C3%A9ration-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Jacqueville-FR-77-panneau_d%27agglom%C3%A9ration-1.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "François GOGLINS",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Jacqueville (Seine-et-Marne, France)",
+   "date": "2015-12-22 11:24:50",
+   "categories": [
+    "City limit signs in Amponville",
+    "December 2015 in Seine-et-Marne",
+    "Jacqueville (Seine-et-Marne)"
+   ]
+  },
+  {
+   "file": "File:Jacqueville-FR-77-panneau d'agglomération-2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Jacqueville-FR-77-panneau_d%27agglom%C3%A9ration-2.jpg/1280px-Jacqueville-FR-77-panneau_d%27agglom%C3%A9ration-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Jacqueville-FR-77-panneau_d%27agglom%C3%A9ration-2.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "François GOGLINS",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Jacqueville (Seine-et-Marne, France)",
+   "date": "2015-12-22 11:25:03",
+   "categories": [
+    "City limit signs in Amponville",
+    "December 2015 in Seine-et-Marne",
+    "Jacqueville (Seine-et-Marne)"
+   ]
+  },
+  {
+   "file": "File:Jacqueville-FR-77-panneau d'agglomération-4.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Jacqueville-FR-77-panneau_d%27agglom%C3%A9ration-4.jpg/1280px-Jacqueville-FR-77-panneau_d%27agglom%C3%A9ration-4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Jacqueville-FR-77-panneau_d%27agglom%C3%A9ration-4.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "François GOGLINS",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Jacqueville (Seine-et-Marne, France)",
+   "date": "2015-12-22 11:42:40",
+   "categories": [
+    "City limit signs in Amponville",
+    "December 2015 in Seine-et-Marne",
+    "Jacqueville (Seine-et-Marne)"
+   ]
+  },
+  {
+   "file": "File:Jacqueville-FR-77-panneau d'agglomération-3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Jacqueville-FR-77-panneau_d%27agglom%C3%A9ration-3.jpg/1280px-Jacqueville-FR-77-panneau_d%27agglom%C3%A9ration-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Jacqueville-FR-77-panneau_d%27agglom%C3%A9ration-3.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "François GOGLINS",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Jacqueville (Seine-et-Marne, France)",
+   "date": "2015-12-22 11:42:27",
+   "categories": [
+    "City limit signs in Amponville",
+    "December 2015 in Seine-et-Marne",
+    "Jacqueville (Seine-et-Marne)"
+   ]
+  },
+  {
+   "file": "File:Jacqueville-FR-77-puits-1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Jacqueville-FR-77-puits-1.jpg/1280px-Jacqueville-FR-77-puits-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Jacqueville-FR-77-puits-1.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "François GOGLINS",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Jacqueville (Seine-et-Marne, France)",
+   "date": "2015-12-22 11:26:57",
+   "categories": [
+    "Buildings in Amponville",
+    "December 2015 in Seine-et-Marne",
+    "Jacqueville (Seine-et-Marne)",
+    "Windlasses"
+   ]
+  },
+  {
+   "file": "File:BELLE VUE A L'INTERIEUR DE LPJ.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/BELLE_VUE_A_L%27INTERIEUR_DE_LPJ.jpg/1280px-BELLE_VUE_A_L%27INTERIEUR_DE_LPJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:BELLE_VUE_A_L%27INTERIEUR_DE_LPJ.jpg",
+   "width": 4000,
+   "height": 3000,
+   "artist": "Petrus yh",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Une très grande vue d'ensemble de L'INTERIEUR DE Lycée Professionnel de Jqcqueville",
+   "date": "2026-05-21",
+   "categories": [
+    "Jacqueville",
+    "WikiLab Civ",
+    "WikiLab Civ 2026"
+   ]
+  },
+  {
+   "file": "File:ATELIER MVE de LYCEE PROFESSIONEL DE JACQUEVILLE ( LPJ).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/ATELIER_MVE_de_LYCEE_PROFESSIONEL_DE_JACQUEVILLE_%28_LPJ%29.jpg/1280px-ATELIER_MVE_de_LYCEE_PROFESSIONEL_DE_JACQUEVILLE_%28_LPJ%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ATELIER_MVE_de_LYCEE_PROFESSIONEL_DE_JACQUEVILLE_(_LPJ).jpg",
+   "width": 4000,
+   "height": 3000,
+   "artist": "Petrus yh",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La salle d'ATELIER MVE de LYCEE PROFESSIONEL DE JACQUEVILLE",
+   "date": "2026-05-21",
+   "categories": [
+    "Jacqueville",
+    "WikiLab Civ",
+    "WikiLab Civ 2026"
+   ]
+  },
+  {
+   "file": "File:CLOTURE DE L'HOPITAL GENERAL DE JACQUEVILLE.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/CLOTURE_DE_L%27HOPITAL_GENERAL_DE_JACQUEVILLE.jpg/1280px-CLOTURE_DE_L%27HOPITAL_GENERAL_DE_JACQUEVILLE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CLOTURE_DE_L%27HOPITAL_GENERAL_DE_JACQUEVILLE.jpg",
+   "width": 4000,
+   "height": 3000,
+   "artist": "Petrus yh",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La CLOTURE DE L'HOPITAL GENERAL DE JACQUEVILLE",
+   "date": "2026-05-21",
+   "categories": [
+    "Jacqueville",
+    "WikiLab Civ",
+    "WikiLab Civ 2026"
+   ]
+  },
+  {
+   "file": "File:ENTREE HOPITAL GENERAL DE JACQUEVILLE.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/ENTREE_HOPITAL_GENERAL_DE_JACQUEVILLE.jpg/1280px-ENTREE_HOPITAL_GENERAL_DE_JACQUEVILLE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ENTREE_HOPITAL_GENERAL_DE_JACQUEVILLE.jpg",
+   "width": 4000,
+   "height": 3000,
+   "artist": "Petrus yh",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Grande vue a l'entrée de HOPITAL GENERAL DE JACQUEVILLE",
+   "date": "2026-05-21",
+   "categories": [
+    "Jacqueville",
+    "WikiLab Civ",
+    "WikiLab Civ 2026"
+   ]
+  },
+  {
+   "file": "File:GARE DE TAXI MOTO AU MARCHE DE JACQUEVILLE.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/GARE_DE_TAXI_MOTO_AU_MARCHE_DE_JACQUEVILLE.jpg/1280px-GARE_DE_TAXI_MOTO_AU_MARCHE_DE_JACQUEVILLE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:GARE_DE_TAXI_MOTO_AU_MARCHE_DE_JACQUEVILLE.jpg",
+   "width": 4000,
+   "height": 3000,
+   "artist": "Petrus yh",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Les motos taxi a 3 roues au marché de jacqueville",
+   "date": "2026-05-21",
+   "categories": [
+    "Jacqueville",
+    "WikiLab Civ",
+    "WikiLab Civ 2026"
+   ]
+  },
+  {
+   "file": "File:GRANDE VUE SUR LE LAC DE JACQUEVILLE ESPACE DIRABOU.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/GRANDE_VUE_SUR_LE_LAC_DE_JACQUEVILLE_ESPACE_DIRABOU.jpg/1280px-GRANDE_VUE_SUR_LE_LAC_DE_JACQUEVILLE_ESPACE_DIRABOU.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:GRANDE_VUE_SUR_LE_LAC_DE_JACQUEVILLE_ESPACE_DIRABOU.jpg",
+   "width": 4000,
+   "height": 3000,
+   "artist": "Petrus yh",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "VUE D'ENSEMBLE SUR LE LAC DE JACQUEVILLE ESPACE DIRABOU",
+   "date": "2026-05-21",
+   "categories": [
+    "Jacqueville",
+    "WikiLab Civ",
+    "WikiLab Civ 2026"
+   ]
+  },
+  {
+   "file": "File:HOTEL DE VILLE DE JACQUEVILLE.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/HOTEL_DE_VILLE_DE_JACQUEVILLE.jpg/1280px-HOTEL_DE_VILLE_DE_JACQUEVILLE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:HOTEL_DE_VILLE_DE_JACQUEVILLE.jpg",
+   "width": 4000,
+   "height": 3000,
+   "artist": "Petrus yh",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Une vue de la cours de la MAIRIE DE VILLE DE JACQUEVILLE",
+   "date": "2026-05-21",
+   "categories": [
+    "Jacqueville",
+    "WikiLab Civ",
+    "WikiLab Civ 2026"
+   ]
+  }
+ ]
+}

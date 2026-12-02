@@ -1,0 +1,641 @@
+{
+ "id": 104,
+ "name": "Touba",
+ "department": "Touba",
+ "region": "Bafing",
+ "wikidata": "Q2308752",
+ "facts": {
+  "elevation_m": 452.0,
+  "commonsCategory": "Touba, Ivory Coast",
+  "twinTowns": [
+   "Lons-le-Saunier"
+  ]
+ },
+ "people": [
+  {
+   "qid": "Q30750839",
+   "name": "Fadika Sarra",
+   "description": "femme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1946-12-13",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Fadika_Sarra",
+   "en": "https://en.wikipedia.org/wiki/Fadika_Sarra_Sako",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q2929455",
+   "name": "Béatrice Kombe Gnapa",
+   "description": "Ivorian choreographer (1972-2007)",
+   "occupations": "chorégraphe",
+   "born": "1972-04-06",
+   "died": "2007-02-21",
+   "fr": "https://fr.wikipedia.org/wiki/B%C3%A9atrice_Kombe_Gnapa",
+   "en": "https://en.wikipedia.org/wiki/B%C3%A9atrice_Kombe_Gnapa",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q23969469",
+   "name": "Nady Bamba",
+   "description": "journaliste ivoirienne",
+   "occupations": "journaliste",
+   "born": "1974-06-13",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Nady_Bamba",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3216756",
+   "name": "Lamine Fadiga",
+   "description": "",
+   "occupations": "",
+   "born": "1918-03-10",
+   "died": "1990-06-26",
+   "fr": "https://fr.wikipedia.org/wiki/Lamine_Fadiga",
+   "en": "",
+   "sitelinks": 1
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Touba, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/Touba,_Ivory_Coast",
+  "text": "Touba is a town in western Ivory Coast. It is a sub-prefecture of and the seat of Touba Department. It is also a commune and the seat of Bafing Region in Woroba District, near the border with Guinea.\nTouba is a market town known for its stilt dancing, which takes place in nearby villages. It is viewed as the capital of the Mahouka people. The town is served by Mahana Airport.\nIn 2021, the population of the sub-prefecture of Touba was 55,013.\n\n\n== Villages ==\nThe forty one villages of the sub-prefecture of Touba and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Touba (département)",
+  "url": "https://fr.wikipedia.org/wiki/Touba_(d%C3%A9partement)",
+  "text": "Le département de Touba est un département de l'ouest de la Côte d'Ivoire.\n\n\n== Histoire ==\n\nLe département de Touba est un des 24 départements créés en 1969, en remplacement des 6 départements d'origine du pays (1961). C'est une partie de l'ancien département du Nord.\n\nEn 1997, au moment de la création des régions, il a été intégré à la nouvelle région de Worodougou, puis en 2000 à la nouvelle région de Bafing.\nEn 2008, il a été amputé de sa partie nord pour former le département de Koro, et en 2011 de sa partie ouest pour former le département de Ouaninou.\n\n\n== Notes et références ==\n\n(en) Cet article est partiellement ou en totalité issu de l’article de Wikipédia en anglais intitulé « Touba Department » (voir la liste des auteurs).\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Touba Bagadadie, Guinée 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Touba_Bagadadie%2C_Guin%C3%A9e_01.jpg/1280px-Touba_Bagadadie%2C_Guin%C3%A9e_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_Bagadadie,_Guin%C3%A9e_01.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Aboubacarkhoraa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Bagadadie, Guinée",
+   "date": "2021-08-05 16:47:42",
+   "categories": [
+    "Touba (Labé)"
+   ]
+  },
+  {
+   "file": "File:Touba Bagadadie, Guinée 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Touba_Bagadadie%2C_Guin%C3%A9e_02.jpg/1280px-Touba_Bagadadie%2C_Guin%C3%A9e_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_Bagadadie,_Guin%C3%A9e_02.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Aboubacarkhoraa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Bagadadie, Guinée",
+   "date": "2021-08-05 16:49:41",
+   "categories": [
+    "Touba (Labé)"
+   ]
+  },
+  {
+   "file": "File:Touba Bagadadie, Guinée 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Touba_Bagadadie%2C_Guin%C3%A9e_03.jpg/1280px-Touba_Bagadadie%2C_Guin%C3%A9e_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_Bagadadie,_Guin%C3%A9e_03.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Aboubacarkhoraa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Bagadadie, Guinée",
+   "date": "2021-08-05 16:09:30",
+   "categories": [
+    "Touba (Labé)"
+   ]
+  },
+  {
+   "file": "File:Touba Bagadadie, Guinée 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Touba_Bagadadie%2C_Guin%C3%A9e_06.jpg/1280px-Touba_Bagadadie%2C_Guin%C3%A9e_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_Bagadadie,_Guin%C3%A9e_06.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Aboubacarkhoraa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Bagadadie, Guinée",
+   "date": "2021-08-05 15:54:51",
+   "categories": [
+    "Touba (Labé)"
+   ]
+  },
+  {
+   "file": "File:Touba Bagadadie, Guinée 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Touba_Bagadadie%2C_Guin%C3%A9e_04.jpg/1280px-Touba_Bagadadie%2C_Guin%C3%A9e_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_Bagadadie,_Guin%C3%A9e_04.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Aboubacarkhoraa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Bagadadie, Guinée",
+   "date": "2021-08-05 15:54:59",
+   "categories": [
+    "Touba (Labé)"
+   ]
+  },
+  {
+   "file": "File:Touba Bagadadie, Guinée 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Touba_Bagadadie%2C_Guin%C3%A9e_05.jpg/1280px-Touba_Bagadadie%2C_Guin%C3%A9e_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_Bagadadie,_Guin%C3%A9e_05.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Aboubacarkhoraa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Bagadadie, Guinée",
+   "date": "2021-08-05 16:49:25",
+   "categories": [
+    "Touba (Labé)"
+   ]
+  },
+  {
+   "file": "File:Vache à Touba Bagadadie.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Vache_%C3%A0_Touba_Bagadadie.jpg/1280px-Vache_%C3%A0_Touba_Bagadadie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vache_%C3%A0_Touba_Bagadadie.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Aboubacarkhoraa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Bagadadie, Guinée",
+   "date": "2021-08-05 13:53:38",
+   "categories": [
+    "Touba (Labé)"
+   ]
+  },
+  {
+   "file": "File:Touba Bagadadie, Guinée 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Touba_Bagadadie%2C_Guin%C3%A9e_09.jpg/1280px-Touba_Bagadadie%2C_Guin%C3%A9e_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_Bagadadie,_Guin%C3%A9e_09.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Aboubacarkhoraa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Bagadadie, Guinée",
+   "date": "2021-08-05 13:42:50",
+   "categories": [
+    "Touba (Labé)"
+   ]
+  },
+  {
+   "file": "File:Touba Bagadadie, Guinée 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Touba_Bagadadie%2C_Guin%C3%A9e_07.jpg/1280px-Touba_Bagadadie%2C_Guin%C3%A9e_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_Bagadadie,_Guin%C3%A9e_07.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Aboubacarkhoraa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Bagadadie, Guinée",
+   "date": "2021-08-05 15:53:39",
+   "categories": [
+    "Touba (Labé)"
+   ]
+  },
+  {
+   "file": "File:Touba Bagadadie, Guinée 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Touba_Bagadadie%2C_Guin%C3%A9e_10.jpg/1280px-Touba_Bagadadie%2C_Guin%C3%A9e_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_Bagadadie,_Guin%C3%A9e_10.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Aboubacarkhoraa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Bagadadie, Guinée",
+   "date": "2021-08-05 13:02:51",
+   "categories": [
+    "Touba (Labé)"
+   ]
+  },
+  {
+   "file": "File:Touba Bagadadie, Guinée 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Touba_Bagadadie%2C_Guin%C3%A9e_11.jpg/1280px-Touba_Bagadadie%2C_Guin%C3%A9e_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_Bagadadie,_Guin%C3%A9e_11.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Aboubacarkhoraa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Bagadadie, Guinée",
+   "date": "2021-08-05 11:49:56",
+   "categories": [
+    "Touba (Labé)"
+   ]
+  },
+  {
+   "file": "File:Touba Bagadadie, Guinée 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Touba_Bagadadie%2C_Guin%C3%A9e_12.jpg/1280px-Touba_Bagadadie%2C_Guin%C3%A9e_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_Bagadadie,_Guin%C3%A9e_12.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Aboubacarkhoraa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Bagadadie, Guinée",
+   "date": "2021-08-05 11:06:15",
+   "categories": [
+    "Touba (Labé)"
+   ]
+  },
+  {
+   "file": "File:Portail d'entrée Lycée de Touba Toul 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Portail_d%27entr%C3%A9e_Lyc%C3%A9e_de_Touba_Toul_02.jpg/1280px-Portail_d%27entr%C3%A9e_Lyc%C3%A9e_de_Touba_Toul_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Portail_d%27entr%C3%A9e_Lyc%C3%A9e_de_Touba_Toul_02.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "GastelEtzwane",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Entrance of the Touba Toul High School in the Thiès region. The picture was taken during the Kiwix ambassador training seminars in October 2019.",
+   "date": "2019-10-25 08:02:09",
+   "categories": [
+    "Kiwix training in Senegal",
+    "Lycée de Touba Toul",
+    "Wikipedia workshops in Senegal"
+   ]
+  },
+  {
+   "file": "File:Portail d'entrée Lycée de Touba Toul 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Portail_d%27entr%C3%A9e_Lyc%C3%A9e_de_Touba_Toul_01.jpg/1280px-Portail_d%27entr%C3%A9e_Lyc%C3%A9e_de_Touba_Toul_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Portail_d%27entr%C3%A9e_Lyc%C3%A9e_de_Touba_Toul_01.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "GastelEtzwane",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Entrance of the Touba Toul High School in the Thiès region. The picture was taken during the Kiwix ambassador training seminars in October 2019.",
+   "date": "2019-10-25 08:01:52",
+   "categories": [
+    "Kiwix training in Senegal",
+    "Lycée de Touba Toul",
+    "Wikipedia workshops in Senegal"
+   ]
+  },
+  {
+   "file": "File:Lycée de Touba Toul formation Kiwix 16.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Lyc%C3%A9e_de_Touba_Toul_formation_Kiwix_16.jpg/1280px-Lyc%C3%A9e_de_Touba_Toul_formation_Kiwix_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lyc%C3%A9e_de_Touba_Toul_formation_Kiwix_16.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Boydiop2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Toul High School, in the Thiès region of Senegal.The picture was taken during the Kiwix ambassador training seminars in October 2019.",
+   "date": "2019-10-25 08:54:49",
+   "categories": [
+    "Kiwix training in Senegal",
+    "Lycée de Touba Toul",
+    "Mamadou Diop",
+    "Wikipedia workshops in Senegal"
+   ]
+  },
+  {
+   "file": "File:A bus in Touba.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/A_bus_in_Touba.jpg/1280px-A_bus_in_Touba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:A_bus_in_Touba.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Kateryna Serdiuk",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "People often use all the spaces in bus including roof",
+   "date": "2019-10-18 08:50:34",
+   "categories": [
+    "Blue buses in Senegal",
+    "People on bus roofs",
+    "Touba, Senegal",
+    "Transport in Diourbel region"
+   ]
+  },
+  {
+   "file": "File:Lycée de Touba Toul formation Kiwix 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Lyc%C3%A9e_de_Touba_Toul_formation_Kiwix_02.jpg/1280px-Lyc%C3%A9e_de_Touba_Toul_formation_Kiwix_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lyc%C3%A9e_de_Touba_Toul_formation_Kiwix_02.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Boydiop2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Toul High School, in the Thiès region of Senegal.The picture was taken during the Kiwix ambassador training seminars in October 2019.",
+   "date": "2019-10-25 08:02:38",
+   "categories": [
+    "Kiwix training in Senegal",
+    "Lycée de Touba Toul",
+    "Wikipedia workshops in Senegal"
+   ]
+  },
+  {
+   "file": "File:Lycée de Touba Toul formation Kiwix 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Lyc%C3%A9e_de_Touba_Toul_formation_Kiwix_12.jpg/1280px-Lyc%C3%A9e_de_Touba_Toul_formation_Kiwix_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lyc%C3%A9e_de_Touba_Toul_formation_Kiwix_12.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Boydiop2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba Toul High School, in the Thiès region of Senegal.The picture was taken during the Kiwix ambassador training seminars in October 2019.",
+   "date": "2019-10-25 08:27:18",
+   "categories": [
+    "Kiwix training in Senegal",
+    "Lycée de Touba Toul",
+    "Wikipedia workshops in Senegal"
+   ]
+  },
+  {
+   "file": "File:ߥߊ߬ߣߌ߲߬ߣߐ߫ ߓߏ߲߫ ߓߟߐ.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/%DF%A5%DF%8A%DF%AC%DF%A3%DF%8C%DF%B2%DF%AC%DF%A3%DF%90%DF%AB_%DF%93%DF%8F%DF%B2%DF%AB_%DF%93%DF%9F%DF%90.jpg/1280px-%DF%A5%DF%8A%DF%AC%DF%A3%DF%8C%DF%B2%DF%AC%DF%A3%DF%90%DF%AB_%DF%93%DF%8F%DF%B2%DF%AB_%DF%93%DF%9F%DF%90.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%DF%A5%DF%8A%DF%AC%DF%A3%DF%8C%DF%B2%DF%AC%DF%A3%DF%90%DF%AB_%DF%93%DF%8F%DF%B2%DF%AB_%DF%93%DF%9F%DF%90.jpg",
+   "width": 3968,
+   "height": 2976,
+   "artist": "Lancine.kounfantoh.fofana",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "ߘߏ߲߬ߛߏ ߡߍ߲ ߠߎ߬ ߕߘߍ߬ ߦߋ߫ ߥߊ߫ ߟߊ߫ ߝߟߍ ߘߐ߫ ߥߎߟߊ ߞߣߐ߫ ߦߊ߲߬߸ ߏ߬ ߟߎ߬ ߝߊ߲ߞߊ߲ߣߍ߲ ߛߏ ߟߐ߬ ߞߏ ߞߊ߲߬ ߦߋ߲߬߸ ߊ߬ߟߎ߫ ߞߊ߬ ߓߏ߲ ߣߌ߲߬ ߠߋ ߝߟߐߝߟߐ߫ ߟߐ߬߸ ߡߐ߰ ߕߍ߫ ߛߌ߬ ߟߴߊ߬ ߟߊ߫ ߕߊ߲߬",
+   "date": "2021-07-05 08:42:39",
+   "categories": [
+    "Touba, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Show Your Stripes change in temperature graphic for Touba, Senegal with bars.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Show_Your_Stripes_change_in_temperature_graphic_for_Touba%2C_Senegal_with_bars.png/1280px-Show_Your_Stripes_change_in_temperature_graphic_for_Touba%2C_Senegal_with_bars.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Show_Your_Stripes_change_in_temperature_graphic_for_Touba,_Senegal_with_bars.png",
+   "width": 3780,
+   "height": 2126,
+   "artist": "Professor Ed Hawkins",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Show Your Stripes change in temperature graphic for Touba, Senegal with bars. These warming stripe graphics are visual representations of the change in temperature as measured in each country, region or city over the past 100+ years. Each stripe or bar represents the temperature in that country, region or city averaged over a year. Data for this graphic is from Berkeley Earth (BK).",
+   "date": "",
+   "categories": [
+    "Climate change in Senegal",
+    "Show your stripes"
+   ]
+  },
+  {
+   "file": "File:Show Your Stripes change in temperature graphic for Touba, Senegal with bars with labels.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Show_Your_Stripes_change_in_temperature_graphic_for_Touba%2C_Senegal_with_bars_with_labels.png/1280px-Show_Your_Stripes_change_in_temperature_graphic_for_Touba%2C_Senegal_with_bars_with_labels.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Show_Your_Stripes_change_in_temperature_graphic_for_Touba,_Senegal_with_bars_with_labels.png",
+   "width": 3780,
+   "height": 2126,
+   "artist": "Professor Ed Hawkins",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Show Your Stripes change in temperature graphic for Touba, Senegal with bars with labels. These warming stripe graphics are visual representations of the change in temperature as measured in each country, region or city over the past 100+ years. Each stripe or bar represents the temperature in that country, region or city averaged over a year. Data for this graphic is from Berkeley Earth (BK).",
+   "date": "",
+   "categories": [
+    "Climate change in Senegal",
+    "Show your stripes"
+   ]
+  },
+  {
+   "file": "File:Show Your Stripes change in temperature graphic for Touba, Senegal with labels.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Show_Your_Stripes_change_in_temperature_graphic_for_Touba%2C_Senegal_with_labels.png/1280px-Show_Your_Stripes_change_in_temperature_graphic_for_Touba%2C_Senegal_with_labels.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Show_Your_Stripes_change_in_temperature_graphic_for_Touba,_Senegal_with_labels.png",
+   "width": 3780,
+   "height": 2126,
+   "artist": "Professor Ed Hawkins",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Show Your Stripes change in temperature graphic for Touba, Senegal with labels. These warming stripe graphics are visual representations of the change in temperature as measured in each country, region or city over the past 100+ years. Each stripe or bar represents the temperature in that country, region or city averaged over a year. Data for this graphic is from Berkeley Earth (BK).",
+   "date": "",
+   "categories": [
+    "Climate change in Senegal",
+    "Show your stripes"
+   ]
+  },
+  {
+   "file": "File:The Grande Mosquée de Touba.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/The_Grande_Mosqu%C3%A9e_de_Touba.jpg/1280px-The_Grande_Mosqu%C3%A9e_de_Touba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Grande_Mosqu%C3%A9e_de_Touba.jpg",
+   "width": 3065,
+   "height": 4080,
+   "artist": "Issathiome",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "The mosque at Touba, Senegal",
+   "date": "2025-05-23",
+   "categories": [
+    "Grande Mosquée de Touba"
+   ]
+  },
+  {
+   "file": "File:Touba palene.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Touba_palene.jpg/1280px-Touba_palene.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_palene.jpg",
+   "width": 3024,
+   "height": 4032,
+   "artist": "12Dame sylla",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce photo représente quelque de chose de précieux parce que c’est photo simple qu’il a été prise lors d’un magal de Touba et en plus c’était chez notre marabout.",
+   "date": "2020-10-04 12:05:35",
+   "categories": [
+    "Touba, Senegal"
+   ]
+  },
+  {
+   "file": "File:Dame Sylla à Touba.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Dame_Sylla_%C3%A0_Touba.jpg/1280px-Dame_Sylla_%C3%A0_Touba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dame_Sylla_%C3%A0_Touba.jpg",
+   "width": 3024,
+   "height": 4032,
+   "artist": "12Dame sylla",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "C’était lors d’une ziar à Touba",
+   "date": "2022-02-27 13:05:09",
+   "categories": [
+    "Touba, Senegal"
+   ]
+  },
+  {
+   "file": "File:Trottoirs de la ville de Touba.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Trottoirs_de_la_ville_de_Touba.jpg/1280px-Trottoirs_de_la_ville_de_Touba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Trottoirs_de_la_ville_de_Touba.jpg",
+   "width": 2448,
+   "height": 3264,
+   "artist": "Lomegah22",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Touba est une très grande ville. C'est la capitale du Mouridisme. Elle se trouve dans le département de Mbacké, dans la région de Diourbel au Sénégal.",
+   "date": "8 April 2024 (accord",
+   "categories": [
+    "Pedestrians in Senegal",
+    "Touba, Senegal"
+   ]
+  },
+  {
+   "file": "File:Touba (senegal) 2006.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Touba_%28senegal%29_2006.JPG/1280px-Touba_%28senegal%29_2006.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_(senegal)_2006.JPG",
+   "width": 2048,
+   "height": 1536,
+   "artist": "zivax",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "description": "Intérieur de la mosquée de Touba",
+   "date": "2006",
+   "categories": [
+    "Grande Mosquée de Touba",
+    "July 2006 in Senegal"
+   ]
+  },
+  {
+   "file": "File:Mosquée Touba (senegal) 2006.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Mosqu%C3%A9e_Touba_%28senegal%29_2006.JPG/1280px-Mosqu%C3%A9e_Touba_%28senegal%29_2006.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mosqu%C3%A9e_Touba_(senegal)_2006.JPG",
+   "width": 2048,
+   "height": 1536,
+   "artist": "zivax",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "description": "Intérieur de la mosquée de Touba (Sénégal). The central Mosque of the Mouride sufi order at Touba, Sengal",
+   "date": "2006",
+   "categories": [
+    "2006 in Senegal",
+    "Grande Mosquée de Touba"
+   ]
+  },
+  {
+   "file": "File:Mosque under Construction, Touba, Senegal.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Mosque_under_Construction%2C_Touba%2C_Senegal.jpg/1280px-Mosque_under_Construction%2C_Touba%2C_Senegal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mosque_under_Construction,_Touba,_Senegal.jpg",
+   "width": 1936,
+   "height": 1296,
+   "artist": "Alweaver2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Mosque under Construction, Touba, Senegal.",
+   "date": "2014-01-18 11:03:50",
+   "categories": [
+    "Grande Mosquée de Touba",
+    "Mosque construction"
+   ]
+  },
+  {
+   "file": "File:Touba moschee3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Touba_moschee3.jpg/1280px-Touba_moschee3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_moschee3.jpg",
+   "width": 1600,
+   "height": 1200,
+   "artist": "tinofrey",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Touba, Senegal, Moschee",
+   "date": "2003-10-27",
+   "categories": [
+    "Ablution in Islam",
+    "Grande Mosquée de Touba",
+    "October 2003 in Senegal"
+   ]
+  },
+  {
+   "file": "File:Touba moschee4.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Touba_moschee4.jpg/1280px-Touba_moschee4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_moschee4.jpg",
+   "width": 1600,
+   "height": 1200,
+   "artist": "tinofrey",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Touba, Senegal, Moschee",
+   "date": "2003-10-27",
+   "categories": [
+    "Grande Mosquée de Touba",
+    "October 2003 in Senegal"
+   ]
+  },
+  {
+   "file": "File:Taxi, Touba, Sénégal.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Taxi%2C_Touba%2C_S%C3%A9n%C3%A9gal.jpg/1280px-Taxi%2C_Touba%2C_S%C3%A9n%C3%A9gal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Taxi,_Touba,_S%C3%A9n%C3%A9gal.jpg",
+   "width": 1440,
+   "height": 1080,
+   "artist": "Julien saison",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2016-11-30",
+   "categories": [
+    "Peugeot automobiles in Senegal",
+    "Taxis in Senegal",
+    "Touba, Senegal",
+    "Transport in Diourbel region"
+   ]
+  },
+  {
+   "file": "File:Touba 034 (45718877585).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Touba_034_%2845718877585%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_034_(45718877585).jpg",
+   "width": 1280,
+   "height": 960,
+   "artist": "John Crane from Prague, Czech Republic",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "The grand mosque of Touba",
+   "date": "2018-12-28 11:56",
+   "categories": [
+    "Grande Mosquée de Touba"
+   ]
+  },
+  {
+   "file": "File:Touba moschee2.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Touba_moschee2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_moschee2.jpg",
+   "width": 1200,
+   "height": 1600,
+   "artist": "tinofrey",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Touba, Senegal, Moschee",
+   "date": "2003-10-27",
+   "categories": [
+    "Grande Mosquée de Touba",
+    "October 2003 in Senegal"
+   ]
+  },
+  {
+   "file": "File:Touba 002 (46581069312).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/67/Touba_002_%2846581069312%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_002_(46581069312).jpg",
+   "width": 960,
+   "height": 1280,
+   "artist": "John Crane from Prague, Czech Republic",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "A lovely baobab tree filled with nests",
+   "date": "2018-12-28 10:52",
+   "categories": [
+    "Touba, Senegal"
+   ]
+  },
+  {
+   "file": "File:Touba 017 (45908929594).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Touba_017_%2845908929594%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Touba_017_(45908929594).jpg",
+   "width": 960,
+   "height": 1280,
+   "artist": "John Crane from Prague, Czech Republic",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "The grand mosque of Touba",
+   "date": "2018-12-28 11:38",
+   "categories": [
+    "Touba, Senegal"
+   ]
+  }
+ ]
+}

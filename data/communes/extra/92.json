@@ -1,0 +1,69 @@
+{
+ "id": 92,
+ "name": "M'Bengué",
+ "department": "M'Bengué",
+ "region": "Poro",
+ "wikidata": "Q3303518",
+ "facts": {},
+ "people": [],
+ "places": [
+  {
+   "qid": "Q3192237",
+   "name": "Kaloa",
+   "description": "commune de Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kaloa",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q65727189",
+   "name": "M'Bengué mosque",
+   "description": "mosque in Ivory Coast",
+   "type": "mosquée",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "M'Bengué",
+  "url": "https://en.wikipedia.org/wiki/M%27Bengu%C3%A9",
+  "text": "M'Bengué is a town in northern Ivory Coast. It is a sub-prefecture of and the seat of M'Bengué Department in Poro Region, Savanes District. M'Bengué is also a commune.\nIn 2021, the population of the sub-prefecture of M'Bengué was 65,779.\nWithin the sub-prefecture, the Mosque of Nambira, a small adobe mosque in the town, possibly built in the 18th and 19th centuries, was inscribed on the UNESCO World Heritage List in 2021 along with other mosques in the region for its outstanding representation of Sudano-Sahelian architecture. \n\n\n== Villages ==\nThe 32 villages of the sub-prefecture of M'Bengué and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Stade rennais - Le Havre AC 20150708 25.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Stade_rennais_-_Le_Havre_AC_20150708_25.JPG/1280px-Stade_rennais_-_Le_Havre_AC_20150708_25.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Stade_rennais_-_Le_Havre_AC_20150708_25.JPG",
+   "width": 1859,
+   "height": 2544,
+   "artist": "S. Plaine",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photographie prise lors du match opposant le Stade rennais au Havre AC en amical au stade Paul-Audrin de Dinard le 8 juillet 2015. Ici, Cheikh M'Bengue.",
+   "date": "2015-07-08 20:03:26",
+   "categories": [
+    "Cheikh M'Bengue",
+    "Stade rennais vs Le Havre AC, July 8th 2015"
+   ]
+  },
+  {
+   "file": "File:2026-10-22 Djibril M Bengue by mroptimax.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/2026-10-22_Djibril_M_Bengue_by_mroptimax.jpg/1280px-2026-10-22_Djibril_M_Bengue_by_mroptimax.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2026-10-22_Djibril_M_Bengue_by_mroptimax.jpg",
+   "width": 2400,
+   "height": 3000,
+   "artist": "Max Petershans",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Djibril M Bengue (33, SG BBM Bietigheim)",
+   "date": "2026-10-22 17:36:16",
+   "categories": [
+    "Djibril M’Bengue",
+    "Handball-Bundesliga 2026/27"
+   ]
+  }
+ ]
+}

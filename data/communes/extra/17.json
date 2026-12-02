@@ -1,0 +1,485 @@
+{
+ "id": 17,
+ "name": "Fresco",
+ "department": "Fresco",
+ "region": "Gbôklé",
+ "wikidata": "Q3087520",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q16020932",
+   "name": "Alain Lobognon",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1968-07-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Alain_Lobognon",
+   "en": "",
+   "sitelinks": 1
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Fresco, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/Fresco,_Ivory_Coast",
+  "text": "Fresco  is a town in southern Ivory Coast. It is a sub-prefecture of and the seat of Fresco Department in Gbôklé Region, Bas-Sassandra District. Fresco is also a commune.\nIn 2014, the population of the sub-prefecture of Fresco was 41,058.\n\n\n== Villages ==\nThe nine villages of the sub-prefecture of Fresco and their population in 2014 are:\n\nBohico (203)\nFresco (8 533)\nZakaréko (4 260)\nZégban 1 (6 401)\nZégban 2 (4 278)\nBolorouko (3 047)\nDassioko (4 653)\nKosso (5 313)\nZuzuoko (4 370)\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de Fresco",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Fresco",
+  "text": "Le département de Fresco est un département de la région de Gbôklé dans le district du Bas-Sassandra, en Côte d'Ivoire. En 2014, sa population était 101 298 et son siège est la ville de Fresco. Les sous-préfectures du département sont Dahiri, Fresco et Gbagbam.\n\n\n== Histoire ==\nLe département de Fresco a été créé en 2008 en tant que deuxième niveau de subdivision par l'intermédiaire d'une scission du Département de Divo. Lors de sa création, il faisait partie de la Région du Sud-Bandama.\nEn 2011, les districts ont été introduits en tant que nouveau premier niveau des subdivisions de la Côte d'Ivoire. Dans le même temps, les régions ont été réorganisés et sont devenues le deuxième niveau de subdivision, et tous les départements ont été convertis en troisième niveau des subdivisions. Dès lors, le département de Fresco est devenu partie intégrante de la Région de Gbôklé dans le District du Bas-Sassandra (le département de Fresco a été combiné avec la Région du Bas-Sassandra pour créer le District du Bas-Sassandra).\n\n\n== Notes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Neunkirchen am Brand Kirche Fresco-20210411-RM-161443.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Neunkirchen_am_Brand_Kirche_Fresco-20210411-RM-161443.jpg/1280px-Neunkirchen_am_Brand_Kirche_Fresco-20210411-RM-161443.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Neunkirchen_am_Brand_Kirche_Fresco-20210411-RM-161443.jpg",
+   "width": 9801,
+   "height": 7776,
+   "artist": "Ermell",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Depiction of angels with instruments of suffering on the ceiling of the collegiate church of St. Michael in Neunkirchen am Brand",
+   "date": "",
+   "categories": [
+    "Frescoed vault of St. Michael (Neunkirchen am Brand)"
+   ]
+  },
+  {
+   "file": "File:Triumph of St. Ignatius of Loyola, ceiling fresco by Andrea Pozzo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Triumph_of_St._Ignatius_of_Loyola%2C_ceiling_fresco_by_Andrea_Pozzo.jpg/1280px-Triumph_of_St._Ignatius_of_Loyola%2C_ceiling_fresco_by_Andrea_Pozzo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Triumph_of_St._Ignatius_of_Loyola,_ceiling_fresco_by_Andrea_Pozzo.jpg",
+   "width": 8256,
+   "height": 5304,
+   "artist": "Wilfredor",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Triumph of St. Ignatius of Loyola, ceiling fresco by Andrea Pozzo, church Sant'Ignazio, Rome, Italy.",
+   "date": "2024-02-09 10:18:05",
+   "categories": [
+    "L'apoteosi di Sant'Ignazio"
+   ]
+  },
+  {
+   "file": "File:Neunkirchen am Brand Kirche Fresco-20210411-RM-160829.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Neunkirchen_am_Brand_Kirche_Fresco-20210411-RM-160829.jpg/1280px-Neunkirchen_am_Brand_Kirche_Fresco-20210411-RM-160829.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Neunkirchen_am_Brand_Kirche_Fresco-20210411-RM-160829.jpg",
+   "width": 7776,
+   "height": 10368,
+   "artist": "Ermell",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Fresco of St. Christopher in the Catholic Church of St. Michael in Neunkirchen am Brand c. 1520",
+   "date": "",
+   "categories": [
+    "Interior of St. Michael (Neunkirchen am Brand)"
+   ]
+  },
+  {
+   "file": "File:Palazzo Michiel del Brusà Canal Grande fresco putti Venezia.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Palazzo_Michiel_del_Brus%C3%A0_Canal_Grande_fresco_putti_Venezia.jpg/1280px-Palazzo_Michiel_del_Brus%C3%A0_Canal_Grande_fresco_putti_Venezia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Michiel_del_Brus%C3%A0_Canal_Grande_fresco_putti_Venezia.jpg",
+   "width": 6500,
+   "height": 4280,
+   "artist": "This Photo was taken by Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send me a message. This image is not in the public",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Fresco with putti in the Palazzo Michiel del Brusà in Venice.",
+   "date": "2018-06-09",
+   "categories": [
+    "Palazzo Michiel del Brusà (Venice)"
+   ]
+  },
+  {
+   "file": "File:Fresco I in Sevnica Castle hall, Slovenia.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Fresco_I_in_Sevnica_Castle_hall%2C_Slovenia.jpg/1280px-Fresco_I_in_Sevnica_Castle_hall%2C_Slovenia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresco_I_in_Sevnica_Castle_hall,_Slovenia.jpg",
+   "width": 5515,
+   "height": 4641,
+   "artist": "Petar Milošević",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "fresco I in Sevnica Castle hall, Slovenia",
+   "date": "2026-04-22 14:28:44",
+   "categories": [
+    "Frescoed ceilings in Slovenia",
+    "Interior of Sevnica Castle"
+   ]
+  },
+  {
+   "file": "File:Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z (05 of 55).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22%2C_1893_%2813_f.%29_%3B_%22Notes_sur_les_lagunes_de_Grand-Lahou%2C_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22%2C_1892_%2827_f.%29%2C_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_%2805_of_55%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22,_1893_(13_f.)_;_%22Notes_sur_les_lagunes_de_Grand-Lahou,_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22,_1892_(27_f.),_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_(05_of_55).jpg",
+   "width": 5348,
+   "height": 6710,
+   "artist": "Pobéguin, Henri (1856-1951). Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Bandama (cours d'eau) Baoulé, Pays du Côte d'Ivoire Fresco Grand-Lahou Tiassalé Yocoboué (cours d'eau) Appartient à l’ensemble documentaire : MssSGE1 Couverture : Côte d'Ivoire Langue : français",
+   "date": "between 1892 and 189",
+   "categories": [
+    "Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z"
+   ]
+  },
+  {
+   "file": "File:Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z (09 of 55).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22%2C_1893_%2813_f.%29_%3B_%22Notes_sur_les_lagunes_de_Grand-Lahou%2C_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22%2C_1892_%2827_f.%29%2C_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_%2809_of_55%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22,_1893_(13_f.)_;_%22Notes_sur_les_lagunes_de_Grand-Lahou,_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22,_1892_(27_f.),_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_(09_of_55).jpg",
+   "width": 5348,
+   "height": 6678,
+   "artist": "Pobéguin, Henri (1856-1951). Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Bandama (cours d'eau) Baoulé, Pays du Côte d'Ivoire Fresco Grand-Lahou Tiassalé Yocoboué (cours d'eau) Appartient à l’ensemble documentaire : MssSGE1 Couverture : Côte d'Ivoire Langue : français",
+   "date": "between 1892 and 189",
+   "categories": [
+    "Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z"
+   ]
+  },
+  {
+   "file": "File:Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z (17 of 55).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22%2C_1893_%2813_f.%29_%3B_%22Notes_sur_les_lagunes_de_Grand-Lahou%2C_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22%2C_1892_%2827_f.%29%2C_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_%2817_of_55%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22,_1893_(13_f.)_;_%22Notes_sur_les_lagunes_de_Grand-Lahou,_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22,_1892_(27_f.),_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_(17_of_55).jpg",
+   "width": 5348,
+   "height": 7326,
+   "artist": "Pobéguin, Henri (1856-1951). Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Bandama (cours d'eau) Baoulé, Pays du Côte d'Ivoire Fresco Grand-Lahou Tiassalé Yocoboué (cours d'eau) Appartient à l’ensemble documentaire : MssSGE1 Couverture : Côte d'Ivoire Langue : français",
+   "date": "between 1892 and 189",
+   "categories": [
+    "Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z"
+   ]
+  },
+  {
+   "file": "File:Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z (20 of 55).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22%2C_1893_%2813_f.%29_%3B_%22Notes_sur_les_lagunes_de_Grand-Lahou%2C_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22%2C_1892_%2827_f.%29%2C_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_%2820_of_55%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22,_1893_(13_f.)_;_%22Notes_sur_les_lagunes_de_Grand-Lahou,_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22,_1892_(27_f.),_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_(20_of_55).jpg",
+   "width": 5348,
+   "height": 7342,
+   "artist": "Pobéguin, Henri (1856-1951). Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Bandama (cours d'eau) Baoulé, Pays du Côte d'Ivoire Fresco Grand-Lahou Tiassalé Yocoboué (cours d'eau) Appartient à l’ensemble documentaire : MssSGE1 Couverture : Côte d'Ivoire Langue : français",
+   "date": "between 1892 and 189",
+   "categories": [
+    "Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z"
+   ]
+  },
+  {
+   "file": "File:Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z (27 of 55).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22%2C_1893_%2813_f.%29_%3B_%22Notes_sur_les_lagunes_de_Grand-Lahou%2C_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22%2C_1892_%2827_f.%29%2C_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_%2827_of_55%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22,_1893_(13_f.)_;_%22Notes_sur_les_lagunes_de_Grand-Lahou,_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22,_1892_(27_f.),_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_(27_of_55).jpg",
+   "width": 5348,
+   "height": 7342,
+   "artist": "Pobéguin, Henri (1856-1951). Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Bandama (cours d'eau) Baoulé, Pays du Côte d'Ivoire Fresco Grand-Lahou Tiassalé Yocoboué (cours d'eau) Appartient à l’ensemble documentaire : MssSGE1 Couverture : Côte d'Ivoire Langue : français",
+   "date": "between 1892 and 189",
+   "categories": [
+    "Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z"
+   ]
+  },
+  {
+   "file": "File:Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z (29 of 55).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22%2C_1893_%2813_f.%29_%3B_%22Notes_sur_les_lagunes_de_Grand-Lahou%2C_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22%2C_1892_%2827_f.%29%2C_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_%2829_of_55%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22,_1893_(13_f.)_;_%22Notes_sur_les_lagunes_de_Grand-Lahou,_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22,_1892_(27_f.),_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_(29_of_55).jpg",
+   "width": 5348,
+   "height": 7326,
+   "artist": "Pobéguin, Henri (1856-1951). Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Bandama (cours d'eau) Baoulé, Pays du Côte d'Ivoire Fresco Grand-Lahou Tiassalé Yocoboué (cours d'eau) Appartient à l’ensemble documentaire : MssSGE1 Couverture : Côte d'Ivoire Langue : français",
+   "date": "between 1892 and 189",
+   "categories": [
+    "Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z"
+   ]
+  },
+  {
+   "file": "File:Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z (30 of 55).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22%2C_1893_%2813_f.%29_%3B_%22Notes_sur_les_lagunes_de_Grand-Lahou%2C_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22%2C_1892_%2827_f.%29%2C_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_%2830_of_55%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22,_1893_(13_f.)_;_%22Notes_sur_les_lagunes_de_Grand-Lahou,_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22,_1892_(27_f.),_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_(30_of_55).jpg",
+   "width": 5348,
+   "height": 7326,
+   "artist": "Pobéguin, Henri (1856-1951). Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Bandama (cours d'eau) Baoulé, Pays du Côte d'Ivoire Fresco Grand-Lahou Tiassalé Yocoboué (cours d'eau) Appartient à l’ensemble documentaire : MssSGE1 Couverture : Côte d'Ivoire Langue : français",
+   "date": "between 1892 and 189",
+   "categories": [
+    "Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z"
+   ]
+  },
+  {
+   "file": "File:Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z (34 of 55).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22%2C_1893_%2813_f.%29_%3B_%22Notes_sur_les_lagunes_de_Grand-Lahou%2C_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22%2C_1892_%2827_f.%29%2C_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_%2834_of_55%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22,_1893_(13_f.)_;_%22Notes_sur_les_lagunes_de_Grand-Lahou,_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22,_1892_(27_f.),_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_(34_of_55).jpg",
+   "width": 5348,
+   "height": 7342,
+   "artist": "Pobéguin, Henri (1856-1951). Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Bandama (cours d'eau) Baoulé, Pays du Côte d'Ivoire Fresco Grand-Lahou Tiassalé Yocoboué (cours d'eau) Appartient à l’ensemble documentaire : MssSGE1 Couverture : Côte d'Ivoire Langue : français",
+   "date": "between 1892 and 189",
+   "categories": [
+    "Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z"
+   ]
+  },
+  {
+   "file": "File:Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z (37 of 55).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22%2C_1893_%2813_f.%29_%3B_%22Notes_sur_les_lagunes_de_Grand-Lahou%2C_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22%2C_1892_%2827_f.%29%2C_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_%2837_of_55%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22,_1893_(13_f.)_;_%22Notes_sur_les_lagunes_de_Grand-Lahou,_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22,_1892_(27_f.),_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_(37_of_55).jpg",
+   "width": 5348,
+   "height": 7326,
+   "artist": "Pobéguin, Henri (1856-1951). Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Bandama (cours d'eau) Baoulé, Pays du Côte d'Ivoire Fresco Grand-Lahou Tiassalé Yocoboué (cours d'eau) Appartient à l’ensemble documentaire : MssSGE1 Couverture : Côte d'Ivoire Langue : français",
+   "date": "between 1892 and 189",
+   "categories": [
+    "Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z"
+   ]
+  },
+  {
+   "file": "File:Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z (49 of 55).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22%2C_1893_%2813_f.%29_%3B_%22Notes_sur_les_lagunes_de_Grand-Lahou%2C_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22%2C_1892_%2827_f.%29%2C_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_%2849_of_55%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Henri_Pobeguin._%22Rivi%C3%A8re_de_Lahou_et_r%C3%A9gion_de_Tiassal%C3%A9%22,_1893_(13_f.)_;_%22Notes_sur_les_lagunes_de_Grand-Lahou,_de_Fresco_et_les_rivi%C3%A8res_Bandama_et_Yocobou%C3%A9%22,_1892_(27_f.),_%22Notice_sur_le_Baoul%C3%A9..._-_btv1b10874664z_(49_of_55).jpg",
+   "width": 5348,
+   "height": 6846,
+   "artist": "Pobéguin, Henri (1856-1951). Auteur du texte",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Bandama (cours d'eau) Baoulé, Pays du Côte d'Ivoire Fresco Grand-Lahou Tiassalé Yocoboué (cours d'eau) Appartient à l’ensemble documentaire : MssSGE1 Couverture : Côte d'Ivoire Langue : français",
+   "date": "between 1892 and 189",
+   "categories": [
+    "Henri Pobeguin. \"Rivière de Lahou et région de Tiassalé\", 1893 (13 f.) ; \"Notes sur les lagunes de Grand-Lahou, de Fresco et les rivières Bandama et Yocoboué\", 1892 (27 f.), \"Notice sur le Baoulé... - btv1b10874664z"
+   ]
+  },
+  {
+   "file": "File:San Macario (Airuno) - fresco on the vault over entrance.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/San_Macario_%28Airuno%29_-_fresco_on_the_vault_over_entrance.jpg/1280px-San_Macario_%28Airuno%29_-_fresco_on_the_vault_over_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:San_Macario_(Airuno)_-_fresco_on_the_vault_over_entrance.jpg",
+   "width": 4504,
+   "height": 2690,
+   "artist": "Kaitu",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Chiesa di San Macario ad Aizurro (Airuno) - affresco sulla volta che sovrasta l'ingresso. Al centro, tondo l'amor di Cristo ci nutre, di P. Cattaneo",
+   "date": "2025-06-01 08:26:50",
+   "categories": [
+    "Frescos in Airuno",
+    "San Macario (Airuno) - Interior"
+   ]
+  },
+  {
+   "file": "File:Santo Corpo di Cristo church fresco Christ in the Temple Brescia.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Santo_Corpo_di_Cristo_church_fresco_Christ_in_the_Temple_Brescia.jpg/1280px-Santo_Corpo_di_Cristo_church_fresco_Christ_in_the_Temple_Brescia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Santo_Corpo_di_Cristo_church_fresco_Christ_in_the_Temple_Brescia.jpg",
+   "width": 4000,
+   "height": 3676,
+   "artist": "This Photo was taken by Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send me a message. This image is not in the public",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Christ in the Temple fresco by Lattanzio Gambara in the Christ Monastery church in Brescia",
+   "date": "2015-11-22",
+   "categories": [
+    "Frescos by Lattanzio Gambara in Santo Corpo di Cristo (Brescia)",
+    "Paintings of Jesus Christ among the doctors"
+   ]
+  },
+  {
+   "file": "File:Avlonari church Agios Demetrios 11th-C. fresco Euboea Greece.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Avlonari_church_Agios_Demetrios_11th-C._fresco_Euboea_Greece.jpg/1280px-Avlonari_church_Agios_Demetrios_11th-C._fresco_Euboea_Greece.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Avlonari_church_Agios_Demetrios_11th-C._fresco_Euboea_Greece.jpg",
+   "width": 4000,
+   "height": 6000,
+   "artist": "Jebulon",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "11th-c. fresco of a saint, church Agios Demetrios, Avlonari, Euboea, Greece.",
+   "date": "2016-10-26",
+   "categories": [
+    "11th-century frescos in Greece",
+    "Byzantine chlamys",
+    "Byzantine frescos in Greece",
+    "Church of Agios Dimitrios (Avlonari)",
+    "Frescos of saints"
+   ]
+  },
+  {
+   "file": "File:Amari Agia Anna Fresco 02.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Amari_Agia_Anna_Fresco_02.JPG/1280px-Amari_Agia_Anna_Fresco_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Amari_Agia_Anna_Fresco_02.JPG",
+   "width": 3900,
+   "height": 5850,
+   "artist": "Uoaei1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Byzantine fresco of Saint Andrew of Crete in the church of Agia Anna (Αγία Άννα), Amari Valley, Crete. The frescoes are dated 1225 and the oldest dated frescoes in Crete.",
+   "date": "2015-08-29 15:08:42",
+   "categories": [
+    "2015 in Amari",
+    "Andrew of Crete",
+    "August 2015 Greece photographs",
+    "Byzantine frescos in Crete",
+    "Frescos in Amari",
+    "Naos Agias Annas (Amari)"
+   ]
+  },
+  {
+   "file": "File:Procession fresco heraklion museum Greece.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Procession_fresco_heraklion_museum_Greece.jpg/1280px-Procession_fresco_heraklion_museum_Greece.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Procession_fresco_heraklion_museum_Greece.jpg",
+   "width": 3540,
+   "height": 2508,
+   "artist": "Jebulon",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Minoan fresco of a procession, Archaeological museum of Heraklion, Crete, Greece.",
+   "date": "2015-02-23",
+   "categories": [
+    "Pieces from Knossos in the Archaeological Museum of Heraklion",
+    "Procession fresco (Knossos, main palace)",
+    "Processions in art"
+   ]
+  },
+  {
+   "file": "File:Bamberg Post Fresco P1270104.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Bamberg_Post_Fresco_P1270104.jpg/1280px-Bamberg_Post_Fresco_P1270104.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bamberg_Post_Fresco_P1270104.jpg",
+   "width": 3311,
+   "height": 3759,
+   "artist": "Ermell",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Fresco in the tower of the former Oberpostdirektion in Bamberg",
+   "date": "2017-01-27 14:32:09",
+   "categories": [
+    "Frescos of Wilhelmspost (Bamberg)"
+   ]
+  },
+  {
+   "file": "File:Fresco from the early 1500s, St. Birgitta's Chapel, Roskilde Cathedral, 20220617 1208 6750.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Fresco_from_the_early_1500s%2C_St._Birgitta%27s_Chapel%2C_Roskilde_Cathedral%2C_20220617_1208_6750.jpg/1280px-Fresco_from_the_early_1500s%2C_St._Birgitta%27s_Chapel%2C_Roskilde_Cathedral%2C_20220617_1208_6750.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresco_from_the_early_1500s,_St._Birgitta%27s_Chapel,_Roskilde_Cathedral,_20220617_1208_6750.jpg",
+   "width": 3032,
+   "height": 4542,
+   "artist": "Jakub Hałun",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Fresco from the early 1500s, St. Birgitta's Chapel, Roskilde Cathedral",
+   "date": "2022-06-17 12:08:25",
+   "categories": [
+    "Roskilde Cathedral - frescos"
+   ]
+  },
+  {
+   "file": "File:Fresco peecock fountain Oplontis.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Fresco_peecock_fountain_Oplontis.jpg/1280px-Fresco_peecock_fountain_Oplontis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresco_peecock_fountain_Oplontis.jpg",
+   "width": 2924,
+   "height": 4298,
+   "artist": "Jebulon",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fresco in Villa Poppea, Oplontis, Italy",
+   "date": "2015-07-22 10:46:35",
+   "categories": [
+    "Irelli-Aoyagi-De Caro-Pappalardo 471",
+    "Paintings of fountains",
+    "Peacocks in ancient Roman frescos"
+   ]
+  },
+  {
+   "file": "File:Medieval fresco at Jerpoint Abbey.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Medieval_fresco_at_Jerpoint_Abbey.jpg/1280px-Medieval_fresco_at_Jerpoint_Abbey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Medieval_fresco_at_Jerpoint_Abbey.jpg",
+   "width": 2922,
+   "height": 1136,
+   "artist": "A.-K. D.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Medieval fresco in the altar room of Jerpoint Abbey",
+   "date": "3 August 2024 (accor",
+   "categories": [
+    "Fresco, Jerpoint Abbey"
+   ]
+  },
+  {
+   "file": "File:Fresco with CoA of Pope Pius VII.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Fresco_with_CoA_of_Pope_Pius_VII.jpg/1280px-Fresco_with_CoA_of_Pope_Pius_VII.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresco_with_CoA_of_Pope_Pius_VII.jpg",
+   "width": 2918,
+   "height": 3655,
+   "artist": "Livioandronico2013",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Fresco with CoA of Pope Pius VII",
+   "date": "2014-10-26 15:46:31",
+   "categories": [
+    "Coats of arms of Pius VII",
+    "Room of Tributes - Ceiling"
+   ]
+  },
+  {
+   "file": "File:Central Fresco Duomo di Pisa.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Central_Fresco_Duomo_di_Pisa.jpg/1280px-Central_Fresco_Duomo_di_Pisa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Central_Fresco_Duomo_di_Pisa.jpg",
+   "width": 2350,
+   "height": 2743,
+   "artist": "H005",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "The fresco in the top dome of the Cathedral of Pisa",
+   "date": "2009-07-22",
+   "categories": [
+    "Dome interior of the Cathedral of Pisa"
+   ]
+  },
+  {
+   "file": "File:Aerial view of Fresco, Ivory Coast.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Aerial_view_of_Fresco%2C_Ivory_Coast.png/1280px-Aerial_view_of_Fresco%2C_Ivory_Coast.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Fresco,_Ivory_Coast.png",
+   "width": 1919,
+   "height": 986,
+   "artist": "CIRAD",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Aerial view of Fresco, Ivory Coast",
+   "date": "2021-11-30",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Cocoa transport in Fresco, Ivory Coast.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Cocoa_transport_in_Fresco%2C_Ivory_Coast.png/1280px-Cocoa_transport_in_Fresco%2C_Ivory_Coast.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cocoa_transport_in_Fresco,_Ivory_Coast.png",
+   "width": 1834,
+   "height": 1079,
+   "artist": "CIRAD",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Cocoa is bagged and loaded onto trucks in Fresco, Ivory Coast",
+   "date": "2021-11-30",
+   "categories": []
+  },
+  {
+   "file": "File:Bull leaping minoan fresco archmus Heraklion.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Bull_leaping_minoan_fresco_archmus_Heraklion.jpg/1280px-Bull_leaping_minoan_fresco_archmus_Heraklion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bull_leaping_minoan_fresco_archmus_Heraklion.jpg",
+   "width": 4305,
+   "height": 2640,
+   "artist": "Jebulon",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "",
+   "date": "2015-02-23 11:43:24",
+   "categories": [
+    "Archaeological Museum of Heraklion - Bull leaping fresco",
+    "Art with black background"
+   ]
+  }
+ ]
+}

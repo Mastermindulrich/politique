@@ -1,0 +1,573 @@
+{
+ "id": 51,
+ "name": "Arrah",
+ "department": "Arrah",
+ "region": "Moronou",
+ "wikidata": "Q2863566",
+ "facts": {
+  "elevation_m": 143.0
+ },
+ "people": [
+  {
+   "qid": "Q6169783",
+   "name": "Jean-Paul Késsé Mangoua",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1984-12-15",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Jean-Paul_K%C3%A9ss%C3%A9_Amangoua",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q122444038",
+   "name": "Ange Kessi",
+   "description": "magistrat militaire ivoirien",
+   "occupations": "militaire",
+   "born": "1961-12-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ange_Kessi",
+   "en": "",
+   "sitelinks": 1
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Arrah, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/Arrah,_Ivory_Coast",
+  "text": "Arrah is a town in east-central Ivory Coast. It is a sub-prefecture of and the seat of Arrah Department in Moronou Region, Lacs District. Arrah is also a commune.\nThe tripoint of the districts of Lacs, Lagunes, and Comoé lies 20 kilometres east of the town.\nIn 2021, the population of the sub-prefecture of Arrah was 45,625.\n\n\n== Villages ==\nThe 8 villages of the sub-prefecture of Arrah and their population in 2014 are:\n\nArrah (24 123)\nAssikro (977)\nBrou-Attakro (3 451)\nDallosso (1 175)\nEtilékro (614)\nKouadiokro (1 221)\nM'brakro (479)\nYaffo-Agni (1 332)\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_03.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_03.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:42:17",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_09.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_09.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:45:23",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_12.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_12.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:54:13",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_10.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_10.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:53:56",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_11.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_11.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:53:57",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_13.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_13.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:54:14",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_14.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_14.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:54:16",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_15.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_15.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:54:17",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Nandi Statue at Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Nandi_Statue_at_Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_04.jpg/1280px-Nandi_Statue_at_Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Nandi_Statue_at_Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_04.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:44:27",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_04.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_04.jpg",
+   "width": 5725,
+   "height": 4654,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:43:16",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Arrah Belle Johnson House, Franklin, NC (39691016493).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Arrah_Belle_Johnson_House%2C_Franklin%2C_NC_%2839691016493%29.jpg/1280px-Arrah_Belle_Johnson_House%2C_Franklin%2C_NC_%2839691016493%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Arrah_Belle_Johnson_House,_Franklin,_NC_(39691016493).jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Warren LeMay from Cincinnati, OH, United States",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Arrah Belle Johnson House, Franklin, NC",
+   "date": "2019-01-02 15:24",
+   "categories": [
+    "Arrah Belle Johnson House"
+   ]
+  },
+  {
+   "file": "File:Arrah Belle Johnson House, Franklin, NC (39691014733).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Arrah_Belle_Johnson_House%2C_Franklin%2C_NC_%2839691014733%29.jpg/1280px-Arrah_Belle_Johnson_House%2C_Franklin%2C_NC_%2839691014733%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Arrah_Belle_Johnson_House,_Franklin,_NC_(39691014733).jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Warren LeMay from Cincinnati, OH, United States",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Arrah Belle Johnson House, Franklin, NC",
+   "date": "2019-01-02 15:25",
+   "categories": [
+    "Arrah Belle Johnson House",
+    "January 2019 in North Carolina"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_02.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_02.jpg",
+   "width": 4000,
+   "height": 6000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:39:29",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 16.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_16.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_16.jpg",
+   "width": 4000,
+   "height": 6000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:42:34",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 17.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_17.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_17.jpg",
+   "width": 4000,
+   "height": 6000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:42:34",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 18.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_18.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_18.jpg",
+   "width": 4000,
+   "height": 6000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:54:02",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Siva Temple at Arrah village in Paschim Bardhaman district, West Bengal 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_01.jpg/1280px-Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district%2C_West_Bengal_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Siva_Temple_at_Arrah_village_in_Paschim_Bardhaman_district,_West_Bengal_01.jpg",
+   "width": 4000,
+   "height": 6000,
+   "artist": "Amitabha Gupta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rarheswar Siva Temple is built with laterite and sand stone in North Indian style. It is a rectangular structure and its facades are broken into seven rathas. Due to repairs undertaken in different periods its original features are somewhat obliterated and its date of erection is not known. This is a ASI, Kolkata circle protected monument.",
+   "date": "2022-12-29 09:38:46",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Collect-orate Pond, Ara on a May evening.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Collect-orate_Pond%2C_Ara_on_a_May_evening.jpg/1280px-Collect-orate_Pond%2C_Ara_on_a_May_evening.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Collect-orate_Pond,_Ara_on_a_May_evening.jpg",
+   "width": 2592,
+   "height": 1456,
+   "artist": "Yashaswinee Raj",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Collect-orate Pond,Ara on a May evening",
+   "date": "2016-05-02",
+   "categories": [
+    "Arrah",
+    "Ponds in Bihar"
+   ]
+  },
+  {
+   "file": "File:Andrew Mack, America's greatest Irish comedian in Dion Boucicault's masterpiece, Arrah-Na-Pogue LCCN2014635358.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Andrew_Mack%2C_America%27s_greatest_Irish_comedian_in_Dion_Boucicault%27s_masterpiece%2C_Arrah-Na-Pogue_LCCN2014635358.jpg/1280px-Andrew_Mack%2C_America%27s_greatest_Irish_comedian_in_Dion_Boucicault%27s_masterpiece%2C_Arrah-Na-Pogue_LCCN2014635358.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Andrew_Mack,_America%27s_greatest_Irish_comedian_in_Dion_Boucicault%27s_masterpiece,_Arrah-Na-Pogue_LCCN2014635358.jpg",
+   "width": 1952,
+   "height": 2452,
+   "artist": "U.S. Lithograph Co.; Boucicault, Dion, 1820-1890.; Decker, James. H.",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Title: Andrew Mack, America's greatest Irish comedian in Dion Boucicault's masterpiece, Arrah-Na-Pogue Abstract: 1 print : color lithograph ; sheet 44 x 35 cm. (poster format)",
+   "date": "1906",
+   "categories": [
+    "1906 theatre posters of the United States",
+    "Andrew Mack",
+    "Arrah-na-Pogue (play)"
+   ]
+  },
+  {
+   "file": "File:Rarheswar Shiv Temple, Arrah, Paschim Bardhaman.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Rarheswar_Shiv_Temple%2C_Arrah%2C_Paschim_Bardhaman.jpg/1280px-Rarheswar_Shiv_Temple%2C_Arrah%2C_Paschim_Bardhaman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rarheswar_Shiv_Temple,_Arrah,_Paschim_Bardhaman.jpg",
+   "width": 1800,
+   "height": 2701,
+   "artist": "Apurv013",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Rarheswar Shiv Temple is a Ratha(Chariot) style temple built in 1200 AD according to ASI(Archeological Survey of India)",
+   "date": "12 February 2020 (ac",
+   "categories": [
+    "Rarheswar Shiva temple"
+   ]
+  },
+  {
+   "file": "File:Defence-of-Arrah-House.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Defence-of-Arrah-House.png/1280px-Defence-of-Arrah-House.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Defence-of-Arrah-House.png",
+   "width": 1744,
+   "height": 1158,
+   "artist": "William Tayler (1808-1892)",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "\"Defence of the Arrah House, 1857\" by William Tayler - Coloured Lithograph from a drawing.",
+   "date": "1858date QS:P571,+18",
+   "categories": [
+    "Siege of Arrah",
+    "William Tayler"
+   ]
+  },
+  {
+   "file": "File:A bridge on river Koilwar, Patna-Arrah road.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/A_bridge_on_river_Koilwar%2C_Patna-Arrah_road.jpg/1280px-A_bridge_on_river_Koilwar%2C_Patna-Arrah_road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:A_bridge_on_river_Koilwar,_Patna-Arrah_road.jpg",
+   "width": 1600,
+   "height": 1200,
+   "artist": "Admantine123",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "It is a bridge located in midway between Patna and Arah. The town of Arrah is located in Bhojpur district. The Koilwar river lies in the route between Patna and Arrah. It was made during the tenure of Nitish Kumar, the longest reigning Chief Minister of Bihar.",
+   "date": "2023-03-12",
+   "categories": [
+    "Arrah"
+   ]
+  },
+  {
+   "file": "File:Holy Saviour Church - Arrah (Bhojpuri), Bihar.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Holy_Saviour_Church_-_Arrah_%28Bhojpuri%29%2C_Bihar.png/1280px-Holy_Saviour_Church_-_Arrah_%28Bhojpuri%29%2C_Bihar.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Holy_Saviour_Church_-_Arrah_(Bhojpuri),_Bihar.png",
+   "width": 1473,
+   "height": 1068,
+   "artist": "ChatGPT",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Holy Saviour Church in Arrah, Bihar",
+   "date": "2026-07-23",
+   "categories": [
+    "Holy Saviour Church, Arrah"
+   ]
+  },
+  {
+   "file": "File:Arrah-Na-Pogue, or The Wicklow wedding LCCN2014635347.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Arrah-Na-Pogue%2C_or_The_Wicklow_wedding_LCCN2014635347.jpg/1280px-Arrah-Na-Pogue%2C_or_The_Wicklow_wedding_LCCN2014635347.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Arrah-Na-Pogue,_or_The_Wicklow_wedding_LCCN2014635347.jpg",
+   "width": 1380,
+   "height": 3072,
+   "artist": "Ashton, Dorrit.",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Title: Arrah-Na-Pogue, or The Wicklow wedding Abstract: 1 print : black and white woodcut ; sheet 50 x 22 cm. (poster format)",
+   "date": "between 1869 and 189",
+   "categories": [
+    "Arrah-na-Pogue (play)",
+    "Theatre posters of the United States"
+   ]
+  },
+  {
+   "file": "File:Holy saviour church.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Holy_saviour_church.jpg/1280px-Holy_saviour_church.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Holy_saviour_church.jpg",
+   "width": 1353,
+   "height": 1095,
+   "artist": "Annn.rizz",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Church from city Arrah",
+   "date": "2024-04-14 00:38:17",
+   "categories": [
+    "Holy Saviour Church, Arrah"
+   ]
+  },
+  {
+   "file": "File:Aranya Devi Temple, Arrah.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Aranya_Devi_Temple%2C_Arrah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Aranya_Devi_Temple,_Arrah.jpg",
+   "width": 1080,
+   "height": 1264,
+   "artist": "JaggaDaaku",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Aranya Devi Temple, Arrah",
+   "date": "2023-06-17",
+   "categories": [
+    "Arrah",
+    "Devi temples in Bihar",
+    "Hinduism in Bihar",
+    "Shakti Pithas in India",
+    "Shaktism"
+   ]
+  },
+  {
+   "file": "File:Def-of-arrah-1857-ILN.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Def-of-arrah-1857-ILN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Def-of-arrah-1857-ILN.jpg",
+   "width": 969,
+   "height": 600,
+   "artist": "Vincent Eyre",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sketch entitled \"House at Arrah fortified against the Dinapore Mutineers\" from the Illustrated London News, 1857",
+   "date": "1857-09",
+   "categories": [
+    "Siege of Arrah",
+    "The Illustrated London News 1857",
+    "Vincent Eyre"
+   ]
+  },
+  {
+   "file": "File:Arrah Chhapra June 2017.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Arrah_Chhapra_June_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Arrah_Chhapra_June_2017.jpg",
+   "width": 960,
+   "height": 540,
+   "artist": "Moinwagarde",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Arrah Chhapra June 2017",
+   "date": "2017-05-15",
+   "categories": [
+    "Arrah–Chhapra Bridge",
+    "Ganges River in Bihar"
+   ]
+  },
+  {
+   "file": "File:Arrah City.jpeg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Arrah_City.jpeg/1280px-Arrah_City.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Arrah_City.jpeg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "",
+   "categories": [
+    "Government buildings in Bihar"
+   ]
+  },
+  {
+   "file": "File:Ara City Skyline.jpeg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Ara_City_Skyline.jpeg/1280px-Ara_City_Skyline.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ara_City_Skyline.jpeg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "",
+   "categories": [
+    "Arrah",
+    "Buildings in Bihar"
+   ]
+  },
+  {
+   "file": "File:Arrah Street (Gandhinagar).jpeg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Arrah_Street_%28Gandhinagar%29.jpeg/1280px-Arrah_Street_%28Gandhinagar%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Arrah_Street_(Gandhinagar).jpeg",
+   "width": 2231,
+   "height": 1792,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "",
+   "categories": [
+    "Arrah",
+    "Streets in Bihar"
+   ]
+  },
+  {
+   "file": "File:Arrah- Chhapra Bridge, Ara (Bihar).jpeg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Arrah-_Chhapra_Bridge%2C_Ara_%28Bihar%29.jpeg/1280px-Arrah-_Chhapra_Bridge%2C_Ara_%28Bihar%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Arrah-_Chhapra_Bridge,_Ara_(Bihar).jpeg",
+   "width": 2048,
+   "height": 1536,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "",
+   "categories": [
+    "Arrah–Chhapra Bridge"
+   ]
+  },
+  {
+   "file": "File:Arrah Chhapra Bridge.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Arrah_Chhapra_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Arrah_Chhapra_Bridge.jpg",
+   "width": 1271,
+   "height": 831,
+   "artist": "Yourlameguy",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Arrah Chhapra Bridge",
+   "date": "2026-07-25 03:35:16",
+   "categories": [
+    "Arrah Chhapra Bridge",
+    "Arrah–Chhapra Bridge"
+   ]
+  },
+  {
+   "file": "File:Arrah Wanna 1906.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/57/Arrah_Wanna_1906.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Arrah_Wanna_1906.jpg",
+   "width": 950,
+   "height": 1200,
+   "artist": "André De Takacs",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sheet music cover",
+   "date": "1906",
+   "categories": [
+    "Illustrations by André C. De Takacs",
+    "Music in 1906",
+    "Native Americans on sheet music",
+    "People on sheet music covers",
+    "Sheet music from the United States"
+   ]
+  }
+ ]
+}

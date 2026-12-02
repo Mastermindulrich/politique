@@ -1,0 +1,516 @@
+{
+ "id": 28,
+ "name": "Adiaké",
+ "department": "Adiaké",
+ "region": "Sud-Comoé",
+ "wikidata": "Q2824381",
+ "facts": {
+  "elevation_m": 40.0,
+  "inception": "1942-00-00",
+  "commonsCategory": "Adiaké"
+ },
+ "people": [
+  {
+   "qid": "Q16268012",
+   "name": "James Houra",
+   "description": "peintre ivoirien",
+   "occupations": "artiste peintre",
+   "born": "1952-03-27",
+   "died": "2020-01-27",
+   "fr": "https://fr.wikipedia.org/wiki/James_Houra",
+   "en": "https://en.wikipedia.org/wiki/James_Houra",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q137946391",
+   "name": "Yacouba Hien Sié",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ingénieur civil",
+   "born": "1964-05-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Yacouba_Hien_Si%C3%A9",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q113579405",
+   "name": "Shada Ouedraogo",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2003-06-24",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Adiaké",
+  "url": "https://en.wikipedia.org/wiki/Adiak%C3%A9",
+  "text": "Adiaké is a town in southeastern Ivory Coast, located on the western shore of Aby Lagoon. It is a sub-prefecture of and the seat of Adiaké Department in Sud-Comoé Region, Comoé District. Adiaké is also a commune.\nIn 2021, the population of the sub-prefecture of Adiaké was 50,556.\n\n\n== Villages ==\nThe 23 villages of the sub-prefecture of Adiaké and their population in 2014 are:\n\n\n== Climate ==\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Course de pirogue au êlê festival d'Adiaké 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_10.jpg/1280px-Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_10.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Sortie de pirogue en pays Bétibé pour le lancement de la course des pirogues lors du êlê festival d'Adiaké en 2025",
+   "date": "2025-05-31 17:05:41",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Gare traditionnelle de pirogues a Adiaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Gare_traditionnelle_de_pirogues_a_Adiak%C3%A9.jpg/1280px-Gare_traditionnelle_de_pirogues_a_Adiak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gare_traditionnelle_de_pirogues_a_Adiak%C3%A9.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Arrivée des populations a la Gare traditionnelle de pirogues d'Adiaké lors du êlê festival en 2025",
+   "date": "2025-05-28 16:39:38",
+   "categories": []
+  },
+  {
+   "file": "File:Course de pirogue au êlê festival d'Adiaké 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_13.jpg/1280px-Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_13.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Course de pirogue lors du êlê festival d'Adiaké en 2025",
+   "date": "2025-05-29 11:58:12",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Course de pirogue au êlê festival d'Adiaké 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_04.jpg/1280px-Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_04.jpg",
+   "width": 6482,
+   "height": 3727,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Sortie de pirogue en pays Bétibé pour le lancement de la course des pirogues lors du êlê festival d'Adiaké en 2025",
+   "date": "2025-05-31 16:50:27",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Course de pirogue au êlê festival d'Adiaké 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_11.jpg/1280px-Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_11.jpg",
+   "width": 6455,
+   "height": 3783,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Course de pirogue lors du êlê festival d'Adiaké en 2025",
+   "date": "2025-05-31 18:06:59",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Course de pirogue au êlê festival d'Adiaké 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_03.jpg/1280px-Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_03.jpg",
+   "width": 6288,
+   "height": 3546,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Course de pirogue lors du êlê festival d'Adiaké en 2025",
+   "date": "2025-05-31 15:55:05",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Course de pirogue au êlê festival d'Adiaké 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_02.jpg/1280px-Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_02.jpg",
+   "width": 6177,
+   "height": 3839,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Course de pirogue lors du êlê festival d'Adiaké en 2025",
+   "date": "2025-05-31 15:38:07",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Course de pirogue au êlê festival d'Adiaké 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_07.jpg/1280px-Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_07.jpg",
+   "width": 6176,
+   "height": 3560,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Sortie de pirogue en pays Bétibé pour le lancement de la course des pirogues lors du êlê festival d'Adiaké en 2025",
+   "date": "2025-05-31 16:53:04",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Course de pirogue au êlê festival d'Adiaké 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_09.jpg/1280px-Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_09.jpg",
+   "width": 6051,
+   "height": 3658,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Sortie de pirogue en pays Bétibé pour le lancement de la course des pirogues lors du êlê festival d'Adiaké en 2025",
+   "date": "2025-05-31 17:05:27",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Course de pirogue au êlê festival d'Adiaké 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_12.jpg/1280px-Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_12.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Sortie de pirogue en pays Bétibé pour le lancement de la course des pirogues lors du êlê festival d'Adiaké en 2025",
+   "date": "2025-05-31 17:04:01",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Course de pirogue au êlê festival d'Adiaké 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_08.jpg/1280px-Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_08.jpg",
+   "width": 5857,
+   "height": 3575,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Sortie de pirogue en pays Bétibé pour le lancement de la course des pirogues lors du êlê festival d'Adiaké en 2025",
+   "date": "2025-05-31 17:05:19",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Course de pirogue au êlê festival d'Adiaké 19.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_19.jpg/1280px-Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_19.jpg",
+   "width": 5751,
+   "height": 3353,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Course de pirogue lors du êlê festival d'Adiaké en 2025",
+   "date": "2025-05-31 16:40:24",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Course de pirogue au êlê festival d'Adiaké 18.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_18.jpg/1280px-Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_18.jpg",
+   "width": 5725,
+   "height": 3452,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Sortie de pirogue en pays Bétibé pour le lancement de la course des pirogues lors du êlê festival d'Adiaké en 2025",
+   "date": "2025-05-31 13:51:22",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Course de pirogue au êlê festival d'Adiaké 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_01.jpg/1280px-Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_de_pirogue_au_%C3%AAl%C3%AA_festival_d%27Adiak%C3%A9_01.jpg",
+   "width": 5703,
+   "height": 3268,
+   "artist": "Mikeoladipu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Course de pirogue lors du êlê festival d'Adiaké en 2025",
+   "date": "2025-05-31 14:04:03",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Sous-préfecture d'Adiaké.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Sous-pr%C3%A9fecture_d%27Adiak%C3%A9.JPG/1280px-Sous-pr%C3%A9fecture_d%27Adiak%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sous-pr%C3%A9fecture_d%27Adiak%C3%A9.JPG",
+   "width": 4320,
+   "height": 3240,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Sous-préfecture d'Adiaké en Côte d'Ivoire.",
+   "date": "2010-05-01 00:04:41",
+   "categories": [
+    "Signs in Adiaké"
+   ]
+  },
+  {
+   "file": "File:Un arbre à Adiaké.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Un_arbre_%C3%A0_Adiak%C3%A9.JPG/1280px-Un_arbre_%C3%A0_Adiak%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_arbre_%C3%A0_Adiak%C3%A9.JPG",
+   "width": 4320,
+   "height": 3240,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un arbre à Adiaké sur la voie menant à l’embarcadère.",
+   "date": "2014-08-18",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Branche d'un arbre à Adiaké.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Branche_d%27un_arbre_%C3%A0_Adiak%C3%A9.JPG/1280px-Branche_d%27un_arbre_%C3%A0_Adiak%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Branche_d%27un_arbre_%C3%A0_Adiak%C3%A9.JPG",
+   "width": 4320,
+   "height": 3240,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un arbre à Adiaké sur la voie menant à l’embarcadère.",
+   "date": "2014-08-18",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Siège de la SODEXAM à Adiaké.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Si%C3%A8ge_de_la_SODEXAM_%C3%A0_Adiak%C3%A9.JPG/1280px-Si%C3%A8ge_de_la_SODEXAM_%C3%A0_Adiak%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Si%C3%A8ge_de_la_SODEXAM_%C3%A0_Adiak%C3%A9.JPG",
+   "width": 4320,
+   "height": 3240,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Siège de la SODEXAM à Adiaké.",
+   "date": "2014-08-18",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Taxi d'Adiaké.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Taxi_d%27Adiak%C3%A9.JPG/1280px-Taxi_d%27Adiak%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Taxi_d%27Adiak%C3%A9.JPG",
+   "width": 4320,
+   "height": 3240,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Taxi d'Adiaké à l’embarcadère.",
+   "date": "2014-08-18",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Taxi d'Adiaké..JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Taxi_d%27Adiak%C3%A9..JPG/1280px-Taxi_d%27Adiak%C3%A9..JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Taxi_d%27Adiak%C3%A9..JPG",
+   "width": 4320,
+   "height": 3240,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Taxi d'Adiaké à l’embarcadère.",
+   "date": "2014-08-18",
+   "categories": [
+    "Adiaké",
+    "Toyota Corolla (E110) liftback (1997; Europe Oceania)"
+   ]
+  },
+  {
+   "file": "File:Paroisse Saint Louis d'Adiaké.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Paroisse_Saint_Louis_d%27Adiak%C3%A9.JPG/1280px-Paroisse_Saint_Louis_d%27Adiak%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Saint_Louis_d%27Adiak%C3%A9.JPG",
+   "width": 4320,
+   "height": 3240,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Paroisse Saint Louis d'Adiaké",
+   "date": "2014-08-19",
+   "categories": [
+    "Adiaké",
+    "Churches in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Hôpital général d'Adiaké.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/H%C3%B4pital_g%C3%A9n%C3%A9ral_d%27Adiak%C3%A9.JPG/1280px-H%C3%B4pital_g%C3%A9n%C3%A9ral_d%27Adiak%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4pital_g%C3%A9n%C3%A9ral_d%27Adiak%C3%A9.JPG",
+   "width": 4320,
+   "height": 3240,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Hôpital général d'Adiaké",
+   "date": "2014-08-19",
+   "categories": [
+    "Healthcare in Ivory Coast",
+    "Signs in Adiaké"
+   ]
+  },
+  {
+   "file": "File:Panier de basket dans une rue d'Adiaké.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Panier_de_basket_dans_une_rue_d%27Adiak%C3%A9.JPG/1280px-Panier_de_basket_dans_une_rue_d%27Adiak%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Panier_de_basket_dans_une_rue_d%27Adiak%C3%A9.JPG",
+   "width": 4320,
+   "height": 3240,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Panier de basket dans une rue d'Adiaké",
+   "date": "2014-08-19",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Un cycliste à Adiaké.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Un_cycliste_%C3%A0_Adiak%C3%A9.JPG/1280px-Un_cycliste_%C3%A0_Adiak%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_cycliste_%C3%A0_Adiak%C3%A9.JPG",
+   "width": 3240,
+   "height": 4320,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un cycliste à Adiaké.",
+   "date": "2014-08-19",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:Adiaké lagune Aby.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Adiak%C3%A9_lagune_Aby.jpg/1280px-Adiak%C3%A9_lagune_Aby.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adiak%C3%A9_lagune_Aby.jpg",
+   "width": 3018,
+   "height": 1614,
+   "artist": "Azigopriv",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Adiaké vue sur la lagune Aby",
+   "date": "2014-10-23 12:10:28",
+   "categories": [
+    "2014 in Ivory Coast",
+    "Adiaké",
+    "Lagune Aby",
+    "Sud-Comoé"
+   ]
+  },
+  {
+   "file": "File:Adiaké débarcadère.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Adiak%C3%A9_d%C3%A9barcad%C3%A8re.JPG/1280px-Adiak%C3%A9_d%C3%A9barcad%C3%A8re.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adiak%C3%A9_d%C3%A9barcad%C3%A8re.JPG",
+   "width": 2560,
+   "height": 1920,
+   "artist": "Azigopriv",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Adiaké, le débarcadère, le port",
+   "date": "2014-10-11 19:55:00",
+   "categories": [
+    "Adiaké",
+    "Lagune Aby",
+    "Sud-Comoé"
+   ]
+  },
+  {
+   "file": "File:Adiaké Débarcadère et plage.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Adiak%C3%A9_D%C3%A9barcad%C3%A8re_et_plage.jpg/1280px-Adiak%C3%A9_D%C3%A9barcad%C3%A8re_et_plage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adiak%C3%A9_D%C3%A9barcad%C3%A8re_et_plage.jpg",
+   "width": 2421,
+   "height": 1076,
+   "artist": "Azigopriv",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Adiaké, le débarcadère et la plage",
+   "date": "2015-04-21 13:58:34",
+   "categories": [
+    "Adiaké",
+    "Lagune Aby",
+    "Sud-Comoé"
+   ]
+  },
+  {
+   "file": "File:Adiaké cocotiers.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Adiak%C3%A9_cocotiers.jpg/1280px-Adiak%C3%A9_cocotiers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adiak%C3%A9_cocotiers.jpg",
+   "width": 2419,
+   "height": 1758,
+   "artist": "Azigopriv",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "cocotiers à Adiaké",
+   "date": "2014-04-19 18:16:40",
+   "categories": [
+    "Adiaké",
+    "Arecaceae in Ivory Coast",
+    "Nature of Comoé District"
+   ]
+  },
+  {
+   "file": "File:阿西尼 - panoramio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/%E9%98%BF%E8%A5%BF%E5%B0%BC_-_panoramio.jpg/1280px-%E9%98%BF%E8%A5%BF%E5%B0%BC_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%98%BF%E8%A5%BF%E5%B0%BC_-_panoramio.jpg",
+   "width": 1888,
+   "height": 1258,
+   "artist": "China Rock",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "阿西尼",
+   "date": "Taken on 15 February",
+   "categories": [
+    "Adiaké"
+   ]
+  },
+  {
+   "file": "File:阿西尼海滩 - panoramio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/%E9%98%BF%E8%A5%BF%E5%B0%BC%E6%B5%B7%E6%BB%A9_-_panoramio.jpg/1280px-%E9%98%BF%E8%A5%BF%E5%B0%BC%E6%B5%B7%E6%BB%A9_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%98%BF%E8%A5%BF%E5%B0%BC%E6%B5%B7%E6%BB%A9_-_panoramio.jpg",
+   "width": 1888,
+   "height": 1258,
+   "artist": "China Rock",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "阿西尼海滩",
+   "date": "Taken on 15 February",
+   "categories": [
+    "Adiaké"
+   ]
+  }
+ ]
+}

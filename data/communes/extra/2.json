@@ -1,0 +1,834 @@
+{
+ "id": 2,
+ "name": "Adjamé",
+ "department": "Abidjan",
+ "region": "District autonome d'Abidjan",
+ "wikidata": "Q357695",
+ "facts": {
+  "elevation_m": 64.0,
+  "website": "https://mairieadjame.com/",
+  "commonsCategory": "Adjamé"
+ },
+ "people": [
+  {
+   "qid": "Q84522640",
+   "name": "El Bilal Touré",
+   "description": "footballeur malien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2001-10-03",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/El_Bilal_Tour%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/El_Bilal_Tour%C3%A9",
+   "sitelinks": 24
+  },
+  {
+   "qid": "Q126365092",
+   "name": "Mohamed Koné",
+   "description": "footballeur ivoirien (né en 2002)",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-03-07",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mohamed_Kon%C3%A9_(football,_2002)",
+   "en": "https://en.wikipedia.org/wiki/Mohamed_Kon%C3%A9_(footballer,_born_2002)",
+   "sitelinks": 20
+  },
+  {
+   "qid": "Q109096490",
+   "name": "Adamo Nagalo",
+   "description": "footballeur burkinabé",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-09-22",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Adamo_Nagalo",
+   "en": "https://en.wikipedia.org/wiki/Adamo_Nagalo",
+   "sitelinks": 16
+  },
+  {
+   "qid": "Q732903",
+   "name": "Ibrahima Koné",
+   "description": "footballeur ivoirien (1969-",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1969-07-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ibrahima_Kon%C3%A9_(football,_1969)",
+   "en": "https://en.wikipedia.org/wiki/Ibrahima_Kon%C3%A9_(footballer,_born_1969)",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q14899797",
+   "name": "Ousmane Doumbia",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1992-05-21",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Ousmane_Doumbia",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q583766",
+   "name": "Issoumaïla Dao",
+   "description": "joueur de football ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1983-10-27",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Issouma%C3%AFla_Dao",
+   "en": "https://en.wikipedia.org/wiki/Issouma%C3%AFla_Dao",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q9335811",
+   "name": "Seydou Diarra",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1968-04-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Seydou_Diarra_(football)",
+   "en": "https://en.wikipedia.org/wiki/Seydou_Diarra_(footballer)",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3866503",
+   "name": "Moussa Guindo",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-01-25",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Moussa_Guindo",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3866503",
+   "name": "Moussa Guindo",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-01-15",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Moussa_Guindo",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q15623168",
+   "name": "Ange Atsé",
+   "description": "footballeuse ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-08-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ange_Ats%C3%A9",
+   "en": "",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q4769869",
+   "name": "Anoh Attoukora",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-06-20",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Anoh_Attoukora",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3291201",
+   "name": "Mariame Sylla",
+   "description": "joueuse ivoirienne de basket-ball",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1986-03-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mariame_Sylla",
+   "en": "https://en.wikipedia.org/wiki/Mariame_Sylla",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q6169664",
+   "name": "Jean-Martial Kipré",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1984-11-10",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Jean-Martial_Kipr%C3%A9",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q61107579",
+   "name": "Mariam Ouédraogo",
+   "description": "actrice Burkinabè",
+   "occupations": "acteur ou actrice",
+   "born": "1980-02-03",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q98837229",
+   "name": "Eudoxie Yao",
+   "description": "artiste ivoirienne",
+   "occupations": "acteur ou actrice, cosmétologue",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Eudoxie_Yao",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q125726484",
+   "name": "Rose Bâ",
+   "description": "chanteuse ivoirienne",
+   "occupations": "chanteur ou chanteuse",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Rose_B%C3%A2",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q124214232",
+   "name": "Anaconda",
+   "description": "journaliste ivoirien",
+   "occupations": "journaliste",
+   "born": "1972-08-18",
+   "died": "2024-01-06",
+   "fr": "https://fr.wikipedia.org/wiki/Anaconda_(journaliste)",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q125298075",
+   "name": "Cheick Boikari Fofana",
+   "description": "homme religieux ivoirien",
+   "occupations": "personnalité religieuse",
+   "born": "1943-02-21",
+   "died": "2020-05-17",
+   "fr": "https://fr.wikipedia.org/wiki/Cheick_Boikari_Fofana",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q126310375",
+   "name": "Kouadio Konan Judicaël",
+   "description": "commissaire du Gouvernement de Côte d'Ivoire",
+   "occupations": "militaire",
+   "born": "1981-10-21",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q119022553",
+   "name": "Casimir Bationo (Caszi)",
+   "description": "peintre burkinabé",
+   "occupations": "artiste peintre",
+   "born": "",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3569054",
+   "name": "Williamsville",
+   "description": "quartier d'Adjamé",
+   "type": "localité",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Williamsville_(C%C3%B4te_d%27Ivoire)",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Adjamé",
+  "url": "https://en.wikipedia.org/wiki/Adjam%C3%A9",
+  "text": "Adjamé is one of the 10 urban communes of Abidjan, Ivory Coast. It forms part of the metropolitan area and autonomous district of Abidjan.\nThe name Adjamé means \"a junction\" or \"the centre\" in the local Tchaman language. The Tchaman people of Adjamé are called Agbou Djemian and come under Chief Nanguy Abrogoua. Adjamé is located to the north of Plateau, Abidjan. Adjamé has the most important bus station in the country from where buses serve all of Ivory Coast as well as neighbouring countries.\n\n\n== Sport ==\nAdjamé is represented in football by the Stella Club of Adjamé which plays in the MTN Ligue 1 on the grounds of the Municipal Stadium. As in most parts of Ivory Coast, the club is organised in an informal way with football teams of seven players. The players are called Maracanas. Another club is AS Athlétic d'Adjamé.\nBasile Boli, the French footballer (45 caps, one goal), was born in Adjamé.\n\n\n== Government ==\n\n\n== Images ==\n\n\n== Notes ==\n\n\n== External links ==\nOfficial website, Mayor of Adjamé"
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Voitures et populations.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Voitures_et_populations.jpg/1280px-Voitures_et_populations.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Voitures_et_populations.jpg",
+   "width": 5998,
+   "height": 3999,
+   "artist": "Batipka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "concentration de véhicules et de populations dans une de la commune d'Adjamé, Abidjan, Côte d'Ivoire",
+   "date": "2020-02-27 13:47:51",
+   "categories": [
+    "Adjamé",
+    "Road transport in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Soumahoro Farikou.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Soumahoro_Farikou.jpg/1280px-Soumahoro_Farikou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Soumahoro_Farikou.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Stfaneguy",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Soumahoro Farikou, Maire de la commune d'Adjamé, élu en 2018",
+   "date": "2019-01-16",
+   "categories": [
+    "Adjamé",
+    "Male politicians of Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Les Tours de Liberté.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Les_Tours_de_Libert%C3%A9.jpg/1280px-Les_Tours_de_Libert%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_Tours_de_Libert%C3%A9.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Stfaneguy",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les tours du rond point liberté Adjamé",
+   "date": "2019-01-17",
+   "categories": [
+    "Adjamé",
+    "High-rises in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Rond point liberté.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Rond_point_libert%C3%A9.jpg/1280px-Rond_point_libert%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rond_point_libert%C3%A9.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Stfaneguy",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le rond point d'Adjamé liberté",
+   "date": "2019-01-16",
+   "categories": [
+    "High-rises in Ivory Coast",
+    "Rond-point d'Adjamé-Liberté"
+   ]
+  },
+  {
+   "file": "File:Statut de la liberté Abidjan Adjame Liberté Stèle commémorative president Félix Houphet Boigny.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Statut_de_la_libert%C3%A9_Abidjan_Adjame_Libert%C3%A9_St%C3%A8le_comm%C3%A9morative_president_F%C3%A9lix_Houphet_Boigny.jpg/1280px-Statut_de_la_libert%C3%A9_Abidjan_Adjame_Libert%C3%A9_St%C3%A8le_comm%C3%A9morative_president_F%C3%A9lix_Houphet_Boigny.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Statut_de_la_libert%C3%A9_Abidjan_Adjame_Libert%C3%A9_St%C3%A8le_comm%C3%A9morative_president_F%C3%A9lix_Houphet_Boigny.jpg",
+   "width": 4160,
+   "height": 1872,
+   "artist": "Ymaiga",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Stèle of first president of Ivory coast Félix Houphet Boigny",
+   "date": "2023-07-04 13:36:25",
+   "categories": [
+    "Félix Houphouët-Boigny",
+    "Rond-point d'Adjamé-Liberté",
+    "Statues of politicians in Ivory Coast",
+    "Streets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Rond-point de liberté Adjame Liberté 220logements chez Hassan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Rond-point_de_libert%C3%A9_Adjame_Libert%C3%A9_220logements_chez_Hassan.jpg/1280px-Rond-point_de_libert%C3%A9_Adjame_Libert%C3%A9_220logements_chez_Hassan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rond-point_de_libert%C3%A9_Adjame_Libert%C3%A9_220logements_chez_Hassan.jpg",
+   "width": 4160,
+   "height": 1872,
+   "artist": "Ymaiga",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Abidjan Adjame Liberté",
+   "date": "2023-07-04 13:36:16",
+   "categories": [
+    "Félix Houphouët-Boigny",
+    "Motorcycles in Ivory Coast",
+    "Rond-point d'Adjamé-Liberté",
+    "Statues of politicians in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Abidjan Adjame Liberté Stèle commémorative president Félix Houphet Boigny.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Abidjan_Adjame_Libert%C3%A9_St%C3%A8le_comm%C3%A9morative_president_F%C3%A9lix_Houphet_Boigny.jpg/1280px-Abidjan_Adjame_Libert%C3%A9_St%C3%A8le_comm%C3%A9morative_president_F%C3%A9lix_Houphet_Boigny.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Abidjan_Adjame_Libert%C3%A9_St%C3%A8le_comm%C3%A9morative_president_F%C3%A9lix_Houphet_Boigny.jpg",
+   "width": 4160,
+   "height": 1872,
+   "artist": "Ymaiga",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Rond-point Adjame Liberté",
+   "date": "2023-07-04 13:36:22",
+   "categories": [
+    "Félix Houphouët-Boigny",
+    "Rond-point d'Adjamé-Liberté",
+    "Statues of politicians in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Démolition des maisons à Adjamé 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/D%C3%A9molition_des_maisons_%C3%A0_Adjam%C3%A9_03.jpg/1280px-D%C3%A9molition_des_maisons_%C3%A0_Adjam%C3%A9_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:D%C3%A9molition_des_maisons_%C3%A0_Adjam%C3%A9_03.jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Kod B",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Démolition des maisons à Adjamé",
+   "date": "2024-07-29 16:17:00",
+   "categories": [
+    "Adjamé"
+   ]
+  },
+  {
+   "file": "File:Démolition des maisons à Adjamé 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/D%C3%A9molition_des_maisons_%C3%A0_Adjam%C3%A9_01.jpg/1280px-D%C3%A9molition_des_maisons_%C3%A0_Adjam%C3%A9_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:D%C3%A9molition_des_maisons_%C3%A0_Adjam%C3%A9_01.jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Kod B",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Démolition des maisons à Adjamé",
+   "date": "2024-07-29 16:17:00",
+   "categories": [
+    "Adjamé"
+   ]
+  },
+  {
+   "file": "File:Démolition des maisons à Adjamé 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/D%C3%A9molition_des_maisons_%C3%A0_Adjam%C3%A9_02.jpg/1280px-D%C3%A9molition_des_maisons_%C3%A0_Adjam%C3%A9_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:D%C3%A9molition_des_maisons_%C3%A0_Adjam%C3%A9_02.jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Kod B",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Démolition des maisons à Adjamé",
+   "date": "2024-07-29 16:17:00",
+   "categories": [
+    "Adjamé"
+   ]
+  },
+  {
+   "file": "File:Démolition des maisons à Adjamé 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/D%C3%A9molition_des_maisons_%C3%A0_Adjam%C3%A9_04.jpg/1280px-D%C3%A9molition_des_maisons_%C3%A0_Adjam%C3%A9_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:D%C3%A9molition_des_maisons_%C3%A0_Adjam%C3%A9_04.jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Kod B",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Démolition des maisons à Adjamé",
+   "date": "2024-07-29 16:17:00",
+   "categories": [
+    "Adjamé"
+   ]
+  },
+  {
+   "file": "File:La gare nord d'Adjamé vu d'en haut.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/La_gare_nord_d%27Adjam%C3%A9_vu_d%27en_haut.jpg/1280px-La_gare_nord_d%27Adjam%C3%A9_vu_d%27en_haut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_gare_nord_d%27Adjam%C3%A9_vu_d%27en_haut.jpg",
+   "width": 4080,
+   "height": 3060,
+   "artist": "MamadouKO-Mam",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La gare nord est la principale gare de bus sotra dans la commune d'Adjame",
+   "date": "2025-07-22 14:22:01",
+   "categories": [
+    "Adjamé"
+   ]
+  },
+  {
+   "file": "File:Black market d'Adjamé.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Black_market_d%27Adjam%C3%A9.jpg/1280px-Black_market_d%27Adjam%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Black_market_d%27Adjam%C3%A9.jpg",
+   "width": 4080,
+   "height": 3060,
+   "artist": "MamadouKO-Mam",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le Black market d'Adjamé est l'un des plus grands centres commerciaux de la commune. On y trouve presque tout.",
+   "date": "2025-08-22 15:37:17",
+   "categories": [
+    "Adjamé"
+   ]
+  },
+  {
+   "file": "File:Intérieur de la grande mosquée salam d'Adjamé.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Int%C3%A9rieur_de_la_grande_mosqu%C3%A9e_salam_d%27Adjam%C3%A9.jpg/1280px-Int%C3%A9rieur_de_la_grande_mosqu%C3%A9e_salam_d%27Adjam%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_de_la_grande_mosqu%C3%A9e_salam_d%27Adjam%C3%A9.jpg",
+   "width": 4080,
+   "height": 3060,
+   "artist": "MamadouKO-Mam",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Des fidèles musulmans à l'intérieur de la mosquée après la prière de 16h",
+   "date": "2025-08-22 15:56:45",
+   "categories": [
+    "Adjamé"
+   ]
+  },
+  {
+   "file": "File:La grande mosquée Salam d'Adjamé.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/La_grande_mosqu%C3%A9e_Salam_d%27Adjam%C3%A9.jpg/1280px-La_grande_mosqu%C3%A9e_Salam_d%27Adjam%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_grande_mosqu%C3%A9e_Salam_d%27Adjam%C3%A9.jpg",
+   "width": 4080,
+   "height": 3060,
+   "artist": "MamadouKO-Mam",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La nouvelle façade de la grande mosquée après des mois de travaux pour sa rénovation.",
+   "date": "2025-08-22 15:39:27",
+   "categories": [
+    "Adjamé"
+   ]
+  },
+  {
+   "file": "File:Voie de circulation à Adjamé.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Voie_de_circulation_%C3%A0_Adjam%C3%A9.jpg/1280px-Voie_de_circulation_%C3%A0_Adjam%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Voie_de_circulation_%C3%A0_Adjam%C3%A9.jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Blessingedi76",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Une voie circulation à Adjamé en plein embouteillage",
+   "date": "2026-01-19 11:56:31",
+   "categories": [
+    "Adjamé",
+    "Retour à Commons 2025",
+    "Wikimedia Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Adjamemarche1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Adjamemarche1.jpg/1280px-Adjamemarche1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adjamemarche1.jpg",
+   "width": 3648,
+   "height": 2736,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Le marché traditionnel d'Adjamé à Abidjan, débordant sur le boulevard Nangui Abrogoua",
+   "date": "2008-09-26",
+   "categories": [
+    "2008 in Abidjan",
+    "2008 photographs of Ivory Coast",
+    "Adjamé",
+    "Markets in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Adjamemarche2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Adjamemarche2.jpg/1280px-Adjamemarche2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adjamemarche2.jpg",
+   "width": 3648,
+   "height": 2736,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Marché traditionnel d'Adjamé à Abidjan, Côte d'Ivoire",
+   "date": "2008-09-26",
+   "categories": [
+    "Adjamé",
+    "Markets in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Épices au marché Gouro Adjamé Abidjan.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/%C3%89pices_au_march%C3%A9_Gouro_Adjam%C3%A9_Abidjan.JPG/1280px-%C3%89pices_au_march%C3%A9_Gouro_Adjam%C3%A9_Abidjan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89pices_au_march%C3%A9_Gouro_Adjam%C3%A9_Abidjan.JPG",
+   "width": 3456,
+   "height": 5184,
+   "artist": "Narcisse Ehui Ble",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2013-11-30 11:33:43",
+   "categories": [
+    "Adjamé",
+    "Food shops in Ivory Coast",
+    "Guro people",
+    "Markets in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Le marché d'adjamé.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Le_march%C3%A9_d%27adjam%C3%A9.jpg/1280px-Le_march%C3%A9_d%27adjam%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_march%C3%A9_d%27adjam%C3%A9.jpg",
+   "width": 3456,
+   "height": 2304,
+   "artist": "Georges Hermann Njiale Njiale",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "vue du marché d'adjamé à abidjan",
+   "date": "",
+   "categories": [
+    "Adjamé",
+    "Markets in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Adjamé Market.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Adjam%C3%A9_Market.jpg/1280px-Adjam%C3%A9_Market.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adjam%C3%A9_Market.jpg",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Leo Muguet",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Adjamé market is the biggest market of West Africa. Here is a small part of the vegetables.",
+   "date": "2020-02-12 10:40:54",
+   "categories": [
+    "Adjamé",
+    "Markets in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Adjamé garbage devant la mairie.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Adjam%C3%A9_garbage_devant_la_mairie.JPG/1280px-Adjam%C3%A9_garbage_devant_la_mairie.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adjam%C3%A9_garbage_devant_la_mairie.JPG",
+   "width": 3264,
+   "height": 2076,
+   "artist": "Ouioui",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Devant la mairie d'Adjamé (Abidjan, Côte d'Ivoire) au cœur du marché, les yeux et le nez sont saisis par les collines de déchets.",
+   "date": "2008-07-26",
+   "categories": [
+    "Abidjan in the 2000s",
+    "Adjamé",
+    "Waste in Africa"
+   ]
+  },
+  {
+   "file": "File:Un vendeur de fruits 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Un_vendeur_de_fruits_02.jpg/1280px-Un_vendeur_de_fruits_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_vendeur_de_fruits_02.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-10-14 11:18:59",
+   "categories": [
+    "Adjamé",
+    "Fruit displayed for sale",
+    "Fruit peeling",
+    "Fruit vendors",
+    "Headcarrying in Ivory Coast",
+    "Markets in Ivory Coast",
+    "Street food vendors"
+   ]
+  },
+  {
+   "file": "File:Adjamé une des grandes cité d'Abidjan autres 25.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_25.jpg/1280px-Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_25.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Adjamé une des grandes cité d'Abidjan visitée par presque tous les habitants des autres communes. . Adjamé, la commune commerciale.",
+   "date": "2023-10-03 13:03:32",
+   "categories": [
+    "2023 in Abidjan",
+    "Armorial district d'Abidjan"
+   ]
+  },
+  {
+   "file": "File:Adjamé une des grandes cités d'Abidjan autres A65.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Adjam%C3%A9_une_des_grandes_cit%C3%A9s_d%27Abidjan_autres_A65.jpg/1280px-Adjam%C3%A9_une_des_grandes_cit%C3%A9s_d%27Abidjan_autres_A65.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adjam%C3%A9_une_des_grandes_cit%C3%A9s_d%27Abidjan_autres_A65.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Adjamé une des grandes cités d'Abidjan la plus visitée pour sa situation géographique et ses acticités et opportunités commerciales",
+   "date": "2023-10-03 13:05:07",
+   "categories": [
+    "2023 in Abidjan",
+    "Armorial district d'Abidjan"
+   ]
+  },
+  {
+   "file": "File:Adjamé une des grandes cité d'Abidjan autres A105.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_A105.jpg/1280px-Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_A105.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_A105.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Adjamé une des grandes cité d'Abidjan les lus visitée d'Abidjan",
+   "date": "2023-10-03 13:38:28",
+   "categories": [
+    "2023 in Abidjan",
+    "Armorial district d'Abidjan"
+   ]
+  },
+  {
+   "file": "File:Adjamé une des grandes cité d'Abidjan autres A121.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_A121.jpg/1280px-Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_A121.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_A121.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Adjamé une des grandes cité d'Abidjan les lus visitée d'Abidjan",
+   "date": "2023-10-03 13:38:28",
+   "categories": [
+    "2023 in Abidjan",
+    "Armorial district d'Abidjan"
+   ]
+  },
+  {
+   "file": "File:Adjamé une des grandes cité d'Abidjan autres A128.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_A128.jpg/1280px-Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_A128.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_A128.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Adjamé une des grandes cité d'Abidjan les lus visitée d'Abidjan",
+   "date": "2023-10-03 13:38:28",
+   "categories": [
+    "2023 in Abidjan",
+    "Armorial district d'Abidjan"
+   ]
+  },
+  {
+   "file": "File:Adjamé une des grandes cité d'Abidjan autres A142.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_A142.jpg/1280px-Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_A142.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adjam%C3%A9_une_des_grandes_cit%C3%A9_d%27Abidjan_autres_A142.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Adjamé une des grandes cité d'Abidjan les lus visitée d'Abidjan",
+   "date": "2023-10-03 13:38:28",
+   "categories": [
+    "2023 in Abidjan",
+    "Armorial district d'Abidjan"
+   ]
+  },
+  {
+   "file": "File:Agent de salubrité.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Agent_de_salubrit%C3%A9.jpg/1280px-Agent_de_salubrit%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agent_de_salubrit%C3%A9.jpg",
+   "width": 2896,
+   "height": 1944,
+   "artist": "Aristidek5maya",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-13 14:08:50",
+   "categories": [
+    "Adjamé",
+    "Male recyclers in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Adjame abidjan civ.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Adjame_abidjan_civ.jpg/1280px-Adjame_abidjan_civ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adjame_abidjan_civ.jpg",
+   "width": 2752,
+   "height": 2304,
+   "artist": "Alastor pouleto",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Charette à bras et bus dans la gare routière d' Adjamé",
+   "date": "2018-02-12 08:40:02",
+   "categories": [
+    "Abidjan",
+    "Adjamé",
+    "Hand carts in Ivory Coast",
+    "Transport in the 2010s"
+   ]
+  },
+  {
+   "file": "File:Le boulevard Nangui Abrogoua à Adjamé.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Le_boulevard_Nangui_Abrogoua_%C3%A0_Adjam%C3%A9.jpg/1280px-Le_boulevard_Nangui_Abrogoua_%C3%A0_Adjam%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_boulevard_Nangui_Abrogoua_%C3%A0_Adjam%C3%A9.jpg",
+   "width": 2576,
+   "height": 1932,
+   "artist": "MamadouKO-Mam",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le boulevard Nangui Abrogoua fait partir des voies de communications les plus importantes de la commune d'Adjamé",
+   "date": "2025-08-22 15:34:51",
+   "categories": [
+    "Adjamé"
+   ]
+  },
+  {
+   "file": "File:Magasin de vêtements dans la commune d'Adjamé.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Magasin_de_v%C3%AAtements_dans_la_commune_d%27Adjam%C3%A9.jpg/1280px-Magasin_de_v%C3%AAtements_dans_la_commune_d%27Adjam%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Magasin_de_v%C3%AAtements_dans_la_commune_d%27Adjam%C3%A9.jpg",
+   "width": 2576,
+   "height": 1932,
+   "artist": "MamadouKO-Mam",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un magasin de vêtements sur le long du boulevard Nangui Abrogoua dans la commune d'Adjamé",
+   "date": "2025-07-24 14:49:49",
+   "categories": [
+    "Adjamé"
+   ]
+  },
+  {
+   "file": "File:Les bâtiments des 220 logements à Adjamé.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Les_b%C3%A2timents_des_220_logements_%C3%A0_Adjam%C3%A9.jpg/1280px-Les_b%C3%A2timents_des_220_logements_%C3%A0_Adjam%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_b%C3%A2timents_des_220_logements_%C3%A0_Adjam%C3%A9.jpg",
+   "width": 2576,
+   "height": 1932,
+   "artist": "MamadouKO-Mam",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les bâtiments rénovés du quartier des 220 logements dans la commune d'Adjamé",
+   "date": "2025-07-15 16:21:08",
+   "categories": [
+    "Rond-point d'Adjamé-Liberté"
+   ]
+  },
+  {
+   "file": "File:Rond-point de la liberté à Adjamé.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Rond-point_de_la_libert%C3%A9_%C3%A0_Adjam%C3%A9.jpg/1280px-Rond-point_de_la_libert%C3%A9_%C3%A0_Adjam%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rond-point_de_la_libert%C3%A9_%C3%A0_Adjam%C3%A9.jpg",
+   "width": 2576,
+   "height": 1932,
+   "artist": "MamadouKO-Mam",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "rond-point de la liberté dans la commune d'Adjamé avec en fond les immeubles d'habitations du quartier des 220 logements",
+   "date": "2025-07-15 16:21:46",
+   "categories": [
+    "Rond-point d'Adjamé-Liberté"
+   ]
+  },
+  {
+   "file": "File:Quelques taxis communaux de la commune d'Adjamé.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Quelques_taxis_communaux_de_la_commune_d%27Adjam%C3%A9.jpg/1280px-Quelques_taxis_communaux_de_la_commune_d%27Adjam%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Quelques_taxis_communaux_de_la_commune_d%27Adjam%C3%A9.jpg",
+   "width": 2576,
+   "height": 1932,
+   "artist": "MamadouKO-Mam",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Des taxis stationnés en attente de passagers",
+   "date": "2025-07-15 16:22:32",
+   "categories": [
+    "Rond-point d'Adjamé-Liberté"
+   ]
+  }
+ ]
+}

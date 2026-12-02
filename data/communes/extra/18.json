@@ -1,0 +1,739 @@
+{
+ "id": 18,
+ "name": "Soubré",
+ "department": "Soubré",
+ "region": "Nawa",
+ "wikidata": "Q1587131",
+ "facts": {
+  "elevation_m": 143.0,
+  "commonsCategory": "Soubré"
+ },
+ "people": [
+  {
+   "qid": "Q291494",
+   "name": "Fatou Keïta",
+   "description": "écrivaine ivoirienne",
+   "occupations": "écrivain ou écrivaine",
+   "born": "1955-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Fatou_Ke%C3%AFta",
+   "en": "https://en.wikipedia.org/wiki/Fatou_Ke%C3%AFta",
+   "sitelinks": 15
+  },
+  {
+   "qid": "Q822801",
+   "name": "Bernard Zadi Zaourou",
+   "description": "enseignant universitaire, homme politique et écrivain ivoirien",
+   "occupations": "écrivain ou écrivaine, personnalité politique, ministre, dramaturge",
+   "born": "1938-01-01",
+   "died": "2012-03-20",
+   "fr": "https://fr.wikipedia.org/wiki/Bernard_Zadi_Zaourou",
+   "en": "https://en.wikipedia.org/wiki/Bernard_Zadi_Zaourou",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q6685863",
+   "name": "Loubo Augustin Djessou",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1917-01-01",
+   "died": "1986-11-29",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Loubo_Augustin_Djessou",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q61902890",
+   "name": "Appolinaire Danvidé",
+   "description": "joueur de football béninois",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1995-04-15",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Appolinaire_Danvid%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q61902890",
+   "name": "Appolinaire Danvidé",
+   "description": "joueur de football béninois",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1993-04-15",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Appolinaire_Danvid%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q109040412",
+   "name": "Oly Yves Roland",
+   "description": "champion ivoirien de muay thaï.",
+   "occupations": "",
+   "born": "1989-01-04",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Oly_Yves_Roland",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141497268",
+   "name": "Gbogou Cyriaque Gohi",
+   "description": "Ingénieur en sciences informatiques",
+   "occupations": "",
+   "born": "1980-09-02",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q36698303",
+   "name": "Barrage de Soubré",
+   "description": "centrale hydroélectrique en Côte d'Ivoire",
+   "type": "centrale hydroélectrique",
+   "image": "Barrage hydroélectrique de Soubré.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Barrage_de_Soubr%C3%A9",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3240868",
+   "name": "Liliyo",
+   "description": "ville de Côte d'Ivoire",
+   "type": "ville",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Liliyo",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3487356",
+   "name": "Sobô",
+   "description": "peuple bété",
+   "type": "tribu",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Sob%C3%B4",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q122771560",
+   "name": "chutes de la Nawa",
+   "description": "sites touristiques en Côte d'Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "Chutes de la Nawa 01.jpg",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Soubré",
+  "url": "https://en.wikipedia.org/wiki/Soubr%C3%A9",
+  "text": "Soubré is a city in southwestern Ivory Coast. It is a sub-prefecture of and the seat of Soubré Department. It is also a commune and the seat of Nawa Region in Bas-Sassandra District. In the 2014 census, the city had a population of 101,196 and the sub-prefecture a population of 175,163.\n\n\n== Villages ==\nThe twenty two villages of the sub-prefecture of Soubré and their population in 2014 are:\n\n\n== Climate ==\nKöppen-Geiger climate classification system classifies its climate as tropical savanna (Aw).\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Soubré (département)",
+  "url": "https://fr.wikipedia.org/wiki/Soubr%C3%A9_(d%C3%A9partement)",
+  "text": "Le département de Soubré est un département de Côte d'Ivoire. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Cocoa beans in Soubré.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Cocoa_beans_in_Soubr%C3%A9.jpg/1280px-Cocoa_beans_in_Soubr%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cocoa_beans_in_Soubr%C3%A9.jpg",
+   "width": 7447,
+   "height": 4965,
+   "artist": "Milequem Diarassouba",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Dried cocoa beans, in Soubré, western Ivory Coast.",
+   "date": "2022-05-08 14:42:13",
+   "categories": [
+    "Cocoa in Ivory Coast",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Cocoa pods in Soubré.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Cocoa_pods_in_Soubr%C3%A9.jpg/1280px-Cocoa_pods_in_Soubr%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cocoa_pods_in_Soubr%C3%A9.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Milequem Diarassouba",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cocoa pods harvested in Soubré, in the west of Côte d'Ivoire.",
+   "date": "2022-05-08 10:41:14",
+   "categories": [
+    "Cocoa in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Cuisine au village avec des foyers 02.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Cuisine_au_village_avec_des_foyers_02.JPG/1280px-Cuisine_au_village_avec_des_foyers_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cuisine_au_village_avec_des_foyers_02.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-12 10:59:16",
+   "categories": [
+    "Kitchens in Ivory Coast",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Cuisine au village avec des foyers 03.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Cuisine_au_village_avec_des_foyers_03.JPG/1280px-Cuisine_au_village_avec_des_foyers_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cuisine_au_village_avec_des_foyers_03.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-12 10:59:16",
+   "categories": [
+    "Kitchens in Ivory Coast",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Cuisine au village avec des foyers 01.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Cuisine_au_village_avec_des_foyers_01.JPG/1280px-Cuisine_au_village_avec_des_foyers_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cuisine_au_village_avec_des_foyers_01.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cuisine au village avec des foyers",
+   "date": "2014-10-12 10:59:16",
+   "categories": [
+    "Kitchens in Ivory Coast",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Foyer de cuisson au village 01.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Foyer_de_cuisson_au_village_01.JPG/1280px-Foyer_de_cuisson_au_village_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Foyer_de_cuisson_au_village_01.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-12 08:28:15",
+   "categories": [
+    "Kitchens in Ivory Coast",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Foyer de cuisson au village 02.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Foyer_de_cuisson_au_village_02.JPG/1280px-Foyer_de_cuisson_au_village_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Foyer_de_cuisson_au_village_02.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-12 08:28:19",
+   "categories": [
+    "Kitchens in Ivory Coast",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Cloche de la Paroisse Saints Martyrs de l'Ouganda de Soubré.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Cloche_de_la_Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9.JPG/1280px-Cloche_de_la_Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cloche_de_la_Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cloche de la Paroisse Saints Martyrs de l'Ouganda de Soubré",
+   "date": "2014-10-20 14:26:48",
+   "categories": [
+    "Churches in the Roman Catholic Archdiocese of Gagnoa",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Paroisse Saints Martyrs de l'Ouganda de Soubré 3.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9_3.JPG/1280px-Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9_3.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Paroisse Saints Martyrs de l'Ouganda de Soubré",
+   "date": "2014-10-20 14:23:40",
+   "categories": [
+    "Churches in the Roman Catholic Archdiocese of Gagnoa",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Fleuve Sassandra à Soubré.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Fleuve_Sassandra_%C3%A0_Soubr%C3%A9.JPG/1280px-Fleuve_Sassandra_%C3%A0_Soubr%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fleuve_Sassandra_%C3%A0_Soubr%C3%A9.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Fleuve Sassandra à Soubré",
+   "date": "2014-10-20 13:53:22",
+   "categories": [
+    "Sassandra River",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Fleuve Sassandra à Soubré 1.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Fleuve_Sassandra_%C3%A0_Soubr%C3%A9_1.JPG/1280px-Fleuve_Sassandra_%C3%A0_Soubr%C3%A9_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fleuve_Sassandra_%C3%A0_Soubr%C3%A9_1.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Fleuve Sassandra à Soubré",
+   "date": "2014-10-20 13:51:50",
+   "categories": [
+    "Sassandra River",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Rue de la ville de Soubré.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Rue_de_la_ville_de_Soubr%C3%A9.JPG/1280px-Rue_de_la_ville_de_Soubr%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rue_de_la_ville_de_Soubr%C3%A9.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Rue de la ville de Soubré",
+   "date": "2014-10-20 15:11:48",
+   "categories": [
+    "Roads in Ivory Coast",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Paroisse Saints Martyrs de l'Ouganda de Soubré 2.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9_2.JPG/1280px-Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9_2.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Paroisse Saints Martyrs de l'Ouganda de Soubré",
+   "date": "2014-10-20 14:27:35",
+   "categories": [
+    "Churches in the Roman Catholic Archdiocese of Gagnoa"
+   ]
+  },
+  {
+   "file": "File:Vue de l'extérieure de la Paroisse Saints Martyrs de l'Ouganda de Soubré.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Vue_de_l%27ext%C3%A9rieure_de_la_Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9.JPG/1280px-Vue_de_l%27ext%C3%A9rieure_de_la_Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vue_de_l%27ext%C3%A9rieure_de_la_Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Vue de l'extérieure de la Paroisse Saints Martyrs de l'Ouganda de Soubré",
+   "date": "2014-10-20 14:21:39",
+   "categories": [
+    "Churches in the Roman Catholic Archdiocese of Gagnoa",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Condiments sur une route 02.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Condiments_sur_une_route_02.JPG/1280px-Condiments_sur_une_route_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Condiments_sur_une_route_02.JPG",
+   "width": 4606,
+   "height": 2900,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-13 15:05:31",
+   "categories": [
+    "Food shops in Ivory Coast",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Aubergine au carrefour de Lakota.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Aubergine_au_carrefour_de_Lakota.JPG/1280px-Aubergine_au_carrefour_de_Lakota.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Aubergine_au_carrefour_de_Lakota.JPG",
+   "width": 4606,
+   "height": 3089,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-13 13:36:45",
+   "categories": [
+    "Food shops in Ivory Coast",
+    "Kpada",
+    "Solanum aethiopicum (fruit)",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Régime de banane.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/R%C3%A9gime_de_banane.JPG/1280px-R%C3%A9gime_de_banane.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9gime_de_banane.JPG",
+   "width": 4606,
+   "height": 2275,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-13 13:36:33",
+   "categories": [
+    "Food shops in Ivory Coast",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Sauce claire 05.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Sauce_claire_05.JPG/1280px-Sauce_claire_05.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sauce_claire_05.JPG",
+   "width": 4600,
+   "height": 3235,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:44:35",
+   "categories": [
+    "Kpada",
+    "Sauce claire",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Condiments sur une route 05.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Condiments_sur_une_route_05.JPG/1280px-Condiments_sur_une_route_05.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Condiments_sur_une_route_05.JPG",
+   "width": 4507,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-13 13:39:09",
+   "categories": [
+    "Food shops in Ivory Coast",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Condiments sur une route 03.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Condiments_sur_une_route_03.JPG/1280px-Condiments_sur_une_route_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Condiments_sur_une_route_03.JPG",
+   "width": 4498,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-13 15:05:24",
+   "categories": [
+    "Food shops in Ivory Coast",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Kploh ou la peau de bœuf brulée.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Kploh_ou_la_peau_de_b%C5%93uf_brul%C3%A9e.JPG/1280px-Kploh_ou_la_peau_de_b%C5%93uf_brul%C3%A9e.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kploh_ou_la_peau_de_b%C5%93uf_brul%C3%A9e.JPG",
+   "width": 4400,
+   "height": 1835,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-12 12:42:18",
+   "categories": [
+    "Kpada",
+    "Meat dishes of Ivory Coast",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Condiments sur une route 01.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Condiments_sur_une_route_01.JPG/1280px-Condiments_sur_une_route_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Condiments_sur_une_route_01.JPG",
+   "width": 4385,
+   "height": 3450,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-13 15:05:36",
+   "categories": [
+    "Food shops in Ivory Coast",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Gnangnan.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Gnangnan.JPG/1280px-Gnangnan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gnangnan.JPG",
+   "width": 4330,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-13 13:37:09",
+   "categories": [
+    "Food shops in Ivory Coast",
+    "Solanum anomalum",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Foufou banane 07.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Foufou_banane_07.JPG/1280px-Foufou_banane_07.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Foufou_banane_07.JPG",
+   "width": 4172,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:43:06",
+   "categories": [
+    "Cooking in Ivory Coast",
+    "Foutou banane",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Condiments sur une route 06.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Condiments_sur_une_route_06.JPG/1280px-Condiments_sur_une_route_06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Condiments_sur_une_route_06.JPG",
+   "width": 4139,
+   "height": 2913,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-13 13:38:50",
+   "categories": [
+    "Food shops in Ivory Coast",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Sauce claire 03.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Sauce_claire_03.JPG/1280px-Sauce_claire_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sauce_claire_03.JPG",
+   "width": 4109,
+   "height": 3153,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:44:49",
+   "categories": [
+    "Kpada",
+    "Sauce claire",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Condiments sur une route 07.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Condiments_sur_une_route_07.JPG/1280px-Condiments_sur_une_route_07.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Condiments_sur_une_route_07.JPG",
+   "width": 4106,
+   "height": 3349,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-13 13:37:17",
+   "categories": [
+    "Food shops in Ivory Coast",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Condiments sur une route 10.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Condiments_sur_une_route_10.JPG/1280px-Condiments_sur_une_route_10.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Condiments_sur_une_route_10.JPG",
+   "width": 4094,
+   "height": 3090,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-13 13:36:53",
+   "categories": [
+    "Food shops in Ivory Coast",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:S de Menthon et M A Soubré 2012.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/S_de_Menthon_et_M_A_Soubr%C3%A9_2012.jpg/1280px-S_de_Menthon_et_M_A_Soubr%C3%A9_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:S_de_Menthon_et_M_A_Soubr%C3%A9_2012.jpg",
+   "width": 4000,
+   "height": 3000,
+   "artist": "Siren-Com",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Sophie de Menthon et Marie-Anne Soubré lors de la retransmission en direct de l'émission de RMC Les Grandes Gueules depuis la FNAC La Défense (Paris), le 5 octobre 2012.",
+   "date": "2012-10-05",
+   "categories": [
+    "Marie-Anne Soubré",
+    "Sophie de Menthon"
+   ]
+  },
+  {
+   "file": "File:Gnangnan 01.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Gnangnan_01.JPG/1280px-Gnangnan_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gnangnan_01.JPG",
+   "width": 3968,
+   "height": 1377,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-13 13:37:03",
+   "categories": [
+    "Food shops in Ivory Coast",
+    "Kpada",
+    "Solanum anomalum",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Foufou banane 05.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Foufou_banane_05.JPG/1280px-Foufou_banane_05.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Foufou_banane_05.JPG",
+   "width": 3759,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:42:50",
+   "categories": [
+    "Desserts of Ivory Coast",
+    "Foutou banane",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Régime de banane 01.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/R%C3%A9gime_de_banane_01.JPG/1280px-R%C3%A9gime_de_banane_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9gime_de_banane_01.JPG",
+   "width": 3690,
+   "height": 1810,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-13 13:36:23",
+   "categories": [
+    "Food shops in Ivory Coast",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Foufou banane 01.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Foufou_banane_01.JPG/1280px-Foufou_banane_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Foufou_banane_01.JPG",
+   "width": 3658,
+   "height": 3285,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:42:26",
+   "categories": [
+    "Desserts of Ivory Coast",
+    "Kpada",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Sauce claire 02.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Sauce_claire_02.JPG/1280px-Sauce_claire_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sauce_claire_02.JPG",
+   "width": 3525,
+   "height": 2881,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:45:40",
+   "categories": [
+    "Kpada",
+    "Sauce claire",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Paroisse Saints Martyrs de l'Ouganda de Soubré.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9.JPG/1280px-Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9.JPG",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Paroisse Saints Martyrs de l'Ouganda de Soubré",
+   "date": "2014-10-20 14:27:13",
+   "categories": [
+    "Churches in the Roman Catholic Archdiocese of Gagnoa",
+    "Soubré"
+   ]
+  },
+  {
+   "file": "File:Paroisse Saints Martyrs de l'Ouganda de Soubré 1.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9_1.JPG/1280px-Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9_1.JPG",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Paroisse Saints Martyrs de l'Ouganda de Soubré",
+   "date": "2014-10-20 14:25:54",
+   "categories": [
+    "Churches in the Roman Catholic Archdiocese of Gagnoa",
+    "Soubré"
+   ]
+  }
+ ]
+}

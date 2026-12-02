@@ -1,0 +1,998 @@
+{
+ "id": 80,
+ "name": "Daloa",
+ "department": "Daloa",
+ "region": "Haut-Sassandra",
+ "wikidata": "Q860304",
+ "facts": {
+  "area_km2": 5305.0,
+  "elevation_m": 299.0,
+  "commonsCategory": "Daloa",
+  "twinTowns": [
+   "Pau",
+   "Campinas"
+  ]
+ },
+ "people": [
+  {
+   "qid": "Q241742",
+   "name": "Ousmane Viera",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1986-12-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ousmane_Viera",
+   "en": "https://en.wikipedia.org/wiki/Ousmane_Viera",
+   "sitelinks": 27
+  },
+  {
+   "qid": "Q51339710",
+   "name": "Vakoun Issouf Bayo",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1997-01-10",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Vakoun_Issouf_Bayo",
+   "en": "https://en.wikipedia.org/wiki/Vakoun_Issouf_Bayo",
+   "sitelinks": 15
+  },
+  {
+   "qid": "Q1534372",
+   "name": "Cyriac Gohi Bi Zoro",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-08-15",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Cyriac_Gohi_Bi_Zoro",
+   "en": "https://en.wikipedia.org/wiki/Cyriac",
+   "sitelinks": 13
+  },
+  {
+   "qid": "Q1534372",
+   "name": "Cyriac Gohi Bi Zoro",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-08-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Cyriac_Gohi_Bi_Zoro",
+   "en": "https://en.wikipedia.org/wiki/Cyriac",
+   "sitelinks": 13
+  },
+  {
+   "qid": "Q2431002",
+   "name": "Inès Tia",
+   "description": "footballeuse ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1993-10-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ines_Nrehy",
+   "en": "https://en.wikipedia.org/wiki/Ines_Nrehy",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q1932682",
+   "name": "François Zoko",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1983-09-13",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Zoko",
+   "en": "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Zoko",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q109044416",
+   "name": "Marie Koré",
+   "description": "combattante de l'indépendance de la côte d'ivoire",
+   "occupations": "personnalité politique, personnalité du monde des affaires",
+   "born": "http://www",
+   "died": "1953-01-01",
+   "fr": "https://fr.wikipedia.org/wiki/Marie_Kor%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Marie_Kor%C3%A9",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q113534403",
+   "name": "Jessika Gbaï",
+   "description": "sprinteuse ivoirienne",
+   "occupations": "sprinteur, athlète",
+   "born": "1998-12-29",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jessika_Gba%C3%AF",
+   "en": "https://en.wikipedia.org/wiki/Jessika_Gbai",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q4160988",
+   "name": "Souleymane Diaby",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1987-09-10",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Souleymane_Diaby_(footballer,_born_1987)",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q3037240",
+   "name": "Dorris Haron Kasco",
+   "description": "photographe ivoirien",
+   "occupations": "photographe, photojournaliste, cinéaste",
+   "born": "1966-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Dorris_Haron_Kasco",
+   "en": "https://en.wikipedia.org/wiki/Dorris_Haron_Kasco",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q2093584",
+   "name": "Pierre Kipré",
+   "description": "historien, écrivain, homme politique et diplomate ivoirien",
+   "occupations": "écrivain ou écrivaine, personnalité politique, ministre, diplomate, historien ou historienne",
+   "born": "1945-02-23",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Pierre_Kipr%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Pierre_Kipr%C3%A9",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q41711164",
+   "name": "Kariata Diaby",
+   "description": "joueuse ivoirienne de basket-ball",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1995-06-29",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kariata_Diaby",
+   "en": "https://en.wikipedia.org/wiki/Kariata_Diaby",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3612721",
+   "name": "Almamy Doumbia",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1983-10-25",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Almamy_Doumbia",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q56599896",
+   "name": "Donald Bissa",
+   "description": "association football player (1981-)",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1981-12-13",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Donald_Bissa",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3573626",
+   "name": "Yves Donguy",
+   "description": "joueur français et ivoirien de rugby à XV",
+   "occupations": "joueur ou joueuse de rugby à XV",
+   "born": "1982-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Yves_Donguy",
+   "en": "https://en.wikipedia.org/wiki/Yves_Donguy",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q41675123",
+   "name": "Mamadou Touré",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre, fonctionnaire",
+   "born": "1976-02-29",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mamadou_Tour%C3%A9_(homme_politique)",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q63967554",
+   "name": "Claire Bahi",
+   "description": "chanteuse ivoirienne",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1984-06-10",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Claire_Bailly",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q2833513",
+   "name": "Alexandre Bès",
+   "description": "joueur de football français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1967-04-10",
+   "died": "1997-05-31",
+   "fr": "https://fr.wikipedia.org/wiki/Alexandre_B%C3%A8s",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q16232134",
+   "name": "Guedegbe Franck Corbin Arnaud",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-04-02",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q106475397",
+   "name": "Aboubacar Langone",
+   "description": "footballeur italien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2000-07-05",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Aboubacar_Langone",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3032727",
+   "name": "Djadji Clément",
+   "description": "joueur de basket-ball ivoirien",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1960-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Djadji_Cl%C3%A9ment",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3022570",
+   "name": "Denis Bra Kanon",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1936-02-04",
+   "died": "2009-06-10",
+   "fr": "https://fr.wikipedia.org/wiki/Denis_Bra_Kanon",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q108418943",
+   "name": "Brice Kouassi",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, fonctionnaire",
+   "born": "1970-05-14",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Brice_Kouassi",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141964740",
+   "name": "Fernand Dédeh",
+   "description": "journaliste et commentateur sportif ivoirien",
+   "occupations": "journaliste, commentateur sportif, analyste politique",
+   "born": "1961-06-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Fernand_D%C3%A9deh",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q139570119",
+   "name": "Nassalatou Diaby",
+   "description": "Ivorian politician and women's rights advocate",
+   "occupations": "personnalité politique",
+   "born": "",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q112565321",
+   "name": "Adrien Mamadou Sawadogo",
+   "description": "",
+   "occupations": "prêtre chrétien, arabisant ou arabisante, religieux ou religieuse catholique, islamologue, missionnaire chrétien",
+   "born": "1971-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q21684962",
+   "name": "Charles Meral-Moukarzel",
+   "description": "architecte",
+   "occupations": "",
+   "born": "1961-08-22",
+   "died": "1995-08-22",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q136892997",
+   "name": "Nancy Adepaud",
+   "description": "femme ivoirienne juriste, engagée dans le droit de l'homme, présidente d'association en Côte d'Ivoire",
+   "occupations": "",
+   "born": "1997-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q18413711",
+   "name": "Université Jean Lorougnon Guédé",
+   "description": "université en Côte d'Ivoire",
+   "type": "université",
+   "image": "Université de Daloa.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Universit%C3%A9_Jean_Lorougnon_Gu%C3%A9d%C3%A9",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q21008107",
+   "name": "cathédrale du Christ-Roi de Daloa",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "cathédrale catholique",
+   "image": "Cathédrale Christ-Roi de Daloa 01.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_du_Christ-Roi_de_Daloa",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3496167",
+   "name": "stade municipal de Daloa",
+   "description": "bâtiment en Afrique",
+   "type": "stade",
+   "image": "Stade de Daloa 02.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Stade_municipal_de_Daloa",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q126100231",
+   "name": "centre hospitalier régional de Daloa",
+   "description": "centre hospitalier de Daloa",
+   "type": "centre hospitalier régional",
+   "image": "CHR de Daloa 02.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Centre_hospitalier_r%C3%A9gional_de_Daloa",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q136377024",
+   "name": "Ziguédia",
+   "description": "Un village dans le département de Daloa",
+   "type": "village",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Zigu%C3%A9dia",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q126088384",
+   "name": "préfecture de Daloa",
+   "description": "préfecture du Haut-Sassandra (Côte d'Ivoire)",
+   "type": "préfecture",
+   "image": "Préfecture de Daloa 02.jpg",
+   "fr": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q126100131",
+   "name": "hôtel La Grâce",
+   "description": "hôtel à Daloa, Côte d'Ivoire",
+   "type": "hôtel",
+   "image": "20240522 - Daloa - Hôtel La Grâce 2.jpg",
+   "fr": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q126100128",
+   "name": "centre culturel de Daloa",
+   "description": "centre culturel en Côte d'Ivoire",
+   "type": "centre culturel",
+   "image": "CENTRE CULTUREL DE DALOA COTE D'IVOIRE.jpg",
+   "fr": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q126100196",
+   "name": "cour d'appel de Daloa",
+   "description": "cour d'appel en Côte d'Ivoire",
+   "type": "cour d'appel",
+   "image": "Cour d'appel de Daloa 01.jpg",
+   "fr": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q126100227",
+   "name": "mairie de Daloa",
+   "description": "mairie à Daloa, Côte d'Ivoire",
+   "type": "hôtel de ville",
+   "image": "Mairie de Daloa 3.jpg",
+   "fr": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q119008704",
+   "name": "Monument des morts de Daloa",
+   "description": "le monument des morts de Daloa en 2023",
+   "type": "monument",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q119010848",
+   "name": "Trésor public de Daloa",
+   "description": "une image Trésor public de Daloa",
+   "type": "bâtiment administratif",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q126100226",
+   "name": "grande mosquée de Daloa",
+   "description": "mosquée en Côte d'Ivoire",
+   "type": "mosquée",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Daloa",
+  "url": "https://en.wikipedia.org/wiki/Daloa",
+  "text": "Daloa is a city in western Ivory Coast. It is the seat of both the Sassandra-Marahoué District and the Haut-Sassandra Region. It is also the seat of and a sub-prefecture of Daloa Department. Daloa is also a commune. In the 2014 census, the city had a population of 245,360, making it the third-largest city in the country. It lies to the west of Yamoussoukro, the capital of Ivory Coast. Daloa is an important trading centre, particularly for cocoa. The city is served by Daloa Airport and is home to the Roman Catholic Diocese of Daloa, with its cathedral at Cathédrale du Christ-Roi.\n\n\n== History ==\n\n\n=== Civil War ===\n\nThe town was repeatedly contested during the First Ivorian Civil War, which lasted from 2002 to 2004. Following the takeover of the town by the government on 16 October 2002, fifty civilians from the north were allegedly killed by government troops. Amnesty International described the killings as a \"massacre\", saying people in military uniform had killed people suspected of supporting the rebel Patriotic Movement of Côte d'Ivoire. The killings were allegedly based on their Muslim names or that the victims were nationals of Mali, Burkino Faso or Guinea. Côte d'Ivoire authorities ordered an inquiry but stated government forces had not been responsible. However, no charges were brought and the Ouagadougou Peace Agreement in March 2007 between President Laurent Gbagbo and rebel leader Guillaume Soro incorporated a general amnesty for crimes committed in this time, except for crimes against humanity, war crimes and economic crimes.\nIn February 2012, the International Criminal Court decided to investigate this incident.\n\n\n== Politics ==\n\n\n=== Administration ===\n\n\n== Language ==\nThe Bété language, a Niger-Congo language belonging to the Kru branch, is spoken in Daloa.\n\n\n== Villages ==\nThe thirty four villages of the sub-prefecture of Daloa and their population in 2014 are:\n\n\n== Fauna ==\nAt least 30 amphibian species are found in Daloa and its surroundings. The following frog species have been recorded in Daloa.\n\nArthroleptidae\nArthroleptis spp. (Arthroleptis poecilonotus complex)\nLeptopelis spiritusnoctis\nLeptopelis viridis (very common near human settlements)\nBufonidae\nAmietophrynus maculatus\nAmietophrynus regularis (very common near human settlements)\nDicroglossidae\nHoplobatrachus occipitalis (commonly sold in markets for human consumption)\nHemisotidae\nHemisus marmoratus\nHyperoliidae\nAfrixalus dorsalis\nHyperolius concolor concolor (very common near human settlements)\nHyperolius fusciventris fusciventris\nHyperolius guttulatus\nHyperolius nitidulus\nHyperolius picturatus\nHyperolius sp.\nKassina schioetzi\nKassina senegalensis\nMicrohylidae\nPhrynomantis microps\nPhrynobatrachidae\nPhrynobatrachus calcaratus\nPhrynobatrachus francisci\nPhrynobatrachus gutturosus\nPhrynobatrachus latifrons\nPipidae\nXenopus muelleri\nPtychadenidae\nPtychadena bibroni\nPtychadena mascareniensis\nPtychadena oxyrhynchus\nPtychadena tournieri\nPtychadena pumilio\nPtychadena tellinii\nRanidae\nAmnirana albolabris\nAmnirana galamensis\n\n\n== People ==\nPeople from Daloa include:\n\nthe musician Ernesto Djédjé\nthe academic, politician and short-story writer, Séry Bailly\nthe historian and diplomat Pierre Kipré\nthe Celtic footballer Vakoun Issouf Bayo\n\n\n== Twin towns ==\nDaloa is twinned with:\n\n Pau, France, since 1984\n Campinas, Brazil, since 1982\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de Daloa",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Daloa",
+  "text": "Le département de Daloa est un département de Côte d'Ivoire. Son chef-lieu est la ville de Daloa.\n\n\n== Histoire ==\nEn 1980, le département a été réduit par séparation du département d'Issia.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Florence Devouard - invitée aux 5es RAN à Daloa.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Florence_Devouard_-_invit%C3%A9e_aux_5es_RAN_%C3%A0_Daloa.jpg/1280px-Florence_Devouard_-_invit%C3%A9e_aux_5es_RAN_%C3%A0_Daloa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Florence_Devouard_-_invit%C3%A9e_aux_5es_RAN_%C3%A0_Daloa.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Les 5es Rencontres Annuelles des wikimediens de Côte d'Ivoire se déroulent à Daloa du 23 au 25 mai 2024.",
+   "date": "2024-05-23 10:09:46",
+   "categories": [
+    "Florence Devouard at RanWikiCiv 24",
+    "Journée d'étude - RanWikiCiv 24",
+    "Rencontres Annuelles 2024, Daloa",
+    "Wikimedia Côte d'Ivoire in 2024"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 - Daloa - Le staff et le président Donatien 23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/RAN_2024_-_Daloa_-_Le_staff_et_le_pr%C3%A9sident_Donatien_23.jpg/1280px-RAN_2024_-_Daloa_-_Le_staff_et_le_pr%C3%A9sident_Donatien_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_-_Daloa_-_Le_staff_et_le_pr%C3%A9sident_Donatien_23.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Les Rencontres Annuelles 2024 à Daloa ont été l'occasion de célébrer les cultures des différentes régions et de mettre en compétition tous les clubs de l'association, lors d'une soirée.",
+   "date": "2024-05-25 23:44:59",
+   "categories": [
+    "Soirée culturelle - Daloa 2024"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 - Daloa - J3 - 28.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/RAN_2024_-_Daloa_-_J3_-_28.jpg/1280px-RAN_2024_-_Daloa_-_J3_-_28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_-_Daloa_-_J3_-_28.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Les Rencontres Annuelles 2024 à Daloa ont été l'occasion de célébrer les cultures des différentes régions et de mettre en compétition tous les clubs de l'association, lors d'une soirée.",
+   "date": "2024-05-25 23:44:59",
+   "categories": [
+    "Soirée culturelle - Daloa 2024"
+   ]
+  },
+  {
+   "file": "File:Singes sacrés de Gbétitapéa - Daloa 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Singes_sacr%C3%A9s_de_Gb%C3%A9titap%C3%A9a_-_Daloa_04.jpg/1280px-Singes_sacr%C3%A9s_de_Gb%C3%A9titap%C3%A9a_-_Daloa_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Singes_sacr%C3%A9s_de_Gb%C3%A9titap%C3%A9a_-_Daloa_04.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Néhémienathan",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Image prise lors d'une visite touristique, dans le village des singes de Gbétitapéa, initiée à l'occasion des Rencontres Annuelles 2024, Daloa.",
+   "date": "2024-05-29",
+   "categories": [
+    "Cercopithecus campbelli",
+    "Journée touristique à Gbétitapéa",
+    "Projet Klémikpa",
+    "Sacred monkeys",
+    "Tourisme - Civ"
+   ]
+  },
+  {
+   "file": "File:Centre culturel de Daloa 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Centre_culturel_de_Daloa_02.jpg/1280px-Centre_culturel_de_Daloa_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Centre_culturel_de_Daloa_02.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Konan N'da N'dri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Une image du centre culturel de Daloa en 2023",
+   "date": "2023-04-13 15:26:27",
+   "categories": [
+    "Centre culturel de Daloa"
+   ]
+  },
+  {
+   "file": "File:2ème Bataillon d'Infanterie de Daloa 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/2%C3%A8me_Bataillon_d%27Infanterie_de_Daloa_01.jpg/1280px-2%C3%A8me_Bataillon_d%27Infanterie_de_Daloa_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2%C3%A8me_Bataillon_d%27Infanterie_de_Daloa_01.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Zaina03SYLLA",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Une image du 2ème Bataillon d'Infanterie de Daloa",
+   "date": "2023-05-24 11:09:56",
+   "categories": []
+  },
+  {
+   "file": "File:Cathédrale Christ-Roi de Daloa 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Cath%C3%A9drale_Christ-Roi_de_Daloa_02.jpg/1280px-Cath%C3%A9drale_Christ-Roi_de_Daloa_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Christ-Roi_de_Daloa_02.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Konan N'da N'dri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cathédrale Christ-Roi de Daloa en 2023",
+   "date": "2023-06-03 13:38:08",
+   "categories": [
+    "Cathedral of Christ the King of Daloa"
+   ]
+  },
+  {
+   "file": "File:Cathédrale Christ-Roi de Daloa 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Cath%C3%A9drale_Christ-Roi_de_Daloa_01.jpg/1280px-Cath%C3%A9drale_Christ-Roi_de_Daloa_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Christ-Roi_de_Daloa_01.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Konan N'da N'dri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cathédrale Christ-Roi de Daloa en 2023",
+   "date": "2023-06-03 13:41:53",
+   "categories": [
+    "Cathedral of Christ the King of Daloa"
+   ]
+  },
+  {
+   "file": "File:Préfecture de Daloa.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Pr%C3%A9fecture_de_Daloa.jpg/1280px-Pr%C3%A9fecture_de_Daloa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pr%C3%A9fecture_de_Daloa.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Konan N'da N'dri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Image de la préfecture de Daloa en 2023",
+   "date": "2023-04-15 13:38:45",
+   "categories": [
+    "Prefecture of Daloa"
+   ]
+  },
+  {
+   "file": "File:Présidence de l'Université Jean Lorougnon Guédé de Daloa.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Pr%C3%A9sidence_de_l%27Universit%C3%A9_Jean_Lorougnon_Gu%C3%A9d%C3%A9_de_Daloa.jpg/1280px-Pr%C3%A9sidence_de_l%27Universit%C3%A9_Jean_Lorougnon_Gu%C3%A9d%C3%A9_de_Daloa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pr%C3%A9sidence_de_l%27Universit%C3%A9_Jean_Lorougnon_Gu%C3%A9d%C3%A9_de_Daloa.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Konan N'da N'dri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Une image du bâtiment de la présidence de l'Université Jean Lorougnon Guédé de Daloa",
+   "date": "2023-06-03 09:51:54",
+   "categories": []
+  },
+  {
+   "file": "File:Eglise catholique en Côte d'Ivoire à Daloa 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Eglise_catholique_en_C%C3%B4te_d%27Ivoire_%C3%A0_Daloa_05.jpg/1280px-Eglise_catholique_en_C%C3%B4te_d%27Ivoire_%C3%A0_Daloa_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eglise_catholique_en_C%C3%B4te_d%27Ivoire_%C3%A0_Daloa_05.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cette image décrit une messe un dimanche dans le dicoèse de Daloa, dans la paroisse Notre Dame du Rosaire à Daloa en Côte d'Ivoire",
+   "date": "2025-07-06 09:49:32",
+   "categories": [
+    "Wikipedia Pages Wanting Photos 2025 in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:RAN24 - Daloa 50.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/RAN24_-_Daloa_50.jpg/1280px-RAN24_-_Daloa_50.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN24_-_Daloa_50.jpg",
+   "width": 4521,
+   "height": 3635,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Daloa a accueilli du 23 au 25 mai 2024, la communauté Wiki de Côte d'Ivoire en vu de célébrer, évaluer et se projeter sur 10 ans de libre partage de la connaissance.",
+   "date": "2024-05-24 10:44:35",
+   "categories": [
+    "Journée d'étude - RanWikiCiv 24",
+    "Rencontres Annuelles 2024, Daloa"
+   ]
+  },
+  {
+   "file": "File:Institut Théologique et Pastoral des Assemblées de Dieu de Côte d'Ivoire Campus de Daloa 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Institut_Th%C3%A9ologique_et_Pastoral_des_Assembl%C3%A9es_de_Dieu_de_C%C3%B4te_d%27Ivoire_Campus_de_Daloa_02.jpg/1280px-Institut_Th%C3%A9ologique_et_Pastoral_des_Assembl%C3%A9es_de_Dieu_de_C%C3%B4te_d%27Ivoire_Campus_de_Daloa_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Institut_Th%C3%A9ologique_et_Pastoral_des_Assembl%C3%A9es_de_Dieu_de_C%C3%B4te_d%27Ivoire_Campus_de_Daloa_02.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "LarrySorel05",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Une image de l'entrée de l'Institut Théologique et Pastoral des Assemblées de Dieu de Côte d'Ivoire Campus de Daloa",
+   "date": "2023-06-03 07:38:59",
+   "categories": []
+  },
+  {
+   "file": "File:Institut Théologique et Pastoral des Assemblées de Dieu de Côte d'Ivoire Campus de Daloa 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Institut_Th%C3%A9ologique_et_Pastoral_des_Assembl%C3%A9es_de_Dieu_de_C%C3%B4te_d%27Ivoire_Campus_de_Daloa_01.jpg/1280px-Institut_Th%C3%A9ologique_et_Pastoral_des_Assembl%C3%A9es_de_Dieu_de_C%C3%B4te_d%27Ivoire_Campus_de_Daloa_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Institut_Th%C3%A9ologique_et_Pastoral_des_Assembl%C3%A9es_de_Dieu_de_C%C3%B4te_d%27Ivoire_Campus_de_Daloa_01.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "LarrySorel05",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Une image des bâtiments au sein de l'Institut Théologique et Pastoral des Assemblées de Dieu de Côte d'Ivoire Campus de Daloa",
+   "date": "2023-06-03 07:34:05",
+   "categories": []
+  },
+  {
+   "file": "File:Université Jean Lorougnon Guédé de Daloa (1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Universit%C3%A9_Jean_Lorougnon_Gu%C3%A9d%C3%A9_de_Daloa_%281%29.jpg/1280px-Universit%C3%A9_Jean_Lorougnon_Gu%C3%A9d%C3%A9_de_Daloa_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Universit%C3%A9_Jean_Lorougnon_Gu%C3%A9d%C3%A9_de_Daloa_(1).jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "LarrySorel05",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Des bâtiments au sein de l'université Jean Lorougnon Guédé de Daloa",
+   "date": "2023-06-03 09:37:36",
+   "categories": [
+    "Jean Lorougnon Guédé University"
+   ]
+  },
+  {
+   "file": "File:Région du Haut-Sassandra Péfecture de Daloa.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/R%C3%A9gion_du_Haut-Sassandra_P%C3%A9fecture_de_Daloa.jpg/1280px-R%C3%A9gion_du_Haut-Sassandra_P%C3%A9fecture_de_Daloa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9gion_du_Haut-Sassandra_P%C3%A9fecture_de_Daloa.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Zokou'O Gbeuly",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Une image de la préfecture de Daloa",
+   "date": "2023-06-02 10:47:27",
+   "categories": []
+  },
+  {
+   "file": "File:Région du haut-sassandra préfecture de Daloa.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/R%C3%A9gion_du_haut-sassandra_pr%C3%A9fecture_de_Daloa.jpg/1280px-R%C3%A9gion_du_haut-sassandra_pr%C3%A9fecture_de_Daloa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9gion_du_haut-sassandra_pr%C3%A9fecture_de_Daloa.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Zokou'O Gbeuly",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "une image de la préfecture de Daloa",
+   "date": "2023-06-02 10:48:33",
+   "categories": []
+  },
+  {
+   "file": "File:Université Jean Lorougnon Guédé de Daloa.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Universit%C3%A9_Jean_Lorougnon_Gu%C3%A9d%C3%A9_de_Daloa.jpg/1280px-Universit%C3%A9_Jean_Lorougnon_Gu%C3%A9d%C3%A9_de_Daloa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Universit%C3%A9_Jean_Lorougnon_Gu%C3%A9d%C3%A9_de_Daloa.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "LarrySorel05",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Une vue de loin de l'Université Jean Lorougnon Guédé de Daloa",
+   "date": "2023-06-03 07:15:21",
+   "categories": [
+    "Jean Lorougnon Guédé University"
+   ]
+  },
+  {
+   "file": "File:Photo de Lac Dénis Bra kanon de Daloa 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Photo_de_Lac_D%C3%A9nis_Bra_kanon_de_Daloa_01.jpg/1280px-Photo_de_Lac_D%C3%A9nis_Bra_kanon_de_Daloa_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Photo_de_Lac_D%C3%A9nis_Bra_kanon_de_Daloa_01.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Koume marcel",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Une photo de Lac Dénis Bra kanon de Daloa prise lors des RAN 2024",
+   "date": "2024-05-26 07:33:07",
+   "categories": [
+    "Lakes of Ivory Coast",
+    "Rencontres Annuelles 2024, Daloa"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 Daloa Journée d'études 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tudes_02.jpg/1280px-RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tudes_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tudes_02.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Journée d'études lors des Rencontres annuelles (RAN) 2024 de Wikimédia Côte d'Ivoire à Daloa.",
+   "date": "2024-05-24 07:01:59",
+   "categories": [
+    "RAN 2024 Daloa Journée d'études"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 Daloa Journée d'études 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tudes_11.jpg/1280px-RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tudes_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tudes_11.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Journée d'études lors des Rencontres annuelles (RAN) 2024 de Wikimédia Côte d'Ivoire à Daloa.",
+   "date": "2024-05-24 07:01:59",
+   "categories": [
+    "RAN 2024 Daloa Journée d'études"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 Daloa Journée d'études 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tudes_15.jpg/1280px-RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tudes_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tudes_15.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Journée d'études lors des Rencontres annuelles (RAN) 2024 de Wikimédia Côte d'Ivoire à Daloa.",
+   "date": "2024-05-24 07:01:59",
+   "categories": [
+    "RAN 2024 Daloa Journée d'études"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 Daloa Journée d'études 23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tudes_23.jpg/1280px-RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tudes_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tudes_23.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Journée d'études lors des Rencontres annuelles (RAN) 2024 de Wikimédia Côte d'Ivoire à Daloa.",
+   "date": "2024-05-24 07:01:59",
+   "categories": [
+    "RAN 2024 Daloa Journée d'études"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 Daloa Journée d'étude 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tude_15.jpg/1280px-RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tude_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tude_15.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Journée d'études lors des Rencontres annuelles (RAN) 2024 de Wikimédia Côte d'Ivoire à Daloa",
+   "date": "2024-05-24 11:16:10",
+   "categories": [
+    "RAN 2024 Daloa Journée d'études"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 Daloa Journée d'étude 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tude_14.jpg/1280px-RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tude_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_Daloa_Journ%C3%A9e_d%27%C3%A9tude_14.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Journée d'études lors des Rencontres annuelles (RAN) 2024 de Wikimédia Côte d'Ivoire à Daloa",
+   "date": "2024-05-24 11:16:10",
+   "categories": [
+    "RAN 2024 Daloa Journée d'études"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 Daloa Soirée culturelle 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/RAN_2024_Daloa_Soir%C3%A9e_culturelle_11.jpg/1280px-RAN_2024_Daloa_Soir%C3%A9e_culturelle_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_Daloa_Soir%C3%A9e_culturelle_11.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Soirée culturelle lors des Rencontres annuelles (RAN) 2024 de Wikimédia CIV à Daloa",
+   "date": "2024-05-25 19:57:03",
+   "categories": [
+    "RAN 2024 Daloa Soirée culturelle"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 Daloa Soirée culturelle 24.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/RAN_2024_Daloa_Soir%C3%A9e_culturelle_24.jpg/1280px-RAN_2024_Daloa_Soir%C3%A9e_culturelle_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_Daloa_Soir%C3%A9e_culturelle_24.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Soirée culturelle lors des Rencontres annuelles (RAN) 2024 de Wikimédia CIV à Daloa",
+   "date": "2024-05-25 20:00:00",
+   "categories": [
+    "RAN 2024 Daloa Soirée culturelle"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 Daloa-Soirée culturelle 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/RAN_2024_Daloa-Soir%C3%A9e_culturelle_14.jpg/1280px-RAN_2024_Daloa-Soir%C3%A9e_culturelle_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_Daloa-Soir%C3%A9e_culturelle_14.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Soirée culturelle lors des Rencontres annuelles (RAN) 2024 de Wikimédia CIV à Daloa.",
+   "date": "2024-05-25 22:27:49",
+   "categories": [
+    "RAN 2024 Daloa Soirée culturelle"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 Daloa-Soirée culturelle 17.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/RAN_2024_Daloa-Soir%C3%A9e_culturelle_17.jpg/1280px-RAN_2024_Daloa-Soir%C3%A9e_culturelle_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_Daloa-Soir%C3%A9e_culturelle_17.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Soirée culturelle lors des Rencontres annuelles (RAN) 2024 de Wikimédia CIV à Daloa.",
+   "date": "2024-05-25 22:31:05",
+   "categories": [
+    "RAN 2024 Daloa Soirée culturelle"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 Daloa-Soirée culturelle 20.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/RAN_2024_Daloa-Soir%C3%A9e_culturelle_20.jpg/1280px-RAN_2024_Daloa-Soir%C3%A9e_culturelle_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_Daloa-Soir%C3%A9e_culturelle_20.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Soirée culturelle lors des Rencontres annuelles (RAN) 2024 de Wikimédia CIV à Daloa.",
+   "date": "2024-05-25 22:36:16",
+   "categories": [
+    "RAN 2024 Daloa Soirée culturelle"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 Daloa Visite touristique 16.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/RAN_2024_Daloa_Visite_touristique_16.jpg/1280px-RAN_2024_Daloa_Visite_touristique_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_Daloa_Visite_touristique_16.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Une visite touristique a eu lieu à Gbétitapéa (village des singes sacrés) lors des Rencontres annuelles (RAN) 2024 de Wikimédia Côte d'Ivoire à Daloa.",
+   "date": "2024-05-25 12:04:50",
+   "categories": [
+    "Rencontres Annuelles 2024, Daloa"
+   ]
+  },
+  {
+   "file": "File:RAN 2024 Daloa Visite touristique 22.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/RAN_2024_Daloa_Visite_touristique_22.jpg/1280px-RAN_2024_Daloa_Visite_touristique_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RAN_2024_Daloa_Visite_touristique_22.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "Yaomathurin",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Une visite touristique a eu lieu à Gbétitapéa (village des singes sacrés) lors des Rencontres annuelles (RAN) 2024 de Wikimédia Côte d'Ivoire à Daloa.",
+   "date": "2024-05-25 12:07:18",
+   "categories": [
+    "Rencontres Annuelles 2024, Daloa"
+   ]
+  },
+  {
+   "file": "File:CENTRE CULTUREL DE DALOA COTE D'IVOIRE.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/CENTRE_CULTUREL_DE_DALOA_COTE_D%27IVOIRE.jpg/1280px-CENTRE_CULTUREL_DE_DALOA_COTE_D%27IVOIRE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CENTRE_CULTUREL_DE_DALOA_COTE_D%27IVOIRE.jpg",
+   "width": 4096,
+   "height": 3072,
+   "artist": "KAHACHO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "SALLE DE CEREMONIE ET DE SPECTACLE DE LA VILLE DE DALOA",
+   "date": "2023-05-29 17:46:33",
+   "categories": [
+    "Centre culturel de Daloa"
+   ]
+  },
+  {
+   "file": "File:Monument des morts de daloa.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Monument_des_morts_de_daloa.jpg/1280px-Monument_des_morts_de_daloa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Monument_des_morts_de_daloa.jpg",
+   "width": 4096,
+   "height": 3072,
+   "artist": "KAHACHO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Une image du monument des morts de daloa",
+   "date": "2023-05-29 17:10:07",
+   "categories": [
+    "May 2023 in Ivory Coast",
+    "Monument aux morts de Daloa"
+   ]
+  },
+  {
+   "file": "File:Agence ivoirienne de presse 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Agence_ivoirienne_de_presse_01.jpg/1280px-Agence_ivoirienne_de_presse_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agence_ivoirienne_de_presse_01.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kzie45",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le bureau régional de Daloa",
+   "date": "2024-06-27 13:22:12",
+   "categories": [
+    "Daloa",
+    "News agencies of Ivory Coast",
+    "Wikimedia Côte d'Ivoire in 2024"
+   ]
+  },
+  {
+   "file": "File:Monument des morts 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Monument_des_morts_01.jpg/1280px-Monument_des_morts_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Monument_des_morts_01.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kzie45",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Une image du monument des morts de Daloa",
+   "date": "2023-08-22",
+   "categories": [
+    "Monument aux morts de Daloa",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  }
+ ]
+}

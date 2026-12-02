@@ -1,0 +1,943 @@
+{
+ "id": 22,
+ "name": "San-Pédro",
+ "department": "San-Pédro",
+ "region": "San-Pédro",
+ "wikidata": "Q609831",
+ "facts": {
+  "elevation_m": 12.0,
+  "commonsCategory": "San Pédro (Ivory Coast)"
+ },
+ "people": [
+  {
+   "qid": "Q14395948",
+   "name": "Jean-Philippe Gbamin",
+   "description": "footballeur franco-ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1995-09-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Philippe_Gbamin",
+   "en": "https://en.wikipedia.org/wiki/Jean-Philippe_Gbamin",
+   "sitelinks": 23
+  },
+  {
+   "qid": "Q330051",
+   "name": "Abraham Guié Guié",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1987-07-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abraham_Gui%C3%A9_Gui%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Abraham_Gneki_Gui%C3%A9",
+   "sitelinks": 14
+  },
+  {
+   "qid": "Q330051",
+   "name": "Abraham Guié Guié",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1986-07-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abraham_Gui%C3%A9_Gui%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Abraham_Gneki_Gui%C3%A9",
+   "sitelinks": 14
+  },
+  {
+   "qid": "Q4021742",
+   "name": "Xavier Kouassi",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-12-28",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Xavier_Kouassi",
+   "en": "https://en.wikipedia.org/wiki/Xavier_Kouassi",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q3199263",
+   "name": "Kouko Guehi",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1987-11-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kouko_Guehi",
+   "en": "https://en.wikipedia.org/wiki/Kouko_Guehi",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q437510",
+   "name": "Jonas Salley",
+   "description": "joueur de football australien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1982-03-16",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Jonas_Salley",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q97175681",
+   "name": "Faty",
+   "description": "autrice-compositrice-interprète béninoise",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1987-07-02",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Faty_(chanteuse)",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q131386803",
+   "name": "Hélène Ouédraogo Daross",
+   "description": "écrivaine burkinabè",
+   "occupations": "écrivain ou écrivaine",
+   "born": "1976-10-04",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/H%C3%A9l%C3%A8ne_Ou%C3%A9draogo_Daross",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q68907563",
+   "name": "Sery Dorcas",
+   "description": "reine de beauté ivoirienne",
+   "occupations": "personnalité du monde des affaires, animateur ou animatrice, mannequin",
+   "born": "1985-05-30",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Sery_Dorcas",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q29877459",
+   "name": "Musekela Pacome Mauri",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-02-05",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q133460506",
+   "name": "Aissata Sankara",
+   "description": "journaliste burkinabée",
+   "occupations": "journaliste, rédacteur ou rédactrice en chef",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/A%C3%AFssata_Sankara",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3491735",
+   "name": "Soumaoro Moriféré",
+   "description": "Ivorian rally driver (1966–2019)",
+   "occupations": "pilote de rallye",
+   "born": "1966-08-30",
+   "died": "2019-10-20",
+   "fr": "https://fr.wikipedia.org/wiki/Soumaoro_Morif%C3%A9r%C3%A9",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q135104370",
+   "name": "Mulukuku DJ",
+   "description": "chanteur, animateur ivoirien",
+   "occupations": "disc jockey, chanteur ou chanteuse, animateur ou animatrice",
+   "born": "1982-09-06",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q3847845",
+   "name": "Marie-Josée Ouattara",
+   "description": "mannequin ivoirienne",
+   "occupations": "mannequin",
+   "born": "1994-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q48965473",
+   "name": "stade Laurent Pokou",
+   "description": "stade de football en Côte d'Ivoire",
+   "type": "stade",
+   "image": "Stade de San-Pédro (Bosson).jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Stade_Laurent_Pokou",
+   "sitelinks": 13
+  },
+  {
+   "qid": "Q21008112",
+   "name": "cathédrale Saint-Pierre de San-Pédro",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "cathédrale",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Saint-Pierre_de_San-P%C3%A9dro",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q113714273",
+   "name": "Université de San-Pédro",
+   "description": "université en Côte d'Ivoire",
+   "type": "université",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Universit%C3%A9_de_San-P%C3%A9dro",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3495528",
+   "name": "stade Auguste-Denise",
+   "description": "stadium in San Pédro, Ivory Coast",
+   "type": "stade de football",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Stade_Auguste-Denise",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q125365477",
+   "name": "Centre hospitalier régional de San Pedro",
+   "description": "centre hospitalier régional en côte d'Ivoire",
+   "type": "centre hospitalier régional",
+   "image": "CHR de San-Pédro.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Centre_hospitalier_r%C3%A9gional_de_San-P%C3%A9dro",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q134585231",
+   "name": "Dioulahé",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q134585250",
+   "name": "Krémoué",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q134585278",
+   "name": "Badéké village",
+   "description": "village ivorien",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141170305",
+   "name": "Rochers des amours",
+   "description": "site touristique en Côte d'Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "Le rocher des amoureux à San-Pédro.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141175957",
+   "name": "marché de San Pedro",
+   "description": "marché de vivres en Côte d'Ivoire",
+   "type": "marché",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141176003",
+   "name": "Hôtel Balmer de San Pedro",
+   "description": "Ancien hôtel et site touristique en Côte d'Ivoire",
+   "type": "bâtiment",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141197116",
+   "name": "Embouchure de San Pedro",
+   "description": "lieu d’intérêt visités par des touristes en Côte d’Ivoire",
+   "type": "site touristique",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141197273",
+   "name": "Piscine naturelle de San Pedro",
+   "description": "site touristique en Côte d’Ivoire",
+   "type": "site touristique",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141198562",
+   "name": "Monument de la paix",
+   "description": "site touristique en Côte d’Ivoire",
+   "type": "site touristique",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141198720",
+   "name": "Village de pêcheurs de San Pedro",
+   "description": "lieu d’intérêt visités par des touristes en Côte d’Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141202717",
+   "name": "Lagune Digboué",
+   "description": "lieu d’intérêt visités par des touristes en Côte d’Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141202751",
+   "name": "Rocher de l'Horizon",
+   "description": "lieu d’intérêt visités par des touristes en Côte d’Ivoire",
+   "type": "site touristique",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141202758",
+   "name": "village de Digboué",
+   "description": "Lieu d'intérêt visité par des touristes en Côte d’Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141205649",
+   "name": "port portuaire de san pedro",
+   "description": "port en côte  d'ivoire",
+   "type": "port",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "San-Pédro, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/San-P%C3%A9dro,_Ivory_Coast",
+  "text": "San-Pédro is a city in southwestern Ivory Coast. It is the nation's second largest port and the seat of Bas-Sassandra District and San-Pédro Region. It is also a commune and the seat of and a sub-prefecture of San-Pédro Department. In the 2014 census, the city had a population of 164,944, making it the sixth-largest city in the country. The city is served by San Pédro Airport.\nNorthwest of the city lies the Taï National Park, known as one of the last sanctuaries of the pygmy hippopotamus, which is listed on the UNESCO's World Heritage List.\n\n\n== Economy ==\nSan-Pédro is the second economic hub of Côte d'Ivoire after Abidjan, ahead of Bouaké due to its port, as well as the presence of many factories mainly operating in the cocoa industry, flour milling, cement, and the timber sector. Largely developed from the 1960s, fishing is an important industry, while the town is known for its nightlife and its beaches.\n\n\n== Demographics ==\nIn 2014, the population of the sub-prefecture of San-Pédro was 261,616.\n\n\n== Transport ==\nA railway is proposed from San-Pédro to iron ore deposits around Mount Nimba.  There would be no immediate connection with the existing metre gauge national railway at Abidjan.\nPort Autonome de San Pedro is a maritime port that serves the city.\n\n\n== Education ==\nÉcole française de San Pédro is located in San-Pédro.\n\n\n== Sports ==\nStade Municipal (San-Pédro) is home to Séwé FC and FC San Pédro\n\n\n== Notable people ==\nJean-Philippe Gbamin (born 25 September 1995), is an Ivorian footballer\n\n\n== Villages ==\nThe twenty eight villages of the sub-prefecture of San-Pédro and their population in 2014 are:\n\n\n== Sister cities ==\n Kaohsiung, Taiwan (2025)\n\n\n== Gallery ==\n\n\n== See also ==\nCement in Africa\nRailway stations in Ivory Coast\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de San-Pédro",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_San-P%C3%A9dro",
+  "text": "Le département de San-Pédro est un département de Côte d'Ivoire. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "frFull": "San-Pedro est une grande ville bakwé, kroumen et wané du Sud-Ouest de la Côte d'Ivoire. Elle est capitale du district du Bas-Sassandra et administrativement située dans la région de San-Pédro. La population est majoritairement d'ethnie krou. Selon le RGPH 2021, elle comptait 390 654 habitants en 2021, ce qui en fait la 5e ville la plus peuplée de la Côte d'Ivoire après Abidjan, Bouaké, Korhogo et Daloa devant Yamoussoukro. Au soir du 2 septembre 2023, la ville connaît sa deuxième femme maire du nom de Mme Kéité epse Cissé Nakaradja à la tête dans la municipalité.\nSan-Pedro est la deuxième région économique de la Côte d'Ivoire derrière la ville d'Abidjan grâce à son port et des zones industrielles. En plus de son attractivité économique, elle reste l'une des zones touristiques les plus prisées des populations. On y trouve de très belles plages dans la ville et des villes environnantes, à l'instar de Monogaga et Grand-Béréby qui sont des lieux hautement touristiques.\nLa ville se trouve à 368 km à l'ouest d'Abidjan, la capitale économique du pays, et à 462 km au sud-ouest de Yamoussoukro, la capitale politique.\n\n\n== Géographie ==\n\n\n=== Situation ===\nLa ville, située à 9°32 de latitude nord et 6°29 de longitude ouest (4° 51′ N, 6° 42′ O), fait partie du district du Bas-Sassandra (anciennement la région du Bas-Sassandra). Elle est située au bord de l'océan Atlantique, sur le golfe de Guinée, à 368 km d’Abidjan, capitale économique du pays, par la route communément appelée « La Côtière ».\n\n\n== Histoire ==\nBien que la côte ait été nommée au XVe siècle par l'explorateur portugais Soeiro da Costa en l'honneur de Saint Pierre, l'histoire moderne de la commune débute véritablement en 1968.\n\n\n=== Le projet ARSO ===\nLe développement de San-Pédro est le résultat d'une décision politique majeure du président Félix Houphouët-Boigny. En 1969, l'Autorité pour l'aménagement de la région du Sud-Ouest (ARSO) est créée pour désenclaver cette partie du pays et décharger le Port d'Abidjan. Le village de pêcheurs initial est alors transformé en un pôle urbain et industriel moderne.\n\n\n=== Évolution administrative ===\nLa localité a été érigée en commune de plein exercice par la loi n° 85-1085 du 17 octobre 1985. Depuis lors, la mairie joue un rôle central dans la gestion de la cohabitation entre les activités portuaires et l'urbanisation rapide, la ville étant passée de quelques milliers d'habitants à l'une des métropoles les plus dynamiques de Côte d'Ivoire.\n\n\n== Population ==\n\n\n=== Démographie ===\nSelon le RGPH 2021, la ville de San-Pedro compte une population de 390 654 habitants.\nLa population autochtone est essentiellement Krou avec ses divers sous-groupes : les Winnin, les Bakwé et les Klapo communement appelé Kroumen. Elle a considérablement augmenté au cours des vingt dernières années en raison de l'afflux de réfugiés venus du Libéria et de la Sierra Leone, ainsi que d'une très forte communauté de pêcheurs Fantis venus du Ghana.\n\n\n=== Langues ===\n\nDepuis l'indépendance, la langue officielle dans toute la Côte d'Ivoire est le français. La langue véhiculaire, parlée et comprise par la majeure partie de la population, est le dioula mais la langue vernaculaire de la région est le Krou. Le français, effectivement parlé dans la région, comme à Abidjan, est communément appelé le français populaire ivoirien ou français de dago qui se distingue du français standard par la prononciation et qui le rend quasi inintelligible pour un francophone non ivoirien. Une autre forme de français parlé est le nouchi, un argot parlé surtout par les jeunes et qui est aussi la langue dans laquelle sont écrits 2 magazines satiriques, Gbich! et Y a fohi. Le département de San-Pédro accueillant de nombreux ivoiriens issus de toutes les régions du pays, toutes les langues vernaculaires du pays, environ une soixantaine, y sont pratiquées ainsi que le Fanti du Ghana. On y pratique également beaucoup l'anglais en raison de la présence de nombreux ressortissants du Libéria, de Sierra Leone et du Ghana.\n\n\n== Éducation ==\n\nLe département compte 533 écoles primaires, une vingtaine d’établissements secondaires, 2 établissements secondaires techniques ainsi que de nombreux établissements enseignant en anglais destinés aux écoliers venus principalement du Ghana et du Libéria. L'Université de San-Pédro a été fondée en 2021et abrite jusqu'à ce jour quatre unités de formation que sont l'UFR Logistique Tourisme , Hôtellerie-Restauration ; L'UFR Science de la Mer ; l'UFR Agriculture Ressources halieutiques ainsi que deux écoles d'ingénieurs. Il y existe également des universités et des grandes écoles privées.\n\n\n== Lieux de culte ==\nParmi les lieux de culte, il y a principalement des églises et des temples et des mosquées  chrétiens : Diocèse de San-Pédro en Côte d'Ivoire (Église catholique), Église méthodiste unie Côte d'Ivoire (Conseil méthodiste mondial), Union des Églises baptistes missionnaires en Côte d'Ivoire (Alliance baptiste mondiale), Assemblées de Dieu, Église Évangélique de Reveil internationale, la grande mosquée de la cité, la grande mosquée du marché, la mosquée fatiga, la mosquée Kante du bardot 18.\n\n\n=== Santé ===\n\n\n=== Hôpitaux publics ===\nLa ville de San-Pédro dispose, depuis 6 avril 2022, d'un nouveau Centre hospitalier régional (CHR) d'une capacité de 110 lits. L'hôpital compte trois blocs opératoires, une pharmacie externe, des services d'hospitalisation, de réanimation, de gynéco-obstétrique, de radiologie, d’ophtalmologie et des cabinets dentaires.\n\n\n=== Hôpitaux privés ===\nClinique la Renaissance de San Pedro\nClinique les Rochers\nClinique Centrale de San Pedro\n\n\n== Transport ==\n\n\n=== Le port ===\n\nConstruit à partir de 1969, c'est le deuxième port du pays après celui d'Abidjan avec un domaine portuaire couvrant plus de 200 ha.\nIl s'agit du premier port mondial pour les exportations de fèves de cacao : plus de la moitié de la récolte ivoirienne (1,8 million de tonnes) y transite. Depuis la tentative de coup d'État de 2002, le trafic n'a cessé de diminuer, passant de 1,16 million de tonnes à 998 000 tonnes en 2006, selon les chiffres officiels. Mais en 2011, le port de San Pedro affiche une hausse fulgurante de 47 % de son trafic marchandises (1 800 000 t : performance jamais réalisée depuis 1971). C’est la première fois depuis la mise en service du port de San Pédro qu’un niveau de trafic global de marchandises de ce niveau est atteint. En 2012, le Port de San Pédro a excellé au niveau de son trafic avec un résultat de 3 230 398 tonnes contre 1 805 136 tonnes l’année précédente, réalisant ainsi une hausse de 79 %.\n\n\n=== Transport aérien ===\nL'aéroport de San-Pédro place Abidjan à 1 h 30 de vol. San-Pédro est reliée aux autres villes par trois routes goudronnées en direction de Tabou, Soubré et Sassandra.\n\n\n=== Transport terrestre ===\nLe tronçon de la route bitumée dénommée « La Côtière » entre Dabou et San Pedro passant par Grand-Lahou a été inauguré en 1993.\nDes autocars de différentes compagnies assurent le voyage régulier aller-retour de San Pédro vers les autres villes ivoiriennes. Les villes voisines (Sassandra, Gabiadji, Grand-Béréby) sont également reliées à San-Pédro à l'aide de taxis brousse allant de 9 à 22 places assises qui ne partent que lorsque toutes les places sont occupées. En 2011, San-Pédro est la seule ville ivoirienne après Abidjan à disposer de transports urbains gérés par une entreprise privée, la société des transports urbains de San-Pédro (SOTUS). Mais l'exploitation est arrêtée en 2013 et les véhicules redéployés à Bouaké.\n\n\n== Urbanisme ==\nDepuis 2023, la mairie de San-Pédro participe au projet « Ville Verte », visant à restructurer les quartiers précaires en périphérie du port autonome. Ce plan inclut la création de zones tampons écologiques pour limiter l'érosion côtière.\n\n\n== Économie ==\n« San-Pédro est le deuxième pôle économique de la Côte d'Ivoire après Abidjan, devant Bouaké en raison de son port, mais également en raison de la présence de nombreuses usines opérant principalement dans l'industrie cacaoyère, dans la minoterie, le ciment et le domaine du bois. Le tourisme joue un rôle non négligeable dans l'économie de la ville et de la région du Bas-Sassandra. En 2010, son produit intérieur brut représentait 4 % du PIB de la Côte d'Ivoire soit 0,952 milliards de dollars, presque l'équivalent du PIB de la Guinée-Bissau. »\n\n\n=== Secteur primaire ===\n\nDe nombreuses cultures telles que l'hévéa, le palmier à huile, le cacaoyer, etc. enrichissent la région faisant de San Pédro une des villes les plus dynamiques du pays. La pêche est également une activité importante de la région.\n\n\n=== Secteur tertiaire ===\n\n\n==== Banques ====\nLa quasi-totalité des établissements du réseau bancaire ivoirien est représenté à San-Pédro : SGBCI, BICICI, BNI (Banque Nationale d’Investissement), NSIA Banque (ex BIAO), BACI, BOA, Coris Bank International, Ecobank, SIB, BCEAO (Banque Centrale des États de l’Afrique de l’Ouest), CECP (Caisse d’Épargne et de Chèques Postaux), COOPEC (Coopérative d’Épargne et de Crédit), DBank (Diamond Bank), UBA.\n\n\n==== Commerce ====\nLa ville de San-Pédro dispose de plusieurs centres commerciaux et espaces de vente. Elle compte deux grands marchés à usage public, l'un au quartier Cité et l'autre au quartier Bardot, le plus grand et le plus fréquenté étant situé dans le centre-ville. Presque tous les quartiers à forte concentration humaine disposent d'un espace commercial pour le besoin des populations qui n'ont pas toujours le temps de rallier les deux grands marchés.\n\n\n==== Tourisme ====\nle tourisme dans cette localité est géré par une direction régionale du Tourisme mené par Mme KOFFI née N'Goran Suzanne. Cette direction a mené depuis 2021 des missions et introspections qui ont contribué à la touristification de cette localité\nDe nombreux hôtels sont sortis de terre à San Pédro depuis l'indépendance de la Côte d'Ivoire.\nLes plages attirent des visiteurs. La barre, phénomène qui interdit la baignade sur quasiment tout le golfe de Guinée, y est inconnue.\nLes plages de la station balnéaire de Grand-Béréby, proche de San-Pédro, sont accessibles par la route en moins d'une heure.\n\n\n== Culture ==\nDepuis 2015, se tient à San-Pédro le Festival artistique dit « Bollo Carnaval » où se produit « une gamme d’artistes originaires de San-Pédro [qui] prenant part à ce gigantesque festival artistique, culturel et touristique de la deuxième ville portuaire de la Côte d’Ivoire […] mettent en lumière les atouts touristiques et culturels d’une région habitée par les peuples Kroumen, Wainé, Bakwé… »\n\nLe festival de Saint pierre ainsi que la color beach le plus grand festival balnéaire de toute la Côte d'Ivoire, qui s'y tient depuis maintenant 3 ans sur les belles plages de San Pédro.\nNotons aussi Tawê festival qui fait en plus de la promotion de la culture Kroumen, contribue à la mise en tourisme du village Tawê regorgeant de potentialités touristiques immuables.\n\n\n== Sports ==\nLes compétitions sportives se déroulent exclusivement dans le chef-lieu du département, les autres localités ne disposant d'aucune infrastructure dédiée : la ville dispose de plusieurs clubs de football dont le Séwé Sports, finaliste en 1999 et 2005 de la Coupe de Côte d'Ivoire de football et vainqueur en 2006 de la Coupe Félix-Houphouët-Boigny, qui évolue en MTN Ligue 2.\nFC San Pédro évoluent en Championnat National de 1re division. Ils disputent leurs matchs sur le terrain du stade Auguste Denise doté de 8 000 places. Un autre club, le Siroco de San Pédro, évolue en championnat de division régionale, équivalent d'une 3e division.\nComme dans la plupart des villes du pays, il est organisé, de façon informelle, des tournois de football à sept joueurs qui, très populaires en Côte d'Ivoire, sont dénommés Maracanas.\nLe handball est également pratiqué, particulièrement par les filles, élèves du lycée de la ville, ce sport étant très populaire dans le pays depuis les bons résultats de l'équipe nationale au niveau continental, victorieuse à deux reprises de la Coupe d'Afrique.\nLe Séwé Sports compte également une équipe de basket-ball qui évolue en championnat de 1re division.\nSan-Pédro accueillera des matches de la Coupe d'Afrique des nations 2023 dans son nouveau stade d'une capacité de 20000 personnes.\n\n\n== Sécurité ==\nLa ville de San-Pédro dispose, depuis 23 Février 2023, d'une prison civile construite sur une superficie de 7 hectares pouvant accueillir 500 prisonniers.Mais également d'un commissariat 12e arrondissement, d'une sécurité portuaire.\n\n\n== Administration ==\nLa ville est le chef-lieu du District du bas-Sassandra (anciennement la région du bas-Sassandra) qui comptait 2 687 176 habitants lors du recensement de 2021.\n\nLe département comprend les sous-préfectures de Doba, Dogbo, Adjaméné, Gligbeuadji et Gabiadji.\n\n\n=== Représentation politique ===\n\n\n=== Services publics et parapublics ===\nParmi les services publics présents déployés, outre ceux de la municipalité, figure la brigade de la gendarmerie nationale ainsi que les différents ministères représentés en direction régionale.\nLes services parapublics sont constitués par la Compagnie Ivoirienne d'Électricité - anciennement EECI ; la Poste de Côte d'Ivoire, la Société de Distribution d'Eau de la Côte d'Ivoire - SODECI -, l'Institut National de la Statistique (INS) et l’Agence Nationale d’Appui au Développement Rural (ANADER).\n\n\n== Climat ==\nLe climat de la Côte d'Ivoire comporte deux zones bioclimatiques distinctes. Le sud est très humide et connaît quatre saisons (d'avril à la mi-juillet : grande saison des pluies ; de la mi-juillet à septembre: petite saison sèche ; de septembre à novembre : petite saison des pluies ; de décembre à mars : grande saison sèche). Les températures varient de 20 à 33°.\n\n\n== Galerie ==\n\n\n== Personnalités liées à la ville ==\nÉric Patron, Artiste Zouglou\nAno Mira, Chantre\nNabo Clément, Ex-Maire, actuel Président du Conseil Régional et Sénateu\nPape Gnepo, Artiste\nDj Lewis, Artiste Chanteur\nAnnick Capet, Ambassadrice de Côte-d’Ivoire au Portugal\nÉric Beugré, Chanteur\nJosiane Boua, Première femme économiste de Côte-d’Ivoire\nGnepa Françoise, unique femme cheffe de village de la région de San Pedro\n\n\n== Voir aussi ==\n\n\n=== Bibliographie ===\n\n\n==== Essais ====\nGeorges Courrèges, Grand Bassam et les comptoirs de la côte : Assinie, Jacqueville, Grand Lahou, Fresco, Sassandra, San Pedro, L'Instant durable, Clermont-Ferrand, 1987, 84 p.\nCollectif, San Pedro : Pole de développement du sud-ouest ivoirien\nO. Schwartz, « Krou et Bakwe face à l'opération San Pedro (sud-ouest ivoirien)», in Maîtrise de l'espace agraire et développement en Afrique tropicale : logique paysanne et rationalité technique : actes du Colloque de Ouagadougou, 4-8 décembre 1978, ORSTOM, Paris, 1979, p. 491_496  (ISBN 2-7099-0556-6)\n\n\n==== Romans ====\nFrédéric Dard, À San Pedro ou ailleurs, Fleuve noir, 1975\n\n\n=== Articles connexes ===\nLagune de Digbwé\n\n\n=== Liens externes ===\nLe port\n\n\n== Notes et références ==\n\n\n=== Notes ===\n\n\n=== Références ===\n\n Portail de la Côte d’Ivoire",
+ "images": [
+  {
+   "file": "File:Plante verte à San-Pédro 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Plante_verte_%C3%A0_San-P%C3%A9dro_02.jpg/1280px-Plante_verte_%C3%A0_San-P%C3%A9dro_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plante_verte_%C3%A0_San-P%C3%A9dro_02.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plante verte à San-Pédro, projet WikiCan Tour in San-Pédro",
+   "date": "2024-01-20 15:34:07",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Flora of Ivory Coast",
+    "Nature of San Pédro",
+    "Unidentified Pteridophyta"
+   ]
+  },
+  {
+   "file": "File:Plante verte à San-Pédro 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Plante_verte_%C3%A0_San-P%C3%A9dro_01.jpg/1280px-Plante_verte_%C3%A0_San-P%C3%A9dro_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plante_verte_%C3%A0_San-P%C3%A9dro_01.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plante verte à San-Pédro, projet WikiCan Tour in San-Pédro",
+   "date": "2024-01-20 15:34:05",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Flora of Ivory Coast",
+    "Nature of San Pédro",
+    "Unidentified Pteridophyta"
+   ]
+  },
+  {
+   "file": "File:Hôpital général de San-Pédro en 2024 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/H%C3%B4pital_g%C3%A9n%C3%A9ral_de_San-P%C3%A9dro_en_2024_02.jpg/1280px-H%C3%B4pital_g%C3%A9n%C3%A9ral_de_San-P%C3%A9dro_en_2024_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4pital_g%C3%A9n%C3%A9ral_de_San-P%C3%A9dro_en_2024_02.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Image de l'hôpital général de San-Pédro en 2024",
+   "date": "2024-01-21 10:34:42",
+   "categories": [
+    "Buildings in San Pédro",
+    "Hospitals in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Hôpital général de San-Pédro en 2024 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/H%C3%B4pital_g%C3%A9n%C3%A9ral_de_San-P%C3%A9dro_en_2024_01.jpg/1280px-H%C3%B4pital_g%C3%A9n%C3%A9ral_de_San-P%C3%A9dro_en_2024_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4pital_g%C3%A9n%C3%A9ral_de_San-P%C3%A9dro_en_2024_01.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Image de l'hôpital général de San-Pédro en 2024",
+   "date": "2024-01-21 10:34:38",
+   "categories": [
+    "Buildings in San Pédro",
+    "Hospitals in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 20.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Plage_%C3%A0_San-P%C3%A9dro_en_2024_20.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_20.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:59:42",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Nature of San Pédro",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 21.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Plage_%C3%A0_San-P%C3%A9dro_en_2024_21.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_21.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:59:44",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Nature of San Pédro",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 30.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Plage_%C3%A0_San-P%C3%A9dro_en_2024_30.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_30.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 12:02:37",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Nature of San Pédro",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 31.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Plage_%C3%A0_San-P%C3%A9dro_en_2024_31.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_31.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 12:08:34",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Nature of San Pédro",
+    "Plage de San Pédro (Ivory Coast)",
+    "Ships in Ivory Coast",
+    "Transport in San Pédro"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 47.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Plage_%C3%A0_San-P%C3%A9dro_en_2024_47.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_47.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_47.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 12:14:00",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Nature of San Pédro",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 46.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Plage_%C3%A0_San-P%C3%A9dro_en_2024_46.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_46.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_46.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 12:14:08",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Nature of San Pédro",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Une plage à San-Pédro en 2024 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Une_plage_%C3%A0_San-P%C3%A9dro_en_2024_01.jpg/1280px-Une_plage_%C3%A0_San-P%C3%A9dro_en_2024_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Une_plage_%C3%A0_San-P%C3%A9dro_en_2024_01.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Une plage à San-Pédro en 2024",
+   "date": "2024-01-21 12:15:53",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Nature of San Pédro",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Une plage à San-Pédro en 2024 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Une_plage_%C3%A0_San-P%C3%A9dro_en_2024_02.jpg/1280px-Une_plage_%C3%A0_San-P%C3%A9dro_en_2024_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Une_plage_%C3%A0_San-P%C3%A9dro_en_2024_02.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Une plage à San-Pédro en 2024",
+   "date": "2024-01-21 12:15:54",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Nature of San Pédro",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Une plage à San-Pédro en 2024 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Une_plage_%C3%A0_San-P%C3%A9dro_en_2024_03.jpg/1280px-Une_plage_%C3%A0_San-P%C3%A9dro_en_2024_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Une_plage_%C3%A0_San-P%C3%A9dro_en_2024_03.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Une plage à San-Pédro en 2024",
+   "date": "2024-01-21 12:16:21",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Nature of San Pédro",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Village CAN 2023 San-Pédro 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Village_CAN_2023_San-P%C3%A9dro_02.jpg/1280px-Village_CAN_2023_San-P%C3%A9dro_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Village_CAN_2023_San-P%C3%A9dro_02.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Image d'un village CAN dans la ville de San-Pédro",
+   "date": "2024-01-20 18:41:04",
+   "categories": [
+    "Buildings in San Pédro"
+   ]
+  },
+  {
+   "file": "File:Usine de Cacao à San-Pédro 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Usine_de_Cacao_%C3%A0_San-P%C3%A9dro_02.jpg/1280px-Usine_de_Cacao_%C3%A0_San-P%C3%A9dro_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Usine_de_Cacao_%C3%A0_San-P%C3%A9dro_02.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Image d'une usine de Cacao à San-Pédro",
+   "date": "2024-01-22 07:20:31",
+   "categories": [
+    "Buildings in San Pédro",
+    "Cocoa in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Usine de Cacao à San-Pédro 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Usine_de_Cacao_%C3%A0_San-P%C3%A9dro_01.jpg/1280px-Usine_de_Cacao_%C3%A0_San-P%C3%A9dro_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Usine_de_Cacao_%C3%A0_San-P%C3%A9dro_01.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Image d'une usine de Cacao à San-Pédro",
+   "date": "2024-01-22 07:20:29",
+   "categories": [
+    "Buildings in San Pédro",
+    "Cocoa in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Usine de Cacao à San-Pédro.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Usine_de_Cacao_%C3%A0_San-P%C3%A9dro.jpg/1280px-Usine_de_Cacao_%C3%A0_San-P%C3%A9dro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Usine_de_Cacao_%C3%A0_San-P%C3%A9dro.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "image d'usine de Cacao à San-Pédro",
+   "date": "2024-01-21 11:24:03",
+   "categories": [
+    "Buildings in San Pédro",
+    "Cocoa in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Plage_%C3%A0_San-P%C3%A9dro_en_2024_03.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_03.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:54:23",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Plage_%C3%A0_San-P%C3%A9dro_en_2024_01.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_01.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:54:06",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Plage_%C3%A0_San-P%C3%A9dro_en_2024_02.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_02.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:54:10",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Plage_%C3%A0_San-P%C3%A9dro_en_2024_05.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_05.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:59:37",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Plage_%C3%A0_San-P%C3%A9dro_en_2024_06.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_06.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:55:31",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Plage_%C3%A0_San-P%C3%A9dro_en_2024_04.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_04.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:54:57",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Plage_%C3%A0_San-P%C3%A9dro_en_2024_07.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_07.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:55:36",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Plage_%C3%A0_San-P%C3%A9dro_en_2024_09.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_09.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:56:22",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Plage_%C3%A0_San-P%C3%A9dro_en_2024_08.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_08.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:56:16",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Plage_%C3%A0_San-P%C3%A9dro_en_2024_10.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_10.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:56:25",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Plage_%C3%A0_San-P%C3%A9dro_en_2024_12.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_12.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:57:17",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Plage_%C3%A0_San-P%C3%A9dro_en_2024_11.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_11.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:56:56",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Plage_%C3%A0_San-P%C3%A9dro_en_2024_13.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_13.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:58:29",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Plage_%C3%A0_San-P%C3%A9dro_en_2024_14.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_14.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:58:39",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Plage_%C3%A0_San-P%C3%A9dro_en_2024_15.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_15.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:58:55",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 16.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Plage_%C3%A0_San-P%C3%A9dro_en_2024_16.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_16.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:59:16",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 17.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Plage_%C3%A0_San-P%C3%A9dro_en_2024_17.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_17.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:59:21",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 18.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Plage_%C3%A0_San-P%C3%A9dro_en_2024_18.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_18.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:59:24",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  },
+  {
+   "file": "File:Plage à San-Pédro en 2024 19.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Plage_%C3%A0_San-P%C3%A9dro_en_2024_19.jpg/1280px-Plage_%C3%A0_San-P%C3%A9dro_en_2024_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_San-P%C3%A9dro_en_2024_19.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Dadrik",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Plage à San-Pédro en 2024 au Rocher des amoureux, WikiCan Tour In San-Pédro",
+   "date": "2024-01-21 11:59:29",
+   "categories": [
+    "2024 in Ivory Coast",
+    "Plage de San Pédro (Ivory Coast)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,641 @@
+{
+ "id": 59,
+ "name": "Tiassalé",
+ "department": "Tiassalé",
+ "region": "Agnéby-Tiassa",
+ "wikidata": "Q12711544",
+ "facts": {
+  "elevation_m": 29.0,
+  "commonsCategory": "Tiassalé",
+  "twinTowns": [
+   "Ottignies-Louvain-la-Neuve"
+  ]
+ },
+ "people": [
+  {
+   "qid": "Q1164168",
+   "name": "Danièle Boni-Claverie",
+   "description": "femme politique et journaliste ivoirienne",
+   "occupations": "personnalité politique, ministre, journaliste",
+   "born": "1942-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Dani%C3%A8le_Boni-Claverie",
+   "en": "https://en.wikipedia.org/wiki/Dani%C3%A8le_Boni-Claverie",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q108666080",
+   "name": "Tiemoko Antoine Assalé",
+   "description": "journaliste et homme politique ivoirien",
+   "occupations": "personnalité politique, journaliste",
+   "born": "1975-12-30",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Assal%C3%A9_Ti%C3%A9moko_Antoine",
+   "en": "",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q84183944",
+   "name": "Imilo Lechanceux",
+   "description": "artiste chanteur et danseur burkinabè",
+   "occupations": "musicien ou musicienne",
+   "born": "1988-09-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Imilo_Lechanceux",
+   "en": "https://en.wikipedia.org/wiki/Imilo_Lechanceux",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q7660630",
+   "name": "Sylvain Komenan N'Guessan",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1983-02-01",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Sylvain_Komenan_N%27Guessan",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q136928219",
+   "name": "Rovane",
+   "description": "artiste compositrice, interprète burkinabè",
+   "occupations": "compositeur ou compositrice, chanteur ou chanteuse, artiste interprète",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Rovanne",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q136764013",
+   "name": "Mamadou Diallo",
+   "description": "poet (1920-1974)",
+   "occupations": "poète ou poétesse, fonctionnaire",
+   "born": "1920-10-26",
+   "died": "1974-01-01",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Tiassalé",
+  "url": "https://en.wikipedia.org/wiki/Tiassal%C3%A9",
+  "text": "Tiassalé  is a town in southern Ivory Coast. It is a sub-prefecture and the seat of Tiassalé Department in Agnéby-Tiassa Region, Lagunes District. Tiassalé is also a commune.\nIn 2021, the population of the sub-prefecture of Tiassalé was 83,648.\n\n\n== Villages ==\nThe 19 villages of the sub-prefecture of Tiassalé and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Tiassalé (département)",
+  "url": "https://fr.wikipedia.org/wiki/Tiassal%C3%A9_(d%C3%A9partement)",
+  "text": "Le département de Tiassalé est un département de Côte d'Ivoire, portant le nom de son chef-lieu, la ville de Tiassalé. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Tiassalé -Environnement et Biodiversité 19.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_19.jpg/1280px-Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_19.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé -Environnement et Biodiversité",
+   "date": "2023-04-18 12:55:57",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé -Environnement et Biodiversité 23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_23.jpg/1280px-Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_23.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé -Environnement et Biodiversité",
+   "date": "2023-04-18 13:04:25",
+   "categories": [
+    "Cocoa in Ivory Coast",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé -Environnement et Biodiversité 24.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_24.jpg/1280px-Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_24.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé -Environnement et Biodiversité",
+   "date": "2023-04-18 13:04:56",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_01.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_01.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 13:09:56",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_04.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_04.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 13:32:39",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_08.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_08.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 14:03:48",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_10.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_10.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 14:05:20",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_15.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_15.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 15:13:36",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 19.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_19.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_19.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 15:35:04",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 22.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_22.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_22.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 15:47:26",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 24.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_24.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_24.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 16:08:19",
+   "categories": [
+    "Bandama",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé -Environnement et Biodiversité 21.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_21.jpg/1280px-Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_21.jpg",
+   "width": 5760,
+   "height": 3628,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé -Environnement et Biodiversité",
+   "date": "2023-04-18 12:56:26",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_09.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_09.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 14:04:59",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 27.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_27.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_27.jpg",
+   "width": 5698,
+   "height": 3799,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 16:16:49",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé -Environnement et Biodiversité 16.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_16.jpg/1280px-Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_16.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé -Environnement et Biodiversité",
+   "date": "2009-05-29 05:37:22",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_23.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_23.jpg",
+   "width": 5530,
+   "height": 3687,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 16:06:31",
+   "categories": [
+    "Bandama",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_02.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_02.jpg",
+   "width": 5517,
+   "height": 3678,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 13:10:49",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 21.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_21.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_21.jpg",
+   "width": 5501,
+   "height": 3755,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 15:41:50",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé -Environnement et Biodiversité 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_03.jpg/1280px-Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_03.jpg",
+   "width": 5456,
+   "height": 3637,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé -Environnement et Biodiversité",
+   "date": "2009-05-29 02:16:16",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 18.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_18.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_18.jpg",
+   "width": 5419,
+   "height": 3748,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 15:33:52",
+   "categories": [
+    "Bandama",
+    "River name signs in Ivory Coast",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_05.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_05.jpg",
+   "width": 5413,
+   "height": 3609,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 13:33:38",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé -Environnement et Biodiversité 17.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_17.jpg/1280px-Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_17.jpg",
+   "width": 5349,
+   "height": 3304,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé -Environnement et Biodiversité",
+   "date": "2023-04-18 12:54:57",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé -Environnement et Biodiversité 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_02.jpg/1280px-Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_02.jpg",
+   "width": 5320,
+   "height": 3547,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé -Environnement et Biodiversité",
+   "date": "2009-05-29 02:14:55",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé -Environnement et Biodiversité 22.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_22.jpg/1280px-Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_22.jpg",
+   "width": 5186,
+   "height": 3457,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé -Environnement et Biodiversité",
+   "date": "2023-04-18 13:02:59",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 29.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_29.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_29.jpg",
+   "width": 5034,
+   "height": 3336,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 16:19:51",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 20.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_20.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_20.jpg",
+   "width": 4949,
+   "height": 3268,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 15:41:33",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Pont de Tiassalé 02.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Pont_de_Tiassal%C3%A9_02.JPG/1280px-Pont_de_Tiassal%C3%A9_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_de_Tiassal%C3%A9_02.JPG",
+   "width": 4606,
+   "height": 2647,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le pont de Tiassalé a été construit en 1934. Il a une longueur de 300 mètres composé de 22 arcades. Les fleuves N'Zi et Bandama se croisent pour couler sous ce pont.",
+   "date": "2014-10-21 14:29:29",
+   "categories": [
+    "Bridges in Ivory Coast",
+    "Tiassalé"
+   ]
+  },
+  {
+   "file": "File:Pont de Tiassalé 03.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Pont_de_Tiassal%C3%A9_03.JPG/1280px-Pont_de_Tiassal%C3%A9_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_de_Tiassal%C3%A9_03.JPG",
+   "width": 4606,
+   "height": 2926,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le pont de Tiassalé a été construit en 1934. Il a une longueur de 300 mètres composé de 22 arcades. Les fleuves N'Zi et Bandama se croisent pour couler sous ce pont, elle est la représentation de la symbiose qui existe entre les différents peuples qui y vivent.",
+   "date": "2014-10-21 14:29:18",
+   "categories": [
+    "Bridges in Ivory Coast",
+    "Tiassalé"
+   ]
+  },
+  {
+   "file": "File:Pont de Tiassalé 01.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Pont_de_Tiassal%C3%A9_01.JPG/1280px-Pont_de_Tiassal%C3%A9_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_de_Tiassal%C3%A9_01.JPG",
+   "width": 4606,
+   "height": 3114,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le pont de Tiassalé a été construit en 1934. Il a une longueur de 300 mètres composé de 22 arcades. Les fleuves N'Zi et Bandama se croisent pour couler sous ce pont.",
+   "date": "2014-10-21 14:29:43",
+   "categories": [
+    "Bridges in Ivory Coast",
+    "Tiassalé"
+   ]
+  },
+  {
+   "file": "File:Tiassalé -Environnement et Biodiversité 20.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_20.jpg/1280px-Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_20.jpg",
+   "width": 4495,
+   "height": 2997,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé -Environnement et Biodiversité",
+   "date": "2023-04-18 12:56:09",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_13.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_13.jpg",
+   "width": 4462,
+   "height": 2975,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 15:06:34",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 17.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_17.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_17.jpg",
+   "width": 4429,
+   "height": 2953,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 15:33:13",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:The Tiassalé bridge.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/The_Tiassal%C3%A9_bridge.jpg/1280px-The_Tiassal%C3%A9_bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Tiassal%C3%A9_bridge.jpg",
+   "width": 4108,
+   "height": 1946,
+   "artist": "Christ-laurin",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "L'écoulement du Bandama sous le pont de tiassalé âgé d'un siècle",
+   "date": "2023-07-02 18:58:03",
+   "categories": [
+    "Protected areas of Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Centre agricole de Tiassalé (Côte d'Ivoire) - logement de l'agent d'agriculture - Euverte - btv1b101203533 (1 of 2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Centre_agricole_de_Tiassal%C3%A9_%28C%C3%B4te_d%27Ivoire%29_-_logement_de_l%27agent_d%27agriculture_-_Euverte_-_btv1b101203533_%281_of_2%29.jpg/1280px-Centre_agricole_de_Tiassal%C3%A9_%28C%C3%B4te_d%27Ivoire%29_-_logement_de_l%27agent_d%27agriculture_-_Euverte_-_btv1b101203533_%281_of_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Centre_agricole_de_Tiassal%C3%A9_(C%C3%B4te_d%27Ivoire)_-_logement_de_l%27agent_d%27agriculture_-_Euverte_-_btv1b101203533_(1_of_2).jpg",
+   "width": 3844,
+   "height": 5255,
+   "artist": "Euverte, Guy. Photographe présumé",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Logement rural Côte d'Ivoire Tiassalé (Côte d'Ivoire) Appartient à l’ensemble documentaire : NmBA001 Éditeur : [s.n.]",
+   "date": "1953date QS:P571,+19",
+   "categories": []
+  },
+  {
+   "file": "File:Tiassalé -Environnement et Biodiversité 25.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_25.jpg/1280px-Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_25.jpg",
+   "width": 3840,
+   "height": 5760,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé -Environnement et Biodiversité",
+   "date": "2023-04-18 13:06:10",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé -Environnement et Biodiversité 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_14.jpg/1280px-Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_14.jpg",
+   "width": 3744,
+   "height": 5616,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé -Environnement et Biodiversité",
+   "date": "2009-05-29 05:32:55",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  }
+ ]
+}

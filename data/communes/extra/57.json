@@ -1,0 +1,605 @@
+{
+ "id": 57,
+ "name": "Sikensi",
+ "department": "Sikensi",
+ "region": "Agnéby-Tiassa",
+ "wikidata": "Q3483771",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q2062619",
+   "name": "Tchiressoua Guel",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1975-12-27",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Tchiressoua_Guel",
+   "en": "https://en.wikipedia.org/wiki/Tchiressoua_Guel",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q7666006",
+   "name": "Sékou Fadiga",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-01-01",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/S%C3%A9kou_Fadiga",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q125209565",
+   "name": "Donald Dongo",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2003-04-10",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q141986502",
+   "name": "Andy K'",
+   "description": "rappeur ivoirien de gospel urbain",
+   "occupations": "auteur-compositeur-interprète ou auteure-compositrice-interprète, rappeur ou rappeuse",
+   "born": "1996-07-31",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Sikensi",
+  "url": "https://en.wikipedia.org/wiki/Sikensi",
+  "text": "Sikensi is a town in southeastern Ivory Coast. It is a sub-prefecture of and the seat of Sikensi Department in Agnéby-Tiassa Region, Lagunes District. Sikensi is also a commune.\nIn 2021, the population of the sub-prefecture of Sikensi was 91,032.\n\n\n== Villages ==\nThe 13 villages of the sub-prefecture of Sikensi and their populations in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Sikensi (département)",
+  "url": "https://fr.wikipedia.org/wiki/Sikensi_(d%C3%A9partement)",
+  "text": "Le département de Sikensi est un département de Côte d'Ivoire. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_01.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_01.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_05.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_05.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_06.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_06.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_09.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_09.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_10.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_10.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_14.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_14.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_15.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_15.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 21.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_21.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_21.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 22.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_22.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_22.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 24.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_24.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_24.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 25.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_25.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_25.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 26.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_26.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_26.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 27.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_27.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_27.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 16.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_16.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_16.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du Football Club de Sikensi 20.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_20.jpg/1280px-T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_Football_Club_de_Sikensi_20.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "ténues de sport du Football Club de Sikensi à Agora Koumassi",
+   "date": "ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall Club de Sikensi 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_01.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_01.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall Club de Sikensi à Agora Kouassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall Club de Sikensi 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_07.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_07.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall Club de Sikensi à Agora Kouassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall Club de Sikensi 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_08.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_08.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall Club de Sikensi à Agora Kouassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall Club de Sikensi 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_12.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_12.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall Club de Sikensi à Agora Kouassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall Club de Sikensi 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_10.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_10.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall Club de Sikensi à Agora Kouassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall Club de Sikensi 16.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_16.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_16.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall Club de Sikensi à Agora Kouassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall Club de Sikensi 18.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_18.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_18.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall Club de Sikensi à Agora Kouassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall Club de Sikensi 19.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_19.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_19.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall Club de Sikensi à Agora Kouassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall Club de Sikensi 23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_23.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_23.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall Club de Sikensi à Agora Kouassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall Club de Sikensi 30.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_30.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_Club_de_Sikensi_30.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall Club de Sikensi à Agora Kouassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall club de Sikensi 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_01.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_01.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall club de Sikensi à Agora Koumassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall club de Sikensi 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_02.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_02.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall club de Sikensi à Agora Koumassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall club de Sikensi 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_03.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_03.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall club de Sikensi à Agora Koumassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall club de Sikensi 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_06.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_06.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall club de Sikensi à Agora Koumassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall club de Sikensi 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_12.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_12.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall club de Sikensi à Agora Koumassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall club de Sikensi 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_13.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_13.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall club de Sikensi à Agora Koumassi",
+   "date": "Ténues de sport du F",
+   "categories": []
+  },
+  {
+   "file": "File:Ténues de sport du FootBall club de Sikensi 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_14.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_14.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall club de Sikensi à Agora Koumassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall club de Sikensi 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_15.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_15.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall club de Sikensi à Agora Koumassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall club de Sikensi 25.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_25.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_25.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall club de Sikensi à Agora Koumassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall club de Sikensi 22.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_22.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_22.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall club de Sikensi à Agora Koumassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  },
+  {
+   "file": "File:Ténues de sport du FootBall club de Sikensi 34.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_34.jpg/1280px-T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%A9nues_de_sport_du_FootBall_club_de_Sikensi_34.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Ténues de sport du FootBall club de Sikensi à Agora Koumassi",
+   "date": "Ténues de sport du F",
+   "categories": [
+    "Association football"
+   ]
+  }
+ ]
+}

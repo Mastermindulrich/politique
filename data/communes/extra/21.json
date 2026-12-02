@@ -1,0 +1,40 @@
+{
+ "id": 21,
+ "name": "Méagui",
+ "department": "Méagui",
+ "region": "Nawa",
+ "wikidata": "Q3332108",
+ "facts": {},
+ "people": [],
+ "places": [
+  {
+   "qid": "Q3565971",
+   "name": "Walèbo",
+   "description": "village en Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Wal%C3%A8bo",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q126476527",
+   "name": "Hôpital général de Méagui",
+   "description": "hôpital ivoirien",
+   "type": "hôpital",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Méagui",
+  "url": "https://en.wikipedia.org/wiki/M%C3%A9agui",
+  "text": "Méagui is a city in south-western Ivory Coast. It is a sub-prefecture of and the seat of Méagui Department in Nawa Region, Bas-Sassandra District. Méagui is also a commune.\nIn 2021, the population of the sub-prefecture of Méagui was 153,483.\n\n\n== Villages ==\nThe villages of the sub-prefecture of Méagui and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Méagui (département)",
+  "url": "https://fr.wikipedia.org/wiki/M%C3%A9agui_(d%C3%A9partement)",
+  "text": "Le département de Meagui est un département de Côte d'Ivoire. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

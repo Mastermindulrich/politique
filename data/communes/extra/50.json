@@ -1,0 +1,123 @@
+{
+ "id": 50,
+ "name": "Bongouanou",
+ "department": "Bongouanou",
+ "region": "Moronou",
+ "wikidata": "Q2910064",
+ "facts": {
+  "elevation_m": 213.0
+ },
+ "people": [
+  {
+   "qid": "Q1684917",
+   "name": "Jean-Jacques Koffi Oi Koffi",
+   "description": "prélat catholique ivoirien",
+   "occupations": "prêtre catholique, évêque catholique",
+   "born": "1962-03-22",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Jacques_Koffi_Oi_Koffi",
+   "en": "https://en.wikipedia.org/wiki/Jean-Jacques_Koffi_Oi_Koffi",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q124617887",
+   "name": "Assande Darius Ekou",
+   "description": "prélat catholique ivoirien",
+   "occupations": "prêtre catholique, évêque catholique, théologien ou théologienne",
+   "born": "1968-04-27",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Assand%C3%A9_Darius_Ekou",
+   "en": "https://en.wikipedia.org/wiki/Darius_Assand%C3%A9_Ekou",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q402598",
+   "name": "Ahoua Don Mello",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, enseignant-chercheur ou enseignante-chercheuse",
+   "born": "1958-06-23",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ahoua_Don_Mello",
+   "en": "https://en.wikipedia.org/wiki/Ahoua_Don_Mello",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q19630900",
+   "name": "Fargass Assandé",
+   "description": "acteur et metteur en scène ivoirien",
+   "occupations": "acteur ou actrice, dramaturge, metteur ou metteuse en scène",
+   "born": "1962-03-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Fargass_Assand%C3%A9",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q30727885",
+   "name": "Amah Marie Tehoua",
+   "description": "femme politique ivoirienne",
+   "occupations": "ministre, personnalité politique",
+   "born": "1950-03-12",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Amah_Marie_Tehoua",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q16267538",
+   "name": "Niamien N'Goran",
+   "description": "homme politique ivoirien",
+   "occupations": "ministre, personnalité politique",
+   "born": "1949-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Niamien_N%27Goran",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q64868970",
+   "name": "Théophile Ahoua N'Doli",
+   "description": "homme politique ivoirien",
+   "occupations": "économiste, fonctionnaire",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Th%C3%A9ophile_Ahoua_N%27Doli",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q15617111",
+   "name": "Aspro Bernard",
+   "description": "musicien ivoirien",
+   "occupations": "musicien ou musicienne",
+   "born": "1929-01-01",
+   "died": "2007-07-31",
+   "fr": "https://fr.wikipedia.org/wiki/Aspro_Bernard",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q125192029",
+   "name": "Christelle Kouame",
+   "description": "journaliste ivoirienne",
+   "occupations": "journaliste",
+   "born": "1995-10-20",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Bongouanou",
+  "url": "https://en.wikipedia.org/wiki/Bongouanou",
+  "text": "Bongouanou is the town in east-central Ivory Coast. It is a sub-prefecture of and the seat of Bongouanou Department. It is also the seat of Moronou Region in Lacs District and a commune.\nIn 2021, the population of the sub-prefecture of Bongouanou was 74,281.\n\n\n== Villages ==\nThe 13 villages of the sub-prefecture of Bongouanou and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Bongouanou (département)",
+  "url": "https://fr.wikipedia.org/wiki/Bongouanou_(d%C3%A9partement)",
+  "text": "Le département de Bongouanou est un département de Côte d'Ivoire situé dans la région du Moronou et rattaché au district des Lacs. Il a été dénombré 193 158 habitants dans ce département après le recensement général de la population de l'habitat en 2021. Ce recensement a été conduit par l'Institut national de la statistique.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

@@ -1,0 +1,490 @@
+{
+ "id": 24,
+ "name": "Abengourou",
+ "department": "Abengourou",
+ "region": "Indénié-Djuablin",
+ "wikidata": "Q1044225",
+ "facts": {
+  "elevation_m": 197.0,
+  "commonsCategory": "Abengourou",
+  "twinTowns": [
+   "Ezhou"
+  ]
+ },
+ "people": [
+  {
+   "qid": "Q18808532",
+   "name": "Roger Assalé",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1993-11-13",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Roger_Assal%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Roger_Assal%C3%A9",
+   "sitelinks": 19
+  },
+  {
+   "qid": "Q19975555",
+   "name": "Anne-Marie Adiaffi",
+   "description": "écrivaine ivoirienne",
+   "occupations": "écrivain ou écrivaine",
+   "born": "1951-03-21",
+   "died": "1994-01-01",
+   "fr": "https://fr.wikipedia.org/wiki/Anne-Marie_Adiaffi",
+   "en": "https://en.wikipedia.org/wiki/Anne-Marie_Adiaffi",
+   "sitelinks": 13
+  },
+  {
+   "qid": "Q585971",
+   "name": "Sidiki Bakaba",
+   "description": "réalisateur ivoirien",
+   "occupations": "scénariste, acteur ou actrice, réalisateur ou réalisatrice de cinéma, réalisateur ou réalisatrice",
+   "born": "1949-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Sidiki_Bakaba",
+   "en": "https://en.wikipedia.org/wiki/Sidiki_Bakaba",
+   "sitelinks": 11
+  },
+  {
+   "qid": "Q104990433",
+   "name": "Chaka Traorè",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2004-12-23",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Chaka_Traor%C3%A8",
+   "en": "https://en.wikipedia.org/wiki/Chaka_Traor%C3%A8",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q3198262",
+   "name": "Koffi Kwahulé",
+   "description": "écrivain et comédien ivoirien",
+   "occupations": "acteur ou actrice, écrivain ou écrivaine, réalisateur ou réalisatrice",
+   "born": "1956-05-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Koffi_Kwahul%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Koffi_Kwahul%C3%A9",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q23540883",
+   "name": "Aboudia",
+   "description": "artiste peintre ivoirien",
+   "occupations": "artiste, artiste peintre",
+   "born": "1983-10-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Aboudia",
+   "en": "https://en.wikipedia.org/wiki/Aboudia",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q93728890",
+   "name": "Kacou Houadja Léon Adom",
+   "description": "diplomate et homme politique ivoirien",
+   "occupations": "diplomate",
+   "born": "1950-04-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kacou_Adom",
+   "en": "",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q107542446",
+   "name": "Kouame Koffi Athanase",
+   "description": "notaire et homme politique ivoirien",
+   "occupations": "personnalité politique, notaire",
+   "born": "1974-12-28",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kouame_Koffi_Athanase",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3191682",
+   "name": "Kabran Appiah",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1959-10-03",
+   "died": "2021-09-27",
+   "fr": "https://fr.wikipedia.org/wiki/Kabran_Appiah",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3588311",
+   "name": "Émile Atta Brou",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1937-06-15",
+   "died": "2013-03-14",
+   "fr": "https://fr.wikipedia.org/wiki/%C3%89mile_Atta_Brou",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q113528137",
+   "name": "Jean-Luc Assi",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1964-02-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Luc_Assi",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131374695",
+   "name": "Queenzy",
+   "description": "artiste chanteuse burkinabé",
+   "occupations": "chanteur ou chanteuse, rappeur ou rappeuse",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Queenzy",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q66370760",
+   "name": "Amandine Kouakou",
+   "description": "joueuse ivoirienne de basket-ball",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1993-08-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Amandine_Kouakou",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q126633288",
+   "name": "Adou Richard Christophe",
+   "description": "magistrat Ivoirien",
+   "occupations": "magistrat ou magistrate",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Richard_Adou",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q20480147",
+   "name": "Antoine Kouassi Kouablan",
+   "description": "",
+   "occupations": "",
+   "born": "1967-12-28",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q135684788",
+   "name": "Q135684788",
+   "description": "Ivorian geographer, theologian and physician",
+   "occupations": "médecin, géographe, théologien ou théologienne",
+   "born": "1957-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141542061",
+   "name": "François Sapim Adou",
+   "description": "entrepreneur ivoirien dans la restauration",
+   "occupations": "entrepreneur ou entrepreneuse",
+   "born": "1947-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q135231044",
+   "name": "Augustin Kassi",
+   "description": "peintre ivoirien",
+   "occupations": "artiste peintre",
+   "born": "1966-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137106336",
+   "name": "Douarou Andrée Joselyne",
+   "description": "femme politique ivoirienne",
+   "occupations": "",
+   "born": "1974-10-28",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q2942527",
+   "name": "cathédrale Sainte-Thérèse-de-l'Enfant-Jésus d'Abengourou",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "cathédrale catholique",
+   "image": "Cathédrale sainte Thérèse d'Abengourou.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Sainte-Th%C3%A9r%C3%A8se-de-l%27Enfant-J%C3%A9sus_d%27Abengourou",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q16911958",
+   "name": "Musée Charles et Marguerithe Bieth",
+   "description": "musée en Côte d'Ivoire",
+   "type": "musée",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mus%C3%A9e_Charles_et_Marguerithe_Bieth",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q139718202",
+   "name": "Adonikro",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Adonikro",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q139718391",
+   "name": "Assakro",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Assakro",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q139718406",
+   "name": "Bebou",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bebou",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q139718421",
+   "name": "Blékoum",
+   "description": "village de Côte d'Ivoire",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q139718437",
+   "name": "Dramanekro",
+   "description": "localité de Côte d'Ivoire",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q139718448",
+   "name": "Elinso",
+   "description": "localité de Côte d'Ivoire",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q139718455",
+   "name": "M'basso",
+   "description": "localité de Côte d'Ivoire",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Abengourou",
+  "url": "https://en.wikipedia.org/wiki/Abengourou",
+  "text": "Abengourou is a city in eastern Ivory Coast. It is the seat of both Comoé District and Indénié-Djuablin Region. It is also a commune and the seat of and a sub-prefecture of Abengourou Department.\nAbengourou is primarily populated by the Anyi ethnic group, a branch of the Akan people who migrated to the region from Ghana. In the 2021 census, the population of the sub-prefecture of Abengourou was 164,424. The city is served by Abengourou Airport. There is also the interior's largest hospital. There is an agricultural vocational training institute, along with a research station that specializes in the local crops of cocoa and coffee. These crops are then transported the 151 kilometres (94 mi) to Abidjan for export.\nWithin the city is the residence of the Anyi paramount chief, who is also the King of Indénié, a kingdom founded in the 18th century. His home was built in 1882 and is decorated with artifacts.\nThe name \"Abengourou\" stems from the Akan language expression \"n'pé kro\", which means \"I don't like long discussions\".\nThe city is home to the Roman Catholic Diocese of Abengourou, with its cathedral at the Cathédrale Sainte Thérèse de l'enfant Jésus.\n\n\n== Notable people ==\nRoger Assalé (born 13 November 1993), international footballer\nIn 2014, the population of the sub-prefecture of Abengourou was 135,635.\n\n\n== Villages ==\nThe seventeen villages of the sub-prefecture of Abengourou and their population in 2014 are:\n\n\n== References ==\n\n\n== External links =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Côte d'Ivoire. 27, Indigènes (Zaranou) - (mission) Binger ; (photogr.) Monnier ; (photogr. reprod. par) Molteni (pour la conférence donnée par) Monnier - btv1b53231372z.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/C%C3%B4te_d%27Ivoire._27%2C_Indig%C3%A8nes_%28Zaranou%29_-_%28mission%29_Binger_%3B_%28photogr.%29_Monnier_%3B_%28photogr._reprod._par%29_Molteni_%28pour_la_conf%C3%A9rence_donn%C3%A9e_par%29_Monnier_-_btv1b53231372z.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%B4te_d%27Ivoire._27,_Indig%C3%A8nes_(Zaranou)_-_(mission)_Binger_;_(photogr.)_Monnier_;_(photogr._reprod._par)_Molteni_(pour_la_conf%C3%A9rence_donn%C3%A9e_par)_Monnier_-_btv1b53231372z.jpg",
+   "width": 6993,
+   "height": 5561,
+   "artist": "Binger, Louis-Gustave (1856-1936). Chef de la mission Monnier, Marcel (1853-1918). Photographe de l'oeuvre reproduite. Auteur de la conférence Molteni. Photogra",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Hommes -- Côte d'Ivoire Cotonnades -- Côte d'Ivoire Abengourou -- Environs Côte d'Ivoire Portraits collectifs Appartient à l’ensemble documentaire : PhoVerre3 Couverture : Côte d'Ivoire Langue : français",
+   "date": "1892date QS:P571,+18",
+   "categories": [
+    "Mission Binger en Côte d'Ivoire",
+    "Zaranou"
+   ]
+  },
+  {
+   "file": "File:Côte d'Ivoire. 21, Ammoaconcrou (Indénié) - (mission) Binger ; (photogr.) Monnier ; (photogr. reprod. par) Molteni (pour la conférence donnée par) Monnier - btv1b532314084.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/C%C3%B4te_d%27Ivoire._21%2C_Ammoaconcrou_%28Ind%C3%A9ni%C3%A9%29_-_%28mission%29_Binger_%3B_%28photogr.%29_Monnier_%3B_%28photogr._reprod._par%29_Molteni_%28pour_la_conf%C3%A9rence_donn%C3%A9e_par%29_Monnier_-_btv1b532314084.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%B4te_d%27Ivoire._21,_Ammoaconcrou_(Ind%C3%A9ni%C3%A9)_-_(mission)_Binger_;_(photogr.)_Monnier_;_(photogr._reprod._par)_Molteni_(pour_la_conf%C3%A9rence_donn%C3%A9e_par)_Monnier_-_btv1b532314084.jpg",
+   "width": 6991,
+   "height": 5558,
+   "artist": "Binger, Louis-Gustave (1856-1936). Chef de la mission Monnier, Marcel (1853-1918). Photographe de l'oeuvre reproduite. Auteur de la conférence Molteni. Photogra",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Constructions -- Côte d'Ivoire Hommes -- Côte d'Ivoire Drapeaux -- Côte d'Ivoire Abengourou -- Environs Indénié (pays) Côte d'Ivoire Portraits Appartient à l’ensemble documentaire : PhoVerre3 Couverture : Côte d'Ivoire Langue : français",
+   "date": "1892date QS:P571,+18",
+   "categories": [
+    "Indénié-Djuablin",
+    "Mission Binger en Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Côte d'Ivoire. 35, Maison du chef d'Abengourou (Indénié) - (mission) Binger ; (photogr.) Monnier ; (photogr. reprod. par) Molteni (pour la conférence donnée par) Monnier - btv1b53231409k.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/C%C3%B4te_d%27Ivoire._35%2C_Maison_du_chef_d%27Abengourou_%28Ind%C3%A9ni%C3%A9%29_-_%28mission%29_Binger_%3B_%28photogr.%29_Monnier_%3B_%28photogr._reprod._par%29_Molteni_%28pour_la_conf%C3%A9rence_donn%C3%A9e_par%29_Monnier_-_btv1b53231409k.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%B4te_d%27Ivoire._35,_Maison_du_chef_d%27Abengourou_(Ind%C3%A9ni%C3%A9)_-_(mission)_Binger_;_(photogr.)_Monnier_;_(photogr._reprod._par)_Molteni_(pour_la_conf%C3%A9rence_donn%C3%A9e_par)_Monnier_-_btv1b53231409k.jpg",
+   "width": 6844,
+   "height": 6803,
+   "artist": "Binger, Louis-Gustave (1856-1936). Chef de la mission Monnier, Marcel (1853-1918). Photographe de l'oeuvre reproduite. Auteur de la conférence Molteni. Photogra",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Chaises -- Côte d'Ivoire Habitations -- Côte d'Ivoire Architecture islamique -- Côte d'Ivoire Enfants -- Côte d'Ivoire Abengourou Indénié (pays) Côte d'Ivoire Portraits collectifs Appartient à l’ensemble documentaire : PhoVerre3 Couverture : Côte d'Ivoire Langue : français",
+   "date": "1892date QS:P571,+18",
+   "categories": [
+    "Abengourou",
+    "Mission Binger en Côte d'Ivoire",
+    "Tribal kings in Africa"
+   ]
+  },
+  {
+   "file": "File:Côte d'Ivoire. 24, Rivière Mézan - (mission) Binger ; (photogr.) Monnier ; (photogr. reprod. par) Molteni (pour la conférence donnée par) Monnier - btv1b53231404b.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/C%C3%B4te_d%27Ivoire._24%2C_Rivi%C3%A8re_M%C3%A9zan_-_%28mission%29_Binger_%3B_%28photogr.%29_Monnier_%3B_%28photogr._reprod._par%29_Molteni_%28pour_la_conf%C3%A9rence_donn%C3%A9e_par%29_Monnier_-_btv1b53231404b.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%B4te_d%27Ivoire._24,_Rivi%C3%A8re_M%C3%A9zan_-_(mission)_Binger_;_(photogr.)_Monnier_;_(photogr._reprod._par)_Molteni_(pour_la_conf%C3%A9rence_donn%C3%A9e_par)_Monnier_-_btv1b53231404b.jpg",
+   "width": 6690,
+   "height": 6622,
+   "artist": "Binger, Louis-Gustave (1856-1936). Chef de la mission Monnier, Marcel (1853-1918). Photographe de l'oeuvre reproduite. Auteur de la conférence Molteni. Photogra",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Cours d'eau -- Côte d'Ivoire Forêts pluviales -- Côte d'Ivoire Abengourou -- Environs Côte d'Ivoire Paysages Appartient à l’ensemble documentaire : PhoVerre3 Couverture : Côte d'Ivoire Langue : français",
+   "date": "1892date QS:P571,+18",
+   "categories": [
+    "Mission Binger en Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Gare routière à Abengourou.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Gare_routi%C3%A8re_%C3%A0_Abengourou.jpg/1280px-Gare_routi%C3%A8re_%C3%A0_Abengourou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gare_routi%C3%A8re_%C3%A0_Abengourou.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Adou.atta",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Gare routière de Niablé, Ebilassokro, Djamalakro, Béttié, Borobo dans le grand Est (Indénié-Djuablin) de la Côte d'Ivoire",
+   "date": "2016-02-06 11:20:21",
+   "categories": [
+    "Abengourou"
+   ]
+  },
+  {
+   "file": "File:RCI-Abengourou-Cour Royale de l'Indénié 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/RCI-Abengourou-Cour_Royale_de_l%27Ind%C3%A9ni%C3%A9_3.jpg/1280px-RCI-Abengourou-Cour_Royale_de_l%27Ind%C3%A9ni%C3%A9_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RCI-Abengourou-Cour_Royale_de_l%27Ind%C3%A9ni%C3%A9_3.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "WILLAV-FR",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image with the theme \"Home + Habitat in Africa\" from:",
+   "date": "2010-02-28 11:37:35",
+   "categories": [
+    "Abengourou"
+   ]
+  },
+  {
+   "file": "File:Euphaedra cyparissa female genitalia - ZooKeys-298-001-g010.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Euphaedra_cyparissa_female_genitalia_-_ZooKeys-298-001-g010.jpg/1280px-Euphaedra_cyparissa_female_genitalia_-_ZooKeys-298-001-g010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Euphaedra_cyparissa_female_genitalia_-_ZooKeys-298-001-g010.jpg",
+   "width": 1471,
+   "height": 2095,
+   "artist": "Pyrcz T, Warren-Gash H, Lorenc-Brudecka J, Dieuwko Knoop, Oremans P, Sáfián S",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Female genitalia (in lateral view): A Euphaedra cyparissa aurantina Mpasso, Ghana E cyparissa aurantina Abengourou, Ivory Coast; 1 ♂: S. Nigeria, Ewohimi, 29.XI.55, J. Boorman; 1 ♂: no label; 2 ♂: Cameroon, Ebogo, Mbalmayo, X.2001; 1 ♂: Cameroon C Euphaedra cyparissa nimbina Mont Nimba, Guinea D Euphaedra cyparissa tai Tai, Ivory Coast E Euphaedra cyparissa aurata Obudu, Nigeria F Euphaedra cyparissa nominalina Mongorimba, R.C.A.",
+   "date": "2013-05-13 10:28:10",
+   "categories": [
+    "Ebogo",
+    "Euphaedra anatomy",
+    "Euphaedra cyparissa",
+    "Lepidoptera of Guinea",
+    "Lepidoptera of Ivory Coast",
+    "Media from ZooKeys",
+    "Montages of Lepidoptera",
+    "Nymphalidae genitalia",
+    "Nymphalidae of Ghana",
+    "Nymphalidae of Nigeria",
+    "Nymphalidae of the Central African Republic"
+   ]
+  },
+  {
+   "file": "File:Euphaedra cyparissa male genitalia - ZooKeys-298-001-g009.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Euphaedra_cyparissa_male_genitalia_-_ZooKeys-298-001-g009.jpg/1280px-Euphaedra_cyparissa_male_genitalia_-_ZooKeys-298-001-g009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Euphaedra_cyparissa_male_genitalia_-_ZooKeys-298-001-g009.jpg",
+   "width": 1359,
+   "height": 2147,
+   "artist": "Pyrcz T, Warren-Gash H, Lorenc-Brudecka J, Dieuwko Knoop, Oremans P, Sáfián S",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Male genitalia (in lateral view, aedeagus extracted): A Euphaedra cyparissa cyparissa Guma, Sierra Leone B Euphaedra cyparissa tai Tai, Ivory Coast C Euphaedra cyparissa nimbina Mont Nimba, Guinea D Euphaedra cyparissa aurantina Abengourou, Ivory Coast E Euphaedra cyparissa aurata Ebogo, Cameroon F Euphaedra cyparissa nominalina Bangui, Central African Republic.",
+   "date": "2013-05-13 10:28:10",
+   "categories": [
+    "Ebogo",
+    "Euphaedra anatomy",
+    "Euphaedra cyparissa",
+    "Lepidoptera of Guinea",
+    "Lepidoptera of Ivory Coast",
+    "Lepidoptera of Sierra Leone",
+    "Media from ZooKeys",
+    "Montages of Lepidoptera",
+    "Nymphalidae genitalia",
+    "Nymphalidae of Cameroon",
+    "Nymphalidae of the Central African Republic"
+   ]
+  },
+  {
+   "file": "File:MonSeigneur Boniface ZIRI.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a5/MonSeigneur_Boniface_ZIRI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:MonSeigneur_Boniface_ZIRI.jpg",
+   "width": 1080,
+   "height": 486,
+   "artist": "Emmanuel Dabo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "MonSeigneur Boniface ZIRI, bishop of Abengourou diocese in Côte d'Ivoire",
+   "date": "2023-12-16",
+   "categories": [
+    "Gbaya Boniface Ziri"
+   ]
+  },
+  {
+   "file": "File:Cathédrale sainte Thérèse d'Abengourou.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Cath%C3%A9drale_sainte_Th%C3%A9r%C3%A8se_d%27Abengourou.jpg/1280px-Cath%C3%A9drale_sainte_Th%C3%A9r%C3%A8se_d%27Abengourou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_sainte_Th%C3%A9r%C3%A8se_d%27Abengourou.jpg",
+   "width": 1920,
+   "height": 2560,
+   "artist": "Ariele225",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Église catholique",
+   "date": "2025-04-12",
+   "categories": [
+    "Cathédrale Sainte-Thérèse-de-l'Enfant-Jésus d'Abengourou"
+   ]
+  }
+ ]
+}

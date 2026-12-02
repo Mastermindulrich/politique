@@ -1,0 +1,157 @@
+{
+ "id": 99,
+ "name": "Botro",
+ "department": "Botro",
+ "region": "Gbêkê",
+ "wikidata": "Q2911824",
+ "facts": {
+  "elevation_m": 261.0,
+  "commonsCategory": "Botro"
+ },
+ "people": [
+  {
+   "qid": "Q2841068",
+   "name": "Amandine Allou Affoué",
+   "description": "athlète ivoirien",
+   "occupations": "athlète",
+   "born": "1980-08-29",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Amandine_Allou_Affou%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Amandine_Allou_Affoue",
+   "sitelinks": 10
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Botro",
+  "url": "https://en.wikipedia.org/wiki/Botro",
+  "text": "Botro (also known as Kouadio Kro) is a town in central Ivory Coast. It is a sub-prefecture of and the seat of Botro Department in Gbêkê Region, Vallée du Bandama District. Botro is also a commune.\nIn 2014, the population of the sub-prefecture of Botro was 20,337. \n\n\n== Villages ==\nThe 53 villages of the sub-prefecture of Botro and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Botro (département)",
+  "url": "https://fr.wikipedia.org/wiki/Botro_(d%C3%A9partement)",
+  "text": "Le département de Botro est un département de Côte d'Ivoire. \n\n\n== Histoire ==\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Confluenza del Botro della Torella nel Torrente Tora (25-04-2021).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Confluenza_del_Botro_della_Torella_nel_Torrente_Tora_%2825-04-2021%29.jpg/1280px-Confluenza_del_Botro_della_Torella_nel_Torrente_Tora_%2825-04-2021%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Confluenza_del_Botro_della_Torella_nel_Torrente_Tora_(25-04-2021).jpg",
+   "width": 5120,
+   "height": 3840,
+   "artist": "Franitto",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Il punto di confluenza del Botro della Torella nel Torrente Tora.",
+   "date": "2021-04-25 17:01:46",
+   "categories": [
+    "Botro della Torella",
+    "Tora River"
+   ]
+  },
+  {
+   "file": "File:Botro Barroccina in prossimità della località Casa Nuova (08-12-2020).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Botro_Barroccina_in_prossimit%C3%A0_della_localit%C3%A0_Casa_Nuova_%2808-12-2020%29.jpg/1280px-Botro_Barroccina_in_prossimit%C3%A0_della_localit%C3%A0_Casa_Nuova_%2808-12-2020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Botro_Barroccina_in_prossimit%C3%A0_della_localit%C3%A0_Casa_Nuova_(08-12-2020).jpg",
+   "width": 3968,
+   "height": 2976,
+   "artist": "Mini92",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Il Botro Barroccina in prossimità della località Casa Nuova, nel comune di Orciano Pisano, in un momento di elevata portata.",
+   "date": "2020-12-08 16:36:42",
+   "categories": [
+    "Botro Barroccina"
+   ]
+  },
+  {
+   "file": "File:Botro della Torella in prossimità della sua confluenza nel Torrente Tora (25-04-2021).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Botro_della_Torella_in_prossimit%C3%A0_della_sua_confluenza_nel_Torrente_Tora_%2825-04-2021%29.jpg/1280px-Botro_della_Torella_in_prossimit%C3%A0_della_sua_confluenza_nel_Torrente_Tora_%2825-04-2021%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Botro_della_Torella_in_prossimit%C3%A0_della_sua_confluenza_nel_Torrente_Tora_(25-04-2021).jpg",
+   "width": 3840,
+   "height": 5120,
+   "artist": "Franitto",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Il tratto finale del Botro della Torella poco prima della sua confluenza nel Torrente Tora.",
+   "date": "2021-04-25 17:00:05",
+   "categories": [
+    "Botro della Torella",
+    "Santa Luce"
+   ]
+  },
+  {
+   "file": "File:Botro ai Marmi.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Botro_ai_Marmi.jpg/1280px-Botro_ai_Marmi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Botro_ai_Marmi.jpg",
+   "width": 3872,
+   "height": 2592,
+   "artist": "Hermann Hammer (User:Haneburger)",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Botro ai Marmi between Campiglia Marittima and San Vincenzo. In this place archeologists have found 1971 a prehistorical stratified deposit which refers to the Middle Paleolithic period (50.000 years old)",
+   "date": "2012-07-13",
+   "categories": [
+    "Campiglia Marittima",
+    "Middle Paleolithic sites in Italy"
+   ]
+  },
+  {
+   "file": "File:Vera Papler (Petrovčeva) z botro Ivanko Resman (Bodlajevo) pri birmi 1941.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Vera_Papler_%28Petrov%C4%8Deva%29_z_botro_Ivanko_Resman_%28Bodlajevo%29_pri_birmi_1941.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Vera_Papler_(Petrov%C4%8Deva)_z_botro_Ivanko_Resman_(Bodlajevo)_pri_birmi_1941.jpg",
+   "width": 919,
+   "height": 1499,
+   "artist": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Vera Papler (Petrovčeva) z botro Ivanko Resman (Bodlajevo) pri birmi 1941",
+   "date": "1941",
+   "categories": [
+    "Children in World War II",
+    "Confirmation in Slovenia",
+    "People of Slovenia in 1941",
+    "People of Spodnja Dobrava, Radovljica",
+    "Woman and girl in Slovenia"
+   ]
+  },
+  {
+   "file": "File:Francka Lotrič z botro teto Brigito 1940.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Francka_Lotri%C4%8D_z_botro_teto_Brigito_1940.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Francka_Lotri%C4%8D_z_botro_teto_Brigito_1940.jpg",
+   "width": 886,
+   "height": 1374,
+   "artist": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "1940 Francka Lotrič z botro teto Brigito pred cerkvijo, eno leto pred nesrečo, ko jo je brat Vinko pomotoma ustrelil z vojaško puško",
+   "date": "1940",
+   "categories": [
+    "Children in World War II",
+    "Confirmation in Slovenia",
+    "People of Slovenia in 1940",
+    "People of Zgornja Dobrava, Radovljica",
+    "Woman and girl in Slovenia"
+   ]
+  },
+  {
+   "file": "Openverse:db0d4c98-f0ba-4b62-bf50-0604b45ea757",
+   "thumb": "https://live.staticflickr.com/3455/3285328705_b12055669d_b.jpg",
+   "page": "https://www.flickr.com/photos/24886284@N00/3285328705",
+   "width": 1024,
+   "height": 768,
+   "artist": "cowbite",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description": "Botro",
+   "categories": [
+    "blackberry",
+    "paris",
+    "robot",
+    "sticker",
+    "travel"
+   ],
+   "provider": "flickr"
+  }
+ ]
+}

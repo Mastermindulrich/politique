@@ -1,0 +1,895 @@
+{
+ "id": 1,
+ "name": "Abobo",
+ "department": "Abidjan",
+ "region": "District autonome d'Abidjan",
+ "wikidata": "Q322624",
+ "facts": {
+  "area_km2": 90.0,
+  "elevation_m": 105.0,
+  "commonsCategory": "Abobo"
+ },
+ "people": [
+  {
+   "qid": "Q26255280",
+   "name": "Zouleiha Abzetta Dabonné",
+   "description": "judokate ivoirienne",
+   "occupations": "judoka",
+   "born": "1992-12-15",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Zouleiha_Abzetta_Dabonn%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Zouleiha_Dabonne",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q104438709",
+   "name": "Oumar Sako",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-05-04",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Oumar_Sako",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q109681600",
+   "name": "Rachel Keke",
+   "description": "femme politique franco-ivoirienne",
+   "occupations": "porte-parole, personnalité politique, gouvernante, personnel de chambre, personnels des services directs aux particuliers, syndicaliste",
+   "born": "1974-05-30",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Rachel_Keke",
+   "en": "https://en.wikipedia.org/wiki/Rachel_Keke",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q64846107",
+   "name": "Tape Ira Eliezer",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1997-08-31",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ira_Tap%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Ira_Eliezer_Tap%C3%A9",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q59914505",
+   "name": "Drissa Camara",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-02-18",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Drissa_Camara",
+   "en": "https://en.wikipedia.org/wiki/Drissa_Camara",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q66707989",
+   "name": "Sekou Sidibe",
+   "description": "footballeur belge",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2001-05-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Sekou_Sidibe",
+   "en": "https://en.wikipedia.org/wiki/Sekou_Sidibe",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q105080382",
+   "name": "Ulrich Meleke",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-05-24",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Ulrich_Meleke",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q131414358",
+   "name": "Aristide Zossou",
+   "description": "Ivorian winger (born 2005)",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2005-06-14",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Aristide_Zossou",
+   "en": "https://en.wikipedia.org/wiki/Aristide_Zossou",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q9256509",
+   "name": "Evariste Sob Dibo",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1968-12-27",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Sob_Evariste_Dibo",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q5477626",
+   "name": "Guy Roland Nassa Niangbo",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1986-05-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Guy-Roland_Niangbo_Nassa",
+   "en": "https://en.wikipedia.org/wiki/Guy-Roland_Niangbo",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q24525365",
+   "name": "Jean-Charles Brossou",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-12-23",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Didier_Brossou",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q141128619",
+   "name": "Ami Diallo",
+   "description": "footballeuse ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2000-10-02",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ami_Diallo",
+   "en": "https://en.wikipedia.org/wiki/Ami_Diallo",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q109019804",
+   "name": "Danté El Hadj Moustapha",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1998-08-18",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Dant%C3%A9_El_Hadj_Moustapha",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q112055012",
+   "name": "Manssour Fofana",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-07-10",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Manssour_Fofana",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q121537345",
+   "name": "Mohamed Kouadio",
+   "description": "",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-12-25",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130356730",
+   "name": "Ibrahim Pekegnon Kone",
+   "description": "",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-01-21",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q136950628",
+   "name": "Lamah Bamba",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2005-07-12",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q139835289",
+   "name": "Dramane Kamagaté",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2005-05-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Dramane_Kamagat%C3%A9",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q51568186",
+   "name": "Victoria Climbié",
+   "description": "Yvoirienne torturée et assassinée",
+   "occupations": "",
+   "born": "1991-11-02",
+   "died": "2000-02-25",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Victoria_Climbi%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q137004646",
+   "name": "Jean François Kouassi",
+   "description": "jeune politicien ivoirien",
+   "occupations": "",
+   "born": "1993-12-05",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137070352",
+   "name": "Bamba Lassina",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1990-08-23",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141497491",
+   "name": "Guiako Obin",
+   "description": "initiateur de projet ivoirien",
+   "occupations": "",
+   "born": "1984-06-06",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3551460",
+   "name": "Université Nangui-Abrogoua",
+   "description": "université publique situé à abidjan en Côte d'Ivoire",
+   "type": "université publique",
+   "image": "AMPHI A UNIVERSITE NANGUI ABROGOUA.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Universit%C3%A9_Nangui-Abrogoua",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q130564880",
+   "name": "Abobo Baoulé",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abobo_Baoul%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564925",
+   "name": "Abobo-Té",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abobo-T%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564939",
+   "name": "Agbekoi",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Agbekoi_(Abobo)",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564979",
+   "name": "Akeikoi",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Akeikoi",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130566079",
+   "name": "Anonkoua-Kouté",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Anonkoua-Kout%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q123174525",
+   "name": "hôpital Général d'Abobo",
+   "description": "hôpital",
+   "type": "hôpital",
+   "image": "Centre hospitalier Régional (C.H.R) Félix Houphouët Boigny d'Abobo 01.jpg",
+   "fr": "",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Abobo",
+  "url": "https://en.wikipedia.org/wiki/Abobo",
+  "text": "Abobo is a northern suburb of Abidjan and one of the 10 urban communes of this city in Ivory Coast. Abobo is one of the most populated communes in the country with about 1.3 million inhabitants in an area of 6,925 ha (69.25 km2), a density of 193 inhabitants per hectare. Many of the residents are Muslim settlers from the north of the country.\n\n\n== History ==\nMany violent clashes took place here between security forces and civilians during the 2010–2011 Ivorian crisis and Second Ivorian Civil War.\n\n\n== Geography ==\n\nAbobo, part of Northern Abidjan, is the northernmost suburb of the city, and borders with the boroughs of Attécoubé, Adjamé, and Cocody. It borders also with the city of Anyama, located a few kilometers in the north.\n\n\n== Culture ==\nThe Université d'Abobo-Adjamé is located in the commune.\n\n\n== Politics ==\nIts mayor of Abobo, elected in municipal elections of March 2001 is Maria Luisa Sesso who succeeded Koné Gogé. Among their predecessors, between 1985 and 1990 was the writer Aké Loba.\n\n\n== Transport ==\nAbobo is home to a railway station located on the road linking Ivory Coast to Burkina Faso, and a bus station.\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Des vendeuses ambulante.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Des_vendeuses_ambulante.jpg/1280px-Des_vendeuses_ambulante.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_vendeuses_ambulante.jpg",
+   "width": 6016,
+   "height": 4016,
+   "artist": "SYLLA Cheick 225",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Vendeuse ambulante dans le marché d'Abobo à Abidjan (Côte d'Ivoire)",
+   "date": "2019-08-19 12:27:05",
+   "categories": [
+    "Abobo",
+    "Street vendors in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Le ferronnier d'abobo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Le_ferronnier_d%27abobo.jpg/1280px-Le_ferronnier_d%27abobo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_ferronnier_d%27abobo.jpg",
+   "width": 6016,
+   "height": 4016,
+   "artist": "SYLLA Cheick 225",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un jeune ferronnier dans la commune d'abobo dans son atelier en pleine réparation d'une charrette métallique.",
+   "date": "2019-08-19 13:13:13",
+   "categories": [
+    "Abobo",
+    "Men at work in Ivory Coast",
+    "People with wheelbarrows in Ivory Coast",
+    "Welders"
+   ]
+  },
+  {
+   "file": "File:Le braiseur de viande d'abobo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Le_braiseur_de_viande_d%27abobo.jpg/1280px-Le_braiseur_de_viande_d%27abobo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_braiseur_de_viande_d%27abobo.jpg",
+   "width": 6016,
+   "height": 4016,
+   "artist": "SYLLA Cheick 225",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un braiseur de viande qui prépare son matériel",
+   "date": "2019-10-12 10:37:03",
+   "categories": [
+    "Abobo",
+    "Men at work in Ivory Coast",
+    "Rotisserie in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Le transporteur de mini-bus.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Le_transporteur_de_mini-bus.jpg/1280px-Le_transporteur_de_mini-bus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_transporteur_de_mini-bus.jpg",
+   "width": 5368,
+   "height": 3127,
+   "artist": "SYLLA Cheick 225",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le transporteur de mini-bus qui fait appel à des clients dans la commune d'Abobo (Abidjan-Côte d'Ivoire)",
+   "date": "2020-02-08 09:01:15",
+   "categories": [
+    "Abobo",
+    "Bus drivers",
+    "Minibuses in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Le Rond Point d'Abobo Samake.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Le_Rond_Point_d%27Abobo_Samake.jpg/1280px-Le_Rond_Point_d%27Abobo_Samake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Rond_Point_d%27Abobo_Samake.jpg",
+   "width": 4928,
+   "height": 3264,
+   "artist": "Pierrekonan",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La circulation au Rond point d'Abobo Samaké à Abidjan",
+   "date": "2020-03-11 18:27:58",
+   "categories": [
+    "Transport in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Cité Sicogi Concorde Abobo Pk18.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Cit%C3%A9_Sicogi_Concorde_Abobo_Pk18.jpg/1280px-Cit%C3%A9_Sicogi_Concorde_Abobo_Pk18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cit%C3%A9_Sicogi_Concorde_Abobo_Pk18.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous voudrions mettre ce fichier sous licence libre.",
+   "date": "2022-12-13 18:11:49",
+   "categories": [
+    "Abidjan",
+    "Abobo",
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Erosion de sol à Abobo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Erosion_de_sol_%C3%A0_Abobo.jpg/1280px-Erosion_de_sol_%C3%A0_Abobo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Erosion_de_sol_%C3%A0_Abobo.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre cette image sous licence libre.",
+   "date": "2023-03-03 16:40:07",
+   "categories": [
+    "Abobo",
+    "Climate of Ivory Coast",
+    "Pollution in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Eau stagnante dans une école primaire publique.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Eau_stagnante_dans_une_%C3%A9cole_primaire_publique.jpg/1280px-Eau_stagnante_dans_une_%C3%A9cole_primaire_publique.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eau_stagnante_dans_une_%C3%A9cole_primaire_publique.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre cette image sous licence libre.",
+   "date": "2023-03-07 13:28:40",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Eau stagnante à Abobo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Eau_stagnante_%C3%A0_Abobo.jpg/1280px-Eau_stagnante_%C3%A0_Abobo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eau_stagnante_%C3%A0_Abobo.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre cette image sous licence libre.",
+   "date": "2023-03-03 16:13:51",
+   "categories": [
+    "Climate of Ivory Coast",
+    "Floods in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:EPP YATHEY NGUESSAN 1 ABOBO.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/EPP_YATHEY_NGUESSAN_1_ABOBO.jpg/1280px-EPP_YATHEY_NGUESSAN_1_ABOBO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:EPP_YATHEY_NGUESSAN_1_ABOBO.jpg",
+   "width": 4592,
+   "height": 2016,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre cette photo sous licence libre.",
+   "date": "2023-03-07 12:35:38",
+   "categories": [
+    "Abobo",
+    "Education in Abidjan",
+    "Primary schools in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Ecole primaire public Yathey N'Guessan Abobo Dépôt 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Ecole_primaire_public_Yathey_N%27Guessan_Abobo_D%C3%A9p%C3%B4t_02.jpg/1280px-Ecole_primaire_public_Yathey_N%27Guessan_Abobo_D%C3%A9p%C3%B4t_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ecole_primaire_public_Yathey_N%27Guessan_Abobo_D%C3%A9p%C3%B4t_02.jpg",
+   "width": 4592,
+   "height": 2016,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre",
+   "date": "2023-03-07 12:35:14",
+   "categories": [
+    "Abobo",
+    "Education in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:L'aspect de l'harmattan à abobo 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/L%27aspect_de_l%27harmattan_%C3%A0_abobo_1.jpg/1280px-L%27aspect_de_l%27harmattan_%C3%A0_abobo_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:L%27aspect_de_l%27harmattan_%C3%A0_abobo_1.jpg",
+   "width": 4592,
+   "height": 2016,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Image présentant l'aspect de l'harmattan à la Cité SICOGI CONCORDE PK18, un quartier de la commune d'Abobo (sis dans la ville d'Abidjan). Nous souhaitons mettre cette image sous Igbo: Onyonyo na-egosi mpụta nke harmattan na Cité SICOGI CONCORDE PK18, agbataobi na mpaghara Abobo (nke dị na obodo Abidjan). Ọ ga-amasị anyị ịhapụ foto a n'okpuru ikike efu.licence libre.",
+   "date": "2023-02-22 18:12:20",
+   "categories": []
+  },
+  {
+   "file": "File:Ciel nuageux à Abobo 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ciel_nuageux_%C3%A0_Abobo_2.jpg/1280px-Ciel_nuageux_%C3%A0_Abobo_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ciel_nuageux_%C3%A0_Abobo_2.jpg",
+   "width": 4592,
+   "height": 2016,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre cette image sous licence libre.",
+   "date": "2023-03-07 13:27:53",
+   "categories": [
+    "Climate of Ivory Coast",
+    "Clouds in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Ciel nuageux à Abobo 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Ciel_nuageux_%C3%A0_Abobo_1.jpg/1280px-Ciel_nuageux_%C3%A0_Abobo_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ciel_nuageux_%C3%A0_Abobo_1.jpg",
+   "width": 4592,
+   "height": 2016,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre cette image sous licence libre.",
+   "date": "2023-03-07 13:26:27",
+   "categories": [
+    "Climate of Ivory Coast",
+    "Clouds in Ivory Coast",
+    "Weather and climate of Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Abobo Commune Tunnel in Abidjan, Côte d'Ivoire 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Abobo_Commune_Tunnel_in_Abidjan%2C_C%C3%B4te_d%27Ivoire_01.jpg/1280px-Abobo_Commune_Tunnel_in_Abidjan%2C_C%C3%B4te_d%27Ivoire_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Abobo_Commune_Tunnel_in_Abidjan,_C%C3%B4te_d%27Ivoire_01.jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le tunnel dans la commune d'Abobo, à Abidjan (Côte d'Ivoire)",
+   "date": "2024-10-19 16:51:27",
+   "categories": [
+    "Abobo",
+    "Streets in Abidjan",
+    "Tunnels in Ivory Coast",
+    "Wikimedia Côte d'Ivoire in 2024"
+   ]
+  },
+  {
+   "file": "File:Abobo Commune Tunnel in Abidjan, Côte d'Ivoire 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Abobo_Commune_Tunnel_in_Abidjan%2C_C%C3%B4te_d%27Ivoire_02.jpg/1280px-Abobo_Commune_Tunnel_in_Abidjan%2C_C%C3%B4te_d%27Ivoire_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Abobo_Commune_Tunnel_in_Abidjan,_C%C3%B4te_d%27Ivoire_02.jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le tunnel dans la commune d'Abobo, à Abidjan (Côte d'Ivoire)",
+   "date": "2024-10-19 16:51:27",
+   "categories": [
+    "Abobo",
+    "Streets in Abidjan",
+    "Tunnels in Ivory Coast",
+    "Wikimedia Côte d'Ivoire in 2024"
+   ]
+  },
+  {
+   "file": "File:Espace au dessus du tunnel d'Abobo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Espace_au_dessus_du_tunnel_d%27Abobo.jpg/1280px-Espace_au_dessus_du_tunnel_d%27Abobo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Espace_au_dessus_du_tunnel_d%27Abobo.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photographie de l'espace situé au dessus du tunnel d'Abobo",
+   "date": "2025-04-22 10:41:47",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Tunnel du rond-point d'Abobo en Côte d'Ivoire 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_01.jpg/1280px-Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_01.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cette photographie prise dans le sens de l'axe Abobo-Anyama, présente le tunnel du rond-point de la commune d'Abobo, sis à Abobo Gare en face de la Mairie d'Abobo.",
+   "date": "2025-04-22 17:41:56",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Tunnel du rond-point d'Abobo en Côte d'Ivoire 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_02.jpg/1280px-Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_02.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cette photographie prise dans le sens de l'axe Abobo-Anyama, présente le tunnel du rond-point de la commune d'Abobo, sis à Abobo Gare en face de la Mairie d'Abobo.",
+   "date": "2025-04-22 17:41:53",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Tunnel du rond-point d'Abobo en Côte d'Ivoire 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_03.jpg/1280px-Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_03.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cette photographie prise dans le sens de l'axe Abobo-Anyama, présente le tunnel du rond-point de la commune d'Abobo, sis à Abobo Gare en face de la Mairie d'Abobo.",
+   "date": "2025-04-22 17:41:16",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Tunnel du rond-point d'Abobo en Côte d'Ivoire 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_04.jpg/1280px-Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_04.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cette photographie prise dans le sens de l'axe Abobo-Anyama, présente le tunnel du rond-point de la commune d'Abobo, sis à Abobo Gare en face de la Mairie d'Abobo.",
+   "date": "2025-04-22 17:41:15",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Tunnel du rond-point d'Abobo en Côte d'Ivoire 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_05.jpg/1280px-Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_05.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cette photographie prise dans le sens de l'axe Abobo-Anyama, présente le tunnel du rond-point de la commune d'Abobo, sis à Abobo Gare en face de la Mairie d'Abobo.",
+   "date": "2025-04-22 17:41:11",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Tunnel du rond-point d'Abobo en Côte d'Ivoire 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_06.jpg/1280px-Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_06.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cette photographie prise dans le sens de l'axe Abobo-Anyama, présente le tunnel du rond-point de la commune d'Abobo, sis à Abobo Gare en face de la Mairie d'Abobo.",
+   "date": "2025-04-22 17:41:10",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Tunnel du rond-point d'Abobo en Côte d'Ivoire 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_07.jpg/1280px-Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_07.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cette photographie prise dans le sens de l'axe Abobo-Anyama, présente le tunnel du rond-point de la commune d'Abobo, sis à Abobo Gare en face de la Mairie d'Abobo.",
+   "date": "2025-04-22 17:40:41",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Tunnel du rond-point d'Abobo en Côte d'Ivoire 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_08.jpg/1280px-Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_08.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cette photographie prise dans le sens de l'axe Abobo-Anyama, présente le tunnel du rond-point de la commune d'Abobo, sis à Abobo Gare en face de la Mairie d'Abobo.",
+   "date": "2025-04-22 17:40:39",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Tunnel du rond-point d'Abobo en Côte d'Ivoire 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_09.jpg/1280px-Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_09.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cette photographie prise dans le sens de l'axe Abobo-Anyama, présente le tunnel du rond-point de la commune d'Abobo, sis à Abobo Gare en face de la Mairie d'Abobo.",
+   "date": "2025-04-22 17:39:58",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Tunnel du rond-point d'Abobo en Côte d'Ivoire 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_10.jpg/1280px-Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tunnel_du_rond-point_d%27Abobo_en_C%C3%B4te_d%27Ivoire_10.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cette photographie prise dans le sens de l'axe Abobo-Anyama, présente le tunnel du rond-point de la commune d'Abobo, sis à Abobo Gare en face de la Mairie d'Abobo.",
+   "date": "2025-04-22 17:39:57",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Érosion de sol à Abobo PK19.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/%C3%89rosion_de_sol_%C3%A0_Abobo_PK19.jpg/1280px-%C3%89rosion_de_sol_%C3%A0_Abobo_PK19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89rosion_de_sol_%C3%A0_Abobo_PK19.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Érosion de sol à Abobo PK18, précisement derrière la Cité SICOGI Concorde lors de la saison de pluie Avril-Mai 2025",
+   "date": "2025-04-30 10:23:09",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Érosion de sol à Abobo PK20.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/%C3%89rosion_de_sol_%C3%A0_Abobo_PK20.jpg/1280px-%C3%89rosion_de_sol_%C3%A0_Abobo_PK20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89rosion_de_sol_%C3%A0_Abobo_PK20.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Érosion de sol à Abobo PK18, précisement derrière la Cité SICOGI Concorde lors de la saison de pluie Avril-Mai 2025",
+   "date": "2025-04-30 10:22:56",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Érosion de sol à Abobo PK18.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/%C3%89rosion_de_sol_%C3%A0_Abobo_PK18.jpg/1280px-%C3%89rosion_de_sol_%C3%A0_Abobo_PK18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89rosion_de_sol_%C3%A0_Abobo_PK18.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Érosion de sol à Abobo PK18, précisement derrière la Cité SICOGI Concorde lors de la saison de pluie Avril-Mai 2025",
+   "date": "2025-04-30 10:23:15",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Érosion de sol à Abobo PK21.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/%C3%89rosion_de_sol_%C3%A0_Abobo_PK21.jpg/1280px-%C3%89rosion_de_sol_%C3%A0_Abobo_PK21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89rosion_de_sol_%C3%A0_Abobo_PK21.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Érosion de sol à Abobo PK18, précisement derrière la Cité SICOGI Concorde lors de la saison de pluie Avril-Mai 2025",
+   "date": "2025-04-30 10:22:37",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Érosion de sol à Abobo PK22.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/%C3%89rosion_de_sol_%C3%A0_Abobo_PK22.jpg/1280px-%C3%89rosion_de_sol_%C3%A0_Abobo_PK22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89rosion_de_sol_%C3%A0_Abobo_PK22.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Érosion de sol à Abobo PK18, précisement derrière la Cité SICOGI Concorde lors de la saison de pluie Avril-Mai 2025",
+   "date": "2025-04-30 10:22:13",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Érosion de sol à Abobo PK23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/%C3%89rosion_de_sol_%C3%A0_Abobo_PK23.jpg/1280px-%C3%89rosion_de_sol_%C3%A0_Abobo_PK23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89rosion_de_sol_%C3%A0_Abobo_PK23.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Érosion de sol à Abobo PK18, précisement derrière la Cité SICOGI Concorde lors de la saison de pluie Avril-Mai 2025",
+   "date": "2025-04-30 10:21:32",
+   "categories": [
+    "Abobo"
+   ]
+  },
+  {
+   "file": "File:Hall musée Adama Toungara.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Hall_mus%C3%A9e_Adama_Toungara.jpg/1280px-Hall_mus%C3%A9e_Adama_Toungara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hall_mus%C3%A9e_Adama_Toungara.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Jiipii225",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Visiteurs dans le hall du MuCAT (Musée des Cultures Contemporaines Adama Toungara) lors de l'exposition Prête Moi Ton Rêve",
+   "date": "2020-10-16 10:04:13",
+   "categories": [
+    "Abobo",
+    "Museums in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Gare lagunaire d'Abobo-Doumé 00.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Gare_lagunaire_d%27Abobo-Doum%C3%A9_00.jpg/1280px-Gare_lagunaire_d%27Abobo-Doum%C3%A9_00.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gare_lagunaire_d%27Abobo-Doum%C3%A9_00.jpg",
+   "width": 4000,
+   "height": 1818,
+   "artist": "Aristidek5maya",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Image de la gare lagunaire SOTRA à Abobo-Doumé dans la commune d'Attécoubé (Abidjan)",
+   "date": "2023-10-14 13:34:45",
+   "categories": [
+    "2023 in Abidjan",
+    "Armorial district d'Abidjan"
+   ]
+  },
+  {
+   "file": "File:Gare lagunaire d'Abobo-Doumé 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Gare_lagunaire_d%27Abobo-Doum%C3%A9_01.jpg/1280px-Gare_lagunaire_d%27Abobo-Doum%C3%A9_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gare_lagunaire_d%27Abobo-Doum%C3%A9_01.jpg",
+   "width": 4000,
+   "height": 1818,
+   "artist": "Aristidek5maya",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Image de la gare lagunaire SOTRA à Abobo-Doumé dans la commune d'Attécoubé (Abidjan)",
+   "date": "2023-10-14 13:35:42",
+   "categories": [
+    "2023 in Abidjan",
+    "Armorial district d'Abidjan"
+   ]
+  }
+ ]
+}

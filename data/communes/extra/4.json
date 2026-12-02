@@ -1,0 +1,1007 @@
+{
+ "id": 4,
+ "name": "Cocody",
+ "department": "Abidjan",
+ "region": "District autonome d'Abidjan",
+ "wikidata": "Q1105423",
+ "facts": {
+  "elevation_m": 43.0,
+  "website": "https://mairiecocody.com/",
+  "commonsCategory": "Cocody"
+ },
+ "people": [
+  {
+   "qid": "Q1185866",
+   "name": "Bernard Allou",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1975-06-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bernard_Allou",
+   "en": "https://en.wikipedia.org/wiki/Bernard_Allou",
+   "sitelinks": 24
+  },
+  {
+   "qid": "Q5089627",
+   "name": "Cheick Doukouré",
+   "description": "footballeur français et ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1992-09-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Cheick_Doukour%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Cheick_Doukour%C3%A9",
+   "sitelinks": 20
+  },
+  {
+   "qid": "Q133816694",
+   "name": "Arsène Kouassi",
+   "description": "footballeur burkinabè",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2004-09-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ars%C3%A8ne_Kouassi",
+   "en": "https://en.wikipedia.org/wiki/Ars%C3%A8ne_Kouassi",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q24056959",
+   "name": "Mariatou Koné",
+   "description": "femme politique ivoirienne",
+   "occupations": "personnalité politique",
+   "born": "1965-09-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mariatou_Kon%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Mariatou_Kon%C3%A9",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q104553470",
+   "name": "Karl Konan",
+   "description": "handballeur franco-ivoirien",
+   "occupations": "handballeur ou handballeuse",
+   "born": "1995-06-03",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Karl_Konan",
+   "en": "https://en.wikipedia.org/wiki/Karl_Konan",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q2158691",
+   "name": "Robert Sankara",
+   "description": "joueur de football burkinabé",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1985-02-18",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Robert_Sankara",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q2380176",
+   "name": "Souleymane Diabate",
+   "description": "joueur de basket-ball ivoirien",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1987-07-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Souleymane_Diabate",
+   "en": "https://en.wikipedia.org/wiki/Solo_Diabate",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q45155917",
+   "name": "Moussa Guel",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-06-23",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Moussa_Guel",
+   "en": "https://en.wikipedia.org/wiki/Moussa_Guel",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q18628986",
+   "name": "Marie Yassi",
+   "description": "footballeuse ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1985-11-07",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Marie_Yassi",
+   "en": "https://en.wikipedia.org/wiki/Marie_Yassi",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q64759196",
+   "name": "Alan Bidi",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1995-10-19",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Alan_Bidi",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q131464985",
+   "name": "Himra",
+   "description": "rappeur ivoirien",
+   "occupations": "rappeur ou rappeuse",
+   "born": "1998-05-28",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Himra",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q2824508",
+   "name": "Adjéhi Abbady",
+   "description": "joueuse de basket-ball ivoirienne",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1987-06-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Adjhe%C3%AF_Abbady",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q141524185",
+   "name": "Lionel PCS",
+   "description": "influenceur ivoirien",
+   "occupations": "influenceur ou influenceuse numérique",
+   "born": "2003-05-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Lionel_PCS",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q117033754",
+   "name": "Giovanni Nanguy",
+   "description": "",
+   "occupations": "joueur de football américain",
+   "born": "1990-01-21",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q130476739",
+   "name": "Shado Chris",
+   "description": "beatmaker, artiste rapeur, auto-compositeur, producteur ivoirien",
+   "occupations": "chanteur ou chanteuse, producteur musical",
+   "born": "1987-10-02",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Shado_Chris",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q2905931",
+   "name": "Blanchard Dogbo",
+   "description": "footballeur français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1978-06-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Blanchard_Dogbo",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q15327809",
+   "name": "Moustapha Sakanoko",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-10-21",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q137047536",
+   "name": "Athacou Jean Rémy",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1970-12-06",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141497645",
+   "name": "Balma Ange Frederik",
+   "description": "Ingénieur informatique et réseaux et entrepreneur ivoirien",
+   "occupations": "entrepreneur ou entrepreneuse",
+   "born": "1976-06-06",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137005962",
+   "name": "Olivier Vamy Djé",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1971-11-22",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q1583390",
+   "name": "Université Félix-Houphouët-Boigny",
+   "description": "université ivoirienne, situé sur la commune de Cocody, dans la partie continentale d'Abidjan",
+   "type": "établissement d'enseignement supérieur",
+   "image": "Université Félix-Houphouët-Boigny en 2026 02.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Universit%C3%A9_F%C3%A9lix-Houphou%C3%ABt-Boigny",
+   "sitelinks": 18
+  },
+  {
+   "qid": "Q139997418",
+   "name": "Canal de drainage de Cocody",
+   "description": "infrastructure de gestion des eaux pluviales en Côte d'Ivoire",
+   "type": "canal",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Canal_de_drainage_de_Cocody",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3268995",
+   "name": "Lycée classique d'Abidjan",
+   "description": "établissement secondaire public ivoirien",
+   "type": "école",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Lyc%C3%A9e_classique_d%27Abidjan",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q1631099",
+   "name": "Golf Hôtel",
+   "description": "hotel in Ivory Coast",
+   "type": "hôtel",
+   "image": "Hotel du golf.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Golf_H%C3%B4tel",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q86680240",
+   "name": "pont de Cocody",
+   "description": "pont à haubans en Côte d'Ivoire",
+   "type": "pont à haubans",
+   "image": "Pont de Cocody.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Pont_Alassane_Ouattara",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q2983859",
+   "name": "lycée international Jean-Mermoz",
+   "description": "établissement d'enseignement français à Abidjan (Mission laïque Côte d'Ivoire)",
+   "type": "établissement partenaire de l'AEFE",
+   "image": "Lycée International Jean Mermoz Abidjan.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Lyc%C3%A9e_international_Jean-Mermoz",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3145528",
+   "name": "hôtel Ivoire",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "hôtel",
+   "image": "Abidjan bay with Hotel Ivoire, Cote d'Ivoire.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/H%C3%B4tel_Ivoire",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3152457",
+   "name": "Institut national supérieur des arts et de l'action culturelle",
+   "description": "centre d'animation et de formation à l'action culturelle",
+   "type": "établissement d'enseignement supérieur",
+   "image": "Institut national supérieur des arts et de l'action culturelle.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Institut_national_sup%C3%A9rieur_des_arts_et_de_l%27action_culturelle",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3268593",
+   "name": "lycée Blaise-Pascal",
+   "description": "établissement français de Côte d'Ivoire",
+   "type": "établissement partenaire de l'AEFE",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Lyc%C3%A9e_Blaise-Pascal_(Abidjan)",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3196286",
+   "name": "Ki Yi M'Bock",
+   "description": "centre culturel",
+   "type": "centre culturel",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Fondation_Panafricaine_Ki-Yi",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3578236",
+   "name": "École nationale supérieure de statistique et d'économie appliquée",
+   "description": "Côte d'Ivoire",
+   "type": "institution universitaire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/%C3%89cole_nationale_sup%C3%A9rieure_de_statistique_et_d%27%C3%A9conomie_appliqu%C3%A9e_(C%C3%B4te_d%27Ivoire)",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q16888478",
+   "name": "musée municipal d'art contemporain de Cocody",
+   "description": "hospital in Abidjan, Ivory Coast",
+   "type": "musée",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mus%C3%A9e_municipal_d%27art_contemporain_de_Cocody",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q125479302",
+   "name": "Centre national d’Oncologie médicale et de Radiothérapie Alassane Ouattara",
+   "description": "institution médicale en Côte d'Ivoire",
+   "type": "institut de recherche médicale",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Centre_national_d%E2%80%99Oncologie_m%C3%A9dicale_et_de_Radioth%C3%A9rapie_Alassane_Ouattara",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q118139412",
+   "name": "Nimba Editions",
+   "description": "maison d'édition",
+   "type": "maison d'édition",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q123109176",
+   "name": "établissement de formation",
+   "description": "école de formation a l'action culturelle",
+   "type": "institution de formation",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q125499953",
+   "name": "centre missionnaire rehoboth",
+   "description": "église évangélique de cote d'ivoire",
+   "type": "Église évangélique",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q126371939",
+   "name": "Blaise Pascal Lycée Gymnasium",
+   "description": "",
+   "type": "gymnase",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q131167579",
+   "name": "Riviéra Palmeraie",
+   "description": "quartier d'Abidjan",
+   "type": "quartier",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141204264",
+   "name": "Lycée sainte Marie d’Abidjan",
+   "description": "Établissement d’enseignement secondaire pour fille situé à Abidjan en Côte d’Ivoire",
+   "type": "lycée",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141505328",
+   "name": "Les Éditions du CERAP",
+   "description": "Ivorian publishing house",
+   "type": "maison d'édition",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Cocody",
+  "url": "https://en.wikipedia.org/wiki/Cocody",
+  "text": "Cocody (, French: [kɔkɔdi] ) is one of the 10 urban communes of Abidjan, Ivory Coast. It is upmarket and has an abundance of mansions. Most Abidjan businesspeople, ambassadors, and other affluent people live in Cocody. The Université Félix Houphouët-Boigny is located in Cocody.\n\n\n== Education ==\nSchools:\n\nAbidjan Classical High School\nJean-Mermoz International School\nÉcole la Farandole Internationale Abidjan\nÉcole Nid de Cocody\n\n\n== In popular culture ==\nIn 1965 a film was released entitled Man from Cocody.\nAlpha Blondy wrote a song about Cocody, titled Cocody Rock.\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Gros plan du pont Hauban Abidjan depuis la Cour de la Cathédrale Saint Paul du Plateau.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Gros_plan_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg/1280px-Gros_plan_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gros_plan_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:20:22",
+   "categories": [
+    "2023 in Abidjan",
+    "Alassane Ouattara bridge"
+   ]
+  },
+  {
+   "file": "File:Vue de demi-ensemble du pont Hauban Abidjan depuis la Cour de la Cathédrale Saint Paul du Plateau.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Vue_de_demi-ensemble_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg/1280px-Vue_de_demi-ensemble_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vue_de_demi-ensemble_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:20:14",
+   "categories": [
+    "Alassane Ouattara bridge",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Vue d'ensemble du pont Hauban Abidjan depuis la Cour de la Cathédrale Saint Paul du Plateau.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Vue_d%27ensemble_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg/1280px-Vue_d%27ensemble_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vue_d%27ensemble_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:16:53",
+   "categories": [
+    "Alassane Ouattara bridge",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Vue de demi-ensemble dans les buisson du pont Hauban Abidjan depuis la Cour de la Cathédrale Saint Paul du Plateau.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Vue_de_demi-ensemble_dans_les_buisson_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg/1280px-Vue_de_demi-ensemble_dans_les_buisson_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vue_de_demi-ensemble_dans_les_buisson_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:20:35",
+   "categories": [
+    "Alassane Ouattara bridge",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Vue de demi-ensemble 2 dans les buisson du pont Hauban Abidjan depuis la Cour de la Cathédrale Saint Paul du Plateau.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Vue_de_demi-ensemble_2_dans_les_buisson_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg/1280px-Vue_de_demi-ensemble_2_dans_les_buisson_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vue_de_demi-ensemble_2_dans_les_buisson_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:21:29",
+   "categories": [
+    "Alassane Ouattara bridge",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Pont Hauban Abidjan depuis la Cour de la Cathédrale Saint Paul du Plateau.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg/1280px-Pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:22:46",
+   "categories": [
+    "2023 in Abidjan",
+    "Alassane Ouattara bridge"
+   ]
+  },
+  {
+   "file": "File:Vue d'ensemble avec Circulation du Pont Hauban Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Vue_d%27ensemble_avec_Circulation_du_Pont_Hauban_Abidjan.jpg/1280px-Vue_d%27ensemble_avec_Circulation_du_Pont_Hauban_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vue_d%27ensemble_avec_Circulation_du_Pont_Hauban_Abidjan.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:55:22",
+   "categories": [
+    "Alassane Ouattara bridge",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Pont Hauban 2 Abidjan depuis la Cour de la Cathédrale Saint Paul du Plateau.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Pont_Hauban_2_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg/1280px-Pont_Hauban_2_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_Hauban_2_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:23:19",
+   "categories": [
+    "2023 in Abidjan",
+    "Alassane Ouattara bridge"
+   ]
+  },
+  {
+   "file": "File:Photo du Président Alassane Ouattara dont porte le du Pont Hauban Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Photo_du_Pr%C3%A9sident_Alassane_Ouattara_dont_porte_le_du_Pont_Hauban_Abidjan.jpg/1280px-Photo_du_Pr%C3%A9sident_Alassane_Ouattara_dont_porte_le_du_Pont_Hauban_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Photo_du_Pr%C3%A9sident_Alassane_Ouattara_dont_porte_le_du_Pont_Hauban_Abidjan.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:57:08",
+   "categories": [
+    "Alassane Ouattara bridge",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Pont Hauban Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pont_Hauban_Abidjan.jpg/1280px-Pont_Hauban_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_Hauban_Abidjan.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:58:35",
+   "categories": [
+    "2023 in Abidjan",
+    "Alassane Ouattara bridge"
+   ]
+  },
+  {
+   "file": "File:Très gros plan avec Circulation du Pont Hauban Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Tr%C3%A8s_gros_plan_avec_Circulation_du_Pont_Hauban_Abidjan.jpg/1280px-Tr%C3%A8s_gros_plan_avec_Circulation_du_Pont_Hauban_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tr%C3%A8s_gros_plan_avec_Circulation_du_Pont_Hauban_Abidjan.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 16:01:06",
+   "categories": [
+    "2023 in Abidjan",
+    "Alassane Ouattara bridge"
+   ]
+  },
+  {
+   "file": "File:Pommes de terre étalées au marché.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Pommes_de_terre_%C3%A9tal%C3%A9es_au_march%C3%A9.jpg/1280px-Pommes_de_terre_%C3%A9tal%C3%A9es_au_march%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pommes_de_terre_%C3%A9tal%C3%A9es_au_march%C3%A9.jpg",
+   "width": 5476,
+   "height": 3651,
+   "artist": "BorisAhonon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image with the theme \"Farm to Plate\" from:",
+   "date": "2025-03-09 17:01:03",
+   "categories": [
+    "Cocody",
+    "Potatoes in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Apsonic AP125-A.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Apsonic_AP125-A.jpg/1280px-Apsonic_AP125-A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Apsonic_AP125-A.jpg",
+   "width": 4624,
+   "height": 3472,
+   "artist": "Anno16",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Apsonic AP125-A motorcycle in Cocody on 4 October 2025",
+   "date": "2025-10-04 11:15:30",
+   "categories": [
+    "Apsonic AP125",
+    "Cocody",
+    "Motorcycles in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Mairie de Cocody, Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Mairie_de_Cocody%2C_Abidjan.jpg/1280px-Mairie_de_Cocody%2C_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mairie_de_Cocody,_Abidjan.jpg",
+   "width": 4288,
+   "height": 2848,
+   "artist": "abdallahh",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "The city hall of Cocody commune in Abidjan, Côte d'Ivoire",
+   "date": "2017-10-02 09:06:35",
+   "categories": [
+    "Cocody"
+   ]
+  },
+  {
+   "file": "File:Cérémonie de lancement du projet de renforcement des capacités des acteurs éducatis au développement durable et aux ecogestes.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/C%C3%A9r%C3%A9monie_de_lancement_du_projet_de_renforcement_des_capacit%C3%A9s_des_acteurs_%C3%A9ducatis_au_d%C3%A9veloppement_durable_et_aux_ecogestes.jpg/1280px-C%C3%A9r%C3%A9monie_de_lancement_du_projet_de_renforcement_des_capacit%C3%A9s_des_acteurs_%C3%A9ducatis_au_d%C3%A9veloppement_durable_et_aux_ecogestes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%A9r%C3%A9monie_de_lancement_du_projet_de_renforcement_des_capacit%C3%A9s_des_acteurs_%C3%A9ducatis_au_d%C3%A9veloppement_durable_et_aux_ecogestes.jpg",
+   "width": 4080,
+   "height": 3072,
+   "artist": "OUATTARA 0709474421",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Remise de kits aux acteurs éducatis",
+   "date": "2024-06-20 10:17:59",
+   "categories": [
+    "Cocody"
+   ]
+  },
+  {
+   "file": "File:Cocody Bay collaboration between Ivory Coast and Morocco - Banner - 2023.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Cocody_Bay_collaboration_between_Ivory_Coast_and_Morocco_-_Banner_-_2023.jpg/1280px-Cocody_Bay_collaboration_between_Ivory_Coast_and_Morocco_-_Banner_-_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cocody_Bay_collaboration_between_Ivory_Coast_and_Morocco_-_Banner_-_2023.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Anass Sedrati",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cocody Bay collaboration between Ivory Coast and Morocco - Banner - 2023",
+   "date": "2023-09-24 14:53:05",
+   "categories": [
+    "Cocody"
+   ]
+  },
+  {
+   "file": "File:Vue de gros plan dans les buisson du pont Hauban Abidjan depuis la Cour de la Cathédrale Saint Paul du Plateau.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Vue_de_gros_plan_dans_les_buisson_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg/1280px-Vue_de_gros_plan_dans_les_buisson_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vue_de_gros_plan_dans_les_buisson_du_pont_Hauban_Abidjan_depuis_la_Cour_de_la_Cath%C3%A9drale_Saint_Paul_du_Plateau.jpg",
+   "width": 3840,
+   "height": 5760,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:22:11",
+   "categories": [
+    "Alassane Ouattara bridge",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Vue demi-ensemble avec Circulation du Pont Hauban Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Vue_demi-ensemble_avec_Circulation_du_Pont_Hauban_Abidjan.jpg/1280px-Vue_demi-ensemble_avec_Circulation_du_Pont_Hauban_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vue_demi-ensemble_avec_Circulation_du_Pont_Hauban_Abidjan.jpg",
+   "width": 3840,
+   "height": 5760,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:56:39",
+   "categories": [
+    "Alassane Ouattara bridge",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Gros plan avec Circulation du Pont Hauban Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Gros_plan_avec_Circulation_du_Pont_Hauban_Abidjan.jpg/1280px-Gros_plan_avec_Circulation_du_Pont_Hauban_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gros_plan_avec_Circulation_du_Pont_Hauban_Abidjan.jpg",
+   "width": 3840,
+   "height": 5760,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 16:00:55",
+   "categories": [
+    "2023 in Abidjan",
+    "Alassane Ouattara bridge"
+   ]
+  },
+  {
+   "file": "File:Pont 3 Hauban Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Pont_3_Hauban_Abidjan.jpg/1280px-Pont_3_Hauban_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_3_Hauban_Abidjan.jpg",
+   "width": 3840,
+   "height": 5760,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:59:49",
+   "categories": [
+    "2023 in Abidjan",
+    "Alassane Ouattara bridge"
+   ]
+  },
+  {
+   "file": "File:Gros plan du Pont Hauban Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Gros_plan_du_Pont_Hauban_Abidjan.jpg/1280px-Gros_plan_du_Pont_Hauban_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gros_plan_du_Pont_Hauban_Abidjan.jpg",
+   "width": 3840,
+   "height": 5760,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le pont Alassane Ouattara Dit pont ADO est un pont routier à haubans à Abidjan, en Côte d'Ivoire. C'est le cinquième pont de la ville Surnommé le « Pont de la Solidarité », cet ouvrage d’art moderne relie les quartiers de Cocody et du Plateau, apportant avec lui non seulement une solution aux problèmes de circulation, mais aussi un symbole de développement et de connectivité.",
+   "date": "2023-12-28 15:58:19",
+   "categories": [
+    "2023 in Abidjan",
+    "Alassane Ouattara bridge"
+   ]
+  },
+  {
+   "file": "File:Chucocody.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Chucocody.JPG/1280px-Chucocody.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chucocody.JPG",
+   "width": 3648,
+   "height": 2736,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Centre Hospitalier Universitaire de Cocody à Abidjan (Côte d'Ivoire)",
+   "date": "2008-05-06",
+   "categories": [
+    "CHU Cocody",
+    "Cocody"
+   ]
+  },
+  {
+   "file": "File:CSM Cocody.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/CSM_Cocody.JPG/1280px-CSM_Cocody.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CSM_Cocody.JPG",
+   "width": 3648,
+   "height": 2736,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Cours secondaire méthodiste de Cocody à Abidjan (Côte d'Ivoire)",
+   "date": "2008-05-06",
+   "categories": [
+    "Buildings in Abidjan",
+    "Cocody",
+    "Education in Abidjan",
+    "Higher education institutions in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:CSM Cocody2.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/CSM_Cocody2.JPG/1280px-CSM_Cocody2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:CSM_Cocody2.JPG",
+   "width": 3648,
+   "height": 2736,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Cours secondaire méthodiste de Cocody à Abidjan (Côte d'Ivoire)",
+   "date": "2008-05-06",
+   "categories": [
+    "Buildings in Abidjan",
+    "Cocody",
+    "Education in Abidjan",
+    "Higher education institutions in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:EgliseMethodiste Cocody.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/EgliseMethodiste_Cocody.JPG/1280px-EgliseMethodiste_Cocody.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:EgliseMethodiste_Cocody.JPG",
+   "width": 3648,
+   "height": 2736,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Eglise méthodiste unie de Côte d'Ivoire. Temple du jubilé de Cocody à Abidjan (Côte d'Ivoire)",
+   "date": "",
+   "categories": [
+    "Cocody",
+    "Methodist churches in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Mairiecocody2.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Mairiecocody2.JPG/1280px-Mairiecocody2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mairiecocody2.JPG",
+   "width": 3648,
+   "height": 2736,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Entrée de l'Hôtel communal de Cocody à Abidjan (Côte d'Ivoire)",
+   "date": "2008-05-06",
+   "categories": [
+    "Buildings in Abidjan",
+    "Cocody"
+   ]
+  },
+  {
+   "file": "File:Abidjan Cocody view 14226838979.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Abidjan_Cocody_view_14226838979.jpg/1280px-Abidjan_Cocody_view_14226838979.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Abidjan_Cocody_view_14226838979.jpg",
+   "width": 3648,
+   "height": 1541,
+   "artist": "Maxence",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "La pluie sur Cocody, Abidjan",
+   "date": "2014-06-13 13:49",
+   "categories": [
+    "Abidjan in the 2010s",
+    "Cocody",
+    "Electricity pylons in Ivory Coast",
+    "Laundry in Ivory Coast",
+    "Rain in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Mairiecocody.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Mairiecocody.JPG/1280px-Mairiecocody.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mairiecocody.JPG",
+   "width": 3544,
+   "height": 2440,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Hotel communal de Cocody à Abidjan (Côte d'Ivoire)",
+   "date": "2008-05-06",
+   "categories": [
+    "2008 in Abidjan",
+    "2008 photographs of Ivory Coast",
+    "Buildings in Abidjan",
+    "Cocody"
+   ]
+  },
+  {
+   "file": "File:RTI maquis restaurant - panoramio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/RTI_maquis_restaurant_-_panoramio.jpg/1280px-RTI_maquis_restaurant_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RTI_maquis_restaurant_-_panoramio.jpg",
+   "width": 3488,
+   "height": 2616,
+   "artist": "arno B",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "RTI maquis restaurant",
+   "date": "Taken on 13 February",
+   "categories": [
+    "Cocody",
+    "Restaurants in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Frites aux rognons.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Frites_aux_rognons.jpg/1280px-Frites_aux_rognons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Frites_aux_rognons.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Zak Le Messager",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-08-26 19:36:57",
+   "categories": [
+    "Cocody"
+   ]
+  },
+  {
+   "file": "File:Mini gateau au four.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Mini_gateau_au_four.jpg/1280px-Mini_gateau_au_four.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mini_gateau_au_four.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Zak Le Messager",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-08-07 13:37:52",
+   "categories": [
+    "Cocody"
+   ]
+  },
+  {
+   "file": "File:Qaski 125-30.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Qaski_125-30.jpg/1280px-Qaski_125-30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Qaski_125-30.jpg",
+   "width": 3212,
+   "height": 2139,
+   "artist": "Anno16",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Qaski 125-30 motorcycle in Cocody, Ivory Coast",
+   "date": "2025-11-13 07:47:20",
+   "categories": [
+    "Cocody",
+    "Motorcycles in Ivory Coast",
+    "Qaski"
+   ]
+  },
+  {
+   "file": "File:Vue du Pont de Cocody Plateau.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Vue_du_Pont_de_Cocody_Plateau.jpg/1280px-Vue_du_Pont_de_Cocody_Plateau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vue_du_Pont_de_Cocody_Plateau.jpg",
+   "width": 3072,
+   "height": 3072,
+   "artist": "Blessingedi76",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La vue du Pont de Cocody Plateau",
+   "date": "2026-04-18 08:04:08",
+   "categories": [
+    "Abidjan Cathedral",
+    "Alassane Ouattara bridge"
+   ]
+  },
+  {
+   "file": "File:Adresse de rue.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Adresse_de_rue.jpg/1280px-Adresse_de_rue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Adresse_de_rue.jpg",
+   "width": 3060,
+   "height": 4080,
+   "artist": "Aimerique",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Image d’illustration du pada à la riviera Palmeraie Abidjan",
+   "date": "2026-09-18 13:59:26",
+   "categories": [
+    "Cocody",
+    "Streets in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Vendeuse d'Attiéké au Marché Cocovico de cocody.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Vendeuse_d%27Atti%C3%A9k%C3%A9_au_March%C3%A9_Cocovico_de_cocody.jpg/1280px-Vendeuse_d%27Atti%C3%A9k%C3%A9_au_March%C3%A9_Cocovico_de_cocody.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeuse_d%27Atti%C3%A9k%C3%A9_au_March%C3%A9_Cocovico_de_cocody.jpg",
+   "width": 3008,
+   "height": 2000,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-10-17 09:35:46",
+   "categories": [
+    "Acheke vendors in Ivory Coast",
+    "Cocody"
+   ]
+  },
+  {
+   "file": "File:Un couturier au Marché Cocovico de Cocody.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Un_couturier_au_March%C3%A9_Cocovico_de_Cocody.jpg/1280px-Un_couturier_au_March%C3%A9_Cocovico_de_Cocody.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_couturier_au_March%C3%A9_Cocovico_de_Cocody.jpg",
+   "width": 3008,
+   "height": 2000,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-10-17 09:43:00",
+   "categories": [
+    "Cocody",
+    "Male couturiers of Ivory Coast",
+    "Markets in Ivory Coast"
+   ]
+  }
+ ]
+}

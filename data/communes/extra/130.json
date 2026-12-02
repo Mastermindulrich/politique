@@ -1,0 +1,52 @@
+{
+ "id": 130,
+ "name": "N'Douci",
+ "department": "Tiassalé",
+ "region": "Agnéby-Tiassa",
+ "wikidata": "Q3334131",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q105620862",
+   "name": "Lete Richard Jean-Caliste Tape",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-08-29",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q130564124",
+   "name": "Abévé",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ab%C3%A9v%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130629947",
+   "name": "Niamazra",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "N'Douci",
+  "url": "https://en.wikipedia.org/wiki/N%27Douci",
+  "text": "N'Douci (also spelled Ndouci) is a town in southern Ivory Coast. It is a sub-prefecture of Tiassalé Department in Agnéby-Tiassa Region, Lagunes District. N'Douci was a commune until March 2012, when it became one of 1,126 communes nationwide that were abolished. In 2021, the population of the sub-prefecture of N'Douci was 97,194.\n\n\n== Villages ==\nThe 12 villages of the sub-prefecture of N'Douci and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Tiassalé (département)",
+  "url": "https://fr.wikipedia.org/wiki/Tiassal%C3%A9_(d%C3%A9partement)",
+  "text": "Le département de Tiassalé est un département de Côte d'Ivoire, portant le nom de son chef-lieu, la ville de Tiassalé. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

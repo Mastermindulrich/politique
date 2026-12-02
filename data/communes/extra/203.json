@@ -1,0 +1,43 @@
+{
+ "id": 203,
+ "name": "Worofla",
+ "department": "Séguéla",
+ "region": "Worodougou",
+ "wikidata": "Q3570052",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q136409471",
+   "name": "Ibrahim Bamba",
+   "description": "jeune ivoirien, membre du conseil national des jeunes de Côte d'Ivoire",
+   "occupations": "étudiant ou étudiante à l'université",
+   "born": "1998-03-13",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q136544852",
+   "name": "Tiéma",
+   "description": "village en Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Worofla",
+  "url": "https://en.wikipedia.org/wiki/Worofla",
+  "text": "Worofla is a town in western Ivory Coast. It is a sub-prefecture and commune of Séguéla Department in Worodougou Region, Woroba District.\nIn 2014, the population of the sub-prefecture of Worofla was 44,821.\n\n\n== Villages ==\nThe thirty villages of the sub-prefecture of Worofla and their population in 2014 are:\n\nBagabasso (1 177)\nBananigoro (84)\nBangana (991)\nBonna (242)\nBéhéma (2 333)\nDabala (470)\nDougougbè (825)\nGbimanan (4 208)\nGbémazo (1 381)\nGbétogo (9 125)\nKangana (744)\nKaraba (1 107)\nKato (2 551)\nKognimasso (342)\nKohimon (1 632)\nKondogo (626)\nKouégo (3 045)\nKéyé (344)\nLohou (2 519)\nMankono (1 576)\nMassala (390)\nMonso (283)\nN'gonwo (570)\nSoko (2 777)\nSéhéla (317)\nTiéma (1 120)\nWorofla (1 791)\nYamonzo (881)\nYanfissa (359)\nZogbogba (1 011)\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Séguéla (département)",
+  "url": "https://fr.wikipedia.org/wiki/S%C3%A9gu%C3%A9la_(d%C3%A9partement)",
+  "text": "Le département de Séguéla est un département de Côte d'Ivoire. \nSon chef-lieu est la ville de Séguéla. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

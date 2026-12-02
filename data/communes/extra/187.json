@@ -1,0 +1,581 @@
+{
+ "id": 187,
+ "name": "Grand-Béréby",
+ "department": "San-Pédro",
+ "region": "San-Pédro",
+ "wikidata": "Q534166",
+ "facts": {
+  "commonsCategory": "Grand-Béréby"
+ },
+ "people": [
+  {
+   "qid": "Q6171506",
+   "name": "Jean Seri",
+   "description": "footballeur Ghanéen",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-07-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean_Micha%C3%ABl_Seri",
+   "en": "https://en.wikipedia.org/wiki/Jean_Micha%C3%ABl_Seri",
+   "sitelinks": 34
+  },
+  {
+   "qid": "Q30003687",
+   "name": "Silas Gnaka",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1998-12-18",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Silas_Gnaka",
+   "en": "https://en.wikipedia.org/wiki/Silas_Gnaka",
+   "sitelinks": 11
+  },
+  {
+   "qid": "Q126374625",
+   "name": "Gbi de Fer",
+   "description": "artiste comédien et humoriste ivoirien",
+   "occupations": "acteur ou actrice",
+   "born": "1965-02-15",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Gbi_de_Fer",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q135186132",
+   "name": "Dan Marcel",
+   "description": "chanteur ivoirien",
+   "occupations": "humoriste, chanteur ou chanteuse",
+   "born": "1994-09-03",
+   "died": "2024-11-16",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q133861372",
+   "name": "Taki (village)",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141175181",
+   "name": "piscine naturelle de tabaoulé",
+   "description": "site touristique en côte d'Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141175390",
+   "name": "Rivière Néro",
+   "description": "site touristique en cote d'ivoire",
+   "type": "site touristique naturel",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141175962",
+   "name": "Cascade de Dodo",
+   "description": "Site touristique de Cote d'ivoire",
+   "type": "site touristique",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141176038",
+   "name": "village de Mani Bereby",
+   "description": "site touristique en côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141176103",
+   "name": "palmier anaconda à mani  bereby",
+   "description": "site touristique en côte d'Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141176181",
+   "name": "embouchure nero mer",
+   "description": "site touristique en côte d'Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141176220",
+   "name": "air marine de grand bereby",
+   "description": "site touristique en côte d'Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141176254",
+   "name": "village roc doubalé",
+   "description": "site touristique en côte d'Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141202767",
+   "name": "plage de Dahoua",
+   "description": "Lieu d'intérêt visité par des touristes en Côte d’Ivoire",
+   "type": "site touristique",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141202838",
+   "name": "Les cascades de Trahé",
+   "description": "Lieu d'intérêt visité par des touristes en Côte d’Ivoire",
+   "type": "site touristique naturel",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141202845",
+   "name": "plage de Grand Bereby",
+   "description": "Lieu d'intérêt visité par des touristes en Côte d’Ivoire",
+   "type": "site touristique",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141202976",
+   "name": "Le pont colonial de Grand Bereby",
+   "description": "Lieu d'intérêt visité par des touristes en Côte d’Ivoire",
+   "type": "pont",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141205760",
+   "name": "le village de Ménolé",
+   "description": "site écotouristique",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141205946",
+   "name": "tombe du grand de kouamé nkrumah ménolé",
+   "description": "monument mémorial",
+   "type": "tombeau",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141214016",
+   "name": "plage de Tabaoulé Bereby",
+   "description": "site touristique en Côte d'Ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Grand-Béréby",
+  "url": "https://en.wikipedia.org/wiki/Grand-B%C3%A9r%C3%A9by",
+  "text": "Grand-Béréby is a coastal town in south-western Ivory Coast. It is a sub-prefecture and commune of San-Pédro Department in San-Pédro Region, Bas-Sassandra District.\nGrand-Béréby is located where the Néro river enters the Atlantic. A 1,010 metres (3,314 ft) unpaved airstrip serves the town.\n\n\n== Tourism ==\nThe city is equipped with a resort, the La Baie des sirènes, the Ecolodge Le Kara Krou chez Gus, à Ménéké plage. 9 km to Grand Béréby of easy track, overlooking the ocean and in the middle of nature is the Ecolodge Le Kara Krou, on the beach of Ménéké (Dahoua).\nThe village of Boubélé, located 60 km to the west, in the direction of Tabou is specialized in sport fishing. Red carp, barracuda, mackerel, trevallies, skate, marlin and sharks abound in this area.\n\n\n== Notable people ==\nJean Michaël Seri (born 19 July 1991), is an Ivorian international footballer\nIn 2014, the population of the sub-prefecture of Grand-Béréby was 98,686.\n\n\n== Villages ==\nThe seventy four villages of the sub-prefecture of Grand-Béréby and their population in 2014 were:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de San-Pédro",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_San-P%C3%A9dro",
+  "text": "Le département de San-Pédro est un département de Côte d'Ivoire. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Admiralty Chart No 1365 Baffu Bay to Grand Berebi including Cape Palmas, Published 1880, New Edition 1915.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Admiralty_Chart_No_1365_Baffu_Bay_to_Grand_Berebi_including_Cape_Palmas%2C_Published_1880%2C_New_Edition_1915.jpg/1280px-Admiralty_Chart_No_1365_Baffu_Bay_to_Grand_Berebi_including_Cape_Palmas%2C_Published_1880%2C_New_Edition_1915.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_1365_Baffu_Bay_to_Grand_Berebi_including_Cape_Palmas,_Published_1880,_New_Edition_1915.jpg",
+   "width": 16399,
+   "height": 11186,
+   "artist": "United Kingdom Hydrographic Office",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Nautical chart of Baffu Bay to Grand Berebi (Béréby) including Cape Palmas. Surveyed by Captains C.E. Monro and E.C. Hardy and Lieut-Commr. J.A. Edgell H.M. Surveying Ship Mutine, 1909-1913. Not current - not to be used for navigation!",
+   "date": "1880-03-23",
+   "categories": [
+    "19th-century maps of Ivory Coast",
+    "19th-century maps of Liberia",
+    "Admiralty Charts 1201-1400",
+    "Admiralty Charts Region G: Africa south and west Coasts Azores Canaries Cape Verde Islands",
+    "Bafu Bay",
+    "Cape Palmas",
+    "Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Plage Hôtel La Flotte.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Plage_H%C3%B4tel_La_Flotte.jpg/1280px-Plage_H%C3%B4tel_La_Flotte.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plage_H%C3%B4tel_La_Flotte.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Plage Hôtel La Flotte",
+   "date": "2017-11-27",
+   "categories": [
+    "Beaches of Bas-Sassandra District",
+    "Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Clôture de la paroisse notre dame de la Mer de Grand Bereby.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Cl%C3%B4ture_de_la_paroisse_notre_dame_de_la_Mer_de_Grand_Bereby.jpg/1280px-Cl%C3%B4ture_de_la_paroisse_notre_dame_de_la_Mer_de_Grand_Bereby.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cl%C3%B4ture_de_la_paroisse_notre_dame_de_la_Mer_de_Grand_Bereby.jpg",
+   "width": 3060,
+   "height": 3108,
+   "artist": "LIPARUS18",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Une partie de la clôture située près de l'entrée de la paroisse notre dame de la Mer de Grand Bereby",
+   "date": "2026-05-02",
+   "categories": [
+    "Grand-Béréby",
+    "Passage à Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:La plage de Grand Bereby.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/La_plage_de_Grand_Bereby.jpg/1280px-La_plage_de_Grand_Bereby.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_plage_de_Grand_Bereby.jpg",
+   "width": 3060,
+   "height": 4080,
+   "artist": "LIPARUS18",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "La plage de Grand Bereby vue de loin depuis le diocèse",
+   "date": "2026-05-02",
+   "categories": [
+    "Grand-Béréby",
+    "Passage à Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Mangrove de la baie de Taki.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Mangrove_de_la_baie_de_Taki.jpg/1280px-Mangrove_de_la_baie_de_Taki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mangrove_de_la_baie_de_Taki.jpg",
+   "width": 3060,
+   "height": 4080,
+   "artist": "LIPARUS18",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Mangrove de la baie de Taki située près de la lagune nero",
+   "date": "2026-05-02",
+   "categories": [
+    "Grand-Béréby",
+    "Passage à Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Mairie de Grand-bereby.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Mairie_de_Grand-bereby.png/1280px-Mairie_de_Grand-bereby.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mairie_de_Grand-bereby.png",
+   "width": 1891,
+   "height": 2048,
+   "artist": "LIPARUS18",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "la maire de Grand-bereby vue de face",
+   "date": "2026-05-02",
+   "categories": [
+    "Grand-Béréby",
+    "Passage à Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Statue de la vièrge marie de Grand bereby.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Statue_de_la_vi%C3%A8rge_marie_de_Grand_bereby.png/1280px-Statue_de_la_vi%C3%A8rge_marie_de_Grand_bereby.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Statue_de_la_vi%C3%A8rge_marie_de_Grand_bereby.png",
+   "width": 1891,
+   "height": 2048,
+   "artist": "LIPARUS18",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "la statue de la vierge Marie en face du diocèse de grand bereby",
+   "date": "2026-05-02",
+   "categories": [
+    "Grand-Béréby",
+    "Passage à Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:La mairie de Grand-Bereby.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/La_mairie_de_Grand-Bereby.png/1280px-La_mairie_de_Grand-Bereby.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_mairie_de_Grand-Bereby.png",
+   "width": 1891,
+   "height": 2048,
+   "artist": "LIPARUS18",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "image de la mairie de Grand-Bereby pris de face",
+   "date": "2026-05-02",
+   "categories": [
+    "Grand-Béréby",
+    "Passage à Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Vestige d'un remorqueur de navire colonial située à grand-bereby.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Vestige_d%27un_remorqueur_de_navire_colonial_situ%C3%A9e_%C3%A0_grand-bereby.png/1280px-Vestige_d%27un_remorqueur_de_navire_colonial_situ%C3%A9e_%C3%A0_grand-bereby.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vestige_d%27un_remorqueur_de_navire_colonial_situ%C3%A9e_%C3%A0_grand-bereby.png",
+   "width": 1891,
+   "height": 2048,
+   "artist": "LIPARUS18",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "un remorqueur de navire colonial située au bord de la plage de grand-bereby",
+   "date": "2026-05-02",
+   "categories": [
+    "Grand-Béréby",
+    "Passage à Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Banderole de Grand-bereby.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Banderole_de_Grand-bereby.png/1280px-Banderole_de_Grand-bereby.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Banderole_de_Grand-bereby.png",
+   "width": 1891,
+   "height": 2048,
+   "artist": "LIPARUS18",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Banderole de Grand-bereby pris de profil et située non loin du rond point.",
+   "date": "2026-05-02",
+   "categories": [
+    "Grand-Béréby",
+    "Passage à Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Embouchure Néro Bis Hotel LA FLOTTE.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/af/Embouchure_N%C3%A9ro_Bis_Hotel_LA_FLOTTE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Embouchure_N%C3%A9ro_Bis_Hotel_LA_FLOTTE.jpg",
+   "width": 1080,
+   "height": 607,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grand Bereby Hotel La Flotte",
+   "date": "2020-03-18",
+   "categories": [
+    "Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Embouchure rivière Néro Hotel LA FLOTTE.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Embouchure_rivi%C3%A8re_N%C3%A9ro_Hotel_LA_FLOTTE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Embouchure_rivi%C3%A8re_N%C3%A9ro_Hotel_LA_FLOTTE.jpg",
+   "width": 1080,
+   "height": 607,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grand Bereby Hotel La Flotte",
+   "date": "2020-03-18",
+   "categories": [
+    "Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Pirogue plage Bis Hotel LA FLOTTE.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/96/Pirogue_plage_Bis_Hotel_LA_FLOTTE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirogue_plage_Bis_Hotel_LA_FLOTTE.jpg",
+   "width": 1080,
+   "height": 607,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grand Bereby Hotel La Flotte",
+   "date": "2020-03-18",
+   "categories": [
+    "Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Plages Grand Bereby enfant Bis Hotel LA FLOTTE.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/68/Plages_Grand_Bereby_enfant_Bis_Hotel_LA_FLOTTE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Plages_Grand_Bereby_enfant_Bis_Hotel_LA_FLOTTE.jpg",
+   "width": 1080,
+   "height": 607,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grand Bereby Hotel La Flotte",
+   "date": "2020-03-18",
+   "categories": [
+    "Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Plages Grand Bereby enfant Hotel LA FLOTTE.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/27/Plages_Grand_Bereby_enfant_Hotel_LA_FLOTTE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Plages_Grand_Bereby_enfant_Hotel_LA_FLOTTE.jpg",
+   "width": 1080,
+   "height": 607,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grand Bereby Hotel La Flotte",
+   "date": "2020-03-18",
+   "categories": [
+    "Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Pirogue Libérienne à la voile Bis Hotel LA FLOTTE.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Pirogue_Lib%C3%A9rienne_%C3%A0_la_voile_Bis_Hotel_LA_FLOTTE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirogue_Lib%C3%A9rienne_%C3%A0_la_voile_Bis_Hotel_LA_FLOTTE.jpg",
+   "width": 960,
+   "height": 720,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grand Bereby Hotel La Flotte",
+   "date": "2020-03-18",
+   "categories": [
+    "Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Plages Grand Bereby Bis Hotel LA FLOTTE.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/89/Plages_Grand_Bereby_Bis_Hotel_LA_FLOTTE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Plages_Grand_Bereby_Bis_Hotel_LA_FLOTTE.jpg",
+   "width": 960,
+   "height": 720,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grand Bereby Hotel La Flotte",
+   "date": "2020-03-18",
+   "categories": [
+    "Beaches of unidentified countries",
+    "Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Plages Grand Bereby Capture Hotel LA FLOTTE.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Plages_Grand_Bereby_Capture_Hotel_LA_FLOTTE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Plages_Grand_Bereby_Capture_Hotel_LA_FLOTTE.jpg",
+   "width": 960,
+   "height": 720,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grand Bereby Hotel La Flotte",
+   "date": "2020-03-18",
+   "categories": [
+    "Grand-Béréby",
+    "Swimming"
+   ]
+  },
+  {
+   "file": "File:Plages Grand Bereby étoile merHotel LA FLOTTE.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Plages_Grand_Bereby_%C3%A9toile_merHotel_LA_FLOTTE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Plages_Grand_Bereby_%C3%A9toile_merHotel_LA_FLOTTE.jpg",
+   "width": 960,
+   "height": 720,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grand Bereby Hotel La Flotte",
+   "date": "2020-03-18",
+   "categories": [
+    "Grand-Béréby",
+    "Oreaster reticulatus"
+   ]
+  },
+  {
+   "file": "File:Plages Grand Bereby Hotel LA FLOTTE.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/26/Plages_Grand_Bereby_Hotel_LA_FLOTTE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Plages_Grand_Bereby_Hotel_LA_FLOTTE.jpg",
+   "width": 960,
+   "height": 720,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grand Bereby Hotel La Flotte",
+   "date": "2020-03-18",
+   "categories": [
+    "Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Roc Bruni Grand Bereby Hotel LA FLOTTE.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/80/Roc_Bruni_Grand_Bereby_Hotel_LA_FLOTTE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Roc_Bruni_Grand_Bereby_Hotel_LA_FLOTTE.jpg",
+   "width": 960,
+   "height": 720,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grand Bereby Hotel La Flotte",
+   "date": "2020-03-18",
+   "categories": [
+    "Grand-Béréby",
+    "Unidentified islands"
+   ]
+  },
+  {
+   "file": "File:Plages Grand Bereby marquage Hotel LA FLOTTE.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/13/Plages_Grand_Bereby_marquage_Hotel_LA_FLOTTE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Plages_Grand_Bereby_marquage_Hotel_LA_FLOTTE.jpg",
+   "width": 960,
+   "height": 720,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grand Bereby Hotel La Flotte",
+   "date": "2020-03-18",
+   "categories": [
+    "Grand-Béréby"
+   ]
+  },
+  {
+   "file": "File:Tortues Bereby Hôtel La Flotte.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Tortues_Bereby_H%C3%B4tel_La_Flotte.jpg/1280px-Tortues_Bereby_H%C3%B4tel_La_Flotte.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tortues_Bereby_H%C3%B4tel_La_Flotte.jpg",
+   "width": 3024,
+   "height": 4032,
+   "artist": "GillesJer",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tortues",
+   "date": "2018-12-14",
+   "categories": [
+    "2018 in Ivory Coast",
+    "Beaches of Bas-Sassandra District",
+    "Grand-Béréby",
+    "Turtles of Ivory Coast"
+   ]
+  }
+ ]
+}
