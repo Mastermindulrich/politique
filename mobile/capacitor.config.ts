@@ -46,6 +46,9 @@ const config: CapacitorConfig = {
       splashFullScreen: false,
       splashImmersive: false,
     },
+    // The page keeps its own keyboard handling (chat-viewport.tsx follows visualViewport);
+    // the plugin is only used to hide the "< > Done" bar above the iPhone keyboard.
+    Keyboard: { resize: "none" },
     PushNotifications: {
       // In the foreground the site already shows its own live banner and sound.
       presentationOptions: [],

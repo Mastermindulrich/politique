@@ -1,5 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // Hover styles only on devices with a real pointer: on phones a tapped button no longer
+  // stays highlighted after the finger lifts (a classic "this is a website" tell).
+  future: { hoverOnlyWhenSupported: true },
   darkMode: ["class", '[data-theme="dark"]'],
   content: ["./app/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {

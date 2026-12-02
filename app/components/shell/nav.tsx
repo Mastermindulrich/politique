@@ -11,6 +11,7 @@ import { Composer } from "../composer";
 import { LangSwitch } from "../lang-switch";
 import { Avatar } from "../ui/avatar";
 import { I } from "../ui/icons";
+import { haptic } from "@/lib/haptics";
 
 type Unread = { notifications: number; messages: number };
 /**
@@ -193,7 +194,14 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
             const Icon = I[it.icon];
             const on = active(pathname, it);
             return (
-              <Link key={it.href} href={it.href} prefetch={warm(it.href) || undefined} aria-label={it.label} aria-current={on ? "page" : undefined} className={`tap group relative flex flex-1 flex-col items-center justify-center active:scale-90 ${on ? "text-ink" : "text-muted"}`}>
+              <Link key={it.href} href={it.href} prefetch={warm(it.href) || undefined} aria-label={it.label} aria-current={on ? "page" : undefined} onClick={(e) => {
+                haptic();
+                // Like X and Facebook: tapping the tab you are on brings you back to the top.
+                if (pathname === it.href) {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }} className={`tap group relative flex flex-1 flex-col items-center justify-center active:scale-90 ${on ? "text-ink" : "text-muted"}`}>
                 {/* Like X: the current tab is the filled, darker icon; no pill behind it. */}
                 <span className="relative flex h-10 w-12 items-center justify-center rounded-full transition-colors duration-150 group-active:bg-line/60">
                   <Icon className="h-[26px] w-[26px]" filled={on} />

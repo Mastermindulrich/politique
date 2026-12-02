@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Suspense } from "react";
 import { NavProgress } from "./components/shell/nav-progress";
 import { site } from "@/lib/content";
+import { InAppShell } from "./components/shell/in-app";
 
 // Fonts ship with the site (no request to another server, no flash of fallback text).
 const sans = localFont({ src: "./fonts/inter-latin.woff2", variable: "--font-sans", weight: "100 900", display: "swap" });
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Suspense fallback={null}>
           <NavProgress />
         </Suspense>
+        <InAppShell />
         {children}
       </body>
     </html>
