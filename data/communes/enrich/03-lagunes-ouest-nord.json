@@ -2941,5 +2941,138 @@
     "u": "https://fr.wikipedia.org/wiki/Adama_Traor%C3%A9_(football,_1990)"
    }
   ]
+ },
+ {
+  "id": 117,
+  "story": [
+   "Koun-Fao est un chef-lieu de commune, de sous-préfecture et de département dans la région du Gontougo, district du Zanzan. La ville se trouve sur l'axe qui relie Abengourou à Bondoukou, dans l'est du pays.",
+   "La sous-préfecture regroupe vingt-neuf villages, comme Koffi Badoukro. Agni Bona et Abron, deux peuples akan, partagent ce territoire de transition entre la forêt et la savane."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "29 dans la sous-préfecture"
+   },
+   {
+    "l": "Peuples",
+    "v": "Agni Bona, Abron"
+   },
+   {
+    "l": "Axe routier",
+    "v": "Abengourou – Bondoukou"
+   }
+  ],
+  "assets": [
+   "Une position de carrefour entre l'Indénié et le Zanzan.",
+   "Des terres où poussent à la fois le cacao de la forêt et l'anacarde de la savane.",
+   "La culture akan des Agni Bona et des Abron."
+  ],
+  "people": [
+   {
+    "n": "Mohamed Coulibaly",
+    "d": "Footballeur ivoirien né en 1994.",
+    "u": "https://en.wikipedia.org/wiki/Mohamed_Coulibaly_(footballer,_born_1994)"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 118,
+  "story": [
+   "Sandégué se trouve à 100 km de Bondoukou et à 50 km de Tanda. Capitale du département, elle anime trente-six villages et plusieurs campements en expansion, avec les sous-préfectures de Bandakagni Tomora, Dimandougou, Sandégué et Yorobodi.",
+   "La population d'origine est koulango. On y trouve aussi des Agni, des Djimini et des Dioula. La ville compte une mosquée principale, quatre petites mosquées et la paroisse catholique Saint-Joseph, créée en 1990."
+  ],
+  "facts": [
+   {
+    "l": "Sous-préfectures",
+    "v": "Bandakagni Tomora, Dimandougou, Sandégué, Yorobodi"
+   },
+   {
+    "l": "Villages",
+    "v": "36 dans le département"
+   },
+   {
+    "l": "Distances",
+    "v": "Bondoukou 100 km, Tanda 50 km"
+   },
+   {
+    "l": "Football",
+    "v": "Yogoman Sport (division régionale)"
+   }
+  ],
+  "assets": [
+   "Le pays koulango et ses villages.",
+   "Un club de football local, le Yogoman Sport.",
+   "L'anacarde et l'igname de la savane du Zanzan."
+  ],
+  "highlights": [
+   {
+    "k": "culture",
+    "t": "Mosquées et paroisse",
+    "d": "Une mosquée principale, quatre petites mosquées et la paroisse Saint-Joseph depuis 1990."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 119,
+  "story": [
+   "Tanda est une ville du nord-est, sous-préfecture et chef-lieu du département de Tanda, dans la région du Gontougo. La sous-préfecture compte trente-quatre villages et 69 597 habitants en 2021.",
+   "La ville est connue pour la rivière où nagent des silures, que l'on vient observer, et pour son rôle dans la filière anacarde du Gontougo, l'une des premières régions productrices de noix de cajou du pays."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "34 dans la sous-préfecture"
+   },
+   {
+    "l": "Peuple",
+    "v": "Abron"
+   }
+  ],
+  "assets": [
+   "La rivière aux silures, une curiosité locale.",
+   "La noix de cajou, moteur de l'économie de la région.",
+   "Les traditions abron, dont la fête des ignames."
+  ],
+  "people": [
+   {
+    "n": "Ama Séwa",
+    "d": "Écrivaine ivoirienne, née en 1959."
+   }
+  ],
+  "photos": [
+   {
+    "f": "Clarias in the river in Tanda (3).JPG",
+    "c": "Les silures de la rivière de Tanda"
+   }
+  ]
+ },
+ {
+  "id": 120,
+  "story": [
+   "Transua est un chef-lieu de commune et de département dans l'extrême est du pays, dans la région du Gontougo, près de la frontière du Ghana.",
+   "La sous-préfecture regroupe trente-deux villages. Le pays abron y partage langue et royauté, et la proximité du Ghana fait vivre les échanges frontaliers."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "32 dans la sous-préfecture"
+   },
+   {
+    "l": "Frontière",
+    "v": "Ghana"
+   },
+   {
+    "l": "Peuple",
+    "v": "Abron"
+   }
+  ],
+  "assets": [
+   "Une ville frontalière ouverte sur le Ghana.",
+   "L'anacarde, le cacao et l'igname.",
+   "La culture et la royauté abron."
+  ],
+  "photos": []
  }
 ]
