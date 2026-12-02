@@ -127,8 +127,8 @@ for (const c of communes) {
   const facts = [...(p?.facts ?? [])];
   const has = (l: string) => facts.some((f) => f.l === l);
   const wf = e.noWiki ? {} : (x.facts ?? {});
-  if (wf.area_km2 && wf.area_km2 > 1 && !has("Superficie")) facts.push({ l: "Superficie", v: `${new Intl.NumberFormat("fr-FR").format(Math.round(wf.area_km2))} km²` });
-  if (wf.elevation_m && wf.elevation_m > 0 && !has("Altitude")) facts.push({ l: "Altitude", v: `${Math.round(wf.elevation_m)} m` });
+  // Wikidata's area and altitude often describe the department or are wrong, so they are
+  // only shown when the enrichment states them (from the article text).
   if (wf.twinTowns?.length && !has("Jumelages")) facts.push({ l: "Jumelages", v: wf.twinTowns.join(", ") });
   if (coords && r.id !== 1 && !has("Depuis Abidjan")) facts.push({ l: "Depuis Abidjan", v: `${Math.round(km(ABIDJAN, coords) / 5) * 5} km à vol d'oiseau` });
   for (const w of p?.people ?? []) if (w.u && !/^https:\/\//.test(w.u)) problems.push(`${c.name}: bad link for ${w.n}`);

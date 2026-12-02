@@ -7,6 +7,10 @@
   ],
   "facts": [
    {
+    "l": "Superficie",
+    "v": "90 km²"
+   },
+   {
     "l": "Altitude",
     "v": "125 m, le point le plus haut d'Abidjan"
    },
@@ -1208,6 +1212,69 @@
    {
     "l": "Wikipédia : Jardin botanique de Bingerville",
     "u": "https://fr.wikipedia.org/wiki/Jardin_botanique_de_Bingerville"
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "story": [
+   "Songon n'est pas une ville d'un seul tenant mais une confédération de villages ébriés à l'ouest de Yopougon : Songon-Kassemblé (ou Songon-Adjamé), Songon-Dagbé, Songon-Agban, Abiaté, Nonkouagon, Bago, Guebo, Djepote et bien d'autres.",
+   "Sous-préfecture rattachée au district autonome d'Abidjan depuis 2001, elle est à une vingtaine de kilomètres du centre et garde des paysages de villages, de lagune et de plantations."
+  ],
+  "facts": [
+   {
+    "l": "Peuple d'origine",
+    "v": "Ébrié"
+   },
+   {
+    "l": "Villages",
+    "v": "Songon-Agban, Songon-Dagbé, Songon-Kassemblé, Abiaté, Bago, Adiopodoumé, Kossihouen…"
+   }
+  ],
+  "assets": [
+   "De vastes terrains à 20 km d'Abidjan, sur l'axe de l'autoroute du Nord.",
+   "Des villages ébriés qui ont gardé leurs chefferies et leurs fêtes.",
+   "Une façade sur la lagune Ébrié, propice à la pêche et aux loisirs.",
+   "Un réseau de rues récemment nommées, signe d'une commune qui s'organise."
+  ],
+  "highlights": [
+   {
+    "k": "site",
+    "t": "L'espace Michel-Hidalgo",
+    "d": "Un centre sportif inauguré en 2009 en présence de l'ancien sélectionneur de l'équipe de France.",
+    "photo": "Photo de famille inauguration Espace Michel-Hidalgo 2009.jpg"
+   }
+  ],
+  "photos": [
+   {
+    "f": "Photo de famille inauguration Espace Michel-Hidalgo 2009.jpg",
+    "c": "Inauguration de l'espace Michel-Hidalgo, 2009"
+   },
+   {
+    "f": "Rue Dr Jean-Baptiste Akré (Songon).jpg",
+    "c": "La rue Dr Jean-Baptiste-Akré"
+   },
+   {
+    "f": "Rue Beugré Agba (Songon).jpg",
+    "c": "La rue Beugré-Agba"
+   }
+  ],
+  "people": [
+   {
+    "n": "Laurent Akran Mandjo",
+    "d": "Évêque catholique ivoirien, né à Songon en 1940.",
+    "u": "https://fr.wikipedia.org/wiki/Laurent_Akran_Mandjo"
+   },
+   {
+    "n": "Jean-Baptiste Akassou",
+    "d": "Footballeur ivoirien, né en 1985.",
+    "u": "https://fr.wikipedia.org/wiki/Jean-Baptiste_Akassou"
+   }
+  ],
+  "sources": [
+   {
+    "l": "Wikipédia (anglais) : Songon",
+    "u": "https://en.wikipedia.org/wiki/Songon"
    }
   ]
  }
