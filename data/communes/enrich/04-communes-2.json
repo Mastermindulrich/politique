@@ -1267,5 +1267,365 @@
    "L'anacarde, le coton et l'igname."
   ],
   "photos": []
+ },
+ {
+  "id": 161,
+  "story": [
+   "Tafiré est un chef-lieu de sous-préfecture du département de Niakaramadougou, au cœur du pays tagbana (Sénoufo du sud). Avec 1 900 km², c'est la deuxième sous-préfecture la plus étendue du département. Sur la nationale A3 Abidjan-Ouangolo et la ligne Abidjan-Ouagadougou, elle connaît une urbanisation rapide.",
+   "Le relief faiblement ondulé est parsemé d'inselbergs de 400 à 450 m, dont ceux de Tiellé et Niongonfilé. Les affluents du Bandama (le Silué) et du N'Zi (le Lomi) arrosent la zone. On y parle huit langues : tagbana, sénoufo, dioula, baoulé, agni, lobi, koyaka et peul."
+  ],
+  "facts": [
+   {
+    "l": "Superficie",
+    "v": "1 900 km²"
+   },
+   {
+    "l": "Population",
+    "v": "45 865 habitants (RGPH 2014)"
+   },
+   {
+    "l": "Climat",
+    "v": "Tropical, 26,1 °C, 1 094 mm de pluie par an"
+   },
+   {
+    "l": "Langues",
+    "v": "8 langues parlées"
+   },
+   {
+    "l": "Axes",
+    "v": "Nationale A3 et rail Abidjan-Ouagadougou"
+   }
+  ],
+  "assets": [
+   "Une ville carrefour entre route et rail.",
+   "Les inselbergs de Tiellé et Niongonfilé.",
+   "Un enseignement complet, jusqu'à la formation professionnelle.",
+   "L'igname, l'anacarde, le coton, le karité et l'élevage."
+  ],
+  "highlights": [
+   {
+    "k": "nature",
+    "t": "Les inselbergs",
+    "d": "Les reliefs de Tiellé et Niongonfilé dominent la savane, entre 400 et 450 m."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 162,
+  "story": [
+   "En 1947, le géologue Georges Malaurent découvre ici un gisement de diamants et baptise le lieu en hommage à Tortilla Flat de John Steinbeck, qu'il lisait alors. Une ville champignon surgit autour des mines. La SAREMCI y récolte 4,5 millions de carats avant de cesser en 1974.",
+   "L'exploitation artisanale prend le relais : jusqu'à 40 000 prospecteurs au début des années 1990. Selon l'USGS, il resterait 1,1 million de carats de réserve. En 2015, l'État a accordé à la SODEMI un permis de recherche à Tortiya. Le campement La Paillote accueille les visiteurs."
+  ],
+  "facts": [
+   {
+    "l": "Fondation",
+    "v": "1947"
+   },
+   {
+    "l": "Diamants extraits",
+    "v": "4,5 millions de carats (jusqu'en 1974)"
+   },
+   {
+    "l": "Réserve estimée",
+    "v": "1,1 million de carats (USGS)"
+   },
+   {
+    "l": "Villages",
+    "v": "11 dans la sous-préfecture"
+   },
+   {
+    "l": "Route",
+    "v": "Piste de 47 km vers Niakaramadougou"
+   }
+  ],
+  "assets": [
+   "Une histoire minière unique en Côte d'Ivoire.",
+   "Un potentiel diamantifère encore important.",
+   "Un nom tiré de la littérature américaine.",
+   "Un hébergement touristique, le campement La Paillote."
+  ],
+  "highlights": [
+   {
+    "k": "economie",
+    "t": "Un permis de recherche en 2015",
+    "d": "La SODEMI a été autorisée à relancer la recherche de diamants à Tortiya."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 163,
+  "story": [
+   "Bédiala est un chef-lieu de commune du département de Daloa, dans le Haut-Sassandra. Sa sous-préfecture regroupe seize villages et 84 474 habitants en 2021.",
+   "La commune possède l'une des sources naturelles les plus douces et les plus potables de la région. Elle jaillit d'une petite colline appelée Gloûli-glë, « la montagne des guerres » en langue locale."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "16 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "84 474 habitants (2021)"
+   },
+   {
+    "l": "Département",
+    "v": "Daloa"
+   }
+  ],
+  "assets": [
+   "Une source naturelle réputée, sortie de la colline Gloûli-glë.",
+   "Une grande sous-préfecture agricole.",
+   "Le cacao, le café, le riz et la banane plantain."
+  ],
+  "photos": []
+ },
+ {
+  "id": 164,
+  "story": [
+   "Gboguhé est un chef-lieu de commune du département de Daloa, dans le Haut-Sassandra. Avec trente-six villages, c'est l'une des sous-préfectures les plus étendues du département.",
+   "Sa population est passée de 58 103 habitants en 2014 à 69 020 en 2021. La commune vit au rythme des plantations de cacao et de café et des marchés vivriers, en pays bété."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "36 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "69 020 habitants (2021)"
+   },
+   {
+    "l": "Croissance",
+    "v": "+19 % entre 2014 et 2021"
+   }
+  ],
+  "assets": [
+   "Une population en forte croissance.",
+   "Le cacao et le café du Haut-Sassandra.",
+   "Les chants, danses et traditions orales bété."
+  ],
+  "photos": []
+ },
+ {
+  "id": 165,
+  "story": [
+   "Selon la tradition orale, Saï, un guerrier intrépide, fonda un campement qui devint un village. Ses enfants, les « Yous » en bété, l'appelèrent Saïou, devenu Saïoua. La ville est le chef-lieu de la tribu Digbeubouo.",
+   "La sous-préfecture couvre 834 km² et compte plus d'une vingtaine de localités, dont Broma, Balam et Zéga. Elle a franchi le cap des 100 000 habitants en 2021. Les nombreuses confessions religieuses y cohabitent, et la jeunesse est organisée au sein de l'Union de la jeunesse communale de Saïoua."
+  ],
+  "facts": [
+   {
+    "l": "Superficie",
+    "v": "834 km²"
+   },
+   {
+    "l": "Population",
+    "v": "100 085 habitants (2021)"
+   },
+   {
+    "l": "Villages",
+    "v": "27 dans la sous-préfecture"
+   },
+   {
+    "l": "Site web",
+    "v": "saioua.net"
+   }
+  ],
+  "assets": [
+   "Une sous-préfecture de plus de 100 000 habitants.",
+   "Une jeunesse organisée, avec programmes d'emploi.",
+   "Le cacao, le café, le riz et la banane plantain."
+  ],
+  "people": [
+   {
+    "n": "Gnohéré Krizo",
+    "d": "Footballeur ivoirien, né en 1997.",
+    "u": "https://en.wikipedia.org/wiki/Gnohere_Krizo"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 166,
+  "story": [
+   "Sous-préfecture depuis 1986 et commune depuis 1995, Ettrokro est à 290 km d'Abidjan. Ses ancêtres sont venus de l'actuel Ghana au XVIIIe siècle avec les peuples akan. Lorsque Nanan Kouakou Ettro accéda au trône, il installa définitivement son peuple dans un campement qui prit son nom.",
+   "Les tribus Abbè et N'Djé peuplent seize villages, sous l'autorité coutumière de la royauté abbè de Katimassou. La forêt couvre les trois quarts de la commune, arrosée par les rivières Lala et Malima. Deux barrages agricoles ont été aménagés, Setao à Ettrokro et un autre à Assa-Comoékro."
+  ],
+  "facts": [
+   {
+    "l": "Sous-préfecture depuis",
+    "v": "24 septembre 1986"
+   },
+   {
+    "l": "Commune depuis",
+    "v": "13 décembre 1995"
+   },
+   {
+    "l": "Villages",
+    "v": "16 (tribus Abbè et N'Djé)"
+   },
+   {
+    "l": "Distance d'Abidjan",
+    "v": "290 km"
+   },
+   {
+    "l": "Rivières",
+    "v": "Lala, Malima"
+   }
+  ],
+  "assets": [
+   "Une forêt qui couvre les trois quarts de la commune.",
+   "Deux barrages agricoles et des bas-fonds rizicoles.",
+   "Trois marchés hebdomadaires.",
+   "Un collège moderne ouvert en 2011, pour 1 500 élèves."
+  ],
+  "highlights": [
+   {
+    "k": "culture",
+    "t": "La royauté abbè de Katimassou",
+    "d": "Le siège coutumier dont dépend Ettrokro."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 167,
+  "story": [
+   "Niablé est à 28 km d'Abengourou et 238 km d'Abidjan, et s'étend jusqu'à la frontière du Ghana, à trois kilomètres d'Osseykodjokrom. Commune depuis 1985, elle a eu pour premier maire Kadio Morokro Gervais, ancien directeur général de la BNDA.",
+   "En 1975, le premier lauréat national du cacao venait de Niablé, reconnue alors meilleure zone de production du pays : d'où son surnom de cité des lauréats. En 2015 encore, le premier producteur national de cacao, Kadio Morokro Germain, était un planteur né à Niablé en 1932. La fête des ignames y a lieu en avril, après Pâques, avec une touche d'originalité propre."
+  ],
+  "facts": [
+   {
+    "l": "Commune depuis",
+    "v": "1985"
+   },
+   {
+    "l": "Distances",
+    "v": "Abengourou 28 km, Abidjan 238 km"
+   },
+   {
+    "l": "Frontière",
+    "v": "Ghana, à 3 km"
+   },
+   {
+    "l": "Fête des ignames",
+    "v": "En avril, après Pâques"
+   },
+   {
+    "l": "Football",
+    "v": "UCN (3e division)"
+   }
+  ],
+  "assets": [
+   "La cité des lauréats du cacao, primée dès 1975.",
+   "La danse abodan et l'architecture des résidences royales.",
+   "Un complexe sportif et un centre culturel pour la jeunesse.",
+   "Des échanges quotidiens avec le Ghana."
+  ],
+  "highlights": [
+   {
+    "k": "culture",
+    "t": "La danse abodan",
+    "d": "Une danse locale à découvrir, avec les résidences de la chefferie."
+   },
+   {
+    "k": "fete",
+    "t": "La fête des ignames",
+    "d": "Célébrée en avril, après Pâques, à la manière propre à Niablé."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 168,
+  "story": [
+   "Bako est une sous-préfecture du département d'Odienné, dans le Kabadougou. En dioula comme en bambara, « Bako » signifie « derrière le fleuve » : « ba », le fleuve, et « ko », derrière.",
+   "La population, essentiellement malinké, est surtout agricole. La sous-préfecture regroupe vingt-six villages, qui se retrouvent aux grands marchés hebdomadaires, comme celui de Férémandougou."
+  ],
+  "facts": [
+   {
+    "l": "Nom",
+    "v": "« Derrière le fleuve » en dioula"
+   },
+   {
+    "l": "Villages",
+    "v": "26 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "28 835 habitants (2021)"
+   }
+  ],
+  "assets": [
+   "Des marchés hebdomadaires animés.",
+   "Une terre malinké de tradition commerçante.",
+   "L'anacarde, le riz, le maïs et l'igname."
+  ],
+  "photos": []
+ },
+ {
+  "id": 169,
+  "story": [
+   "Dioulatièdougou est une sous-préfecture du département d'Odienné, dans le Kabadougou, au nord-ouest du pays, près de la limite du district du Woroba.",
+   "Sa population, essentiellement malinké, a fortement augmenté : de 8 028 habitants en 2014 à 20 285 en 2021. Les quinze villages vivent de l'anacarde, du riz, du maïs et de l'igname."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "15 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "20 285 habitants (2021)"
+   }
+  ],
+  "assets": [
+   "Une population qui a plus que doublé en sept ans.",
+   "Les traditions malinké du Denguélé.",
+   "L'anacarde et les cultures de savane."
+  ],
+  "photos": []
+ },
+ {
+  "id": 170,
+  "story": [
+   "Selon la tradition orale, Farakaba Sylla, parti de Kamatingué près de Nioro, au Mali, reçut des devins la mission de chercher une chaîne de montagnes au pied de laquelle ses descendants s'installeraient. Le site, d'abord sénoufo, devint ainsi mandingue au milieu du XVIIe siècle. La société reste structurée autour du clan Sylla et de quatre lignages.",
+   "Le 3 août 1827, l'explorateur René Caillié arriva à Tiémé, malade du paludisme et du scorbut. Il y resta cinq mois avant de repartir vers Tombouctou, et raconta ce séjour dans son récit de voyage publié en 1830. Aujourd'hui, la sous-préfecture réunit six villages sur un plateau de 180 km², à 860 km d'Abidjan."
+  ],
+  "facts": [
+   {
+    "l": "Superficie",
+    "v": "180 km²"
+   },
+   {
+    "l": "Villages",
+    "v": "Tiémé, Zégbao, Tahanso, Komindougou, Tiémogosso, N'doniégué"
+   },
+   {
+    "l": "Pluviométrie",
+    "v": "1 300 à 1 800 mm par an"
+   },
+   {
+    "l": "René Caillié",
+    "v": "Arrivé le 3 août 1827, resté cinq mois"
+   }
+  ],
+  "assets": [
+   "Une étape historique du voyage de René Caillié vers Tombouctou.",
+   "Une organisation traditionnelle malinké préservée.",
+   "Des collines granitiques et une savane arbustive.",
+   "L'élevage et l'agriculture."
+  ],
+  "photos": [
+   {
+    "f": "Cours au centre d'action sociale de Tiemé.jpg",
+    "c": "Un cours au centre d'action sociale"
+   },
+   {
+    "f": "Décorticage.jpg",
+    "c": "Le décorticage du maïs en famille"
+   }
+  ]
  }
 ]
