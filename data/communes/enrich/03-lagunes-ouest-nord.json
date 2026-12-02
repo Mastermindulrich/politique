@@ -1795,5 +1795,397 @@
     "u": "https://fr.wikipedia.org/wiki/Laurent_Dona_Fologo"
    }
   ]
+ },
+ {
+  "id": 94,
+  "story": [
+   "Ferkessédougou, ou Ferké, est le « village de Felguessi », du nom de son fondateur Dou Felguessi ; la ville s'appelait d'abord Felguessikaha. Le chemin de fer l'a atteinte en 1929, et elle est devenue l'une des 27 premières communes du pays en 1978.",
+   "Deuxième ville du Nord après Korhogo, Ferké est le passage obligé vers le Burkina Faso et le Mali, par la route comme par le train Abidjan-Ouagadougou. La région est le pôle sucrier du pays, avec les complexes Ferké 1 et Ferké 2. La première pierre d'un port sec destiné au Mali, au Burkina Faso et au Niger a été posée le 22 mai 2021."
+  ],
+  "facts": [
+   {
+    "l": "Arrivée du train",
+    "v": "1929"
+   },
+   {
+    "l": "Chef-lieu de région",
+    "v": "Tchologo"
+   },
+   {
+    "l": "Port sec",
+    "v": "Première pierre posée en 2021"
+   },
+   {
+    "l": "Langues",
+    "v": "Une soixantaine parlées dans le département"
+   }
+  ],
+  "assets": [
+   "Un carrefour ferroviaire et routier vers le Sahel.",
+   "Le pôle sucrier du pays, avec deux complexes.",
+   "Un futur port sec et des milliers d'emplois attendus.",
+   "Un grand marché régional et un aérodrome.",
+   "Le coton, la mangue, l'arachide, le maïs et le bétail.",
+   "Des artisans et des maraîchers actifs en pleine ville."
+  ],
+  "highlights": [
+   {
+    "k": "artisanat",
+    "t": "Les fabricants de tamis",
+    "d": "Un savoir-faire artisanal toujours vivant au marché de Ferké.",
+    "photo": "Fabricant de tamis 3.jpg"
+   },
+   {
+    "k": "culture",
+    "t": "Le balafon",
+    "d": "Joueurs de balafon, instrument roi du pays sénoufo.",
+    "photo": "Joueurs de balafon.jpg"
+   }
+  ],
+  "photos": [
+   {
+    "f": "Joueurs de balafon.jpg",
+    "c": "Le balafon"
+   },
+   {
+    "f": "Fabricant de tamis 3.jpg",
+    "c": "Les fabricants de tamis"
+   },
+   {
+    "f": "Epailleurs de maïs 3.jpg",
+    "c": "Épailleurs de maïs à Ferké"
+   },
+   {
+    "f": "Jardinier dans un champ de piment à Ferké 02.jpg",
+    "c": "Un champ de piment en ville"
+   }
+  ],
+  "people": [
+   {
+    "n": "Guy-Alain Emmanuel Gauze",
+    "d": "Homme politique, ancien ministre (1952-2021).",
+    "u": "https://fr.wikipedia.org/wiki/Guy-Alain_Emmanuel_Gauze"
+   },
+   {
+    "n": "Kakpotia Marie-Claire Koulibaly-Moraldo",
+    "d": "Militante pour les droits des femmes, née en 1982.",
+    "u": "https://fr.wikipedia.org/wiki/Kakpotia_Marie-Claire_Koulibaly-Moraldo"
+   },
+   {
+    "n": "Clémentine Touré",
+    "d": "Footballeuse et entraîneuse, née en 1977.",
+    "u": "https://fr.wikipedia.org/wiki/Cl%C3%A9mentine_Tour%C3%A9"
+   }
+  ]
+ },
+ {
+  "id": 95,
+  "story": [
+   "Kong, aussi appelée Kpon, était d'abord une petite chefferie sénoufo fallafala. À partir du XIVe siècle, des marchands dioula venus de l'empire du Mali en font un grand marché où s'échangent sel et tissus du nord contre cola et or du sud. En 1710, Sékou Ouattara conquiert la ville et en fait la capitale de l'empire de Kong, qui durera jusqu'en 1895.",
+   "L'explorateur Binger y est accueilli le 20 février 1888 par le roi Karamokho-Oulé Ouattara ; il compte alors cinq mosquées à deux minarets. Détruite par Samory Touré en 1897, la ville a été reconstruite. Au début du XXe siècle, ses habitants refusèrent le passage du train, construit à 90 km, à Ferkessédougou."
+  ],
+  "facts": [
+   {
+    "l": "Empire de Kong",
+    "v": "1710-1895"
+   },
+   {
+    "l": "Fondateur de l'empire",
+    "v": "Sékou Ouattara"
+   },
+   {
+    "l": "Visite de Binger",
+    "v": "1888 et 1889"
+   },
+   {
+    "l": "Jour de marché",
+    "v": "Le lundi"
+   }
+  ],
+  "assets": [
+   "L'une des plus anciennes cités marchandes d'Afrique de l'Ouest.",
+   "Des mosquées soudanaises classées au patrimoine mondial.",
+   "Le parc national de la Comoé tout proche.",
+   "Les danses Kouroubi, Nayaou, Sabé et Djo.",
+   "Une route bitumée depuis Ferkessédougou."
+  ],
+  "highlights": [
+   {
+    "k": "site",
+    "t": "La mosquée de Samory Touré",
+    "d": "La grande mosquée de Kong.",
+    "photo": "Mosquée Samory Touré.JPG"
+   }
+  ],
+  "photos": [
+   {
+    "f": "Mosquée Samory Touré.JPG",
+    "c": "La mosquée de Samory Touré"
+   },
+   {
+    "f": "Côte d'Ivoire. 59, Marchands de tissus - Kong - (mission) Binger ; (photogr.) Monnier ; (photogr. reprod. par) Molteni (pour la conférence donnée par) Monnier - btv1b532314190.jpg",
+    "c": "Marchands de tissus à Kong, mission Binger"
+   },
+   {
+    "f": "Côte d'Ivoire. 56, Une emplette - Marché de Kong - (mission) Binger ; (photogr.) Monnier ; (photogr. reprod. par) Molteni (pour la conférence donnée par) Monnier - btv1b53231425m.jpg",
+    "c": "Au marché de Kong, mission Binger"
+   },
+   {
+    "f": "La première monnaie créée par Arthur Verdié en Côte d'Ivoire CFK (Compagnie Française de Kong).jpg",
+    "c": "La monnaie de la Compagnie française de Kong"
+   }
+  ]
+ },
+ {
+  "id": 96,
+  "story": [
+   "Ouangolodougou a été fondée au début du XVIIIe siècle par Sékou Ouattara, l'empereur de Kong, lors de la première expansion de son empire. Ses habitants dioula descendent de ses hommes ; on y parle le tchérman (gouin), le dioula et le français.",
+   "À 750 km d'Abidjan, c'est le dernier grand carrefour avant le Burkina Faso et le Mali. À 15 km, le village de Kaouara est bâti autour d'une petite mosquée en banco inscrite en 2021 au patrimoine mondial de l'UNESCO."
+  ],
+  "facts": [
+   {
+    "l": "Fondation",
+    "v": "Début du XVIIIe siècle, par Sékou Ouattara"
+   },
+   {
+    "l": "Patrimoine mondial UNESCO",
+    "v": "Mosquée de Kaouara, inscrite en 2021"
+   },
+   {
+    "l": "Sous-préfectures",
+    "v": "Ouangolo, Toumoukoro, Diawala, Niellé, Kaouara"
+   }
+  ],
+  "assets": [
+   "Le carrefour des routes du Burkina Faso et du Mali.",
+   "Une usine d'égrenage de coton.",
+   "La mosquée classée de Kaouara.",
+   "Le bétail, l'anacarde et la mangue."
+  ],
+  "photos": []
+ },
+ {
+  "id": 97,
+  "story": [
+   "Bouaké s'appelait Gbêkêkro, « la ville de Gbêkê », jusqu'en 1900 ; son nom viendrait du chef Kwa Gbêkê. Ses habitants d'origine sont les Baoulé, venus du royaume ashanti au XVIIIe siècle, et 143 villages l'entourent dans un rayon de 20 km. Le dioula y est la langue du marché.",
+   "Deuxième ville du pays, Bouaké est la capitale de la Vallée du Bandama. Desservie par le chemin de fer Abidjan-Ouagadougou, deux autoroutes et un aéroport, elle abrite un marché de gros de renommée sous-régionale, l'université Alassane-Ouattara et un CHU. Elle est jumelée avec Reutlingen, Brescia, Villeneuve-sur-Lot, Mopti et Beer-Sheva."
+  ],
+  "facts": [
+   {
+    "l": "Ancien nom",
+    "v": "Gbêkêkro, jusqu'en 1900"
+   },
+   {
+    "l": "Rang national",
+    "v": "2e ville du pays"
+   },
+   {
+    "l": "Capitale de district",
+    "v": "Vallée du Bandama"
+   },
+   {
+    "l": "Barrage de la Loka",
+    "v": "33 millions de m³, depuis 1964"
+   },
+   {
+    "l": "Villages",
+    "v": "143 dans un rayon de 20 km"
+   }
+  ],
+  "assets": [
+   "Le grand marché de gros, plaque tournante entre le Nord et le Sud.",
+   "Un nœud ferroviaire, autoroutier et aéroportuaire.",
+   "L'université Alassane-Ouattara, un CHU et l'Institut Pierre Richet.",
+   "Le centre culturel Jacques-Aka et le festival Bobalo.",
+   "Un climat plus sec et ensoleillé que sur la côte.",
+   "Une ville de champions : Yaya et Kolo Touré."
+  ],
+  "highlights": [
+   {
+    "k": "fete",
+    "t": "Le festival Bobalo",
+    "d": "Marché traditionnel et culture baoulé à l'honneur.",
+    "photo": "Le marché traditionnel.jpg"
+   },
+   {
+    "k": "culture",
+    "t": "Une scène musicale",
+    "d": "Bouaké a accueilli la clôture du FEMUA 15.",
+    "photo": "Concert de cloture du FEMUA15 à Bouaké 43.jpg"
+   },
+   {
+    "k": "site",
+    "t": "Le rail d'Abidjan au Niger",
+    "d": "La ligne, construite de 1904 à 1914 jusqu'à Bouaké, a fait de la ville un grand carrefour.",
+    "photo": "Construction du chemin de fer de la Cote d'Ivoire d'Abidjan a Bouake (316 km).jpg"
+   }
+  ],
+  "photos": [
+   {
+    "f": "Construction du chemin de fer de la Cote d'Ivoire d'Abidjan a Bouake (316 km).jpg",
+    "c": "Le rail d'Abidjan au Niger"
+   },
+   {
+    "f": "Concert de cloture du FEMUA15 à Bouaké 43.jpg",
+    "c": "Une scène musicale"
+   },
+   {
+    "f": "Le marché traditionnel.jpg",
+    "c": "Le festival Bobalo"
+   },
+   {
+    "f": "Bouaké Collage.jpg",
+    "c": "Bouaké en images"
+   },
+   {
+    "f": "Amphi B au campus 2 de l'Université Alassane Ouattara à Bouaké.jpg",
+    "c": "L'université Alassane-Ouattara"
+   },
+   {
+    "f": "Vendeur d'aubergines à Bouaké 01.jpg",
+    "c": "Un vendeur d'aubergines"
+   },
+   {
+    "f": "Ciflampai.jpg",
+    "c": "La cérémonie de la flamme de la paix à Bouaké"
+   }
+  ],
+  "people": [
+   {
+    "n": "Yaya Touré",
+    "d": "Footballeur, quatre fois Ballon d'or africain, né en 1983.",
+    "u": "https://fr.wikipedia.org/wiki/Yaya_Tour%C3%A9"
+   },
+   {
+    "n": "Kolo Touré",
+    "d": "Footballeur international, né en 1981.",
+    "u": "https://fr.wikipedia.org/wiki/Kolo_Tour%C3%A9"
+   },
+   {
+    "n": "Amara Essy",
+    "d": "Diplomate, ancien ministre des Affaires étrangères, né en 1944.",
+    "u": "https://fr.wikipedia.org/wiki/Essy_Amara"
+   },
+   {
+    "n": "Cheick Cissé",
+    "d": "Champion olympique de taekwondo en 2016, né en 1993.",
+    "u": "https://fr.wikipedia.org/wiki/Cheick_Ciss%C3%A9"
+   }
+  ]
+ },
+ {
+  "id": 98,
+  "story": [
+   "Béoumi est une ville baoulé du Gbêkê, près de Bouaké et des rives du lac de Kossou. Le département couvre 2 554 km², et la sous-préfecture compte 54 villages.",
+   "La commune est la terre natale de la chanteuse Antoinette Konan et de plusieurs personnalités nationales."
+  ],
+  "facts": [
+   {
+    "l": "Département",
+    "v": "2 554 km²"
+   },
+   {
+    "l": "Villages",
+    "v": "54 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Le lac de Kossou, pour la pêche et les paysages.",
+   "L'igname, l'anacarde et les cultures vivrières.",
+   "Une terre d'artistes et de personnalités."
+  ],
+  "people": [
+   {
+    "n": "Antoinette Konan",
+    "d": "Chanteuse, née en 1960.",
+    "u": "https://fr.wikipedia.org/wiki/Antoinette_Konan"
+   },
+   {
+    "n": "Adolphe Konan Saraka",
+    "d": "Pharmacien et homme politique, né en 1953.",
+    "u": "https://fr.wikipedia.org/wiki/Adolphe_Konan_Saraka"
+   },
+   {
+    "n": "Traoré Bakari",
+    "d": "Avocat, né en 1956.",
+    "u": "https://fr.wikipedia.org/wiki/Traor%C3%A9_Bakari"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 99,
+  "story": [
+   "Le nom Botro vient de « Bohessro », la forêt qui fait peur. La localité, appelée aussi Kouadio Kro, est la terre des Baoulé Satiklan, dont le roi est Nanan Totokra IV.",
+   "Botro est à 40 km de Bouaké par une route bitumée. Chef-lieu de département, elle compte 53 villages dans sa sous-préfecture."
+  ],
+  "facts": [
+   {
+    "l": "Signification du nom",
+    "v": "« La forêt qui fait peur »"
+   },
+   {
+    "l": "Roi",
+    "v": "Nanan Totokra IV"
+   },
+   {
+    "l": "Distance de Bouaké",
+    "v": "40 km, route bitumée"
+   }
+  ],
+  "assets": [
+   "Une royauté satiklan respectée.",
+   "Une route bitumée vers Bouaké.",
+   "L'igname, l'anacarde et le manioc.",
+   "Le club Aukas FC."
+  ],
+  "people": [
+   {
+    "n": "Amandine Allou Affoué",
+    "d": "Athlète, sprinteuse, née en 1980.",
+    "u": "https://fr.wikipedia.org/wiki/Amandine_Allou_Affou%C3%A9"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 100,
+  "story": [
+   "Sakassou est la capitale traditionnelle du peuple baoulé et le siège de son royaume, héritier de la reine Abla Pokou. Le département est peuplé de Baoulé Oualèbo, le groupe royal, et Ayahou, ainsi que de Yohouré.",
+   "À 43 km de Bouaké, la ville est reliée à Bouaflé par une navette sur le lac de Kossou. Sa sous-préfecture compte 89 villages."
+  ],
+  "facts": [
+   {
+    "l": "Rôle",
+    "v": "Siège du royaume baoulé"
+   },
+   {
+    "l": "Peuples",
+    "v": "Baoulé Oualèbo et Ayahou, Yohouré"
+   },
+   {
+    "l": "Villages",
+    "v": "89 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "La cour royale du peuple baoulé.",
+   "Une navette sur le lac de Kossou vers Bouaflé.",
+   "Le chant choral, fierté de la ville.",
+   "L'igname, le pagne baoulé et l'anacarde."
+  ],
+  "photos": [
+   {
+    "f": "Chorale sakassou 1.jpg",
+    "c": "Un pupitre de la chorale de Sakassou"
+   }
+  ],
+  "people": [
+   {
+    "n": "Éliane Ekra",
+    "d": "Médecin, professeure d'anthropologie et femme politique, née en 1955.",
+    "u": "https://fr.wikipedia.org/wiki/Eliane_Ekra"
+   }
+  ]
  }
 ]
