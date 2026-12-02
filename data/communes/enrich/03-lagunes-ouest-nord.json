@@ -1324,5 +1324,476 @@
     "u": "https://fr.wikipedia.org/wiki/Guy_Kalou"
    }
   ]
+ },
+ {
+  "id": 87,
+  "story": [
+   "Selon la tradition orale rapportée par les griots, Boundiali aurait été fondée au XIVe siècle. Ses habitants, les Boundialiyés, sont surtout sénoufo, avec des Malinké et des Peuls ; ils vivent de l'agriculture, de l'élevage et du commerce.",
+   "Capitale de la Bagoué, la ville est à 96 km de Korhogo et 120 km de Tengréla. Le coton, introduit à l'époque coloniale, y est roi : deux usines d'égrenage d'une capacité de 70 000 tonnes chacune le traitent, et tisserands et couturiers en font pagnes et boubous sur mesure. Une centrale solaire photovoltaïque a été inaugurée en 2024."
+  ],
+  "facts": [
+   {
+    "l": "Chef-lieu de région",
+    "v": "Bagoué"
+   },
+   {
+    "l": "Fondation",
+    "v": "XIVe siècle, selon les griots"
+   },
+   {
+    "l": "Usines d'égrenage",
+    "v": "2, de 70 000 t par an chacune"
+   },
+   {
+    "l": "Centrale solaire",
+    "v": "Inaugurée en 2024"
+   }
+  ],
+  "assets": [
+   "La capitale du coton ivoirien, du champ au boubou.",
+   "Une centrale solaire photovoltaïque.",
+   "Une faune de savane : hippopotames de la Bagoué, babouins, cobes de Buffon.",
+   "Le marché, ses ignames et ses étals colorés.",
+   "La ville natale de l'écrivain Ahmadou Kourouma."
+  ],
+  "highlights": [
+   {
+    "k": "nature",
+    "t": "Les hippopotames de la Bagoué",
+    "d": "La rivière abrite des hippopotames près de Boundiali.",
+    "photo": "Hippobagoue.jpg"
+   },
+   {
+    "k": "artisanat",
+    "t": "Tisserands et couturiers",
+    "d": "Le coton local est tissé puis cousu en pagnes et boubous sur mesure.",
+    "photo": "CotonBoundiali.jpg"
+   }
+  ],
+  "photos": [
+   {
+    "f": "CotonBoundiali.jpg",
+    "c": "Tisserands et couturiers"
+   },
+   {
+    "f": "Hippobagoue.jpg",
+    "c": "Les hippopotames de la Bagoué"
+   },
+   {
+    "f": "Ville de Boundiali.jpg",
+    "c": "Boundiali vue du château d'eau"
+   },
+   {
+    "f": "Ignames-boundiali.jpg",
+    "c": "Ignames au marché de Boundiali"
+   },
+   {
+    "f": "Peulsboundiali.jpg",
+    "c": "Femmes peules au marché"
+   },
+   {
+    "f": "Villagesenoufo.jpg",
+    "c": "Un village sénoufo traditionnel"
+   },
+   {
+    "f": "Antilope-boundiali.jpg",
+    "c": "Un cobe de Buffon"
+   },
+   {
+    "f": "Babouins-boundiali.jpg",
+    "c": "Babouins de la région"
+   }
+  ],
+  "people": [
+   {
+    "n": "Ahmadou Kourouma",
+    "d": "Écrivain, auteur des Soleils des indépendances (1927-2003).",
+    "u": "https://fr.wikipedia.org/wiki/Ahmadou_Kourouma"
+   },
+   {
+    "n": "Muriel Diallo",
+    "d": "Écrivaine et illustratrice, née en 1967.",
+    "u": "https://fr.wikipedia.org/wiki/Muriel_Diallo"
+   },
+   {
+    "n": "Teeyah",
+    "d": "Chanteuse, née en 1986.",
+    "u": "https://fr.wikipedia.org/wiki/Teeyah"
+   },
+   {
+    "n": "Mamadou Koné",
+    "d": "Magistrat, ancien président du Conseil constitutionnel, né en 1952.",
+    "u": "https://fr.wikipedia.org/wiki/Mamadou_Kon%C3%A9_(homme_politique)"
+   }
+  ]
+ },
+ {
+  "id": 88,
+  "story": [
+   "Kouto a été fondée par le patriarche Nonnougou Koné, à l'origine de la chefferie. C'est à Kouto que Samory Touré reçut les envoyés de Gbon Coulibaly, chef de Korhogo, pour négocier l'entrée pacifique de la région dans son empire. Le chef de canton Koné Nanourou, investi en 1959 et surnommé « l'architecte de la paix », a œuvré pour la cohésion et l'état civil.",
+   "Département depuis mars 2008, Kouto possède une petite mosquée en banco qui pourrait dater du XVIIe siècle, inscrite en 2021 au patrimoine mondial de l'UNESCO, et une maison royale traditionnelle remarquable. En 2026, la ville a accueilli le festival Porlahla, avec des troupes de Côte d'Ivoire, du Mali, du Togo et d'ailleurs."
+  ],
+  "facts": [
+   {
+    "l": "Patrimoine mondial UNESCO",
+    "v": "Mosquée soudanaise, inscrite en 2021"
+   },
+   {
+    "l": "Département",
+    "v": "Depuis mars 2008"
+   },
+   {
+    "l": "Festival",
+    "v": "Porlahla"
+   }
+  ],
+  "assets": [
+   "Une mosquée soudanaise classée au patrimoine mondial.",
+   "La maison royale traditionnelle de Kouto.",
+   "Le festival Porlahla, vitrine des danses sénoufo et ouest-africaines.",
+   "Les perles d'argile et l'artisanat sénoufo.",
+   "Le coton, la mangue, l'anacarde et l'arachide.",
+   "Un lycée public, deux lycées privés et un centre de formation professionnelle."
+  ],
+  "highlights": [
+   {
+    "k": "site",
+    "t": "La maison royale",
+    "d": "Un exemple remarquable d'architecture traditionnelle.",
+    "photo": "Maison traditionnelle royale de Kouto 01.jpg"
+   },
+   {
+    "k": "fete",
+    "t": "Le festival Porlahla",
+    "d": "Danses sénoufo, forgerons, Boloye, et le balafoniste Néba Solo en 2026.",
+    "photo": "Danse traditionnelle sénoufo au festival Porlahla 2026.jpg"
+   },
+   {
+    "k": "culture",
+    "t": "Le Boloye",
+    "d": "La danse de l'homme panthère, l'une des grandes danses sénoufo.",
+    "photo": "Danse Boloye (danse de l'homme panthère).jpg"
+   }
+  ],
+  "photos": [
+   {
+    "f": "Danse Boloye (danse de l'homme panthère).jpg",
+    "c": "Le Boloye"
+   },
+   {
+    "f": "Danse traditionnelle sénoufo au festival Porlahla 2026.jpg",
+    "c": "Le festival Porlahla"
+   },
+   {
+    "f": "Maison traditionnelle royale de Kouto 01.jpg",
+    "c": "La maison royale"
+   },
+   {
+    "f": "Mosquée traditionnelle du type Soudanaise 01.jpg",
+    "c": "La mosquée soudanaise de Kouto"
+   },
+   {
+    "f": "L'intérieur de la mosquée traditionnelle du type Soudanaise 10.jpg",
+    "c": "L'intérieur de la mosquée"
+   },
+   {
+    "f": "Forgerons sénoufos au festival Porlahla 2026.jpg",
+    "c": "Forgerons sénoufo au festival Porlahla"
+   },
+   {
+    "f": "L'artiste Néba Solo 02.jpg",
+    "c": "Néba Solo au festival Porlahla"
+   },
+   {
+    "f": "Coiffure en perle 01.jpg",
+    "c": "Coiffure en perles"
+   },
+   {
+    "f": "Danse du N'goron (en pays sénoufo) 01.jpg",
+    "c": "La danse du N'goron"
+   }
+  ],
+  "people": [
+   {
+    "n": "Bruno Nabagné Koné",
+    "d": "Homme politique, ancien ministre, né en 1960.",
+    "u": "https://fr.wikipedia.org/wiki/Bruno_Kon%C3%A9"
+   },
+   {
+    "n": "Armand Koné",
+    "d": "Évêque catholique, né en 1969.",
+    "u": "https://fr.wikipedia.org/wiki/Armand_Kon%C3%A9"
+   },
+   {
+    "n": "Traoré Dossahoua André",
+    "d": "Botaniste, né en 1945.",
+    "u": "https://fr.wikipedia.org/wiki/Traor%C3%A9_Dossahoua_Andr%C3%A9"
+   }
+  ]
+ },
+ {
+  "id": 89,
+  "story": [
+   "Kébé Ballo, chasseur et forgeron venu de Daragani, construisit la première case de la ville vers la fin du XVIe siècle, près d'un lac et d'un iroko. Les voyageurs accrochaient leurs bagages aux fourches de l'arbre pour se reposer, d'où le nom. René Caillié y fit halte en janvier 1828 avec une caravane de 500 à 600 personnes ; l'explorateur François Crozat y mourut en 1892.",
+   "Sénoufo Kadilé et Malinké Wangara forment la population de cette ville frontière du Mali. Sa mosquée Bôgô Missiri, en banco, bâtie au XVIIe siècle par le maître maçon Massa Flatè, est inscrite au patrimoine mondial de l'UNESCO depuis 2021."
+  ],
+  "facts": [
+   {
+    "l": "Fondation",
+    "v": "Fin du XVIe siècle"
+   },
+   {
+    "l": "Patrimoine mondial UNESCO",
+    "v": "Mosquée Bôgô Missiri, inscrite en 2021"
+   },
+   {
+    "l": "Passage de René Caillié",
+    "v": "Janvier 1828"
+   },
+   {
+    "l": "Frontière",
+    "v": "Mali"
+   }
+  ],
+  "assets": [
+   "Une mosquée du XVIIe siècle classée au patrimoine mondial.",
+   "La case du fondateur, toujours debout.",
+   "Les maisons à terrasse de style bambara.",
+   "La pierre sacrée de Papara, rendue célèbre par la chanteuse Zélé de Papara.",
+   "Un vaste champ de karité, le coton, l'anacarde et l'élevage."
+  ],
+  "highlights": [
+   {
+    "k": "culture",
+    "t": "La pierre sacrée de Papara",
+    "d": "À 20 km, un lieu sacré connu grâce à l'artiste sénoufo Zélé de Papara."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 90,
+  "story": [
+   "Korhogo vient du sénoufo « kor-go », l'héritage. La ville aurait été fondée au XIVe siècle par Nangui, un patriarche sénoufo, sur une ancienne route commerciale vers la côte ; elle reste la capitale du peuple sénoufo, surnommée la « cité du Poro ».",
+   "Plus grande ville du Nord, avec 440 926 habitants en 2021, Korhogo est la capitale du district des Savanes, à 635 km d'Abidjan. Le mont Korhogo, d'origine volcanique, domine une savane de baobabs, de karités et de nérés, où vivent calaos, babouins et cobes de Buffon. La ville a un aéroport, une université et un grand marché."
+  ],
+  "facts": [
+   {
+    "l": "Signification du nom",
+    "v": "« L'héritage » en sénoufo"
+   },
+   {
+    "l": "Surnom",
+    "v": "La cité du Poro"
+   },
+   {
+    "l": "Capitale de district",
+    "v": "Savanes"
+   },
+   {
+    "l": "Pluviométrie",
+    "v": "Environ 1 243 mm par an"
+   }
+  ],
+  "assets": [
+   "La capitale culturelle du pays sénoufo.",
+   "Le quartier des sculpteurs, les toiles peintes et les tisserands.",
+   "Le musée régional Péléforo Gbon Coulibaly.",
+   "L'université Péléforo-Gbon-Coulibaly et un aéroport.",
+   "Le karité, le coton, la mangue et l'anacarde.",
+   "Une porte vers le Mali et le Burkina Faso."
+  ],
+  "highlights": [
+   {
+    "k": "site",
+    "t": "Les rochers sacrés",
+    "d": "Des rochers de sacrifice et de prière, au nord de la ville.",
+    "photo": "Rocher sacré Korhogo.jpg"
+   },
+   {
+    "k": "nature",
+    "t": "Le calao, oiseau fétiche",
+    "d": "Le calao est l'animal emblématique du peuple sénoufo."
+   },
+   {
+    "k": "saveurs",
+    "t": "Le beurre de karité",
+    "d": "Le fruit de l'« arbre miracle » donne un beurre qui remplace l'huile en cuisine."
+   }
+  ],
+  "photos": [
+   {
+    "f": "Rocher sacré Korhogo.jpg",
+    "c": "Les rochers sacrés"
+   },
+   {
+    "f": "Le Mont Korhogo 02.jpg",
+    "c": "Le mont Korhogo"
+   },
+   {
+    "f": "Intérieur du Musée régional de Korhogo.jpg",
+    "c": "L'intérieur du musée régional"
+   },
+   {
+    "f": "Mairie de Korhogo.jpg",
+    "c": "La mairie de Korhogo"
+   },
+   {
+    "f": "Korhogo à Moto 01.jpg",
+    "c": "Korhogo, la ville des motos"
+   },
+   {
+    "f": "Braiseur de volailles de la ville de Korhogo 02.jpg",
+    "c": "Un braiseur de volailles"
+   }
+  ],
+  "people": [
+   {
+    "n": "Yssouf Koné",
+    "d": "Footballeur international, né en 1982.",
+    "u": "https://fr.wikipedia.org/wiki/Yssouf_Kon%C3%A9"
+   },
+   {
+    "n": "Bamba Bakary",
+    "d": "Acteur et humoriste, né en 1948.",
+    "u": "https://fr.wikipedia.org/wiki/Bamba_Bakary"
+   },
+   {
+    "n": "Nasseneba Touré Diané",
+    "d": "Femme politique, ancienne ministre, née en 1972.",
+    "u": "https://fr.wikipedia.org/wiki/Nasseneba_Tour%C3%A9_Dian%C3%A9"
+   },
+   {
+    "n": "Issa Malick Coulibaly",
+    "d": "Médecin et homme politique, né en 1953.",
+    "u": "https://fr.wikipedia.org/wiki/Issa_Malick_Coulibaly"
+   }
+  ]
+ },
+ {
+  "id": 91,
+  "story": [
+   "Détaché de Korhogo, le département de Dikodougou couvre 2 472 km² et trois sous-préfectures : Dikodougou, Guiembé et Boron.",
+   "Ses habitants d'origine sont des Sénoufo Koufoulo et Fodonon, rejoints par des Malinké, des Akan, des Wê et des ressortissants de la CEDEAO."
+  ],
+  "facts": [
+   {
+    "l": "Département",
+    "v": "2 472 km², 3 sous-préfectures"
+   },
+   {
+    "l": "Peuples d'origine",
+    "v": "Sénoufo Koufoulo et Fodonon"
+   },
+   {
+    "l": "Villages",
+    "v": "29 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Les masques sénoufo koufoulo.",
+   "Le coton, l'anacarde, la mangue et l'igname.",
+   "Une population diverse et accueillante."
+  ],
+  "photos": []
+ },
+ {
+  "id": 92,
+  "story": [
+   "M'Bengué est une ville sénoufo du Poro, à 75 km de Korhogo et à la frontière du Mali, avec quelques campements peuls alentour.",
+   "Elle compte deux usines de coton, dont celle d'Ivoire Coton, et se trouve à quelques kilomètres de la mine d'or de Tongon. Dans la sous-préfecture, la petite mosquée en banco de Nambira, des XVIIIe-XIXe siècles, est inscrite au patrimoine mondial de l'UNESCO depuis 2021. L'écrivain Erik Orsenna a raconté la région dans « Voyage aux pays du coton »."
+  ],
+  "facts": [
+   {
+    "l": "Patrimoine mondial UNESCO",
+    "v": "Mosquée de Nambira, inscrite en 2021"
+   },
+   {
+    "l": "Mine d'or",
+    "v": "Tongon, à quelques kilomètres"
+   },
+   {
+    "l": "Distance de Korhogo",
+    "v": "75 km"
+   }
+  ],
+  "assets": [
+   "L'or blanc : deux usines de coton.",
+   "L'or jaune : la mine de Tongon.",
+   "Une mosquée classée au patrimoine mondial.",
+   "Les vergers d'anacardiers et le maraîchage."
+  ],
+  "photos": [
+   {
+    "f": "La cour du Collège moderne Fanta Kader de M'bengué.jpg",
+    "c": "Le collège moderne Fanta Kader"
+   }
+  ]
+ },
+ {
+  "id": 93,
+  "story": [
+   "Sinématiali est une ville sénoufo nafaanra et malinké du Poro, entourée de 91 villages, comme Gnouakaha, Katingaha et Kolokaha. Elle fut attaquée en 1892 par Babemba Traoré, roi de Sikasso.",
+   "La tradition y est vivante : sortie des jeunes initiés du Poro, les tchonpiblé, et masque tchièwole, originaire de Sinématiali, présenté au festival Porlahla. L'éco-ferme de Lokoli accueille les visiteurs parmi grues couronnées, autruches, paons et tortues."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "91"
+   },
+   {
+    "l": "Peuples",
+    "v": "Sénoufo nafaanra, Malinké"
+   },
+   {
+    "l": "Écotourisme",
+    "v": "Éco-ferme de Lokoli"
+   }
+  ],
+  "assets": [
+   "L'éco-ferme de Lokoli, un parc animalier à visiter en famille.",
+   "Le masque tchièwole et les danses des initiés du Poro.",
+   "La mangue, le coton et l'anacarde.",
+   "Un centre de collecte des produits vivriers."
+  ],
+  "highlights": [
+   {
+    "k": "culture",
+    "t": "Le masque tchièwole",
+    "d": "Un masque originaire de Sinématiali, expression de la culture sénoufo.",
+    "photo": "Le masque tchièwole.jpg"
+   },
+   {
+    "k": "culture",
+    "t": "Les tchonpiblé",
+    "d": "Les nouveaux initiés qui sortent du bois sacré.",
+    "photo": "Les tchonpiblé de Sinématiali.jpg"
+   }
+  ],
+  "photos": [
+   {
+    "f": "Les tchonpiblé de Sinématiali.jpg",
+    "c": "Les tchonpiblé"
+   },
+   {
+    "f": "Le masque tchièwole.jpg",
+    "c": "Le masque tchièwole"
+   },
+   {
+    "f": "Couple paon Eco-ferme Lokoli à Sinematiali.jpg",
+    "c": "Un couple de paons à Lokoli"
+   },
+   {
+    "f": "Grue Couronnée vue à LOKOLI - Sinématiali 2.jpg",
+    "c": "Une grue couronnée à Lokoli"
+   }
+  ],
+  "people": [
+   {
+    "n": "Laurent Dona Fologo",
+    "d": "Ancien président du Conseil économique et social (1939-2021).",
+    "u": "https://fr.wikipedia.org/wiki/Laurent_Dona_Fologo"
+   }
+  ]
  }
 ]
