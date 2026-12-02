@@ -105,7 +105,7 @@ for (const c of communes) {
     const ref = typeof p === "string" ? { f: p } : p;
     const im = byFile.get(bare(ref.f));
     if (!im) { problems.push(`${c.name}: unknown photo ${ref.f}`); return null; }
-    return { file: im.file, thumb: im.thumb, page: im.page, artist: im.artist || "Wikimedia Commons", license: im.license, licenseUrl: im.licenseUrl || undefined, caption: ref.c, width: im.width, height: im.height };
+    return { file: im.file, thumb: im.thumb, page: im.page, artist: im.artist || (im.file.startsWith("Openverse:") ? (im as { provider?: string }).provider || "Openverse" : "Wikimedia Commons"), license: im.license, licenseUrl: im.licenseUrl || undefined, caption: ref.c, width: im.width, height: im.height };
   }).filter(Boolean);
   const highlights = e.highlights.map((h) => {
     if (!KINDS.has(h.k)) problems.push(`${c.name}: unknown kind ${h.k}`);

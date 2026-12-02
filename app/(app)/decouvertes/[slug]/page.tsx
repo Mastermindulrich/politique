@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-/** Author and licence of a photo, as Wikimedia Commons requires. */
+/** Author and licence of a photo, as Wikimedia Commons and the free licences require. */
 function Credit({ p, className = "" }: { p: Photo; className?: string }) {
   return (
     <span className={`text-[11.5px] leading-snug text-muted ${className}`}>
@@ -324,8 +324,8 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
         </ul>
         <p className="mt-3 text-[12.5px] leading-relaxed text-muted">
           {fr
-            ? "Présentation rédigée par POLITIQUE à partir de sources publiques. Les photos viennent de Wikimedia Commons et restent la propriété de leurs auteurs."
-            : "Presentation written by POLITIQUE from public sources (in French). Photos come from Wikimedia Commons and remain the property of their authors."}
+            ? "Présentation rédigée par POLITIQUE à partir de sources publiques. Les photos viennent de Wikimedia Commons et d\u2019autres banques d\u2019images libres, et restent la propriété de leurs auteurs."
+            : "Presentation written by POLITIQUE from public sources (in French). Photos come from Wikimedia Commons and other free image libraries, and remain the property of their authors."}
         </p>
       </section>
     </>

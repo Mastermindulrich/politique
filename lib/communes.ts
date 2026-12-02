@@ -107,6 +107,8 @@ export const formatPopulation = (n: number, lang: "fr" | "en") => new Intl.Numbe
 
 /** A photo at one of Wikimedia's standard thumbnail widths (500 for cards, 960 for the cover). */
 export function photoUrl(p: Photo, w: 250 | 500 | 960) {
+  // Openverse photos (Flickr and other free sources): its own small thumbnail for cards, the original otherwise.
+  if (p.file.startsWith("Openverse:")) return w < 960 ? `https://api.openverse.org/v1/images/${p.file.slice(10)}/thumb/` : p.thumb;
   const clean = p.thumb.split("?")[0]!;
   if (p.width && p.width <= w) return clean;
   return clean.replace(/\/\d+px-/, `/${w}px-`);
