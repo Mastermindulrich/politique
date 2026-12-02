@@ -567,7 +567,8 @@
    "L'igname, l'anacarde et le manioc.",
    "Les traditions baoulé : pagnes, danses et fête de l'igname."
   ],
-  "photos": []
+  "photos": [],
+  "facts": []
  },
  {
   "id": 141,
@@ -682,10 +683,6 @@
    {
     "l": "Altitude",
     "v": "428 m"
-   },
-   {
-    "l": "Distance d'Abidjan",
-    "v": "950 km"
    }
   ],
   "assets": [
@@ -1464,10 +1461,6 @@
    {
     "l": "Villages",
     "v": "16 (tribus Abbè et N'Djé)"
-   },
-   {
-    "l": "Distance d'Abidjan",
-    "v": "290 km"
    },
    {
     "l": "Rivières",
@@ -2250,10 +2243,6 @@
     "v": "77 km²"
    },
    {
-    "l": "Distance d'Abidjan",
-    "v": "94 km"
-   },
-   {
     "l": "Premier comptoir",
     "v": "1637"
    },
@@ -2392,10 +2381,6 @@
    {
     "l": "Population",
     "v": "118 388 habitants (2021)"
-   },
-   {
-    "l": "Distance d'Abidjan",
-    "v": "≈ 50 km"
    },
    {
     "l": "Popo Carnaval",
@@ -2598,10 +2583,6 @@
    {
     "l": "Température moyenne",
     "v": "25 °C"
-   },
-   {
-    "l": "Distance d'Abidjan",
-    "v": "700 km"
    },
    {
     "l": "Peuple",
