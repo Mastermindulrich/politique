@@ -630,5 +630,699 @@
    }
   ],
   "photos": []
+ },
+ {
+  "id": 75,
+  "story": [
+   "Selon la tradition, Man tirerait son nom du sacrifice de Manlé, fille unique du patriarche Gbê, chef de canton de Gbêpleu, à la fin du XIXe siècle, dans la forêt sacrée de Gbêpleu. Cette forêt est aujourd'hui protégée et fait partie du patrimoine de la région.",
+   "Onzième ville du pays en 2021, avec près de 242 000 habitants, Man est la capitale du district des Montagnes. Yacouba, Wobé et Toura y vivent avec des Guéré, Mahou, Malinké, Koyaka, Sénoufo et Baoulé. La ville se trouve entre le mont Tonkoui et le mont Toura, parmi les plus hauts du pays, et la Dent de Man attire randonneurs et grimpeurs."
+  ],
+  "facts": [
+   {
+    "l": "Surnom",
+    "v": "La ville aux 18 montagnes"
+   },
+   {
+    "l": "Rang national",
+    "v": "11e ville du pays (2021)"
+   },
+   {
+    "l": "Université",
+    "v": "Université de Man : agroforesterie, tourisme, mines"
+   },
+   {
+    "l": "Écoles",
+    "v": "44 écoles primaires, 2 lycées, 8 collèges"
+   }
+  ],
+  "assets": [
+   "Les cascades, la Dent de Man et le mont Tonkoui, grands sites touristiques.",
+   "La forêt sacrée de Gbêpleu, site patrimonial protégé.",
+   "Une université tournée vers l'agroforesterie, le tourisme et les mines.",
+   "Le café, le cacao, le riz de montagne et le bois.",
+   "Un artisanat réputé : masques, sculpture, travail des pierres et des métaux.",
+   "Une ville de sportifs : footballeurs et sprinteurs internationaux."
+  ],
+  "highlights": [
+   {
+    "k": "site",
+    "t": "La forêt sacrée de Gbêpleu",
+    "d": "Le lieu du récit fondateur de la ville, aujourd'hui protégé."
+   },
+   {
+    "k": "culture",
+    "t": "Une ville universitaire",
+    "d": "L'université de Man forme aux métiers de l'agroforesterie, du tourisme, des mines et de l'énergie."
+   }
+  ],
+  "photos": [
+   {
+    "f": "Mairie Annexe de Man.jpg",
+    "c": "La mairie annexe de Man"
+   }
+  ],
+  "people": [
+   {
+    "n": "Robert Guéï",
+    "d": "Militaire, chef de l'État de 1999 à 2000 (1941-2002).",
+    "u": "https://fr.wikipedia.org/wiki/Robert_Gu%C3%A9%C3%AF"
+   },
+   {
+    "n": "Arthur Cissé",
+    "d": "Sprinteur, recordman ivoirien du 100 m, né en 1996.",
+    "u": "https://fr.wikipedia.org/wiki/Arthur_Ciss%C3%A9"
+   },
+   {
+    "n": "Maboundou Koné",
+    "d": "Sprinteuse, née en 1997.",
+    "u": "https://fr.wikipedia.org/wiki/Maboundou_Kon%C3%A9"
+   },
+   {
+    "n": "Jean-Jacques Domoraud",
+    "d": "Footballeur, né en 1981.",
+    "u": "https://fr.wikipedia.org/wiki/Jean-Jacques_Domoraud"
+   },
+   {
+    "n": "Yann Gboho",
+    "d": "Footballeur, né en 2001.",
+    "u": "https://fr.wikipedia.org/wiki/Yann_Gboho"
+   }
+  ]
+ },
+ {
+  "id": 76,
+  "story": [
+   "Biangouin, « au-dessus du mont Bian », désignait un petit village perché sur le mont. Le nom est devenu Biankouma ; ses habitants sont les Bianois et les Bianoises. Sous-préfecture en 1961, la ville est devenue commune en 1985.",
+   "Biankouma est divisée entre une vieille ville aux maisons richement décorées, typique de l'habitat yacouba, et une ville nouvelle. Elle est connue pour ses cases à fétiches, ses danses goua et ses tisserands qui teignent à l'indigo. Yacouba, Toura et Mahou y vivent, dans un relief accidenté couvert de forêts."
+  ],
+  "facts": [
+   {
+    "l": "Signification du nom",
+    "v": "« Au-dessus du mont Bian »"
+   },
+   {
+    "l": "Sous-préfecture",
+    "v": "2 640 km², 88 villages"
+   },
+   {
+    "l": "Climat",
+    "v": "Doux, rarement plus de 30 °C"
+   },
+   {
+    "l": "Commune",
+    "v": "Depuis 1985"
+   }
+  ],
+  "assets": [
+   "La vieille ville yacouba aux maisons ornées.",
+   "Les toiles bleu et blanc teintes à l'indigo.",
+   "Les danses goua et les cases à fétiches.",
+   "Le parc national du Mont Sangbé tout proche.",
+   "Un climat doux de montagne."
+  ],
+  "highlights": [
+   {
+    "k": "culture",
+    "t": "Les danses goua",
+    "d": "Une tradition qui fait la réputation de Biankouma."
+   }
+  ],
+  "photos": [
+   {
+    "f": "Biankouma2.jpg",
+    "c": "Vue partielle de Biankouma"
+   },
+   {
+    "f": "Fête à Gan.jpg",
+    "c": "Fête au village de Gan"
+   },
+   {
+    "f": "GAN-VILLAGE.jpg",
+    "c": "Le village de Gan, près de Biankouma"
+   }
+  ],
+  "people": [
+   {
+    "n": "Luc Sigui",
+    "d": "Chanteur ivoirien, né en 1968.",
+    "u": "https://fr.wikipedia.org/wiki/Luc_Sigui"
+   }
+  ]
+ },
+ {
+  "id": 77,
+  "story": [
+   "Danané s'appelait Fort Hittos, du nom du poste militaire fondé en 1906 par le lieutenant français Laurent. Surnommée la « cité des ronces », elle est devenue commune en 1985.",
+   "La ville est à 25 km du Liberia et à 30 km de la Guinée, près du point où se rencontrent les trois pays. Les Dan, ou Yacouba, y vivent en harmonie avec une population venue de tout le pays et de la sous-région ; animistes, chrétiens et musulmans s'y côtoient."
+  ],
+  "facts": [
+   {
+    "l": "Ancien nom",
+    "v": "Fort Hittos (1906)"
+   },
+   {
+    "l": "Surnom",
+    "v": "La cité des ronces"
+   },
+   {
+    "l": "Pluviométrie",
+    "v": "Jusqu'à 1 676 mm, 7 à 9 mois de pluie"
+   },
+   {
+    "l": "Football",
+    "v": "AS Lianes, Ligue 2"
+   }
+  ],
+  "assets": [
+   "Le pont de lianes de Lieupleu et le mont Nimba.",
+   "Une terre très fertile pour le café, le cacao, le riz et la cola.",
+   "Une ville carrefour vers la Guinée et le Liberia.",
+   "La culture dan : masques, échassiers et danses.",
+   "Une terre d'artistes, de peintres et de cinéastes."
+  ],
+  "photos": [
+   {
+    "f": "Pont entre Danané et Man (Côte d'Ivoire) - btv1b10120161v (1 of 2).jpg",
+    "c": "Un pont entre Danané et Man, photographie ancienne"
+   }
+  ],
+  "people": [
+   {
+    "n": "Fadika Kramo-Lanciné",
+    "d": "Réalisateur du film Djéli, né en 1948.",
+    "u": "https://fr.wikipedia.org/wiki/Fadika_Kramo-Lancin%C3%A9"
+   },
+   {
+    "n": "Albert Mabri Toikeusse",
+    "d": "Homme politique, ancien ministre, né en 1962.",
+    "u": "https://fr.wikipedia.org/wiki/Albert_Toikeusse_Mabri"
+   },
+   {
+    "n": "Jacob Bleu",
+    "d": "Peintre, né en 1972.",
+    "u": "https://fr.wikipedia.org/wiki/Jacob_Bleu"
+   }
+  ]
+ },
+ {
+  "id": 78,
+  "story": [
+   "Sipilou, aussi appelée Siquita, est une ville cosmopolite du Tonkpi, à moins de trois kilomètres d'un poste frontière avec la Guinée.",
+   "Elle se trouve à égale distance de Biankouma, Danané, Touba et Nzérékoré, la grande ville de la Guinée forestière : une position de carrefour qui fait vivre ses marchés."
+  ],
+  "facts": [
+   {
+    "l": "Autre nom",
+    "v": "Siquita"
+   },
+   {
+    "l": "Frontière",
+    "v": "Guinée, à moins de 3 km"
+   }
+  ],
+  "assets": [
+   "Un carrefour commercial entre la Côte d'Ivoire et la Guinée.",
+   "Une ville cosmopolite et accueillante.",
+   "Le café, le cacao et le riz de montagne."
+  ],
+  "photos": []
+ },
+ {
+  "id": 79,
+  "story": [
+   "Zouan-Hounien a connu la conquête coloniale en 1913. Sous-préfecture en 1961, commune en 1985, elle est chef-lieu de département depuis le 7 juillet 2005. Trois cantons dan, Koulinleu, Lolé et Blossé, forment la commune.",
+   "La ville est perchée à 275 m sur un interfluve entre le Kpéa et le Béhi, affluents du Nuon qui marque la frontière avec le Liberia. Le mont Vah, 441 m, domine le paysage. À 15 km, la mine d'or d'Ity, exploitée depuis 1989, produit en moyenne six tonnes d'or par an."
+  ],
+  "facts": [
+   {
+    "l": "Cantons",
+    "v": "Koulinleu, Lolé, Blossé"
+   },
+   {
+    "l": "Mine d'or d'Ity",
+    "v": "Depuis 1989, environ 6 t par an"
+   },
+   {
+    "l": "Point culminant",
+    "v": "Mont Vah, 441 m"
+   },
+   {
+    "l": "Pluviométrie",
+    "v": "Environ 1 800 mm par an"
+   }
+  ],
+  "assets": [
+   "La mine d'or d'Ity, l'une des plus anciennes du pays.",
+   "Des gisements de marbre, de cuivre et d'argent repérés.",
+   "Le café, le cacao, l'huile de palme artisanale, le riz et le manioc.",
+   "Les champignons sauvages de la saison des pluies.",
+   "Un hôpital général, un lycée, sept collèges et 40 écoles primaires.",
+   "La lutte traditionnelle et les masques échassiers."
+  ],
+  "highlights": [
+   {
+    "k": "economie",
+    "t": "La mine d'or d'Ity",
+    "d": "À 15 km de la ville, elle produit environ six tonnes d'or par an depuis 1989."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 80,
+  "story": [
+   "Daloa doit son nom à Dalo, un célèbre chasseur de buffles gouro. Les premiers contacts avec les Européens remontent aux environs de 1873 ; le poste militaire français s'installe en 1905, sous le règne du chef guerrier Zoukou Gbeuli, fils de Dalo. En 1987 y est inaugurée ce qui était alors la plus grande mosquée du pays.",
+   "Avec 421 879 habitants en 2021, Daloa est la quatrième ville de Côte d'Ivoire et la capitale du Sassandra-Marahoué, à 141 km de Yamoussoukro. Ville universitaire, siège d'un évêché, elle est jumelée avec Pau, en France, et Campinas, au Brésil. L'historien Pierre Kipré lui a consacré un livre : « Daloa, une cité dans l'histoire »."
+  ],
+  "facts": [
+   {
+    "l": "Rang national",
+    "v": "4e ville du pays (2021)"
+   },
+   {
+    "l": "Capitale de district",
+    "v": "Sassandra-Marahoué"
+   },
+   {
+    "l": "Distance de Yamoussoukro",
+    "v": "141 km"
+   },
+   {
+    "l": "Football",
+    "v": "Réveil Club, Coupe nationale 1980 ; Lagoké FC"
+   }
+  ],
+  "assets": [
+   "L'université Jean-Lorougnon-Guédé et un institut théologique.",
+   "Le grand marché du cacao et du café du Centre-Ouest.",
+   "Le village des singes sacrés de Gbétitapéa.",
+   "Un centre culturel, une cathédrale et une grande mosquée.",
+   "Deux clubs de football en Ligue 1.",
+   "Une terre d'artistes : Ernesto Djédjé, Claire Bahi."
+  ],
+  "highlights": [
+   {
+    "k": "nature",
+    "t": "Les singes sacrés de Gbétitapéa",
+    "d": "Un village où les singes sont protégés par la tradition, à visiter près de Daloa.",
+    "photo": "Singes sacrés de Gbétitapéa - Daloa 04.jpg"
+   },
+   {
+    "k": "site",
+    "t": "La cathédrale du Christ-Roi",
+    "d": "Le siège du diocèse de Daloa.",
+    "photo": "Cathédrale Christ-Roi de Daloa 02.jpg"
+   },
+   {
+    "k": "culture",
+    "t": "Le centre culturel",
+    "d": "La grande salle de spectacles et de cérémonies de la ville.",
+    "photo": "Centre culturel de Daloa 02.jpg"
+   },
+   {
+    "k": "culture",
+    "t": "Le berceau du ziglibithy",
+    "d": "Ernesto Djédjé, né à Daloa, a créé ce rythme qui a marqué la musique ivoirienne."
+   }
+  ],
+  "photos": [
+   {
+    "f": "Centre culturel de Daloa 02.jpg",
+    "c": "Le centre culturel"
+   },
+   {
+    "f": "Cathédrale Christ-Roi de Daloa 02.jpg",
+    "c": "La cathédrale du Christ-Roi"
+   },
+   {
+    "f": "Singes sacrés de Gbétitapéa - Daloa 04.jpg",
+    "c": "Les singes sacrés de Gbétitapéa"
+   },
+   {
+    "f": "Université Jean Lorougnon Guédé de Daloa.jpg",
+    "c": "L'université Jean-Lorougnon-Guédé"
+   },
+   {
+    "f": "Photo de Lac Dénis Bra kanon de Daloa 01.jpg",
+    "c": "Le lac Denis Bra Kanon"
+   },
+   {
+    "f": "RAN 2024 Daloa Soirée culturelle 11.jpg",
+    "c": "Une soirée culturelle à Daloa"
+   },
+   {
+    "f": "Monument des morts de daloa.jpg",
+    "c": "Le monument aux morts"
+   }
+  ],
+  "people": [
+   {
+    "n": "Ernesto Djédjé",
+    "d": "Chanteur, créateur du ziglibithy (1947-1983).",
+    "u": "https://fr.wikipedia.org/wiki/Ernesto_Dj%C3%A9dj%C3%A9"
+   },
+   {
+    "n": "Claire Bahi",
+    "d": "Chanteuse, née à Daloa en 1984.",
+    "u": "https://fr.wikipedia.org/wiki/Claire_Bahi"
+   },
+   {
+    "n": "Marie Koré",
+    "d": "Militante de l'indépendance ivoirienne.",
+    "u": "https://fr.wikipedia.org/wiki/Marie_Kor%C3%A9"
+   },
+   {
+    "n": "Pierre Kipré",
+    "d": "Historien et homme politique, né en 1945.",
+    "u": "https://fr.wikipedia.org/wiki/Pierre_Kipr%C3%A9"
+   },
+   {
+    "n": "Jessika Gbaï",
+    "d": "Sprinteuse, née en 1998.",
+    "u": "https://fr.wikipedia.org/wiki/Jessika_Gba%C3%AF"
+   },
+   {
+    "n": "François Zoko",
+    "d": "Footballeur, né en 1983.",
+    "u": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Zoko"
+   }
+  ]
+ },
+ {
+  "id": 81,
+  "story": [
+   "Issia se trouve dans la boucle du cacao, à 384 km d'Abidjan, entre Gagnoa, Vavoua et Daloa. C'est une ville de planteurs, au pied d'un grand rocher.",
+   "Au pied de ce rocher, l'Église catholique a fondé en 1990 le sanctuaire Notre-Dame-de-la-Délivrance, avec une source où viennent puiser des croyants de toutes confessions. Des foules y viennent de tout le pays et des pays voisins lors de trois grands pèlerinages annuels."
+  ],
+  "facts": [
+   {
+    "l": "Sanctuaire",
+    "v": "Notre-Dame-de-la-Délivrance, fondé en 1990"
+   },
+   {
+    "l": "Football",
+    "v": "Issia Wazi, Coupe nationale 2006"
+   },
+   {
+    "l": "Stade municipal",
+    "v": "3 000 places"
+   }
+  ],
+  "assets": [
+   "Un grand lieu de pèlerinage ouvert à tous.",
+   "Le cacao, le café et le riz.",
+   "L'Issia Wazi, vainqueur de la Coupe de Côte d'Ivoire en 2006.",
+   "Une ville natale de footballeurs internationaux, comme Yves Bissouma.",
+   "Des tournois de football dans chaque village."
+  ],
+  "highlights": [
+   {
+    "k": "site",
+    "t": "Notre-Dame-de-la-Délivrance",
+    "d": "Un sanctuaire et une source au pied du rocher, qui attirent des pèlerins de toute la sous-région."
+   },
+   {
+    "k": "culture",
+    "t": "Les masques de Mimia",
+    "d": "Le village de Mimia présente ses masques au festival Mona de Daloa.",
+    "photo": "Masque du village de mimia issia.jpg"
+   }
+  ],
+  "people": [
+   {
+    "n": "Patrice Zéré",
+    "d": "Footballeur international, né en 1970.",
+    "u": "https://fr.wikipedia.org/wiki/Patrice_Z%C3%A9r%C3%A9"
+   },
+   {
+    "n": "Yves Bissouma",
+    "d": "Footballeur international malien, né à Issia en 1996."
+   },
+   {
+    "n": "Marie-Paule Djegue Okri",
+    "d": "Militante féministe et agronome.",
+    "u": "https://fr.wikipedia.org/wiki/Marie-Paule_Djegue_Okri"
+   },
+   {
+    "n": "Elow'n",
+    "d": "Rappeur ivoirien, né en 1990.",
+    "u": "https://fr.wikipedia.org/wiki/Elow%27n"
+   }
+  ],
+  "photos": [
+   {
+    "f": "Masque du village de mimia issia.jpg",
+    "c": "Les masques de Mimia"
+   }
+  ]
+ },
+ {
+  "id": 82,
+  "story": [
+   "Vavoua est peuplée de Gouro, de Sokuya et de Gbêwo, répartis en six cantons : Sétis, Natis, Gotron, Bronon, Gnadeboa et Sokya. Le département, qui compte 477 154 habitants en 2021, accueille aussi une forte population venue d'autres régions et pays.",
+   "C'est un grand grenier du Centre-Ouest : en 2024, le département a produit plus de 78 000 tonnes de riz. En 2018, la ville a élu maire l'ancien international Bonaventure Kalou."
+  ],
+  "facts": [
+   {
+    "l": "Département",
+    "v": "477 154 habitants (2021)"
+   },
+   {
+    "l": "Riz",
+    "v": "Plus de 78 000 t en 2024"
+   },
+   {
+    "l": "Cantons",
+    "v": "Sétis, Natis, Gotron, Bronon, Gnadeboa, Sokya"
+   }
+  ],
+  "assets": [
+   "L'un des grands producteurs de riz du pays.",
+   "Le café, le cacao, la banane plantain et l'igname.",
+   "De nombreux collèges privés et un hôpital général.",
+   "La grotte de Dania.",
+   "Une population jeune et diverse."
+  ],
+  "photos": [
+   {
+    "f": "SantéVavoua.jpg",
+    "c": "L'hôpital général de Vavoua"
+   },
+   {
+    "f": "Guessabo.jpg",
+    "c": "La grotte de Dania"
+   }
+  ]
+ },
+ {
+  "id": 83,
+  "story": [
+   "Zoukougbeu, aussi appelée Daoungbé, est une ville bété à l'ouest de Daloa. Le département a été créé en 2008 à partir de celui de Daloa et comptait 110 514 habitants en 2014.",
+   "Il réunit quatre sous-préfectures : Zoukougbeu, Domangbeu, Grégbeu et Guessabo. La tradition y reste vivante, comme la sortie du bois sacré des initiés à la danse de la panthère."
+  ],
+  "facts": [
+   {
+    "l": "Autre nom",
+    "v": "Daoungbé"
+   },
+   {
+    "l": "Département",
+    "v": "Créé en 2008"
+   },
+   {
+    "l": "Sous-préfectures",
+    "v": "Zoukougbeu, Domangbeu, Grégbeu, Guessabo"
+   }
+  ],
+  "assets": [
+   "Une culture bété vivante : danse de la panthère et rites d'initiation.",
+   "Le cacao, le café et le riz.",
+   "Le club AS Binkadi."
+  ],
+  "photos": [
+   {
+    "f": "Sortie des inities a la danse panthere.jpg",
+    "c": "La sortie des initiés à la danse de la panthère"
+   }
+  ],
+  "people": [
+   {
+    "n": "Tagro Baléguhé",
+    "d": "Footballeur, né en 1978.",
+    "u": "https://fr.wikipedia.org/wiki/Tagro_Bal%C3%A9guh%C3%A9"
+   }
+  ]
+ },
+ {
+  "id": 84,
+  "story": [
+   "Bouaflé signifie en gouro « le marché au poisson » : « boua », un silure de plus de 25 kilos, et « flé », le marché. Les Gouro venus de la forêt y ont été rejoints par des Baoulé Ayaou et Yaouré venus de la savane.",
+   "Treizième ville du pays en 2021, avec 213 967 habitants, Bouaflé est la capitale de la Marahoué, à 59 km de Yamoussoukro. Une navette sur le lac de Kossou la relie à Sakassou. Elle abrite l'École de la faune et des aires protégées et une usine de la Solibra."
+  ],
+  "facts": [
+   {
+    "l": "Signification du nom",
+    "v": "« Le marché au poisson »"
+   },
+   {
+    "l": "Rang national",
+    "v": "13e ville du pays (2021)"
+   },
+   {
+    "l": "Écoles",
+    "v": "377 écoles primaires, 27 établissements secondaires"
+   },
+   {
+    "l": "Distance de Yamoussoukro",
+    "v": "59 km"
+   }
+  ],
+  "assets": [
+   "Le lac de Kossou et le parc national de la Marahoué tout proches.",
+   "L'École de la faune et des aires protégées.",
+   "Une agro-industrie active : brasserie, coopérative de cacao transformé.",
+   "Les danses et masques gouro, comme le Sahapolo.",
+   "Une terre de championnes : Marie-Josée Ta Lou."
+  ],
+  "highlights": [
+   {
+    "k": "economie",
+    "t": "Le cacao transformé sur place",
+    "d": "La coopérative COVIMA s'est engagée depuis 2021 dans la transformation du cacao local.",
+    "photo": "Covima transformation du cacao local.jpg"
+   },
+   {
+    "k": "nature",
+    "t": "Le Bandama rouge",
+    "d": "Le fleuve traverse le sud de la ville sous un grand pont.",
+    "photo": "PontBouaflé1.JPG"
+   }
+  ],
+  "photos": [
+   {
+    "f": "PontBouaflé1.JPG",
+    "c": "Le Bandama rouge"
+   },
+   {
+    "f": "Covima transformation du cacao local.jpg",
+    "c": "Le cacao transformé sur place"
+   },
+   {
+    "f": "Masque Gouro Sahaplô.jpg",
+    "c": "Le masque gouro Sahaplô"
+   },
+   {
+    "f": "Photo de l'école de Faune et des Aires protégés de Bouaflé.jpg",
+    "c": "L'École de la faune et des aires protégées"
+   },
+   {
+    "f": "EntréeBouaflé.JPG",
+    "c": "L'entrée de Bouaflé depuis Yamoussoukro"
+   }
+  ],
+  "people": [
+   {
+    "n": "Marie-Josée Ta Lou-Smith",
+    "d": "Sprinteuse, double vice-championne du monde du 100 m, née en 1988.",
+    "u": "https://fr.wikipedia.org/wiki/Marie-Jos%C3%A9e_Ta_Lou-Smith"
+   },
+   {
+    "n": "Simone Kaya",
+    "d": "Écrivaine, née en 1937.",
+    "u": "https://fr.wikipedia.org/wiki/Simone_Kaya"
+   },
+   {
+    "n": "Kipré Tchétché",
+    "d": "Footballeur, né en 1987.",
+    "u": "https://en.wikipedia.org/wiki/Kipr%C3%A9_Tch%C3%A9tch%C3%A9"
+   }
+  ]
+ },
+ {
+  "id": 85,
+  "story": [
+   "Sinfra est l'une des trois grandes villes de la Marahoué, en pays gouro. La sous-préfecture compte 137 210 habitants au recensement de 2021.",
+   "La ville a une paroisse catholique, Saint-Michel, et une grande mosquée construite dans les années 1970. Son club, l'Athletic Club de Sinfra, a disputé la Ligue 2."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "26 dans la sous-préfecture"
+   },
+   {
+    "l": "Grande mosquée",
+    "v": "Années 1970"
+   }
+  ],
+  "assets": [
+   "Une grande commune agricole : cacao, café, riz, banane plantain.",
+   "La culture gouro et ses masques.",
+   "L'Athletic Club de Sinfra."
+  ],
+  "photos": [
+   {
+    "f": "Image d'entrée de la mairie de Sinfra.jpg",
+    "c": "La mairie de Sinfra"
+   }
+  ],
+  "people": [
+   {
+    "n": "Jacques Assahoré Konan",
+    "d": "Homme politique, ancien ministre, né en 1961.",
+    "u": "https://fr.wikipedia.org/wiki/Jacques_Assahor%C3%A9_Konan"
+   }
+  ]
+ },
+ {
+  "id": 86,
+  "story": [
+   "Zuénoula, Zuénoufla en gouro, est peuplée de Gouro, de Dioula et de familles venues de tout le pays et de la sous-région. La ville est au bord du Bandama, franchi par un grand pont.",
+   "Elle abrite un complexe sucrier et se trouve au cœur du pays du Zaouli, la danse de masque gouro inscrite au patrimoine culturel immatériel de l'UNESCO."
+  ],
+  "facts": [
+   {
+    "l": "Nom gouro",
+    "v": "Zuénoufla"
+   },
+   {
+    "l": "Fleuve",
+    "v": "Bandama"
+   },
+   {
+    "l": "Villages",
+    "v": "36 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Le complexe sucrier, grand employeur de la région.",
+   "Le Bandama et ses paysages.",
+   "Le pays du Zaouli, patrimoine de l'UNESCO.",
+   "Un hôpital général et un hôtel qui porte le nom du Zaouli."
+  ],
+  "photos": [
+   {
+    "f": "Le fleuve Bandama à Zuénoula en 2023 01.jpg",
+    "c": "Le Bandama à Zuénoula"
+   },
+   {
+    "f": "Pont sur le Bandama à Zuénoula en 2023.jpg",
+    "c": "Le pont sur le Bandama"
+   },
+   {
+    "f": "Un hôtel(Zaouli)de Zuénoula.jpg",
+    "c": "L'hôtel Zaouli, à l'entrée de la ville"
+   },
+   {
+    "f": "Hôpital général de Zuénoula en 2023.jpg",
+    "c": "L'hôpital général"
+   }
+  ],
+  "people": [
+   {
+    "n": "Guy Kalou",
+    "d": "Acteur, réalisateur et producteur.",
+    "u": "https://fr.wikipedia.org/wiki/Guy_Kalou"
+   }
+  ]
  }
 ]
