@@ -2555,5 +2555,391 @@
    "Les traditions de la savane du Nord."
   ],
   "photos": []
+ },
+ {
+  "id": 109,
+  "story": [
+   "Kounahiri, aussi écrite Koumahiri, est la terre du peuple ouan, un petit peuple voisin et parent des Monan de Kongasso, avec qui il partage ses coutumes.",
+   "Chef-lieu de département du Béré, la commune compte 31 villages dans sa sous-préfecture et plus de 63 000 habitants au recensement de 2021."
+  ],
+  "facts": [
+   {
+    "l": "Peuple d'origine",
+    "v": "Ouan"
+   },
+   {
+    "l": "Villages",
+    "v": "31 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "La culture ouan, rare et singulière.",
+   "L'anacarde, le coton et l'igname.",
+   "Une population en forte croissance."
+  ],
+  "photos": []
+ },
+ {
+  "id": 110,
+  "story": [
+   "Séguéla a été fondée par les Keita, descendants de Mansa Oulé, « l'empereur rouge », fils et successeur de Soundiata Keïta. Beaucoup se font appeler « Binaté », « notre présence ne date pas d'aujourd'hui », la réponse des fondateurs aux colons qui leur demandaient leur nom.",
+   "Les grandes familles se partagent les rôles : les Diomandé et les Bamba fournissent le chef de village, les Bakayoko le guide religieux, les Soumahoro et les Timité les ambassadeurs, les Dosso, Fofana et Traoré les chasseurs et artisans. Capitale du district du Woroba, Séguéla est connue pour ses diamants et accueille aujourd'hui une mine d'or. En 1902, l'explorateur Georges Thomann y arriva depuis Sassandra lors de la première traversée de l'Ouest."
+  ],
+  "facts": [
+   {
+    "l": "Capitale de district",
+    "v": "Woroba"
+   },
+   {
+    "l": "Fondateurs",
+    "v": "Les Keita, descendants de Soundiata"
+   },
+   {
+    "l": "Écoles",
+    "v": "533 écoles primaires dans le département"
+   },
+   {
+    "l": "Distance d'Abidjan",
+    "v": "482 km"
+   }
+  ],
+  "assets": [
+   "Une histoire qui remonte à l'empire du Mali.",
+   "Une organisation traditionnelle harmonieuse entre grandes familles.",
+   "Le diamant et l'or.",
+   "L'anacarde et le coton.",
+   "Une terre d'athlètes et de dirigeants nationaux."
+  ],
+  "highlights": [
+   {
+    "k": "culture",
+    "t": "Les Binaté",
+    "d": "« Notre présence ne date pas d'aujourd'hui » : la fierté des descendants des fondateurs."
+   }
+  ],
+  "photos": [
+   {
+    "f": "Itinéraire Mission Thomann 1902 de Sassandra à Séguéla, Côte d'Ivoire.jpg",
+    "c": "L'itinéraire de la mission Thomann, de Sassandra à Séguéla, en 1902"
+   }
+  ],
+  "people": [
+   {
+    "n": "Amadou Soumahoro",
+    "d": "Président de l'Assemblée nationale de 2019 à 2022 (1953-2022).",
+    "u": "https://fr.wikipedia.org/wiki/Amadou_Soumahoro"
+   },
+   {
+    "n": "Ben Youssef Méïté",
+    "d": "Sprinteur, finaliste olympique du 100 m, né en 1986.",
+    "u": "https://fr.wikipedia.org/wiki/Ben_Youssef_M%C3%A9it%C3%A9"
+   },
+   {
+    "n": "Ibrahima Bakayoko",
+    "d": "Footballeur international, né en 1976.",
+    "u": "https://fr.wikipedia.org/wiki/Ibrahima_Bakayoko"
+   },
+   {
+    "n": "Ibrahim Meïté",
+    "d": "Athlète, né en 1976.",
+    "u": "https://fr.wikipedia.org/wiki/Ibrahim_Meit%C3%A9"
+   }
+  ]
+ },
+ {
+  "id": 111,
+  "story": [
+   "Kani est un chef-lieu de département du Worodougou, au nord de Séguéla, en pays koyaka.",
+   "La sous-préfecture compte quinze villages et plus de 55 000 habitants au recensement de 2021."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "15 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Les traditions mandingues du Worodougou.",
+   "L'anacarde, le coton et l'igname.",
+   "Une jeunesse sportive, comme le footballeur Bamo Meïté."
+  ],
+  "people": [
+   {
+    "n": "Bamo Meïté",
+    "d": "Footballeur, né à Kani en 2001.",
+    "u": "https://fr.wikipedia.org/wiki/Bamo_Me%C3%AFt%C3%A9"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 112,
+  "story": [
+   "Bouna était d'abord un village koulango et dioula. À la fin du XVIe siècle, un prince dagomba épouse la fille du chef local ; leur fils, Bounkani, fonde vers 1620 la dynastie royale. Depuis 2018, le 31e roi du Bounkani est Sa Majesté Nigué Gbliman, aidé de cinq rois provinciaux gardiens des droits fonciers. Binger estimait la ville à 10 000 habitants en 1889.",
+   "Chef-lieu du Bounkani, à 603 km d'Abidjan, Bouna est la principale ville du peuple lobi, connu pour ses concessions en terre en forme de forteresse. C'est l'une des portes du parc national de la Comoé, inscrit au patrimoine mondial de l'UNESCO depuis 1983. La ville a un aéroport et a accueilli en 1903 l'une des 18 premières écoles du pays."
+  ],
+  "facts": [
+   {
+    "l": "Royaume",
+    "v": "Fondé vers 1620 par Bounkani"
+   },
+   {
+    "l": "Roi",
+    "v": "Nigué Gbliman, 31e roi (2018)"
+   },
+   {
+    "l": "Patrimoine mondial UNESCO",
+    "v": "Parc national de la Comoé, depuis 1983"
+   },
+   {
+    "l": "Chef-lieu de région",
+    "v": "Bounkani"
+   }
+  ],
+  "assets": [
+   "La porte du parc national de la Comoé.",
+   "Une royauté koulango de quatre siècles.",
+   "L'architecture lobi en forme de forteresse.",
+   "Le FESTIBO, festival des instruments, costumes et danses.",
+   "La sauce pistache au foutou igname et la pâte de maïs sauce gombo.",
+   "Un aéroport."
+  ],
+  "highlights": [
+   {
+    "k": "culture",
+    "t": "La danse Yeminan",
+    "d": "Les jeunes filles koulango, couvertes de kaolin, dansent au retour de leur initiation."
+   },
+   {
+    "k": "culture",
+    "t": "Le Lossinaga",
+    "d": "Un chant et une danse koulango : les hommes dansent, les femmes forment le chœur."
+   },
+   {
+    "k": "site",
+    "t": "L'habitat koulango",
+    "d": "La maquette d'une concession familiale koulango.",
+    "photo": "Plan miniature d'une famille chez les Koulango.jpg"
+   }
+  ],
+  "photos": [
+   {
+    "f": "Plan miniature d'une famille chez les Koulango.jpg",
+    "c": "L'habitat koulango"
+   },
+   {
+    "f": "Marché de Bouna une ville de la Côte d'ivoire.jpg",
+    "c": "Le marché de Bouna"
+   },
+   {
+    "f": "Preparing Gato in Bouna in Côte d'Ivoire.JPG",
+    "c": "Préparation de gâteaux à Bouna"
+   },
+   {
+    "f": "Poisson in Bouna Côte d'Ivoire.JPG",
+    "c": "Poisson préparé à Bouna"
+   }
+  ],
+  "people": [
+   {
+    "n": "Alassane Salif N'Diaye",
+    "d": "Homme politique, ancien ministre, né en 1942.",
+    "u": "https://fr.wikipedia.org/wiki/Alassane_Salif_N%27Diaye"
+   },
+   {
+    "n": "Ibrahima Fanny",
+    "d": "Footballeur, né en 1943.",
+    "u": "https://fr.wikipedia.org/wiki/Ibrahima_Fanny"
+   },
+   {
+    "n": "Mama Ouattara",
+    "d": "Footballeur, né en 1951.",
+    "u": "https://fr.wikipedia.org/wiki/Mama_Ouattara"
+   }
+  ]
+ },
+ {
+  "id": 113,
+  "story": [
+   "Doropo est une commune lobi du Bounkani, à 75 km de Bouna. Un poste frontière avec le Burkina Faso se trouve à 15 km au nord-ouest de la ville.",
+   "Le département compte quatre sous-préfectures, Danoa, Doropo, Kalamon et Niamoué, et 71 680 habitants. Sa position en a fait de longue date un lieu d'échanges et de rencontres culturelles avec le Burkina Faso."
+  ],
+  "facts": [
+   {
+    "l": "Sous-préfectures",
+    "v": "Danoa, Doropo, Kalamon, Niamoué"
+   },
+   {
+    "l": "Villages",
+    "v": "104 dans la sous-préfecture"
+   },
+   {
+    "l": "Frontière",
+    "v": "Burkina Faso, à 15 km"
+   }
+  ],
+  "assets": [
+   "Un marché frontalier actif avec le Burkina Faso.",
+   "La culture lobi : habitat en terre, statuaire, balafons.",
+   "L'igname, l'anacarde et le bétail."
+  ],
+  "photos": []
+ },
+ {
+  "id": 114,
+  "story": [
+   "Nassian est née de quatre villages, Nassian, Parhadi, Landé et Poum ; elle en réunit aujourd'hui douze. L'explorateur Binger y fit étape en mars 1888 et y repassa le 27 décembre 1888 ; il note que le voyageur anglais Bowdich l'appelait Naséa.",
+   "On y parle koulango, lobi, birifor, malinké, dioula, peul et lorhon. Le département touche le sud du parc national de la Comoé et compte cinq sous-préfectures."
+  ],
+  "facts": [
+   {
+    "l": "Villages fondateurs",
+    "v": "Nassian, Parhadi, Landé, Poum"
+   },
+   {
+    "l": "Langues",
+    "v": "Sept langues parlées"
+   },
+   {
+    "l": "Passage de Binger",
+    "v": "1888"
+   }
+  ],
+  "assets": [
+   "Une commune qui vit l'unité de douze villages.",
+   "Une agriculture variée : igname, manioc, légumes, anacarde.",
+   "La proximité du parc national de la Comoé.",
+   "Des marchés animés et une population diverse."
+  ],
+  "photos": [
+   {
+    "f": "Nassian.jpg",
+    "c": "L'entrée du canton de Nassian"
+   }
+  ]
+ },
+ {
+  "id": 115,
+  "story": [
+   "Téhini est un chef-lieu de département du Bounkani, avec les sous-préfectures de Gogo et Tougbo, qui réunissent des villages comme Bolé, Môro-Môro, Wango Fitini, Wangokro et Tingbawéry.",
+   "Lobi et Koulango y vivent entre savane et parc national de la Comoé. Les habitants aiment les sorties en plein air, comme le club de fitness de Téhini sur la montagne de Signadouo."
+  ],
+  "facts": [
+   {
+    "l": "Sous-préfectures",
+    "v": "Téhini, Gogo, Tougbo"
+   },
+   {
+    "l": "Peuples",
+    "v": "Lobi, Koulango"
+   }
+  ],
+  "assets": [
+   "Les paysages de savane et la montagne de Signadouo.",
+   "La proximité du parc national de la Comoé.",
+   "L'igname, l'élevage et l'anacarde."
+  ],
+  "photos": [
+   {
+    "f": "Lors de la sortie du club fitness de Téhini sur la montagne de Signadouo.jpg",
+    "c": "Sur la montagne de Signadouo"
+   }
+  ]
+ },
+ {
+  "id": 116,
+  "story": [
+   "Selon Binger, Bondoukou, ou Bitougou, serait plus ancienne que Djenné et fondée avant 1043 ; les historiens la rattachent aux marchands dioula venus de Bighu, sur des terres des Gbin, Loro et Nafana. Binger, arrivé le 4 décembre 1888, lui consacre un chapitre entier et la décrit comme un « entrepôt d'articles d'Europe ».",
+   "Capitale du Zanzan, tout près du Ghana, la « ville aux mille mosquées » est réputée pour voir la première la lune qui annonce la fin du ramadan. Elle est siège d'un évêché depuis 1987, avec la cathédrale Sainte-Odile, et son université a ouvert le 15 juin 2023 avec 3 000 étudiants."
+  ],
+  "facts": [
+   {
+    "l": "Surnom",
+    "v": "La ville aux mille mosquées"
+   },
+   {
+    "l": "Capitale de district",
+    "v": "Zanzan"
+   },
+   {
+    "l": "Université",
+    "v": "Ouverte en 2023, 3 000 étudiants"
+   },
+   {
+    "l": "Évêché",
+    "v": "Depuis 1987"
+   }
+  ],
+  "assets": [
+   "L'une des plus anciennes cités marchandes du pays.",
+   "Des mosquées historiques, dont celle dite de Samory, et la maison de Samory Touré.",
+   "Le Kourbi, grande fête de fin du ramadan.",
+   "Un grand marché au quartier Koko.",
+   "Une université et un centre hospitalier régional.",
+   "Le carrefour vers le Ghana et Sorobango."
+  ],
+  "highlights": [
+   {
+    "k": "fete",
+    "t": "Le Kourbi",
+    "d": "La grande célébration de la fin du ramadan, dans la ville où la lune apparaît en premier.",
+    "photo": "Kourbi Celebrations in Bondoukou ap 001.jpg"
+   },
+   {
+    "k": "site",
+    "t": "La maison de Samory Touré",
+    "d": "Un lieu d'histoire au cœur de la ville.",
+    "photo": "Samory Tore House ap 001.jpg"
+   },
+   {
+    "k": "economie",
+    "t": "Le grand marché",
+    "d": "Le plus grand marché de la ville, au quartier Koko.",
+    "photo": "Bondoukou Market ap 012.jpg"
+   }
+  ],
+  "photos": [
+   {
+    "f": "Bondoukou Market ap 012.jpg",
+    "c": "Le grand marché"
+   },
+   {
+    "f": "Samory Tore House ap 001.jpg",
+    "c": "La maison de Samory Touré"
+   },
+   {
+    "f": "Kourbi Celebrations in Bondoukou ap 001.jpg",
+    "c": "Le Kourbi"
+   },
+   {
+    "f": "Côte d'Ivoire. 38, Bondoukou, vu du sud - (mission) Binger ; (dessin) ; (dessin reprod. par) Molteni (pour la conférence donnée par) Monnier - btv1b532314173.jpg",
+    "c": "Bondoukou vue du sud, mission Binger"
+   },
+   {
+    "f": "Côte d'Ivoire. 42, Marché dans un carrefour. Bondoukou - (mission) Binger ; (photogr.) Monnier ; (photogr. reprod. par) Molteni (pour la conférence donnée par) Monnier - btv1b53231416n.jpg",
+    "c": "Un marché de Bondoukou, mission Binger"
+   },
+   {
+    "f": "Preparing Kitchen utensils made of wood in Bondoukou in Côte d'Ivoire (1).JPG",
+    "c": "Fabrication d'ustensiles en bois"
+   }
+  ],
+  "people": [
+   {
+    "n": "Anzata Ouattara",
+    "d": "Journaliste et écrivaine, née en 1974.",
+    "u": "https://fr.wikipedia.org/wiki/Anzata_Ouattara"
+   },
+   {
+    "n": "Ouattara Lagazane",
+    "d": "Athlète, né en 1963.",
+    "u": "https://fr.wikipedia.org/wiki/Ouattara_Lagazane"
+   },
+   {
+    "n": "Adama Traoré",
+    "d": "Footballeur, né en 1990.",
+    "u": "https://fr.wikipedia.org/wiki/Adama_Traor%C3%A9_(football,_1990)"
+   }
+  ]
  }
 ]
