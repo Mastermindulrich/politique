@@ -1444,6 +1444,33 @@
   "photos": []
  },
  {
+  "id": 37,
+  "story": [
+   "Selon la tradition, Séguélon a été fondée au XIe siècle par Sénan, un bouvier venu de Yérétchélé, dans la sous-préfecture de Dianra. Il demanda à Dieu un enfant qui irait lui chercher de l'eau au champ : « Séhé lô », l'eau du champ, est devenu Séguélon.",
+   "Érigée en commune le 13 décembre 1995, Séguélon est aussi préfecture et sous-préfecture. Sa population, malinké et sénoufo du sous-groupe gbatô, vit de l'agriculture et du commerce."
+  ],
+  "facts": [
+   {
+    "l": "Fondation",
+    "v": "XIe siècle, selon la tradition"
+   },
+   {
+    "l": "Commune",
+    "v": "Depuis 1995"
+   },
+   {
+    "l": "Peuples",
+    "v": "Malinké, Sénoufo gbatô"
+   }
+  ],
+  "assets": [
+   "Une histoire millénaire transmise par la tradition orale.",
+   "L'agriculture et le commerce, piliers de l'économie locale.",
+   "À 35 km de Madinani, dans les savanes du Kabadougou."
+  ],
+  "photos": []
+ },
+ {
   "id": 38,
   "story": [
    "La région de Gagnoa est la terre historique des Bété et des Gagou. Le nom de la ville vient de « Go-gnoa », « les habitants du fromager ». Érigée en département en 1969, elle est devenue la capitale du Gôh-Djiboua et la neuvième ville du pays.",
@@ -1537,6 +1564,62 @@
    {
     "l": "Wikipédia : Cathédrale Sainte-Anne de Gagnoa",
     "u": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Sainte-Anne_de_Gagnoa"
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "story": [
+   "Oumé se trouve au centre-ouest du pays, à 250 km d'Abidjan, entre Gagnoa et Toumodi. Gagou, Gouro, Dida, Bété, Dioula et Baoulé y vivent ensemble, et les quartiers portent le nom de ceux qui les ont bâtis : Gota baoulé, Dioulabougou, N'guessankro, quartier Bété.",
+   "Longtemps tournée vers le café et le cacao, la région est devenue une zone minière importante. Oumé est aussi une terre de footballeurs, avec les frères Salomon et Bonaventure Kalou."
+  ],
+  "facts": [
+   {
+    "l": "Peuples",
+    "v": "Gagou, Gouro, Dida, Bété, Dioula, Baoulé"
+   },
+   {
+    "l": "Commune",
+    "v": "Depuis 1978, parmi les 27 premières"
+   }
+  ],
+  "assets": [
+   "Une ville-mosaïque où six peuples vivent ensemble.",
+   "Le café, le cacao et une activité minière importante.",
+   "Une terre de champions du football.",
+   "Des hôtels pour accueillir les visiteurs : Concorde, Soleil, La Providence."
+  ],
+  "photos": [
+   {
+    "f": "La forêt entre Oumé et Divo (Côte d'Ivoire) - Euverte - btv1b10120798h (1 of 2).jpg",
+    "c": "La forêt entre Oumé et Divo, photographie ancienne"
+   }
+  ],
+  "people": [
+   {
+    "n": "Salomon Kalou",
+    "d": "Footballeur, vainqueur de la Ligue des champions avec Chelsea, né à Oumé en 1985.",
+    "u": "https://fr.wikipedia.org/wiki/Salomon_Kalou"
+   },
+   {
+    "n": "Bonaventure Kalou",
+    "d": "Footballeur international, ancien joueur du PSG, né en 1978.",
+    "u": "https://fr.wikipedia.org/wiki/Bonaventure_Kalou"
+   },
+   {
+    "n": "Madeleine Tchicaya",
+    "d": "Personnalité ivoirienne, née en 1930.",
+    "u": "https://fr.wikipedia.org/wiki/Madeleine_Tchicaya"
+   },
+   {
+    "n": "Bernadette Amani",
+    "d": "Footballeuse internationale, née en 1997.",
+    "u": "https://fr.wikipedia.org/wiki/Bernadette_Amani"
+   },
+   {
+    "n": "Boukary",
+    "d": "Humoriste ivoirien.",
+    "u": "https://fr.wikipedia.org/wiki/Boukary"
    }
   ]
  },
@@ -1825,6 +1908,281 @@
   ]
  },
  {
+  "id": 44,
+  "story": [
+   "Le nom Didiévi vient de « Idjéwi », les cure-dents amers. Le village s'appelait auparavant Allui-N'Guessankro. Il est peuplé en majorité de Baoulé N'gban et N'zipri.",
+   "Venus du Ghana, ces Baoulé auraient quitté la reine Abla Pokou pour s'installer ici. Ils reçurent la visite des premiers Européens en 1883. Didiévi est aujourd'hui chef-lieu de département dans la région du Bélier."
+  ],
+  "facts": [
+   {
+    "l": "Signification du nom",
+    "v": "« Cure-dents amers »"
+   },
+   {
+    "l": "Ancien nom",
+    "v": "Allui-N'Guessankro"
+   },
+   {
+    "l": "Peuples",
+    "v": "Baoulé N'gban et N'zipri"
+   }
+  ],
+  "assets": [
+   "Une chefferie baoulé attachée à ses traditions et au pagne.",
+   "L'histoire de la migration avec la reine Abla Pokou.",
+   "L'igname, l'anacarde et les cultures vivrières.",
+   "27 villages dans la sous-préfecture."
+  ],
+  "photos": [
+   {
+    "f": "Le port du pagne par les chefs traditionnel Baoulé de Didiévi 03.JPG",
+    "c": "Chefs traditionnels baoulé en pagne"
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "story": [
+   "Djékanou est une localité baoulé du centre, entre Toumodi et Yamoussoukro, chef-lieu de commune et de département dans la région du Bélier.",
+   "La commune est connue dans tout le pays grâce à son club de football, l'AFAD Djékanou, qui évolue en première division."
+  ],
+  "facts": [
+   {
+    "l": "Club phare",
+    "v": "AFAD Djékanou, Ligue 1"
+   },
+   {
+    "l": "Villages",
+    "v": "14 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Un club de football de première division, l'AFAD Djékanou.",
+   "Des écoles, un hôpital, des logements et un hôtel.",
+   "L'igname, le manioc et l'anacarde.",
+   "Une position centrale entre Toumodi et Yamoussoukro."
+  ],
+  "photos": []
+ },
+ {
+  "id": 46,
+  "story": [
+   "Tiébissou vient du baoulé « Tchewyssou », l'endroit où l'on trouvait les pierres servant de munitions pour la chasse, à l'emplacement de l'actuel quartier Baoulékro. Chef-lieu de subdivision, puis sous-préfecture en 1961, la ville est devenue chef-lieu de département.",
+   "Le département réunit deux cantons baoulé, Nanafouè et Aïtou, unis par le « Toukpê », une alliance à plaisanterie. Les danses Adreba, Bédouho et Goli font partie de son riche patrimoine. Le lac de Kossou y fait vivre des pêcheurs."
+  ],
+  "facts": [
+   {
+    "l": "Signification du nom",
+    "v": "« Là où se trouvent les pierres »"
+   },
+   {
+    "l": "Cantons",
+    "v": "Nanafouè, Aïtou"
+   },
+   {
+    "l": "Sous-préfectures",
+    "v": "Tiébissou, Molonou, Lomokankro, Yakpabo-Sakassou"
+   }
+  ],
+  "assets": [
+   "Sur l'autoroute Yamoussoukro-Bouaké, avec l'échangeur de Lolobo.",
+   "Un hôpital général ouvert 24h/24, avec bloc opératoire et maternité.",
+   "Le riz, le manioc, l'igname, le café et l'anacarde.",
+   "La pêche sur le lac de Kossou.",
+   "Des danses traditionnelles vivantes : Adreba, Bédouho, Goli."
+  ],
+  "highlights": [
+   {
+    "k": "culture",
+    "t": "Le Toukpê",
+    "d": "L'alliance à plaisanterie qui unit les cantons Nanafouè et Aïtou."
+   }
+  ],
+  "photos": [
+   {
+    "f": "SantéTiébissou.jpg",
+    "c": "L'entrée de l'hôpital général de Tiébissou"
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "story": [
+   "Binger atteint Daoukro, qu'il écrit Iaoukrou, le 17 février 1889 et note : « Nous avons été bien accueillis à Iaoukrou ». La ville est restée un carrefour du pays baoulé, chef-lieu de la région de l'Iffou.",
+   "Daoukro est la ville du président Henri Konan Bédié, qui a dirigé le pays de 1993 à 1999. Elle a aussi vu naître ou grandir de nombreuses personnalités politiques et le RFC Daoukro, finaliste de la Coupe de Côte d'Ivoire en 2002."
+  ],
+  "facts": [
+   {
+    "l": "Chef-lieu de région",
+    "v": "Iffou"
+   },
+   {
+    "l": "Football",
+    "v": "RFC Daoukro, finaliste de la Coupe nationale 2002"
+   }
+  ],
+  "assets": [
+   "La capitale de l'Iffou, au cœur du pays baoulé.",
+   "Une ville réputée pour son hospitalité depuis Binger.",
+   "Le café, le cacao et l'igname.",
+   "Deux clubs de football et un stade municipal.",
+   "Une terre de personnalités politiques nationales."
+  ],
+  "people": [
+   {
+    "n": "Henri Konan Bédié",
+    "d": "Président de la République de 1993 à 1999 (1934-2023).",
+    "u": "https://fr.wikipedia.org/wiki/Henri_Konan_B%C3%A9di%C3%A9"
+   },
+   {
+    "n": "Thierry Tanoh",
+    "d": "Ancien ministre du Pétrole et des Énergies renouvelables."
+   },
+   {
+    "n": "Henriette Lagou",
+    "d": "Ancienne ministre de l'Action sociale."
+   },
+   {
+    "n": "Bréhima Tolo",
+    "d": "Homme politique malien, né à Daoukro en 1976.",
+    "u": "https://fr.wikipedia.org/wiki/Br%C3%A9hima_Tolo"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 48,
+  "story": [
+   "M'Bahiakro se trouve au centre-est du pays, à l'est de Bouaké. Elle est peuplée de Sondo au nord, d'Adjé au sud le long du fleuve N'Zi, et du canton Ngain au sud-est.",
+   "Le village est dirigé, à côté de l'administration, par un chef traditionnel dont les décisions sont respectées. M'bahia Kouamé (1914-2006) fut chef du canton Soundo."
+  ],
+  "facts": [
+   {
+    "l": "Peuples",
+    "v": "Sondo, Adjé, Ngain"
+   },
+   {
+    "l": "Fleuve",
+    "v": "N'Zi"
+   },
+   {
+    "l": "Villages",
+    "v": "43 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Une chefferie traditionnelle forte et respectée.",
+   "Les bas-fonds du N'Zi, propices au riz.",
+   "Un centre de formation qui accompagne les femmes et les jeunes filles.",
+   "Le club de football Diamasse de M'Bahiakro."
+  ],
+  "people": [
+   {
+    "n": "Aboudramane Sangaré",
+    "d": "Homme politique ivoirien (1946-2020).",
+    "u": "https://fr.wikipedia.org/wiki/Aboudramane_Sangar%C3%A9"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 49,
+  "story": [
+   "Prikro est la terre des Anoh, un peuple hospitalier qui vit en bonne entente avec les Malinké, Mossi, Yacouba, Baoulé, Gouro et Ngain installés dans la ville.",
+   "Créé en 2005 à partir du département de M'Bahiakro, le département couvre 2 400 km² et cinq sous-préfectures : Prikro, Koffi-Amonkro, Famienkro, Nafana et Anianou."
+  ],
+  "facts": [
+   {
+    "l": "Peuple d'origine",
+    "v": "Anoh"
+   },
+   {
+    "l": "Département",
+    "v": "Créé en 2005, 2 400 km²"
+   },
+   {
+    "l": "Distance de Bouaké",
+    "v": "50 km"
+   }
+  ],
+  "assets": [
+   "La fête des ignames, grand moment de retrouvailles.",
+   "Une ville d'accueil où cohabitent de nombreux peuples.",
+   "L'igname, l'anacarde et le cacao.",
+   "Cinq sous-préfectures et des terres agricoles étendues."
+  ],
+  "people": [
+   {
+    "n": "Herman Kakou",
+    "d": "Footballeur ivoirien, né en 1988.",
+    "u": "https://en.wikipedia.org/wiki/Herman_Kakou"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 50,
+  "story": [
+   "À 204 km d'Abidjan, Bongouanou est la capitale du Moronou, en pays agni. La région compte plus de 193 000 habitants dans le département au recensement de 2021.",
+   "La ville célèbre sa culture par plusieurs festivals : le Morofwè N'ganda, qui veut faire du Moronou un grand carrefour culturel, le N'Guin Saliè dans les villages alentour, et le Koulo-Yofê, « il fait beau vivre au village »."
+  ],
+  "facts": [
+   {
+    "l": "Chef-lieu de région",
+    "v": "Moronou"
+   },
+   {
+    "l": "Département",
+    "v": "193 158 habitants (2021)"
+   },
+   {
+    "l": "Festivals",
+    "v": "Morofwè N'ganda, N'Guin Saliè, Koulo-Yofê"
+   }
+  ],
+  "assets": [
+   "Trois festivals qui célèbrent la culture agni.",
+   "Le lac Sokotê et sa baie aux poissons-chats.",
+   "Le cacao, le café, l'hévéa et l'igname.",
+   "Une terre d'artistes et de personnalités nationales."
+  ],
+  "highlights": [
+   {
+    "k": "fete",
+    "t": "Le Koulo-Yofê",
+    "d": "« Il fait beau vivre au village » : un festival des us et coutumes."
+   }
+  ],
+  "people": [
+   {
+    "n": "Pascal Affi N'Guessan",
+    "d": "Ancien Premier ministre.",
+    "u": "https://fr.wikipedia.org/wiki/Pascal_Affi_N%27Guessan"
+   },
+   {
+    "n": "Aspro Bernard",
+    "d": "Musicien ivoirien, né en 1929.",
+    "u": "https://fr.wikipedia.org/wiki/Aspro_Bernard"
+   },
+   {
+    "n": "Fargass Assandé",
+    "d": "Acteur et metteur en scène, né en 1962.",
+    "u": "https://fr.wikipedia.org/wiki/Fargass_Assand%C3%A9"
+   },
+   {
+    "n": "Amah Marie Tehoua",
+    "d": "Ancienne ministre de l'Industrie.",
+    "u": "https://fr.wikipedia.org/wiki/Amah_Marie_Tehoua"
+   },
+   {
+    "n": "Ahoua Don Mello",
+    "d": "Homme politique ivoirien, né en 1958.",
+    "u": "https://fr.wikipedia.org/wiki/Ahoua_Don_Mello"
+   }
+  ],
+  "photos": []
+ },
+ {
   "id": 51,
   "story": [
    "Arrah, au centre-est du pays, est la ville principale du peuple agni ahua, dirigé au plan coutumier par un roi. Chef-lieu de département dans la région du Moronou, elle se trouve à une vingtaine de kilomètres du point où se rejoignent les districts des Lacs, des Lagunes et de la Comoé.",
@@ -1859,6 +2217,15 @@
     "u": "https://en.wikipedia.org/wiki/Arrah,_Ivory_Coast"
    }
   ]
+ },
+ {
+  "id": 52,
+  "assets": [
+   "Une commune agni du Moronou, entre Bongouanou et Arrah.",
+   "Le cacao, le café, l'hévéa et l'igname.",
+   "Les traditions et la royauté agni."
+  ],
+  "photos": []
  },
  {
   "id": 53,
@@ -1957,6 +2324,81 @@
     "u": "https://fr.wikipedia.org/wiki/Pont_ferroviaire_de_Dimbokro"
    }
   ]
+ },
+ {
+  "id": 54,
+  "story": [
+   "Bocanda a été chef-lieu de subdivision dès 1914, puis département en 1998, détaché de Dimbokro. Peuplée surtout de Baoulé, avec une importante communauté dioula, elle a longtemps été un grand centre du café et du cacao.",
+   "La ville participe aux fêtes baoulé du cycle agricole et aux rites d'initiation. Sa vie associative est très active, avec des dizaines d'organisations sociales, culturelles et sportives."
+  ],
+  "facts": [
+   {
+    "l": "Subdivision",
+    "v": "Depuis 1914"
+   },
+   {
+    "l": "Département",
+    "v": "Depuis 1998"
+   },
+   {
+    "l": "Villages",
+    "v": "56 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Une position stratégique sur l'axe Dimbokro-Daoukro.",
+   "Le cacao, le café, l'igname, le manioc et le maïs.",
+   "Une vie associative particulièrement dynamique.",
+   "Un marché animé, un centre médical, un lycée et cinq écoles primaires.",
+   "La ville natale de l'écrivain Venance Konan."
+  ],
+  "photos": [
+   {
+    "f": "Pompe à motricité humaine à Tomlou Bocanda.jpg",
+    "c": "Une pompe à eau à Tomlou"
+   }
+  ],
+  "people": [
+   {
+    "n": "Venance Konan",
+    "d": "Journaliste et écrivain, né en 1958.",
+    "u": "https://fr.wikipedia.org/wiki/Venance_Konan"
+   },
+   {
+    "n": "François N'Guessan Kouakou",
+    "d": "Sociologue, né en 1944.",
+    "u": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_N%27Guessan_Kouakou"
+   },
+   {
+    "n": "Lataille N'Guessan Koffi",
+    "d": "Homme politique, né en 1963.",
+    "u": "https://fr.wikipedia.org/wiki/Lataille_N%E2%80%99Guessan_Koffi"
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "story": [
+   "La commune a été créée le 16 octobre 1985. Selon la tradition, elle doit son existence à deux frères : Konan Koffi, cultivateur, et Konan Kouassi, éleveur. Le campement de l'aîné, Koffiklô, recevait la visite du commandant de cercle de Bocanda.",
+   "Ouverte sur Bocanda, M'Bahiakro, Didiévi et Bouaké, la ville occupe une position stratégique au centre du pays."
+  ],
+  "facts": [
+   {
+    "l": "Commune",
+    "v": "Depuis le 16 octobre 1985"
+   },
+   {
+    "l": "Spécialité",
+    "v": "L'igname précoce « koubba »"
+   }
+  ],
+  "assets": [
+   "Le grenier de la région du N'Zi, aux terres très fertiles.",
+   "L'igname koubba, l'arachide, le piment, l'aubergine et la tomate.",
+   "L'anacarde, culture de rente en plein essor.",
+   "Une position de carrefour proche de Bouaké."
+  ],
+  "photos": []
  },
  {
   "id": 56,
@@ -2098,6 +2540,39 @@
    {
     "n": "N'dri Etty Macaire",
     "d": "Écrivain, président de l'Association des écrivains de Côte d'Ivoire."
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "story": [
+   "Taabo était d'abord un campement, puis un village. La construction du barrage hydroélectrique sur le Bandama a englouti l'ancien village ; un nouveau a été bâti pour accueillir ses habitants, et une cité est née autour de l'ouvrage.",
+   "Depuis 2008, Taabo abrite le premier système de surveillance démographique de Côte d'Ivoire, soutenu par Fairmed et l'Institut tropical et de santé publique suisse. La commune est voisine de la réserve scientifique de Lamto."
+  ],
+  "facts": [
+   {
+    "l": "Barrage",
+    "v": "Hydroélectrique, sur le Bandama"
+   },
+   {
+    "l": "Distance de Yamoussoukro",
+    "v": "85 km"
+   },
+   {
+    "l": "Suivi démographique",
+    "v": "Premier site du pays, depuis 2008"
+   }
+  ],
+  "assets": [
+   "Un grand barrage hydroélectrique et son lac.",
+   "La réserve scientifique de Lamto, connue des chercheurs du monde entier.",
+   "Un centre de recherche en santé publique.",
+   "La pêche sur le lac, le cacao et les cultures vivrières."
+  ],
+  "photos": [
+   {
+    "f": "La ville de Taabo en 2025 03.jpg",
+    "c": "L'entrée de la ville de Taabo"
    }
   ]
  },
