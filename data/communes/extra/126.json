@@ -235,6 +235,36 @@
     "Engravings",
     "Portraits"
    ]
+  },
+  {
+   "file": "Openverse:d2a8b76d-c8c4-4344-8387-f4b1dd3e2be5",
+   "thumb": "https://live.staticflickr.com/6203/6119590832_8067a096a0_b.jpg",
+   "page": "https://www.flickr.com/photos/60256070@N05/6119590832",
+   "width": 1024,
+   "height": 565,
+   "artist": "smerikal",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description": "Osku meinaa keskeyttää Bonon päiväunet. :-D",
+   "categories": [
+    "khnmejacospar"
+   ],
+   "provider": "flickr"
+  },
+  {
+   "file": "Openverse:6b363a09-064a-49f5-8bce-90e6b4f2bdef",
+   "thumb": "https://live.staticflickr.com/6203/6119046755_9459fd8379_b.jpg",
+   "page": "https://www.flickr.com/photos/60256070@N05/6119046755",
+   "width": 1024,
+   "height": 579,
+   "artist": "smerikal",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description": "Osku on pakottanut Bonon ulkoilemaan",
+   "categories": [
+    "khnmejacospar"
+   ],
+   "provider": "flickr"
   }
  ]
 }

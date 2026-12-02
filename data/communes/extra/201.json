@@ -17,5 +17,48 @@
   "url": "https://fr.wikipedia.org/wiki/S%C3%A9gu%C3%A9la_(d%C3%A9partement)",
   "text": "Le département de Séguéla est un département de Côte d'Ivoire. \nSon chef-lieu est la ville de Séguéla. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
  },
- "images": []
+ "images": [
+  {
+   "file": "File:Near Dualla, County Tipperary - geograph.org.uk - 1814092.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Near_Dualla%2C_County_Tipperary_-_geograph.org.uk_-_1814092.jpg/1280px-Near_Dualla%2C_County_Tipperary_-_geograph.org.uk_-_1814092.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Near_Dualla,_County_Tipperary_-_geograph.org.uk_-_1814092.jpg",
+   "width": 2592,
+   "height": 1944,
+   "artist": "sarah777",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Near Dualla, County Tipperary, near to Rathclogh, Tipperary, Ireland. On the R691 west of Dualla heading towards Cashel.",
+   "date": "2007-03-13",
+   "categories": [
+    "County Kilkenny",
+    "Roads in County Tipperary"
+   ]
+  },
+  {
+   "file": "File:Portrait of Dualla Idris.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Portrait_of_Dualla_Idris.jpg/1280px-Portrait_of_Dualla_Idris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Dualla_Idris.jpg",
+   "width": 2000,
+   "height": 1600,
+   "artist": "Carl Akeley",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Dualla Idris, caravan headman of the Field Museum African Expedition of 1896",
+   "date": "April 1896",
+   "categories": []
+  },
+  {
+   "file": "File:Daniel G. Elliot (seated with helmet) with Sultan Nur (seated with spear) and Dualla Idris during the Field Museum African Expedition of 1896.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Daniel_G._Elliot_%28seated_with_helmet%29_with_Sultan_Nur_%28seated_with_spear%29_and_Dualla_Idris_during_the_Field_Museum_African_Expedition_of_1896.jpg/1280px-Daniel_G._Elliot_%28seated_with_helmet%29_with_Sultan_Nur_%28seated_with_spear%29_and_Dualla_Idris_during_the_Field_Museum_African_Expedition_of_1896.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Daniel_G._Elliot_(seated_with_helmet)_with_Sultan_Nur_(seated_with_spear)_and_Dualla_Idris_during_the_Field_Museum_African_Expedition_of_1896.jpg",
+   "width": 2000,
+   "height": 1600,
+   "artist": "Carl Akeley",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sultan Nur, the leader of a powerful Somali tribe called Habr Yunis, visited the expedition camp and spoke with Daniel G. Elliot, the leader of the Field Museum African Expedition of 1896.",
+   "date": "1896-06-12",
+   "categories": []
+  }
+ ]
 }

@@ -13,5 +13,585 @@
   "text": "Morondo is a town in north-western Ivory Coast. It is a sub-prefecture and commune of Kani Department in Worodougou Region, Woroba District.\nIn 2014, the population of the sub-prefecture of Morondo was 15,753.\n\n\n== Villages ==\nThe nine villages of the sub-prefecture of Morondo and their population in 2014 are:\n\nFingolo (1 403)\nKokodjimono (162)\nMorondo (3 839)\nSéfrédjo (1 155)\nDiomandougou (2 040)\nHermankono (1 197)\nKologo (2 611)\nNotou (2 587)\nSétoumou (759)\n\n\n== Notes =="
  },
  "departmentArticle": null,
- "images": []
+ "images": [
+  {
+   "file": "File:Morondo (Varallo) Chiesa della Madonna delle pecore.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Morondo_%28Varallo%29_Chiesa_della_Madonna_delle_pecore.jpg/1280px-Morondo_%28Varallo%29_Chiesa_della_Madonna_delle_pecore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_(Varallo)_Chiesa_della_Madonna_delle_pecore.jpg",
+   "width": 4603,
+   "height": 2589,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo (Varallo) Chiesa della Madonna delle pecore",
+   "date": "2020-05-29 17:31:08",
+   "categories": [
+    "Buildings in Morondo (Varallo)",
+    "Churches in the Roman Catholic Diocese of Novara",
+    "Saint Mary churches in Varallo"
+   ]
+  },
+  {
+   "file": "File:Morondo di Breia Chiesa di Sant'Anna.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Morondo_di_Breia_Chiesa_di_Sant%27Anna.jpg/1280px-Morondo_di_Breia_Chiesa_di_Sant%27Anna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_di_Breia_Chiesa_di_Sant%27Anna.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo di Breia Chiesa di Sant'Anna",
+   "date": "2022-10-12 12:36:23",
+   "categories": [
+    "Churches in Cellio con Breia",
+    "Churches in the Roman Catholic Diocese of Novara",
+    "Saint Anne churches in Piedmont"
+   ]
+  },
+  {
+   "file": "File:Morondo Chiesa di Sant'Antonio Abate.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Morondo_Chiesa_di_Sant%27Antonio_Abate.jpg/1280px-Morondo_Chiesa_di_Sant%27Antonio_Abate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Chiesa_di_Sant%27Antonio_Abate.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Chiesa di Sant'Antonio Abate",
+   "date": "2022-11-19 13:37:42",
+   "categories": [
+    "Sant'Antonio Abate (Morondo, Varallo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Chiesa di Sant'Antonio Abate 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Morondo_Chiesa_di_Sant%27Antonio_Abate_01.jpg/1280px-Morondo_Chiesa_di_Sant%27Antonio_Abate_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Chiesa_di_Sant%27Antonio_Abate_01.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Chiesa di Sant'Antonio Abate",
+   "date": "2022-11-19 14:00:24",
+   "categories": [
+    "Sant'Antonio Abate (Morondo, Varallo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Chiesa di San Rocco.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Morondo_Chiesa_di_San_Rocco.jpg/1280px-Morondo_Chiesa_di_San_Rocco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Chiesa_di_San_Rocco.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Chiesa di San Rocco",
+   "date": "2022-11-19 14:16:37",
+   "categories": [
+    "San Rocco (Morondo, Varallo)"
+   ]
+  },
+  {
+   "file": "File:Oro di Morondo Chiesa della Purificazione di Maria 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Oro_di_Morondo_Chiesa_della_Purificazione_di_Maria_01.jpg/1280px-Oro_di_Morondo_Chiesa_della_Purificazione_di_Maria_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Oro_di_Morondo_Chiesa_della_Purificazione_di_Maria_01.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Oro di Morondo Chiesa della Purificazione di Maria",
+   "date": "2022-11-19 13:48:26",
+   "categories": [
+    "Chiesa della Purificazione di Maria (Oro di Morondo)"
+   ]
+  },
+  {
+   "file": "File:Oro di Morondo Chiesa della Purificazione di Maria 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Oro_di_Morondo_Chiesa_della_Purificazione_di_Maria_02.jpg/1280px-Oro_di_Morondo_Chiesa_della_Purificazione_di_Maria_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Oro_di_Morondo_Chiesa_della_Purificazione_di_Maria_02.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Oro di Morondo Chiesa della Purificazione di Maria",
+   "date": "2022-11-19 13:47:14",
+   "categories": [
+    "Chiesa della Purificazione di Maria (Oro di Morondo)"
+   ]
+  },
+  {
+   "file": "File:Oro di Morondo Chiesa della Purificazione di Maria.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Oro_di_Morondo_Chiesa_della_Purificazione_di_Maria.jpg/1280px-Oro_di_Morondo_Chiesa_della_Purificazione_di_Maria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Oro_di_Morondo_Chiesa_della_Purificazione_di_Maria.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Oro di Morondo Chiesa della Purificazione di Maria",
+   "date": "2022-11-19 13:48:59",
+   "categories": [
+    "Chiesa della Purificazione di Maria (Oro di Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Meridiana.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Morondo_Meridiana.jpg/1280px-Morondo_Meridiana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Meridiana.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Meridiana",
+   "date": "2022-11-19 14:19:13",
+   "categories": [
+    "Sundials in Varallo"
+   ]
+  },
+  {
+   "file": "File:Morondo Affresco Madonna del Rosario.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Morondo_Affresco_Madonna_del_Rosario.jpg/1280px-Morondo_Affresco_Madonna_del_Rosario.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Affresco_Madonna_del_Rosario.jpg",
+   "width": 3648,
+   "height": 4989,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Affresco Madonna del Rosario",
+   "date": "2022-11-19 14:05:34",
+   "categories": [
+    "Religious frescos in Varallo"
+   ]
+  },
+  {
+   "file": "File:Oro di Morondo Affresco votivo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Oro_di_Morondo_Affresco_votivo.jpg/1280px-Oro_di_Morondo_Affresco_votivo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Oro_di_Morondo_Affresco_votivo.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Oro di Morondo Affresco votivo",
+   "date": "2022-11-19 13:49:44",
+   "categories": [
+    "Religious frescos in Varallo"
+   ]
+  },
+  {
+   "file": "File:Morondo Affresco votivo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Morondo_Affresco_votivo.jpg/1280px-Morondo_Affresco_votivo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Affresco_votivo.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Affresco votivo",
+   "date": "2022-11-19 13:44:11",
+   "categories": [
+    "Religious frescos in Varallo"
+   ]
+  },
+  {
+   "file": "File:Morondo Affresco Madonna con Bambino.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Morondo_Affresco_Madonna_con_Bambino.jpg/1280px-Morondo_Affresco_Madonna_con_Bambino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Affresco_Madonna_con_Bambino.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Affresco Madonna con Bambino",
+   "date": "2022-11-19 14:06:44",
+   "categories": [
+    "Religious frescos in Varallo"
+   ]
+  },
+  {
+   "file": "File:Morondo Edicola votiva.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Morondo_Edicola_votiva.jpg/1280px-Morondo_Edicola_votiva.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Edicola_votiva.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Edicola votiva",
+   "date": "2022-11-19 14:17:28",
+   "categories": [
+    "Morondo (Varallo)",
+    "Wayside shrines in Varallo"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione XIII.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Morondo_Via_Crucis_Stazione_XIII.jpg/1280px-Morondo_Via_Crucis_Stazione_XIII.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_XIII.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione XIII",
+   "date": "2022-11-19 13:37:09",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione XIV.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Morondo_Via_Crucis_Stazione_XIV.jpg/1280px-Morondo_Via_Crucis_Stazione_XIV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_XIV.jpg",
+   "width": 5472,
+   "height": 3648,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione XIV",
+   "date": "2022-11-19 13:36:13",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione XII.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Morondo_Via_Crucis_Stazione_XII.jpg/1280px-Morondo_Via_Crucis_Stazione_XII.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_XII.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione XII",
+   "date": "2022-11-19 13:38:07",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione X.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Morondo_Via_Crucis_Stazione_X.jpg/1280px-Morondo_Via_Crucis_Stazione_X.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_X.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione X",
+   "date": "2022-11-19 13:39:09",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione XI.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Morondo_Via_Crucis_Stazione_XI.jpg/1280px-Morondo_Via_Crucis_Stazione_XI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_XI.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione XI",
+   "date": "2022-11-19 13:38:41",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione IX.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Morondo_Via_Crucis_Stazione_IX.jpg/1280px-Morondo_Via_Crucis_Stazione_IX.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_IX.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione IX",
+   "date": "2022-11-19 13:39:31",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione VII.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Morondo_Via_Crucis_Stazione_VII.jpg/1280px-Morondo_Via_Crucis_Stazione_VII.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_VII.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione VII",
+   "date": "2022-11-19 13:40:15",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione VI.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Morondo_Via_Crucis_Stazione_VI.jpg/1280px-Morondo_Via_Crucis_Stazione_VI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_VI.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione VI",
+   "date": "2022-11-19 13:40:37",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione VIII.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Morondo_Via_Crucis_Stazione_VIII.jpg/1280px-Morondo_Via_Crucis_Stazione_VIII.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_VIII.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione VIII",
+   "date": "2022-11-19 13:39:54",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione V.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Morondo_Via_Crucis_Stazione_V.jpg/1280px-Morondo_Via_Crucis_Stazione_V.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_V.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione V",
+   "date": "2022-11-19 13:40:58",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione III.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Morondo_Via_Crucis_Stazione_III.jpg/1280px-Morondo_Via_Crucis_Stazione_III.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_III.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione III",
+   "date": "2022-11-19 13:41:44",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione IV.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Morondo_Via_Crucis_Stazione_IV.jpg/1280px-Morondo_Via_Crucis_Stazione_IV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_IV.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione IV",
+   "date": "2022-11-19 13:41:21",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione I.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Morondo_Via_Crucis_Stazione_I.jpg/1280px-Morondo_Via_Crucis_Stazione_I.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_I.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione I",
+   "date": "2022-11-19 13:42:40",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo Via Crucis Stazione II.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Morondo_Via_Crucis_Stazione_II.jpg/1280px-Morondo_Via_Crucis_Stazione_II.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_Via_Crucis_Stazione_II.jpg",
+   "width": 3648,
+   "height": 5472,
+   "artist": "Francoerbi",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo Via Crucis Stazione II",
+   "date": "2022-11-19 13:42:14",
+   "categories": [
+    "Via Crucis (Morondo)"
+   ]
+  },
+  {
+   "file": "File:Morondo oratorio San Rocco 01.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Morondo_oratorio_San_Rocco_01.png/1280px-Morondo_oratorio_San_Rocco_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_oratorio_San_Rocco_01.png",
+   "width": 2889,
+   "height": 3260,
+   "artist": "Pampuco",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo oratorio San Rocco",
+   "date": "2023-06-12",
+   "categories": [
+    "San Rocco (Morondo, Varallo)"
+   ]
+  },
+  {
+   "file": "File:Morondo panorama.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Morondo_panorama.png/1280px-Morondo_panorama.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_panorama.png",
+   "width": 3995,
+   "height": 1875,
+   "artist": "Pampuco",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo panorama",
+   "date": "2023-06-12",
+   "categories": [
+    "Morondo (Varallo)"
+   ]
+  },
+  {
+   "file": "File:Morondo parish church 01.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Morondo_parish_church_01.png/1280px-Morondo_parish_church_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_parish_church_01.png",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Pampuco",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo parish church",
+   "date": "2023-06-12",
+   "categories": [
+    "Sant'Antonio Abate (Morondo, Varallo)"
+   ]
+  },
+  {
+   "file": "File:Morondo former primary school 01.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Morondo_former_primary_school_01.png/1280px-Morondo_former_primary_school_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_former_primary_school_01.png",
+   "width": 2311,
+   "height": 2737,
+   "artist": "Pampuco",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo former primary school",
+   "date": "2023-06-12",
+   "categories": [
+    "Buildings in Morondo (Varallo)",
+    "Schools in the province of Vercelli"
+   ]
+  },
+  {
+   "file": "File:Morondo wayside chapel.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Morondo_wayside_chapel.png/1280px-Morondo_wayside_chapel.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_wayside_chapel.png",
+   "width": 2855,
+   "height": 4036,
+   "artist": "Pampuco",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo wayside chapel",
+   "date": "2023-06-12",
+   "categories": [
+    "Buildings in Morondo (Varallo)",
+    "Wayside chapels in Piedmont"
+   ]
+  },
+  {
+   "file": "File:Morondo former primary school 02.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Morondo_former_primary_school_02.png/1280px-Morondo_former_primary_school_02.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_former_primary_school_02.png",
+   "width": 2986,
+   "height": 3990,
+   "artist": "Pampuco",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo former primary school",
+   "date": "2023-06-12",
+   "categories": [
+    "Buildings in Morondo (Varallo)",
+    "Schools in the province of Vercelli"
+   ]
+  },
+  {
+   "file": "File:Morondo bell tower.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Morondo_bell_tower.png/1280px-Morondo_bell_tower.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_bell_tower.png",
+   "width": 3072,
+   "height": 4080,
+   "artist": "Pampuco",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo bell tower",
+   "date": "2023-06-12",
+   "categories": [
+    "Bell towers in Piedmont",
+    "Sant'Antonio Abate (Morondo, Varallo)"
+   ]
+  },
+  {
+   "file": "File:Morondo oratorio San Rocco 02.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Morondo_oratorio_San_Rocco_02.png/1280px-Morondo_oratorio_San_Rocco_02.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_oratorio_San_Rocco_02.png",
+   "width": 2461,
+   "height": 3057,
+   "artist": "Pampuco",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo oratorio San Rocco",
+   "date": "2023-06-12",
+   "categories": [
+    "San Rocco (Morondo, Varallo)"
+   ]
+  },
+  {
+   "file": "File:Morondo parish church 02.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Morondo_parish_church_02.png/1280px-Morondo_parish_church_02.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_parish_church_02.png",
+   "width": 4080,
+   "height": 3072,
+   "artist": "Pampuco",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo parish church",
+   "date": "2023-06-12",
+   "categories": [
+    "Sant'Antonio Abate (Morondo, Varallo)"
+   ]
+  },
+  {
+   "file": "File:Morondo village laundry.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Morondo_village_laundry.png/1280px-Morondo_village_laundry.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Morondo_village_laundry.png",
+   "width": 2678,
+   "height": 3463,
+   "artist": "Pampuco",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Morondo village laundry",
+   "date": "2023-06-12",
+   "categories": [
+    "Buildings in Morondo (Varallo)"
+   ]
+  }
+ ]
 }

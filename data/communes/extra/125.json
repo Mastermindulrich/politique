@@ -25,5 +25,653 @@
   "text": "Ouellé is a town in east-central Ivory Coast. It is a sub-prefecture and commune of Ouellé Department in Iffou Region, Lacs District.\nIn 2014, the population of the sub-prefecture of Ouellé was 27,521. \n\n\n== Villages ==\nThe 21 villages of the sub-prefecture of Ouellé and their population in 2014 are:\n\n\n== References =="
  },
  "departmentArticle": null,
- "images": []
+ "images": [
+  {
+   "file": "File:Rivière-Ouelle.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Rivi%C3%A8re-Ouelle.JPG/1280px-Rivi%C3%A8re-Ouelle.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rivi%C3%A8re-Ouelle.JPG",
+   "width": 2080,
+   "height": 1544,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "",
+   "categories": [
+    "Pink sunsets of Quebec",
+    "Rivière-Ouelle",
+    "Saint Lawrence River",
+    "Sunsets of Quebec"
+   ]
+  },
+  {
+   "file": "File:Ancien presbytère de Rivière-Ouelle.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Ancien_presbyt%C3%A8re_de_Rivi%C3%A8re-Ouelle.JPG/1280px-Ancien_presbyt%C3%A8re_de_Rivi%C3%A8re-Ouelle.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ancien_presbyt%C3%A8re_de_Rivi%C3%A8re-Ouelle.JPG",
+   "width": 4500,
+   "height": 3000,
+   "artist": "Guillaume.web",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Ancien presbytère de Rivière-Ouelle",
+   "date": "2013-08-19 18:49:09",
+   "categories": [
+    "Ancien presbytère de Rivière-Ouelle"
+   ]
+  },
+  {
+   "file": "File:Pont Riviere Ouelle 1891.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Pont_Riviere_Ouelle_1891.png/1280px-Pont_Riviere_Ouelle_1891.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_Riviere_Ouelle_1891.png",
+   "width": 1445,
+   "height": 897,
+   "artist": "Fred C. Würtele",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Le pont de Rivière-Ouelle en 1891",
+   "date": "2014-01-05 11:29:36",
+   "categories": [
+    "Rivière-Ouelle",
+    "Rivière Ouelle"
+   ]
+  },
+  {
+   "file": "File:Eglise de Notre-Dame-de-Liesse, Riviere-Ouelle 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Eglise_de_Notre-Dame-de-Liesse%2C_Riviere-Ouelle_01.jpg/1280px-Eglise_de_Notre-Dame-de-Liesse%2C_Riviere-Ouelle_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eglise_de_Notre-Dame-de-Liesse,_Riviere-Ouelle_01.jpg",
+   "width": 3864,
+   "height": 5152,
+   "artist": "Jeangagnon",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Église de Notre-Dame-de-Liesse, Rivière-Ouelle",
+   "date": "2015-07-05",
+   "categories": [
+    "Église de Notre-Dame-de-Liesse, Rivière-Ouelle"
+   ]
+  },
+  {
+   "file": "File:Eglise de Notre-Dame-de-Liesse, Riviere-Ouelle 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Eglise_de_Notre-Dame-de-Liesse%2C_Riviere-Ouelle_02.jpg/1280px-Eglise_de_Notre-Dame-de-Liesse%2C_Riviere-Ouelle_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eglise_de_Notre-Dame-de-Liesse,_Riviere-Ouelle_02.jpg",
+   "width": 5152,
+   "height": 3864,
+   "artist": "Jeangagnon",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Église de Notre-Dame-de-Liesse, Rivière-Ouelle",
+   "date": "2015-07-05",
+   "categories": [
+    "Église de Notre-Dame-de-Liesse, Rivière-Ouelle"
+   ]
+  },
+  {
+   "file": "File:Eglise de Notre-Dame-de-Liesse, Riviere-Ouelle 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Eglise_de_Notre-Dame-de-Liesse%2C_Riviere-Ouelle_03.jpg/1280px-Eglise_de_Notre-Dame-de-Liesse%2C_Riviere-Ouelle_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eglise_de_Notre-Dame-de-Liesse,_Riviere-Ouelle_03.jpg",
+   "width": 3864,
+   "height": 5152,
+   "artist": "Jeangagnon",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Église de Notre-Dame-de-Liesse, Rivière-Ouelle",
+   "date": "2015-07-05",
+   "categories": [
+    "Église de Notre-Dame-de-Liesse, Rivière-Ouelle"
+   ]
+  },
+  {
+   "file": "File:Ancien presbytere de Riviere-Ouelle 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Ancien_presbytere_de_Riviere-Ouelle_01.jpg/1280px-Ancien_presbytere_de_Riviere-Ouelle_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ancien_presbytere_de_Riviere-Ouelle_01.jpg",
+   "width": 5152,
+   "height": 3864,
+   "artist": "Jean Gagnon",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Ancien presbytère de Rivière-Ouelle",
+   "date": "2015-07-05",
+   "categories": [
+    "Ancien presbytère de Rivière-Ouelle"
+   ]
+  },
+  {
+   "file": "File:Rivière Ouelle - panoramio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Rivi%C3%A8re_Ouelle_-_panoramio.jpg/1280px-Rivi%C3%A8re_Ouelle_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rivi%C3%A8re_Ouelle_-_panoramio.jpg",
+   "width": 2816,
+   "height": 2112,
+   "artist": "guyvail",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Rivière Ouelle",
+   "date": "Taken on 3 July 2006",
+   "categories": [
+    "Provincially designated cultural heritage monuments in Bas-Saint-Laurent",
+    "Rivière-Ouelle"
+   ]
+  },
+  {
+   "file": "File:Eglise de Notre-Dame-de-Liesse, Riviere-Ouelle 02a.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Eglise_de_Notre-Dame-de-Liesse%2C_Riviere-Ouelle_02a.jpg/1280px-Eglise_de_Notre-Dame-de-Liesse%2C_Riviere-Ouelle_02a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eglise_de_Notre-Dame-de-Liesse,_Riviere-Ouelle_02a.jpg",
+   "width": 3411,
+   "height": 3492,
+   "artist": "Jeangagnon",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Église de Notre-Dame-de-Liesse, Rivière-Ouelle",
+   "date": "2015-07-05",
+   "categories": [
+    "Église de Notre-Dame-de-Liesse, Rivière-Ouelle"
+   ]
+  },
+  {
+   "file": "File:Admiralty Chart No 315 River St Lawrence Sheet 5 Point Ouelle to Seal Island, Published 1837.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Admiralty_Chart_No_315_River_St_Lawrence_Sheet_5_Point_Ouelle_to_Seal_Island%2C_Published_1837.jpg/1280px-Admiralty_Chart_No_315_River_St_Lawrence_Sheet_5_Point_Ouelle_to_Seal_Island%2C_Published_1837.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_315_River_St_Lawrence_Sheet_5_Point_Ouelle_to_Seal_Island,_Published_1837.jpg",
+   "width": 8197,
+   "height": 10747,
+   "artist": "Surveyed by W.H. Bayfield",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Nautical chart of the St Lawrence River from Point Ouelle to Seal Island, Canada. Surveyed by Captain H.W. Bayfield 1827-1834. Not current - not to be used for navigation!",
+   "date": "1837-12-01",
+   "categories": [
+    "Admiralty Charts 201-400",
+    "Admiralty Charts Region U: North America east coast",
+    "Charts by Henry Wolsey Bayfield",
+    "L'Isle-aux-Coudres",
+    "Old maps of the Saint Lawrence River"
+   ]
+  },
+  {
+   "file": "File:Admiralty Chart No 314 River St Lawrence Sheet 4 Pilgrims to Point Ouelle, Published 1837.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Admiralty_Chart_No_314_River_St_Lawrence_Sheet_4_Pilgrims_to_Point_Ouelle%2C_Published_1837.jpg/1280px-Admiralty_Chart_No_314_River_St_Lawrence_Sheet_4_Pilgrims_to_Point_Ouelle%2C_Published_1837.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_314_River_St_Lawrence_Sheet_4_Pilgrims_to_Point_Ouelle,_Published_1837.jpg",
+   "width": 8197,
+   "height": 10747,
+   "artist": "United Kingdom Hydrographic Office",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Nautical chart of the St Lawrence River from Pilgrims to Point Ouelle, Canada. Surveyed by Captain H.W. Bayfield 1827-1834. Not current - not to be used for navigation!",
+   "date": "1837-12-01",
+   "categories": [
+    "Admiralty Charts 201-400",
+    "Admiralty Charts Region U: North America east coast",
+    "Charts by Henry Wolsey Bayfield",
+    "Kamouraska, Quebec",
+    "Les Pèlerins, Québec",
+    "Old maps of the Saint Lawrence River",
+    "Rivière-Ouelle"
+   ]
+  },
+  {
+   "file": "File:Manoir Casgrain, Rivière-Ouelle Kamouraska, 103, rue Casgrain, Rivière-Ouelle façade 11-d.na.civile-74-1640.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Manoir_Casgrain%2C_Rivi%C3%A8re-Ouelle_Kamouraska%2C_103%2C_rue_Casgrain%2C_Rivi%C3%A8re-Ouelle_fa%C3%A7ade_11-d.na.civile-74-1640.jpg/1280px-Manoir_Casgrain%2C_Rivi%C3%A8re-Ouelle_Kamouraska%2C_103%2C_rue_Casgrain%2C_Rivi%C3%A8re-Ouelle_fa%C3%A7ade_11-d.na.civile-74-1640.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Manoir_Casgrain,_Rivi%C3%A8re-Ouelle_Kamouraska,_103,_rue_Casgrain,_Rivi%C3%A8re-Ouelle_fa%C3%A7ade_11-d.na.civile-74-1640.jpg",
+   "width": 1500,
+   "height": 989,
+   "artist": "Noppen, Luc, 1949-",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "1974",
+   "categories": [
+    "Images en art et architecture du Québec collection",
+    "Manoir Casgrain"
+   ]
+  },
+  {
+   "file": "File:Manoir Casgrain, Rivière Ouelle Kamouraska, 103, rue Casgrain, Rivière-Ouelle vue d'ensemble 11-d.na.civile-72-5474.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Manoir_Casgrain%2C_Rivi%C3%A8re_Ouelle_Kamouraska%2C_103%2C_rue_Casgrain%2C_Rivi%C3%A8re-Ouelle_vue_d%27ensemble_11-d.na.civile-72-5474.jpg/1280px-Manoir_Casgrain%2C_Rivi%C3%A8re_Ouelle_Kamouraska%2C_103%2C_rue_Casgrain%2C_Rivi%C3%A8re-Ouelle_vue_d%27ensemble_11-d.na.civile-72-5474.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Manoir_Casgrain,_Rivi%C3%A8re_Ouelle_Kamouraska,_103,_rue_Casgrain,_Rivi%C3%A8re-Ouelle_vue_d%27ensemble_11-d.na.civile-72-5474.jpg",
+   "width": 1500,
+   "height": 974,
+   "artist": "Noppen, Luc, 1949-",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "1972",
+   "categories": [
+    "Images en art et architecture du Québec collection",
+    "Manoir Casgrain"
+   ]
+  },
+  {
+   "file": "File:Manoir Casgrain, Rivière-Ouelle Kamouraska, 103, rue Casgrain, Rivière-Ouelle façade 11-d.na.civile-74-1641.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Manoir_Casgrain%2C_Rivi%C3%A8re-Ouelle_Kamouraska%2C_103%2C_rue_Casgrain%2C_Rivi%C3%A8re-Ouelle_fa%C3%A7ade_11-d.na.civile-74-1641.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Manoir_Casgrain,_Rivi%C3%A8re-Ouelle_Kamouraska,_103,_rue_Casgrain,_Rivi%C3%A8re-Ouelle_fa%C3%A7ade_11-d.na.civile-74-1641.jpg",
+   "width": 962,
+   "height": 1500,
+   "artist": "Noppen, Luc, 1949-",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "1974",
+   "categories": [
+    "Images en art et architecture du Québec collection",
+    "Manoir Casgrain"
+   ]
+  },
+  {
+   "file": "File:Manoir Casgrain, Rivière-Ouelle Kamouraska, 103, rue Casgrain, Rivière-Ouelle vue d'ensemble 11-d.na.civile-72-5475.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Manoir_Casgrain%2C_Rivi%C3%A8re-Ouelle_Kamouraska%2C_103%2C_rue_Casgrain%2C_Rivi%C3%A8re-Ouelle_vue_d%27ensemble_11-d.na.civile-72-5475.jpg/1280px-Manoir_Casgrain%2C_Rivi%C3%A8re-Ouelle_Kamouraska%2C_103%2C_rue_Casgrain%2C_Rivi%C3%A8re-Ouelle_vue_d%27ensemble_11-d.na.civile-72-5475.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Manoir_Casgrain,_Rivi%C3%A8re-Ouelle_Kamouraska,_103,_rue_Casgrain,_Rivi%C3%A8re-Ouelle_vue_d%27ensemble_11-d.na.civile-72-5475.jpg",
+   "width": 1500,
+   "height": 1108,
+   "artist": "Noppen, Luc, 1949-",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "1972",
+   "categories": [
+    "Images en art et architecture du Québec collection",
+    "Manoir Casgrain"
+   ]
+  },
+  {
+   "file": "File:Église de Notre-Dame-de-Liesse, Rivière-Ouelle (8).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/%C3%89glise_de_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_%288%29.jpg/1280px-%C3%89glise_de_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_de_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_(8).jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Guerinf",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Notre-Dame-de-Liesse Church at Rivière-Ouelle in Québec, Canada",
+   "date": "2022-07-20 13:55:04",
+   "categories": [
+    "Intérieur de l'église de Notre-Dame-de-Liesse"
+   ]
+  },
+  {
+   "file": "File:Église de Notre-Dame-de-Liesse, Rivière-Ouelle (4).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/%C3%89glise_de_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_%284%29.jpg/1280px-%C3%89glise_de_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_de_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_(4).jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Guerinf",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Notre-Dame-de-Liesse Church at Rivière-Ouelle in Québec, Canada",
+   "date": "2022-07-20 13:54:20",
+   "categories": [
+    "Intérieur de l'église de Notre-Dame-de-Liesse"
+   ]
+  },
+  {
+   "file": "File:Église de Notre-Dame-de-Liesse, Rivière-Ouelle (3).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/%C3%89glise_de_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_%283%29.jpg/1280px-%C3%89glise_de_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_de_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_(3).jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Guerinf",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Notre-Dame-de-Liesse Church at Rivière-Ouelle in Québec, Canada",
+   "date": "2022-07-20 13:54:03",
+   "categories": [
+    "Intérieur de l'église de Notre-Dame-de-Liesse"
+   ]
+  },
+  {
+   "file": "File:Église de Notre-Dame-de-Liesse, Rivière-Ouelle (7).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/%C3%89glise_de_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_%287%29.jpg/1280px-%C3%89glise_de_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_de_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_(7).jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Guerinf",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Notre-Dame-de-Liesse Church at Rivière-Ouelle in Québec, Canada",
+   "date": "2022-07-20 13:54:46",
+   "categories": [
+    "Intérieur de l'église de Notre-Dame-de-Liesse"
+   ]
+  },
+  {
+   "file": "File:Église de Notre-Dame-de-Liesse, Rivière-Ouelle (6).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/%C3%89glise_de_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_%286%29.jpg/1280px-%C3%89glise_de_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_de_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_(6).jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "Guerinf",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Notre-Dame-de-Liesse Church at Rivière-Ouelle in Québec, Canada",
+   "date": "2022-07-20 13:54:37",
+   "categories": [
+    "Intérieur de l'église de Notre-Dame-de-Liesse"
+   ]
+  },
+  {
+   "file": "File:Église de Notre-Dame-de-Liesse, Rivière-Ouelle.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/%C3%89glise_de_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle.jpg/1280px-%C3%89glise_de_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_de_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle.jpg",
+   "width": 3444,
+   "height": 5822,
+   "artist": "Guerinf",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Église de Notre-Dame-de-Liesse à Rivière-Ouelle au Québec",
+   "date": "2022-07-20 13:56:28",
+   "categories": [
+    "Église de Notre-Dame-de-Liesse, Rivière-Ouelle"
+   ]
+  },
+  {
+   "file": "File:Rivière ouelle.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Rivi%C3%A8re_ouelle.jpg/1280px-Rivi%C3%A8re_ouelle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rivi%C3%A8re_ouelle.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "C.st-louis",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Fleuve Saint-Laurent en hiver, Rivière-Ouelle",
+   "date": "2024-03-02",
+   "categories": []
+  },
+  {
+   "file": "File:Maison Letellier, Rivière-Ouelle (Kamouraska) - vue d'ensemble 11-d.na.civile-73-8317.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Maison_Letellier%2C_Rivi%C3%A8re-Ouelle_%28Kamouraska%29_-_vue_d%27ensemble_11-d.na.civile-73-8317.jpg/1280px-Maison_Letellier%2C_Rivi%C3%A8re-Ouelle_%28Kamouraska%29_-_vue_d%27ensemble_11-d.na.civile-73-8317.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Maison_Letellier,_Rivi%C3%A8re-Ouelle_(Kamouraska)_-_vue_d%27ensemble_11-d.na.civile-73-8317.jpg",
+   "width": 1500,
+   "height": 980,
+   "artist": "Noppen, Luc, 1949-",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1973",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Maison, Rivière-Ouelle (Kamouraska) - vue d'ensemble 11-d.na.civile-73-8316.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Maison%2C_Rivi%C3%A8re-Ouelle_%28Kamouraska%29_-_vue_d%27ensemble_11-d.na.civile-73-8316.jpg/1280px-Maison%2C_Rivi%C3%A8re-Ouelle_%28Kamouraska%29_-_vue_d%27ensemble_11-d.na.civile-73-8316.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Maison,_Rivi%C3%A8re-Ouelle_(Kamouraska)_-_vue_d%27ensemble_11-d.na.civile-73-8316.jpg",
+   "width": 1500,
+   "height": 979,
+   "artist": "Noppen, Luc, 1949-",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1973",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - Ex-voto Notre-Dame-de-Liesse 11-d.nd-71-6639.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_Ex-voto_Notre-Dame-de-Liesse_11-d.nd-71-6639.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_Ex-voto_Notre-Dame-de-Liesse_11-d.nd-71-6639.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_Ex-voto_Notre-Dame-de-Liesse_11-d.nd-71-6639.jpg",
+   "width": 4798,
+   "height": 7198,
+   "artist": "Porter, John R.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1971",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - extérieur, vue d'ensemble de la façade 11-d.na.rel-71-6605.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_ext%C3%A9rieur%2C_vue_d%27ensemble_de_la_fa%C3%A7ade_11-d.na.rel-71-6605.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_ext%C3%A9rieur%2C_vue_d%27ensemble_de_la_fa%C3%A7ade_11-d.na.rel-71-6605.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_ext%C3%A9rieur,_vue_d%27ensemble_de_la_fa%C3%A7ade_11-d.na.rel-71-6605.jpg",
+   "width": 4799,
+   "height": 7199,
+   "artist": "Porter, John R.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1971",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - extérieur, côté droit du chevet 11-d.na.rel-71-6606.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_ext%C3%A9rieur%2C_c%C3%B4t%C3%A9_droit_du_chevet_11-d.na.rel-71-6606.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_ext%C3%A9rieur%2C_c%C3%B4t%C3%A9_droit_du_chevet_11-d.na.rel-71-6606.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_ext%C3%A9rieur,_c%C3%B4t%C3%A9_droit_du_chevet_11-d.na.rel-71-6606.jpg",
+   "width": 4799,
+   "height": 7199,
+   "artist": "Porter, John R.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1971",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - intérieur, vue d'ensemble vers l'arrière 11-d.na.rel-71-6623.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_vue_d%27ensemble_vers_l%27arri%C3%A8re_11-d.na.rel-71-6623.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_vue_d%27ensemble_vers_l%27arri%C3%A8re_11-d.na.rel-71-6623.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur,_vue_d%27ensemble_vers_l%27arri%C3%A8re_11-d.na.rel-71-6623.jpg",
+   "width": 7198,
+   "height": 4799,
+   "artist": "Porter, John R.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1971",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - intérieur, vue d'ensemble du transept droit 11-d.na.rel-71-6618.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_vue_d%27ensemble_du_transept_droit_11-d.na.rel-71-6618.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_vue_d%27ensemble_du_transept_droit_11-d.na.rel-71-6618.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur,_vue_d%27ensemble_du_transept_droit_11-d.na.rel-71-6618.jpg",
+   "width": 4799,
+   "height": 7198,
+   "artist": "Porter, John R.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1971",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - intérieur, voûte du chœur, détail - pélican 11-d.na.rel-71-6641.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_vo%C3%BBte_du_ch%C5%93ur%2C_d%C3%A9tail_-_p%C3%A9lican_11-d.na.rel-71-6641.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_vo%C3%BBte_du_ch%C5%93ur%2C_d%C3%A9tail_-_p%C3%A9lican_11-d.na.rel-71-6641.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur,_vo%C3%BBte_du_ch%C5%93ur,_d%C3%A9tail_-_p%C3%A9lican_11-d.na.rel-71-6641.jpg",
+   "width": 7198,
+   "height": 4799,
+   "artist": "Porter, John R.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1971",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - intérieur, côté droit du chœur 11-d.na.rel-71-6619.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_c%C3%B4t%C3%A9_droit_du_ch%C5%93ur_11-d.na.rel-71-6619.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_c%C3%B4t%C3%A9_droit_du_ch%C5%93ur_11-d.na.rel-71-6619.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur,_c%C3%B4t%C3%A9_droit_du_ch%C5%93ur_11-d.na.rel-71-6619.jpg",
+   "width": 4798,
+   "height": 7198,
+   "artist": "Porter, John R.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1971",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - intérieur, côté gauche du chœur 11-d.na.rel-71-6612.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_c%C3%B4t%C3%A9_gauche_du_ch%C5%93ur_11-d.na.rel-71-6612.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_c%C3%B4t%C3%A9_gauche_du_ch%C5%93ur_11-d.na.rel-71-6612.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur,_c%C3%B4t%C3%A9_gauche_du_ch%C5%93ur_11-d.na.rel-71-6612.jpg",
+   "width": 4799,
+   "height": 7199,
+   "artist": "Porter, John R.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1971",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - intérieur, retable, partie centrale haute, gloire 11-d.na.rel-71-6647.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_retable%2C_partie_centrale_haute%2C_gloire_11-d.na.rel-71-6647.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_retable%2C_partie_centrale_haute%2C_gloire_11-d.na.rel-71-6647.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur,_retable,_partie_centrale_haute,_gloire_11-d.na.rel-71-6647.jpg",
+   "width": 7198,
+   "height": 4799,
+   "artist": "Porter, John R.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1971",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - La Sainte Famille 11-d.nd-74-9484.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_La_Sainte_Famille_11-d.nd-74-9484.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_La_Sainte_Famille_11-d.nd-74-9484.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_La_Sainte_Famille_11-d.nd-74-9484.jpg",
+   "width": 4800,
+   "height": 7200,
+   "artist": "Noppen, Luc, 1949-",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1974",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - Saint Jean l'Évangéliste 11-d.nd-74-9480.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_Saint_Jean_l%27%C3%89vang%C3%A9liste_11-d.nd-74-9480.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_Saint_Jean_l%27%C3%89vang%C3%A9liste_11-d.nd-74-9480.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_Saint_Jean_l%27%C3%89vang%C3%A9liste_11-d.nd-74-9480.jpg",
+   "width": 4799,
+   "height": 7198,
+   "artist": "Noppen, Luc, 1949-",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1974",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - L'Assomption de la Vierge 11-d.nd-74-9485.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_L%27Assomption_de_la_Vierge_11-d.nd-74-9485.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_L%27Assomption_de_la_Vierge_11-d.nd-74-9485.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_L%27Assomption_de_la_Vierge_11-d.nd-74-9485.jpg",
+   "width": 4799,
+   "height": 7199,
+   "artist": "Noppen, Luc, 1949-",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1974",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - Saint Marc 11-d.nd-74-9481.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_Saint_Marc_11-d.nd-74-9481.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_Saint_Marc_11-d.nd-74-9481.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_Saint_Marc_11-d.nd-74-9481.jpg",
+   "width": 4799,
+   "height": 7199,
+   "artist": "Noppen, Luc, 1949-",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1974",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - 11-d.nd-74-9483.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_11-d.nd-74-9483.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_11-d.nd-74-9483.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_11-d.nd-74-9483.jpg",
+   "width": 4799,
+   "height": 7198,
+   "artist": "Noppen, Luc, 1949-",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1974",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - Saint Luc 11-d.nd-74-9482.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_Saint_Luc_11-d.nd-74-9482.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_Saint_Luc_11-d.nd-74-9482.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_Saint_Luc_11-d.nd-74-9482.jpg",
+   "width": 4799,
+   "height": 7198,
+   "artist": "Noppen, Luc, 1949-",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1974",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - extérieur, côté droit de la nef 11-d.na.rel-71-6603.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_ext%C3%A9rieur%2C_c%C3%B4t%C3%A9_droit_de_la_nef_11-d.na.rel-71-6603.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_ext%C3%A9rieur%2C_c%C3%B4t%C3%A9_droit_de_la_nef_11-d.na.rel-71-6603.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_ext%C3%A9rieur,_c%C3%B4t%C3%A9_droit_de_la_nef_11-d.na.rel-71-6603.jpg",
+   "width": 7198,
+   "height": 4798,
+   "artist": "Porter, John R.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1971",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - intérieur, vue d'ensemble vers le chœur 11-d.na.rel-71-6610.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_vue_d%27ensemble_vers_le_ch%C5%93ur_11-d.na.rel-71-6610.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_vue_d%27ensemble_vers_le_ch%C5%93ur_11-d.na.rel-71-6610.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur,_vue_d%27ensemble_vers_le_ch%C5%93ur_11-d.na.rel-71-6610.jpg",
+   "width": 7198,
+   "height": 4798,
+   "artist": "Porter, John R.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1971",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  },
+  {
+   "file": "File:Église Notre-Dame-de-Liesse, Rivière-Ouelle - intérieur, voûtes de la nef centrale 11-d.na.rel-71-6608.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_vo%C3%BBtes_de_la_nef_centrale_11-d.na.rel-71-6608.jpg/1280px-%C3%89glise_Notre-Dame-de-Liesse%2C_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur%2C_vo%C3%BBtes_de_la_nef_centrale_11-d.na.rel-71-6608.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Notre-Dame-de-Liesse,_Rivi%C3%A8re-Ouelle_-_int%C3%A9rieur,_vo%C3%BBtes_de_la_nef_centrale_11-d.na.rel-71-6608.jpg",
+   "width": 7198,
+   "height": 4799,
+   "artist": "Porter, John R.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "",
+   "date": "Vers 1971",
+   "categories": [
+    "Images en art et architecture du Québec collection"
+   ]
+  }
+ ]
 }
