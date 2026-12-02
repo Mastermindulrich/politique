@@ -57,7 +57,8 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
   const supabase = await createClient();
 
   const header = (
-    <div className="bar sticky top-0 z-30 border-b px-4 py-2">
+    <div className="bar sticky top-0 z-30 border-b">
+      <div className="px-4 py-2">
       <h1 className="sr-only">{t.explore.title}</h1>
       <SearchBox placeholder={t.explore.search} initial={q} />
       <nav aria-label={t.explore.byCity} className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4 pb-0.5">
@@ -72,6 +73,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
           );
         })}
       </nav>
+      </div>
     </div>
   );
 

@@ -13,7 +13,10 @@
 import type { PushState } from "./push-client";
 
 type Platform = "android" | "ios";
-type CapGlobal = { isNativePlatform?: () => boolean; getPlatform?: () => string };
+type CapGlobal = {
+  isNativePlatform?: () => boolean;
+  getPlatform?: () => string;
+};
 
 export const NATIVE_HOST = "https://native.invalid/";
 const OFF_KEY = "native-push-off";
@@ -32,7 +35,8 @@ export function nativePlatform(): Platform | null {
   return p === "android" || p === "ios" ? p : null;
 }
 
-const push = async () => (await import("@capacitor/push-notifications")).PushNotifications;
+const push = async () =>
+  (await import("@capacitor/push-notifications")).PushNotifications;
 
 const store = {
   get: (k: string) => {
@@ -75,7 +79,10 @@ async function saveToken(platform: Platform, token: string) {
     method: "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ endpoint, keys: { p256dh: platform, auth: "native" } }),
+    body: JSON.stringify({
+      endpoint,
+      keys: { p256dh: platform, auth: "native" },
+    }),
   });
   if (r.ok) store.set(TOKEN_KEY, endpoint);
   return r.ok;
@@ -147,7 +154,8 @@ export async function syncNativePush() {
     const perm = await (await push()).checkPermissions();
     if (perm.receive !== "granted") return;
     const token = await fetchToken();
-    if (token && (await saveToken(platform, token))) sessionStorage.setItem("push-synced", "1");
+    if (token && (await saveToken(platform, token)))
+      sessionStorage.setItem("push-synced", "1");
   } catch {}
 }
 
@@ -161,21 +169,38 @@ export async function initNative(navigate: (path: string) => void) {
   const P = await push();
   if (platform === "android") {
     const lang = document.documentElement.lang === "en" ? "en" : "fr";
-    await P.createChannel({ id: "messages", name: "Messages", description: lang === "fr" ? "Messages privés" : "Direct messages", importance: 5, visibility: 0, vibration: true }).catch(() => {});
-    await P.createChannel({ id: "general", name: lang === "fr" ? "Activité" : "Activity", description: lang === "fr" ? "Réponses, mentions, élus suivis" : "Replies, mentions, followed officials", importance: 4, visibility: 0, vibration: true }).catch(() => {});
+    await P.createChannel({
+      id: "messages",
+      name: "Messages",
+      description: lang === "fr" ? "Messages privés" : "Direct messages",
+      importance: 5,
+      visibility: 0,
+      vibration: true,
+    }).catch(() => {});
+    await P.createChannel({
+      id: "general",
+      name: lang === "fr" ? "Activité" : "Activity",
+      description:
+        lang === "fr"
+          ? "Réponses, mentions, élus suivis"
+          : "Replies, mentions, followed officials",
+      importance: 4,
+      visibility: 0,
+      vibration: true,
+    }).catch(() => {});
   }
   const h = await P.addListener("pushNotificationActionPerformed", (a) => {
     const url = (a.notification.data as { url?: unknown } | undefined)?.url;
     if (typeof url === "string" && url.startsWith("/")) navigate(url);
   });
-  const links = await listenAppLinks(navigate);
-  return () => {
-    void h.remove();
-    links();
-  };
+  return () => void h.remove();
 }
 
-const LINK_HOSTS = ["www.politique-ci.com", "politique-ci.com", "politique.prototypex.org"];
+const LINK_HOSTS = [
+  "www.politique-ci.com",
+  "politique-ci.com",
+  "politique.prototypex.org",
+];
 const LAUNCH_KEY = "app-launch-link";
 
 /** The path to open for a politique-ci.com link tapped elsewhere on the phone, or null. */
@@ -194,21 +219,26 @@ function linkPath(raw: string | undefined): string | null {
  * Universal links: a politique-ci.com link tapped in WhatsApp, Mail or Safari opens the app
  * (public/.well-known/apple-app-site-association) and the app shows that page. Uses the
  * native App plugin shipped in mobile/ through the bridge, so the site adds no package.
+ * Called once by the root shell (app/components/shell/in-app.tsx), signed in or not.
  */
-async function listenAppLinks(navigate: (path: string) => void) {
+export async function listenAppLinks(navigate: (path: string) => void) {
   try {
     const { registerPlugin } = await import("@capacitor/core");
     type Handle = { remove: () => Promise<void> };
     const App = registerPlugin<{
       getLaunchUrl: () => Promise<{ url?: string } | undefined>;
-      addListener: (e: "appUrlOpen", cb: (d: { url: string }) => void) => Promise<Handle>;
+      addListener: (
+        e: "appUrlOpen",
+        cb: (d: { url: string }) => void,
+      ) => Promise<Handle>;
     }>("App");
     const launch = await App.getLaunchUrl().catch(() => undefined);
     const first = linkPath(launch?.url);
     // The launch link stays the same for the whole run: open it once, not on every reload.
     if (first && sessionStorage.getItem(LAUNCH_KEY) !== launch!.url) {
       sessionStorage.setItem(LAUNCH_KEY, launch!.url!);
-      if (first !== location.pathname + location.search + location.hash) navigate(first);
+      if (first !== location.pathname + location.search + location.hash)
+        navigate(first);
     }
     const h = await App.addListener("appUrlOpen", (d) => {
       const path = linkPath(d.url);

@@ -398,7 +398,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     const current = before.find((r) => r.message_id === messageId && r.user_id === viewerId)?.emoji ?? null;
     const next = emoji && emoji !== current ? emoji : null;
     setReactions((cur) => applyReaction(cur, messageId, viewerId, next));
-    if (next) haptic();
+    if (next) haptic("LIGHT", { web: true });
     const { error: err } = await supabaseBrowser().rpc("set_message_reaction", { mid: messageId, reaction: next });
     if (err) {
       setReactions(before);
@@ -450,7 +450,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     const timer = window.setTimeout(() => {
       if (!press.current) return;
       press.current.fired = true;
-      haptic("MEDIUM");
+      haptic("MEDIUM", { web: true });
       (document.activeElement as HTMLElement | null)?.blur?.();
       setPanel(null);
       setMenuFor({ id, rect: target.getBoundingClientRect() });

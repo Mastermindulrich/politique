@@ -11,7 +11,6 @@ import { Composer } from "../composer";
 import { LangSwitch } from "../lang-switch";
 import { Avatar } from "../ui/avatar";
 import { I } from "../ui/icons";
-import { haptic } from "@/lib/haptics";
 
 type Unread = { notifications: number; messages: number };
 /**
@@ -195,7 +194,6 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
             const on = active(pathname, it);
             return (
               <Link key={it.href} href={it.href} prefetch={warm(it.href) || undefined} aria-label={it.label} aria-current={on ? "page" : undefined} onClick={(e) => {
-                haptic();
                 // Like X and Facebook: tapping the tab you are on brings you back to the top.
                 if (pathname === it.href) {
                   e.preventDefault();

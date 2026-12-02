@@ -38,7 +38,10 @@ const config: CapacitorConfig = {
   plugins: {
     SystemBars: { insetsHandling: "native", initialViewportFitValueHint: "cover" },
     SplashScreen: {
-      launchShowDuration: 1200,
+      // The page hides the splash as soon as it is painted (app/components/shell/in-app.tsx);
+      // this is the ceiling for a slow connection.
+      launchShowDuration: 3000,
+      launchFadeOutDuration: 200,
       launchAutoHide: true,
       backgroundColor: "#16181C",
       showSpinner: false,

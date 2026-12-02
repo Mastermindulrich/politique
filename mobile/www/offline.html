@@ -12,12 +12,13 @@
   h1 { font-size:22px; margin:20px 0 8px; }
   p { color:var(--muted); font-size:16px; line-height:1.5; margin:0 0 4px; max-width:320px; }
   button { margin-top:24px; font:inherit; font-weight:600; font-size:16px; color:#fff; background:var(--accent); border:0; border-radius:999px; padding:12px 28px; }
-  .mark { width:64px; height:64px; border-radius:16px; background:#16181C; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:28px; }
+  .mark { width:72px; height:72px; border-radius:18px; overflow:hidden; }
+  .mark svg { display:block; width:100%; height:100%; }
 </style>
 </head>
 <body>
 <main>
-  <div class="mark">P</div>
+  <div class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 1024 1024"><defs></defs><rect width="1024" height="1024" rx="230" fill="#16181C"/><circle cx="307.0" cy="700.0" r="66" fill="#F07C00"/><circle cx="512.0" cy="495.0" r="66" fill="#FFFFFF"/><circle cx="717.0" cy="700.0" r="66" fill="#0A7A4A"/><circle cx="157.0" cy="700.0" r="66" fill="#F07C00"/><circle cx="261.0" cy="449.0" r="66" fill="#F07C00"/><circle cx="512.0" cy="345.0" r="66" fill="#FFFFFF"/><circle cx="763.0" cy="449.0" r="66" fill="#0A7A4A"/><circle cx="867.0" cy="700.0" r="66" fill="#0A7A4A"/><rect x="402" y="626" width="220" height="140" rx="40" fill="#FFFFFF"/></svg></div>
   <h1 id="t">Pas de connexion</h1>
   <p id="b">POLITIQUE a besoin d'internet. Vérifiez votre connexion puis réessayez.</p>
   <button id="r" type="button">Réessayer</button>

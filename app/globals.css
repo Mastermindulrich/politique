@@ -358,3 +358,10 @@ html.in-app [role="tab"] {
   -webkit-user-select: none;
   user-select: none;
 }
+
+/* In the apps the page runs under the status bar (viewport-fit=cover, no native inset): the sticky
+   headers start below it, frosted like the rest of the bar. Only html.in-app, so the website keeps
+   its exact spacing. */
+html.in-app .bar.top-0 {
+  padding-top: env(safe-area-inset-top);
+}

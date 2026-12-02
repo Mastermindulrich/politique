@@ -19,6 +19,7 @@
 		A1C0DE0000000000000000B1 /* CallManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A1 /* CallManager.swift */; };
 		A1C0DE0000000000000000B2 /* PolitiqueCallPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A2 /* PolitiqueCallPlugin.swift */; };
 		A1C0DE0000000000000000B3 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A3 /* MainViewController.swift */; };
+		A1C0DE0000000000000000B4 /* PolitiqueShellPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A4 /* PolitiqueShellPlugin.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -36,6 +37,7 @@
 		A1C0DE0000000000000000A1 /* CallManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallManager.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A2 /* PolitiqueCallPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueCallPlugin.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A3 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000000A4 /* PolitiqueShellPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueShellPlugin.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -76,6 +78,7 @@
 				A1C0DE0000000000000000A1 /* CallManager.swift */,
 				A1C0DE0000000000000000A2 /* PolitiqueCallPlugin.swift */,
 				A1C0DE0000000000000000A3 /* MainViewController.swift */,
+				A1C0DE0000000000000000A4 /* PolitiqueShellPlugin.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -172,6 +175,7 @@
 				A1C0DE0000000000000000B1 /* CallManager.swift in Sources */,
 				A1C0DE0000000000000000B2 /* PolitiqueCallPlugin.swift in Sources */,
 				A1C0DE0000000000000000B3 /* MainViewController.swift in Sources */,
+				A1C0DE0000000000000000B4 /* PolitiqueShellPlugin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

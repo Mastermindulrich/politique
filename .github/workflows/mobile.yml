@@ -93,13 +93,15 @@ jobs:
           retention-days: 30
 
   ios:
-    runs-on: macos-15
+    # App Store Connect only accepts apps built with the iOS 26 SDK: macos-26 ships Xcode 26 as default.
+    runs-on: macos-26
     timeout-minutes: 40
     defaults:
       run:
         working-directory: mobile
     steps:
       - uses: actions/checkout@v4
+      - run: xcodebuild -version
       - uses: actions/setup-node@v4
         with:
           node-version: 22

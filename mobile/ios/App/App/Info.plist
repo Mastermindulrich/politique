@@ -32,9 +32,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>POLITIQUE utilise l'appareil photo pour prendre une photo de profil ou une photo à publier.</string>
+	<string>POLITIQUE utilise l'appareil photo pour les appels vidéo, votre photo de profil et les photos et vidéos que vous publiez.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>POLITIQUE utilise le micro quand vous filmez une vidéo à publier.</string>
+	<string>POLITIQUE utilise le micro pour les appels vocaux et vidéo et pour les vidéos que vous publiez.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>POLITIQUE accède à vos photos pour que vous puissiez choisir une image à publier ou une photo de profil.</string>
 	<key>UIApplicationSceneManifest</key>
