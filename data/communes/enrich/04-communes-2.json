@@ -2017,5 +2017,365 @@
    "Le coton, l'anacarde, la mangue et l'igname."
   ],
   "photos": []
+ },
+ {
+  "id": 183,
+  "story": [
+   "Niofoin, entre Boundiali et Korhogo, est un village typiquement sénoufo : ses cases rondes en banco, de style soudanais, sont coiffées de hauts toits de chaume. Sa sous-préfecture regroupe vingt-cinq villages.",
+   "En 1976, le village a servi de décor au film La Victoire en chantant de Jean-Jacques Annaud, une satire antimilitariste et anticoloniale qui a reçu l'Oscar du meilleur film étranger. Niofoin a aussi fait l'objet d'une thèse d'anthropologie sur les dynamiques foncières du nord."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "25 dans la sous-préfecture"
+   },
+   {
+    "l": "Cinéma",
+    "v": "La Victoire en chantant (1976)"
+   },
+   {
+    "l": "Architecture",
+    "v": "Cases de banco, style soudanais"
+   }
+  ],
+  "assets": [
+   "Un patrimoine architectural sénoufo exceptionnel.",
+   "Un village de cinéma, décor d'un film oscarisé.",
+   "Des cases sacrées présentées par les guides locaux.",
+   "Le coton, l'anacarde et la mangue."
+  ],
+  "photos": []
+ },
+ {
+  "id": 184,
+  "story": [
+   "Sirasso est une sous-préfecture du département de Korhogo, dans le Poro. Ses quatorze villages forment une localité essentiellement agricole, qui cultive en grande quantité le coton et l'anacarde.",
+   "L'abondance d'eau, une végétation généreuse et des installations rizicoles héritées de la Soderiz sont ses grands atouts agricoles et industriels. La commune est aussi liée au sculpteur fono Songuifolo Silué."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "14 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "29 633 habitants (2021)"
+   }
+  ],
+  "assets": [
+   "L'eau en abondance, rare dans le nord.",
+   "Des installations rizicoles existantes.",
+   "Une tradition de sculpture sénoufo.",
+   "Le coton, l'anacarde, le riz, l'igname et l'arachide."
+  ],
+  "people": [
+   {
+    "n": "Songuifolo Silué",
+    "d": "Sculpteur fono de Sirasso."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 185,
+  "story": [
+   "Tioroniaradougou, que l'on appelle Tioro, est un chef-lieu de sous-préfecture et de commune à quatorze kilomètres de Korhogo. Sa sous-préfecture regroupe vingt-sept villages, dont Katanvogo.",
+   "L'agriculture, l'élevage, le travail artisanal du fer et le commerce sont les principales activités. Les forgerons de Tioro perpétuent un savoir-faire ancien du pays sénoufo."
+  ],
+  "facts": [
+   {
+    "l": "Autre nom",
+    "v": "Tioro"
+   },
+   {
+    "l": "Distance de Korhogo",
+    "v": "14 km"
+   },
+   {
+    "l": "Villages",
+    "v": "27 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Les forgerons et le travail du fer.",
+   "La proximité du grand marché de Korhogo.",
+   "L'élevage, le coton, l'anacarde et la mangue."
+  ],
+  "people": [
+   {
+    "n": "Yéo Kozoloa",
+    "d": "Réalisateur ivoirien, né en 1950.",
+    "u": "https://fr.wikipedia.org/wiki/Y%C3%A9o_Kozoloa"
+   },
+   {
+    "n": "Mamadou Soro",
+    "d": "Footballeur ivoirien, né en 1993.",
+    "u": "https://fr.wikipedia.org/wiki/Mamadou_Soro"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 186,
+  "story": [
+   "Grabo est une sous-préfecture et commune du département de Tabou, à trois kilomètres à l'est du fleuve Cavally, qui marque la frontière avec le Libéria. Sa sous-préfecture regroupe dix-neuf villages.",
+   "Le département de Tabou, aux nombreuses plages et forêts, réunit des peuples krou (Kroumen, Bakwé) et des communautés venues de tout le pays. Grabo vit de l'hévéa, du palmier à huile, du cacao et du café."
+  ],
+  "facts": [
+   {
+    "l": "Frontière",
+    "v": "Libéria (fleuve Cavally, à 3 km)"
+   },
+   {
+    "l": "Villages",
+    "v": "19 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "53 824 habitants (2021)"
+   }
+  ],
+  "assets": [
+   "La grande forêt du sud-ouest.",
+   "Le fleuve Cavally.",
+   "L'hévéa, le palmier à huile et le cacao."
+  ],
+  "photos": []
+ },
+ {
+  "id": 187,
+  "story": [
+   "Grand-Béréby est une ville balnéaire à l'embouchure de la rivière Néro dans l'Atlantique. Sa baie abrite des plages de sable fin, des mangroves comme celle de la baie de Taki, et des sites comme la piscine naturelle de Tabaoulé et la cascade de Dodo.",
+   "Les tortues marines viennent pondre sur ses plages, dans la première aire marine protégée du pays. La pêche sportive y est réputée : langouste, carpe rouge, barracuda, carangue, et jusqu'au marlin au large de Boubélé. Hôtels et écolodges accueillent les visiteurs, et un aérodrome de 1 010 m dessert la ville."
+  ],
+  "facts": [
+   {
+    "l": "Population",
+    "v": "129 340 habitants (2021)"
+   },
+   {
+    "l": "Aérodrome",
+    "v": "Piste de 1 010 m"
+   },
+   {
+    "l": "Rivière",
+    "v": "Embouchure de la Néro"
+   },
+   {
+    "l": "Langue locale",
+    "v": "Krou"
+   }
+  ],
+  "assets": [
+   "La première aire marine protégée du pays.",
+   "Des plages de ponte des tortues marines.",
+   "La pêche sportive et la pêche au gros.",
+   "Mangroves, piscine naturelle de Tabaoulé, cascade de Dodo."
+  ],
+  "highlights": [
+   {
+    "k": "nature",
+    "t": "La mangrove de Taki",
+    "d": "Près de la lagune Néro, une mangrove à découvrir en pirogue.",
+    "photo": "Mangrove de la baie de Taki.jpg"
+   },
+   {
+    "k": "site",
+    "t": "L'embouchure de la Néro",
+    "d": "La rivière rejoint l'océan au pied de la ville.",
+    "photo": "Embouchure rivière Néro Hotel LA FLOTTE.jpg"
+   }
+  ],
+  "people": [
+   {
+    "n": "Jean Michaël Seri",
+    "d": "Milieu de terrain international ivoirien, né en 1991.",
+    "u": "https://fr.wikipedia.org/wiki/Jean_Micha%C3%ABl_Seri"
+   },
+   {
+    "n": "Gbi de Fer",
+    "d": "Comédien et humoriste, né en 1965.",
+    "u": "https://fr.wikipedia.org/wiki/Gbi_de_Fer"
+   },
+   {
+    "n": "Silas Gnaka",
+    "d": "Footballeur, né en 1998.",
+    "u": "https://fr.wikipedia.org/wiki/Silas_Gnaka"
+   }
+  ],
+  "photos": [
+   {
+    "f": "Embouchure rivière Néro Hotel LA FLOTTE.jpg",
+    "c": "L'embouchure de la Néro"
+   },
+   {
+    "f": "Mangrove de la baie de Taki.jpg",
+    "c": "La mangrove de Taki"
+   },
+   {
+    "f": "La plage de Grand Bereby.jpg",
+    "c": "La plage de Grand-Béréby"
+   },
+   {
+    "f": "Plages Grand Bereby étoile merHotel LA FLOTTE.jpg",
+    "c": "Une étoile de mer sur la plage"
+   },
+   {
+    "f": "Pirogue Libérienne à la voile Bis Hotel LA FLOTTE.jpg",
+    "c": "Une pirogue à voile"
+   },
+   {
+    "f": "Tortues Bereby Hôtel La Flotte.jpg",
+    "c": "Les tortues de Grand-Béréby"
+   },
+   {
+    "f": "Roc Bruni Grand Bereby Hotel LA FLOTTE.jpg",
+    "c": "Les rochers de la côte"
+   },
+   {
+    "f": "Statue de la vièrge marie de Grand bereby.png",
+    "c": "La statue de la Vierge"
+   }
+  ]
+ },
+ {
+  "id": 188,
+  "story": [
+   "Assinie (autrefois Issiny) fut le premier comptoir de la côte ivoirienne : dès 1637, des missionnaires capucins venus de Saint-Malo s'y installent. À l'est, une presqu'île très étroite, de 100 à 1 000 m, s'étire sur une quinzaine de kilomètres entre l'océan et la lagune, jusqu'à La Passe, l'embouchure restée sauvage, sans hôtel ni restaurant.",
+   "Station balnéaire préférée des Abidjanais pour le week-end, Assinie a accueilli des villages de vacances dès 1969 et a servi de décor au film Les Bronzés en 1978. Elle est aussi la ville natale de Bernard Dadié, grand écrivain de la littérature ivoirienne. On y parle l'agni."
+  ],
+  "facts": [
+   {
+    "l": "Superficie",
+    "v": "77 km²"
+   },
+   {
+    "l": "Distance d'Abidjan",
+    "v": "94 km"
+   },
+   {
+    "l": "Premier comptoir",
+    "v": "1637"
+   },
+   {
+    "l": "Cinéma",
+    "v": "Les Bronzés (1978)"
+   },
+   {
+    "l": "Football",
+    "v": "ASCI d'Assinie"
+   }
+  ],
+  "assets": [
+   "Des kilomètres de plage entre lagune et océan.",
+   "La Passe, embouchure sauvage de la lagune.",
+   "Les mangroves et les îles de la lagune Aby.",
+   "Une histoire de plus de trois siècles."
+  ],
+  "highlights": [
+   {
+    "k": "nature",
+    "t": "La Passe",
+    "d": "Au bout de la presqu'île, l'embouchure de la lagune, en pleine nature."
+   },
+   {
+    "k": "nature",
+    "t": "La mangrove",
+    "d": "Les palétuviers bordent la lagune d'Assinie.",
+    "photo": "La mangrove d'Assinie.jpg"
+   }
+  ],
+  "people": [
+   {
+    "n": "Bernard Dadié",
+    "d": "Écrivain, dramaturge et ancien ministre de la Culture, né à Assinie en 1916.",
+    "u": "https://fr.wikipedia.org/wiki/Bernard_Dadi%C3%A9"
+   },
+   {
+    "n": "Aniaba",
+    "d": "Prince d'Assinie au XVIIe siècle, reçu à la cour de Louis XIV."
+   },
+   {
+    "n": "Joseph Kakou Aka",
+    "d": "Évêque catholique ivoirien, né en 1967.",
+    "u": "https://fr.wikipedia.org/wiki/Joseph_Kakou_Aka"
+   }
+  ],
+  "photos": [
+   {
+    "f": "La mangrove d'Assinie.jpg",
+    "c": "La mangrove"
+   }
+  ]
+ },
+ {
+  "id": 189,
+  "story": [
+   "Ayamé a été créée vers 1885 par le roi Brou Dishiè, chef des Agni Sanwi, peuple encore majoritaire dans la contrée. En 1959, le vieux village fut englouti par les eaux du barrage hydroélectrique Ayamé I sur la Bia, le premier du pays. La ville a été rebâtie sur les collines environnantes.",
+   "À 20 km au nord d'Aboisso et 140 km d'Abidjan, Ayamé domine un vaste lac navigable. Du haut d'une colline, le palais de la Monin Bia offre une vue panoramique sur le lac. La commune est dirigée par un maire et un conseil municipal de 27 membres."
+  ],
+  "facts": [
+   {
+    "l": "Fondation",
+    "v": "Vers 1885, par le roi Brou Dishiè"
+   },
+   {
+    "l": "Barrage",
+    "v": "Ayamé I, sur la Bia (1959)"
+   },
+   {
+    "l": "Distances",
+    "v": "Aboisso 20 km, Abidjan 140 km"
+   },
+   {
+    "l": "Altitude",
+    "v": "82 m"
+   },
+   {
+    "l": "Villages",
+    "v": "8 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Le premier barrage hydroélectrique du pays.",
+   "Un lac navigable entouré de collines boisées.",
+   "Le poisson du lac, tilapia et machoiron.",
+   "Le palais de la Monin Bia et sa vue sur le lac."
+  ],
+  "highlights": [
+   {
+    "k": "site",
+    "t": "Le palais de la Monin Bia",
+    "d": "Au sommet d'une colline, une vue spectaculaire sur le lac d'Ayamé."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 190,
+  "story": [
+   "Maféré est un chef-lieu de commune du département d'Aboisso, dans le Sud-Comoé. Sa sous-préfecture regroupe neuf villages et 46 410 habitants en 2021, en forte hausse depuis 2014.",
+   "La commune appartient au pays agni sanwi, dont le roi siège à Krinjabo. Ses terres de forêt portent le palmier à huile, l'hévéa, le cacao et le café."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "9 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "46 410 habitants (2021)"
+   },
+   {
+    "l": "Royaume",
+    "v": "Sanwi (Krinjabo)"
+   }
+  ],
+  "assets": [
+   "Une population en forte croissance.",
+   "La culture du royaume sanwi.",
+   "Le palmier à huile, l'hévéa, le cacao et le café."
+  ],
+  "photos": []
  }
 ]
