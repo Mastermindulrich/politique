@@ -1,0 +1,49 @@
+{
+ "id": 83,
+ "name": "Zoukougbeu",
+ "department": "Zoukougbeu",
+ "region": "Haut-Sassandra",
+ "wikidata": "Q3576175",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q3513855",
+   "name": "Tagro Baléguhé",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1978-03-23",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Tagro_Bal%C3%A9guh%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Tagro_Bal%C3%A9guh%C3%A9",
+   "sitelinks": 3
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Zoukougbeu",
+  "url": "https://en.wikipedia.org/wiki/Zoukougbeu",
+  "text": "Zoukougbeu (also known as Daoungbé) is a town in west-central Ivory Coast. It is a sub-prefecture of and the seat of Zoukougbeu Department in Haut-Sassandra Region, Sassandra-Marahoué District. Zoukougbeu is also a commune.\nIn 2014, the population of the sub-prefecture of Zoukougbeu was 46,195.\n\n\n== Villages ==\nThe ten villages of the sub-prefecture of Zoukougbeu and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Zoukougbeu (département)",
+  "url": "https://fr.wikipedia.org/wiki/Zoukougbeu_(d%C3%A9partement)",
+  "text": "Le département de Zoukougbeu est un département de la région du Haut-Sassandra (anciennement dans le district de Sassandra-Marahoué), en Côte d'Ivoire. En 2014, sa population était de 110 514 habitants. Son chef-lieu est Zoukougbeu. Les sous-préfectures du département sont Domangbeu, Grégbeu, Guessabo et Zoukougbeu. \n\n\n== Histoire ==\nLe département de Zoukougbeu a été créé en 2008 en tant que subdivision de second niveau via une division du département de Daloa. À sa création, il faisait partie de la région du Haut-Sassandra. \nEn 2011, les districts ont été introduits en tant que nouvelles subdivisions de premier niveau en Côte d'Ivoire. Dans le même temps, les régions ont été réorganisées et sont devenues des subdivisions de second niveau et tous les départements ont été convertis en subdivisions de troisième niveau. À cette époque, le département de Zoukougbeu faisait toujours partie de la région du Haut-Sassandra, au sein du nouveau district de Sassandra-Marahoué. Les districts sont supprimés en 2014.\n\n\n== Notes et références ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Sortie des inities a la danse panthere.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Sortie_des_inities_a_la_danse_panthere.jpg/1280px-Sortie_des_inities_a_la_danse_panthere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sortie_des_inities_a_la_danse_panthere.jpg",
+   "width": 1936,
+   "height": 1936,
+   "artist": "Demeryel7",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "cérémonie de sortie du bois sacré des initiés à la danse panthère dans le village de domangbeu v12 sous préfecture dans le département de zoukougbeu",
+   "date": "2018-04-07 12:46:41",
+   "categories": [
+    "Initiation"
+   ]
+  }
+ ]
+}

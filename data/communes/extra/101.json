@@ -1,0 +1,225 @@
+{
+ "id": 101,
+ "name": "Katiola",
+ "department": "Katiola",
+ "region": "Hambol",
+ "wikidata": "Q2409805",
+ "facts": {
+  "elevation_m": 304.0,
+  "commonsCategory": "Katiola"
+ },
+ "people": [
+  {
+   "qid": "Q1394077",
+   "name": "Seydou Diarra",
+   "description": "premier ministre de la Côte d'Ivoire",
+   "occupations": "personnalité politique, ministre, juriste, diplomate, journaliste",
+   "born": "1933-11-23",
+   "died": "2020-07-19",
+   "fr": "https://fr.wikipedia.org/wiki/Seydou_Diarra",
+   "en": "https://en.wikipedia.org/wiki/Seydou_Diarra",
+   "sitelinks": 21
+  },
+  {
+   "qid": "Q2934628",
+   "name": "Camara Nangala",
+   "description": "écrivain ivoirien",
+   "occupations": "écrivain ou écrivaine, enseignant ou enseignante",
+   "born": "1955-11-10",
+   "died": "2023-11-12",
+   "fr": "https://fr.wikipedia.org/wiki/Camara_Nangala",
+   "en": "https://en.wikipedia.org/wiki/Camara_Nangala",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q139900602",
+   "name": "Michèle Boni Yapi",
+   "description": "Technicienne Aéronautique",
+   "occupations": "technicien ou technicienne",
+   "born": "1965-07-04",
+   "died": "2025-02-24",
+   "fr": "https://fr.wikipedia.org/wiki/Mich%C3%A8le_Boni_Yapi",
+   "en": "https://en.wikipedia.org/wiki/Mich%C3%A8le_Boni_Yapi",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q15407611",
+   "name": "Gaston Ouassénan Koné",
+   "description": "écrivain et homme politique ivoirien",
+   "occupations": "écrivain ou écrivaine, personnalité politique",
+   "born": "1939-04-24",
+   "died": "2023-08-08",
+   "fr": "https://fr.wikipedia.org/wiki/Gaston_Ouass%C3%A9nan_Kon%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Gaston_Ouass%C3%A9nan_Kon%C3%A9",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3018872",
+   "name": "David Thio",
+   "description": "boxeur ivoirien",
+   "occupations": "boxeur ou boxeuse",
+   "born": "1966-12-30",
+   "died": "1989-03-14",
+   "fr": "https://fr.wikipedia.org/wiki/David_Thio",
+   "en": "",
+   "sitelinks": 1
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q21008114",
+   "name": "cathédrale Sainte-Jeanne-d’Arc de Katiola",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "cathédrale",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Sainte-Jeanne-d%27Arc_de_Katiola",
+   "sitelinks": 3
+  }
+ ],
+ "en": {
+  "title": "Katiola",
+  "url": "https://en.wikipedia.org/wiki/Katiola",
+  "text": "Katiola is a town in central Ivory Coast. It is a sub-prefecture of and the seat of Katiola Department. It is also a commune and the seat of Hambol Region in Vallée du Bandama District.\n\n\n== Transport ==\nKatiola is served by a station on the national railway system and by Katiola Airport.\nIn 2024, the population of the sub-prefecture of Katiola was 66,681.\n\n\n== Villages ==\nThe 11 villages of the sub-prefecture of Katiola and their population in 2024 are:\n\nForo-Foro (3 091)\nKatiola (40 319)\nKationon 1 (1 135)\nKationon 2 (1 124)\nKowara (812)\nKpéfélé (2 041)\nLogbonou (9 545)\nN'dana (989)\nNikolo (4 394)\nTiédiarikaha (888)\nTouro Gare (2 343)\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de Katiola",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Katiola",
+  "text": "Le département de Katiola est un département de Côte d'Ivoire.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Route de Katiola.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Route_de_Katiola.jpg/1280px-Route_de_Katiola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Route_de_Katiola.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Bamba225",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Route de Katiola près de la gars routière",
+   "date": "2026-10-23 02:59:29",
+   "categories": [
+    "Streets in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Tabako-village.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Tabako-village.jpg/1280px-Tabako-village.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tabako-village.jpg",
+   "width": 2448,
+   "height": 3264,
+   "artist": "Cca Raheem",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tabako est un village à 17 km de Bouaké sur la route Bouaké - Katiola",
+   "date": "2024-12-18 13:28:46",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2024"
+   ]
+  },
+  {
+   "file": "File:Vapeur bananier type- \"KOLENTE\" \"KAKOULIMA\" \"KILISSI\" \"KATIOLA\" \"KITA\" - Chargeurs réunis - btv1b101243917.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Vapeur_bananier_type-_%22KOLENTE%22_%22KAKOULIMA%22_%22KILISSI%22_%22KATIOLA%22_%22KITA%22_-_Chargeurs_r%C3%A9unis_-_btv1b101243917.jpg/1280px-Vapeur_bananier_type-_%22KOLENTE%22_%22KAKOULIMA%22_%22KILISSI%22_%22KATIOLA%22_%22KITA%22_-_Chargeurs_r%C3%A9unis_-_btv1b101243917.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vapeur_bananier_type-_%22KOLENTE%22_%22KAKOULIMA%22_%22KILISSI%22_%22KATIOLA%22_%22KITA%22_-_Chargeurs_r%C3%A9unis_-_btv1b101243917.jpg",
+   "width": 2322,
+   "height": 1569,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Bateaux à vapeur Marine marchande Bananiers (navires) Appartient à l’ensemble documentaire : Inr000 Appartient à l’ensemble documentaire : NmBA001 Carte postale Langue : français Éditeur : [s.n.]",
+   "date": "1940sdate QS:P571,+1",
+   "categories": []
+  },
+  {
+   "file": "File:MosqueeKatiola2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/MosqueeKatiola2.jpg/1280px-MosqueeKatiola2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:MosqueeKatiola2.jpg",
+   "width": 1524,
+   "height": 1163,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Mosquée de Katiola, Côte d'Ivoire",
+   "date": "2009-05-24",
+   "categories": [
+    "Katiola Mosque"
+   ]
+  },
+  {
+   "file": "File:Les poteries de Katiola.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Les_poteries_de_Katiola.png/1280px-Les_poteries_de_Katiola.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_poteries_de_Katiola.png",
+   "width": 1500,
+   "height": 1500,
+   "artist": "Ivcom",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Illustration graphique des poteries de Katiola",
+   "date": "2025-07-28",
+   "categories": [
+    "Wiki open design Civ 2025"
+   ]
+  },
+  {
+   "file": "File:L'étape de la cuisson.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a4/L%27%C3%A9tape_de_la_cuisson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:L%27%C3%A9tape_de_la_cuisson.jpg",
+   "width": 1080,
+   "height": 828,
+   "artist": "Diarrassouba Issouf",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Cette œuvre a été réalisée par les élèves de l'EPP KATIOLA SUD dans le cadre du WikiChallenge African Schools",
+   "date": "2024-01-11",
+   "categories": [
+    "WikiChallenge African Schools 2024 in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Grande mosquée de Satama Sokoura.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Grande_mosqu%C3%A9e_de_Satama_Sokoura.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Grande_mosqu%C3%A9e_de_Satama_Sokoura.jpg",
+   "width": 1024,
+   "height": 768,
+   "artist": "Grandh2",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Vu de la Grande Mosquée de Satama Sokoura à Katiola",
+   "date": "2023-05-21",
+   "categories": [
+    "Katiola Mosque"
+   ]
+  },
+  {
+   "file": "File:L'étape de lissage.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c8/L%27%C3%A9tape_de_lissage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:L%27%C3%A9tape_de_lissage.jpg",
+   "width": 952,
+   "height": 1080,
+   "artist": "Diarrassouba Issouf",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Cette œuvre a été réalisée par les élèves de l'EPP KATIOLA SUD dans le cadre du WikiChallenge African Schools",
+   "date": "2024-01-11",
+   "categories": [
+    "Katiola",
+    "WikiChallenge African Schools 2024 in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:L'étape de conception.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/07/L%27%C3%A9tape_de_conception.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:L%27%C3%A9tape_de_conception.jpg",
+   "width": 813,
+   "height": 1080,
+   "artist": "Diarrassouba Issouf",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Cette œuvre a été réalisée par les élèves de l'EPP KATIOLA SUD dans le cadre du WikiChallenge African Schools",
+   "date": "2024-01-11",
+   "categories": [
+    "WikiChallenge African Schools 2024 in Côte d'Ivoire"
+   ]
+  }
+ ]
+}

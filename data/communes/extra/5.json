@@ -1,0 +1,680 @@
+{
+ "id": 5,
+ "name": "Koumassi",
+ "department": "Abidjan",
+ "region": "District autonome d'Abidjan",
+ "wikidata": "Q1283513",
+ "facts": {
+  "elevation_m": 75.0,
+  "commonsCategory": "Koumassi"
+ },
+ "people": [
+  {
+   "qid": "Q27832634",
+   "name": "Ibrahim Sangaré",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1997-12-02",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ibrahim_Sangar%C3%A9_(football,_1997)",
+   "en": "https://en.wikipedia.org/wiki/Ibrahim_Sangar%C3%A9_(Ivorian_footballer)",
+   "sitelinks": 31
+  },
+  {
+   "qid": "Q108396940",
+   "name": "Karim Konaté",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2004-03-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Karim_Konat%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Karim_Konat%C3%A9",
+   "sitelinks": 24
+  },
+  {
+   "qid": "Q1691701",
+   "name": "Joël Damahou",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1987-01-28",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jo%C3%ABl_Damahou",
+   "en": "https://en.wikipedia.org/wiki/Jo%C3%ABl_Damahou",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q4120171",
+   "name": "Charles Dago",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1975-11-01",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Charles_Dago",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q4965838",
+   "name": "Brice Assie",
+   "description": "joueur de basket-ball français",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1983-06-03",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Brice_Assi%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Brice_Assie",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q2906102",
+   "name": "Blandine N’Goran",
+   "description": "joueuse de basket-ball ivoirienne",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1987-05-04",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Blandine_N%E2%80%99Goran",
+   "en": "https://en.wikipedia.org/wiki/Blandine_N%27Goran",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3067269",
+   "name": "Fatoumata Koné",
+   "description": "joueuse de basket-ball ivoirienne",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1988-09-07",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Fatoumata_Kon%C3%A9_(basket-ball)",
+   "en": "https://en.wikipedia.org/wiki/Fatoumata_Kon%C3%A9",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q66493906",
+   "name": "Mariam Gnanou",
+   "description": "joueuse ivoirienne de basket-ball",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1997-05-28",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mariam_Gnanou",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q135918525",
+   "name": "Q135918525",
+   "description": "",
+   "occupations": "prêtre catholique",
+   "born": "1979-12-25",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q136943096",
+   "name": "Bagré Gbéguéhi Félicité",
+   "description": "femme politique ivoirienne",
+   "occupations": "personnalité politique",
+   "born": "1979-03-08",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Koumassi",
+  "url": "https://en.wikipedia.org/wiki/Koumassi",
+  "text": "Koumassi  is a suburb of Abidjan, Ivory Coast. It is one of the 10 urban communes of the city. Koumassi is one of four communes of Abidjan that are entirely south of Ébrié Lagoon, the others being Treichville, Marcory, and Port-Bouët.\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Grande marché de Koumassi.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Grande_march%C3%A9_de_Koumassi.jpg/1280px-Grande_march%C3%A9_de_Koumassi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Grande_march%C3%A9_de_Koumassi.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "BorisAhonon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Grande marché de Koumassi (Abidjan - Côte d'Ivoire)",
+   "date": "2022-11-05 15:28:53",
+   "categories": [
+    "Koumassi",
+    "Wikimedia Côte d'Ivoire in 2022"
+   ]
+  },
+  {
+   "file": "File:Dons Mosquée Koumassi (19130643183).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Dons_Mosqu%C3%A9e_Koumassi_%2819130643183%29.jpg/1280px-Dons_Mosqu%C3%A9e_Koumassi_%2819130643183%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dons_Mosqu%C3%A9e_Koumassi_(19130643183).jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "U.S. Embassy Abidjan",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Dons Mosquée Koumassi",
+   "date": "Taken on 16 July 201",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Fan zone AGORA KOUMASSI 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Fan_zone_AGORA_KOUMASSI_01.jpg/1280px-Fan_zone_AGORA_KOUMASSI_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fan_zone_AGORA_KOUMASSI_01.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmstephanieh",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Les supporters ont pris d'assauts les lieus de diffusions de la retransmission des matchs.",
+   "date": "2024-01-19 17:24:17",
+   "categories": [
+    "2023 Africa Cup of Nations in Koumassi",
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Fan zone AGORA KOUMASSI 23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Fan_zone_AGORA_KOUMASSI_23.jpg/1280px-Fan_zone_AGORA_KOUMASSI_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fan_zone_AGORA_KOUMASSI_23.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmstephanieh",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Les supporters ont pris d'assauts les lieus de diffusions de la retransmission des matchs.",
+   "date": "2024-01-19 17:24:17",
+   "categories": [
+    "2023 Africa Cup of Nations in Koumassi",
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Fan zone AGORA KOUMASSI 25.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Fan_zone_AGORA_KOUMASSI_25.jpg/1280px-Fan_zone_AGORA_KOUMASSI_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fan_zone_AGORA_KOUMASSI_25.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmstephanieh",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Les supporters ont pris d'assauts les lieus de diffusions de la retransmission des matchs.",
+   "date": "2024-01-19 17:24:17",
+   "categories": [
+    "2023 Africa Cup of Nations in Koumassi",
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Fan zone AGORA KOUMASSI 28.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Fan_zone_AGORA_KOUMASSI_28.jpg/1280px-Fan_zone_AGORA_KOUMASSI_28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fan_zone_AGORA_KOUMASSI_28.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmstephanieh",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Les supporters ont pris d'assauts les lieus de diffusions de la retransmission des matchs.",
+   "date": "2024-01-19 17:24:17",
+   "categories": [
+    "2023 Africa Cup of Nations in Koumassi",
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Fan Zone insh allah de Koumassi 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Fan_Zone_insh_allah_de_Koumassi_09.jpg/1280px-Fan_Zone_insh_allah_de_Koumassi_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fan_Zone_insh_allah_de_Koumassi_09.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone insh allah de Koumassi les supporter ont pris d'assaut les lieus de diffusions de la retransmission des matchs.",
+   "date": "2024-01-18 13:14:17",
+   "categories": [
+    "2023 Africa Cup of Nations in Koumassi",
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Fan Zone insh allah de Koumassi 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Fan_Zone_insh_allah_de_Koumassi_11.jpg/1280px-Fan_Zone_insh_allah_de_Koumassi_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fan_Zone_insh_allah_de_Koumassi_11.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone insh allah de Koumassi les supporter ont pris d'assaut les lieus de diffusions de la retransmission des matchs.",
+   "date": "2024-01-18 13:14:17",
+   "categories": [
+    "2023 Africa Cup of Nations in Koumassi",
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Fan Zone insh allah de Koumassi 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Fan_Zone_insh_allah_de_Koumassi_13.jpg/1280px-Fan_Zone_insh_allah_de_Koumassi_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fan_Zone_insh_allah_de_Koumassi_13.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Palmolley",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Fan Zone insh allah de Koumassi les supporter ont pris d'assaut les lieus de diffusions de la retransmission des matchs.",
+   "date": "2024-01-18 13:14:17",
+   "categories": [
+    "2023 Africa Cup of Nations in Koumassi",
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A (2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Gand_carrefoure_de_Koumassi_A_%282%29.jpg/1280px-Gand_carrefoure_de_Koumassi_A_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_(2).jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "la voie de l'hôtel Ivoire",
+   "date": "2023-09-11 11:30:17",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Gand_carrefoure_de_Koumassi_A_03.jpg/1280px-Gand_carrefoure_de_Koumassi_A_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_03.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Gand_carrefoure_de_Koumassi_A_02.jpg/1280px-Gand_carrefoure_de_Koumassi_A_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_02.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Gand_carrefoure_de_Koumassi_A_01.jpg/1280px-Gand_carrefoure_de_Koumassi_A_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_01.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Gand_carrefoure_de_Koumassi_A_05.jpg/1280px-Gand_carrefoure_de_Koumassi_A_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_05.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Gand_carrefoure_de_Koumassi_A_04.jpg/1280px-Gand_carrefoure_de_Koumassi_A_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_04.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Gand_carrefoure_de_Koumassi_A_06.jpg/1280px-Gand_carrefoure_de_Koumassi_A_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_06.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Gand_carrefoure_de_Koumassi_A_07.jpg/1280px-Gand_carrefoure_de_Koumassi_A_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_07.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Gand_carrefoure_de_Koumassi_A_08.jpg/1280px-Gand_carrefoure_de_Koumassi_A_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_08.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Gand_carrefoure_de_Koumassi_A_09.jpg/1280px-Gand_carrefoure_de_Koumassi_A_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_09.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Gand_carrefoure_de_Koumassi_A_10.jpg/1280px-Gand_carrefoure_de_Koumassi_A_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_10.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Gand_carrefoure_de_Koumassi_A_11.jpg/1280px-Gand_carrefoure_de_Koumassi_A_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_11.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Gand_carrefoure_de_Koumassi_A_12.jpg/1280px-Gand_carrefoure_de_Koumassi_A_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_12.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Gand_carrefoure_de_Koumassi_A_13.jpg/1280px-Gand_carrefoure_de_Koumassi_A_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_13.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Gand_carrefoure_de_Koumassi_A_14.jpg/1280px-Gand_carrefoure_de_Koumassi_A_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_14.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Gand_carrefoure_de_Koumassi_A_15.jpg/1280px-Gand_carrefoure_de_Koumassi_A_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_15.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 16.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Gand_carrefoure_de_Koumassi_A_16.jpg/1280px-Gand_carrefoure_de_Koumassi_A_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_16.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 17.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Gand_carrefoure_de_Koumassi_A_17.jpg/1280px-Gand_carrefoure_de_Koumassi_A_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_17.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 18.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Gand_carrefoure_de_Koumassi_A_18.jpg/1280px-Gand_carrefoure_de_Koumassi_A_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_18.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 19.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Gand_carrefoure_de_Koumassi_A_19.jpg/1280px-Gand_carrefoure_de_Koumassi_A_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_19.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 20.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Gand_carrefoure_de_Koumassi_A_20.jpg/1280px-Gand_carrefoure_de_Koumassi_A_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_20.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 21.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Gand_carrefoure_de_Koumassi_A_21.jpg/1280px-Gand_carrefoure_de_Koumassi_A_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_21.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 24.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Gand_carrefoure_de_Koumassi_A_24.jpg/1280px-Gand_carrefoure_de_Koumassi_A_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_24.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Gand_carrefoure_de_Koumassi_A_23.jpg/1280px-Gand_carrefoure_de_Koumassi_A_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_23.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 22.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Gand_carrefoure_de_Koumassi_A_22.jpg/1280px-Gand_carrefoure_de_Koumassi_A_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_22.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 25.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Gand_carrefoure_de_Koumassi_A_25.jpg/1280px-Gand_carrefoure_de_Koumassi_A_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_25.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  },
+  {
+   "file": "File:Gand carrefoure de Koumassi A 26.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Gand_carrefoure_de_Koumassi_A_26.jpg/1280px-Gand_carrefoure_de_Koumassi_A_26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gand_carrefoure_de_Koumassi_A_26.jpg",
+   "width": 3200,
+   "height": 1440,
+   "artist": "Palmstephanieh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "koumassi après les grands travaux de restauration",
+   "date": "2023-09-11 09:24:43",
+   "categories": [
+    "Koumassi"
+   ]
+  }
+ ]
+}

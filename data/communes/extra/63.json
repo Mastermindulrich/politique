@@ -1,0 +1,250 @@
+{
+ "id": 63,
+ "name": "Adzopé",
+ "department": "Adzopé",
+ "region": "La Mé",
+ "wikidata": "Q1270691",
+ "facts": {
+  "elevation_m": 109.0
+ },
+ "people": [
+  {
+   "qid": "Q47026",
+   "name": "Gérard Gnanhouan",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1979-02-12",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/G%C3%A9rard_Gnanhouan",
+   "en": "https://en.wikipedia.org/wiki/G%C3%A9rard_Gnanhouan",
+   "sitelinks": 22
+  },
+  {
+   "qid": "Q509498",
+   "name": "Abdoulaye Cissé",
+   "description": "footballeur burkinabé",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1983-12-24",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abdoulaye_Ciss%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Abdoulaye_Ciss%C3%A9_(footballer,_born_1983)",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q3134516",
+   "name": "Hervé Guy",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1984-08-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Herv%C3%A9_Guy",
+   "en": "https://en.wikipedia.org/wiki/Herv%C3%A9_Guy",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q26704812",
+   "name": "Sékou Doumbia",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-06-13",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/S%C3%A9kou_Doumbia",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q1097010",
+   "name": "Claude N'Goran",
+   "description": "joueur de tennis",
+   "occupations": "joueur ou joueuse de tennis",
+   "born": "1975-03-18",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Claude_N%27Goran",
+   "en": "https://en.wikipedia.org/wiki/Claude_N%27Goran",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3945511",
+   "name": "Salif Dianda",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1987-12-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Salif_Dianda",
+   "en": "https://en.wikipedia.org/wiki/Salif_Dianda",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q27506620",
+   "name": "Konan Ahuie",
+   "description": "association football player",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-06-12",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Konan_Ahuie",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q104203501",
+   "name": "Jean-Aniel Assi",
+   "description": "Canadian soccer player",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2004-08-12",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Jean-Aniel_Assi",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3270938",
+   "name": "Léon Emmanuel Monnet",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1952-04-18",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/L%C3%A9on_Emmanuel_Monnet",
+   "en": "https://en.wikipedia.org/wiki/L%C3%A9on_Emmanuel_Monnet",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q2852401",
+   "name": "Anouman Brou Félix",
+   "description": "chanteur ivoirien",
+   "occupations": "chanteur ou chanteuse, auteur-compositeur ou autrice-compositrice, guitariste",
+   "born": "1935-02-05",
+   "died": "2021-10-03",
+   "fr": "https://fr.wikipedia.org/wiki/Anouman_Brou_F%C3%A9lix",
+   "en": "https://en.wikipedia.org/wiki/Anouman_Brou_F%C3%A9lix",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3814793",
+   "name": "Kevin Beugré",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1992-08-23",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Kevin_Beugr%C3%A9",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3814793",
+   "name": "Kevin Beugré",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-05-29",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Kevin_Beugr%C3%A9",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q27671267",
+   "name": "Soumahoro Bangaly",
+   "description": "association football player",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-07-18",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Soumahoro_Bangaly",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q6524426",
+   "name": "Leoh Digbeu",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-06-25",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Leoh_Digbeu",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q115386150",
+   "name": "Junior Bita",
+   "description": "joueur de football espagnol",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2005-06-08",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Junior_Bita",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q127489219",
+   "name": "Sam Heaven",
+   "description": "producteur de musique et dj ivoirien actif en France",
+   "occupations": "compositeur ou compositrice, producteur ou productrice de disques",
+   "born": "1998-09-09",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Sam_Heaven",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q135104542",
+   "name": "Black-K",
+   "description": "rappeur, auteur-compositeur et interprète ivoirien",
+   "occupations": "auteur-compositeur-interprète ou auteure-compositrice-interprète, rappeur ou rappeuse",
+   "born": "1993-12-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Black-K",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q126342272",
+   "name": "Lamine Ballo",
+   "description": "footballeur italien",
+   "occupations": "",
+   "born": "2007-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Lamine_Ballo",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q106593007",
+   "name": "N'fana Kaba DIAKITE",
+   "description": "éditeur et auteur littéraire malien",
+   "occupations": "écrivain ou écrivaine, entrepreneur ou entrepreneuse, éditeur ou éditrice",
+   "born": "1977-12-05",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137092699",
+   "name": "Adoh Brou René",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1980-11-18",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q138603065",
+   "name": "Centre hospitalier régional d'Adzopé",
+   "description": "centre de santé",
+   "type": "hôpital",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Adzopé",
+  "url": "https://en.wikipedia.org/wiki/Adzop%C3%A9",
+  "text": "Adzopé is a town in south-eastern Ivory Coast. It is a sub-prefecture of and the seat of Adzopé Department. It is also a commune and the seat of La Mé Region in Lagunes District. In the 2021 census, the sub-prefecture of Adzopé had a population of 156,488.\n\n\n== Notable people ==\nHervé Guy, French-Ivorian footballer\nIgor Lolo, Ivorian footballer\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": []
+}

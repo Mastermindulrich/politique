@@ -1,0 +1,29 @@
+{
+ "id": 173,
+ "name": "Agou",
+ "department": "Adzopé",
+ "region": "La Mé",
+ "wikidata": "Q2827103",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q110573405",
+   "name": "Abdoulaye Bakayoko",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-12-15",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Abdoulaye_Bakayoko",
+   "sitelinks": 2
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Agou, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/Agou,_Ivory_Coast",
+  "text": "Agou is a town in south-eastern Ivory Coast. It is a sub-prefecture of Adzopé Department in La Mé Region, Lagunes District. Agou is also a commune.\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": []
+}

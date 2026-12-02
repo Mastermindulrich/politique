@@ -1,0 +1,50 @@
+{
+ "id": 149,
+ "name": "Diabo",
+ "department": "Botro",
+ "region": "Gbêkê",
+ "wikidata": "Q3025795",
+ "facts": {
+  "commonsCategory": "Diabo (Côte d'Ivoire)"
+ },
+ "people": [],
+ "places": [
+  {
+   "qid": "Q3099985",
+   "name": "Gbloh",
+   "description": "sous-groupe de l'ethnie Baoulé",
+   "type": "tribu",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Gbloh",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Diabo",
+  "url": "https://en.wikipedia.org/wiki/Diabo",
+  "text": "Diabo is a town in central Ivory Coast. It is a sub-prefecture and commune of Botro Department in Gbêkê Region, Vallée du Bandama District.\nIn 2014, the population of the sub-prefecture of Diabo was 26,272.\n\n\n== Villages ==\nThe 27 villages of the sub-prefecture of Diabo and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Botro (département)",
+  "url": "https://fr.wikipedia.org/wiki/Botro_(d%C3%A9partement)",
+  "text": "Le département de Botro est un département de Côte d'Ivoire. \n\n\n== Histoire ==\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:BNAT DE L'UJEED.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/dc/BNAT_DE_L%27UJEED.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:BNAT_DE_L%27UJEED.jpg",
+   "width": 1080,
+   "height": 810,
+   "artist": "Kouassi kouadio sebastien",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image with the theme \"Health and Wellness in Africa\" from:",
+   "date": "2021-03-30",
+   "categories": [
+    "Diabo (Côte d'Ivoire)",
+    "Education in Ivory Coast"
+   ]
+  }
+ ]
+}

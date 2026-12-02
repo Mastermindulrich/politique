@@ -1,0 +1,33 @@
+{
+ "id": 194,
+ "name": "Koumbala",
+ "department": "Ferkessédougou",
+ "region": "Tchologo",
+ "wikidata": "Q3199291",
+ "facts": {
+  "elevation_m": 325.0
+ },
+ "people": [],
+ "places": [
+  {
+   "qid": "Q131806516",
+   "name": "Djongo",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Koumbala",
+  "url": "https://en.wikipedia.org/wiki/Koumbala",
+  "text": "Koumbala is a town in northern Ivory Coast. It is a sub-prefecture and commune of Ferkessédougou Department in Tchologo Region, Savanes District.\nIn 2014, the population of the sub-prefecture of Koumbala was 10,088. \n\n\n== Villages ==\nThe 15 villages of the sub-prefecture of Koumbala and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Département de Ferkessédougou",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Ferkess%C3%A9dougou",
+  "text": "Le département de Ferkessédougou est un département de Côte d'Ivoire. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

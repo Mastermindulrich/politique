@@ -1,0 +1,268 @@
+{
+ "id": 76,
+ "name": "Biankouma",
+ "department": "Biankouma",
+ "region": "Tonkpi",
+ "wikidata": "Q1102796",
+ "facts": {
+  "elevation_m": 538.0,
+  "commonsCategory": "Biankouma"
+ },
+ "people": [
+  {
+   "qid": "Q3264911",
+   "name": "Luc Sigui",
+   "description": "chanteur ivoirien",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1968-04-07",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Luc_Sigui",
+   "en": "",
+   "sitelinks": 2
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Biankouma",
+  "url": "https://en.wikipedia.org/wiki/Biankouma",
+  "text": "Biankouma is a town in western Ivory Coast. It is a sub-prefecture of and seat of Biankouma Department in Tonkpi Region, Montagnes District. Biankouma is also a commune.\nThe town is divided into old and new towns, the old town buildings being heavily ornamented. Biankouma is also known for its fetish houses and Goua dances. Mont Sângbé National Park lies near the town.\nIn 2021, the population of the sub-prefecture of Biankouma was 71,470.\n\n\n== Villages ==\nThe twenty seven villages of the sub-prefecture of Biankouma and their population in 2014 are:\n\n\n== Gallery ==\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Biankouma (département)",
+  "url": "https://fr.wikipedia.org/wiki/Biankouma_(d%C3%A9partement)",
+  "text": "Le département de Biankouma est un département de Côte d'Ivoire.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Gouraud-1939-Au Soudan-11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Gouraud-1939-Au_Soudan-11.jpg/1280px-Gouraud-1939-Au_Soudan-11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gouraud-1939-Au_Soudan-11.jpg",
+   "width": 4440,
+   "height": 3296,
+   "artist": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Une des illustrations de l'ouvrage du général Gouraud, Souvenir d'un Africain * Au Soudan, éditions Pierre Tisné, 1939.",
+   "date": "1899",
+   "categories": [
+    "Biankouma",
+    "Illustrations de \"Au Soudan\" par le général Gouraud (1939)",
+    "Maps of the history of Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:ExploitationBoisCi1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/ExploitationBoisCi1.jpg/1280px-ExploitationBoisCi1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ExploitationBoisCi1.jpg",
+   "width": 3648,
+   "height": 2736,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Exploitation du bois en Côte d'Ivoire",
+   "date": "2008-08-09",
+   "categories": [
+    "Biankouma",
+    "Economy of Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:MairieBiankouma.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/MairieBiankouma.jpg/1280px-MairieBiankouma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:MairieBiankouma.jpg",
+   "width": 3648,
+   "height": 2736,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Siège de la Mairie de Biankouma en Côte d'Ivoire",
+   "date": "2008-08-09",
+   "categories": [
+    "Biankouma",
+    "Town halls in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Biankouma1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Biankouma1.jpg/1280px-Biankouma1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Biankouma1.jpg",
+   "width": 3648,
+   "height": 2736,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Vue partielle de la ville de (Côte d'Ivoire)",
+   "date": "2008-08-09",
+   "categories": [
+    "Biankouma",
+    "Mountains of Ivory Coast",
+    "Slopes in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Biankouma2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Biankouma2.jpg/1280px-Biankouma2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Biankouma2.jpg",
+   "width": 3648,
+   "height": 2736,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Vue partielle de la ville de Biankouma (Côte d'Ivoire)",
+   "date": "2008-08-09",
+   "categories": [
+    "Biankouma",
+    "Landscapes of Ivory Coast",
+    "Nature of Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:GAN-VILLAGE.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/GAN-VILLAGE.jpg/1280px-GAN-VILLAGE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:GAN-VILLAGE.jpg",
+   "width": 2048,
+   "height": 1518,
+   "artist": "Tiaherve",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "GAN, Commune de Biankouma Gan est un gros village situé à environ 5 km de Biankouma qui, comme la ville de Man, se situe dans une cuvette encerclée de montagnes. Gan est chef-lieu de canton, c'est-à-dire qu'il commande le Gansè (canton GAN). Les Diomandé du quartier Kouingbèlieu, dont est issu l'ancien ministre de feu le président Félix Houphouët-Boigny, Loua Diomandé, y sont traditionnellement les chefs de canton. Avant d’être à l’endroit où il est situé aujourd’hui, GAN était d’abord sur le Mo",
+   "date": "2024-04-23",
+   "categories": [
+    "Gan, Biankouma"
+   ]
+  },
+  {
+   "file": "File:Village de Gan 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Village_de_Gan_1.jpg/1280px-Village_de_Gan_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Village_de_Gan_1.jpg",
+   "width": 1632,
+   "height": 1224,
+   "artist": "Diomtay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le village de Gan Gan est un gros village situé à environ 5 km de Biankouma qui, comme la ville de Man, se situe dans une cuvette encerclée de montagnes. Gan est chef-lieu de canton, c'est-à-dire qu'il commande le Gansè (canton GAN). Les Diomandé, dont l'ancien ministre de feu le président Félix Houphouët-Boigny, Loua Diomandé, y sont traditionnellement les chefs de canton.",
+   "date": "2018-08-04",
+   "categories": [
+    "Gan, Biankouma"
+   ]
+  },
+  {
+   "file": "File:Village Gan 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Village_Gan_1.jpg/1280px-Village_Gan_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Village_Gan_1.jpg",
+   "width": 1632,
+   "height": 1224,
+   "artist": "Diomtay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le village de Gan Gan est un gros village situé à environ 5 km de Biankouma qui, comme la ville de Man, se situe dans une cuvette encerclée de montagnes. Gan est chef-lieu de canton, c'est-à-dire qu'il commande le Gansè (canton GAN). Les Diomandé, dont l'ancien ministre de feu le président Félix Houphouët-Boigny, Loua Diomandé, y sont traditionnellement les chefs de canton.",
+   "date": "2018-08-04",
+   "categories": []
+  },
+  {
+   "file": "File:Centre de santé de Gan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Centre_de_sant%C3%A9_de_Gan.jpg/1280px-Centre_de_sant%C3%A9_de_Gan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Centre_de_sant%C3%A9_de_Gan.jpg",
+   "width": 1440,
+   "height": 810,
+   "artist": "Diomtay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Centre de santé de Gan",
+   "date": "2018-08-21",
+   "categories": [
+    "Gan, Biankouma"
+   ]
+  },
+  {
+   "file": "File:Village de Gan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Village_de_Gan.jpg/1280px-Village_de_Gan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Village_de_Gan.jpg",
+   "width": 1632,
+   "height": 1224,
+   "artist": "Diomtay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "gan1 village",
+   "date": "2018-08-21",
+   "categories": [
+    "Gan, Biankouma"
+   ]
+  },
+  {
+   "file": "File:Fête à Gan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/F%C3%AAte_%C3%A0_Gan.jpg/1280px-F%C3%AAte_%C3%A0_Gan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:F%C3%AAte_%C3%A0_Gan.jpg",
+   "width": 1632,
+   "height": 1224,
+   "artist": "Diomtay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "gan1 village",
+   "date": "2018-08-21",
+   "categories": [
+    "Gan, Biankouma"
+   ]
+  },
+  {
+   "file": "File:Village de Gan 1 à 7km de la commune.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Village_de_Gan_1_%C3%A0_7km_de_la_commune.jpg/1280px-Village_de_Gan_1_%C3%A0_7km_de_la_commune.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Village_de_Gan_1_%C3%A0_7km_de_la_commune.jpg",
+   "width": 1632,
+   "height": 1224,
+   "artist": "Diomtay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "gan1 village",
+   "date": "2018-08-21",
+   "categories": [
+    "Gan, Biankouma"
+   ]
+  },
+  {
+   "file": "File:Docteur Blé Késsé Adolphe fils de Gan 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Docteur_Bl%C3%A9_K%C3%A9ss%C3%A9_Adolphe_fils_de_Gan_1.jpg/1280px-Docteur_Bl%C3%A9_K%C3%A9ss%C3%A9_Adolphe_fils_de_Gan_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Docteur_Bl%C3%A9_K%C3%A9ss%C3%A9_Adolphe_fils_de_Gan_1.jpg",
+   "width": 1440,
+   "height": 1080,
+   "artist": "Diomtay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "gan1 village",
+   "date": "2018-08-21",
+   "categories": [
+    "Gan, Biankouma"
+   ]
+  },
+  {
+   "file": "File:Village de Gan (1).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Village_de_Gan_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Village_de_Gan_(1).jpg",
+   "width": 960,
+   "height": 540,
+   "artist": "Diomtay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "gan1 village",
+   "date": "2018-08-21",
+   "categories": [
+    "Gan, Biankouma"
+   ]
+  },
+  {
+   "file": "File:Village de Gan (1) 7km de Biankouma.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Village_de_Gan_%281%29_7km_de_Biankouma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Village_de_Gan_(1)_7km_de_Biankouma.jpg",
+   "width": 960,
+   "height": 540,
+   "artist": "Diomtay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "gan1 village",
+   "date": "2018-08-21",
+   "categories": [
+    "Gan, Biankouma"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,937 @@
+{
+ "id": 40,
+ "name": "Divo",
+ "department": "Divo",
+ "region": "Lôh-Djiboua",
+ "wikidata": "Q1530295",
+ "facts": {
+  "elevation_m": 147.0
+ },
+ "people": [
+  {
+   "qid": "Q455728",
+   "name": "Charles Konan Banny",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre, économiste",
+   "born": "1942-11-11",
+   "died": "2021-09-10",
+   "fr": "https://fr.wikipedia.org/wiki/Charles_Konan_Banny",
+   "en": "https://en.wikipedia.org/wiki/Charles_Konan_Banny",
+   "sitelinks": 30
+  },
+  {
+   "qid": "Q330949",
+   "name": "Youssouf Falikou Fofana",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1966-07-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Youssouf_Falikou_Fofana",
+   "en": "https://en.wikipedia.org/wiki/Youssouf_Fofana_(footballer,_born_1966)",
+   "sitelinks": 17
+  },
+  {
+   "qid": "Q440552",
+   "name": "Paco Séry",
+   "description": "batteur et percussionniste de jazz",
+   "occupations": "compositeur ou compositrice, musicien ou musicienne",
+   "born": "1956-05-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Paco_S%C3%A9ry",
+   "en": "https://en.wikipedia.org/wiki/Paco_Sery",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q56660128",
+   "name": "Aké Arnaud Loba",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1998-04-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ak%C3%A9_Arnaud_Loba",
+   "en": "https://en.wikipedia.org/wiki/Ak%C3%A9_Loba_(footballer)",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q105613082",
+   "name": "Armel Zohouri",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2001-04-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Armel_Junior_Zohouri",
+   "en": "https://en.wikipedia.org/wiki/Armel_Zohouri",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q3172905",
+   "name": "Jean Konan Banny",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre, personnalité du monde des affaires, diplomate",
+   "born": "1930-05-11",
+   "died": "2018-05-27",
+   "fr": "https://fr.wikipedia.org/wiki/Jean_Konan_Banny",
+   "en": "https://en.wikipedia.org/wiki/Jean_Konan_Banny",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q23063372",
+   "name": "Abdel Diarra",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-12-28",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Abdel_Diarra",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q23799940",
+   "name": "Lamine N'Dao",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1993-02-09",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Lamine_N%27Dao",
+   "en": "https://en.wikipedia.org/wiki/Lamine_N%27dao",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q63637314",
+   "name": "Aka Serge Arnaud",
+   "description": "joueur ivoirien de football",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-11-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Serge_Arnaud_Aka",
+   "en": "https://en.wikipedia.org/wiki/Serge_Arnaud_Aka",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q82553690",
+   "name": "Willy Ta Bi",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-12-05",
+   "died": "2021-02-23",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Willy_Ta_Bi",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q105613087",
+   "name": "Trazié Thomas",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-07-01",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Trazi%C3%A9_Thomas",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3286495",
+   "name": "Manou Gallo",
+   "description": "musicienne ivoirienne",
+   "occupations": "chanteur ou chanteuse, musicien ou musicienne, guitariste",
+   "born": "1972-08-31",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Manou_Gallo",
+   "en": "https://en.wikipedia.org/wiki/Manou_Gallo",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q51096235",
+   "name": "Cedric Gondo",
+   "description": "Ivorian association football player (born 1996)",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-11-25",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Cedric_Gondo",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q113461124",
+   "name": "Souleymane Diaby",
+   "description": "Ivorian association football player (1999-)",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-10-08",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Souleymane_Diaby_(footballer,_born_1999)",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q127690969",
+   "name": "Charlène Danon",
+   "description": "journaliste",
+   "occupations": "écrivain ou écrivaine, reporter, chroniqueur ou chroniqueuse de presse, journaliste",
+   "born": "1986-05-08",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Charl%C3%A8ne_Danon",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q127690969",
+   "name": "Charlène Danon",
+   "description": "journaliste",
+   "occupations": "écrivain ou écrivaine, reporter, chroniqueur ou chroniqueuse de presse, journaliste",
+   "born": "1986-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Charl%C3%A8ne_Danon",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q2821744",
+   "name": "Abou Nidal",
+   "description": "chanteur ivoirien",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1974-12-29",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abou_Nidal_(chanteur)",
+   "en": "https://en.wikipedia.org/wiki/Abou_Nidal",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q27567111",
+   "name": "Léon Naka",
+   "description": "économiste ivoirien",
+   "occupations": "économiste",
+   "born": "1942-02-09",
+   "died": "2020-07-26",
+   "fr": "https://fr.wikipedia.org/wiki/L%C3%A9on_Naka",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3603372",
+   "name": "Abdoulaye Diarra",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1986-10-12",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Abdoulaye_Diarra_(footballer,_born_1986)",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q17501085",
+   "name": "Yobou Jean Joel Thome",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1995-10-10",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Jean_Thome",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q22210629",
+   "name": "Hélène-Valérie Djouka",
+   "description": "reine de beauté ivoirienne",
+   "occupations": "mannequin",
+   "born": "1994-04-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/H%C3%A9l%C3%A8ne-Val%C3%A9rie_Djouka",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q116200969",
+   "name": "Aimée Lidéa Nabo",
+   "description": "première femme mécanicienne d’avion en Côte d’Ivoire",
+   "occupations": "mécanicien d'aéronefs",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Aim%C3%A9e_Lid%C3%A9a_Nabo",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3327090",
+   "name": "Moïse Touré",
+   "description": "metteur en scène et directeur de théâtre",
+   "occupations": "metteur ou metteuse en scène",
+   "born": "1962-02-10",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mo%C3%AFse_Tour%C3%A9",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131825009",
+   "name": "Q131825009",
+   "description": "",
+   "occupations": "acteur ou actrice",
+   "born": "1971-03-16",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q112982868",
+   "name": "Rock Raymond Ligué",
+   "description": "",
+   "occupations": "artiste, artiste peintre, artiste graphique, artiste textile",
+   "born": "1964-01-26",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q101120898",
+   "name": "Arnaud Dje Bi Mani",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2001-12-17",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q139917093",
+   "name": "Gadji Abraham",
+   "description": "économiste ivoirien",
+   "occupations": "chercheur ou chercheuse, professeur d'université",
+   "born": "1966-12-30",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q139917688",
+   "name": "Dabié Désiré Axel",
+   "description": "géographe ivoirien",
+   "occupations": "chercheur ou chercheuse, professeur d'université",
+   "born": "1972-12-17",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q112031967",
+   "name": "Viviane N'Goran",
+   "description": "la Présidente du Conseil d’Administration de la COOP",
+   "occupations": "producteur ou productrice agricole",
+   "born": "1962-09-23",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q108523585",
+   "name": "centrale à biomasse de Divo",
+   "description": "centrale électrique en Côte d'Ivoire",
+   "type": "centrale électrique",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Centrale_%C3%A0_Biomasse_de_Divo",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q135644854",
+   "name": "Djaka Festival",
+   "description": "festival culturel annuel qui valorise le patrimoine culturel des peuples Dida, Godié",
+   "type": "festival",
+   "image": "Djaka Festival Logo.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Djaka_Festival",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3216157",
+   "name": "Lagazé",
+   "description": "commune de Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Lagaze",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141178252",
+   "name": "Îles sacré de Gnihiri",
+   "description": "forêt  sacré",
+   "type": "forêt",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Divo, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/Divo,_Ivory_Coast",
+  "text": "Divo is a city in southern Ivory Coast. It is a sub-prefecture of and the seat of Divo Department. It is also the seat of Lôh-Djiboua Region in Gôh-Djiboua District and a commune. In the 2014 census, the city had a population of 105,397, making Divo the ninth-most populous city in the country.\nThe city is served by Divo Airport.\n\n\n== History ==\nDivo was the seat of the Sud-Bandama region from 1997 to 2011.\n\n\n== Villages ==\nThe 34 villages of the sub-prefecture of Nébo and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de Divo",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Divo",
+  "text": "Le département de Divo  est un département de la région de Lôh-Djiboua en Côte d'Ivoire. Sa préfecture est Divo, qui est également chef-lieu de région. Sa population est d'environ 1,103 million d'habitants.\n\n\n== Histoire ==\nLe département de Divo est un département de la région du Lôh-Djiboua et également chef lieu de la région. Ce département est une création coloniale qui avait pour appellation originelle Djiboua, 1960 sous le commandant français Louis Sarrien. Son actuel préfet de département est Célestin Womblégnon.\nAprès des préfets français, son premier sous-préfet fut Daouda Coulibaly et c'est en 1969 que Divo devient chef lieu de département.\n\n\n== Géographie ==\nLe département de Divo est situé au Centre-Ouest de la Côte d'Ivoire, avec les départements de Guitry et Lakota, ils s'étendent  sur une superficie de 10 650 km2.\n\n\n== Climat ==\nLe département de Divo est soumis à un climat tropical avec une saison estivale qui présente de forte pluie et beaucoup moins en hiver.\n\n\n== Notes et références ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:2021 Bugatti Divo Yellow.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/2021_Bugatti_Divo_Yellow.jpg/1280px-2021_Bugatti_Divo_Yellow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2021_Bugatti_Divo_Yellow.jpg",
+   "width": 10037,
+   "height": 5110,
+   "artist": "MrWalkr",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A Bugatti Divo taken at Hampton Court Concours 2022.",
+   "date": "2022-09-03 11:54:54",
+   "categories": [
+    "Bugatti Divo",
+    "Hampton Court Concours d'Elegance 2022"
+   ]
+  },
+  {
+   "file": "File:Compagnie Ivoirienne de l'électricité CIE DIVO 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Compagnie_Ivoirienne_de_l%27%C3%A9lectricit%C3%A9_CIE_DIVO_1.jpg/1280px-Compagnie_Ivoirienne_de_l%27%C3%A9lectricit%C3%A9_CIE_DIVO_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Compagnie_Ivoirienne_de_l%27%C3%A9lectricit%C3%A9_CIE_DIVO_1.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Compagnie Ivoirienne de l'électricité CIE DIVO",
+   "date": "2025-08-16 12:05:59",
+   "categories": [
+    "Africa Wiki Festival",
+    "Divo (town)"
+   ]
+  },
+  {
+   "file": "File:Rue Divo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Rue_Divo.jpg/1280px-Rue_Divo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rue_Divo.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Une rue de la Ville de Divo en Côte d'Ivoire",
+   "date": "2025-08-16 12:19:38",
+   "categories": [
+    "Africa Wiki Festival",
+    "Divo (town)"
+   ]
+  },
+  {
+   "file": "File:Boulevard Konia Kodjo Félicien de Divo 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Boulevard_Konia_Kodjo_F%C3%A9licien_de_Divo_1.jpg/1280px-Boulevard_Konia_Kodjo_F%C3%A9licien_de_Divo_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boulevard_Konia_Kodjo_F%C3%A9licien_de_Divo_1.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Boulevard Konia Kodjo Félicien de Divo",
+   "date": "2025-08-16 12:27:17",
+   "categories": [
+    "Africa Wiki Festival",
+    "Divo (town)"
+   ]
+  },
+  {
+   "file": "File:Boulevard Konia Kodjo Félicien de Divo 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Boulevard_Konia_Kodjo_F%C3%A9licien_de_Divo_2.jpg/1280px-Boulevard_Konia_Kodjo_F%C3%A9licien_de_Divo_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boulevard_Konia_Kodjo_F%C3%A9licien_de_Divo_2.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "oulevard Konia Kodjo Félicien de Divo 2",
+   "date": "2025-08-16 12:27:41",
+   "categories": [
+    "Africa Wiki Festival",
+    "Divo (town)"
+   ]
+  },
+  {
+   "file": "File:Lycée moderne de Divo 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Lyc%C3%A9e_moderne_de_Divo_09.jpg/1280px-Lyc%C3%A9e_moderne_de_Divo_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lyc%C3%A9e_moderne_de_Divo_09.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean-Luc ADON",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Image du lycée moderne de Divo 09",
+   "date": "2025-08-16 14:10:15",
+   "categories": [
+    "Africa Wiki Festival"
+   ]
+  },
+  {
+   "file": "File:Mur de sensibilisation au Lycée Moderne 2 de Divo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Mur_de_sensibilisation_au_Lyc%C3%A9e_Moderne_2_de_Divo.jpg/1280px-Mur_de_sensibilisation_au_Lyc%C3%A9e_Moderne_2_de_Divo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mur_de_sensibilisation_au_Lyc%C3%A9e_Moderne_2_de_Divo.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean-Luc ADON",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Image d'un mur de sensibilisation au Lycée Moderne 2 de Divo",
+   "date": "2025-08-16 14:10:15",
+   "categories": [
+    "Africa Wiki Festival"
+   ]
+  },
+  {
+   "file": "File:Rue Rolland Zakpa Komenan à Divo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Rue_Rolland_Zakpa_Komenan_%C3%A0_Divo.jpg/1280px-Rue_Rolland_Zakpa_Komenan_%C3%A0_Divo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rue_Rolland_Zakpa_Komenan_%C3%A0_Divo.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Rue Rolland Zakpa Komenan à Divo",
+   "date": "2025-08-16 12:13:11",
+   "categories": [
+    "Africa Wiki Festival",
+    "Divo (town)"
+   ]
+  },
+  {
+   "file": "File:Direction régionale de la femme et de l'enfant Divo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Direction_r%C3%A9gionale_de_la_femme_et_de_l%27enfant_Divo.jpg/1280px-Direction_r%C3%A9gionale_de_la_femme_et_de_l%27enfant_Divo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Direction_r%C3%A9gionale_de_la_femme_et_de_l%27enfant_Divo.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Direction régionale de la femme et de l'enfant Divo",
+   "date": "2025-08-16 12:13:57",
+   "categories": [
+    "Africa Wiki Festival",
+    "Divo (town)"
+   ]
+  },
+  {
+   "file": "File:Rue de Divo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Rue_de_Divo.jpg/1280px-Rue_de_Divo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rue_de_Divo.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Rue de Divo ville en Côte d'Ivoire",
+   "date": "2025-08-16 12:23:40",
+   "categories": [
+    "Africa Wiki Festival",
+    "Divo (town)"
+   ]
+  },
+  {
+   "file": "File:Entrée principale de la mairie de Divo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Entr%C3%A9e_principale_de_la_mairie_de_Divo.jpg/1280px-Entr%C3%A9e_principale_de_la_mairie_de_Divo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_principale_de_la_mairie_de_Divo.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Kahoutoure",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "vue d'ensemble de la mairie de divo",
+   "date": "2025-08-15 17:34:40",
+   "categories": [
+    "Africa Wiki Festival",
+    "Divo (town)"
+   ]
+  },
+  {
+   "file": "File:Frontispice de la mairie de Divo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Frontispice_de_la_mairie_de_Divo.jpg/1280px-Frontispice_de_la_mairie_de_Divo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Frontispice_de_la_mairie_de_Divo.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Kahoutoure",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "vue du portail d'entrée de la mairie de divo en 2025",
+   "date": "2025-08-15 17:35:27",
+   "categories": [
+    "Africa Wiki Festival",
+    "Divo (town)"
+   ]
+  },
+  {
+   "file": "File:Lycée moderne de Divo 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Lyc%C3%A9e_moderne_de_Divo_05.jpg/1280px-Lyc%C3%A9e_moderne_de_Divo_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lyc%C3%A9e_moderne_de_Divo_05.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean-Luc ADON",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Image du lycée moderne de Divo 05",
+   "date": "2025-08-16 14:10:15",
+   "categories": [
+    "Africa Wiki Festival"
+   ]
+  },
+  {
+   "file": "File:Place de la réconciliation de Divo 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Place_de_la_r%C3%A9conciliation_de_Divo_03.jpg/1280px-Place_de_la_r%C3%A9conciliation_de_Divo_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Place_de_la_r%C3%A9conciliation_de_Divo_03.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Jean-Luc ADON",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Image de la place de la réconciliation de Divo 03",
+   "date": "2025-08-16 14:10:15",
+   "categories": [
+    "Africa Wiki Festival"
+   ]
+  },
+  {
+   "file": "File:Cour de la Mairie de Divo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cour_de_la_Mairie_de_Divo.jpg/1280px-Cour_de_la_Mairie_de_Divo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cour_de_la_Mairie_de_Divo.jpg",
+   "width": 5659,
+   "height": 3773,
+   "artist": "Jean-Luc ADON",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Image de la cour de la Mairie de Divo",
+   "date": "2025-09-10",
+   "categories": [
+    "Africa Wiki Festival",
+    "Djaka Festival"
+   ]
+  },
+  {
+   "file": "File:2020 Bugatti Divo Low.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/2020_Bugatti_Divo_Low.jpg/1280px-2020_Bugatti_Divo_Low.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2020_Bugatti_Divo_Low.jpg",
+   "width": 4776,
+   "height": 2388,
+   "artist": "MrWalkr",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A Bugatti Divo taken at Donington Park.",
+   "date": "2023-07-11 16:52:39",
+   "categories": [
+    "Bugatti Divo"
+   ]
+  },
+  {
+   "file": "File:La forêt entre Oumé et Divo (Côte d'Ivoire) - Euverte - btv1b10120798h (1 of 2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/La_for%C3%AAt_entre_Oum%C3%A9_et_Divo_%28C%C3%B4te_d%27Ivoire%29_-_Euverte_-_btv1b10120798h_%281_of_2%29.jpg/1280px-La_for%C3%AAt_entre_Oum%C3%A9_et_Divo_%28C%C3%B4te_d%27Ivoire%29_-_Euverte_-_btv1b10120798h_%281_of_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_for%C3%AAt_entre_Oum%C3%A9_et_Divo_(C%C3%B4te_d%27Ivoire)_-_Euverte_-_btv1b10120798h_(1_of_2).jpg",
+   "width": 3851,
+   "height": 5234,
+   "artist": "Euverte, Guy. Photographe présumé",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Forêts Côte d'Ivoire Appartient à l’ensemble documentaire : NmBA001 Appartient à l’ensemble documentaire : NmBA008 Éditeur : [s.n.]",
+   "date": "1953date QS:P571,+19",
+   "categories": []
+  },
+  {
+   "file": "File:Place de la réconciliation de Divo 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Place_de_la_r%C3%A9conciliation_de_Divo_02.jpg/1280px-Place_de_la_r%C3%A9conciliation_de_Divo_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Place_de_la_r%C3%A9conciliation_de_Divo_02.jpg",
+   "width": 3840,
+   "height": 5760,
+   "artist": "Jean-Luc ADON",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Image de la place de la réconciliation de Divo 02",
+   "date": "2025-08-16 14:10:15",
+   "categories": [
+    "Africa Wiki Festival"
+   ]
+  },
+  {
+   "file": "File:La danse Zawlada à Divo 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/La_danse_Zawlada_%C3%A0_Divo_06.jpg/1280px-La_danse_Zawlada_%C3%A0_Divo_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_danse_Zawlada_%C3%A0_Divo_06.jpg",
+   "width": 3840,
+   "height": 5760,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Le Zawlada est une danse initiatique du canton zébie dans la région de Divo à l'occasion du Djaka Festival",
+   "date": "2025-08-15 14:12:22",
+   "categories": [
+    "Africa Wiki Festival",
+    "Dida people",
+    "Djaka Festival"
+   ]
+  },
+  {
+   "file": "File:Bugatti Divo, GIMS 2019, Le Grand-Saconnex (GIMS0029).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Bugatti_Divo%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0029%29.jpg/1280px-Bugatti_Divo%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0029%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bugatti_Divo,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0029).jpg",
+   "width": 3556,
+   "height": 2000,
+   "artist": "Matti Blume",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Bugatti Divo at Geneva International Motor Show 2019, Le Grand-Saconnex",
+   "date": "2019-03-04",
+   "categories": [
+    "Automobiles at GIMS 2019",
+    "Bugatti Divo",
+    "Bugatti at the Motorshow Geneva 2019"
+   ]
+  },
+  {
+   "file": "File:Axe Divo-Agboville.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Axe_Divo-Agboville.jpg/1280px-Axe_Divo-Agboville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Axe_Divo-Agboville.jpg",
+   "width": 3433,
+   "height": 1774,
+   "artist": "Gabelllaud",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Road in Agboville area, Côte d'Ivoire.",
+   "date": "2008-01-14",
+   "categories": [
+    "Agboville",
+    "Road transport in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:DIBYKRO route de Divo - panoramio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/DIBYKRO_route_de_Divo_-_panoramio.jpg/1280px-DIBYKRO_route_de_Divo_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:DIBYKRO_route_de_Divo_-_panoramio.jpg",
+   "width": 3072,
+   "height": 2304,
+   "artist": "arno B",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "DIBYKRO route de Divo",
+   "date": "Taken on 15 January ",
+   "categories": [
+    "Roads in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:IL Divo inHK.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/IL_Divo_inHK.JPG/1280px-IL_Divo_inHK.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:IL_Divo_inHK.JPG",
+   "width": 2797,
+   "height": 2005,
+   "artist": "Sry85",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Il Divo in Hong Kong 2005 from L-R :Sébastien,Carlos,David and Urs",
+   "date": "",
+   "categories": [
+    "Group photographs of musicians",
+    "Il Divo"
+   ]
+  },
+  {
+   "file": "File:La forêt entre Oumé et Divo (Côte d'Ivoire) - Euverte - btv1b10120798h (2 of 2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/La_for%C3%AAt_entre_Oum%C3%A9_et_Divo_%28C%C3%B4te_d%27Ivoire%29_-_Euverte_-_btv1b10120798h_%282_of_2%29.jpg/1280px-La_for%C3%AAt_entre_Oum%C3%A9_et_Divo_%28C%C3%B4te_d%27Ivoire%29_-_Euverte_-_btv1b10120798h_%282_of_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_for%C3%AAt_entre_Oum%C3%A9_et_Divo_(C%C3%B4te_d%27Ivoire)_-_Euverte_-_btv1b10120798h_(2_of_2).jpg",
+   "width": 1386,
+   "height": 1924,
+   "artist": "Euverte, Guy. Photographe présumé",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Forêts Côte d'Ivoire Appartient à l’ensemble documentaire : NmBA001 Appartient à l’ensemble documentaire : NmBA008 Éditeur : [s.n.]",
+   "date": "1953date QS:P571,+19",
+   "categories": [
+    "1953 in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Il Divo 2012.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Il_Divo_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Il_Divo_2012.jpg",
+   "width": 1000,
+   "height": 1411,
+   "artist": "Eva Rinaldi",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Il Divo Orchestra in Concert Tour 2012 in Sydney.",
+   "date": "2012-02-14",
+   "categories": [
+    "Events at the Sydney Opera House",
+    "Il Divo"
+   ]
+  },
+  {
+   "file": "File:Il Divo, 2012.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/13/Il_Divo%2C_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Il_Divo,_2012.jpg",
+   "width": 1000,
+   "height": 667,
+   "artist": "Eva Rinaldi",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Il Divo Orchestra in Concert Tour 2012 in Sydney.",
+   "date": "2012-02-14",
+   "categories": [
+    "Il Divo"
+   ]
+  },
+  {
+   "file": "File:Il Divo in feb 2012.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/79/Il_Divo_in_feb_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Il_Divo_in_feb_2012.jpg",
+   "width": 1000,
+   "height": 667,
+   "artist": "Eva Rinaldi",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Il Divo Orchestra in Concert At Sydney Opera House Il Divo (divine male performer in Italian) performed at the world famous Sydney Opera House tonight - Valentine's Day in Australia. They are a multinational operatic pop vocal group created by music manager, executive, and reality TV star Simon Cowell. They are currently signed to Sony Music Entertainment. The group was originated in the UK, however most people believe they were formed in Italy. Il Divo is a group of four male singers: French po",
+   "date": "2012-02-14",
+   "categories": [
+    "Il Divo"
+   ]
+  },
+  {
+   "file": "File:Il Divo (6875008481).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/05/Il_Divo_%286875008481%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Il_Divo_(6875008481).jpg",
+   "width": 1000,
+   "height": 667,
+   "artist": "Eva Rinaldi",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Il Divo Orchestra in Concert At Sydney Opera House Il Divo (divine male performer in Italian) performed at the world famous Sydney Opera House tonight - Valentine's Day in Australia. They are a multinational operatic pop vocal group created by music manager, executive, and reality TV star Simon Cowell. They are currently signed to Sony Music Entertainment. The group was originated in the UK, however most people believe they were formed in Italy. Il Divo is a group of four male singers: French po",
+   "date": "2012-02-14 20:22",
+   "categories": [
+    "Il Divo"
+   ]
+  },
+  {
+   "file": "File:Il Divo (6875008157).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/78/Il_Divo_%286875008157%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Il_Divo_(6875008157).jpg",
+   "width": 1000,
+   "height": 667,
+   "artist": "Eva Rinaldi",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Il Divo Orchestra in Concert At Sydney Opera House Il Divo (divine male performer in Italian) performed at the world famous Sydney Opera House tonight - Valentine's Day in Australia. They are a multinational operatic pop vocal group created by music manager, executive, and reality TV star Simon Cowell. They are currently signed to Sony Music Entertainment. The group was originated in the UK, however most people believe they were formed in Italy. Il Divo is a group of four male singers: French po",
+   "date": "2012-02-14 20:35",
+   "categories": [
+    "Il Divo"
+   ]
+  },
+  {
+   "file": "File:Il Divo (6875007695).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/16/Il_Divo_%286875007695%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Il_Divo_(6875007695).jpg",
+   "width": 1000,
+   "height": 1500,
+   "artist": "Eva Rinaldi",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Il Divo Orchestra in Concert At Sydney Opera House Il Divo (divine male performer in Italian) performed at the world famous Sydney Opera House tonight - Valentine's Day in Australia. They are a multinational operatic pop vocal group created by music manager, executive, and reality TV star Simon Cowell. They are currently signed to Sony Music Entertainment. The group was originated in the UK, however most people believe they were formed in Italy. Il Divo is a group of four male singers: French po",
+   "date": "2012-02-14 20:36",
+   "categories": [
+    "Il Divo"
+   ]
+  },
+  {
+   "file": "File:Il Divo (6875006511).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Il_Divo_%286875006511%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Il_Divo_(6875006511).jpg",
+   "width": 1000,
+   "height": 1500,
+   "artist": "Eva Rinaldi",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Il Divo Orchestra in Concert At Sydney Opera House Il Divo (divine male performer in Italian) performed at the world famous Sydney Opera House tonight - Valentine's Day in Australia. They are a multinational operatic pop vocal group created by music manager, executive, and reality TV star Simon Cowell. They are currently signed to Sony Music Entertainment. The group was originated in the UK, however most people believe they were formed in Italy. Il Divo is a group of four male singers: French po",
+   "date": "2012-02-14 20:36",
+   "categories": [
+    "Il Divo"
+   ]
+  },
+  {
+   "file": "File:Il Divo (6875004321).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/32/Il_Divo_%286875004321%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Il_Divo_(6875004321).jpg",
+   "width": 1000,
+   "height": 667,
+   "artist": "Eva Rinaldi",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Il Divo Orchestra in Concert At Sydney Opera House Il Divo (divine male performer in Italian) performed at the world famous Sydney Opera House tonight - Valentine's Day in Australia. They are a multinational operatic pop vocal group created by music manager, executive, and reality TV star Simon Cowell. They are currently signed to Sony Music Entertainment. The group was originated in the UK, however most people believe they were formed in Italy. Il Divo is a group of four male singers: French po",
+   "date": "2012-02-14 20:28",
+   "categories": [
+    "Il Divo"
+   ]
+  },
+  {
+   "file": "File:Il Divo (6875005149).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/08/Il_Divo_%286875005149%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Il_Divo_(6875005149).jpg",
+   "width": 1000,
+   "height": 667,
+   "artist": "Eva Rinaldi",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Il Divo Orchestra in Concert At Sydney Opera House Il Divo (divine male performer in Italian) performed at the world famous Sydney Opera House tonight - Valentine's Day in Australia. They are a multinational operatic pop vocal group created by music manager, executive, and reality TV star Simon Cowell. They are currently signed to Sony Music Entertainment. The group was originated in the UK, however most people believe they were formed in Italy. Il Divo is a group of four male singers: French po",
+   "date": "2012-02-14 20:29",
+   "categories": [
+    "Il Divo"
+   ]
+  },
+  {
+   "file": "File:Il Divo (6875004709).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Il_Divo_%286875004709%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Il_Divo_(6875004709).jpg",
+   "width": 1000,
+   "height": 667,
+   "artist": "Eva Rinaldi",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Il Divo Orchestra in Concert At Sydney Opera House Il Divo (divine male performer in Italian) performed at the world famous Sydney Opera House tonight - Valentine's Day in Australia. They are a multinational operatic pop vocal group created by music manager, executive, and reality TV star Simon Cowell. They are currently signed to Sony Music Entertainment. The group was originated in the UK, however most people believe they were formed in Italy. Il Divo is a group of four male singers: French po",
+   "date": "2012-02-14 20:29",
+   "categories": [
+    "Il Divo"
+   ]
+  },
+  {
+   "file": "File:Il Divo (6874986691).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/58/Il_Divo_%286874986691%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Il_Divo_(6874986691).jpg",
+   "width": 1000,
+   "height": 667,
+   "artist": "Eva Rinaldi",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Il Divo Orchestra in Concert At Sydney Opera House Il Divo (divine male performer in Italian) performed at the world famous Sydney Opera House tonight - Valentine's Day in Australia. They are a multinational operatic pop vocal group created by music manager, executive, and reality TV star Simon Cowell. They are currently signed to Sony Music Entertainment. The group was originated in the UK, however most people believe they were formed in Italy. Il Divo is a group of four male singers: French po",
+   "date": "2012-02-14 20:17",
+   "categories": [
+    "Il Divo"
+   ]
+  },
+  {
+   "file": "File:Il Divo (6874985237).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Il_Divo_%286874985237%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Il_Divo_(6874985237).jpg",
+   "width": 1000,
+   "height": 1375,
+   "artist": "Eva Rinaldi",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Il Divo Orchestra in Concert At Sydney Opera House Il Divo (divine male performer in Italian) performed at the world famous Sydney Opera House tonight - Valentine's Day in Australia. They are a multinational operatic pop vocal group created by music manager, executive, and reality TV star Simon Cowell. They are currently signed to Sony Music Entertainment. The group was originated in the UK, however most people believe they were formed in Italy. Il Divo is a group of four male singers: French po",
+   "date": "2012-02-14 20:16",
+   "categories": [
+    "Il Divo"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "id": 106,
+ "name": "Ouaninou",
+ "department": "Ouaninou",
+ "region": "Bafing",
+ "wikidata": "Q3357926",
+ "facts": {},
+ "people": [],
+ "places": [],
+ "en": {
+  "title": "Ouaninou",
+  "url": "https://en.wikipedia.org/wiki/Ouaninou",
+  "text": "Ouaninou (also spelled Waninou) is a town in northwest Ivory Coast. It is a sub-prefecture of and the seat of Ouaninou Department in Bafing Region, Woroba District. Ouaninou is also a commune.\nIn 2014, the population of the sub-prefecture of Ouaninou was 20,790.\n\n\n== Villages ==\nThe forty-one villages of the sub-prefecture of Ouaninou and their population in 2014 are:\n\nBabadougou (312)\nBassam (109)\nBayola (461)\nBinvè (489)\nBondounlo (106)\nBounda (555)\nBékosso (478)\nFaala (485)\nFérentélla (885)\nGanhoué (1,201)\nGoloutoulo (1,028)\nGooko (158)\nGuê (128)\nKonigoro 1 (307)\nKonigoro 2 (46)\nKoungbèkoro (440)\nKozéma (263)\nLahidougou (110)\nMamouesso (105)\nMéhidougou (141)\nOhidougou (199)\nOualou-Ganhoué (164)\nOuaninou (6,899)\nOuintoulo (143)\nSakofè (260)\nSanandougou (231)\nSidougou-Ganhoué (55)\nSilakoro-Ganhoué (169)\nSinkoro (495)\nSèfina (353)\nSérifoula (381)\nTiahoué (740)\nTika (131)\nTirikoro (901)\nTiékomandougou (101)\nTiénivè (115)\nToubako-Ganhoué (101)\nTounvé (322)\nToutié (479)\nVacérisso (230)\nVahidougou (514)\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Ouaninou (département)",
+  "url": "https://fr.wikipedia.org/wiki/Ouaninou_(d%C3%A9partement)",
+  "text": "Le département d'Ouaninou est un département de Côte d'Ivoire. Il a été fondé en 2011 à partir du département de Touba.\n\n\n== Histoire ==\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Les masques échassiers de Binver de Ouaninou.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Les_masques_%C3%A9chassiers_de_Binver_de_Ouaninou.jpg/1280px-Les_masques_%C3%A9chassiers_de_Binver_de_Ouaninou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_masques_%C3%A9chassiers_de_Binver_de_Ouaninou.jpg",
+   "width": 1600,
+   "height": 1200,
+   "artist": "DAO Chaba",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Les masques de rejouissance en pays Mahou dans la région du bafing",
+   "date": "2010-03-02 12:14:14",
+   "categories": []
+  },
+  {
+   "file": "File:La mosquée de Ganhoué.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/La_mosqu%C3%A9e_de_Ganhou%C3%A9.jpg/1280px-La_mosqu%C3%A9e_de_Ganhou%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_mosqu%C3%A9e_de_Ganhou%C3%A9.jpg",
+   "width": 1600,
+   "height": 1200,
+   "artist": "DAO Chaba",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "La mosquée historique de Ganhoué à Ouaninou",
+   "date": "2010-03-01 10:06:53",
+   "categories": []
+  },
+  {
+   "file": "File:Un échassier de Binvè, village de Ouaninou dans la région du Bafing.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Un_%C3%A9chassier_de_Binv%C3%A8%2C_village_de_Ouaninou_dans_la_r%C3%A9gion_du_Bafing.jpg/1280px-Un_%C3%A9chassier_de_Binv%C3%A8%2C_village_de_Ouaninou_dans_la_r%C3%A9gion_du_Bafing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_%C3%A9chassier_de_Binv%C3%A8,_village_de_Ouaninou_dans_la_r%C3%A9gion_du_Bafing.jpg",
+   "width": 1600,
+   "height": 1200,
+   "artist": "DAO Chaba",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Une cérémonie de réjouissance à Binvè",
+   "date": "2010-03-02 12:37:24",
+   "categories": []
+  }
+ ]
+}

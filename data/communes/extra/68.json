@@ -1,0 +1,54 @@
+{
+ "id": 68,
+ "name": "Bloléquin",
+ "department": "Bloléquin",
+ "region": "Cavally",
+ "wikidata": "Q951727",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q7563923",
+   "name": "Sosthene Yao",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1987-08-07",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Sosthene_Yao",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q122750950",
+   "name": "Simon Kangoh",
+   "description": "",
+   "occupations": "footballeur ou footballeuse",
+   "born": "",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q141586183",
+   "name": "Forêt classée de Scio",
+   "description": "aire protégée en Côte d'Ivoire",
+   "type": "aire protégée",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/For%C3%AAt_class%C3%A9e_de_Scio",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Bloléquin",
+  "url": "https://en.wikipedia.org/wiki/Blol%C3%A9quin",
+  "text": "Bloléquin is a town in western Ivory Coast. It is a sub-prefecture of and the seat of Bloléquin Department in Cavally Region, Montagnes District. Bloléquin is also a commune.\nIn 2021, the population of the sub-prefecture of Bloléquin was 123,133.\n\n\n== Villages ==\nThe villages of the sub-prefecture of Bloléquin and their population in 2014 are:\n\nBlédi-Diéya (2 148)\nBloléquin (13 635)\nGoya (12 447)\nGuéya (1 528)\nMédibli (573)\nYoya (1 041)\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Bloléquin (département)",
+  "url": "https://fr.wikipedia.org/wiki/Blol%C3%A9quin_(d%C3%A9partement)",
+  "text": "Le département de Bloléquin est un département de Côte d'Ivoire.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

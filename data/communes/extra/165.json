@@ -1,0 +1,41 @@
+{
+ "id": 165,
+ "name": "Saïoua",
+ "department": "Issia",
+ "region": "Haut-Sassandra",
+ "wikidata": "Q3474869",
+ "facts": {
+  "website": "https://saioua.net/"
+ },
+ "people": [
+  {
+   "qid": "Q24452327",
+   "name": "Gnohere Krizo",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1997-06-20",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Gnohere_Krizo",
+   "sitelinks": 5
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3342688",
+   "name": "Nogogo",
+   "description": "tribu",
+   "type": "tribu",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Nogogo",
+   "sitelinks": 2
+  }
+ ],
+ "en": {
+  "title": "Saïoua",
+  "url": "https://en.wikipedia.org/wiki/Sa%C3%AFoua",
+  "text": "Saïoua is a town in west-central Ivory Coast. It is a sub-prefecture and commune of Issia Department in Haut-Sassandra Region, Sassandra-Marahoué District.\nIn 2021, the population of the sub-prefecture of Saïoua was 100,085.\n\n\n== Villages ==\nThe 27 villages of the sub-prefecture of Saïoua and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": null,
+ "images": []
+}

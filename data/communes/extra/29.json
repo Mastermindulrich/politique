@@ -1,0 +1,1149 @@
+{
+ "id": 29,
+ "name": "Grand-Bassam",
+ "department": "Grand-Bassam",
+ "region": "Sud-Comoé",
+ "wikidata": "Q582922",
+ "facts": {
+  "area_km2": 127.0,
+  "elevation_m": 7.0,
+  "website": "http://www.villedegrandbassam.ci/",
+  "commonsCategory": "Grand-Bassam"
+ },
+ "people": [
+  {
+   "qid": "Q3439025",
+   "name": "Roger Gnoan Mbala",
+   "description": "réalisateur ivoirien",
+   "occupations": "scénariste, réalisateur ou réalisatrice de cinéma",
+   "born": "1943-01-01",
+   "died": "2023-07-10",
+   "fr": "https://fr.wikipedia.org/wiki/Roger_Gnoan_M%27Bala",
+   "en": "https://en.wikipedia.org/wiki/Roger_Gnoan_M%27Bala",
+   "sitelinks": 13
+  },
+  {
+   "qid": "Q437761",
+   "name": "Simone Gbagbo",
+   "description": "femme politique, historienne et syndicaliste ivoirienne",
+   "occupations": "enseignant ou enseignante, personnalité politique, historien ou historienne, syndicaliste, président de parti politique",
+   "born": "1949-06-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Simone_Gbagbo",
+   "en": "https://en.wikipedia.org/wiki/Simone_Gbagbo",
+   "sitelinks": 12
+  },
+  {
+   "qid": "Q28860034",
+   "name": "Jeanne Gervais",
+   "description": "première femme ministre de Côte d’Ivoire",
+   "occupations": "enseignant ou enseignante, personnalité politique, ministre",
+   "born": "1922-06-06",
+   "died": "2012-12-09",
+   "fr": "https://fr.wikipedia.org/wiki/Jeanne_Gervais",
+   "en": "https://en.wikipedia.org/wiki/Jeanne_Gervais",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q515823",
+   "name": "Christine Adjobi",
+   "description": "médecin ivoirienne",
+   "occupations": "médecin, personnalité politique, ministre",
+   "born": "1949-07-24",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Christine_Adjobi",
+   "en": "https://en.wikipedia.org/wiki/Christine_Adjobi",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q11990048",
+   "name": "Moryké Fofana",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-11-23",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Moryk%C3%A9_Fofana",
+   "en": "https://en.wikipedia.org/wiki/Moryk%C3%A9_Fofana",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q3009929",
+   "name": "Cédric Marshall Kissy",
+   "description": "poète ivoirien",
+   "occupations": "écrivain ou écrivaine, poète ou poétesse",
+   "born": "1988-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/C%C3%A9dric_Marshall_Kissy",
+   "en": "https://en.wikipedia.org/wiki/C%C3%A9dric_Marshall_Kissy",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q52150424",
+   "name": "Souleymane Koné",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-05-01",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Souleymane_Kone",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q15782955",
+   "name": "Rébecca Elloh",
+   "description": "footballeuse ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-12-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Amon_Elloh",
+   "en": "https://en.wikipedia.org/wiki/Rebecca_Elloh",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q6787265",
+   "name": "Mathilde Moreau",
+   "description": "peintre ivoirienne",
+   "occupations": "artiste peintre",
+   "born": "1958-03-02",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mathilde_Moreau",
+   "en": "https://en.wikipedia.org/wiki/Mathilde_Moraeau",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q28860033",
+   "name": "Anoma Gladys Rose",
+   "description": "femme politique ivoirienne",
+   "occupations": "personnalité politique",
+   "born": "1930-03-28",
+   "died": "2006-10-26",
+   "fr": "https://fr.wikipedia.org/wiki/Anoma_Gladys_Rose",
+   "en": "https://en.wikipedia.org/wiki/Gladys_Anoma",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q436518",
+   "name": "Eugène Dadi",
+   "description": "footballeur ivoirien et français",
+   "occupations": "entraîneur ou entraîneuse de football, footballeur ou footballeuse",
+   "born": "1973-08-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Eug%C3%A8ne_Dadi",
+   "en": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Dadi",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q436518",
+   "name": "Eugène Dadi",
+   "description": "footballeur ivoirien et français",
+   "occupations": "entraîneur ou entraîneuse de football, footballeur ou footballeuse",
+   "born": "1973-08-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Eug%C3%A8ne_Dadi",
+   "en": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Dadi",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q810530",
+   "name": "Bassirou Konté",
+   "description": "coureur cycliste ivoirien",
+   "occupations": "coureur ou coureuse cycliste",
+   "born": "1988-07-18",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bassirou_Kont%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Bassirou_Kont%C3%A9",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q3166204",
+   "name": "Jean-Jacques Béchio",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1949-08-22",
+   "died": "2018-02-12",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Jacques_B%C3%A9chio",
+   "en": "https://en.wikipedia.org/wiki/Jean-Jacques_B%C3%A9chio",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q102120090",
+   "name": "Germain Anouman Ollo",
+   "description": "politicien ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1951-05-10",
+   "died": "2022-12-28",
+   "fr": "https://fr.wikipedia.org/wiki/Germain_Anouman_Ollo",
+   "en": "https://en.wikipedia.org/wiki/Germain_Anouman_Ollo",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q124866168",
+   "name": "Alex Moussa Sawadogo",
+   "description": "spécialiste en programmation de films et en gestion de projets culturels",
+   "occupations": "cinéaste",
+   "born": "1974-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Alex_Moussa_Sawadogo",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q115668954",
+   "name": "Victoire Issembe",
+   "description": "romancière et femme politique gabonaise",
+   "occupations": "écrivain ou écrivaine, poète ou poétesse",
+   "born": "1952-11-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Victoire_Lasseni_Duboze",
+   "en": "https://en.wikipedia.org/wiki/Victoire_Lasseni_Duboze",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q71437989",
+   "name": "Charles Gomis",
+   "description": "homme politique et diplomate ivoirien",
+   "occupations": "personnalité politique, ministre, diplomate",
+   "born": "1941-02-05",
+   "died": "2021-07-16",
+   "fr": "https://fr.wikipedia.org/wiki/Charles_Gomis",
+   "en": "https://en.wikipedia.org/wiki/Charles_Gomis",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3182748",
+   "name": "John William",
+   "description": "chanteur français",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1922-10-09",
+   "died": "2011-01-08",
+   "fr": "https://fr.wikipedia.org/wiki/John_William",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q98844753",
+   "name": "Germain Kouassi",
+   "description": "joueur de basket-ball",
+   "occupations": "joueur ou joueuse de basket-ball, entraîneur de basket-ball",
+   "born": "1937-01-01",
+   "died": "2020-07-21",
+   "fr": "https://fr.wikipedia.org/wiki/Germain_Kouassi",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q115648402",
+   "name": "Mariama Cissé",
+   "description": "taekwondoïste ivoirienne",
+   "occupations": "taekwondoïste",
+   "born": "1998-09-03",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mariama_Ciss%C3%A9_(taekwondo)",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q134126355",
+   "name": "Ablé Frédéric",
+   "description": "homme d'affaires ivoirien",
+   "occupations": "",
+   "born": "1922-01-01",
+   "died": "2009-09-16",
+   "fr": "https://fr.wikipedia.org/wiki/Abl%C3%A9_Fr%C3%A9d%C3%A9ric",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3179443",
+   "name": "Joachim Bony",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1927-12-12",
+   "died": "2014-08-12",
+   "fr": "https://fr.wikipedia.org/wiki/Joachim_Bony",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q115125644",
+   "name": "Félix Miézan Anoblé",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre, entrepreneur ou entrepreneuse",
+   "born": "1970-07-10",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/F%C3%A9lix_Mi%C3%A9zan_Anobl%C3%A9",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q122912419",
+   "name": "Abréma Marie Béatrice épouse Kétouré",
+   "description": "citoyenne ivoirienne",
+   "occupations": "entrepreneur ou entrepreneuse",
+   "born": "1926-01-01",
+   "died": "2021-01-01",
+   "fr": "https://fr.wikipedia.org/wiki/Marie_B%C3%A9atrice_Abr%C3%A9ma",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q125931078",
+   "name": "DEZA XXL",
+   "description": "artiste chanteur ivoirien",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1965-11-12",
+   "died": "2005-08-03",
+   "fr": "https://fr.wikipedia.org/wiki/Deza_XXL",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q134976683",
+   "name": "Yao Jean Charles",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2000-12-30",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q124981449",
+   "name": "Georges Kuny",
+   "description": "",
+   "occupations": "",
+   "born": "1888-01-01",
+   "died": "1966-11-10",
+   "fr": "https://fr.wikipedia.org/wiki/Georges_Kuny",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131302751",
+   "name": "Armand Paul Joseph Bosso",
+   "description": "Priest",
+   "occupations": "prêtre ou prêtresse, juriste, prêtre catholique, professeur d'université, canoniste",
+   "born": "1981-03-16",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q133650420",
+   "name": "Q133650420",
+   "description": "poet",
+   "occupations": "architecte, poète ou poétesse",
+   "born": "1936-09-18",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q130531109",
+   "name": "Don Yves Mikael Taha",
+   "description": "boxeur français",
+   "occupations": "pompier ou pompière, boxeur ou boxeuse",
+   "born": "1995-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q127414002",
+   "name": "Antoine Yangni-Angaté",
+   "description": "Ivorian surgeon",
+   "occupations": "chirurgien ou chirurgienne",
+   "born": "1929-12-01",
+   "died": "2015-10-26",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137106181",
+   "name": "Bai Oga Cyrill",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1987-03-16",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q17990623",
+   "name": "Ville historique de Grand-Bassam",
+   "description": "site du Patrimoine mondial",
+   "type": "aire urbaine",
+   "image": "2021-08-10 Historic Town of Grand-Bassam by Benoit Soubeyran 01.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Ville_historique_de_Grand-Bassam",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3551784",
+   "name": "Université Internationale de Grand-Bassam",
+   "description": "university in Grand-Bassam, Côte d'Ivoire",
+   "type": "institution universitaire",
+   "image": "IUGB-front.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Universit%C3%A9_internationale_de_Grand-Bassam",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q2942291",
+   "name": "cathédrale Sacré-Cœur de Grand-Bassam",
+   "description": "bâtiment religieux en Côte d'Ivoire",
+   "type": "cathédrale catholique",
+   "image": "Eglise.Grand.Bassam.png",
+   "fr": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_du_Sacr%C3%A9-C%C5%93ur_de_Grand-Bassam",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q16885363",
+   "name": "musée national du costume de Grand-Bassam",
+   "description": "musée à Grand-Bassam",
+   "type": "musée historique",
+   "image": "Musée National du costume de Grand Bassam 2.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Mus%C3%A9e_national_du_costume_de_Grand-Bassam",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q91461663",
+   "name": "phare de Grand-Bassam",
+   "description": "ancien phare à Grand-Bassam",
+   "type": "phare",
+   "image": "2021-08-10 Historic Town of Grand-Bassam by Benoit Soubeyran 20.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Phare_de_Grand-Bassam",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q108103114",
+   "name": "bibliothèque municipale de Grand-Bassam",
+   "description": "library in Grand-Bassam, Ivory Coast",
+   "type": "bibliothèque",
+   "image": "Historic town of Grand-Bassam 24092023 093.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Biblioth%C3%A8que_municipale_de_Grand-Bassam",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3496151",
+   "name": "stade municipal de Bassam",
+   "description": "bâtiment en Afrique",
+   "type": "stade",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Stade_municipal_de_Bassam",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q28499687",
+   "name": "Mohamé",
+   "description": "village de Côte d'Ivoire",
+   "type": "localité",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Moham%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q113840065",
+   "name": "Moossou",
+   "description": "Village en Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Moossou",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q108120155",
+   "name": "Wharf de Grand-Bassam",
+   "description": "",
+   "type": "quai",
+   "image": "Grand-Bassam-Le Wharf.jpg",
+   "fr": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q133198700",
+   "name": "Palais Royal Nzima",
+   "description": "palais royal de Grand-Bassam",
+   "type": "palais royal",
+   "image": "Palais Royal Nzima à Grand-Bassam, Côte d’Ivoire.jpg",
+   "fr": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131758481",
+   "name": "Vitré 2",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q131986243",
+   "name": "Poste de péage de Grand-Bassam",
+   "description": "infrastructure du réseau routier national de Côte d'Ivoire",
+   "type": "poste de péage",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q138610553",
+   "name": "Centre de culture Jean-Baptiste de Grand Bassam",
+   "description": "centre de culture",
+   "type": "centre culturel",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q138638160",
+   "name": "Prison civile de Grand-Bassam",
+   "description": "établissement pénitencière ivoirien",
+   "type": "bâtiment",
+   "image": "Ecriture en dessous de la statue en Hommage à la Marche des Femmes sur Bassam.JPG",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q138662634",
+   "name": "pont de la victoire",
+   "description": "pont historique situé à Grand-Bassam et retraçant la marche des femmes à l’époque coloniale",
+   "type": "pont",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141175098",
+   "name": "Cercle des chargeurs réunis",
+   "description": "ancien bureau des agents du warf en 1897",
+   "type": "site touristique",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141175360",
+   "name": "marché artisanal de Grand-Bassam",
+   "description": "plus grand marché d'art d'Afrique de l'ouest",
+   "type": "site",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141175455",
+   "name": "Quartier France à Grand-Bassam",
+   "description": "",
+   "type": "quartier",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141176053",
+   "name": "village Azurtti",
+   "description": "site touristique en cote d'ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141196031",
+   "name": "Azuretti",
+   "description": "Village en Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141196653",
+   "name": "Lac noir d'Azuretti",
+   "description": "site touristique en Côte d’Ivoire",
+   "type": "site touristique",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141212717",
+   "name": "plage de mondoukou",
+   "description": "site touristique en cote d'ivoire",
+   "type": "site touristique en Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Grand-Bassam",
+  "url": "https://en.wikipedia.org/wiki/Grand-Bassam",
+  "text": "Grand-Bassam (French pronunciation: [ɡʁɑ̃ basam]) is a town in southeastern Ivory Coast, lying east of Abidjan. It is a sub-prefecture of and the seat of Grand-Bassam Department; it is also a commune.  During the late 19th century, Grand-Bassam was briefly the French colonial capital of Ivory Coast. Because of its outstanding examples of colonial architecture and town-planning, and the juxtaposition of the colonial town with a traditional Nzema village, the historic center of Grand-Bassam was designated a UNESCO World Heritage Site in 2012.\nIn 2021, the population of the sub-prefecture of Grand-Bassam was 124,567.\n\n\n== Geography ==\nThe town is divided by the Ébrié Lagoon into two-halves: Ancien Bassam is the former French settlement, facing the Gulf of Guinea. It is home to the grander colonial buildings, some of which have been restored. The district is also home to a cathedral and the Ivory Coast National Museum of Costume, located in the former Governor's Palace. Nouveau Bassam, linked to Ancient Bassam by a bridge, lies on the inland, northern side of the lagoon. It grew from the African servants' quarters and is now the main commercial centre of the town.\nThe town is the seat of the Roman Catholic Diocese of Grand-Bassam. The diocese's cathedral is the Cathédrale Sacré Cœur in Grand-Bassam.\n\n\n== History ==\nThe name Bassam may come from an ancient African word for the mouth of the Comoé River. Inhabited by the Nzema people since the 15th century, the city grew into a profitable fishing village and a trading center. In 1843, after signing a treaty with the African ruler of the Grand-Bassam region, the French built Fort Memours on the banks of the river. This fort became the primary French trading point in the region, and after the Berlin Conference in 1885, became a base for exploration of West Africa by the colonizers. Grand-Bassam became the capital for the French Colonie de Côte d’Ivoire from 1893 until 1900.\nIn 1899, the colonial administration was transferred to the nearby town, Bingerville, after a devastating outbreak of yellow fever, which decimated the town's population. However, the town remained a key seaport until the growth of Abidjan in the 1930s. The town has the aura of a ghost town, since large sections have been abandoned for decades. In 1960, with independence, all remaining administrative offices were transferred to Abidjan, and for many years Grand-Bassam was inhabited only by squatters. Beginning in the late 1970s, the town began to revive as a tourist destination and craft centre.\nIn March 2016, the town was targeted in an Islamist mass shooting that perpretated by AQIM, which killed 19 people.\n\n\n== Sports ==\nWoody Cote d'Ivoire\n\n\n== Villages ==\nThe eight villages of the sub-prefecture of Grand-Bassam and their population in 2014 were:\n\nAzuretti (1.168)\nEbrah (805)\nGbamblé (341)\nGrand-Bassam (74.671)\nModeste (1.981)\nMondoukou (1.400)\nVitré 1 (2.482)\nVitré 2 (1.180)\n\n\n== Notable people ==\nCédric Marshall Kissy, poet\nEdiémou Blin Jacob, priest\n\n\n== References ==\n\n\n== External links ==\n Grand-Bassam travel guide from Wikivoyage"
+ },
+ "departmentArticle": {
+  "title": "Département de Grand-Bassam",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Grand-Bassam",
+  "text": "Le département de Grand-Bassam est un département de Côte d'Ivoire. \nEn 2021, sa population s'élevait à 267 103 habitants et son chef-lieu est la ville de Grand-Bassam. Les sous-préfectures du département sont Bongo et Bonoua.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "frFull": "Grand-Bassam   est une ville historique, et fut la première capitale de la Côte d'Ivoire de 1893 à 1900 durant la période coloniale. Située à 43 kilomètres à l'est d'Abidjan, la localité de Grand-Bassam est le chef-lieu du département de Grand-Bassam dans la région du Sud-Comoé. Le nom de la ville vient de l'expression Abouré «Alsam» qui veut dire «Il fait nuit» et de l'expression appolonienne «Ba-souan» qui signifie «viens me charger». Le maire de ladite ville est Jean Louis Moulot, réélu le 2 septembre 2023 pour son deuxième mandat.\nLe 3 juillet 2012, le quartier France de Grand-Bassam, considéré comme le cœur historique de la ville, est classé au patrimoine mondial de l'UNESCO.\nEn 2025, l’UNESCO a renforcé les mesures de conservation de la ville historique de Grand-Bassam, notamment face aux risques côtiers et à la pression urbaine.\nPar ailleurs, la ministre de la Culture et de la Francophonie a annoncé l’inscription prochaine de l’Abissa de Grand-Bassam sur la Liste représentative du patrimoine culturel immatériel de l’humanité.\n\n\n== Géographie ==\n\n\n=== Situation ===\n\nLa ville est située sur le littoral et comprend de ce fait une façade sur l'océan Atlantique, et une autre sur la lagune Ébrié à l’embouchure du fleuve Comoé. Elle est située à 43 km d'Abidjan.\n\n\n=== Climat et végétation ===\nLe climat de la Côte d'Ivoire comporte deux zones bioclimatiques distinctes. Le sud est très humide et connaît quatre saisons (d'avril à la mi-juillet : grande saison des pluies; de la mi-juillet à septembre : petite saison sèche ; de septembre à novembre : petite saison des pluies ; de décembre à mars : grande saison sèche). Les températures varient de 21 à 35 °C.\n\n\n== Histoire ==\n\nLa ville est fondée au milieu du XVe siècle par les Nzema.\nLe premier Européen à explorer la région de Grand-Bassam est le Portugais Soeiro da Costa en 1469. Il nomme l'actuel fleuve Comoé Rio de Mayo et baptise la rivière d'Assinie de son nom, Rio Soeiro da Costa.\nLes premiers Européens à signer le traité avec Bassam du roi Peter qui n'était alors qu'un village furent Charles Philippe Kerhallet et Alphonse Fleuriot de Langle le 19 février 1842. Le Fort Nemours, le premier fort durable de la côte avec celui d'Assinie, y est construit en 1843, après le débarquement du lieutenant de vaisseau Fleuriot de Langle, qui devait mener à un traité entre la France et Denis Rapontchombo, dit roi Peter, le roi Bley Peter (19 février 1842), le roi Peter était avec ses notables Kouassi et Waka (Walker). À cette époque, les escarmouches avec les britanniques étaient fréquentes, et les moyens ne permettaient pas d'exploiter l'intérieur du pays. C'est à l'intérieur de ces forts que les premiers comptoirs commerciaux seront installés les années qui suivirent.\nLa ville est, de 1893 à 1899, la première capitale coloniale, portuaire, économique et juridique de la Côte d'Ivoire. La ville de Grand-Bassam a accueilli, dès 1893, le centre de télégraphie sous-marine reliant le «territoire de la Côte d'Ivoire» à Conakry, «territoire de Guinée» d'une part, et à Cotonou «territoire du Dahomey» qui était la seule liaison ouverte sur l'extérieur, de l'autre.\nEn 1899, la capitale est transférée à Bingerville à la suite d'une épidémie de fièvre jaune: sur les 60 Européens présents dans la ville, 45 décèdent. De nouvelles épidémies éclateront entre 1900 et 1903.\n\nGrand-Bassam continue, toutefois, de jouer un rôle important au sein de la colonie, notamment avec la mise en service de son wharf maritime (177 m de long), et de son phare en 1901. La ville reste un port important jusque dans les années 1930, avant de passer le relais à Abidjan, alors en plein essor.\nLe 24 décembre 1949, des femmes ont manifesté contre la puissance coloniale pour demander la libération de leurs époux, frères ou fils, militants anti-colonialistes, qui avaient été arbitrairement emprisonnés. Elles marchèrent ainsi d’Abidjan à Bassam, jusqu’à la prison pour réclamer justice, avant que le mouvement ne soit brutalement réprimé à Bassam. Cet épisode est rentré dans l'histoire sous le nom de Marche des Femmes de 1949 et les participantes sont considérées comme des pionnières de la lutte pour l’indépendance du pays. Le pont qui relie le quartier France à la ville à Grand-Bassam a été rebaptisé Pont de la Victoire en leur mémoire.\nLa ville est inscrite, le 1er juillet 2012, au Patrimoine mondial de l'UNESCO.\n\n\n=== Attentat de mars 2016 ===\nLe 13 mars 2016, la ville de Grand-Bassam subit le premier attentat perpétré sur le territoire ivoirien. C'est en pleine journée qu'une fusillade sanglante frappe un quartier touristique de la ville faisant au moins 18 morts, dont trois soldats des forces spéciales ivoiriennes et au moins 15 civils, parmi lesquels quatre Français et une Allemande. Dans l'assaut des forces spéciales, trois assaillants ont été neutralisés. Dans la soirée, Al-Qaïda au Maghreb islamique revendique l'attaque par le biais de son agence de presse.\nUn mémorial a été érigé à la mémoire de l'attentat de 2016.\n\n\n== Administration ==\nÉrigée en commune mixte par un arrêté du 31 décembre 1914, Grand-Bassam est la première commune de Côte d'Ivoire. La nouvelle entité administrative est née de la scission de l'ancien cercle du même nom. En octobre 1955, Grand-Bassam devient une commune de plein exercice avec un Conseil municipal, et un maire élus.\nEn janvier 1960, une délégation spéciale de trois membres remplace le conseil municipal.\nEn 1965, la réorganisation du territoire donne naissance à la sous-préfecture de Grand-Bassam qui comprend l'agglomération urbaine de Grand-Bassam, les villages de Moossou et Dépendance, Azuretti, Ebrah, Vitré 1, Vitré 2, Modeste, Mafiblé, Gbamié, Yakassé 1 Yakassé 2 et Mondoukou. Le chef du village d'Azuretti est Nanan Bognan V.\nUne loi de 1978 institue 27 communes de plein exercice sur le territoire du pays. Au nombre de celles-ci, figure Grand-Bassam.\n\n\n== Banques ==\nLa localité de Grand-Bassam, compte à ce jour de nombreuses institutions financières privées comme publiques. Au niveau public, le trésor y est installé permettant ainsi de recueillir l'impôt collecté pour le compte de l'État, et pouvoir payer les salaires des fonctionnaires. Les institutions financières privées sont aussi représentées, on peut citer des agences des grandes banques comme la SGBCI, la BACI, la BICICI, EcoBank, sans oublier les microfinances telles que la CMEC (...).\n\n\n== Tourisme ==\n\nEn tant que station balnéaire, Grand-Bassam a mis l'accent sur un élément clé pour attirer davantage les touristes ainsi que les rencontres internationales pour les colloques et les séminaires. Elle compte donc un bon nombre d'hôtels et de restaurants. Grand-Bassam regorge aussi de lieux touristiques qui permettent d'en savoir plus sur le passé historique de cette ville.\n\nLe musée national du costume ;\nLe centre de céramique ;\nLe phare ;\nL'ancienne maison de la poste.\n\n\n== Économie ==\n\n\n=== Développement des TIC ===\nDésirant se développer, une joint venture est créée entre l’État de Côte d’Ivoire et des partenaires financiers dont Exim Bank (Inde), la Banque ouest africaine de développement (BOAD) et la Banque d’investissement et de développement de la Cedeao. Elle construit un Village des technologies de l’information et de la biotechnologie (Vitib). Sous la direction de Philippe Pango, et situé à la lisière nord de Grand-Bassam, il a été inauguré en 2014. Cette zone franche de 624 hectares a reçu un investissement de plus de 65 millions de dollars, et héberge des start-up locales ainsi que des entreprises internationales comme Orange. En 2017, 29 entreprises spécialisées dans les Technologies de l'Information et de la Communication y étaient présentes dont des sociétés d’assemblage d’ordinateurs, d’assemblage d’armoires électriques, et des datacenters (dont celui d'Orange qui est le plus gros d'Afrique de l'Ouest). En 2021, 180 hectares de cette zone étaient en cours d'aménagement.\n\n\n=== Économie culturelle ===\nDepuis quelques années, Grand-Bassam attire aussi différents professionnels des métiers artistiques tels les peintres, les photographes, les designers ou sculpteurs venus chercher plus de sérénité qu'à Abidjan.\n\n\n== Société ==\n\n\n=== Démographie ===\n\n\n=== Éducation ===\nGrand-Bassam compte 2 lycées, 5 collèges et 28 écoles primaires publiques. Les autorités locales estiment le taux de scolarisation à 80 %.\n\n\n=== Langues ===\n\nDepuis l'indépendance, la langue officielle dans toute la Côte d'Ivoire est le français. Les langues usuelles, parlées et comprises par la majeure partie de la population du département de Grand-Bassam, sont le N'zima, l'Abouré et l'Ehotilé. Le français effectivement parlé dans la région, comme à Abidjan, est communément appelé le « français populaire ivoirien » ou « français de Moussa », qui se distingue du français standard par la prononciation, et qui le rend quasi inintelligible pour un francophone non ivoirien. Une autre forme de français parlé est le nouchi, un argot parlé surtout par les jeunes, et qui est aussi la langue dans laquelle sont écrits deux magazines satiriques, Gbich! et Y a fohi. Le département de Grand-Bassam accueillant de nombreux Ivoiriens issus de toutes les régions du pays, toutes les langues vernaculaires du pays, environ une soixantaine, y sont pratiquées.\n\n\n=== Religion ===\n\nGrand-Bassam est le siège d'un évêché catholique créé le 8 juin 1982. S'y trouve la cathédrale Sacré-Cœur fondée par les Révérends Pères Emile Bonhomme et Alexandre Hamard. L'évêque du diocèse de Grand-Bassam est monseigneur Raymond Ahoua.\nMulticulturelle, la ville compte également une grande communauté musulmane et plusieurs mosquées disséminées à travers la ville. La mosquée Sylla est l'une des plus importantes de la ville.\nDans sa diversité de communauté, Grand-Bassam compte aussi une grande communauté des Églises protestantes et évangéliques, d'où les églises des Assemblées de Dieu à l'Impérial et à Moossou ; les églises méthodistes unies et une forte présence des églises évangéliques dont l'une des plus jeunes est la Mission évangélique du salut et de la vie abondante, dite Église MESVA.\n\n\n=== Urbanisme ===\n\nLa lagune Ouladine divise la ville en deux parties reliées par un pont. On y trouve le quartier France qui est le Grand-Bassam historique. Classée au patrimoine de l'UNESCO, au sud, au nord les villages de Petit-Paris, d'Impérial, de Moossou.\n\nAncien Bassam, ville de la colonie française. De l'époque coloniale, subsistent quelques maisons en bois surélevées qui présentent l'avantage inestimable, grâce à la convection naturelle, de ne nécessiter aucun système de climatisation. Certaines d'entre elles font l'objet d'un programme de réhabilitation. L'artisanat y est très important. Le Musée national du costume de Côte d'Ivoire est installé dans le quartier. Son bord de mer, très fréquenté, est agrémenté de paillotes.\n\nNouveau Bassam, sur la terre-ferme, ce quartier est maintenant le centre-ville avec des activités commerciales et attractives.\n\n\n== Sports ==\nLe football en Côte d'Ivoire a été introduit à Grand-Bassam en 1918. La ville compte le club de football, l'USC Bassam créé en 1947 avec Moise Bognini qui fut également premier capitaine des éléphants de Côte d'Ivoire. USCB a été championne de Côte d'Ivoire en 1958, 1959, 1960. Finaliste de la Coupe de Côte d'Ivoire de football en 1983, évoluant en MTN Ligue 1 2008 et qui dispute ses matchs sur le Stade Municipal de Bassam. Un second club, le Moossou FC évolue en MTN Ligue 2. Un autre club de football, la Jeunesse sportive de Bassam, se consacre à la formation des jeunes footballeurs.\n\n\n== Fêtes ==\nEn novembre, a lieu l'Abissa qui est la plus grande cérémonie chez les N'zima pour célébrer la fin de l'année et le début de la suivante. Elle consiste en des réjouissances et des réconciliations durant lesquelles tout acte de violence est interdit. Cette fête peut aussi être le moment de faire la critique sociale, la sortie du roi et la présentation des 7 familles. Cette fête dure une semaine et se termine par la fanfare.\nChaque année a aussi lieu la fête de génération pendant les congés de pâques dans le village de Moossou.\n\n\n== Cuisine ==\n\nEn août 2021, s'est tenu le premier festival gastronomique du peuple N'Zima.\n\n\n== Personnalités liées à la région ==\n\nJean-Baptiste Mockey, homme politique, élu premier maire de la ville de Grand-Bassam en 1956 ;\nBernard Dadié, écrivain, scolarisé une première fois au cours préparatoire à l'école du quartier France de Grand-Bassam ;\nGeorges Philippe Ezaley, homme politique ;\nMichel Kodjo, peintre ;\nMeiway, chanteur né à Grand-Bassam ;\nBovlè Simon, chanteur ;\nLystrone Kouamé, chanteur ;\nDezza XXL, chanteur ;\nGeorges Ouégnin, ambassadeur, et ancien chef du protocole de Félix Houphouët-Boigny (pendant 33 ans) et de Henri Konan Bédié (pendant 6 ans) ;\nJohn William, chanteur franco-ivoirien ;\nSimone Gbagbo, ex-première dame de Côte d'Ivoire, née à Moossou (commune de Grand-Bassam) ;\nJacques Assanvoh Kattié, administrateur de la France d'Outre-Mer et premier commandant de cercle ivoirien à Grand-Bassam ;\nGauz, écrivain franco-ivoirien qui partage son temps entre Grand-Bassam et Belleville, quartier du 20e arrondissement de Paris;\nN'damoulé Binlin, membre du comité d'organisation de l'Abissa ;\nRoger Gnoan M'Bala, cinéaste ;\nJean-Louis Moulot, ambassadeur, maire de Grand-Bassam (2019), directeur général de la SODEXAM (2019), ancien directeur de cabinet adjoint à la Présidence de la République de Côte d'Ivoire.\n\n\n== Grand-Bassam au cinéma ==\nLa ville a été, en 1986, le lieu de tournage principal du film Azizah, la fille du fleuve, réalisé par Patrick Jamain.\n\n\n== Grand-Bassam dans la littérature ==\nClimbié (1952) de Bernard Dadié ;\nLes Frasques d'Ebinto (1975) d'Amadou Koné ;\nCamarade Papa (2018) de Gauz.\n\n\n== Photos ==\n\n\n=== Histoire ===\n\n\n=== Société ===\n\n\n== Notes et références ==\n\n\n=== Notes ===\n\n\n=== Références ===\n\n\n== Voir aussi ==\n\n\n=== Bibliographie ===\nMinistère ivoirien des Affaires culturelles, Architecture coloniale en Côte d'Ivoire, Éditions CEDA, 1985 ;\nGeorges Courrèges, Grand Bassam et les comptoirs de la côte : Assinie, Jacqueville, Grand Lahou, Fresco, Sassandra, San Pedro, L'Instant durable, Clermont-Ferrand, 1987, 84 p. ;\nHenriette Diabaté, La marche des femmes sur Grand-Bassam, Nouvelles éditions africaines, 1975 ;\nFortuné Forné, Contribution à la géographie médicale (Côte occidentale d'Afrique) Grand-Bassam : sol-climat-maladie, Impr. L. Cristin, Montpellier, 1870, 57 p. (thèse de doctorat de Médecine, Université de Montpellier) ;\nSiméon Kouakou Kouassi, Côte d'Ivoire côtière (Grand-Bassam - Grand-Lahou). L'histoire du peuplement à partir des amas coquillers, L'Harmattan, Paris, 2012, 305 p.  (ISBN 9782296556409) ;\nJean-Marie Montavon, Étude et cartographie de paysages entre Abidjan et Grand-Bassam, Université d'Abidjan, 1974 ?, 115 p. (mémoire de maîtrise de Géographie) ;\nBernard Nantet, « Grand-Bassam » in Dictionnaire de l’Afrique. Histoire, civilisation, actualité, Larousse, éd. 2006, p. 144-145  (ISBN 2-03-582658-6) ;\nMarie-Aude Priez (et al.), Bassam, ASA éd, Paris, 1998, 88 p.  (ISBN 2-911589-24-6) ;\nP. Puy-Denis, Clés pour Grand-Bassam ;\nNabil Zorkot et Patrick Puy-Denis, Lagunes de Côte d'Ivoire ;\n« Grand-Bassam. Fondation du comptoir de Grand-Bassam ou Fort-Nemours», Procès-verbaux, notes, rapports, correspondance (Document 5 G 16 conservé sur microfilm aux Archives nationales de Côte d'Ivoire, no 38 bobine), Abidjan, s.d. ;\nBureau d'Etudes Techniques de Développement, « Grand-Bassam. Proposition d'aménagement. rapport justificatif », BNETD, Abidjan, 1965, 13 p.\n\n\n=== Filmographie ===\nCôte d'Ivoire : Grand Bassam et les comptoirs de la côte, film réalisé par Georges Courrèges, Ak video, MGI International, 2006, 55 min (DVD).\n\n\n=== Liens externes ===\n\nSite officiel\n\nRessource relative à l'architecture : Liste du patrimoine mondial  \n\nLes distances entre principale villes\nBen Cahoon, « Administrateurs en Côte d'Ivoire », sur worldstatesmen.org (consulté le 6 septembre 2026)\n« Ville historique de Grand-Bassam », sur Patrimoine mondial de l'UNESCO\n« Akwaba - Bienvenue sur le site officiel du Conseil Général de Grand Bassam », sur cggrandbassam.org via Wikiwix (consulté le 6 septembre 2026)\n« Grand-Bassam, ville historique »(Archive.org • Wikiwix • Que faire ?)\nhttps://grand-bassam.info/\n\n Portail du patrimoine mondial   Portail de la Côte d’Ivoire   Portail de la géographie",
+ "images": [
+  {
+   "file": "File:La montée du pont de la victoire diction Quartier colonial.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/La_mont%C3%A9e_du_pont_de_la_victoire_diction_Quartier_colonial.jpg/1280px-La_mont%C3%A9e_du_pont_de_la_victoire_diction_Quartier_colonial.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_mont%C3%A9e_du_pont_de_la_victoire_diction_Quartier_colonial.jpg",
+   "width": 8192,
+   "height": 4608,
+   "artist": "Wilaxe",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "La montée du pont de la victoire diction Quartier colonial",
+   "date": "2024-05-25 07:03:09",
+   "categories": [
+    "Bridges in Ivory Coast photographed in 2024",
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:La montée du pont de la victoire coté quartier France.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/La_mont%C3%A9e_du_pont_de_la_victoire_cot%C3%A9_quartier_France.jpg/1280px-La_mont%C3%A9e_du_pont_de_la_victoire_cot%C3%A9_quartier_France.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_mont%C3%A9e_du_pont_de_la_victoire_cot%C3%A9_quartier_France.jpg",
+   "width": 8192,
+   "height": 4608,
+   "artist": "Wilaxe",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "La montée du pont de la victoire coté quartier France",
+   "date": "Taken on 25 May 2024",
+   "categories": [
+    "Bridges in Ivory Coast",
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Le pont de la victoire et la lagune OULADINE vue de loin.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Le_pont_de_la_victoire_et_la_lagune_OULADINE_vue_de_loin.jpg/1280px-Le_pont_de_la_victoire_et_la_lagune_OULADINE_vue_de_loin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_pont_de_la_victoire_et_la_lagune_OULADINE_vue_de_loin.jpg",
+   "width": 8192,
+   "height": 4608,
+   "artist": "Wilaxe",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le pont de la victoire et la lagune OULADINE vue de loin",
+   "date": "2024-05-25 08:11:23",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Le pont de la victoire de Bassam vue des piliers.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Le_pont_de_la_victoire_de_Bassam_vue_des_piliers.jpg/1280px-Le_pont_de_la_victoire_de_Bassam_vue_des_piliers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_pont_de_la_victoire_de_Bassam_vue_des_piliers.jpg",
+   "width": 8192,
+   "height": 4608,
+   "artist": "Wilaxe",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le pont de la victoire de Bassam vue des piliers",
+   "date": "2024-05-25 07:03:16",
+   "categories": [
+    "Bridges in Ivory Coast photographed in 2024",
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Le pont de la victoire et la lagune OULADINE.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Le_pont_de_la_victoire_et_la_lagune_OULADINE.jpg/1280px-Le_pont_de_la_victoire_et_la_lagune_OULADINE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_pont_de_la_victoire_et_la_lagune_OULADINE.jpg",
+   "width": 8192,
+   "height": 4608,
+   "artist": "Wilaxe",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le pont de la victoire et la lagune OULADINE",
+   "date": "2024-05-25 08:12:58",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Les manguiers centenaires de Grand-Bassam.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Les_manguiers_centenaires_de_Grand-Bassam.jpg/1280px-Les_manguiers_centenaires_de_Grand-Bassam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_manguiers_centenaires_de_Grand-Bassam.jpg",
+   "width": 8192,
+   "height": 4608,
+   "artist": "Wilaxe",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Les manguiers centenaires de Grand-Bassam",
+   "date": "2024-05-25 08:06:23",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Accès à l'orphelinat national des filles de Grand-Bassam.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Acc%C3%A8s_%C3%A0_l%27orphelinat_national_des_filles_de_Grand-Bassam.jpg/1280px-Acc%C3%A8s_%C3%A0_l%27orphelinat_national_des_filles_de_Grand-Bassam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Acc%C3%A8s_%C3%A0_l%27orphelinat_national_des_filles_de_Grand-Bassam.jpg",
+   "width": 8192,
+   "height": 4608,
+   "artist": "Wilaxe",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Accès à l'orphelinat national des filles de Grand-Bassam",
+   "date": "2024-05-25 07:14:34",
+   "categories": [
+    "Buildings in Grand-Bassam",
+    "Orphanages"
+   ]
+  },
+  {
+   "file": "File:Bureau du ministère de l'agriculture section Bassam.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Bureau_du_minist%C3%A8re_de_l%27agriculture_section_Bassam.jpg/1280px-Bureau_du_minist%C3%A8re_de_l%27agriculture_section_Bassam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bureau_du_minist%C3%A8re_de_l%27agriculture_section_Bassam.jpg",
+   "width": 8192,
+   "height": 4608,
+   "artist": "Wilaxe",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Bureau du ministère de l'agriculture section Bassam",
+   "date": "2024-05-25 07:24:01",
+   "categories": [
+    "Buildings in Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Domicile du Préfet de Grand-Bassam.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Domicile_du_Pr%C3%A9fet_de_Grand-Bassam.jpg/1280px-Domicile_du_Pr%C3%A9fet_de_Grand-Bassam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Domicile_du_Pr%C3%A9fet_de_Grand-Bassam.jpg",
+   "width": 8192,
+   "height": 4608,
+   "artist": "Wilaxe",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Domicile du Préfet de Grand-Bassam",
+   "date": "2024-05-25 07:31:31",
+   "categories": [
+    "Buildings in Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Kong, Mossi. 32, Grand Bassam - M(ais)on. de M. Verdier (ancien hôpital militaire) - (mission) Binger ; (photogr. Alluaud) ; (photogr. reprod. par) Molteni (pour la conférence donnée par) Binger - btv1b532313613.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Kong%2C_Mossi._32%2C_Grand_Bassam_-_M%28ais%29on._de_M._Verdier_%28ancien_h%C3%B4pital_militaire%29_-_%28mission%29_Binger_%3B_%28photogr._Alluaud%29_%3B_%28photogr._reprod._par%29_Molteni_%28pour_la_conf%C3%A9rence_donn%C3%A9e_par%29_Binger_-_btv1b532313613.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kong,_Mossi._32,_Grand_Bassam_-_M(ais)on._de_M._Verdier_(ancien_h%C3%B4pital_militaire)_-_(mission)_Binger_;_(photogr._Alluaud)_;_(photogr._reprod._par)_Molteni_(pour_la_conf%C3%A9rence_donn%C3%A9e_par)_Binger_-_btv1b532313613.jpg",
+   "width": 6721,
+   "height": 6232,
+   "artist": "Alluaud, Charles (1861-1949). Photographe de l'oeuvre reproduite Binger, Louis-Gustave (1856-1936). Chef de la mission. Auteur de la conférence Molteni. Photogr",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Habitations -- Côte d'Ivoire Comptoirs -- Côte d'Ivoire Grand Bassam Côte de l'Or Vues d'architecture Appartient à l’ensemble documentaire : PhoVerre3 Couverture : Côte d'Ivoire Langue : français",
+   "date": "1886date QS:P571,+18",
+   "categories": [
+    "Arthur Verdier",
+    "Grand-Bassam",
+    "Missions Binger",
+    "Monochrome images from Gallica"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_05.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_05.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-08 15:24:27",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_07.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_07.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-08 15:28:22",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_08.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_08.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-08 15:32:54",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_12.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_12.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-10 10:53:58",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_15.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_15.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-10 14:17:14",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 18.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_18.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_18.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-10 14:26:11",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 21.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_21.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_21.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-10 14:29:29",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 22.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_22.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_22.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-10 14:30:23",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_23.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_23.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-10 14:30:55",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement et biodiversité - Grand Bassam 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Environnement_et_biodiversit%C3%A9_-_Grand_Bassam_06.jpg/1280px-Environnement_et_biodiversit%C3%A9_-_Grand_Bassam_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_et_biodiversit%C3%A9_-_Grand_Bassam_06.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement et biodiversité - Grand Bassam",
+   "date": "2023-04-10 10:48:53",
+   "categories": [
+    "Grand-Bassam",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:La plage de Grand Bassam polluée 29.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/La_plage_de_Grand_Bassam_pollu%C3%A9e_29.jpg/1280px-La_plage_de_Grand_Bassam_pollu%C3%A9e_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_plage_de_Grand_Bassam_pollu%C3%A9e_29.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La plage de Grand Bassam polluée par des reste d’ordures",
+   "date": "2023-04-10 13:55:01",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 31.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_31.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_31.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-10 15:27:33",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 32.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_32.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_32.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_32.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-10 15:31:33",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 35.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_35.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_35.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_35.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-10 15:52:48",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 36.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_36.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_36.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_36.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-10 15:53:54",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:La plage de Grand Bassam polluée 31.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/La_plage_de_Grand_Bassam_pollu%C3%A9e_31.jpg/1280px-La_plage_de_Grand_Bassam_pollu%C3%A9e_31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_plage_de_Grand_Bassam_pollu%C3%A9e_31.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La plage de Grand Bassam polluée par des reste d’ordures",
+   "date": "2023-04-10 13:59:53",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:La plage de Grand Bassam polluée 32.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/La_plage_de_Grand_Bassam_pollu%C3%A9e_32.jpg/1280px-La_plage_de_Grand_Bassam_pollu%C3%A9e_32.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_plage_de_Grand_Bassam_pollu%C3%A9e_32.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La plage de Grand Bassam polluée par des reste d’ordures",
+   "date": "2023-04-10 14:10:39",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:La plage de Grand Bassam polluée 34.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/La_plage_de_Grand_Bassam_pollu%C3%A9e_34.jpg/1280px-La_plage_de_Grand_Bassam_pollu%C3%A9e_34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_plage_de_Grand_Bassam_pollu%C3%A9e_34.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La plage de Grand Bassam polluée par des reste d’ordures",
+   "date": "2023-04-10 14:13:04",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:La plage de Grand Bassam polluée 35.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/La_plage_de_Grand_Bassam_pollu%C3%A9e_35.jpg/1280px-La_plage_de_Grand_Bassam_pollu%C3%A9e_35.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_plage_de_Grand_Bassam_pollu%C3%A9e_35.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La plage de Grand Bassam polluée par des reste d’ordures",
+   "date": "2023-04-10 14:13:44",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:La plage de Grand Bassam polluée 36.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/La_plage_de_Grand_Bassam_pollu%C3%A9e_36.jpg/1280px-La_plage_de_Grand_Bassam_pollu%C3%A9e_36.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_plage_de_Grand_Bassam_pollu%C3%A9e_36.jpg",
+   "width": 5760,
+   "height": 3240,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La plage de Grand Bassam polluée par des reste d’ordures",
+   "date": "2023-04-10 14:15:56",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_01.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_01.jpg",
+   "width": 5731,
+   "height": 3821,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-08 13:17:58",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:La plage de Grand Bassam polluée 37.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/La_plage_de_Grand_Bassam_pollu%C3%A9e_37.jpg/1280px-La_plage_de_Grand_Bassam_pollu%C3%A9e_37.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_plage_de_Grand_Bassam_pollu%C3%A9e_37.jpg",
+   "width": 5689,
+   "height": 3793,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La plage de Grand Bassam polluée par des reste d’ordures",
+   "date": "2023-04-10 14:16:45",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement et biodiversité - Grand Bassam 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Environnement_et_biodiversit%C3%A9_-_Grand_Bassam_05.jpg/1280px-Environnement_et_biodiversit%C3%A9_-_Grand_Bassam_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_et_biodiversit%C3%A9_-_Grand_Bassam_05.jpg",
+   "width": 5688,
+   "height": 3792,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement et biodiversité - Grand Bassam",
+   "date": "2023-04-10 10:47:35",
+   "categories": [
+    "Grand-Bassam",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 29.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_29.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_29.jpg",
+   "width": 5686,
+   "height": 3791,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-10 15:25:43",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 34.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_34.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_34.jpg",
+   "width": 5685,
+   "height": 3790,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-10 15:33:28",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  },
+  {
+   "file": "File:Environnement verdoyant à Grand Bassam, en Côte d’Ivoire 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_03.jpg/1280px-Environnement_verdoyant_%C3%A0_Grand_Bassam%2C_en_C%C3%B4te_d%E2%80%99Ivoire_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Environnement_verdoyant_%C3%A0_Grand_Bassam,_en_C%C3%B4te_d%E2%80%99Ivoire_03.jpg",
+   "width": 5676,
+   "height": 3784,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Environnement verdoyant à préserver à Grand Bassam, en Côte d’Ivoire",
+   "date": "2023-04-08 15:23:47",
+   "categories": [
+    "Grand-Bassam"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": 139,
+ "name": "Kokoumbo",
+ "department": "Toumodi",
+ "region": "Bélier",
+ "wikidata": "Q3198415",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q22162798",
+   "name": "Eloge Koffi Yao",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-01-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Eloge_Yao",
+   "en": "https://en.wikipedia.org/wiki/Yao_Eloge_Koffi",
+   "sitelinks": 10
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q131742553",
+   "name": "Duokro",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Duokro",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Kokumbo",
+  "url": "https://en.wikipedia.org/wiki/Kokumbo",
+  "text": "Kokumbo (also spelled Kokoumba) is a town in central Ivory Coast. It is a sub-prefecture and commune of Toumodi Department in Bélier Region, Lacs District.\nIn 2014, the population of the sub-prefecture of Kokumbo was 24,650.\n\n\n== Villages ==\nThe 19 villages of the sub-prefecture of Kokumbo and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Toumodi (département)",
+  "url": "https://fr.wikipedia.org/wiki/Toumodi_(d%C3%A9partement)",
+  "text": "Le département de Toumodi est un département de Côte d'Ivoire portant le nom de son chef-lieu, la ville de Toumodi. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

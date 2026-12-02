@@ -1,0 +1,61 @@
+{
+ "id": 70,
+ "name": "Toulépleu",
+ "department": "Toulépleu",
+ "region": "Cavally",
+ "wikidata": "Q990954",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q329575",
+   "name": "Gilbert G. Groud",
+   "description": "peintre ivoirien",
+   "occupations": "écrivain ou écrivaine, créateur ou créatrice de bandes dessinées, artiste peintre",
+   "born": "1956-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Gilbert_G._Groud",
+   "en": "https://en.wikipedia.org/wiki/Gilbert_G._Groud",
+   "sitelinks": 9
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q135216703",
+   "name": "Cèbly",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q135216899",
+   "name": "Diollé",
+   "description": "village ivoirien de la sous-préfecture de Toulepleu",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q135216948",
+   "name": "Doho",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Toulépleu",
+  "url": "https://en.wikipedia.org/wiki/Toul%C3%A9pleu",
+  "text": "Toulépleu is a town in the far west of Ivory Coast, near the border with Liberia. It is a sub-prefecture and the seat of Toulépleu Department in Cavally Region, Montagnes District. Toulépleu is also a commune.\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Toulépleu (département)",
+  "url": "https://fr.wikipedia.org/wiki/Toul%C3%A9pleu_(d%C3%A9partement)",
+  "text": "Le département de Toulépleu est un département de Côte d'Ivoire. Il est situé à l'ouest de la Côte d'Ivoire, dans la région du Cavally.  \n\n\n== Notes et références ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

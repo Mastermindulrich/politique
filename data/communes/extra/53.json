@@ -1,0 +1,758 @@
+{
+ "id": 53,
+ "name": "Dimbokro",
+ "department": "Dimbokro",
+ "region": "N'Zi",
+ "wikidata": "Q678980",
+ "facts": {
+  "elevation_m": 94.0,
+  "commonsCategory": "Dimbokro"
+ },
+ "people": [
+  {
+   "qid": "Q57413",
+   "name": "Alassane Ouattara",
+   "description": "homme d'État ivoirien",
+   "occupations": "personnalité politique, économiste",
+   "born": "1942-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Alassane_Ouattara",
+   "en": "https://en.wikipedia.org/wiki/Alassane_Ouattara",
+   "sitelinks": 78
+  },
+  {
+   "qid": "Q323213",
+   "name": "Alpha Blondy",
+   "description": "chanteur ivoirien",
+   "occupations": "auteur-compositeur-interprète ou auteure-compositrice-interprète",
+   "born": "1953-04-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Alpha_Blondy",
+   "en": "https://en.wikipedia.org/wiki/Alpha_Blondy",
+   "sitelinks": 37
+  },
+  {
+   "qid": "Q349379",
+   "name": "Boubacar Sanogo",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1982-12-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Boubacar_Sanogo",
+   "en": "https://en.wikipedia.org/wiki/Boubacar_Sanogo",
+   "sitelinks": 26
+  },
+  {
+   "qid": "Q2829078",
+   "name": "Akissi Delta",
+   "description": "actrice ivoirienne",
+   "occupations": "acteur ou actrice, réalisateur ou réalisatrice de cinéma, producteur ou productrice de cinéma",
+   "born": "1960-03-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Akissi_Delta",
+   "en": "https://en.wikipedia.org/wiki/Akissi_Delta",
+   "sitelinks": 15
+  },
+  {
+   "qid": "Q324899",
+   "name": "Sidya Touré",
+   "description": "homme d'État guinéen",
+   "occupations": "personnalité politique, ministre",
+   "born": "1945-08-15",
+   "died": "2026-09-26",
+   "fr": "https://fr.wikipedia.org/wiki/Sidya_Tour%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Sidya_Tour%C3%A9",
+   "sitelinks": 14
+  },
+  {
+   "qid": "Q112817231",
+   "name": "Alain Clément Amiézi",
+   "description": "évêque catholique ivoirien",
+   "occupations": "prêtre catholique, évêque catholique",
+   "born": "1970-09-28",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Alain_Cl%C3%A9ment_Ami%C3%A9zi",
+   "en": "",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q30349130",
+   "name": "Nadia Essayan",
+   "description": "femme politique française",
+   "occupations": "personnalité politique, professions intermédiaires de la santé et du travail social",
+   "born": "1957-06-06",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Nadia_Essayan",
+   "en": "https://en.wikipedia.org/wiki/Nadia_Essayan",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q111608433",
+   "name": "Placide Konan",
+   "description": "poète et slameur ivoirien",
+   "occupations": "écrivain ou écrivaine, poète ou poétesse, slammeur",
+   "born": "1992-03-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Placide_Konan",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q56308663",
+   "name": "Claude Paulin Danho",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1959-11-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Claude_Paulin_Danho",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q33103712",
+   "name": "Adamou Garba",
+   "description": "militaire nigérien",
+   "occupations": "militaire",
+   "born": "1962-08-16",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q136936251",
+   "name": "Xavier Kouassi",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1981-06-15",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137106382",
+   "name": "Koffi Adjoua Pauline",
+   "description": "femme politique ivoirienne",
+   "occupations": "",
+   "born": "1967-08-06",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3556710",
+   "name": "pont ferroviaire de Dimbokro",
+   "description": "pont métallique situé à Dimbokro, Côte d'Ivoire",
+   "type": "pont métallique",
+   "image": "Vue du pont ferroviaire de Dimbokro en janvier 2026 (2).jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Pont_ferroviaire_de_Dimbokro",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q138809260",
+   "name": "centre hospitalier régional de Dimbokro",
+   "description": "centre hospitalier régional en Côte d'Ivoire",
+   "type": "centre hospitalier régional",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Centre_hospitalier_r%C3%A9gional_de_Dimbokro",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q122983002",
+   "name": "paroisse Saint-Joseph de Dimbokro",
+   "description": "paroisse catholique à Dimbokro",
+   "type": "paroisse catholique",
+   "image": "",
+   "fr": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q122983875",
+   "name": "Mairie de Dimbokro",
+   "description": "administration municipale de la ville de Dimbokro, en Côte d'Ivoire",
+   "type": "administration municipale",
+   "image": "Mairie de Dimbokro 03.jpg",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Dimbokro",
+  "url": "https://en.wikipedia.org/wiki/Dimbokro",
+  "text": "Dimbokro is a town in south-central Ivory Coast. It is the seat of both Lacs District and N'Zi Region. It is also the seat of and a sub-prefecture of Dimbokro Department. Dimbokro is also a commune.\nThe town is located along the river N'Zi, approximately 50 km southeast of the official capital of Ivory Coast, Yamoussoukro. Dimbokro is connected by both road and railway from the country's commercial capital and de facto political capital Abidjan on the coast. Except for a textile factory, the town is of limited size and economic importance. Dimbokro is otherwise known as the birthplace of the country's current president, Alassane Ouattara and African reggae superstar Alpha Blondy.\n\n\n== Climate ==\n\n\n== Transport ==\nDimbokro is served by Dimbokro Airport and by a station on the national railway system.\nA railway bridge over the Nzi River near Dimbokro collapsed on 6 September 2016.\nIn 2014, the population of the sub-prefecture of Dimbokro was 64,957.\n\n\n== Villages ==\nThe 24 villages of the sub-prefecture of Dimbokro and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de Dimbokro",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Dimbokro",
+  "text": "Le département de Dimbokro est un département de Côte d'Ivoire. Son chef-lieu est la ville du même nom.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Abfahrtsplan Bahnhof Dimbokro.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Abfahrtsplan_Bahnhof_Dimbokro.jpg/1280px-Abfahrtsplan_Bahnhof_Dimbokro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Abfahrtsplan_Bahnhof_Dimbokro.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Gregor Rom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Abfahrtsplan Bahnhof Dimbokro",
+   "date": "2017-10-31 16:35:46",
+   "categories": [
+    "Dimbokro",
+    "Train stations in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Güterzug Bahnhof Dimbokro.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/G%C3%BCterzug_Bahnhof_Dimbokro.jpg/1280px-G%C3%BCterzug_Bahnhof_Dimbokro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:G%C3%BCterzug_Bahnhof_Dimbokro.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Gregor Rom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "nordfahrender Güterzug im Bahnhof Dimbokro",
+   "date": "2017-11-01 10:29:27",
+   "categories": [
+    "Diesel locomotives of Ivory Coast and Burkina Faso",
+    "Dimbokro",
+    "Freight trains of Ivory Coast and Burkina Faso",
+    "Number 22101 on rail vehicles",
+    "Train stations photographed in 2017",
+    "Trains at train stations in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Kesselwagen Abidjan-Niger-Bahn.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Kesselwagen_Abidjan-Niger-Bahn.jpg/1280px-Kesselwagen_Abidjan-Niger-Bahn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kesselwagen_Abidjan-Niger-Bahn.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Gregor Rom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kesselwagen auf der Abidjan-Niger-Bahn im Bahnhof Dimbokro",
+   "date": "2017-11-01 10:27:35",
+   "categories": [
+    "Dimbokro",
+    "Freight trains of Ivory Coast and Burkina Faso",
+    "Tank railway wagons",
+    "Trains at train stations in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Güterverkehr Dimbokro.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/G%C3%BCterverkehr_Dimbokro.jpg/1280px-G%C3%BCterverkehr_Dimbokro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:G%C3%BCterverkehr_Dimbokro.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Gregor Rom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Güterverkehr im Bahnhof Dimbokro",
+   "date": "2017-11-02 18:00:34",
+   "categories": [
+    "2 trains",
+    "Dimbokro",
+    "Freight trains of Ivory Coast and Burkina Faso",
+    "Trains at train stations in Ivory Coast",
+    "Trains from above"
+   ]
+  },
+  {
+   "file": "File:Preistafel Bahnhof Dimbokro.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Preistafel_Bahnhof_Dimbokro.jpg/1280px-Preistafel_Bahnhof_Dimbokro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Preistafel_Bahnhof_Dimbokro.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Gregor Rom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Preistafel Bahnhof Dimbokro 2.-Klasse-Tarif",
+   "date": "2017-10-31 16:57:13",
+   "categories": [
+    "Dimbokro",
+    "Train stations in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Eisenbahnbrücke Dimbokro.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Eisenbahnbr%C3%BCcke_Dimbokro.jpg/1280px-Eisenbahnbr%C3%BCcke_Dimbokro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eisenbahnbr%C3%BCcke_Dimbokro.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Gregor Rom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Eisenbahnbrücke bei Dimbokro über den Nzi",
+   "date": "2017-11-01 10:43:40",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Eisenbahnbrücke Dimbokro 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Eisenbahnbr%C3%BCcke_Dimbokro_2.jpg/1280px-Eisenbahnbr%C3%BCcke_Dimbokro_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eisenbahnbr%C3%BCcke_Dimbokro_2.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Gregor Rom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Eisenbahnbrücke bei Dimbokro über den Nzi",
+   "date": "2017-11-01 10:47:42",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Train express 11 bei der Einfahrt in den Bahnhof Dimbokro.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Train_express_11_bei_der_Einfahrt_in_den_Bahnhof_Dimbokro.jpg/1280px-Train_express_11_bei_der_Einfahrt_in_den_Bahnhof_Dimbokro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Train_express_11_bei_der_Einfahrt_in_den_Bahnhof_Dimbokro.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Gregor Rom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "train express 11 bei der Einfahrt in den Bahnhof Dimbokro, Güterwagen hinten angehängt",
+   "date": "2017-11-02 19:08:16",
+   "categories": [
+    "Diesel locomotives of Ivory Coast and Burkina Faso",
+    "Dimbokro",
+    "Train stations photographed in 2017",
+    "Trains at train stations in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Transparent Impfkampagne gegen Polio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Transparent_Impfkampagne_gegen_Polio.jpg/1280px-Transparent_Impfkampagne_gegen_Polio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Transparent_Impfkampagne_gegen_Polio.jpg",
+   "width": 4896,
+   "height": 3672,
+   "artist": "Gregor Rom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Transparent mit Ankündigung einer Impfkampagne gegen Polio, der Gabe von Vitamin A und Antiparasitika für Kinder zwischen 0 und 5 Jahren im Oktober 2017 in Dimboko, Elfenbeinküste (Côte d’Ivoire)",
+   "date": "2017-11-01 12:39:24",
+   "categories": [
+    "Dimbokro",
+    "Parasites",
+    "Polio vaccination",
+    "Vaccinations in Ivory Coast",
+    "Vitamin A"
+   ]
+  },
+  {
+   "file": "File:Paroisse Saint-Joseph de Dimbokro 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Paroisse_Saint-Joseph_de_Dimbokro_03.jpg/1280px-Paroisse_Saint-Joseph_de_Dimbokro_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Saint-Joseph_de_Dimbokro_03.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 14:40:26",
+   "categories": [
+    "Paroisse Saint-Joseph de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Paroisse Saint-Joseph de Dimbokro 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Paroisse_Saint-Joseph_de_Dimbokro_02.jpg/1280px-Paroisse_Saint-Joseph_de_Dimbokro_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Saint-Joseph_de_Dimbokro_02.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 14:40:24",
+   "categories": [
+    "Paroisse Saint-Joseph de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Paroisse Saint-Joseph de Dimbokro 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Paroisse_Saint-Joseph_de_Dimbokro_01.jpg/1280px-Paroisse_Saint-Joseph_de_Dimbokro_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Saint-Joseph_de_Dimbokro_01.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 14:40:23",
+   "categories": [
+    "Paroisse Saint-Joseph de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Paroisse Saint-Joseph de Dimbokro 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Paroisse_Saint-Joseph_de_Dimbokro_04.jpg/1280px-Paroisse_Saint-Joseph_de_Dimbokro_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Saint-Joseph_de_Dimbokro_04.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 14:40:27",
+   "categories": [
+    "Paroisse Saint-Joseph de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Paroisse Saint-Joseph de Dimbokro 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Paroisse_Saint-Joseph_de_Dimbokro_05.jpg/1280px-Paroisse_Saint-Joseph_de_Dimbokro_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Saint-Joseph_de_Dimbokro_05.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 14:40:29",
+   "categories": [
+    "Paroisse Saint-Joseph de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Paroisse Saint-Joseph de Dimbokro 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Paroisse_Saint-Joseph_de_Dimbokro_06.jpg/1280px-Paroisse_Saint-Joseph_de_Dimbokro_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Saint-Joseph_de_Dimbokro_06.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 15:53:09",
+   "categories": [
+    "Paroisse Saint-Joseph de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Paroisse Saint-Joseph de Dimbokro 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Paroisse_Saint-Joseph_de_Dimbokro_07.jpg/1280px-Paroisse_Saint-Joseph_de_Dimbokro_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Saint-Joseph_de_Dimbokro_07.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 15:53:11",
+   "categories": [
+    "Paroisse Saint-Joseph de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Rue de Dimbokro 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rue_de_Dimbokro_01.jpg/1280px-Rue_de_Dimbokro_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rue_de_Dimbokro_01.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 15:50:04",
+   "categories": [
+    "Dimbokro",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Rue de Dimbokro 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Rue_de_Dimbokro_02.jpg/1280px-Rue_de_Dimbokro_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rue_de_Dimbokro_02.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 15:50:02",
+   "categories": [
+    "Dimbokro",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Pont_ferroviaire_de_Dimbokro_01.jpg/1280px-Pont_ferroviaire_de_Dimbokro_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_01.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:02:47",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Pont_ferroviaire_de_Dimbokro_07.jpg/1280px-Pont_ferroviaire_de_Dimbokro_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_07.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:03:24",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Pont_ferroviaire_de_Dimbokro_08.jpg/1280px-Pont_ferroviaire_de_Dimbokro_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_08.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:03:35",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Pont_ferroviaire_de_Dimbokro_09.jpg/1280px-Pont_ferroviaire_de_Dimbokro_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_09.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:03:37",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Pont_ferroviaire_de_Dimbokro_10.jpg/1280px-Pont_ferroviaire_de_Dimbokro_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_10.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:03:38",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Pont_ferroviaire_de_Dimbokro_11.jpg/1280px-Pont_ferroviaire_de_Dimbokro_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_11.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:04:12",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Pont_ferroviaire_de_Dimbokro_12.jpg/1280px-Pont_ferroviaire_de_Dimbokro_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_12.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:04:16",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Pont_ferroviaire_de_Dimbokro_13.jpg/1280px-Pont_ferroviaire_de_Dimbokro_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_13.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:04:17",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Pont_ferroviaire_de_Dimbokro_14.jpg/1280px-Pont_ferroviaire_de_Dimbokro_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_14.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:04:19",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Pont_ferroviaire_de_Dimbokro_23.jpg/1280px-Pont_ferroviaire_de_Dimbokro_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_23.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:15:41",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 24.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Pont_ferroviaire_de_Dimbokro_24.jpg/1280px-Pont_ferroviaire_de_Dimbokro_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_24.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:15:42",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 25.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Pont_ferroviaire_de_Dimbokro_25.jpg/1280px-Pont_ferroviaire_de_Dimbokro_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_25.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:15:44",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 26.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Pont_ferroviaire_de_Dimbokro_26.jpg/1280px-Pont_ferroviaire_de_Dimbokro_26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_26.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:15:45",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 27.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Pont_ferroviaire_de_Dimbokro_27.jpg/1280px-Pont_ferroviaire_de_Dimbokro_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_27.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:15:57",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 28.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Pont_ferroviaire_de_Dimbokro_28.jpg/1280px-Pont_ferroviaire_de_Dimbokro_28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_28.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:15:58",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 29.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Pont_ferroviaire_de_Dimbokro_29.jpg/1280px-Pont_ferroviaire_de_Dimbokro_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_29.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:16:03",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 30.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Pont_ferroviaire_de_Dimbokro_30.jpg/1280px-Pont_ferroviaire_de_Dimbokro_30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_30.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:16:04",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  },
+  {
+   "file": "File:Pont ferroviaire de Dimbokro 31.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Pont_ferroviaire_de_Dimbokro_31.jpg/1280px-Pont_ferroviaire_de_Dimbokro_31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_ferroviaire_de_Dimbokro_31.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-10-08 16:16:11",
+   "categories": [
+    "Pont ferroviaire de Dimbokro"
+   ]
+  }
+ ]
+}

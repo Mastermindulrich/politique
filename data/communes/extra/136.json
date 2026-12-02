@@ -1,0 +1,44 @@
+{
+ "id": 136,
+ "name": "Kolia",
+ "department": "Kouto",
+ "region": "Bagoué",
+ "wikidata": "Q3198456",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q3469816",
+   "name": "Saliou Touré",
+   "description": "mathématicien et homme politique ivoirien",
+   "occupations": "personnalité politique, ministre, mathématicien ou mathématicienne",
+   "born": "1937-06-04",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Saliou_Tour%C3%A9",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q61666751",
+   "name": "Ballo Famoussa",
+   "description": "Ivorian professional footballer",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1993-01-19",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Kolia",
+  "url": "https://en.wikipedia.org/wiki/Kolia",
+  "text": "Kolia is a town in northern Ivory Coast. It is a sub-prefecture and commune of Kouto Department in Bagoué Region, Savanes District.\nIn 2021, the population of the sub-prefecture of Kolia was 32,113.\n\n\n== Villages ==\nThe 10 villages of the sub-prefecture of Kolia and their population in 2014 are :\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Département de Kouto",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Kouto",
+  "text": "Le département de Kouto est un département de Côte d'Ivoire. \n\n\n== Histoire ==\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

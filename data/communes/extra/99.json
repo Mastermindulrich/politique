@@ -1,0 +1,84 @@
+{
+ "id": 99,
+ "name": "Botro",
+ "department": "Botro",
+ "region": "Gbêkê",
+ "wikidata": "Q2911824",
+ "facts": {
+  "elevation_m": 261.0,
+  "commonsCategory": "Botro"
+ },
+ "people": [
+  {
+   "qid": "Q2841068",
+   "name": "Amandine Allou Affoué",
+   "description": "athlète ivoirien",
+   "occupations": "athlète",
+   "born": "1980-08-29",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Amandine_Allou_Affou%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Amandine_Allou_Affoue",
+   "sitelinks": 10
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Botro",
+  "url": "https://en.wikipedia.org/wiki/Botro",
+  "text": "Botro (also known as Kouadio Kro) is a town in central Ivory Coast. It is a sub-prefecture of and the seat of Botro Department in Gbêkê Region, Vallée du Bandama District. Botro is also a commune.\nIn 2014, the population of the sub-prefecture of Botro was 20,337. \n\n\n== Villages ==\nThe 53 villages of the sub-prefecture of Botro and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Botro (département)",
+  "url": "https://fr.wikipedia.org/wiki/Botro_(d%C3%A9partement)",
+  "text": "Le département de Botro est un département de Côte d'Ivoire. \n\n\n== Histoire ==\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Confluenza del Botro della Torella nel Torrente Tora (25-04-2021).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Confluenza_del_Botro_della_Torella_nel_Torrente_Tora_%2825-04-2021%29.jpg/1280px-Confluenza_del_Botro_della_Torella_nel_Torrente_Tora_%2825-04-2021%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Confluenza_del_Botro_della_Torella_nel_Torrente_Tora_(25-04-2021).jpg",
+   "width": 5120,
+   "height": 3840,
+   "artist": "Franitto",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Il punto di confluenza del Botro della Torella nel Torrente Tora.",
+   "date": "2021-04-25 17:01:46",
+   "categories": [
+    "Botro della Torella",
+    "Tora River"
+   ]
+  },
+  {
+   "file": "File:Botro Barroccina in prossimità della località Casa Nuova (08-12-2020).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Botro_Barroccina_in_prossimit%C3%A0_della_localit%C3%A0_Casa_Nuova_%2808-12-2020%29.jpg/1280px-Botro_Barroccina_in_prossimit%C3%A0_della_localit%C3%A0_Casa_Nuova_%2808-12-2020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Botro_Barroccina_in_prossimit%C3%A0_della_localit%C3%A0_Casa_Nuova_(08-12-2020).jpg",
+   "width": 3968,
+   "height": 2976,
+   "artist": "Mini92",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Il Botro Barroccina in prossimità della località Casa Nuova, nel comune di Orciano Pisano, in un momento di elevata portata.",
+   "date": "2020-12-08 16:36:42",
+   "categories": [
+    "Botro Barroccina"
+   ]
+  },
+  {
+   "file": "File:Botro della Torella in prossimità della sua confluenza nel Torrente Tora (25-04-2021).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Botro_della_Torella_in_prossimit%C3%A0_della_sua_confluenza_nel_Torrente_Tora_%2825-04-2021%29.jpg/1280px-Botro_della_Torella_in_prossimit%C3%A0_della_sua_confluenza_nel_Torrente_Tora_%2825-04-2021%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Botro_della_Torella_in_prossimit%C3%A0_della_sua_confluenza_nel_Torrente_Tora_(25-04-2021).jpg",
+   "width": 3840,
+   "height": 5120,
+   "artist": "Franitto",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Il tratto finale del Botro della Torella poco prima della sua confluenza nel Torrente Tora.",
+   "date": "2021-04-25 17:00:05",
+   "categories": [
+    "Botro della Torella",
+    "Santa Luce"
+   ]
+  }
+ ]
+}

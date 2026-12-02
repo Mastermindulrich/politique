@@ -1,0 +1,75 @@
+{
+ "id": 100,
+ "name": "Sakassou",
+ "department": "Sakassou",
+ "region": "Gbêkê",
+ "wikidata": "Q25247576",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q75832481",
+   "name": "Éliane Ekra",
+   "description": "médecin et professeure d'anthropologie ivoirienne, femme politique",
+   "occupations": "enseignant ou enseignante, médecin",
+   "born": "1955-07-02",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Eliane_Ekra",
+   "en": "https://en.wikipedia.org/wiki/Eliane_Ekra",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q136993776",
+   "name": "Mé N'Guessan",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1967-06-19",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Sakassou",
+  "url": "https://en.wikipedia.org/wiki/Sakassou",
+  "text": "Sakassou is a town in central Ivory Coast. It is a sub-prefecture of and the seat of Sakassou Department in Gbêkê Region, Vallée du Bandama District. Sakassou is also a commune.\nIn 2021, the population of the sub-prefecture of Sakassou was 69,386.\n\n\n== Villages ==\nThe 89 villages of the sub-prefecture of Sakassou and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Sakassou (département)",
+  "url": "https://fr.wikipedia.org/wiki/Sakassou_(d%C3%A9partement)",
+  "text": "Le département de Sakassou est un département de Côte d'Ivoire dont le chef-lieu est la ville du même nom. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Picnic en direction de Sakassou.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Picnic_en_direction_de_Sakassou.jpg/1280px-Picnic_en_direction_de_Sakassou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Picnic_en_direction_de_Sakassou.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "CivRaheem",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Transport commun pour les localités environantes de Bouaké",
+   "date": "2026-10-21 10:03:24",
+   "categories": [
+    "Markets in Bouaké"
+   ]
+  },
+  {
+   "file": "File:Street in Bouaké.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Street_in_Bouak%C3%A9.jpg/1280px-Street_in_Bouak%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Street_in_Bouak%C3%A9.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "CivRaheem",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Rue principale venant à Sakassou",
+   "date": "2026-10-21 10:15:23",
+   "categories": [
+    "Streets in Bouaké"
+   ]
+  }
+ ]
+}

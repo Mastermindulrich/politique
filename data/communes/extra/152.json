@@ -1,0 +1,208 @@
+{
+ "id": 152,
+ "name": "Ouragahio",
+ "department": "Gagnoa",
+ "region": "Gôh",
+ "wikidata": "Q957555",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q18044401",
+   "name": "Franck Kessié",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-12-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Franck_Kessi%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Franck_Kessi%C3%A9",
+   "sitelinks": 53
+  },
+  {
+   "qid": "Q60605",
+   "name": "Serge Aurier",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1992-12-24",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Serge_Aurier",
+   "en": "https://en.wikipedia.org/wiki/Serge_Aurier",
+   "sitelinks": 42
+  },
+  {
+   "qid": "Q78255759",
+   "name": "Wilfried Singo",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2000-12-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Wilfried_Singo",
+   "en": "https://en.wikipedia.org/wiki/Wilfried_Singo",
+   "sitelinks": 31
+  },
+  {
+   "qid": "Q105575806",
+   "name": "Datro Fofana",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-12-22",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Datro_Fofana",
+   "en": "https://en.wikipedia.org/wiki/David_Datro_Fofana",
+   "sitelinks": 28
+  },
+  {
+   "qid": "Q106464198",
+   "name": "Bénie Traoré",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-11-30",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/B%C3%A9nie_Traor%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/B%C3%A9nie_Traor%C3%A9",
+   "sitelinks": 15
+  },
+  {
+   "qid": "Q106464198",
+   "name": "Bénie Traoré",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-11-22",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/B%C3%A9nie_Traor%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/B%C3%A9nie_Traor%C3%A9",
+   "sitelinks": 15
+  },
+  {
+   "qid": "Q20090582",
+   "name": "Mariam Diakité",
+   "description": "footballeuse ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1995-04-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mariam_Diakit%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Mariam_Diakit%C3%A9",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q20090848",
+   "name": "Aminata Haidara",
+   "description": "joueuse de football ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1997-05-13",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Aminata_Haidara",
+   "en": "https://en.wikipedia.org/wiki/Aminata_Haidara",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q20641090",
+   "name": "Nina Kpaho",
+   "description": "footballeuse ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-12-30",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Nina_Kpaho",
+   "en": "https://en.wikipedia.org/wiki/Nina_Kpaho",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q16644104",
+   "name": "Issiaka Cissé",
+   "description": "coureur cycliste ivoirien",
+   "occupations": "coureur ou coureuse cycliste",
+   "born": "1991-09-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Issiaka_Ciss%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Issiaka_Ciss%C3%A9",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q84175053",
+   "name": "Kouame Autonne",
+   "description": "footballeur émirati",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2000-09-22",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kouame_Autonne",
+   "en": "https://en.wikipedia.org/wiki/Kouame_Autonne",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q581826",
+   "name": "Issiaka Fofana",
+   "description": "cycliste ivoirien",
+   "occupations": "coureur ou coureuse cycliste",
+   "born": "1982-05-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Issiaka_Fofana",
+   "en": "https://en.wikipedia.org/wiki/Issiaka_Fofana",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3012357",
+   "name": "Dali Benoît",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1968-08-10",
+   "died": "2011-01-11",
+   "fr": "https://fr.wikipedia.org/wiki/Dali_Beno%C3%AEt",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3012357",
+   "name": "Dali Benoît",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1967-01-01",
+   "died": "2011-01-11",
+   "fr": "https://fr.wikipedia.org/wiki/Dali_Beno%C3%AEt",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q1279450",
+   "name": "Serge Yohoua",
+   "description": "footballeur allemand",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-03-22",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q141892894",
+   "name": "Azo Vauguy",
+   "description": "Journaliste, écrivain, poète et homme de culture",
+   "occupations": "écrivain ou écrivaine, poète ou poétesse, chroniqueur ou chroniqueuse de presse, journaliste",
+   "born": "1954-01-01",
+   "died": "2020-04-23",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3495979",
+   "name": "stade de Ouragahio",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "stade",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Stade_de_Ouragahio",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Ouragahio",
+  "url": "https://en.wikipedia.org/wiki/Ouragahio",
+  "text": "Ouragahio is a town in south-central Ivory Coast. It is a sub-prefecture and commune of Gagnoa Department in Gôh Region, Gôh-Djiboua District.\nIvory Coast international footballers Wilfried Singo, Serge Aurier, Franck Kessié, Siriki Dembélé and David Datro Fofana were born in Ouragahio.\nIn 2014, the population of people in the sub-prefecture of Ouragahio was 36,364.\n\n\n== Villages ==\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de Gagnoa",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Gagnoa",
+  "text": "Le département de Gagnoa est un département de Côte d'Ivoire.\n\n\n== Chefs-lieux ==\nGagnoa\nGuibéroua\nOuaragahio\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

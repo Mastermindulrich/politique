@@ -1,0 +1,94 @@
+{
+ "id": 67,
+ "name": "Guiglo",
+ "department": "Guiglo",
+ "region": "Cavally",
+ "wikidata": "Q1553776",
+ "facts": {
+  "elevation_m": 212.0
+ },
+ "people": [
+  {
+   "qid": "Q3142078",
+   "name": "Hubert Oulaye",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1953-11-03",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Hubert_Oulaye",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q1337174",
+   "name": "Emile Guiriéoulou",
+   "description": "homme politique ivorien",
+   "occupations": "personnalité politique",
+   "born": "1949-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q135230973",
+   "name": "Obou Gbais",
+   "description": "artiste peintre ivoirien",
+   "occupations": "artiste peintre",
+   "born": "1992-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q125218811",
+   "name": "Réserve naturelle du Cavally",
+   "description": "aire protégée en Côte d'Ivoire",
+   "type": "aire protégée",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/R%C3%A9serve_naturelle_du_Cavally",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141586183",
+   "name": "Forêt classée de Scio",
+   "description": "aire protégée en Côte d'Ivoire",
+   "type": "aire protégée",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/For%C3%AAt_class%C3%A9e_de_Scio",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q126476516",
+   "name": "Centre Hospitalier Régional de Guiglo",
+   "description": "centre hospitalier Régional ivoirien",
+   "type": "centre hospitalier régional",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q138603063",
+   "name": "Centre hospitalier régional de Guiglo",
+   "description": "centre de santé",
+   "type": "hôpital",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Guiglo",
+  "url": "https://en.wikipedia.org/wiki/Guiglo",
+  "text": "Guiglo is a city in western Ivory Coast. It is a sub-prefecture of and the seat of Guiglo Department. It is also a commune and the seat of Cavally Region in Montagnes District. Guiglo is located on the Nzo River, a tributary of the Sassandra River. In the 2014 census, the city had a population of 52,544.\nGuiglo is a market centre of the Guere, Yacouba and Mossi people, with trade in rice, livestock, and cassava predominating. The city is also a collecting depot, or entrepot, for coffee and timber that is taken to coastal ports for export. Guiglo is the site of both a research station and a sawmill.\nIn 2005, a United Nations base was invaded by 1,000 protesters. The protestors took control but were forced back by armed UN peacekeepers. The clash left 100 protesters and one UN peacekeeper dead.\nThe city is served by Guiglo Airport.\nIn 2021, the population of the sub-prefecture of Guiglo was 171,454.\n\n\n== Villages ==\nThe 18 villages of the sub-prefecture of Guiglo and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de Guiglo",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Guiglo",
+  "text": "Le département de Guiglo est un département de Côte d'Ivoire et chef-lieu de la région du Cavally. \n\n\n== Histoire ==\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

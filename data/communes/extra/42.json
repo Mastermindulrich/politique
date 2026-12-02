@@ -1,0 +1,675 @@
+{
+ "id": 42,
+ "name": "Lakota",
+ "department": "Lakota",
+ "region": "Lôh-Djiboua",
+ "wikidata": "Q23188658",
+ "facts": {
+  "area_km2": 19.0,
+  "elevation_m": 228.0
+ },
+ "people": [
+  {
+   "qid": "Q56276644",
+   "name": "William Togui",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-08-07",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/William_Togui",
+   "en": "https://en.wikipedia.org/wiki/William_Togui",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q95434611",
+   "name": "Aboubakar Soumahoro",
+   "description": "Italian-Ivorian trade unionist, labor activist and politician",
+   "occupations": "personnalité politique, syndicaliste",
+   "born": "1980-06-06",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Aboubakar_Soumahoro",
+   "en": "https://en.wikipedia.org/wiki/Aboubakar_Soumahoro",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q16745349",
+   "name": "Jean Luc Gbayara Assoubre",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1992-08-08",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Jean_Luc_Gbayara_Assoubre",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q15809545",
+   "name": "Fernande Tchetche",
+   "description": "footballeuse ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-06-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Fernande_Tch%C3%A9tch%C3%A9",
+   "en": "",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q1329764",
+   "name": "Elisabeth Badjo Djékouri",
+   "description": "femme politique ivoirienne",
+   "occupations": "ministre, fonctionnaire, professeur d'université",
+   "born": "1971-12-24",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Elisabeth_Badjo_Dj%C3%A9kouri",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q106983377",
+   "name": "Ange Pacôme Gnagbo",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-02-04",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Ange_Pac%C3%B4me_Gnagbo",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q119306230",
+   "name": "Fulgence Tohouri Digbeu",
+   "description": "écrivain ivoirien",
+   "occupations": "écrivain ou écrivaine",
+   "born": "",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137106191",
+   "name": "Guédé José Abel",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1960-02-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137106201",
+   "name": "Soko Kohi",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1963-05-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Lakota, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/Lakota,_Ivory_Coast",
+  "text": "Lakota is a town in south-central Ivory Coast. It is a sub-prefecture and the seat of Lakota Department in Lôh-Djiboua Region, Gôh-Djiboua District. Lakota is also a commune.\nIn 2021, the population of the sub-prefecture of Lakota was 169,330.\n\n\n== Villages ==\nThe 51 villages of the sub-prefecture of Lakota and their population in 2014 are:\n\n\n== lakota and its political history ==\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Lakota (département)",
+  "url": "https://fr.wikipedia.org/wiki/Lakota_(d%C3%A9partement)",
+  "text": "Le département de Lakota est un département situé au sud-ouest de la Côte d'Ivoire. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Lakota Puberty Ball Lakota ca 1890s.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Lakota_Puberty_Ball_Lakota_ca_1890s.jpg/1280px-Lakota_Puberty_Ball_Lakota_ca_1890s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota_Puberty_Ball_Lakota_ca_1890s.jpg",
+   "width": 6300,
+   "height": 6300,
+   "artist": "Daniel Guggisberg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Lakota Puberty Ball Lakota ca 1890s",
+   "date": "2026-02-05 04:46:06",
+   "categories": [
+    "Lakota culture"
+   ]
+  },
+  {
+   "file": "File:Lakota Puberty Ball Lakota ca 1890s side view.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Lakota_Puberty_Ball_Lakota_ca_1890s_side_view.jpg/1280px-Lakota_Puberty_Ball_Lakota_ca_1890s_side_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota_Puberty_Ball_Lakota_ca_1890s_side_view.jpg",
+   "width": 6300,
+   "height": 6300,
+   "artist": "Daniel Guggisberg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Lakota Puberty Ball Lakota ca 1890s side view",
+   "date": "2026-02-05 04:45:10",
+   "categories": [
+    "Lakota culture"
+   ]
+  },
+  {
+   "file": "File:Eurocopter UH-72A Lakota 13-72275 FDK MD2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Eurocopter_UH-72A_Lakota_13-72275_FDK_MD2.jpg/1280px-Eurocopter_UH-72A_Lakota_13-72275_FDK_MD2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Eurocopter_UH-72A_Lakota_13-72275_FDK_MD2.jpg",
+   "width": 4932,
+   "height": 3184,
+   "artist": "Acroterion",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "U.S. Army UH-72A Lakota 13-72275 taking off at Frederick Municipal Airport, Maryland, USA",
+   "date": "2024-08-21",
+   "categories": [
+    "13-72275 (aircraft)",
+    "Aircraft exhaust plumes",
+    "Aircraft in the United States photographed in August 2024",
+    "August 2024 at Frederick Municipal Airport (Maryland)",
+    "Helicopter take offs",
+    "Helicopters at Frederick Municipal Airport (Maryland)",
+    "Helicopters in flight over Maryland"
+   ]
+  },
+  {
+   "file": "File:Sitting Bull and Family while at Fort Randall attributed to Jasper Newton Templeman.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Sitting_Bull_and_Family_while_at_Fort_Randall_attributed_to_Jasper_Newton_Templeman.jpg/1280px-Sitting_Bull_and_Family_while_at_Fort_Randall_attributed_to_Jasper_Newton_Templeman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sitting_Bull_and_Family_while_at_Fort_Randall_attributed_to_Jasper_Newton_Templeman.jpg",
+   "width": 4761,
+   "height": 6900,
+   "artist": "Jasper Newton Templeman (1848-1890), Miller, Dakota Territory - attributed",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sitting Bull, his mother, sister, daughters and grandson, 1882 Fort Randall, Dakota Territory",
+   "date": "1882",
+   "categories": [
+    "Hunkpapa Lakota",
+    "Sioux",
+    "Sioux Wars",
+    "Sitting Bull"
+   ]
+  },
+  {
+   "file": "File:Lakota Puberty Ball Lakota ca 1880s.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Lakota_Puberty_Ball_Lakota_ca_1880s.jpg/1280px-Lakota_Puberty_Ball_Lakota_ca_1880s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota_Puberty_Ball_Lakota_ca_1880s.jpg",
+   "width": 4200,
+   "height": 6300,
+   "artist": "Daniel Guggisberg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Lakota Puberty Ball Lakota ca 1880s",
+   "date": "2026-02-05 03:54:31",
+   "categories": [
+    "Lakota culture"
+   ]
+  },
+  {
+   "file": "File:Lakota Puberty Ball Lakota ca 1880s - side view.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Lakota_Puberty_Ball_Lakota_ca_1880s_-_side_view.jpg/1280px-Lakota_Puberty_Ball_Lakota_ca_1880s_-_side_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota_Puberty_Ball_Lakota_ca_1880s_-_side_view.jpg",
+   "width": 4200,
+   "height": 6300,
+   "artist": "Daniel Guggisberg",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Lakota Puberty Ball Lakota ca 1880s - side view",
+   "date": "2026-02-05 04:02:57",
+   "categories": [
+    "Lakota culture"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Lakota%2C_North_Dakota.jpg/1280px-Lakota%2C_North_Dakota.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "afiler from Seattle (ex-Minneapolis)",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com.",
+   "date": "Taken on 5 October 2",
+   "categories": [
+    "City signs in North Dakota",
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226879340.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Lakota%2C_North_Dakota_-_226879340.jpg/1280px-Lakota%2C_North_Dakota_-_226879340.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226879340.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:35:44",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226879304.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Lakota%2C_North_Dakota_-_226879304.jpg/1280px-Lakota%2C_North_Dakota_-_226879304.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226879304.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:35:38",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota (2003).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Lakota%2C_North_Dakota_%282003%29.jpg/1280px-Lakota%2C_North_Dakota_%282003%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_(2003).jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:35:49",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226879257.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Lakota%2C_North_Dakota_-_226879257.jpg/1280px-Lakota%2C_North_Dakota_-_226879257.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226879257.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:34:25",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226879213.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Lakota%2C_North_Dakota_-_226879213.jpg/1280px-Lakota%2C_North_Dakota_-_226879213.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226879213.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:31:53",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226879157.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Lakota%2C_North_Dakota_-_226879157.jpg/1280px-Lakota%2C_North_Dakota_-_226879157.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226879157.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:31:28",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226879108.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Lakota%2C_North_Dakota_-_226879108.jpg/1280px-Lakota%2C_North_Dakota_-_226879108.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226879108.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:30:43",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226879085.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Lakota%2C_North_Dakota_-_226879085.jpg/1280px-Lakota%2C_North_Dakota_-_226879085.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226879085.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:30:35",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226879025.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Lakota%2C_North_Dakota_-_226879025.jpg/1280px-Lakota%2C_North_Dakota_-_226879025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226879025.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:30:00",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878985.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Lakota%2C_North_Dakota_-_226878985.jpg/1280px-Lakota%2C_North_Dakota_-_226878985.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878985.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:29:53",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878909.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Lakota%2C_North_Dakota_-_226878909.jpg/1280px-Lakota%2C_North_Dakota_-_226878909.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878909.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:29:23",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878930.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Lakota%2C_North_Dakota_-_226878930.jpg/1280px-Lakota%2C_North_Dakota_-_226878930.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878930.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:29:48",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878856.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Lakota%2C_North_Dakota_-_226878856.jpg/1280px-Lakota%2C_North_Dakota_-_226878856.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878856.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:29:06",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878705.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Lakota%2C_North_Dakota_-_226878705.jpg/1280px-Lakota%2C_North_Dakota_-_226878705.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878705.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:28:57",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878769.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Lakota%2C_North_Dakota_-_226878769.jpg/1280px-Lakota%2C_North_Dakota_-_226878769.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878769.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:29:00",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878663.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Lakota%2C_North_Dakota_-_226878663.jpg/1280px-Lakota%2C_North_Dakota_-_226878663.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878663.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:28:36",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878616.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Lakota%2C_North_Dakota_-_226878616.jpg/1280px-Lakota%2C_North_Dakota_-_226878616.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878616.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:28:10",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878575.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Lakota%2C_North_Dakota_-_226878575.jpg/1280px-Lakota%2C_North_Dakota_-_226878575.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878575.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:27:53",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878541.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Lakota%2C_North_Dakota_-_226878541.jpg/1280px-Lakota%2C_North_Dakota_-_226878541.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878541.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:27:51",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878495.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Lakota%2C_North_Dakota_-_226878495.jpg/1280px-Lakota%2C_North_Dakota_-_226878495.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878495.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:27:23",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878450.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Lakota%2C_North_Dakota_-_226878450.jpg/1280px-Lakota%2C_North_Dakota_-_226878450.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878450.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:27:01",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878436.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Lakota%2C_North_Dakota_-_226878436.jpg/1280px-Lakota%2C_North_Dakota_-_226878436.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878436.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:26:39",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878423.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Lakota%2C_North_Dakota_-_226878423.jpg/1280px-Lakota%2C_North_Dakota_-_226878423.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878423.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:26:18",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878381.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Lakota%2C_North_Dakota_-_226878381.jpg/1280px-Lakota%2C_North_Dakota_-_226878381.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878381.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:25:56",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878339.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Lakota%2C_North_Dakota_-_226878339.jpg/1280px-Lakota%2C_North_Dakota_-_226878339.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878339.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:25:31",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878276.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Lakota%2C_North_Dakota_-_226878276.jpg/1280px-Lakota%2C_North_Dakota_-_226878276.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878276.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:25:05",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878239.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Lakota%2C_North_Dakota_-_226878239.jpg/1280px-Lakota%2C_North_Dakota_-_226878239.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878239.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:25:02",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878189.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Lakota%2C_North_Dakota_-_226878189.jpg/1280px-Lakota%2C_North_Dakota_-_226878189.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878189.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:24:59",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  },
+  {
+   "file": "File:Lakota, North Dakota - 226878145.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Lakota%2C_North_Dakota_-_226878145.jpg/1280px-Lakota%2C_North_Dakota_-_226878145.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakota,_North_Dakota_-_226878145.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "In memoriam afiler",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "description": "Lakota, North Dakota. From everydot.com/.",
+   "date": "2003-10-05 18:21:55",
+   "categories": [
+    "Lakota, North Dakota"
+   ]
+  }
+ ]
+}

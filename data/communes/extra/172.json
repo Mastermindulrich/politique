@@ -1,0 +1,42 @@
+{
+ "id": 172,
+ "name": "Afféry",
+ "department": "Akoupé",
+ "region": "La Mé",
+ "wikidata": "Q2826105",
+ "facts": {
+  "elevation_m": 106.0
+ },
+ "people": [
+  {
+   "qid": "Q107444130",
+   "name": "Célestin-Virgile Adiko Assoi",
+   "description": "diplomate, historien, dramaturge, et homme politique ivoirien",
+   "occupations": "écrivain ou écrivaine, personnalité politique",
+   "born": "1935-04-24",
+   "died": "1997-07-08",
+   "fr": "https://fr.wikipedia.org/wiki/C%C3%A9lestin-Virgile_Adiko",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q94119806",
+   "name": "Serge Money",
+   "description": "rappeur puis avocat français",
+   "occupations": "avocat ou avocate, rappeur ou rappeuse",
+   "born": "1975-05-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Serge_Money",
+   "en": "",
+   "sitelinks": 1
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Afféry",
+  "url": "https://en.wikipedia.org/wiki/Aff%C3%A9ry",
+  "text": "Afféry  (also spelled Aféri) is a town in south-eastern Ivory Coast. It is a sub-prefecture of Akoupé Department in La Mé Region, Lagunes District. Afféry is also a commune.\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": []
+}

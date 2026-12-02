@@ -1,0 +1,711 @@
+{
+ "id": 3,
+ "name": "Attécoubé",
+ "department": "Abidjan",
+ "region": "District autonome d'Abidjan",
+ "wikidata": "Q2869932",
+ "facts": {
+  "commonsCategory": "Attécoubé"
+ },
+ "people": [
+  {
+   "qid": "Q1395811",
+   "name": "Mamadou Tall",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1982-12-04",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mamadou_Tall",
+   "en": "https://en.wikipedia.org/wiki/Mamadou_Tall",
+   "sitelinks": 11
+  },
+  {
+   "qid": "Q456469",
+   "name": "Hassan Lingani",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1987-12-30",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Hassan_Lingani",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q120362468",
+   "name": "Eric Bile",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2004-12-24",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Yves_Erick_Bile",
+   "en": "https://en.wikipedia.org/wiki/Yves_Erick_Bile",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q122750964",
+   "name": "Régis N'Do",
+   "description": "joueur de football burkinabè",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2001-05-22",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/R%C3%A9gis_N%27do",
+   "en": "https://en.wikipedia.org/wiki/R%C3%A9gis_N%27do",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q4292023",
+   "name": "Marcel Metoua",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-11-15",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Marcel_Metoua",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q133869020",
+   "name": "Djé D'Avilla",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2003-05-05",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Dj%C3%A9_D%27Avilla",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q7047271",
+   "name": "Noel Yobou",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1982-01-05",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Noel_Yobou",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q106452407",
+   "name": "Nadrey Dago",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1997-05-07",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Nadrey_Dago",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q137006031",
+   "name": "Guéi Guillaume",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1970-02-03",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Attécoubé",
+  "url": "https://en.wikipedia.org/wiki/Att%C3%A9coub%C3%A9",
+  "text": "Attécoubé (Ebrié: Abidjan Te) is a suburb of and one of the 10 urban communes of Abidjan, Ivory Coast. It is situated to the northwest of Abidjan's central Plateau commune, overlooking the Baie du Banco. Attécoubé has a total area of 46.17 square kilometres (17.83 sq mi), 30 square kilometres (12 sq mi) of which is covered by forest and 5 square kilometres (1.9 sq mi) by Ébrié Lagoon. The commune forms part of Banco National Park. \nThe population was 164,751 in 1988, 214,638 in 1998, and 260,911 in 2014. At the beginning of the colonial era, Attécoubé was exploited by the French for its timber. Its mayor, elected in municipal elections in March 2001, is Danho Paulin.\n\n\n== Districts ==\nAttécoubé is separated into almost three dozen districts. These include:\n\n\n=== Right bank ===\n\n\n=== Left bank ===\n\n\n== Notable people ==\nDjé D'Avilla (born 2003), footballer\nJocelin Ta Bi (born 2005), footballer\nChaka Traorè (born 2004), footballer\nNoel Yobou (born 1982), footballer\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Des dames en uniforme pagne 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Des_dames_en_uniforme_pagne_02.jpg/1280px-Des_dames_en_uniforme_pagne_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_dames_en_uniforme_pagne_02.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Women in uniform during a baptismal dance ceremony in Attécoubé, a commune of Abidjan, Côte d'Ivoire in 2017",
+   "date": "2017-10-08 17:12:04",
+   "categories": [
+    "2017 baptisms",
+    "Attécoubé",
+    "Women dancing in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des dames en uniforme pagne 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Des_dames_en_uniforme_pagne_01.jpg/1280px-Des_dames_en_uniforme_pagne_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_dames_en_uniforme_pagne_01.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Women in uniform during a baptismal dance ceremony in Attécoubé, a commune of Abidjan, Côte d'Ivoire in 2017",
+   "date": "2017-10-08 17:12:04",
+   "categories": [
+    "2017 baptisms",
+    "Attécoubé",
+    "Women dancing in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des dames en uniforme pagne 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Des_dames_en_uniforme_pagne_03.jpg/1280px-Des_dames_en_uniforme_pagne_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_dames_en_uniforme_pagne_03.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Women in uniform during a baptismal dance ceremony in Attécoubé, a commune of Abidjan, Côte d'Ivoire in 2017",
+   "date": "2017-10-08 17:12:04",
+   "categories": [
+    "2017 baptisms",
+    "Attécoubé",
+    "Women dancing in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des dames en uniforme pagne 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Des_dames_en_uniforme_pagne_04.jpg/1280px-Des_dames_en_uniforme_pagne_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_dames_en_uniforme_pagne_04.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Women in uniform during a baptismal dance ceremony in Attécoubé, a commune of Abidjan, Côte d'Ivoire in 2017",
+   "date": "2017-10-08 17:12:04",
+   "categories": [
+    "2017 baptisms",
+    "Attécoubé",
+    "Women dancing in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des dames en uniforme pagne 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Des_dames_en_uniforme_pagne_07.jpg/1280px-Des_dames_en_uniforme_pagne_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_dames_en_uniforme_pagne_07.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Women in uniform during a baptismal dance ceremony in Attécoubé, a commune of Abidjan, Côte d'Ivoire in 2017",
+   "date": "2017-10-08 17:12:04",
+   "categories": [
+    "2017 baptisms",
+    "Attécoubé",
+    "Women dancing in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des dames en uniforme pagne 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Des_dames_en_uniforme_pagne_09.jpg/1280px-Des_dames_en_uniforme_pagne_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_dames_en_uniforme_pagne_09.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Women in uniform during a baptismal dance ceremony in Attécoubé, a commune of Abidjan, Côte d'Ivoire in 2017",
+   "date": "2017-10-08 17:12:04",
+   "categories": [
+    "2017 baptisms",
+    "Attécoubé",
+    "Women dancing in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des dames en uniforme pagne 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Des_dames_en_uniforme_pagne_08.jpg/1280px-Des_dames_en_uniforme_pagne_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_dames_en_uniforme_pagne_08.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Women in uniform during a baptismal dance ceremony in Attécoubé, a commune of Abidjan, Côte d'Ivoire in 2017",
+   "date": "2017-10-08 17:12:04",
+   "categories": [
+    "2017 baptisms",
+    "Attécoubé",
+    "Women dancing in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des dames en uniforme pagne 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Des_dames_en_uniforme_pagne_11.jpg/1280px-Des_dames_en_uniforme_pagne_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_dames_en_uniforme_pagne_11.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Women in uniform during a baptismal dance ceremony in Attécoubé, a commune of Abidjan, Côte d'Ivoire in 2017",
+   "date": "2017-10-08 17:12:04",
+   "categories": [
+    "2017 baptisms",
+    "Attécoubé",
+    "Women dancing in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des dames en uniforme pagne 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Des_dames_en_uniforme_pagne_12.jpg/1280px-Des_dames_en_uniforme_pagne_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_dames_en_uniforme_pagne_12.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Women in uniform during a baptismal dance ceremony in Attécoubé, a commune of Abidjan, Côte d'Ivoire in 2017",
+   "date": "2017-10-08 17:12:04",
+   "categories": [
+    "2017 baptisms",
+    "Attécoubé",
+    "Women dancing in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des dames en uniforme pagne 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Des_dames_en_uniforme_pagne_13.jpg/1280px-Des_dames_en_uniforme_pagne_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_dames_en_uniforme_pagne_13.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Women in uniform during a baptismal dance ceremony in Attécoubé, a commune of Abidjan, Côte d'Ivoire in 2017",
+   "date": "2017-10-08 17:12:04",
+   "categories": [
+    "2017 baptisms",
+    "Attécoubé",
+    "Women dancing in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Gare lagunaire SOTRA du Plateau (Abidjan).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Gare_lagunaire_SOTRA_du_Plateau_%28Abidjan%29.JPG/1280px-Gare_lagunaire_SOTRA_du_Plateau_%28Abidjan%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gare_lagunaire_SOTRA_du_Plateau_(Abidjan).JPG",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Emmanuel Dabo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La gare lagunaire du Plateau (Abidjan) est une propriété de la Société des Transports Abidjanais (SOTRA). Par elle, les populations peuvent se rendre par Bateau bus dans les communes de Treichville, Cocody et Attécoubé.",
+   "date": "2015-12-07 09:28:55",
+   "categories": [
+    "Port of Abidjan"
+   ]
+  },
+  {
+   "file": "File:Gare lagunaire du Plateau (Abidjan).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Gare_lagunaire_du_Plateau_%28Abidjan%29.JPG/1280px-Gare_lagunaire_du_Plateau_%28Abidjan%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gare_lagunaire_du_Plateau_(Abidjan).JPG",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Emmanuel Dabo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La gare lagunaire du Plateau (Abidjan) est une propriété de la Société des Transports Abidjanais (SOTRA). Par elle, les populations peuvent se rendre par Bateau bus dans les communes de Treichville, Cocody et Attécoubé.",
+   "date": "2015-12-07 09:28:40",
+   "categories": [
+    "Lieux",
+    "Port of Abidjan"
+   ]
+  },
+  {
+   "file": "File:Bateau-bus.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Bateau-bus.jpg/1280px-Bateau-bus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bateau-bus.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Aristidek5maya",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce bateau-bus relie par traversée lagunaire trois(3) communes d'Abidjan(Attecoube-Plateau-Treichville).",
+   "date": "2020-03-06 10:33:07",
+   "categories": [
+    "Transport in Abidjan",
+    "Ébrié Lagoon"
+   ]
+  },
+  {
+   "file": "File:Pinasse métallique.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Pinasse_m%C3%A9tallique.jpg/1280px-Pinasse_m%C3%A9tallique.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pinasse_m%C3%A9tallique.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Aristidek5maya",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cette pinasse relie par traversée lagunaire trois(3) communes d'Abidjan(Attecoube-Plateau-Treichville).",
+   "date": "2020-03-06 12:30:35",
+   "categories": [
+    "Boats in Ivory Coast",
+    "Transport in Abidjan",
+    "Ébrié Lagoon"
+   ]
+  },
+  {
+   "file": "File:Pinasse en bois.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Pinasse_en_bois.jpg/1280px-Pinasse_en_bois.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pinasse_en_bois.jpg",
+   "width": 4608,
+   "height": 3072,
+   "artist": "Aristidek5maya",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Cette pinasse relie par traversée lagunaire trois(3) communes d'Abidjan(Attecoube-Plateau-Treichville).",
+   "date": "2020-03-06 10:37:23",
+   "categories": [
+    "Boats in Ivory Coast",
+    "Transport in Abidjan",
+    "Ébrié Lagoon"
+   ]
+  },
+  {
+   "file": "File:Rue Général Bamba Vako (Attécoubé).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Rue_G%C3%A9n%C3%A9ral_Bamba_Vako_%28Att%C3%A9coub%C3%A9%29.jpg/1280px-Rue_G%C3%A9n%C3%A9ral_Bamba_Vako_%28Att%C3%A9coub%C3%A9%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rue_G%C3%A9n%C3%A9ral_Bamba_Vako_(Att%C3%A9coub%C3%A9).jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Rue Général Bamba Vako dans la commune d'Attécoubé à Abidjan (Côte d'Ivoire)",
+   "date": "2026-07-17 17:26:52",
+   "categories": [
+    "WikiNewComers 2026",
+    "Wikimedia Côte d’Ivoire in 2026"
+   ]
+  },
+  {
+   "file": "File:Sanctuaire Marial national de Côte d'Ivoire 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Sanctuaire_Marial_national_de_C%C3%B4te_d%27Ivoire_06.jpg/1280px-Sanctuaire_Marial_national_de_C%C3%B4te_d%27Ivoire_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sanctuaire_Marial_national_de_C%C3%B4te_d%27Ivoire_06.jpg",
+   "width": 4000,
+   "height": 1818,
+   "artist": "Aristidek5maya",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Image du Sanctuaire Marial national de Côte d'Ivoire dans la commune d'Attécoubé à Abidjan",
+   "date": "2023-10-12 11:58:29",
+   "categories": [
+    "2023 in Abidjan",
+    "Armorial district d'Abidjan",
+    "Sanctuaire marial d'Abidjan"
+   ]
+  },
+  {
+   "file": "File:Des dames en uniforme pagne 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Des_dames_en_uniforme_pagne_06.jpg/1280px-Des_dames_en_uniforme_pagne_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_dames_en_uniforme_pagne_06.jpg",
+   "width": 3456,
+   "height": 5184,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Women in uniform during a baptismal dance ceremony in Attécoubé, a commune of Abidjan, Côte d'Ivoire in 2017",
+   "date": "2017-10-08 17:12:04",
+   "categories": [
+    "2017 baptisms",
+    "Attécoubé",
+    "Women dancing in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des dames en uniforme pagne 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Des_dames_en_uniforme_pagne_05.jpg/1280px-Des_dames_en_uniforme_pagne_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_dames_en_uniforme_pagne_05.jpg",
+   "width": 3456,
+   "height": 5184,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Women in uniform during a baptismal dance ceremony in Attécoubé, a commune of Abidjan, Côte d'Ivoire in 2017",
+   "date": "2017-10-08 17:12:04",
+   "categories": [
+    "2017 baptisms",
+    "Attécoubé",
+    "Women dancing in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des dames en uniforme pagne 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Des_dames_en_uniforme_pagne_10.jpg/1280px-Des_dames_en_uniforme_pagne_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_dames_en_uniforme_pagne_10.jpg",
+   "width": 3456,
+   "height": 5184,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Women in uniform during a baptismal dance ceremony in Attécoubé, a commune of Abidjan, Côte d'Ivoire in 2017",
+   "date": "2017-10-08 17:12:04",
+   "categories": [
+    "2017 baptisms",
+    "Attécoubé",
+    "Women dancing in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Ethilos.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Ethilos.jpg/1280px-Ethilos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ethilos.jpg",
+   "width": 3120,
+   "height": 4160,
+   "artist": "Mohamed 1990",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A district of attecoube's municipality.",
+   "date": "2017-10-25 12:46:40",
+   "categories": [
+    "Attécoubé",
+    "Markets in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Attecoube.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Attecoube.jpg/1280px-Attecoube.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Attecoube.jpg",
+   "width": 3120,
+   "height": 4160,
+   "artist": "Mohamed 1990",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A district of attecoube's municipality.(côte d'Ivoire)",
+   "date": "2017-10-25 12:46:00",
+   "categories": [
+    "Attécoubé",
+    "Roads in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Dames en tenue de danse traditionnelle 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Dames_en_tenue_de_danse_traditionnelle_03.jpg/1280px-Dames_en_tenue_de_danse_traditionnelle_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dames_en_tenue_de_danse_traditionnelle_03.jpg",
+   "width": 2400,
+   "height": 1600,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ladies in traditional dance attire during a wedding ceremony in Attécoubé commune of Abidjan Côte d'Ivoire in 2026",
+   "date": "2026-01-24 22:12:39",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Dames en tenue de danse traditionnelle 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Dames_en_tenue_de_danse_traditionnelle_02.jpg/1280px-Dames_en_tenue_de_danse_traditionnelle_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dames_en_tenue_de_danse_traditionnelle_02.jpg",
+   "width": 2400,
+   "height": 1600,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ladies in traditional dance attire during a wedding ceremony in Attécoubé commune of Abidjan Côte d'Ivoire in 2026",
+   "date": "2026-01-24 22:12:39",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Dames en tenue de danse traditionnelle 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Dames_en_tenue_de_danse_traditionnelle_01.jpg/1280px-Dames_en_tenue_de_danse_traditionnelle_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dames_en_tenue_de_danse_traditionnelle_01.jpg",
+   "width": 2400,
+   "height": 1600,
+   "artist": "Valtechproductionci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ladies in traditional dance attire during a wedding ceremony in Attécoubé commune of Abidjan Côte d'Ivoire in 2026",
+   "date": "2026-01-24 22:12:39",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Chapelle du village Ebrié Commune d'Attécoubé(Abidjan-Côte d'ivoire).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Chapelle_du_village_Ebri%C3%A9_Commune_d%27Att%C3%A9coub%C3%A9%28Abidjan-C%C3%B4te_d%27ivoire%29.JPG/1280px-Chapelle_du_village_Ebri%C3%A9_Commune_d%27Att%C3%A9coub%C3%A9%28Abidjan-C%C3%B4te_d%27ivoire%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chapelle_du_village_Ebri%C3%A9_Commune_d%27Att%C3%A9coub%C3%A9(Abidjan-C%C3%B4te_d%27ivoire).JPG",
+   "width": 2304,
+   "height": 1728,
+   "artist": "Sebastien yapo",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Chapelle du village Ebrié Commune d'Attécoubé(Abidjan-Côte d'ivoire)",
+   "date": "2012-06-16 10:54:33",
+   "categories": [
+    "Attécoubé",
+    "Churches in the Roman Catholic Archdiocese of Abidjan"
+   ]
+  },
+  {
+   "file": "File:Foyer des jeunes de la commune d'Attécoubé.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Foyer_des_jeunes_de_la_commune_d%27Att%C3%A9coub%C3%A9.JPG/1280px-Foyer_des_jeunes_de_la_commune_d%27Att%C3%A9coub%C3%A9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Foyer_des_jeunes_de_la_commune_d%27Att%C3%A9coub%C3%A9.JPG",
+   "width": 2304,
+   "height": 1728,
+   "artist": "Sebastien yapo",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Foyer des jeunes de la commune d'Attécoubé. Ce lieu comporte aussi La Plateforme de Services.",
+   "date": "2014-03-01",
+   "categories": [
+    "Attécoubé",
+    "Buildings in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Groupe de femmes en uniforme 03.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Groupe_de_femmes_en_uniforme_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_03.jpg",
+   "width": 1200,
+   "height": 800,
+   "artist": "Valtecheproduction",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
+   "date": "2025-12-27 14:28:14",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Groupe de femmes en uniforme 02.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/39/Groupe_de_femmes_en_uniforme_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_02.jpg",
+   "width": 1200,
+   "height": 800,
+   "artist": "Valtecheproduction",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
+   "date": "2025-12-27 14:28:14",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Groupe de femmes en uniforme 04.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Groupe_de_femmes_en_uniforme_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_04.jpg",
+   "width": 1200,
+   "height": 800,
+   "artist": "Valtecheproduction",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
+   "date": "2025-12-27 14:28:14",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Groupe de femmes en uniforme 05.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/07/Groupe_de_femmes_en_uniforme_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_05.jpg",
+   "width": 1200,
+   "height": 1800,
+   "artist": "Valtecheproduction",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
+   "date": "2025-12-27 14:28:14",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Groupe de femmes en uniforme 08.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/66/Groupe_de_femmes_en_uniforme_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_08.jpg",
+   "width": 1200,
+   "height": 1800,
+   "artist": "Valtecheproduction",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
+   "date": "2025-12-27 14:28:14",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Groupe de femmes en uniforme 10.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Groupe_de_femmes_en_uniforme_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_10.jpg",
+   "width": 1200,
+   "height": 1800,
+   "artist": "Valtecheproduction",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
+   "date": "2025-12-27 14:28:14",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Groupe de femmes en uniforme 01.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Groupe_de_femmes_en_uniforme_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_01.jpg",
+   "width": 1200,
+   "height": 1800,
+   "artist": "Valtecheproduction",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
+   "date": "2025-12-27 14:28:14",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Groupe de femmes en uniforme 06.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Groupe_de_femmes_en_uniforme_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_06.jpg",
+   "width": 1200,
+   "height": 1800,
+   "artist": "Valtecheproduction",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
+   "date": "2025-12-27 14:28:14",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Groupe de femmes en uniforme 07.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Groupe_de_femmes_en_uniforme_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_07.jpg",
+   "width": 1200,
+   "height": 1800,
+   "artist": "Valtecheproduction",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
+   "date": "2025-12-27 14:28:14",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  }
+ ]
+}

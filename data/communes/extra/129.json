@@ -1,0 +1,70 @@
+{
+ "id": 129,
+ "name": "Rubino",
+ "department": "Agboville",
+ "region": "Agnéby-Tiassa",
+ "wikidata": "Q2171641",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q3588427",
+   "name": "Émile Constant Bombet",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1941-03-04",
+   "died": "2026-07-22",
+   "fr": "https://fr.wikipedia.org/wiki/%C3%89mile_Constant_Bombet",
+   "en": "https://en.wikipedia.org/wiki/%C3%89mile_Constant_Bombet",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q63969478",
+   "name": "Salvatore Magnoni",
+   "description": "politicien italien",
+   "occupations": "personnalité politique",
+   "born": "1824-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137106953",
+   "name": "Ettien Koffi Marie-Claude",
+   "description": "femme politique ivoirienne",
+   "occupations": "",
+   "born": "1979-12-23",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q130564854",
+   "name": "Gouabo",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Gouabo",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564889",
+   "name": "Amangbeu",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Amangbeu",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Rubino, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/Rubino,_Ivory_Coast",
+  "text": "Rubino is a town in southeastern Ivory Coast. It is a sub-prefecture and commune of Agboville Department in Agnéby-Tiassa Region, Lagunes District.\nIn 2021, the population of the sub-prefecture of Rubino was 32,775.\n\n\n== Villages ==\nThe 12 villages of the sub-prefecture of Rubino and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": []
+}

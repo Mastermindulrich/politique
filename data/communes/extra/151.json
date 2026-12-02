@@ -1,0 +1,68 @@
+{
+ "id": 151,
+ "name": "Guibéroua",
+ "department": "Gagnoa",
+ "region": "Gôh",
+ "wikidata": "Q3119338",
+ "facts": {
+  "elevation_m": 230.0
+ },
+ "people": [
+  {
+   "qid": "Q15819863",
+   "name": "Ida Guehai",
+   "description": "footballeuse ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-07-15",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ida_Guehai",
+   "en": "https://en.wikipedia.org/wiki/Ida_Guehai",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q38086738",
+   "name": "Marie Gnahoré",
+   "description": "sprinteuse ivoirienne",
+   "occupations": "sprinteur",
+   "born": "1976-11-09",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Marie_Gnahor%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Marie_Gnahor%C3%A9",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q79382334",
+   "name": "Baroan Tagro",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1977-10-05",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Baroan_Tagro",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q136907742",
+   "name": "Loulou Yoro",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1980-10-17",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Guibéroua",
+  "url": "https://en.wikipedia.org/wiki/Guib%C3%A9roua",
+  "text": "Guibéroua is a town in south-central Ivory Coast. It is a sub-prefecture and commune of Gagnoa Department in Gôh Region, Gôh-Djiboua District.\n\n\n== Villages ==\nThe 23 villages of the sub-prefecture of Gagnoa and their population in 2014 are:\n\n\n== Climate ==\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de Gagnoa",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Gagnoa",
+  "text": "Le département de Gagnoa est un département de Côte d'Ivoire.\n\n\n== Chefs-lieux ==\nGagnoa\nGuibéroua\nOuaragahio\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

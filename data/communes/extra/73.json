@@ -1,0 +1,63 @@
+{
+ "id": 73,
+ "name": "Facobly",
+ "department": "Facobly",
+ "region": "Guémon",
+ "wikidata": "Q3064146",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q525816",
+   "name": "Serey Die",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1984-11-07",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Serey_Di%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Serey_Di%C3%A9",
+   "sitelinks": 28
+  },
+  {
+   "qid": "Q135649035",
+   "name": "Bernard Montouo",
+   "description": "philosophe, écrivain et enseignant",
+   "occupations": "écrivain ou écrivaine, enseignant ou enseignante, philosophe",
+   "born": "1958-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3576152",
+   "name": "Zouatta",
+   "description": "commune de Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Zouatta",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q140762432",
+   "name": "Guessabo-guere",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Facobly",
+  "url": "https://en.wikipedia.org/wiki/Facobly",
+  "text": "Facobly (also spelled Facobli) is a town in western Ivory Coast. It is a sub-prefecture of and seat of Facobly Department in Guémon Region, Montagnes District. Facobly is also a commune.\nIn 2014, the population of the sub-prefecture of Facobly was 22,407. \n\n\n== Villages ==\nThe seventeen villages of the sub-prefecture of Facobly and their population in 2014 are:\n\n\n== Notable people ==\nSerey Dié (born 7 November 1984), Ivorian international footballer\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Facobly (département)",
+  "url": "https://fr.wikipedia.org/wiki/Facobly_(d%C3%A9partement)",
+  "text": "Le département de Facobly est l'un des départements situé dans le district des Montagnes en Côte d'Ivoire. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

@@ -1,0 +1,1008 @@
+{
+ "id": 60,
+ "name": "Dabou",
+ "department": "Dabou",
+ "region": "Grands-Ponts",
+ "wikidata": "Q1588249",
+ "facts": {
+  "elevation_m": 21.0,
+  "commonsCategory": "Dabou"
+ },
+ "people": [
+  {
+   "qid": "Q3434569",
+   "name": "Robert Beugré Mambé",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1952-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Robert_Beugr%C3%A9_Mamb%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Robert_Beugr%C3%A9_Mamb%C3%A9",
+   "sitelinks": 21
+  },
+  {
+   "qid": "Q459070",
+   "name": "Sekou Cissé",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1985-05-23",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Sekou_Ciss%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Sekou_Ciss%C3%A9",
+   "sitelinks": 21
+  },
+  {
+   "qid": "Q27980710",
+   "name": "Daouda Karamoko Bamba",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1995-03-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Daouda_Bamba",
+   "en": "https://en.wikipedia.org/wiki/Daouda_Bamba",
+   "sitelinks": 13
+  },
+  {
+   "qid": "Q1677828",
+   "name": "Jacqueline Oble",
+   "description": "universitaire et femme politique ivoirienne",
+   "occupations": "personnalité politique, ministre, juriste, professeur d'université, consultant ou consultante",
+   "born": "1950-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jacqueline_Oble",
+   "en": "https://en.wikipedia.org/wiki/Jacqueline_Oble",
+   "sitelinks": 11
+  },
+  {
+   "qid": "Q3384954",
+   "name": "Pierre Fakhoury",
+   "description": "architecte libano-ivoirien",
+   "occupations": "architecte, sculpteur ou sculptrice",
+   "born": "1943-08-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Pierre_Fakhoury",
+   "en": "https://en.wikipedia.org/wiki/Pierre_Fakhoury",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q28872561",
+   "name": "Pierre Desiré Zebli",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1997-06-12",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Pierre_Desir%C3%A9_Zebli",
+   "en": "https://en.wikipedia.org/wiki/Pierre_Zebli",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q37189274",
+   "name": "Yann Michael Yao",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1997-06-20",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Yann_Michael_Yao",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q3666237",
+   "name": "Chantal Compaoré",
+   "description": "femme politique ivoirienne",
+   "occupations": "personnalité politique",
+   "born": "1961-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Chantal_Compaor%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Chantal_Compaor%C3%A9",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q131635269",
+   "name": "Jaurès Assoumou",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-10-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jaur%C3%A8s_Assoumou",
+   "en": "https://en.wikipedia.org/wiki/Jaur%C3%A8s_Assoumou",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q46201952",
+   "name": "Christine Kafando",
+   "description": "militante burkinabé contre le Sida",
+   "occupations": "éducateur ou éducatrice, militant ou militante",
+   "born": "1972-12-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Christine_Kafando",
+   "en": "https://en.wikipedia.org/wiki/Christine_Kafando",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q1995148",
+   "name": "Boti Goa",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-03-03",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Boti_Goa",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q20630832",
+   "name": "Christian Koffi",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-12-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Christian_Koffi",
+   "en": "https://en.wikipedia.org/wiki/Christian_Koffi",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q42730351",
+   "name": "Fatimata Diasso",
+   "description": "athlète handisport ivoirienne",
+   "occupations": "sportif ou sportive",
+   "born": "1990-06-18",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Fatimata_Diasso",
+   "en": "https://en.wikipedia.org/wiki/Fatimata_Diasso",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q27758003",
+   "name": "Regina Yaou",
+   "description": "romancière ivoirienne",
+   "occupations": "romancier ou romancière",
+   "born": "1955-07-10",
+   "died": "2017-11-04",
+   "fr": "https://fr.wikipedia.org/wiki/Regina_Yaou",
+   "en": "https://en.wikipedia.org/wiki/Regina_Yaou",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q8059110",
+   "name": "Youssouf Kamara",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1981-08-10",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Youssouf_Kamara",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q8059110",
+   "name": "Youssouf Kamara",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1981-01-18",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Youssouf_Kamara",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q16232647",
+   "name": "Boman Irie Aimé",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-08-16",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Boman_Aim%C3%A9",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q106697843",
+   "name": "Gaoussou Samaké",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1997-11-04",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Gaoussou_Samak%C3%A9",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q2839979",
+   "name": "Alphonse Tiérou",
+   "description": "chorégraphe ivoirien",
+   "occupations": "écrivain ou écrivaine, chercheur ou chercheuse, chorégraphe, danseur ou danseuse",
+   "born": "1946-04-17",
+   "died": "2021-08-11",
+   "fr": "https://fr.wikipedia.org/wiki/Alphonse_Ti%C3%A9rou",
+   "en": "https://en.wikipedia.org/wiki/Alphonse_Tierou",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q28470112",
+   "name": "Pierre-Michel Pango",
+   "description": "prêtre catholique et compositeur ivoirien",
+   "occupations": "compositeur ou compositrice, prêtre catholique",
+   "born": "1928-02-17",
+   "died": "1993-10-20",
+   "fr": "https://fr.wikipedia.org/wiki/Pierre-Michel_Pango",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q115125643",
+   "name": "Emmanuel Esmel Essis",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1957-10-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Emmanuel_Esmel_Essis",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3127745",
+   "name": "Harris Memel-Fotê",
+   "description": "anthropologue ivoirien",
+   "occupations": "historien ou historienne, sociologue, anthropologue",
+   "born": "1930-01-01",
+   "died": "2008-05-11",
+   "fr": "https://fr.wikipedia.org/wiki/Harris_Memel-Fot%C3%AA",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q2861348",
+   "name": "Aristide Bahin",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1987-11-21",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Aristide_Bahin",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q100545314",
+   "name": "Pacôme Agboke",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-04-19",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Pac%C3%B4me_Agboke",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q115924252",
+   "name": "Gilles N'Guessan",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1992-03-05",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Gilles_N%27Guessan",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q28497642",
+   "name": "Alassane Doumbia",
+   "description": "président chez Groupe SIFCA",
+   "occupations": "personnalité du monde des affaires",
+   "born": "1976-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Alassane_Doumbia",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131155238",
+   "name": "Arouna Nikiema",
+   "description": "homme d'affaires burkinabé",
+   "occupations": "personnalité du monde des affaires",
+   "born": "1968-11-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Arouna_Nikiema",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3022848",
+   "name": "Denis Ossey Gnassou",
+   "description": "homme politique centrafricain",
+   "occupations": "personnalité politique",
+   "born": "1944-08-10",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Denis_Ossey_Gnassou",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q66736258",
+   "name": "Minata Fofana",
+   "description": "joueuse ivoirienne de basket-ball",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1986-03-22",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Minata_Fofana",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q133712060",
+   "name": "Q133712060",
+   "description": "professeur d'université ivorien",
+   "occupations": "poète ou poétesse, professeur d'université, chercheur ou chercheuse",
+   "born": "1972-05-05",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137106360",
+   "name": "Тoh-BI Vincent",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1969-11-17",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q2829135",
+   "name": "Akradio",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Akradio",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q107170119",
+   "name": "fort de Dabou",
+   "description": "fort en Côte d'Ivoire",
+   "type": "fort",
+   "image": "Fort Faidherbe - Dabou - Côte d'Ivoire.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Fort_de_Dabou",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q136407221",
+   "name": "Pouponnière de Dabou",
+   "description": "établissement qui héberge des enfants en bas âge, généralement de la naissance à 3 ans",
+   "type": "établissement public",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q136466305",
+   "name": "École normale d'instituteurs de Dabou",
+   "description": "",
+   "type": "école normale",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137558680",
+   "name": "École Normale de Dabou",
+   "description": "Ivorian normal school",
+   "type": "école normale",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Dabou",
+  "url": "https://en.wikipedia.org/wiki/Dabou",
+  "text": "Dabou is a port town in southern Ivory Coast. It is the seat of both the Lagunes District and the Grands-Ponts Region. It is also the seat of and a sub-prefecture of the Dabou Department. Dabou is also a commune.\nThe town is served by Dabou Airport. Writer Regina Yaou was born in the town.\nIn 2021, the population of the sub-prefecture of Dabou was 138,083.\n\n\n== Villages ==\nThe sixteen villages of the sub-prefecture of Dabou and their populations in 2014 are:\n\n\n== Notable people ==\nAristide Bahin (born 1987), footballer\nChristian Koffi (born 1990), footballer\nRegina Yaou (1955–2017), writer\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Dabou (département)",
+  "url": "https://fr.wikipedia.org/wiki/Dabou_(d%C3%A9partement)",
+  "text": "Le département de Dabou est un département de Côte d'Ivoire. \n\n\n== Histoire ==\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Prestation de danse du groupe Brem'Art 27.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Prestation_de_danse_du_groupe_Brem%27Art_27.jpg/1280px-Prestation_de_danse_du_groupe_Brem%27Art_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Prestation_de_danse_du_groupe_Brem%27Art_27.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Oceanne Brou",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "L'équipe Wiki Kouman en immersion à Dabou dans le village de Bouboury à la découverte du patrimoine culturel des Adioukrou à travers la réception et la prestation du groupe musical Brem'Art",
+   "date": "2024-03-02",
+   "categories": [
+    "Culture of Dabou",
+    "Lancement de l'immersion 2024 en images",
+    "People of Dabou"
+   ]
+  },
+  {
+   "file": "File:Ecole Notre Dame de la Paix de Dabou.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ecole_Notre_Dame_de_la_Paix_de_Dabou.jpg/1280px-Ecole_Notre_Dame_de_la_Paix_de_Dabou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ecole_Notre_Dame_de_la_Paix_de_Dabou.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Blackaguila",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Entrée principale de l'école Notre Dame de la Paix de Dabou",
+   "date": "2024-02-25",
+   "categories": [
+    "Buildings in Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Paroisse Immaculée Conception de Dabou 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Paroisse_Immacul%C3%A9e_Conception_de_Dabou_02.jpg/1280px-Paroisse_Immacul%C3%A9e_Conception_de_Dabou_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Immacul%C3%A9e_Conception_de_Dabou_02.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Blackaguila",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La paroisse Immaculée Conception de Dabou vue de profil",
+   "date": "2024-02-25",
+   "categories": [
+    "Buildings in Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Ecole Notre Dame de la Paix de Dabou 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Ecole_Notre_Dame_de_la_Paix_de_Dabou_02.jpg/1280px-Ecole_Notre_Dame_de_la_Paix_de_Dabou_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ecole_Notre_Dame_de_la_Paix_de_Dabou_02.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Blackaguila",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Entrée principale de l'école Notre Dame de la Paix de Dabou",
+   "date": "2024-02-25",
+   "categories": [
+    "Dabou",
+    "Lancement de l'immersion 2024 en images",
+    "Schools in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Paroisse Immaculée Conception de Dabou 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Paroisse_Immacul%C3%A9e_Conception_de_Dabou_04.jpg/1280px-Paroisse_Immacul%C3%A9e_Conception_de_Dabou_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Immacul%C3%A9e_Conception_de_Dabou_04.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Blackaguila",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Un des batiments de la paroisse Immaculée Conception de Dabou",
+   "date": "2024-02-25",
+   "categories": [
+    "Buildings in Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Paroisse Immaculée Conception de Dabou 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Paroisse_Immacul%C3%A9e_Conception_de_Dabou_06.jpg/1280px-Paroisse_Immacul%C3%A9e_Conception_de_Dabou_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Paroisse_Immacul%C3%A9e_Conception_de_Dabou_06.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Blackaguila",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Une statue de la vierge Marie à l'intérieur de la paroisse Immaculée Conception de Dabou",
+   "date": "2024-02-25",
+   "categories": [
+    "Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Ecole Notre Dame de la Paix de Dabou 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Ecole_Notre_Dame_de_la_Paix_de_Dabou_03.jpg/1280px-Ecole_Notre_Dame_de_la_Paix_de_Dabou_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ecole_Notre_Dame_de_la_Paix_de_Dabou_03.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Blackaguila",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Un batiment de l'école Notre Dame de la Paix de Dabou",
+   "date": "2024-02-25",
+   "categories": [
+    "Buildings in Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Ecole Notre Dame de la Paix de Dabou 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Ecole_Notre_Dame_de_la_Paix_de_Dabou_04.jpg/1280px-Ecole_Notre_Dame_de_la_Paix_de_Dabou_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ecole_Notre_Dame_de_la_Paix_de_Dabou_04.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Blackaguila",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Un batiment de l'école Notre Dame de la Paix de Dabou",
+   "date": "2024-02-25",
+   "categories": [
+    "Buildings in Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Ecole Notre Dame de la Paix de Dabou 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Ecole_Notre_Dame_de_la_Paix_de_Dabou_05.jpg/1280px-Ecole_Notre_Dame_de_la_Paix_de_Dabou_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ecole_Notre_Dame_de_la_Paix_de_Dabou_05.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Blackaguila",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La cour de l'école Notre Dame de la Paix de Dabou",
+   "date": "2024-02-25",
+   "categories": [
+    "Buildings in Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Ecole Notre Dame de la Paix de Dabou 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Ecole_Notre_Dame_de_la_Paix_de_Dabou_06.jpg/1280px-Ecole_Notre_Dame_de_la_Paix_de_Dabou_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ecole_Notre_Dame_de_la_Paix_de_Dabou_06.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Blackaguila",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Les différents directeurs qui se sont succédés à l'école Notre Dame de la Paix de Dabou",
+   "date": "2024-02-25",
+   "categories": [
+    "Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Parc dabou 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Parc_dabou_08.jpg/1280px-Parc_dabou_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Parc_dabou_08.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Beub Samy",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le Parc de Dabou, situé dans la région sud de la Côte d'Ivoire, est une merveille naturelle qui attire les amoureux de la biodiversité et les amateurs de paysages pittoresques. Ce parc, qui s'étend sur une superficie impressionnante, offre un véritable sanctuaire de verdure et de tranquillité. Une belle visite touristique ave l'équipe de Wiki Kouman.",
+   "date": "2024-04-04",
+   "categories": [
+    "Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Parc dabou 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Parc_dabou_09.jpg/1280px-Parc_dabou_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Parc_dabou_09.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Beub Samy",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le Parc de Dabou, situé dans la région sud de la Côte d'Ivoire, est une merveille naturelle qui attire les amoureux de la biodiversité et les amateurs de paysages pittoresques. Ce parc, qui s'étend sur une superficie impressionnante, offre un véritable sanctuaire de verdure et de tranquillité. Une belle visite touristique ave l'équipe de Wiki Kouman.",
+   "date": "2024-04-04",
+   "categories": [
+    "Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Parc dabou 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Parc_dabou_10.jpg/1280px-Parc_dabou_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Parc_dabou_10.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Beub Samy",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Le Parc de Dabou, situé dans la région sud de la Côte d'Ivoire, est une merveille naturelle qui attire les amoureux de la biodiversité et les amateurs de paysages pittoresques. Ce parc, qui s'étend sur une superficie impressionnante, offre un véritable sanctuaire de verdure et de tranquillité. Une belle visite touristique ave l'équipe de Wiki Kouman.",
+   "date": "2024-04-04",
+   "categories": [
+    "Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Ecole Notre Dame de la Paix de Dabou 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Ecole_Notre_Dame_de_la_Paix_de_Dabou_07.jpg/1280px-Ecole_Notre_Dame_de_la_Paix_de_Dabou_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ecole_Notre_Dame_de_la_Paix_de_Dabou_07.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Blackaguila",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "L'equipe de l'organisation Wiki Kouman avec un membre du bureau de l'école Notre Dame de la Paix de Dabou",
+   "date": "2024-02-25",
+   "categories": [
+    "Lancement de l'immersion 2024 en images",
+    "People of Dabou"
+   ]
+  },
+  {
+   "file": "File:La rivière Agnéby 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/La_rivi%C3%A8re_Agn%C3%A9by_2.jpg/1280px-La_rivi%C3%A8re_Agn%C3%A9by_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_rivi%C3%A8re_Agn%C3%A9by_2.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Ebe Junior",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "L'équipe de Wiki Kouman se rend au Pont Eiffel de Dabou, qui est construit sur la rivière Agnéby. Il établit un lien entre la ville de Dabou et celle d'Abidjan.",
+   "date": "2024-03-26",
+   "categories": [
+    "Lancement de l'immersion 2024 en images",
+    "Nature of Dabou",
+    "People of Dabou"
+   ]
+  },
+  {
+   "file": "File:Le Pont Eiffel de Dabou 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Le_Pont_Eiffel_de_Dabou_07.jpg/1280px-Le_Pont_Eiffel_de_Dabou_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Pont_Eiffel_de_Dabou_07.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Ebe Junior",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "L'équipe de Wiki Kouman se rend au Pont Eiffel de Dabou, qui est construit sur la rivière Agnéby. Il établit un lien entre la ville de Dabou et celle d'Abidjan.",
+   "date": "2024-03-26",
+   "categories": [
+    "Lancement de l'immersion 2024 en images",
+    "Nature of Dabou"
+   ]
+  },
+  {
+   "file": "File:La rivière Agneby 4.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/La_rivi%C3%A8re_Agneby_4.jpg/1280px-La_rivi%C3%A8re_Agneby_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_rivi%C3%A8re_Agneby_4.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Ebe Junior",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "L'équipe de Wiki Kouman se rend au Pont Eiffel de Dabou, qui est construit sur la rivière Agnéby. Il établit un lien entre la ville de Dabou et celle d'Abidjan.",
+   "date": "2024-03-26",
+   "categories": [
+    "Lancement de l'immersion 2024 en images",
+    "Nature of Dabou"
+   ]
+  },
+  {
+   "file": "File:Le Fort de Dabou 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Le_Fort_de_Dabou_06.jpg/1280px-Le_Fort_de_Dabou_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Fort_de_Dabou_06.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Ebe Junior",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "L'équipe de Wiki Kouman se rend au fort Faidherbe, également connu sous le nom de fort de Dabou. Érigé par le commandant Faidherbe au début des années 1850. Ce fort est le plus ancien bâtiment militaire français en Côte d'Ivoire.",
+   "date": "2024-03-26",
+   "categories": [
+    "Fort de Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Le Fort de Dabou 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Le_Fort_de_Dabou_08.jpg/1280px-Le_Fort_de_Dabou_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Fort_de_Dabou_08.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Ebe Junior",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "L'équipe de Wiki Kouman se rend au fort Faidherbe, également connu sous le nom de fort de Dabou. Érigé par le commandant Faidherbe au début des années 1850. Ce fort est le plus ancien bâtiment militaire français en Côte d'Ivoire.",
+   "date": "2024-03-26",
+   "categories": [
+    "Fort de Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Le Fort de Dabou 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Le_Fort_de_Dabou_09.jpg/1280px-Le_Fort_de_Dabou_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Fort_de_Dabou_09.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Ebe Junior",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "L'équipe de Wiki Kouman se rend au fort Faidherbe, également connu sous le nom de fort de Dabou. Érigé par le commandant Faidherbe au début des années 1850. Ce fort est le plus ancien bâtiment militaire français en Côte d'Ivoire.",
+   "date": "2024-03-26",
+   "categories": [
+    "Fort de Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Le Pont Eiffel de Dabou 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Le_Pont_Eiffel_de_Dabou_01.jpg/1280px-Le_Pont_Eiffel_de_Dabou_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Pont_Eiffel_de_Dabou_01.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Ebe Junior",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "L'équipe de Wiki Kouman se rend au Pont Eiffel de Dabou, qui est construit sur la rivière Agnéby. Il établit un lien entre la ville de Dabou et celle d'Abidjan.",
+   "date": "2024-03-26",
+   "categories": [
+    "Bridges in Dabou",
+    "Lancement de l'immersion 2024 en images"
+   ]
+  },
+  {
+   "file": "File:Fête de generation à Débrmou(Dabou) 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/F%C3%AAte_de_generation_%C3%A0_D%C3%A9brmou%28Dabou%29_07.jpg/1280px-F%C3%AAte_de_generation_%C3%A0_D%C3%A9brmou%28Dabou%29_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:F%C3%AAte_de_generation_%C3%A0_D%C3%A9brmou(Dabou)_07.jpg",
+   "width": 6240,
+   "height": 4160,
+   "artist": "Oceanne Brou",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Du 07 au 09 Septembre 2024 s'est déroulé la fête de génération à Dabou dans le village de Débrimou. Ça été un moment exceptionnel avec les enfants du village au coeur de la culture Adioukrou.",
+   "date": "2024-09-08 15:22:48",
+   "categories": [
+    "Fête de Génération à Dabou 2024"
+   ]
+  },
+  {
+   "file": "File:Vendeur de viande et poisson piqué.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Vendeur_de_viande_et_poisson_piqu%C3%A9.jpg/1280px-Vendeur_de_viande_et_poisson_piqu%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeur_de_viande_et_poisson_piqu%C3%A9.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Ivcom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2012-12-14 16:06:39",
+   "categories": [
+    "Economy of Dabou",
+    "People of Dabou"
+   ]
+  },
+  {
+   "file": "File:Vendeur de viande (choukouya).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Vendeur_de_viande_%28choukouya%29.jpg/1280px-Vendeur_de_viande_%28choukouya%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeur_de_viande_(choukouya).jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Ivcom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2012-12-14 16:09:04",
+   "categories": [
+    "Economy of Dabou",
+    "People of Dabou"
+   ]
+  },
+  {
+   "file": "File:Vendeur de viande (choukouya) 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Vendeur_de_viande_%28choukouya%29_2.jpg/1280px-Vendeur_de_viande_%28choukouya%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeur_de_viande_(choukouya)_2.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Ivcom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2012-12-14 16:31:21",
+   "categories": [
+    "Economy of Dabou",
+    "People of Dabou"
+   ]
+  },
+  {
+   "file": "File:Vendeur de sachets.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Vendeur_de_sachets.jpg/1280px-Vendeur_de_sachets.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeur_de_sachets.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Metchyves",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2014-10-31 19:42:31",
+   "categories": [
+    "Children of Ivory Coast",
+    "Economy of Dabou",
+    "Markets in Ivory Coast",
+    "People of Dabou",
+    "Plastic bags",
+    "Streets in Dabou"
+   ]
+  },
+  {
+   "file": "File:Jeune homme en tenu traditionnel exécutant des pas de danse.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Jeune_homme_en_tenu_traditionnel_ex%C3%A9cutant_des_pas_de_danse.jpg/1280px-Jeune_homme_en_tenu_traditionnel_ex%C3%A9cutant_des_pas_de_danse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Jeune_homme_en_tenu_traditionnel_ex%C3%A9cutant_des_pas_de_danse.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Modjou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Jeune homme en tenu traditionnel exécutant des pas de danse lors de l’intronisation du chef du village de yassap (dabou).",
+   "date": "2016-12-10 14:58:39",
+   "categories": [
+    "Folk dance of Ivory Coast",
+    "People of Dabou"
+   ]
+  },
+  {
+   "file": "File:Vendeuse de fruits et légumes 4.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Vendeuse_de_fruits_et_l%C3%A9gumes_4.jpg/1280px-Vendeuse_de_fruits_et_l%C3%A9gumes_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeuse_de_fruits_et_l%C3%A9gumes_4.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Kctzch",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2014-03-26 12:29:47",
+   "categories": [
+    "Economy of Dabou",
+    "People of Dabou"
+   ]
+  },
+  {
+   "file": "File:Vendeuse d'eponge 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Vendeuse_d%27eponge_2.jpg/1280px-Vendeuse_d%27eponge_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeuse_d%27eponge_2.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Metchyves",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2014-10-31 20:27:26",
+   "categories": [
+    "People of Dabou",
+    "Street vendors",
+    "Streets in Dabou"
+   ]
+  },
+  {
+   "file": "File:Vendeuse d'eponges 9.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Vendeuse_d%27eponges_9.jpg/1280px-Vendeuse_d%27eponges_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeuse_d%27eponges_9.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Metchyves",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2014-10-31 20:33:23",
+   "categories": [
+    "People of Dabou",
+    "Streets in Dabou"
+   ]
+  },
+  {
+   "file": "File:Vendeuse d'eponges 7.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Vendeuse_d%27eponges_7.jpg/1280px-Vendeuse_d%27eponges_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeuse_d%27eponges_7.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Metchyves",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2014-10-31 20:31:44",
+   "categories": [
+    "People of Dabou",
+    "Streets in Dabou",
+    "Transport in Dabou"
+   ]
+  },
+  {
+   "file": "File:Vendeuses d'eponges.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Vendeuses_d%27eponges.jpg/1280px-Vendeuses_d%27eponges.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeuses_d%27eponges.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Metchyves",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2014-10-31 20:33:23",
+   "categories": [
+    "Headcarrying in Ivory Coast",
+    "People of Dabou",
+    "Street vendors in Ivory Coast",
+    "Streets in Dabou"
+   ]
+  },
+  {
+   "file": "File:Vendeuse de denrees 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Vendeuse_de_denrees_2.jpg/1280px-Vendeuse_de_denrees_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeuse_de_denrees_2.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Metchyves",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2014-10-31 19:42:17",
+   "categories": [
+    "Children of Ivory Coast",
+    "Headcarrying in Ivory Coast",
+    "People of Dabou",
+    "Street vendors in Ivory Coast",
+    "Transport in Dabou"
+   ]
+  },
+  {
+   "file": "File:Vendeuse d'ustensiles.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Vendeuse_d%27ustensiles.jpg/1280px-Vendeuse_d%27ustensiles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeuse_d%27ustensiles.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Metchyves",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2014-10-31 19:16:46",
+   "categories": [
+    "Buses in Ivory Coast",
+    "People of Dabou",
+    "Street vendors in Ivory Coast",
+    "Streets in Dabou",
+    "Transport in Dabou"
+   ]
+  },
+  {
+   "file": "File:Vendeuse d'ustensiles3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Vendeuse_d%27ustensiles3.jpg/1280px-Vendeuse_d%27ustensiles3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeuse_d%27ustensiles3.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Metchyves",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2014-10-31 19:32:53",
+   "categories": [
+    "Buses in Ivory Coast",
+    "People of Dabou",
+    "Street vendors in Ivory Coast",
+    "Streets in Dabou",
+    "Transport in Dabou"
+   ]
+  },
+  {
+   "file": "File:Vendeuse de fruits et légumes en Côte d'Ivoire 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Vendeuse_de_fruits_et_l%C3%A9gumes_en_C%C3%B4te_d%27Ivoire_2.jpg/1280px-Vendeuse_de_fruits_et_l%C3%A9gumes_en_C%C3%B4te_d%27Ivoire_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vendeuse_de_fruits_et_l%C3%A9gumes_en_C%C3%B4te_d%27Ivoire_2.jpg",
+   "width": 5152,
+   "height": 3406,
+   "artist": "Kctzch",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2014-03-26 12:27:03",
+   "categories": [
+    "Economy of Dabou",
+    "People of Dabou"
+   ]
+  }
+ ]
+}

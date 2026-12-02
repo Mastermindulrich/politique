@@ -1,0 +1,89 @@
+{
+ "id": 58,
+ "name": "Taabo",
+ "department": "Taabo",
+ "region": "Agnéby-Tiassa",
+ "wikidata": "Q3512670",
+ "facts": {},
+ "people": [],
+ "places": [
+  {
+   "qid": "Q131825789",
+   "name": "Singrobo",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Singrobo",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131852201",
+   "name": "Tollakro",
+   "description": "localité rurale sud de la Côte d'Ivoire dans le département de Taabo",
+   "type": "établissement humain",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Tollakro",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Taabo",
+  "url": "https://en.wikipedia.org/wiki/Taabo",
+  "text": "Taabo is a town in southeastern Ivory Coast. It is a sub-prefecture of and the seat of Taabo Department in Agnéby-Tiassa Region, Lagunes District. Taabo is also a commune.\nIn 2021, the population of the sub-prefecture of Taabo was 57,189.\n\n\n== Villages ==\nThe 14 villages of the sub-prefecture of Taabo and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Taabo (département)",
+  "url": "https://fr.wikipedia.org/wiki/Taabo_(d%C3%A9partement)",
+  "text": "Le département de Taabo est un département de Côte d'Ivoire portant le nom de son chef-lieu, la ville de Taabo.\n\n\n== Politique ==\nSon actuel député est Kouadio Beugré Bernard du Parti démocratique de Côte d'Ivoire, élu lors des élections législatives du 27 décembre 2025.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:La ville de Taabo en 2025 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/La_ville_de_Taabo_en_2025_03.jpg/1280px-La_ville_de_Taabo_en_2025_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_ville_de_Taabo_en_2025_03.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Entrée de la ville de Taabo en 2025",
+   "date": "2025-09-16 13:06:55",
+   "categories": [
+    "Retour à Commons 2025",
+    "Taabo"
+   ]
+  },
+  {
+   "file": "File:La ville de Taabo en 2025 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/La_ville_de_Taabo_en_2025_02.jpg/1280px-La_ville_de_Taabo_en_2025_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_ville_de_Taabo_en_2025_02.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Entrée de la ville de Taabo en 2025",
+   "date": "2025-09-16 13:06:55",
+   "categories": [
+    "Retour à Commons 2025",
+    "Taabo"
+   ]
+  },
+  {
+   "file": "File:La ville de Taabo en 2025 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/La_ville_de_Taabo_en_2025_01.jpg/1280px-La_ville_de_Taabo_en_2025_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:La_ville_de_Taabo_en_2025_01.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Dadrik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Entrée de la ville de Taabo en 2025",
+   "date": "2025-09-16 13:06:55",
+   "categories": [
+    "Retour à Commons 2025",
+    "Taabo"
+   ]
+  }
+ ]
+}

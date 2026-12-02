@@ -1,0 +1,51 @@
+{
+ "id": 26,
+ "name": "Bettié",
+ "department": "Bettié",
+ "region": "Indénié-Djuablin",
+ "wikidata": "Q2900210",
+ "facts": {
+  "commonsCategory": "Bettié"
+ },
+ "people": [
+  {
+   "qid": "Q2756854",
+   "name": "Jean-Marie Adiaffi",
+   "description": "écrivain, scénariste, cinéaste et critique littéraire ivoirien",
+   "occupations": "scénariste, écrivain ou écrivaine, poète ou poétesse, cinéaste, réalisateur ou réalisatrice de cinéma, critique littéraire",
+   "born": "1941-01-01",
+   "died": "1999-11-15",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Marie_Adiaffi",
+   "en": "https://en.wikipedia.org/wiki/Jean-Marie_Adiaffi",
+   "sitelinks": 11
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Bettié",
+  "url": "https://en.wikipedia.org/wiki/Betti%C3%A9",
+  "text": "Bettié is a town in south-eastern Ivory Coast. It is a sub-prefecture of and seat of Bettié Department in Indénié-Djuablin Region, Comoé District. Bettié is also a commune. The town lies on the east bank of the river that forms the boundary between Comoé and Lagunes Districts.\nIn 2014, the population of the sub-prefecture of Bettié was 24,983.\n\n\n== History ==\nThe Kingdom of Bettié was founded in the 18th century by the Anyi people.\n\n\n== Villages ==\nThe ten villages of the sub-prefecture of Bettié and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Bettié (département)",
+  "url": "https://fr.wikipedia.org/wiki/Betti%C3%A9_(d%C3%A9partement)",
+  "text": "Le département de Bettié  est un département de Côte d'Ivoire. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire"
+ },
+ "images": [
+  {
+   "file": "File:Pg277 Habitation à l'européenne avec en palmes à Bettié.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Pg277_Habitation_%C3%A0_l%27europ%C3%A9enne_avec_en_palmes_%C3%A0_Betti%C3%A9.jpg/1280px-Pg277_Habitation_%C3%A0_l%27europ%C3%A9enne_avec_en_palmes_%C3%A0_Betti%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pg277_Habitation_%C3%A0_l%27europ%C3%A9enne_avec_en_palmes_%C3%A0_Betti%C3%A9.jpg",
+   "width": 1505,
+   "height": 1345,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "",
+   "date": "1892date QS:P571,+18",
+   "categories": [
+    "Du Niger au Golfe de Guinée par le pays de Kong et le Mossi"
+   ]
+  }
+ ]
+}

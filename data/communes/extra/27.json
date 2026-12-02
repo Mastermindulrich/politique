@@ -1,0 +1,810 @@
+{
+ "id": 27,
+ "name": "Aboisso",
+ "department": "Aboisso",
+ "region": "Sud-Comoé",
+ "wikidata": "Q521322",
+ "facts": {
+  "elevation_m": 12.0,
+  "commonsCategory": "Aboisso"
+ },
+ "people": [
+  {
+   "qid": "Q56877164",
+   "name": "Timité Bassori",
+   "description": "écrivain et cinéaste ivoirien",
+   "occupations": "romancier ou romancière, scénariste de cinéma, réalisateur ou réalisatrice de cinéma",
+   "born": "1933-12-30",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Timit%C3%A9_Bassori",
+   "en": "https://en.wikipedia.org/wiki/Timit%C3%A9_Bassori",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q6171458",
+   "name": "Jean Romaric Kevin Koffi",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1986-06-25",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Jean_Romaric_Kevin_Koffi",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q3491728",
+   "name": "Soum Bill",
+   "description": "chanteur ivoirien",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1972-11-02",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Soum_Bill",
+   "en": "https://en.wikipedia.org/wiki/Soum_Bill",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q71458975",
+   "name": "Patricia Zoundi Yao",
+   "description": "entrepreneuse ivoirienne du commerce électronique",
+   "occupations": "entrepreneur social ou entrepreneuse sociale",
+   "born": "1976-03-03",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Patricia_Zoundi_Yao",
+   "en": "https://en.wikipedia.org/wiki/Patricia_Zoundi_Yao",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q13420338",
+   "name": "Auguste Nobou",
+   "description": "archevêque ivoirien",
+   "occupations": "prêtre catholique, évêque catholique",
+   "born": "1928-01-29",
+   "died": "2006-10-12",
+   "fr": "https://fr.wikipedia.org/wiki/Auguste_Nobou",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q17418761",
+   "name": "Jennifer Yéo",
+   "description": "reine de beauté ivoirienne",
+   "occupations": "participante ou participant à un concours de beauté, mannequin",
+   "born": "1996-01-06",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Y%C3%A9o_Jennifer",
+   "en": "https://en.wikipedia.org/wiki/Y%C3%A9o_Jennifer",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q2636382",
+   "name": "Alain Dogou",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1964-07-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Alain_Dogou",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q115903308",
+   "name": "Franck Eyeni",
+   "description": "archer ivoirien",
+   "occupations": "archer ou archère",
+   "born": "2001-06-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Franck_Eyeni",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3529089",
+   "name": "Timothée Ahoua N'Guetta",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1931-04-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Timoth%C3%A9e_Ahoua_N%27Guetta",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q138665986",
+   "name": "Eba Aka Jerome",
+   "description": "chanteur et compositeur ivoirien",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1947-10-30",
+   "died": "2025-03-21",
+   "fr": "https://fr.wikipedia.org/wiki/Eba_Aka_Jerome",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3576542",
+   "name": "Zêdess",
+   "description": "auteur-compositeur-interprète burkinabè",
+   "occupations": "auteur-compositeur ou autrice-compositrice, musicien ou musicienne, auteur-compositeur-interprète ou auteure-compositrice-interprète",
+   "born": "1966-03-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Z%C3%AAdess",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q138506616",
+   "name": "Aurélie Jocelyne",
+   "description": "Côte d’Ivoire",
+   "occupations": "photographe",
+   "born": "1996-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3199267",
+   "name": "Koukourandoumi",
+   "description": "commune ivoirienne",
+   "type": "ville",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Koukourandoumi",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131430553",
+   "name": "Centre hospitalier régional d'Aboisso",
+   "description": "plus grand centre de santé de la région du Sud-comoé",
+   "type": "hôpital",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Centre_hospitalier_r%C3%A9gional_d%27Aboisso",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q137386962",
+   "name": "stade municipal d'Aboisso",
+   "description": "stade en Côte d'Ivoire",
+   "type": "stade",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Stade_municipal_d%27Aboisso",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Aboisso",
+  "url": "https://en.wikipedia.org/wiki/Aboisso",
+  "text": "Aboisso is a town in south-eastern Ivory Coast lying on the Soumié River. It is a sub-prefecture of the Aboisso Department for which it is also the seat of government. Aboisso is also a commune as well as the seat of government for the Sud-Comoé Region in Comoé District.\nThe town's population is primarily composed of the Anyi Sanwi ethnic group, a branch of the Akan people. Once part of the Krindjabo kingdom, the town also served as a staging point for Marcel Treich-Laplène's early explorations of Ivory Coast. The area is served by Aboisso Airport.\n\n\n== History ==\nAboisso was the seat of the Sud-Comoé region from 1997 to 2011.\nIn 2014, the population of the sub-prefecture of Aboisso was 86,115.\n\n\n== Villages ==\nThe eighteen villages of the sub-prefecture of Aboisso and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:RCI-Aboisso-Palais privé 5.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/RCI-Aboisso-Palais_priv%C3%A9_5.jpg/1280px-RCI-Aboisso-Palais_priv%C3%A9_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RCI-Aboisso-Palais_priv%C3%A9_5.jpg",
+   "width": 2560,
+   "height": 1920,
+   "artist": "WILLAV-FR",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image with the theme \"Home + Habitat in Africa\" from:",
+   "date": "2010-03-02 17:04:41",
+   "categories": [
+    "Aboisso"
+   ]
+  },
+  {
+   "file": "File:Conduteur de taxi de brousse.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Conduteur_de_taxi_de_brousse.jpg/1280px-Conduteur_de_taxi_de_brousse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Conduteur_de_taxi_de_brousse.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-10 17:39:04",
+   "categories": [
+    "Aboisso",
+    "Automobiles in Ivory Coast",
+    "Male transport workers in Ivory Coast",
+    "Toyota Corolla (E100) hatchback"
+   ]
+  },
+  {
+   "file": "File:Des vendeuse de fruits.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Des_vendeuse_de_fruits.jpg/1280px-Des_vendeuse_de_fruits.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_vendeuse_de_fruits.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-10 17:41:02",
+   "categories": [
+    "Aboisso",
+    "Female produce vendors in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des vendeuse de produit agricole.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Des_vendeuse_de_produit_agricole.jpg/1280px-Des_vendeuse_de_produit_agricole.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_vendeuse_de_produit_agricole.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-10 17:53:57",
+   "categories": [
+    "Aboisso",
+    "Female produce vendors in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des vendeuses de produit agricole 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Des_vendeuses_de_produit_agricole_2.jpg/1280px-Des_vendeuses_de_produit_agricole_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_vendeuses_de_produit_agricole_2.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-10 17:54:06",
+   "categories": [
+    "Aboisso",
+    "Female produce vendors in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des vendeuses de produit agricole 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Des_vendeuses_de_produit_agricole_3.jpg/1280px-Des_vendeuses_de_produit_agricole_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_vendeuses_de_produit_agricole_3.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-10 17:54:07",
+   "categories": [
+    "Aboisso",
+    "Female produce vendors in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des vendeuses de produit agricole 4.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Des_vendeuses_de_produit_agricole_4.jpg/1280px-Des_vendeuses_de_produit_agricole_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_vendeuses_de_produit_agricole_4.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-10 17:54:12",
+   "categories": [
+    "Aboisso",
+    "Female produce vendors in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Agents de Travaux Publics 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Agents_de_Travaux_Publics_03.jpg/1280px-Agents_de_Travaux_Publics_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agents_de_Travaux_Publics_03.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-10 16:49:33",
+   "categories": [
+    "Aboisso",
+    "Male machine operators in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Agents de Travaux Publics 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Agents_de_Travaux_Publics_04.jpg/1280px-Agents_de_Travaux_Publics_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agents_de_Travaux_Publics_04.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-10 16:49:00",
+   "categories": [
+    "Aboisso",
+    "Male machine operators in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Agents de Travaux Publics 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Agents_de_Travaux_Publics_05.jpg/1280px-Agents_de_Travaux_Publics_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agents_de_Travaux_Publics_05.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-10 16:49:00",
+   "categories": [
+    "Aboisso",
+    "Male machine operators in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des maçons au travail 003.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Des_ma%C3%A7ons_au_travail_003.jpg/1280px-Des_ma%C3%A7ons_au_travail_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_ma%C3%A7ons_au_travail_003.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-10 16:58:12",
+   "categories": [
+    "Aboisso",
+    "Male construction workers from Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des maçons au travail 002.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Des_ma%C3%A7ons_au_travail_002.jpg/1280px-Des_ma%C3%A7ons_au_travail_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_ma%C3%A7ons_au_travail_002.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-10 16:58:10",
+   "categories": [
+    "Aboisso",
+    "Construction workers in Ivory Coast",
+    "Men at work in Ivory Coast",
+    "Men at work in the 2010s",
+    "November 2017 in Africa"
+   ]
+  },
+  {
+   "file": "File:Des maçons au travail 001.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Des_ma%C3%A7ons_au_travail_001.jpg/1280px-Des_ma%C3%A7ons_au_travail_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_ma%C3%A7ons_au_travail_001.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Manouka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-10 16:57:33",
+   "categories": [
+    "Aboisso",
+    "Buildings in Aboisso",
+    "Construction in Ivory Coast",
+    "Male construction workers from Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Agent de travaux publiques à Aboisso 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Agent_de_travaux_publiques_%C3%A0_Aboisso_02.jpg/1280px-Agent_de_travaux_publiques_%C3%A0_Aboisso_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agent_de_travaux_publiques_%C3%A0_Aboisso_02.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 09:19:07",
+   "categories": [
+    "2017 in roadworks",
+    "Aboisso",
+    "High-visibility vests",
+    "Men at work in the 2010s",
+    "Men with hard hats",
+    "People in 2017",
+    "Standing men seen from behind",
+    "Tires in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Agent de travaux publiques à Aboisso 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Agent_de_travaux_publiques_%C3%A0_Aboisso_01.jpg/1280px-Agent_de_travaux_publiques_%C3%A0_Aboisso_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agent_de_travaux_publiques_%C3%A0_Aboisso_01.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 09:19:00",
+   "categories": [
+    "Aboisso",
+    "High-visibility vests",
+    "Men at work in the 2010s",
+    "Men wearing hats",
+    "People in 2017"
+   ]
+  },
+  {
+   "file": "File:Agent de travaux publiques à Aboisso 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Agent_de_travaux_publiques_%C3%A0_Aboisso_03.jpg/1280px-Agent_de_travaux_publiques_%C3%A0_Aboisso_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agent_de_travaux_publiques_%C3%A0_Aboisso_03.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 09:20:47",
+   "categories": [
+    "Aboisso",
+    "Komatsu PC210"
+   ]
+  },
+  {
+   "file": "File:Agent de travaux publiques à Aboisso 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Agent_de_travaux_publiques_%C3%A0_Aboisso_05.jpg/1280px-Agent_de_travaux_publiques_%C3%A0_Aboisso_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agent_de_travaux_publiques_%C3%A0_Aboisso_05.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 09:20:58",
+   "categories": [
+    "Aboisso",
+    "Komatsu PC210"
+   ]
+  },
+  {
+   "file": "File:Agent de travaux publiques à Aboisso 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Agent_de_travaux_publiques_%C3%A0_Aboisso_04.jpg/1280px-Agent_de_travaux_publiques_%C3%A0_Aboisso_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agent_de_travaux_publiques_%C3%A0_Aboisso_04.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 09:20:49",
+   "categories": [
+    "Aboisso",
+    "Komatsu PC210"
+   ]
+  },
+  {
+   "file": "File:Boucher de porc fumé à Aboisso.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso.jpg/1280px-Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 10:08:09",
+   "categories": [
+    "Aboisso",
+    "Butcher's shops in Ivory Coast",
+    "Men at work in the 2010s",
+    "Men standing",
+    "People of Ivory Coast in 2017"
+   ]
+  },
+  {
+   "file": "File:Boucher de porc fumé à Aboisso 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_01.jpg/1280px-Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_01.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 10:08:10",
+   "categories": [
+    "Aboisso",
+    "Butcher's shops in Ivory Coast",
+    "Men at work in the 2010s",
+    "Men standing",
+    "People of Ivory Coast in 2017"
+   ]
+  },
+  {
+   "file": "File:Boucher de porc fumé à Aboisso 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_02.jpg/1280px-Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_02.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 10:08:12",
+   "categories": [
+    "Aboisso",
+    "Butcher's shops in Ivory Coast",
+    "Men at work in the 2010s",
+    "Men standing",
+    "People of Ivory Coast in 2017"
+   ]
+  },
+  {
+   "file": "File:Boucher de porc fumé à Aboisso 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_04.jpg/1280px-Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_04.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 10:08:20",
+   "categories": [
+    "Aboisso",
+    "Butcher's shops in Ivory Coast",
+    "Men at work in the 2010s",
+    "Men standing",
+    "People of Ivory Coast in 2017"
+   ]
+  },
+  {
+   "file": "File:Boucher de porc fumé à Aboisso 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_05.jpg/1280px-Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_05.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 10:08:22",
+   "categories": [
+    "Aboisso",
+    "Butcher's shops in Ivory Coast",
+    "Men at work in the 2010s",
+    "Men standing",
+    "People of Ivory Coast in 2017"
+   ]
+  },
+  {
+   "file": "File:Boucher de porc fumé à Aboisso 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_06.jpg/1280px-Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_06.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 10:08:23",
+   "categories": [
+    "Aboisso",
+    "Butcher's shops in Ivory Coast",
+    "Men at work in the 2010s",
+    "Men standing",
+    "People of Ivory Coast in 2017"
+   ]
+  },
+  {
+   "file": "File:Boucher de porc fumé à Aboisso 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_07.jpg/1280px-Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boucher_de_porc_fum%C3%A9_%C3%A0_Aboisso_07.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 10:08:25",
+   "categories": [
+    "Aboisso",
+    "Butcher's shops in Ivory Coast",
+    "Men at work in the 2010s",
+    "Men standing",
+    "People of Ivory Coast in 2017"
+   ]
+  },
+  {
+   "file": "File:Des fabricants de mortier à Aboisso 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Des_fabricants_de_mortier_%C3%A0_Aboisso_01.jpg/1280px-Des_fabricants_de_mortier_%C3%A0_Aboisso_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_fabricants_de_mortier_%C3%A0_Aboisso_01.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 10:01:21",
+   "categories": [
+    "Aboisso",
+    "Male artisans in Ivory Coast",
+    "Woodworking in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Des fabricants de mortier à Aboisso.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Des_fabricants_de_mortier_%C3%A0_Aboisso.jpg/1280px-Des_fabricants_de_mortier_%C3%A0_Aboisso.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_fabricants_de_mortier_%C3%A0_Aboisso.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 10:01:17",
+   "categories": [
+    "Aboisso",
+    "Male artisans in Ivory Coast",
+    "Woodworking in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Chauffeur de mini car 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Chauffeur_de_mini_car_01.jpg/1280px-Chauffeur_de_mini_car_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chauffeur_de_mini_car_01.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Modjou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 08:05:02",
+   "categories": [
+    "Aboisso",
+    "Male transport workers in Ivory Coast",
+    "Mercedes-Benz Sprinter (2000) buses",
+    "Motor vehicles in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Chauffeur de mini car 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Chauffeur_de_mini_car_02.jpg/1280px-Chauffeur_de_mini_car_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chauffeur_de_mini_car_02.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Modjou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 08:05:02",
+   "categories": [
+    "Aboisso",
+    "Male transport workers in Ivory Coast",
+    "Mercedes-Benz Sprinter (2000) buses",
+    "Minibuses in Ivory Coast",
+    "Motor vehicles in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Coiffeur Homme à Aboisso 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Coiffeur_Homme_%C3%A0_Aboisso_01.jpg/1280px-Coiffeur_Homme_%C3%A0_Aboisso_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Coiffeur_Homme_%C3%A0_Aboisso_01.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 10:53:56",
+   "categories": [
+    "Aboisso",
+    "Male hairdressers in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Coiffeur Homme à Aboisso 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Coiffeur_Homme_%C3%A0_Aboisso_03.jpg/1280px-Coiffeur_Homme_%C3%A0_Aboisso_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Coiffeur_Homme_%C3%A0_Aboisso_03.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 10:54:05",
+   "categories": [
+    "Aboisso",
+    "Male hairdressers in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Coiffeur Homme à Aboisso 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Coiffeur_Homme_%C3%A0_Aboisso_04.jpg/1280px-Coiffeur_Homme_%C3%A0_Aboisso_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Coiffeur_Homme_%C3%A0_Aboisso_04.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 10:54:16",
+   "categories": [
+    "Aboisso",
+    "Male hairdressers in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Coiffeur Homme à Aboisso 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Coiffeur_Homme_%C3%A0_Aboisso_05.jpg/1280px-Coiffeur_Homme_%C3%A0_Aboisso_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Coiffeur_Homme_%C3%A0_Aboisso_05.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 10:54:17",
+   "categories": [
+    "Aboisso",
+    "Male hairdressers in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Chantier d'Aboisso 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Chantier_d%27Aboisso_04.jpg/1280px-Chantier_d%27Aboisso_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chantier_d%27Aboisso_04.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 11:03:20",
+   "categories": [
+    "2 men",
+    "Aboisso",
+    "Bald men",
+    "Male people with gloves",
+    "Men at work in the 2010s",
+    "Men wearing green rubber boots"
+   ]
+  },
+  {
+   "file": "File:Chantier d'Aboisso 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Chantier_d%27Aboisso_05.jpg/1280px-Chantier_d%27Aboisso_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chantier_d%27Aboisso_05.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-11 11:03:24",
+   "categories": [
+    "3 men",
+    "Aboisso",
+    "Male people with gloves",
+    "Men at work in the 2010s",
+    "Men wearing green rubber boots"
+   ]
+  },
+  {
+   "file": "File:Des vendeuses de produit agricole 5.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Des_vendeuses_de_produit_agricole_5.jpg/1280px-Des_vendeuses_de_produit_agricole_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_vendeuses_de_produit_agricole_5.jpg",
+   "width": 2256,
+   "height": 1504,
+   "artist": "MKwadyo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of \"African people at work\" from",
+   "date": "2017-11-10 17:54:14",
+   "categories": [
+    "Aboisso",
+    "Automobiles in Ivory Coast",
+    "Female produce vendors in Ivory Coast",
+    "Toyota Corolla (E100) sedan"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,607 @@
+{
+ "id": 88,
+ "name": "Kouto",
+ "department": "Kouto",
+ "region": "Bagoué",
+ "wikidata": "Q1102790",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q133164892",
+   "name": "Armand Koné",
+   "description": "prélat catholique ivoirien",
+   "occupations": "prêtre catholique, évêque catholique",
+   "born": "1969-07-29",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Armand_Kon%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Armand_Kon%C3%A9",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q44738480",
+   "name": "Bruno Koné",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1960-09-06",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bruno_Kon%C3%A9",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q119079354",
+   "name": "Traoré Dossahoua André",
+   "description": "botaniste ivoirien spécialiste des Cyperaceae.",
+   "occupations": "botaniste",
+   "born": "1945-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Traor%C3%A9_Dossahoua_Andr%C3%A9",
+   "en": "",
+   "sitelinks": 1
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Kouto",
+  "url": "https://en.wikipedia.org/wiki/Kouto",
+  "text": "Kouto is a town in northern Ivory Coast. It is a sub-prefecture of and the seat of Kouto Department in Bagoué Region, Savanes District. Kouto is also a commune. \nThe Mosque of Kouto, a small adobe mosque in the town, possibly dating from the seventeenth century, was inscribed on the UNESCO World Heritage List in 2021 along with other mosques in the region for its outstanding representation of Sudano-Sahelian architecture. \nIn 2021, the population of the sub-prefecture of Kouto was 55,893.\n\n\n== History ==\nWhen Samory Toure invaded the area, he met emissaries from Gbon Coulibaly, the chief of Korhogo, at Kouto. They negotiated the area's peaceful entry into Samory's empire.\n\n\n== Villages ==\nThe 11 villages of the sub-prefecture of Kouto and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Département de Kouto",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Kouto",
+  "text": "Le département de Kouto est un département de Côte d'Ivoire. \n\n\n== Histoire ==\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Danse T'bol du Togo 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Danse_T%27bol_du_Togo_10.jpg/1280px-Danse_T%27bol_du_Togo_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_T%27bol_du_Togo_10.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Un danseur Bassar du Togo habillé en tenue traditionnelle et effectuant la danse T'bol (danse du feu) lors du festival Porlahla 2026 du 5 au 7 février à Kouto, au nord de la Côte d'Ivoire. Le T'bol ou \"danse du feu\" est une tradition mystique majeure du peuple Bassar au nord du Togo.",
+   "date": "2026-02-05",
+   "categories": [
+    "Fire dances",
+    "Porlahla Festival",
+    "T'bol, fire dance of the Bassar people"
+   ]
+  },
+  {
+   "file": "File:Danse traditionnelle sénoufo au festival Porlahla 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Danse_traditionnelle_s%C3%A9noufo_au_festival_Porlahla_2026.jpg/1280px-Danse_traditionnelle_s%C3%A9noufo_au_festival_Porlahla_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_traditionnelle_s%C3%A9noufo_au_festival_Porlahla_2026.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Des jeunes femmes exécutant une danse traditionnelle sénoufo lors du festival Porlahla 2026 à Kouto (nord de la Côte d'Ivoire).",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse traditionnelle sénoufo au festival Porlahla 2026 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Danse_traditionnelle_s%C3%A9noufo_au_festival_Porlahla_2026_01.jpg/1280px-Danse_traditionnelle_s%C3%A9noufo_au_festival_Porlahla_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_traditionnelle_s%C3%A9noufo_au_festival_Porlahla_2026_01.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Des jeunes hommes exécutant une danse traditionnelle sénoufo lors du festival Porlahla 2026 à Kouto (nord de la Côte d'Ivoire).",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse du N'goron (en pays sénoufo) 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Danse_du_N%27goron_%28en_pays_s%C3%A9noufo%29_01.jpg/1280px-Danse_du_N%27goron_%28en_pays_s%C3%A9noufo%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_du_N%27goron_(en_pays_s%C3%A9noufo)_01.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Des jeunes filles (les cavalières) exécutant la danse du N'goron lors du festival Porlahla 2026 à Kouto (nord de la Cote d'Ivoire). La danse du N'goron est une danse traditionnelle initiatique, pratiquée par certains groupes sénoufo, notamment par ceux de la région de la Bagoué. Son caractère initiatique marque la fin d'un processus déjà entamé par les jeunes garçons sortant tout droit du bois sacré(Poro). Elle est exécutée par des jeunes filles n'ayant pas encore perdu leur virginité, supposées",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse du N'goron (en pays sénoufo) 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Danse_du_N%27goron_%28en_pays_s%C3%A9noufo%29_02.jpg/1280px-Danse_du_N%27goron_%28en_pays_s%C3%A9noufo%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_du_N%27goron_(en_pays_s%C3%A9noufo)_02.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Des jeunes filles (les cavalières) exécutant la danse du N'goron lors du festival Porlahla 2026 à Kouto (nord de la Cote d'Ivoire). La danse du N'goron est une danse traditionnelle initiatique, pratiquée par certains groupes sénoufo, notamment par ceux de la région de la Bagoué. Son caractère initiatique marque la fin d'un processus déjà entamé par les jeunes garçons sortant tout droit du bois sacré(Poro). Elle est exécutée par des jeunes filles n'ayant pas encore perdu leur virginité, supposées",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Démonstration de puissance mystique en pays sénoufo 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/D%C3%A9monstration_de_puissance_mystique_en_pays_s%C3%A9noufo_01.jpg/1280px-D%C3%A9monstration_de_puissance_mystique_en_pays_s%C3%A9noufo_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:D%C3%A9monstration_de_puissance_mystique_en_pays_s%C3%A9noufo_01.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Démonstration de puissance mystique en pays sénoufo, lors du festival Porlahla 2026 à Kouto (nord de la Côte d'Ivoire). Cette image montre des hommes prenant dans leurs mains des braises de feu.",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Démonstration de puissance mystique en pays sénoufo.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/D%C3%A9monstration_de_puissance_mystique_en_pays_s%C3%A9noufo.jpg/1280px-D%C3%A9monstration_de_puissance_mystique_en_pays_s%C3%A9noufo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:D%C3%A9monstration_de_puissance_mystique_en_pays_s%C3%A9noufo.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Démonstration de puissance mystique en pays sénoufo, lors du festival Porlahla 2026 à Kouto (nord de la Côte d'Ivoire). Cette image montre un homme étendu à terre sur le dos avec un mortier posé sur son ventre, dans lequel les autres hommes autour sont en train d'asséner des coups de pilons.",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse Gnougnori.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Danse_Gnougnori.jpg/1280px-Danse_Gnougnori.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_Gnougnori.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La troupe de San (originaire de la région de la Bagoué au nord de la Côte d'Ivoire, précisément dans le département de Tengrela) exécutant la danse gnougnori au festival Porlahla 2026 à Kouto au nord de la Côte d'Ivoire. La danse gnougnori est une danse rituelle pré-initiatique chez les sénoufos kadilé de la localité de San à Tengrela. Le chapeau sur leur tête est un signe envoyé aux détracteurs pour leur faire savoir qu'ils sont prêts à se défendre en cas d'attaques (surtout mystique).",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse Gnougnori 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Danse_Gnougnori_01.jpg/1280px-Danse_Gnougnori_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_Gnougnori_01.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La troupe de San (originaire de la région de la Bagoué au nord de la Côte d'Ivoire, précisément dans le département de Tengrela) exécutant la danse gnougnori au festival Porlahla 2026 à Kouto au nord de la Côte d'Ivoire. La danse gnougnori est une danse rituelle pré-initiatique chez les sénoufos kadilé de la localité de San à Tengrela. Le chapeau sur leur tête est un signe envoyé aux détracteurs pour leur faire savoir qu'ils sont prêts à se défendre en cas d'attaques (surtout mystique).",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse Gnougnori 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Danse_Gnougnori_02.jpg/1280px-Danse_Gnougnori_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_Gnougnori_02.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La troupe de San (originaire de la région de la Bagoué au nord de la Côte d'Ivoire, précisément dans le département de Tengrela) exécutant la danse gnougnori au festival Porlahla 2026 à Kouto au nord de la Côte d'Ivoire. La danse gnougnori est une danse rituelle pré-initiatique chez les sénoufos kadilé de la localité de San à Tengrela. Le chapeau sur leur tête est un signe envoyé aux détracteurs pour leur faire savoir qu'ils sont prêts à se défendre en cas d'attaques (surtout mystique).",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse Gnougnori 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Danse_Gnougnori_03.jpg/1280px-Danse_Gnougnori_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_Gnougnori_03.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La troupe de San (originaire de la région de la Bagoué au nord de la Côte d'Ivoire, précisément dans le département de Tengrela) exécutant la danse gnougnori au festival Porlahla 2026 à Kouto au nord de la Côte d'Ivoire. La danse gnougnori est une danse rituelle pré-initiatique chez les sénoufos kadilé de la localité de San à Tengrela. Le chapeau sur leur tête est un signe envoyé aux détracteurs pour leur faire savoir qu'ils sont prêts à se défendre en cas d'attaques (surtout mystique).",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse Gnougnori 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Danse_Gnougnori_04.jpg/1280px-Danse_Gnougnori_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_Gnougnori_04.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La troupe de San (originaire de la région de la Bagoué au nord de la Côte d'Ivoire, précisément dans le département de Tengrela) exécutant la danse gnougnori au festival Porlahla 2026 à Kouto au nord de la Côte d'Ivoire. La danse gnougnori est une danse rituelle pré-initiatique chez les sénoufos kadilé de la localité de San à Tengrela. Le chapeau sur leur tête est un signe envoyé aux détracteurs pour leur faire savoir qu'ils sont prêts à se défendre en cas d'attaques (surtout mystique).",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Forgerons sénoufos au festival Porlahla 2026 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Forgerons_s%C3%A9noufos_au_festival_Porlahla_2026_01.jpg/1280px-Forgerons_s%C3%A9noufos_au_festival_Porlahla_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Forgerons_s%C3%A9noufos_au_festival_Porlahla_2026_01.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Des forgerons sénoufos présents au festival Porlahla 2026 à Kouto (nord de la Côte d'Ivoire)",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Forgerons sénoufos au festival Porlahla 2026.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Forgerons_s%C3%A9noufos_au_festival_Porlahla_2026.jpg/1280px-Forgerons_s%C3%A9noufos_au_festival_Porlahla_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Forgerons_s%C3%A9noufos_au_festival_Porlahla_2026.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Des forgerons sénoufos présents au festival Porlahla 2026 à Kouto (nord de la Côte d'Ivoire)",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse des forgerons (en pays sénoufo).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Danse_des_forgerons_%28en_pays_s%C3%A9noufo%29.jpg/1280px-Danse_des_forgerons_%28en_pays_s%C3%A9noufo%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_des_forgerons_(en_pays_s%C3%A9noufo).jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Exécution de la danse des forgerons du pays sénoufo lors du festival Porlahla 2026, à Kouto dans le nord de la Côte d'Ivoire",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse des forgerons (en pays sénoufo) 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Danse_des_forgerons_%28en_pays_s%C3%A9noufo%29_01.jpg/1280px-Danse_des_forgerons_%28en_pays_s%C3%A9noufo%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_des_forgerons_(en_pays_s%C3%A9noufo)_01.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Exécution de la danse des forgerons du pays sénoufo lors du festival Porlahla 2026, à Kouto dans le nord de la Côte d'Ivoire",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse Boloye (danse de l'homme panthère).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Danse_Boloye_%28danse_de_l%27homme_panth%C3%A8re%29.jpg/1280px-Danse_Boloye_%28danse_de_l%27homme_panth%C3%A8re%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_Boloye_(danse_de_l%27homme_panth%C3%A8re).jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Exécution de la danse Boloye (danse de l'homme panthère) au festival Porlahla 2026, du 5 au 7 février à Kouto dans le nord de la Côte d'Ivoire. La danse Boloye est une danse traditionnelle du peuple sénoufo pratiquée dans le nord de la Côte d’Ivoire, notamment dans la région de Korhogo. Elle est appelée danse de l’homme-panthère, parce que le danseur imite les mouvements et l’agilité de la panthère, un animal respecté pour sa force, sa rapidité et son courage. Le danseur porte un costume spécial",
+   "date": "2026-02-05",
+   "categories": [
+    "Boloye",
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse Boloye (danse de l'homme panthère) 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Danse_Boloye_%28danse_de_l%27homme_panth%C3%A8re%29_01.jpg/1280px-Danse_Boloye_%28danse_de_l%27homme_panth%C3%A8re%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_Boloye_(danse_de_l%27homme_panth%C3%A8re)_01.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Exécution de la danse Boloye (danse de l'homme panthère) au festival Porlahla 2026, du 5 au 7 février à Kouto dans le nord de la Côte d'Ivoire. La danse Boloye est une danse traditionnelle du peuple sénoufo pratiquée dans le nord de la Côte d’Ivoire, notamment dans la région de Korhogo. Elle est appelée danse de l’homme-panthère, parce que le danseur imite les mouvements et l’agilité de la panthère, un animal respecté pour sa force, sa rapidité et son courage. Le danseur porte un costume spécial",
+   "date": "2026-02-05",
+   "categories": [
+    "Boloye",
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse Boloye (danse de l'homme panthère) 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Danse_Boloye_%28danse_de_l%27homme_panth%C3%A8re%29_03.jpg/1280px-Danse_Boloye_%28danse_de_l%27homme_panth%C3%A8re%29_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_Boloye_(danse_de_l%27homme_panth%C3%A8re)_03.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Exécution de la danse Boloye (danse de l'homme panthère) au festival Porlahla 2026, du 5 au 7 février à Kouto dans le nord de la Côte d'Ivoire. La danse Boloye est une danse traditionnelle du peuple sénoufo pratiquée dans le nord de la Côte d’Ivoire, notamment dans la région de Korhogo. Elle est appelée danse de l’homme-panthère, parce que le danseur imite les mouvements et l’agilité de la panthère, un animal respecté pour sa force, sa rapidité et son courage. Le danseur porte un costume spécial",
+   "date": "2026-02-05",
+   "categories": [
+    "Boloye",
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse Boloye (danse de l'homme panthère) 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Danse_Boloye_%28danse_de_l%27homme_panth%C3%A8re%29_02.jpg/1280px-Danse_Boloye_%28danse_de_l%27homme_panth%C3%A8re%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_Boloye_(danse_de_l%27homme_panth%C3%A8re)_02.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Exécution de la danse Boloye (danse de l'homme panthère) au festival Porlahla 2026, du 5 au 7 février à Kouto dans le nord de la Côte d'Ivoire. La danse Boloye est une danse traditionnelle du peuple sénoufo pratiquée dans le nord de la Côte d’Ivoire, notamment dans la région de Korhogo. Elle est appelée danse de l’homme-panthère, parce que le danseur imite les mouvements et l’agilité de la panthère, un animal respecté pour sa force, sa rapidité et son courage. Le danseur porte un costume spécial",
+   "date": "2026-02-05",
+   "categories": [
+    "Boloye",
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse Boloye (danse de l'homme panthère) 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Danse_Boloye_%28danse_de_l%27homme_panth%C3%A8re%29_04.jpg/1280px-Danse_Boloye_%28danse_de_l%27homme_panth%C3%A8re%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_Boloye_(danse_de_l%27homme_panth%C3%A8re)_04.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Exécution de la danse Boloye (danse de l'homme panthère) au festival Porlahla 2026, du 5 au 7 février à Kouto dans le nord de la Côte d'Ivoire. La danse Boloye est une danse traditionnelle du peuple sénoufo pratiquée dans le nord de la Côte d’Ivoire, notamment dans la région de Korhogo. Elle est appelée danse de l’homme-panthère, parce que le danseur imite les mouvements et l’agilité de la panthère, un animal respecté pour sa force, sa rapidité et son courage. Le danseur porte un costume spécial",
+   "date": "2026-02-05",
+   "categories": [
+    "Boloye",
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse Boloye (danse de l'homme panthère) 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Danse_Boloye_%28danse_de_l%27homme_panth%C3%A8re%29_05.jpg/1280px-Danse_Boloye_%28danse_de_l%27homme_panth%C3%A8re%29_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_Boloye_(danse_de_l%27homme_panth%C3%A8re)_05.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Exécution de la danse Boloye (danse de l'homme panthère) au festival Porlahla 2026, du 5 au 7 février à Kouto dans le nord de la Côte d'Ivoire. La danse Boloye est une danse traditionnelle du peuple sénoufo pratiquée dans le nord de la Côte d’Ivoire, notamment dans la région de Korhogo. Elle est appelée danse de l’homme-panthère, parce que le danseur imite les mouvements et l’agilité de la panthère, un animal respecté pour sa force, sa rapidité et son courage. Le danseur porte un costume spécial",
+   "date": "2026-02-05",
+   "categories": [
+    "Boloye",
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse traditionnelle sénoufo au festival Porlahla 2026 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Danse_traditionnelle_s%C3%A9noufo_au_festival_Porlahla_2026_02.jpg/1280px-Danse_traditionnelle_s%C3%A9noufo_au_festival_Porlahla_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_traditionnelle_s%C3%A9noufo_au_festival_Porlahla_2026_02.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Danse traditionnelle sénoufo lors du festival Porlahla 2026 à Kouto (nord de la Côte d'Ivoire)",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse des aspirants au poro (en pays sénoufo).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Danse_des_aspirants_au_poro_%28en_pays_s%C3%A9noufo%29.jpg/1280px-Danse_des_aspirants_au_poro_%28en_pays_s%C3%A9noufo%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_des_aspirants_au_poro_(en_pays_s%C3%A9noufo).jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Danse des aspirants au poro en pays sénoufo. Ce sont de jeunes futurs initiés au poro que l'on voit ici lors du festival Porlahla 2026, à Kouto, dans le nord de la Côte d'Ivoire. Le poro est un rite initiatique pratiqué en pays sénoufo, considéré comme étant une organisation sécrète dont la transmission des valeurs se fait par classe de génération dans le bois sacré et par période (7 ans généralement). L'initiation au poro permet au jeune adolescent encore profane, d'être formé et d'être enseign",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse de la procréation (en pays sénoufo) 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Danse_de_la_procr%C3%A9ation_%28en_pays_s%C3%A9noufo%29_01.jpg/1280px-Danse_de_la_procr%C3%A9ation_%28en_pays_s%C3%A9noufo%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_de_la_procr%C3%A9ation_(en_pays_s%C3%A9noufo)_01.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Une dame sénoufo (membre de la troupe Nafana de Bondoukou) exécutant la danse de la procréation lors du festival Porlahla 2026, à Kouto au nord de la Côte d'Ivoire. Cette danse est exécutée en pays sénoufo de la région du Gontougo pour aider les femmes stériles ou en quête d'enfant à procréer.",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Danse Gnougnori 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Danse_Gnougnori_05.jpg/1280px-Danse_Gnougnori_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danse_Gnougnori_05.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Aristidek5maya",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La troupe de San (originaire de la région de la Bagoué au nord de la Côte d'Ivoire, précisément dans le département de Tengrela) exécutant la danse gnougnori au festival Porlahla 2026 à Kouto au nord de la Côte d'Ivoire. La danse gnougnori est une danse rituelle pré-initiatique chez les sénoufos kadilé de la localité de San à Tengrela. Le chapeau sur leur tête est un signe envoyé aux détracteurs pour leur faire savoir qu'ils sont prêts à se défendre en cas d'attaques (surtout mystique).",
+   "date": "2026-02-05",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:L’or doux de Korhogo,trésor vivant de la savane 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/L%E2%80%99or_doux_de_Korhogo%2Ctr%C3%A9sor_vivant_de_la_savane_09.jpg/1280px-L%E2%80%99or_doux_de_Korhogo%2Ctr%C3%A9sor_vivant_de_la_savane_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:L%E2%80%99or_doux_de_Korhogo,tr%C3%A9sor_vivant_de_la_savane_09.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "KONE IF",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Exposition de beurre de karité originaire de Korhogo Lors du festival Porlahla 2026 à Kouto au Nord de la Côte d'Ivoire. Le beurre de karité de Korhogo, né au cœur des savanes du Nord de la Côte d’Ivoire, est bien plus qu’un simple produit naturel : c’est un héritage ancestral transmis de génération en génération. Issu des noix du karité, patiemment récoltées et transformées par des femmes aux savoir-faire précieux, il incarne la richesse culturelle et la générosité de la terre sénoufo. Sa textu",
+   "date": "2026-02-05 11:36:37",
+   "categories": [
+    "Food of Ivory Coast",
+    "Kouto",
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:Mosquée traditionnelle du type Soudanaise 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Mosqu%C3%A9e_traditionnelle_du_type_Soudanaise_01.jpg/1280px-Mosqu%C3%A9e_traditionnelle_du_type_Soudanaise_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mosqu%C3%A9e_traditionnelle_du_type_Soudanaise_01.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "KONE IF",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Mosquée traditionnelle du type Soudanaise à Kouto au Nord de la Côte d'Ivoire. Mosquée traditionnelle du style soudanais, construite principalement en banco (terre crue mélangée à de la paille), caractéristique de l’architecture islamique en Afrique de l’Ouest. Elle présente des murs épais qui protègent de la chaleur, un toit plat soutenu par des poutres en bois apparentes et des contreforts verticaux qui renforcent la structure. Ses minarets en bois, souvent simples ou pointus, servent à l’appe",
+   "date": "2026-02-06 13:18:37",
+   "categories": [
+    "Kouto"
+   ]
+  },
+  {
+   "file": "File:L'intérieur de la mosquée traditionnelle du type Soudanaise 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/L%27int%C3%A9rieur_de_la_mosqu%C3%A9e_traditionnelle_du_type_Soudanaise_10.jpg/1280px-L%27int%C3%A9rieur_de_la_mosqu%C3%A9e_traditionnelle_du_type_Soudanaise_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:L%27int%C3%A9rieur_de_la_mosqu%C3%A9e_traditionnelle_du_type_Soudanaise_10.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "KONE IF",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Mosquée traditionnelle du type Soudanaise à Kouto au Nord de la Côte d'Ivoire. Mosquée traditionnelle du style soudanais, construite principalement en banco (terre crue mélangée à de la paille), caractéristique de l’architecture islamique en Afrique de l’Ouest. Elle présente des murs épais qui protègent de la chaleur, un toit plat soutenu par des poutres en bois apparentes et des contreforts verticaux qui renforcent la structure. Ses minarets en bois, souvent simples ou pointus, servent à l’appe",
+   "date": "2026-02-06 13:22:33",
+   "categories": [
+    "Kouto"
+   ]
+  },
+  {
+   "file": "File:Maison traditionnelle royale de Kouto 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Maison_traditionnelle_royale_de_Kouto_01.jpg/1280px-Maison_traditionnelle_royale_de_Kouto_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Maison_traditionnelle_royale_de_Kouto_01.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "KONE IF",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La maison traditionnelle royale de Kouto est un exemple remarquable de l’architecture sénoufo en Côte d’Ivoire. Située dans la ville de Kouto, elle servait de résidence aux chefs et membres de la royauté locale. Construite principalement en ciment et en bois, elle conserve des éléments décoratifs traditionnels tels que des motifs géométriques et des toits en chaume ou en matériaux locaux adaptés.",
+   "date": "2026-02-08 17:37:47",
+   "categories": [
+    "Kouto"
+   ]
+  },
+  {
+   "file": "File:Maison traditionnelle royale de Kouto 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Maison_traditionnelle_royale_de_Kouto_04.jpg/1280px-Maison_traditionnelle_royale_de_Kouto_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Maison_traditionnelle_royale_de_Kouto_04.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "KONE IF",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La maison traditionnelle royale de Kouto est un exemple remarquable de l’architecture sénoufo en Côte d’Ivoire. Située dans la ville de Kouto, elle servait de résidence aux chefs et membres de la royauté locale. Construite principalement en ciment et en bois, elle conserve des éléments décoratifs traditionnels tels que des motifs géométriques et des toits en chaume ou en matériaux locaux adaptés.",
+   "date": "2026-02-08 17:38:09",
+   "categories": [
+    "Kouto"
+   ]
+  },
+  {
+   "file": "File:Maison traditionnelle royale de Kouto 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Maison_traditionnelle_royale_de_Kouto_05.jpg/1280px-Maison_traditionnelle_royale_de_Kouto_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Maison_traditionnelle_royale_de_Kouto_05.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "KONE IF",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La maison traditionnelle royale de Kouto est un exemple remarquable de l’architecture sénoufo en Côte d’Ivoire. Située dans la ville de Kouto, elle servait de résidence aux chefs et membres de la royauté locale. Construite principalement en ciment et en bois, elle conserve des éléments décoratifs traditionnels tels que des motifs géométriques et des toits en chaume ou en matériaux locaux adaptés.",
+   "date": "2026-02-08 17:38:21",
+   "categories": [
+    "Kouto"
+   ]
+  },
+  {
+   "file": "File:Coiffure en perle 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Coiffure_en_perle_01.jpg/1280px-Coiffure_en_perle_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Coiffure_en_perle_01.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "KONE IF",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Exposition des perles sous plusieurs formes ( colliers, bracelets et boucles d'oreilles) originaire de Korhogo Lors du festival Porlahla 2026 à Kouto au Nord de la Côte d'Ivoire.",
+   "date": "2026-02-05 10:12:41",
+   "categories": [
+    "Ivory Coast",
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:L'arstiste Senoufo Neba Solo 22.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/L%27arstiste_Senoufo_Neba_Solo_22.jpg/1280px-L%27arstiste_Senoufo_Neba_Solo_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:L%27arstiste_Senoufo_Neba_Solo_22.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "KONE IF",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Prestation de l'arstiste Senoufo Neba Solo pendant le festival Porlahla 2026 à Kouto au Nord de la Côte d'Ivoire.",
+   "date": "2026-02-06 23:13:26",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:L'arstiste Senoufo Neba Solo 40.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/L%27arstiste_Senoufo_Neba_Solo_40.jpg/1280px-L%27arstiste_Senoufo_Neba_Solo_40.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:L%27arstiste_Senoufo_Neba_Solo_40.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "KONE IF",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Prestation de l'arstiste Senoufo Neba Solo pendant le festival Porlahla 2026 à Kouto au Nord de la Côte d'Ivoire.",
+   "date": "2026-02-06 23:13:26",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  },
+  {
+   "file": "File:L'artiste Néba Solo 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/L%27artiste_N%C3%A9ba_Solo_02.jpg/1280px-L%27artiste_N%C3%A9ba_Solo_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:L%27artiste_N%C3%A9ba_Solo_02.jpg",
+   "width": 4064,
+   "height": 3048,
+   "artist": "KONE IF",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Prestation de l'artiste Néba Solo lors du festival porlahla 2026 à Kouto au nord de la Côte d'Ivoire",
+   "date": "2026-02-06 23:30:06",
+   "categories": [
+    "Porlahla Festival"
+   ]
+  }
+ ]
+}

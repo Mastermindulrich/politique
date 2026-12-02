@@ -1,0 +1,39 @@
+{
+ "id": 175,
+ "name": "Anoumaba",
+ "department": "M'Batto",
+ "region": "Moronou",
+ "wikidata": "Q2852405",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q993427",
+   "name": "Bruno Kouamé",
+   "description": "évêque ivoirien",
+   "occupations": "évêque catholique, prêtre catholique, théologien ou théologienne",
+   "born": "1927-12-16",
+   "died": "2021-05-17",
+   "fr": "https://fr.wikipedia.org/wiki/Bruno_Kouam%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Bruno_Kouam%C3%A9",
+   "sitelinks": 7
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3198655",
+   "name": "Kongoti",
+   "description": "localité de la Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kongoti",
+   "sitelinks": 3
+  }
+ ],
+ "en": {
+  "title": "Anoumaba",
+  "url": "https://en.wikipedia.org/wiki/Anoumaba",
+  "text": "Anoumaba is a town in south-central Ivory Coast. It is a sub-prefecture and commune of M'Batto Department in Moronou Region, Lacs District. The border with Lagunes District is 10 kilometres south of the town.\nIn 2014, the population of the sub-prefecture of Anoumaba was 19,463. \n\n\n== Villages ==\nThe 13 villages of the sub-prefecture of Anoumaba and their population in 2014 are:\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": []
+}

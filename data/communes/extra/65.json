@@ -1,0 +1,59 @@
+{
+ "id": 65,
+ "name": "Alépé",
+ "department": "Alépé",
+ "region": "La Mé",
+ "wikidata": "Q2840741",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q58009696",
+   "name": "Wilfried Eza",
+   "description": "association football player",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-12-28",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Wilfried_Eza",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q135271981",
+   "name": "Hermann Aboa",
+   "description": "journaliste ivoirien",
+   "occupations": "journaliste",
+   "born": "",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q126871475",
+   "name": "Réserve naturelle de Mabi-Yaya",
+   "description": "réserve naturelle en Côte d'Ivoire",
+   "type": "réserve naturelle",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/R%C3%A9serve_naturelle_de_Mabi-Yaya",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130581721",
+   "name": "Mopodji",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mopodji",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Alépé",
+  "url": "https://en.wikipedia.org/wiki/Al%C3%A9p%C3%A9",
+  "text": "Alépé is a town in south-eastern Ivory Coast. It is a sub-prefecture of and the seat of Alépé Department in La Mé Region, Lagunes District. Alépé is also  a commune.\n\n\n== Notable people ==\nWilfried Eza, footballer\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": []
+}

@@ -1,0 +1,117 @@
+{
+ "id": 85,
+ "name": "Sinfra",
+ "department": "Sinfra",
+ "region": "Marahoué",
+ "wikidata": "Q12709357",
+ "facts": {
+  "elevation_m": 265.0
+ },
+ "people": [
+  {
+   "qid": "Q3430779",
+   "name": "Alhassane Dosso",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-12-27",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Alhassane_Dosso",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q123126927",
+   "name": "Jacques Assahoré Konan",
+   "description": "homme politique ivoirien",
+   "occupations": "",
+   "born": "1961-07-08",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jacques_Assahor%C3%A9_Konan",
+   "en": "",
+   "sitelinks": 2
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q141756222",
+   "name": "PETIT-BOUAKÉ",
+   "description": "",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141756271",
+   "name": "TIÉKORODOUGOU",
+   "description": "",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141756294",
+   "name": "ZÉDUÉKRO",
+   "description": "",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141756305",
+   "name": "KARAMOGOSSO",
+   "description": "",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141756319",
+   "name": "KAYETA",
+   "description": "",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141756334",
+   "name": "KOUMOUDJI",
+   "description": "",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Sinfra",
+  "url": "https://en.wikipedia.org/wiki/Sinfra",
+  "text": "Sinfra is a city in central Ivory Coast. It is a sub-prefecture and the seat of Sinfra Department in Marahoué Region, Sassandra-Marahoué District. Sinfra is also a commune.\nIn 2021, the population of the sub-prefecture of Sinfra was 137,210.\n\n\n== Villages ==\nThe 26 villages of the sub-prefecture of Sinfra and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Sinfra (département)",
+  "url": "https://fr.wikipedia.org/wiki/Sinfra_(d%C3%A9partement)",
+  "text": "Le département de Sinfra est un département de Côte d'Ivoire portant le nom de son chef-lieu, la ville de Sinfra. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Image d'entrée de la mairie de Sinfra.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Image_d%27entr%C3%A9e_de_la_mairie_de_Sinfra.jpg/1280px-Image_d%27entr%C3%A9e_de_la_mairie_de_Sinfra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Image_d%27entr%C3%A9e_de_la_mairie_de_Sinfra.jpg",
+   "width": 3264,
+   "height": 1472,
+   "artist": "Célin5",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "vue de face d'une image d'entrée de la maire de Sinfra",
+   "date": "2021-08-17 11:49:15",
+   "categories": [
+    "Sinfra"
+   ]
+  }
+ ]
+}

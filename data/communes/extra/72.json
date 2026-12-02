@@ -1,0 +1,150 @@
+{
+ "id": 72,
+ "name": "Bangolo",
+ "department": "Bangolo",
+ "region": "Guémon",
+ "wikidata": "Q2882487",
+ "facts": {
+  "elevation_m": 264.0
+ },
+ "people": [
+  {
+   "qid": "Q137939471",
+   "name": "Eddy Doué",
+   "description": "Ivorian footballer (born 2005)",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2005-12-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Eddy_Dou%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Eddy_Dou%C3%A9",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q107042361",
+   "name": "Sadia Olivier Bleu",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1997-12-26",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Sadia_Olivier_Bleu",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q132012311",
+   "name": "Jean-Paul Mehansio",
+   "description": "danseur, chorégraphe, professeur de danse patrimoniale et contemporaine",
+   "occupations": "danseur ou danseuse classique, chorégraphe",
+   "born": "1986-12-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Paul_Mehansio",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141451131",
+   "name": "Emmanuel Axel Gbaou",
+   "description": "maître-chocolatier ivoirien",
+   "occupations": "chocolatier ou chocolatière",
+   "born": "1983-09-17",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3576142",
+   "name": "Zou",
+   "description": "localité située dans le département de Bangolo en Côte d'Ivoire",
+   "type": "établissement humain",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Zou_(Bangolo)",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141586183",
+   "name": "Forêt classée de Scio",
+   "description": "aire protégée en Côte d'Ivoire",
+   "type": "aire protégée",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/For%C3%AAt_class%C3%A9e_de_Scio",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q140192759",
+   "name": "Q140192759",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q140502535",
+   "name": "Guinglo-zia",
+   "description": "localité en Cote d'ivoire",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q140502543",
+   "name": "Bangolo Zonfaely",
+   "description": "localité en Côte d'Ivoire",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q140502544",
+   "name": "Bably",
+   "description": "En Côte d'Ivoire",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q140504116",
+   "name": "Beon-Gohouo",
+   "description": "localité en Côte d'ivoire",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q140504320",
+   "name": "Beon-Zagna",
+   "description": "localité en Côte d'ivoire",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q140504521",
+   "name": "Binao",
+   "description": "localité en Côte d'ivoire",
+   "type": "village",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Bangolo",
+  "url": "https://en.wikipedia.org/wiki/Bangolo",
+  "text": "Bangolo is a town in western Ivory Coast. It is a sub-prefecture of and the seat of Bangolo Department in Guémon Region, Montagnes District. Bangolo is also a commune.\nIn 2021, the population of the sub-prefecture of Bangolo was 56,415.\n\n\n== Villages ==\nThe 21 villages of the sub-prefecture of Bangolo and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Bangolo (département)",
+  "url": "https://fr.wikipedia.org/wiki/Bangolo_(d%C3%A9partement)",
+  "text": "Le département de Bangolo est un département de Côte d'Ivoire. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

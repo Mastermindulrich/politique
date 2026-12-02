@@ -1,0 +1,1107 @@
+{
+ "id": 9,
+ "name": "Treichville",
+ "department": "Abidjan",
+ "region": "District autonome d'Abidjan",
+ "wikidata": "Q493643",
+ "facts": {
+  "elevation_m": 5.0,
+  "commonsCategory": "Treichville",
+  "twinTowns": [
+   "Kumasi"
+  ]
+ },
+ "people": [
+  {
+   "qid": "Q362848",
+   "name": "Steve Gohouri",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1981-02-08",
+   "died": "2015-12-31",
+   "fr": "https://fr.wikipedia.org/wiki/Steve_Gohouri",
+   "en": "https://en.wikipedia.org/wiki/Steve_Gohouri",
+   "sitelinks": 31
+  },
+  {
+   "qid": "Q362848",
+   "name": "Steve Gohouri",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1981-02-08",
+   "died": "2015-12-12",
+   "fr": "https://fr.wikipedia.org/wiki/Steve_Gohouri",
+   "en": "https://en.wikipedia.org/wiki/Steve_Gohouri",
+   "sitelinks": 31
+  },
+  {
+   "qid": "Q1388413",
+   "name": "Laurent Pokou",
+   "description": "footballeur ivoirien",
+   "occupations": "entraîneur ou entraîneuse de football, footballeur ou footballeuse",
+   "born": "1947-10-08",
+   "died": "2016-11-13",
+   "fr": "https://fr.wikipedia.org/wiki/Laurent_Pokou",
+   "en": "https://en.wikipedia.org/wiki/Laurent_Pokou",
+   "sitelinks": 19
+  },
+  {
+   "qid": "Q1388413",
+   "name": "Laurent Pokou",
+   "description": "footballeur ivoirien",
+   "occupations": "entraîneur ou entraîneuse de football, footballeur ou footballeuse",
+   "born": "1947-08-10",
+   "died": "2016-11-13",
+   "fr": "https://fr.wikipedia.org/wiki/Laurent_Pokou",
+   "en": "https://en.wikipedia.org/wiki/Laurent_Pokou",
+   "sitelinks": 19
+  },
+  {
+   "qid": "Q2525318",
+   "name": "François Zahoui",
+   "description": "footballeur et entraîneur ivoirien",
+   "occupations": "entraîneur ou entraîneuse de football, footballeur ou footballeuse",
+   "born": "1962-08-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Zahoui",
+   "en": "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Zahoui",
+   "sitelinks": 11
+  },
+  {
+   "qid": "Q3326238",
+   "name": "Moussa Traoré",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1971-12-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Moussa_Traor%C3%A9_(football,_1971)",
+   "en": "https://en.wikipedia.org/wiki/Moussa_Traor%C3%A9_(footballer,_born_1971)",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q9205728",
+   "name": "Delmas Obou",
+   "description": "athlète italien",
+   "occupations": "athlète, bobeur ou bobeuse",
+   "born": "1991-10-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Delmas_Obou",
+   "en": "https://en.wikipedia.org/wiki/Delmas_Obou",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q124683166",
+   "name": "Elie Bacari",
+   "description": "athlète belge",
+   "occupations": "athlète",
+   "born": "2003-10-14",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Elie_Bacari",
+   "en": "https://en.wikipedia.org/wiki/Elie_Bacari",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q1307401",
+   "name": "Paul Yemboaro Ouédraogo",
+   "description": "prélat catholique ivoirien",
+   "occupations": "prêtre catholique, évêque catholique",
+   "born": "1948-05-03",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Paul_Ou%C3%A9draogo",
+   "en": "https://en.wikipedia.org/wiki/Paul_Yemboaro_Ou%C3%A9draogo",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q10554358",
+   "name": "Georges Griffiths",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-02-24",
+   "died": "2017-10-05",
+   "fr": "https://fr.wikipedia.org/wiki/Georges_Griffiths",
+   "en": "https://en.wikipedia.org/wiki/Georges_Griffiths",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q18619972",
+   "name": "Esmei Cecile Amari",
+   "description": "joueuse de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-11-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Cecile_Esmei_Amari",
+   "en": "https://en.wikipedia.org/wiki/Cecile_Esmei_Amari",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q136557211",
+   "name": "Jean-Pierre Tanoh Tiémélé",
+   "description": "prélat catholique ivoirien",
+   "occupations": "prêtre catholique, évêque catholique",
+   "born": "1969-02-22",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Pierre_Tanoh_Ti%C3%A9m%C3%A9l%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Jean-Pierre_Tanoh_Ti%C3%A9m%C3%A9l%C3%A9",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q2017274",
+   "name": "Mamadou Zaré",
+   "description": "Ivorian football manager (1964-2007)",
+   "occupations": "entraîneur ou entraîneuse de football, footballeur ou footballeuse",
+   "born": "1964-05-19",
+   "died": "2007-05-04",
+   "fr": "https://fr.wikipedia.org/wiki/Mamadou_Zar%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Mamadou_Zar%C3%A9",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q20241064",
+   "name": "Déborah Sananes",
+   "description": "athlète française",
+   "occupations": "athlète",
+   "born": "1995-10-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/D%C3%A9borah_Sananes",
+   "en": "https://en.wikipedia.org/wiki/D%C3%A9borah_Sananes",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q4809092",
+   "name": "Assita Touré",
+   "description": "nageuse ivoirienne",
+   "occupations": "nageur ou nageuse",
+   "born": "1992-11-24",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Assita_Tour%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Assita_Toure",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3479162",
+   "name": "Serge-Alain Liri",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1979-03-23",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Serge-Alain_Liri",
+   "en": "https://en.wikipedia.org/wiki/Alain_Liri",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3192666",
+   "name": "Kani Kouyaté",
+   "description": "joueuse de basket-ball ivoirienne",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1990-08-08",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kani_Kouyat%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Kani_Kouyat%C3%A9",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q18384617",
+   "name": "Abdourahmane Cissé",
+   "description": "ministre ivoirien",
+   "occupations": "personnalité politique, ingénieur ou ingénieure, ministre, opérateur ou opératrice de marchés financiers",
+   "born": "1981-08-06",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abdourahmane_Ciss%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Abdourahmane_Ciss%C3%A9",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3103526",
+   "name": "Georges Taï Benson",
+   "description": "animateur ivoirien de télévision",
+   "occupations": "animateur ou animatrice de télévision",
+   "born": "1946-01-25",
+   "died": "2026-09-25",
+   "fr": "https://fr.wikipedia.org/wiki/Georges_Ta%C3%AF_Benson",
+   "en": "https://en.wikipedia.org/wiki/Georges_Ta%C3%AF_Benson",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q2827764",
+   "name": "Aïchata Diomandé",
+   "description": "joueuse de basket-ball ivoirienne",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1988-07-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/A%C3%AFchata_Diomand%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/A%C3%AFchata_Diomande",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q2827764",
+   "name": "Aïchata Diomandé",
+   "description": "joueuse de basket-ball ivoirienne",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1984-07-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/A%C3%AFchata_Diomand%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/A%C3%AFchata_Diomande",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q2868337",
+   "name": "Assétou Kolga",
+   "description": "joueuse de basket-ball ivoirienne",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1988-04-24",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ass%C3%A9tou_Kolga",
+   "en": "https://en.wikipedia.org/wiki/Ass%C3%A9tou_Kolga",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3291197",
+   "name": "Mariam Kolga",
+   "description": "joueuse ivoirienne de basket-ball",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1983-05-31",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mariam_Kolga",
+   "en": "https://en.wikipedia.org/wiki/Mariame_Kolga",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q39522777",
+   "name": "Cédric Bah",
+   "description": "joueur de basket-ball ivoirien",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1994-05-11",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/C%C3%A9dric_Bah",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q66736140",
+   "name": "Hanna Mabelle Amani",
+   "description": "joueuse ivoirienne de basket-ball",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1996-04-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Hanna_Mabelle_Amani",
+   "en": "https://en.wikipedia.org/wiki/Hanna_Amani",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q100243004",
+   "name": "Manuella Ollo",
+   "description": "femme d'affaires ivoirienne",
+   "occupations": "personnalité du monde des affaires",
+   "born": "1985-08-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Manuella_Ollo",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q55554498",
+   "name": "Alain Kouadio",
+   "description": "entrepreneur ivoirien",
+   "occupations": "entrepreneur ou entrepreneuse",
+   "born": "1965-06-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Alain_Kouadio",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3479369",
+   "name": "Serge Kassi",
+   "description": "chanteur ivoirien",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1962-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Serge_Kassi",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q108296105",
+   "name": "Kobena Amed",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1997-11-10",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Kobena_Amed",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q24743218",
+   "name": "Andaman Koffi",
+   "description": "joueur de basket-ball ivoirien",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1985-05-18",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Andaman_Koffi",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q66368773",
+   "name": "Mariama Kouyaté",
+   "description": "joueuse ivoirienne de basket-ball",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1988-06-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mariama_Kouyat%C3%A9",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q66499316",
+   "name": "Safiétou Kolga",
+   "description": "joueuse ivoirienne de basket-ball",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1997-03-27",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Safi%C3%A9tou_Kolga",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q66736286",
+   "name": "Irène Bognini",
+   "description": "joueuse ivoirienne de basket-ball",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1997-04-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ir%C3%A8ne_Bognini",
+   "en": "https://en.wikipedia.org/wiki/Ir%C3%A9ne_Bognini",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q137800203",
+   "name": "Nabaloum Dramane",
+   "description": "boxeur burkinabè",
+   "occupations": "boxeur professionnel",
+   "born": "1967-01-01",
+   "died": "2026-01-15",
+   "fr": "https://fr.wikipedia.org/wiki/Nabaloum_Dramane",
+   "en": "https://en.wikipedia.org/wiki/Nabaloum_Dramane",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q129984590",
+   "name": "Adjaratou Traoré",
+   "description": "femme politique ivoirienne",
+   "occupations": "personnalité politique",
+   "born": "1971-03-30",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Adjaratou_Traor%C3%A9",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130340827",
+   "name": "Mathieu Babaud Darret",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1950-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mathieu_Babaud_Darret",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q126223835",
+   "name": "Amie Kouamé",
+   "description": "entrepreneuse ivoirienne",
+   "occupations": "entrepreneur ou entrepreneuse",
+   "born": "1984-10-08",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Amie_Kouam%C3%A9",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q2879903",
+   "name": "Bailly Spinto",
+   "description": "chanteur ivoirien",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1951-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bailly_Spinto",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3179061",
+   "name": "Jimmy Hyacinthe",
+   "description": "musicien et chanteur ivoirien",
+   "occupations": "chanteur ou chanteuse, musicien ou musicienne",
+   "born": "2000-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jimmy_Hyacinthe",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q113389430",
+   "name": "Kéké Kassiry",
+   "description": "auteur-compositeur, chanteur et guitariste ivoirien",
+   "occupations": "chanteur ou chanteuse, auteur-compositeur ou autrice-compositrice, guitariste, danseur ou danseuse",
+   "born": "1954-03-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/K%C3%A9k%C3%A9_Kassiry",
+   "en": "",
+   "sitelinks": 1
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3361150",
+   "name": "palais des sports de Treichville",
+   "description": "sports venue",
+   "type": "installation sportive",
+   "image": "Cipalaisdessports.JPG",
+   "fr": "https://fr.wikipedia.org/wiki/Palais_des_sports_de_Treichville",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3361061",
+   "name": "Palais de la culture d'Abidjan",
+   "description": "temple of culture in Abidjan, Ivory Coast",
+   "type": "entreprise",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Palais_de_la_culture_Bernard_Binlin-Dadi%C3%A9_d%27Abidjan",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q2931980",
+   "name": "Club sportif d'Abidjan",
+   "description": "club ivoirien de basket-ball",
+   "type": "équipe de basket-ball",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Club_sportif_d%27Abidjan_Treichville",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3364323",
+   "name": "parc des sports de Treichville",
+   "description": "stade à Abidjan",
+   "type": "stade",
+   "image": "Parc des Sports de Treich.PNG",
+   "fr": "https://fr.wikipedia.org/wiki/Parc_des_sports_de_Treichville",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q123604495",
+   "name": "Office national des sports (Côte d'Ivoire)",
+   "description": "institution publique en charge de la gestion des infrastructures sportives ivoiriennes",
+   "type": "établissement public national à caractère administratif",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Office_national_des_sports_(C%C3%B4te_d%27Ivoire)",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q122290679",
+   "name": "Centre de Recherche en Ecologie en Côte d'Ivoire",
+   "description": "centre de recherche constitué de laboratoires",
+   "type": "centre de recherche",
+   "image": "Centre de Recherche en Ecologie Côte d'Ivoire.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141195436",
+   "name": "Palais de la culture",
+   "description": "Centre culturel et artistique",
+   "type": "centre culturel",
+   "image": "Palais de la culture de Treichville.JPG",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Treichville",
+  "url": "https://en.wikipedia.org/wiki/Treichville",
+  "text": "Treichville is a neighborhood in Abidjan, Ivory Coast. It is one of the 10 urban communes of the city. Treichville is one of four communes of Abidjan that are entirely south of Ébrié Lagoon, the others being Port-Bouët, Koumassi, and Marcory.\nTreichville is known as one of the most lively neighborhoods in Abidjan, especially around the Crossroad France-Amérique. The streets in Treichville do not have names but are numbered from 1 to 47. The commune is served by a railway station belonging to the RAN. The railway offers a passenger service to Ouagadougou, in Burkina Faso, which takes around 30 hours.\nThe Autonomous Port of Abidjan is located in Treichville.\nTreichville's name comes from Marcel Treich-Laplène (1860–1890), who was a French resident in Ivory Coast. Its current mayor, first elected at the municipal election in March 2001, is François Amichia, former minister of tourism.\nIn March and April 2011, Treichville was caught up in the 2010–2011 Ivorian crisis and many people there were killed.\n\n\n== Monuments and infrastructure ==\nState swimming pool of Treichville\nOmnisport Palace of Treichville\nSports Park\nCultural Palace\nAbidjan Racecourse\nThe Living Room (former Boulevard of Stars)\n\n\n== Twinships ==\nThe city is twinned to:\n\n Kumasi in Ghana\n Lamentin in France (Soon)\n\n\n== Images ==\n\n\n== Notes ==\n\n\n== External links ==\n\nCathedral of Treichville Early 20th century image of Cathedral of Treichville at USC\nMosquée de Treichville Picture of the Treichville mosque, showing its location on a map of Abidjan"
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Le Plateau depuis Treichville – Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Le_Plateau_depuis_Treichville_%E2%80%93_Abidjan.jpg/1280px-Le_Plateau_depuis_Treichville_%E2%80%93_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_Plateau_depuis_Treichville_%E2%80%93_Abidjan.jpg",
+   "width": 5940,
+   "height": 2225,
+   "artist": "Edison McCullen",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Le Plateau depuis Treichville à Abidjan",
+   "date": "2026-02-22 20:18:45",
+   "categories": [
+    "Abidjan in the 2020s",
+    "Buildings in Abidjan",
+    "Night in Abidjan",
+    "Plateau, Ivory Coast",
+    "Views of Abidjan"
+   ]
+  },
+  {
+   "file": "File:Le ponton et le pont.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Le_ponton_et_le_pont.jpg/1280px-Le_ponton_et_le_pont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_ponton_et_le_pont.jpg",
+   "width": 5827,
+   "height": 3885,
+   "artist": "Batipka",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "le ponton d'un quai de gare lagunaire et le pont Charles-de-Gaulle, Abidjan, Treicheville",
+   "date": "2020-03-07 08:41:23",
+   "categories": [
+    "Bridges in Ivory Coast",
+    "Treichville"
+   ]
+  },
+  {
+   "file": "File:Lagune Abidjan 3388.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Lagune_Abidjan_3388.jpg/1280px-Lagune_Abidjan_3388.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lagune_Abidjan_3388.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "GuillaumeG",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Gare lagunaire de Treichville.",
+   "date": "2018-06-17 16:18:21",
+   "categories": [
+    "Transport in Abidjan",
+    "Treichville"
+   ]
+  },
+  {
+   "file": "File:Bahnhof Treichville 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Bahnhof_Treichville_3.jpg/1280px-Bahnhof_Treichville_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bahnhof_Treichville_3.jpg",
+   "width": 4608,
+   "height": 2592,
+   "artist": "Gregor Rom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Bahnhof Treichville, Schalterbereich",
+   "date": "2017-10-22 15:56:26",
+   "categories": [
+    "Gare ferroviaire Treichville"
+   ]
+  },
+  {
+   "file": "File:Bahnhof Treichville 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Bahnhof_Treichville_2.jpg/1280px-Bahnhof_Treichville_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bahnhof_Treichville_2.jpg",
+   "width": 4608,
+   "height": 2592,
+   "artist": "Gregor Rom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "im Bahnhof Treichville",
+   "date": "2017-10-22 15:57:15",
+   "categories": [
+    "Gare ferroviaire Treichville"
+   ]
+  },
+  {
+   "file": "File:Palais de la culture de Treichville.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Palais_de_la_culture_de_Treichville.JPG/1280px-Palais_de_la_culture_de_Treichville.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Palais_de_la_culture_de_Treichville.JPG",
+   "width": 4320,
+   "height": 1657,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Vue du plateau du palais de la culture de Treichville.",
+   "date": "2010-05-07 01:52:36",
+   "categories": [
+    "Treichville"
+   ]
+  },
+  {
+   "file": "File:Abidjan Plateau.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Abidjan_Plateau.png/1280px-Abidjan_Plateau.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Abidjan_Plateau.png",
+   "width": 4272,
+   "height": 2848,
+   "artist": "ព្រះមហាក្សត្ររាជ",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "View of the central business district of Le Plateau in Abidjan in January 2025 from the Tour F under construction. In the background the commune of Treichville and the port of Abidjan. On the horizon the Atlantic Ocean.",
+   "date": "2025-01-10",
+   "categories": [
+    "Aerial photographs of Abidjan",
+    "Plateau, Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Dispensaire de la mairie de treicheville.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Dispensaire_de_la_mairie_de_treicheville.jpg/1280px-Dispensaire_de_la_mairie_de_treicheville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dispensaire_de_la_mairie_de_treicheville.jpg",
+   "width": 4032,
+   "height": 2268,
+   "artist": "Petrus yh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "La photo de l'entrée principale du dispensaire de la mairie de treicheville.",
+   "date": "2023-09-14 14:47:07",
+   "categories": [
+    "Armorial district d'Abidjan",
+    "Dispensaries in Ivory Coast",
+    "Treichville",
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Treichville market 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Treichville_market_2.jpg/1280px-Treichville_market_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Treichville_market_2.jpg",
+   "width": 4032,
+   "height": 3024,
+   "artist": "Anthere",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Treichville market in Abidjan",
+   "date": "2023-09-25 11:24:46",
+   "categories": [
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:Marché de Treichville.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/March%C3%A9_de_Treichville.jpg/1280px-March%C3%A9_de_Treichville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Treichville.jpg",
+   "width": 4000,
+   "height": 2256,
+   "artist": "Alex Sirac",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Marché de Treichville",
+   "date": "2023-09-24 13:57:54",
+   "categories": [
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:Marché de Treichville 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/March%C3%A9_de_Treichville_12.jpg/1280px-March%C3%A9_de_Treichville_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Treichville_12.jpg",
+   "width": 4000,
+   "height": 2256,
+   "artist": "Alex Sirac",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Marché de Treichville",
+   "date": "2023-09-24 13:57:57",
+   "categories": [
+    "Beadwork from Africa",
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:Marché de Treichville 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/March%C3%A9_de_Treichville_3.jpg/1280px-March%C3%A9_de_Treichville_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Treichville_3.jpg",
+   "width": 4000,
+   "height": 2256,
+   "artist": "Alex Sirac",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Marché de Treichville",
+   "date": "2023-09-24 14:06:34",
+   "categories": [
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:Marché de Treichville 5.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/March%C3%A9_de_Treichville_5.jpg/1280px-March%C3%A9_de_Treichville_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Treichville_5.jpg",
+   "width": 4000,
+   "height": 2256,
+   "artist": "Alex Sirac",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Vue depuis l'étage du marché de Treichville",
+   "date": "2023-09-24 14:06:36",
+   "categories": [
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:Marché de Treichville 6.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/March%C3%A9_de_Treichville_6.jpg/1280px-March%C3%A9_de_Treichville_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Treichville_6.jpg",
+   "width": 4000,
+   "height": 2256,
+   "artist": "Alex Sirac",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Marché de Treichville",
+   "date": "2023-09-24 14:06:40",
+   "categories": [
+    "2023 in Abidjan",
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:Marché de Treichville 7.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/March%C3%A9_de_Treichville_7.jpg/1280px-March%C3%A9_de_Treichville_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Treichville_7.jpg",
+   "width": 4000,
+   "height": 2256,
+   "artist": "Alex Sirac",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Marché de Treichville",
+   "date": "2023-09-24 14:11:07",
+   "categories": [
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:Marché de Treichville 8.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/March%C3%A9_de_Treichville_8.jpg/1280px-March%C3%A9_de_Treichville_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Treichville_8.jpg",
+   "width": 4000,
+   "height": 2256,
+   "artist": "Alex Sirac",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Marché de Treichville",
+   "date": "2023-09-24 14:11:09",
+   "categories": [
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:Marché de Treichville 157.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/March%C3%A9_de_Treichville_157.jpg/1280px-March%C3%A9_de_Treichville_157.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Treichville_157.jpg",
+   "width": 4000,
+   "height": 2256,
+   "artist": "Alex Sirac",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Marché de Treichville",
+   "date": "2023-09-24 14:11:16",
+   "categories": [
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:Marché de Treichville 9.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/March%C3%A9_de_Treichville_9.jpg/1280px-March%C3%A9_de_Treichville_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Treichville_9.jpg",
+   "width": 4000,
+   "height": 2256,
+   "artist": "Alex Sirac",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Marché de Treichville",
+   "date": "2023-09-24 14:11:28",
+   "categories": [
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:Marché de Treichville 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/March%C3%A9_de_Treichville_11.jpg/1280px-March%C3%A9_de_Treichville_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Treichville_11.jpg",
+   "width": 4000,
+   "height": 2256,
+   "artist": "Alex Sirac",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Marché de Treichville",
+   "date": "2023-09-24 14:35:29",
+   "categories": [
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:Marché de Treichville 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/March%C3%A9_de_Treichville_10.jpg/1280px-March%C3%A9_de_Treichville_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_de_Treichville_10.jpg",
+   "width": 4000,
+   "height": 2256,
+   "artist": "Alex Sirac",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Marché de Treichville",
+   "date": "2023-09-24 14:35:28",
+   "categories": [
+    "2023 in Abidjan",
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:ROMANDROME Bibliothèque sociale 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/ROMANDROME_Biblioth%C3%A8que_sociale_02.jpg/1280px-ROMANDROME_Biblioth%C3%A8que_sociale_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ROMANDROME_Biblioth%C3%A8que_sociale_02.jpg",
+   "width": 3936,
+   "height": 1728,
+   "artist": "Kahoutoure",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Façade principale de la bibliothèque sociale \"le Romandroom\"",
+   "date": "2024-04-26 11:29:42",
+   "categories": [
+    "Libraries in Ivory Coast",
+    "Literature",
+    "Treichville"
+   ]
+  },
+  {
+   "file": "File:ROMANDROME Bibliothèque sociale 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/ROMANDROME_Biblioth%C3%A8que_sociale_01.jpg/1280px-ROMANDROME_Biblioth%C3%A8que_sociale_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ROMANDROME_Biblioth%C3%A8que_sociale_01.jpg",
+   "width": 3936,
+   "height": 1728,
+   "artist": "Kahoutoure",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Façade principale de la bibliothèque sociale \"le Romandroom\"",
+   "date": "2024-04-26 11:29:42",
+   "categories": [
+    "Libraries in Ivory Coast",
+    "Literature",
+    "Treichville"
+   ]
+  },
+  {
+   "file": "File:Bateau Bus, Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Bateau_Bus%2C_Abidjan.jpg/1280px-Bateau_Bus%2C_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bateau_Bus,_Abidjan.jpg",
+   "width": 3648,
+   "height": 2736,
+   "artist": "Ángeles Jurado",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "In Abidjan, the economic capital of Ivory Coast, transportation via the Ébrié Lagoon has been carried out by bateau bus since 1980, when the first terminal opened in Le Plateau (the city's business district). SOTRA holds a monopoly over waterway transport with 70% of the market, 20 passenger boats called \"boat buses,\" and four waterway terminals in Le Plateau, Treichville, Abobo-Doumé, and Cocody-Blokhaus. Transport by boat costs between 100 and 200 CFA francs, and helps to relieve traffic conge",
+   "date": "2015-05-08 06:45:15",
+   "categories": [
+    "Port of Abidjan",
+    "Transport in Abidjan"
+   ]
+  },
+  {
+   "file": "File:Cipalaisdessports.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Cipalaisdessports.JPG/1280px-Cipalaisdessports.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cipalaisdessports.JPG",
+   "width": 3543,
+   "height": 2467,
+   "artist": "Zenman",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "description": "Palais des sports de Treichville (Côte d'Ivoire)",
+   "date": "2008-04-22",
+   "categories": [
+    "2008 in Abidjan",
+    "Badminton venues in Ivory Coast",
+    "Buildings in Abidjan",
+    "Palais des sports de Treichville",
+    "Stadiums in Ivory Coast",
+    "Treichville"
+   ]
+  },
+  {
+   "file": "File:Pont de Gaulle et Treichville, Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Pont_de_Gaulle_et_Treichville%2C_Abidjan.jpg/1280px-Pont_de_Gaulle_et_Treichville%2C_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_de_Gaulle_et_Treichville,_Abidjan.jpg",
+   "width": 3072,
+   "height": 1010,
+   "artist": "abdallahh",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Pont de Gaulle et Treichville, Abidjan",
+   "date": "2009-10-10 07:00:27",
+   "categories": [
+    "Pont Charles-de-Gaulle (Abidjan)",
+    "Treichville",
+    "Views of Abidjan"
+   ]
+  },
+  {
+   "file": "File:Siège CIE et SODECI Treichville.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Si%C3%A8ge_CIE_et_SODECI_Treichville.jpg/1280px-Si%C3%A8ge_CIE_et_SODECI_Treichville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Si%C3%A8ge_CIE_et_SODECI_Treichville.jpg",
+   "width": 3072,
+   "height": 2304,
+   "artist": "Hussein Abdallah",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Buildings hosting the offices of the Society for water distribution in Côte d'Ivoire and of the Ivorian Electricity Company.",
+   "date": "2009-10-10",
+   "categories": [
+    "Abidjan in the 2000s",
+    "Buildings in Abidjan",
+    "Treichville"
+   ]
+  },
+  {
+   "file": "File:2009 Abidjan Treichville 4018017746.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/2009_Abidjan_Treichville_4018017746.jpg/1280px-2009_Abidjan_Treichville_4018017746.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:2009_Abidjan_Treichville_4018017746.jpg",
+   "width": 3072,
+   "height": 2304,
+   "artist": "abdallahh from Montréal, Canada",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Travaux d'aménagement, Abidjan - Treichville",
+   "date": "2009-10-10 06:23",
+   "categories": [
+    "Abidjan in the 2000s",
+    "Treichville"
+   ]
+  },
+  {
+   "file": "File:Treichville market 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Treichville_market_1.jpg/1280px-Treichville_market_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Treichville_market_1.jpg",
+   "width": 3024,
+   "height": 4032,
+   "artist": "Anthere",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Treichville market in Abidjan",
+   "date": "2023-09-25 11:38:16",
+   "categories": [
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:Treichville market 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Treichville_market_3.jpg/1280px-Treichville_market_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Treichville_market_3.jpg",
+   "width": 3024,
+   "height": 4032,
+   "artist": "Anthere",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Treichville market in Abidjan",
+   "date": "2023-09-25 10:24:47",
+   "categories": [
+    "Treichville market"
+   ]
+  },
+  {
+   "file": "File:Bahnhof Treichville Abfahrtplan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Bahnhof_Treichville_Abfahrtplan.jpg/1280px-Bahnhof_Treichville_Abfahrtplan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bahnhof_Treichville_Abfahrtplan.jpg",
+   "width": 2592,
+   "height": 4608,
+   "artist": "Gregor Rom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Bahnhof Treichville, Abfahrtplan",
+   "date": "2017-10-22 15:56:05",
+   "categories": [
+    "Gare ferroviaire Treichville"
+   ]
+  },
+  {
+   "file": "File:RCI-Abidjan-Trecheville-Marché aux tissus.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/RCI-Abidjan-Trecheville-March%C3%A9_aux_tissus.jpg/1280px-RCI-Abidjan-Trecheville-March%C3%A9_aux_tissus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:RCI-Abidjan-Trecheville-March%C3%A9_aux_tissus.jpg",
+   "width": 1920,
+   "height": 2560,
+   "artist": "WILLAV-FR",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image with the theme \"Home + Habitat in Africa\" from:",
+   "date": "2009-07-30 13:52:29",
+   "categories": [
+    "Markets in Abidjan",
+    "Shops in Ivory Coast",
+    "Treichville"
+   ]
+  },
+  {
+   "file": "File:Sidney Karam né Gbané Karamoko Sidiki 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Sidney_Karam_n%C3%A9_Gban%C3%A9_Karamoko_Sidiki_01.jpg/1280px-Sidney_Karam_n%C3%A9_Gban%C3%A9_Karamoko_Sidiki_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sidney_Karam_n%C3%A9_Gban%C3%A9_Karamoko_Sidiki_01.jpg",
+   "width": 1728,
+   "height": 3936,
+   "artist": "Kahoutoure",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Sidney Karam l' humoriste imitateur de voix ivoirien devant la façade du Romandroom",
+   "date": "2024-04-26 11:52:20",
+   "categories": [
+    "Libraries in Ivory Coast",
+    "Treichville"
+   ]
+  },
+  {
+   "file": "File:Sidney Karam né Gbané Karamoko Sidiki 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Sidney_Karam_n%C3%A9_Gban%C3%A9_Karamoko_Sidiki_02.jpg/1280px-Sidney_Karam_n%C3%A9_Gban%C3%A9_Karamoko_Sidiki_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sidney_Karam_n%C3%A9_Gban%C3%A9_Karamoko_Sidiki_02.jpg",
+   "width": 1728,
+   "height": 3936,
+   "artist": "Kahoutoure",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Sidney Karam l' humoriste imitateur de voix ivoirien devant la façade du Romandroom",
+   "date": "2024-04-26 11:52:20",
+   "categories": [
+    "Libraries in Ivory Coast",
+    "Treichville"
+   ]
+  },
+  {
+   "file": "File:Sidney Karam né Gbané Karamoko Sidiki 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Sidney_Karam_n%C3%A9_Gban%C3%A9_Karamoko_Sidiki_03.jpg/1280px-Sidney_Karam_n%C3%A9_Gban%C3%A9_Karamoko_Sidiki_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sidney_Karam_n%C3%A9_Gban%C3%A9_Karamoko_Sidiki_03.jpg",
+   "width": 1728,
+   "height": 3936,
+   "artist": "Kahoutoure",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Sidney Karam l' humoriste imitateur de voix ivoirien devant la façade du Romandroom",
+   "date": "2024-04-26 11:52:20",
+   "categories": [
+    "Libraries in Ivory Coast",
+    "Treichville"
+   ]
+  },
+  {
+   "file": "File:Boubou en basin avec broderie.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Boubou_en_basin_avec_broderie.png/1280px-Boubou_en_basin_avec_broderie.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Boubou_en_basin_avec_broderie.png",
+   "width": 1600,
+   "height": 1200,
+   "artist": "Oumounyvine",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "boubou en basin avec broderie dans un atelier de Treichville à Abidjan",
+   "date": "2015-11-14",
+   "categories": [
+    "Boubou (clothing)",
+    "Clothing of Ivory Coast",
+    "Treichville"
+   ]
+  },
+  {
+   "file": "File:PontHouphouetBoignyAbidjan Avril2016.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/PontHouphouetBoignyAbidjan_Avril2016.jpg/1280px-PontHouphouetBoignyAbidjan_Avril2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:PontHouphouetBoignyAbidjan_Avril2016.jpg",
+   "width": 1560,
+   "height": 1036,
+   "artist": "Citizen59",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "Le pont du président Félix Houphouët-Boigny qui relie le plateau à Treichville",
+   "date": "2016-04-16",
+   "categories": [
+    "2016 in Abidjan",
+    "Pont Félix-Houphouët-Boigny",
+    "Treichville",
+    "Views of Abidjan"
+   ]
+  }
+ ]
+}

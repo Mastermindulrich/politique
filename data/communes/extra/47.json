@@ -1,0 +1,68 @@
+{
+ "id": 47,
+ "name": "Daoukro",
+ "department": "Daoukro",
+ "region": "Iffou",
+ "wikidata": "Q3015844",
+ "facts": {
+  "elevation_m": 188.0,
+  "commonsCategory": "Daoukro"
+ },
+ "people": [
+  {
+   "qid": "Q357779",
+   "name": "Henri Konan Bédié",
+   "description": "homme d'État ivoirien",
+   "occupations": "ministre, personnalité politique, diplomate",
+   "born": "1934-05-05",
+   "died": "2023-08-01",
+   "fr": "https://fr.wikipedia.org/wiki/Henri_Konan_B%C3%A9di%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Henri_Konan_B%C3%A9di%C3%A9",
+   "sitelinks": 42
+  },
+  {
+   "qid": "Q2927287",
+   "name": "Bréhima Tolo",
+   "description": "homme politique malien",
+   "occupations": "personnalité politique",
+   "born": "1976-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Br%C3%A9hima_Tolo",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q139900060",
+   "name": "Jeune Morty",
+   "description": "rappeur français",
+   "occupations": "rappeur ou rappeuse",
+   "born": "",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3496164",
+   "name": "stade municipal de Daoukro",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "stade",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Stade_municipal_de_Daoukro",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Daoukro",
+  "url": "https://en.wikipedia.org/wiki/Daoukro",
+  "text": "Daoukro is a town in east-central Ivory Coast. It is a sub-prefecture of and the seat of Daoukro Department. It is also the seat of Iffou Region in Lacs District. Daoukro is also a commune.\n\n\n== Administration ==\nA law of 1978 established 27 full-service municipalities in the territory of the country.\n\n\n== Demographics ==\n\n\n== Education ==\n\n\n== Languages ==\n\nSince independence, the official language throughout Ivory Coast has been French. The lingua franca, spoken and understood by the majority of the population, is Dioula, but the vernacular of the region is Baoulé. The French actually spoken in the region, as in Abidjan, is commonly called Ivorian Popular French or Moussa’s French that is distinct from standard French pronunciation and also uses specific words, which makes it almost unintelligible to non-Ivorians.\nAnother form of spoken French is Nouchi, a slang spoken mainly by young people and which is also the language in which two satirical magazines are written, Gbich! and Y Fohi.\nSince Daoukro Department receives many Ivorians from all over the country, all the vernacular languages of the country (about sixty) are practiced.\n\n\n== Sports ==\nThe city has two football clubs, the RFC Daoukro, finalist of the Cup of Cote d'Ivoire football in 2002, and AS Daoukro, which competes in the Division Regional Championship, the equivalent of a fourth-tier division Both teams play their home games at Daoukro Municipal Stadium. As in most cities, it is organized, informally, tournament football players to seven, very popular in Ivory Coast, are called Maracanas. In 2008, Daoukro was a city-stage of the Tour of White Gold: the stage was won by the Ivorian rider Balima Mahamadi.\n\n\n== Figures linked to the town ==\nHenri Konan Bédié (politician, President of the Republic of 1995 to 1999, chairman of PDCI-RDA)\nGnamien N'goran (politician, Minister of Economy and Finance 1995-1999)\nHenriette Lagou, Minister of Social Action\nLamine Konaté, representing RDR\n\n\n== Villages ==\nThe 18 villages of the sub-prefecture of Daoukro and their population in 2014 are.\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Daoukro (département)",
+  "url": "https://fr.wikipedia.org/wiki/Daoukro_(d%C3%A9partement)",
+  "text": "Daoukro est un département de la Côte d'Ivoire de la région de l'Iffou. Le chef-lieu du département est la ville Daoukro.\nLe département de Daoukro est créé en 1988 par division du département de Dimbokro. Il est à son tour divisé en 2020 pour créer le département de Ouellé.\n\n\n== Notes et références ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

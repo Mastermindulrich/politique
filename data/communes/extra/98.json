@@ -1,0 +1,90 @@
+{
+ "id": 98,
+ "name": "Béoumi",
+ "department": "Béoumi",
+ "region": "Gbêkê",
+ "wikidata": "Q2929948",
+ "facts": {
+  "elevation_m": 226.0
+ },
+ "people": [
+  {
+   "qid": "Q2856961",
+   "name": "Antoinette Konan",
+   "description": "chanteuse ivoirienne",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1960-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Antoinette_Konan",
+   "en": "https://en.wikipedia.org/wiki/Antoinette_Konan",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q123571286",
+   "name": "Traoré Bakari",
+   "description": "avocat et personnalité ivoirienne",
+   "occupations": "enseignant-chercheur ou enseignante-chercheuse, avocat ou avocate",
+   "born": "1956-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Traor%C3%A9_Bakari",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141591364",
+   "name": "Parfait Kouassi",
+   "description": "Pharmacien et homme d'affaires ivoirien",
+   "occupations": "président ou présidente du conseil d'administration, président-directeur général ou présidente-directrice générale",
+   "born": "1964-06-30",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Parfait_Kouassi",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q2824847",
+   "name": "Adolphe Konan Saraka",
+   "description": "pharmacien et homme politique ivoirien",
+   "occupations": "pharmacien ou pharmacienne",
+   "born": "1953-02-12",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Adolphe_Konan_Saraka",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q30917413",
+   "name": "Ali Diakité",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1993-03-03",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q115683929",
+   "name": "Alimatou Koné",
+   "description": "écrivaine ivoirienne",
+   "occupations": "écrivain ou écrivaine",
+   "born": "",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Béoumi",
+  "url": "https://en.wikipedia.org/wiki/B%C3%A9oumi",
+  "text": "Béoumi is a town in central Ivory Coast. It is a sub-prefecture of and the seat of Béoumi Department in Gbêkê Region, Vallée du Bandama District. Béoumi is also a commune.\nIn 2021, the population of the sub-prefecture of Béoumi was 85,600.\n\n\n== Villages ==\nThe 54 villages of the sub-prefecture of Béoumi and their population in 2014 are:\n\n\n== Notable people ==\nSidi Tiémoko Touré, Minister of Animal and Fisheries Resources\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Département de Béoumi",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_B%C3%A9oumi",
+  "text": "Le département de Béoumi est un département de Côte d'Ivoire. \n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

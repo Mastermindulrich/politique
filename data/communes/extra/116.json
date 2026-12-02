@@ -1,0 +1,891 @@
+{
+ "id": 116,
+ "name": "Bondoukou",
+ "department": "Bondoukou",
+ "region": "Gontougo",
+ "wikidata": "Q892276",
+ "facts": {
+  "elevation_m": 343.0,
+  "commonsCategory": "Bondoukou"
+ },
+ "people": [
+  {
+   "qid": "Q4680091",
+   "name": "Adama Traoré",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-02-03",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Adama_Traor%C3%A9_(football,_1990)",
+   "en": "https://en.wikipedia.org/wiki/Adama_Traor%C3%A9_(footballer,_born_1990)",
+   "sitelinks": 21
+  },
+  {
+   "qid": "Q15917626",
+   "name": "Francis Koné",
+   "description": "joueur de football togolais",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-11-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Francis_Kon%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Francis_Kon%C3%A9",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q123176679",
+   "name": "Seydou Fini",
+   "description": "footballeur italien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2006-06-02",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Seydou_Fini",
+   "en": "https://en.wikipedia.org/wiki/Seydou_Fini",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q1724862",
+   "name": "Ouattara Lagazane",
+   "description": "athlète ivoirien",
+   "occupations": "athlète",
+   "born": "1963-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ouattara_Lagazane",
+   "en": "https://en.wikipedia.org/wiki/Ouattara_Lagazane",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q28494143",
+   "name": "Anzata Ouattara",
+   "description": "journaliste et écrivaine ivoirienne",
+   "occupations": "écrivain ou écrivaine, journaliste",
+   "born": "1974-01-12",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Anzata_Ouattara",
+   "en": "",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q1904303",
+   "name": "Fofié Kouakou Martin",
+   "description": "militaire ivoirien (1968 - 2026)",
+   "occupations": "militaire",
+   "born": "1968-01-01",
+   "died": "2026-08-09",
+   "fr": "https://fr.wikipedia.org/wiki/Martin_Fofi%C3%A9_Kouakou",
+   "en": "https://en.wikipedia.org/wiki/Martin_Fofi%C3%A9_Kouakou",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q4939438",
+   "name": "Boliguibia Ouattara",
+   "description": "footballer",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-07-02",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Moussa_Ouattara_(footballer,_born_1988)",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q20641657",
+   "name": "Yao Simon Koffi",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1982-10-28",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Yao_Simon_Koffi",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3291198",
+   "name": "Mariam Gbané",
+   "description": "joueuse ivoirienne de basket-ball",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1982-04-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mariam_Gban%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Mariame_Gban%C3%A9",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3151391",
+   "name": "Innocent Anaky",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1948-07-27",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Anaky_Kob%C3%A9na",
+   "en": "https://en.wikipedia.org/wiki/Innocent_Anaky",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3529009",
+   "name": "Timité Sekou",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1985-05-11",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Timit%C3%A9_Sekou",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q5428162",
+   "name": "Fabrice Seidou",
+   "description": "joueur de football ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1986-12-19",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Fabrice_Seidou",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q16213205",
+   "name": "Hassoma Bino Bamba",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-12-21",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Hassoma_Bino_Bamba",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q16738917",
+   "name": "Bassalia Ouattara",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1992-04-24",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Bassalia_Ouattara",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q16738917",
+   "name": "Bassalia Ouattara",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1992-02-24",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Bassalia_Ouattara",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q51858106",
+   "name": "Arthur Kouassi",
+   "description": "association football player",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-11-17",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Arthur_Kouassi",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3193206",
+   "name": "Karim Ouattara",
+   "description": "French basketball player (1970-)",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1970-12-22",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Karim_Ouattara_(basket-ball,_1970)",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q124684038",
+   "name": "Nincemon Fallé",
+   "description": "écrivain ivoirien",
+   "occupations": "écrivain ou écrivaine, graphiste, imprimeur ou imprimeuse, romancier ou romancière",
+   "born": "2001-09-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Nincemon_Fall%C3%A9",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q115679647",
+   "name": "Venom le Cascadeur",
+   "description": "artiste chanteur, compositeur ivoirien",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1987-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Venom_le_cascadeur",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q104147894",
+   "name": "Mory Bamba",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-01-01",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Mory_Bamba",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q107626002",
+   "name": "Koffi Kouamé",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1995-09-28",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Koffi_Kouam%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q67180077",
+   "name": "Fatou Gbane",
+   "description": "archère ivoirienne",
+   "occupations": "archer ou archère",
+   "born": "1995-11-14",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Fatou_Gbane",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q106612410",
+   "name": "Mikhael Yambe",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-02-15",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q21040758",
+   "name": "cathédrale Sainte-Odile de Bondoukou",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "cathédrale catholique",
+   "image": "Cathédrale Sainte-Odile de Bondoukou.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Sainte-Odile_de_Bondoukou",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3199229",
+   "name": "Kouassi-N'Dawa",
+   "description": "commune de Côte d'Ivoire",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kouassi-N%27Dawa",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3495630",
+   "name": "stade Imam Ali Timité",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "stade",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Stade_Imam-Ali-Timit%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131522147",
+   "name": "Centre hospitalier régional de Bondoukou",
+   "description": "établissement public de santé de la région de Gontougo",
+   "type": "hôpital",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Centre_hospitalier_r%C3%A9gional_de_Bondoukou",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q126326984",
+   "name": "mairie de Bondoukou",
+   "description": "mairie à Bondoukou, Côte d'Ivoire",
+   "type": "hôtel de ville",
+   "image": "Municipality Building of Bondoukou ap 004.JPG",
+   "fr": "",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Bondoukou",
+  "url": "https://en.wikipedia.org/wiki/Bondoukou",
+  "text": "Bondoukou (var. Bonduku, Bontuku) is a city in northeastern Ivory Coast, 420 km northeast of Abidjan. It is the seat of both Zanzan District and Gontougo Region. It is also a commune and the seat of and a sub-prefecture of Bondoukou Department.\nBondoukou is situated near the border with Ghana, just across the border from the Ghanaian town of Sampa. The city lies at the junction of the main A1 highway, with roads to Sorobango to the north and Ghana to the east.\n\n\n== History ==\n\n\n=== Founding ===\nThe area that would become Boundoukou was originally inhabited by the Gbin, Loro and Nafana clans. The town was founded by Soninke Wangara merchants (the ancestors of the Dyula people) in the mid 18th century shortly before or immediately following the destruction of Bighu at the hands of the Ashanti Empire.\nBonduku became the \"premier settlement of the Bighu Juula after the collapse of the older town.\"  \"This town was established by the major part of the inhabitants of Bego...the Hausa have given it the name of Bitu...regarding it as simply having changed its location.\"\nOriginally a Dyula trading center, Bondoukou was conquered by the Abron, an Akan people, in the early seventeenth century; it soon became the economic hub of the Gyaaman kingdom. \n\n\n=== Colonial Period ===\nOn 13 November 1888, the French officer Treich-Laplène signed a Protectorate treaty with the Abron king of Bondoukou, but the city fell to Samori between September 1895 and July 1897. Unlike nearby centers, he did not destroy the old city, but deposed the Abron in favour of the Muslim Dyula. The French incorporated the town into French West Africa in 1899.  At the end of the colonial period, the town had shrunk to large village, eclipsed by the nearby administrative center of Loti.\n\n\n=== Post-Independence ===\nIn 1964 Boundoukou was made administrative center for its region, and as since regained its status, and is the seat of the Prefect governing Bouna, Tanda, and Bondoukou Departments. In 1980, the town came to prominence as the home of the first secondary school strikes by students opposed to the PDCI-RDA government.  On the dividing line between government and rebel zones of control during the Ivorian Civil War, Bondoukou became the main north-eastern base of the United Nations Operation in Côte d'Ivoire (ONUCI).\nThe 1990s and 2000s saw periodic ethnic conflict between the Bondoukou Kulango farmers (a Gur people who form the Nkurang of Ghana) and the Lobi people, recently migrated from Bouna Department. Conflicts between the two ethnic groups date from at least 1993, when clashes erupted over attempts by Lobi pastoralists to resettle in the area.  Clashes and counter clashes have killed several dozen people in the villages of Abouabou, Gonzaqueville, and Marahui with escalations taking place during the Ivorian Civil War in 2002 and in 2008. The informal ceasefire line of the Civil War ran through Bondoukou Department, leaving most of Zanzan (excluding Bouna Department) under central government control.\n\n\n== Population ==\nIn the 2014 census, the city had a population of 117,453. This represents a dramatic increase from an estimated 45,000 in 2005, and 60,000 in 2007.\nThe city's role as a trade center has made it home to a diverse population. The walled old city (Medina) includes ethnic neighbourhoods from far flung groups who originally came to the area as part of long distance trade networks. These include the Donzoso of the Donzo-Ouattara Dyula (related to the warrior Ouattara clans of the Kong Empire), the  Jiminiso/Limamso of the Timité Dyula (which is home to the most prominent Muslim schools), the Hausa merchant town quarter of Malagaso, as well as the mostly Christian Bambaraso quarter.  Other traditional Muslim neighbourhoods, each with their own clan leader and identity, include the Karidyulaso, Kamagaya, Koko, Hwelaso, Neneya, and Koumalaso quarters. Neighborhoods, like the Abron Mont Zanzan area, lie outside the old city, which is bounded by the Wamo river on the southwest.  The Baya river also borders the suburbs to the west. Because of the influence of populations from the north, many Bondoukou mosques are of the Sudanic architectural style, more common northern cities like Timbuktu or Djenne. This further led to the town's importance as a center of religious learning.\nThe French introduced Christianity, and the town is also the seat of the Roman Catholic Diocese of Bondoukou. Prominent buildings include the house used by French explorer Louis Gustave Binger, Samori's headquarters, the old market building which houses the \"Bondoukou Museum of Art and Traditions\" (\"Musée des Arts et des Traditions\"), and the Limamisso and Kamagaya mosques. Outside the old town, major neighbourhoods include  \"Mont Zanzan\", \"Lycée\", \"TP\", and \"Camp Militaire.\"\nOutside the town, historic sites include an Akan ceremonial center at Soko (just east), pottery works at Montiamo, the treasure house of the Abron war-leader at Wéletchéi (just north), and the French colonial era plantations at Goli (just west). The town is also known for cultural events, including the yam harvest festival, and the Sakaraboutou (warriors' parade) and Kourouby women's parade (both celebrated at the end of Ramadan). Apart from Diola, Mande, and Akan peoples, the Gontougo Department is home to a patchwork of ethnic groups including the Nafaanra, Koulango, and Lobi.\n\n\n== Administration ==\nIn 1978 Bondoukou was made one of the 27 communes de plein exercice or self-governing towns in the nation. In the 2011 reorganisation of the subdivisions of Ivory Coast, Bondoukou became a sub-prefecture.\n\n\n== Services ==\nThe town is home to several schools (from primary to post-secondary), a regional hospital and an Ivorian second division Football club,  Scaraboutou sports de Bondoukou.  Bondoukou has an airport, Soko Airport, with IATA code BDK.\nIn 2014, the population of the sub-prefecture of Bondoukou was 117,453.\n\n\n== Villages ==\nThe twenty eight villages of the sub-prefecture of Bondoukou and their population in 2014 are:\n\n\n== Climate ==\n\n\n== Notable people ==\nTimité Sekou (born 1985), Ivorian footballer\n\n\n== References ==\n\nMuhammad, Akbar. The Samorian Occupation of Bondoukou: An Indigenous View. The International Journal of African Historical Studies, Vol. 10, No. 2 (1977), pp. 242–258.\nDrinking the Word of God. Expressions of Faith and the Search for Well-Being in Two West African Communities. March 18, 2001 - January 20, 2002. Short history and photo gallery, Michigan State University, retrieved 2008-09-10.\nPortions of this article were translated from the French language Wikipedia article fr:Bondoukou, 2008-09-10.\n\n\n== External links ==\nBondoukou site (French language)\n1955 US Military Map of Bondoukou region.+"
+ },
+ "departmentArticle": {
+  "title": "Bondoukou (département)",
+  "url": "https://fr.wikipedia.org/wiki/Bondoukou_(d%C3%A9partement)",
+  "text": "Le département de Bondoukou est un département de Côte d'Ivoire situé dans la région de Gontougo et rattaché au district du Zanzan. Il a été dénombré 453 841 habitants dans ce département après le recensement général de la population de l'habitat en 2021. Ce recensement a été conduit par l'Institut national de la statistique.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Côte d'Ivoire. 42, Marché dans un carrefour. Bondoukou - (mission) Binger ; (photogr.) Monnier ; (photogr. reprod. par) Molteni (pour la conférence donnée par) Monnier - btv1b53231416n.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/C%C3%B4te_d%27Ivoire._42%2C_March%C3%A9_dans_un_carrefour._Bondoukou_-_%28mission%29_Binger_%3B_%28photogr.%29_Monnier_%3B_%28photogr._reprod._par%29_Molteni_%28pour_la_conf%C3%A9rence_donn%C3%A9e_par%29_Monnier_-_btv1b53231416n.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%B4te_d%27Ivoire._42,_March%C3%A9_dans_un_carrefour._Bondoukou_-_(mission)_Binger_;_(photogr.)_Monnier_;_(photogr._reprod._par)_Molteni_(pour_la_conf%C3%A9rence_donn%C3%A9e_par)_Monnier_-_btv1b53231416n.jpg",
+   "width": 6877,
+   "height": 6710,
+   "artist": "Binger, Louis-Gustave (1856-1936). Chef de la mission Monnier, Marcel (1853-1918). Photographe de l'oeuvre reproduite. Auteur de la conférence Molteni. Photogra",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Commerçantes -- Côte d'Ivoire Passants -- Côte d'Ivoire Marchés -- Côte d'Ivoire Bondoukou Côte d'Ivoire Scènes de rue Appartient à l’ensemble documentaire : PhoVerre3 Couverture : Côte d'Ivoire Langue : français",
+   "date": "1892date QS:P571,+18",
+   "categories": [
+    "Historical images of Bondoukou",
+    "Markets in Ivory Coast",
+    "Mission Binger en Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Côte d'Ivoire. 38, Bondoukou, vu du sud - (mission) Binger ; (dessin) ; (dessin reprod. par) Molteni (pour la conférence donnée par) Monnier - btv1b532314173.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/C%C3%B4te_d%27Ivoire._38%2C_Bondoukou%2C_vu_du_sud_-_%28mission%29_Binger_%3B_%28dessin%29_%3B_%28dessin_reprod._par%29_Molteni_%28pour_la_conf%C3%A9rence_donn%C3%A9e_par%29_Monnier_-_btv1b532314173.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%B4te_d%27Ivoire._38,_Bondoukou,_vu_du_sud_-_(mission)_Binger_;_(dessin)_;_(dessin_reprod._par)_Molteni_(pour_la_conf%C3%A9rence_donn%C3%A9e_par)_Monnier_-_btv1b532314173.jpg",
+   "width": 6856,
+   "height": 6622,
+   "artist": "Binger, Louis-Gustave (1856-1936). Chef de la mission Monnier, Marcel (1853-1918). Auteur de la conférence Molteni. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Cases (habitations) -- Côte d'Ivoire Palmiers -- Côte d'Ivoire Cours d'eau -- Côte d'Ivoire Bondoukou Côte d'Ivoire Paysages Appartient à l’ensemble documentaire : PhoVerre3 Couverture : Côte d'Ivoire Langue : français",
+   "date": "1892date QS:P571,+18",
+   "categories": [
+    "Historical images of Bondoukou",
+    "Mission Binger en Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Côte d'Ivoire. 44, Angle de place (Bondoukou) - (mission) Binger ; (photogr.) Monnier ; (photogr. reprod. par) Molteni (pour la conférence donnée par) Monnier - btv1b532314156.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/C%C3%B4te_d%27Ivoire._44%2C_Angle_de_place_%28Bondoukou%29_-_%28mission%29_Binger_%3B_%28photogr.%29_Monnier_%3B_%28photogr._reprod._par%29_Molteni_%28pour_la_conf%C3%A9rence_donn%C3%A9e_par%29_Monnier_-_btv1b532314156.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%B4te_d%27Ivoire._44,_Angle_de_place_(Bondoukou)_-_(mission)_Binger_;_(photogr.)_Monnier_;_(photogr._reprod._par)_Molteni_(pour_la_conf%C3%A9rence_donn%C3%A9e_par)_Monnier_-_btv1b532314156.jpg",
+   "width": 6797,
+   "height": 6710,
+   "artist": "Binger, Louis-Gustave (1856-1936). Chef de la mission Monnier, Marcel (1853-1918). Photographe de l'oeuvre reproduite. Auteur de la conférence Molteni. Photogra",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Commerçantes -- Côte d'Ivoire Passants -- Côte d'Ivoire Pisé -- Côte d'Ivoire Bondoukou Côte d'Ivoire Scènes de rue Portraits Appartient à l’ensemble documentaire : PhoVerre3 Couverture : Côte d'Ivoire Langue : français",
+   "date": "1892date QS:P571,+18",
+   "categories": [
+    "Historical images of Bondoukou",
+    "Mission Binger en Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Côte d'Ivoire. 43, Captive (Bondoukou) - (mission) Binger ; (photogr.) Monnier ; (photogr. reprod. par) Molteni (pour la conférence donnée par) Monnier - btv1b53231414r.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/C%C3%B4te_d%27Ivoire._43%2C_Captive_%28Bondoukou%29_-_%28mission%29_Binger_%3B_%28photogr.%29_Monnier_%3B_%28photogr._reprod._par%29_Molteni_%28pour_la_conf%C3%A9rence_donn%C3%A9e_par%29_Monnier_-_btv1b53231414r.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%B4te_d%27Ivoire._43,_Captive_(Bondoukou)_-_(mission)_Binger_;_(photogr.)_Monnier_;_(photogr._reprod._par)_Molteni_(pour_la_conf%C3%A9rence_donn%C3%A9e_par)_Monnier_-_btv1b53231414r.jpg",
+   "width": 6706,
+   "height": 7000,
+   "artist": "Binger, Louis-Gustave (1856-1936). Chef de la mission Monnier, Marcel (1853-1918). Photographe de l'oeuvre reproduite. Auteur de la conférence Molteni. Photogra",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Femmes -- Côte d'Ivoire Paniers -- Côte d'Ivoire Photographie de nus -- Côte d'Ivoire Pisé -- Côte d'Ivoire Bondoukou Côte d'Ivoire Portraits Scènes de rue Appartient à l’ensemble documentaire : PhoVerre3 Couverture : Côte d'Ivoire Langue : français",
+   "date": "1892date QS:P571,+18",
+   "categories": [
+    "Historical images of Bondoukou",
+    "Mission Binger en Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Côte d'Ivoire. 41, Marchandes (Bondoukou) - (mission) Binger ; (photogr.) Monnier ; (photogr. reprod. par) Molteni (pour la conférence donnée par) Monnier - btv1b532314139.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/C%C3%B4te_d%27Ivoire._41%2C_Marchandes_%28Bondoukou%29_-_%28mission%29_Binger_%3B_%28photogr.%29_Monnier_%3B_%28photogr._reprod._par%29_Molteni_%28pour_la_conf%C3%A9rence_donn%C3%A9e_par%29_Monnier_-_btv1b532314139.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:C%C3%B4te_d%27Ivoire._41,_Marchandes_(Bondoukou)_-_(mission)_Binger_;_(photogr.)_Monnier_;_(photogr._reprod._par)_Molteni_(pour_la_conf%C3%A9rence_donn%C3%A9e_par)_Monnier_-_btv1b532314139.jpg",
+   "width": 6706,
+   "height": 6809,
+   "artist": "Binger, Louis-Gustave (1856-1936). Chef de la mission Monnier, Marcel (1853-1918). Photographe de l'oeuvre reproduite. Auteur de la conférence Molteni. Photogra",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Femmes -- Côte d'Ivoire Commerçantes -- Côte d'Ivoire Pisé -- Côte d'Ivoire Bondoukou Côte d'Ivoire Portraits collectifs Scènes de rue Appartient à l’ensemble documentaire : PhoVerre3 Couverture : Côte d'Ivoire Langue : français",
+   "date": "1892date QS:P571,+18",
+   "categories": [
+    "Historical images of Bondoukou",
+    "Mission Binger en Côte d'Ivoire",
+    "Vendors in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Preparing Kitchen utensils made of wood in Bondoukou in Côte d'Ivoire (1).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Preparing_Kitchen_utensils_made_of_wood_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%281%29.JPG/1280px-Preparing_Kitchen_utensils_made_of_wood_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Preparing_Kitchen_utensils_made_of_wood_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(1).JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 11:16:41",
+   "categories": [
+    "Bondoukou",
+    "Woodworking in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:The market in Bondoukou in Côte d'Ivoire (1).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%281%29.JPG/1280px-The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(1).JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:13:44",
+   "categories": [
+    "Bondoukou market"
+   ]
+  },
+  {
+   "file": "File:The market in Bondoukou in Côte d'Ivoire (10).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%2810%29.JPG/1280px-The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%2810%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(10).JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:53:24",
+   "categories": [
+    "Bondoukou market"
+   ]
+  },
+  {
+   "file": "File:The market in Bondoukou in Côte d'Ivoire (9).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%289%29.JPG/1280px-The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%289%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(9).JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:52:35",
+   "categories": [
+    "Bondoukou market"
+   ]
+  },
+  {
+   "file": "File:The market in Bondoukou in Côte d'Ivoire (13).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%2813%29.JPG/1280px-The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%2813%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(13).JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 11:02:22",
+   "categories": [
+    "Bondoukou market"
+   ]
+  },
+  {
+   "file": "File:The market in Bondoukou in Côte d'Ivoire (5).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%285%29.JPG/1280px-The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%285%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(5).JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:45:13",
+   "categories": [
+    "Bondoukou market"
+   ]
+  },
+  {
+   "file": "File:The market in Bondoukou in Côte d'Ivoire (6).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%286%29.JPG/1280px-The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%286%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(6).JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:45:34",
+   "categories": [
+    "Bondoukou market"
+   ]
+  },
+  {
+   "file": "File:The market in Bondoukou in Côte d'Ivoire (7).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%287%29.JPG/1280px-The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(7).JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:46:11",
+   "categories": [
+    "Bondoukou market"
+   ]
+  },
+  {
+   "file": "File:The market in Bondoukou in Côte d'Ivoire (8).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%288%29.JPG/1280px-The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%288%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(8).JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:46:20",
+   "categories": [
+    "Bondoukou market"
+   ]
+  },
+  {
+   "file": "File:Preparing Kitchen utensils made of wood in Bondoukou in Côte d'Ivoire (3).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Preparing_Kitchen_utensils_made_of_wood_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%283%29.JPG/1280px-Preparing_Kitchen_utensils_made_of_wood_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Preparing_Kitchen_utensils_made_of_wood_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(3).JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 11:17:56",
+   "categories": [
+    "People of Bondoukou",
+    "Wooden mortars and pestles",
+    "Woodworking in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Preparing Kitchen utensils made of wood in Bondoukou in Côte d'Ivoire (4).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Preparing_Kitchen_utensils_made_of_wood_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%284%29.JPG/1280px-Preparing_Kitchen_utensils_made_of_wood_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%284%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Preparing_Kitchen_utensils_made_of_wood_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(4).JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 11:20:10",
+   "categories": [
+    "People of Bondoukou",
+    "Wooden mortars and pestles",
+    "Woodworking in Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:The market in Bondoukou in Côte d'Ivoire (2).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%282%29.JPG/1280px-The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(2).JPG",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:14:27",
+   "categories": [
+    "Bondoukou market"
+   ]
+  },
+  {
+   "file": "File:The market in Bondoukou in Côte d'Ivoire (3).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%283%29.JPG/1280px-The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_market_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(3).JPG",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 10:15:19",
+   "categories": [
+    "Bondoukou market"
+   ]
+  },
+  {
+   "file": "File:Preparing Kitchen utensils made of wood in Bondoukou in Côte d'Ivoire (2).JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Preparing_Kitchen_utensils_made_of_wood_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%282%29.JPG/1280px-Preparing_Kitchen_utensils_made_of_wood_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Preparing_Kitchen_utensils_made_of_wood_in_Bondoukou_in_C%C3%B4te_d%27Ivoire_(2).JPG",
+   "width": 3456,
+   "height": 4608,
+   "artist": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of food from",
+   "date": "2014-10-11 11:17:48",
+   "categories": [
+    "People of Bondoukou"
+   ]
+  },
+  {
+   "file": "File:Kourbi Celebrations in Bondoukou ap 001.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Kourbi_Celebrations_in_Bondoukou_ap_001.jpg/1280px-Kourbi_Celebrations_in_Bondoukou_ap_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kourbi_Celebrations_in_Bondoukou_ap_001.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Slav4|Ariel palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kourbi Celebrations in Bondoukou",
+   "date": "2014-07-26 11:35:59",
+   "categories": [
+    "Kourbi Celebrations",
+    "People of Bondoukou"
+   ]
+  },
+  {
+   "file": "File:Kourbi Celebrations in Bondoukou ap 002.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Kourbi_Celebrations_in_Bondoukou_ap_002.jpg/1280px-Kourbi_Celebrations_in_Bondoukou_ap_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kourbi_Celebrations_in_Bondoukou_ap_002.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Slav4|Ariel palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kourbi Celebrations in Bondoukou",
+   "date": "2014-07-26 11:35:59",
+   "categories": [
+    "Kourbi Celebrations",
+    "People of Bondoukou"
+   ]
+  },
+  {
+   "file": "File:Kourbi Celebrations in Bondoukou ap 003.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Kourbi_Celebrations_in_Bondoukou_ap_003.jpg/1280px-Kourbi_Celebrations_in_Bondoukou_ap_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kourbi_Celebrations_in_Bondoukou_ap_003.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Slav4|Ariel palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kourbi Celebrations in Bondoukou",
+   "date": "2014-07-26 11:35:59",
+   "categories": [
+    "Kourbi Celebrations",
+    "People of Bondoukou"
+   ]
+  },
+  {
+   "file": "File:Kourbi Celebrations in Bondoukou ap 006.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Kourbi_Celebrations_in_Bondoukou_ap_006.jpg/1280px-Kourbi_Celebrations_in_Bondoukou_ap_006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kourbi_Celebrations_in_Bondoukou_ap_006.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Slav4|Ariel palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kourbi Celebrations in Bondoukou",
+   "date": "2014-07-26 11:35:59",
+   "categories": [
+    "Kourbi Celebrations",
+    "People of Bondoukou"
+   ]
+  },
+  {
+   "file": "File:Kourbi Celebrations in Bondoukou ap 008.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Kourbi_Celebrations_in_Bondoukou_ap_008.jpg/1280px-Kourbi_Celebrations_in_Bondoukou_ap_008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kourbi_Celebrations_in_Bondoukou_ap_008.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Slav4|Ariel palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kourbi Celebrations in Bondoukou",
+   "date": "2014-07-26 11:35:59",
+   "categories": [
+    "Kourbi Celebrations",
+    "People of Bondoukou"
+   ]
+  },
+  {
+   "file": "File:Kourbi Celebrations in Bondoukou ap 009.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Kourbi_Celebrations_in_Bondoukou_ap_009.jpg/1280px-Kourbi_Celebrations_in_Bondoukou_ap_009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kourbi_Celebrations_in_Bondoukou_ap_009.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Slav4|Ariel Palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kourbi Celebrations in Bondoukou",
+   "date": "2014-07-26 11:32:50",
+   "categories": [
+    "Kourbi Celebrations",
+    "People of Bondoukou"
+   ]
+  },
+  {
+   "file": "File:Kourbi Celebrations in Bondoukou ap 010.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Kourbi_Celebrations_in_Bondoukou_ap_010.jpg/1280px-Kourbi_Celebrations_in_Bondoukou_ap_010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kourbi_Celebrations_in_Bondoukou_ap_010.jpg",
+   "width": 3264,
+   "height": 2448,
+   "artist": "Slav4|Ariel Palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kourbi Celebrations in Bondoukou",
+   "date": "2014-07-26 11:32:50",
+   "categories": [
+    "Kourbi Celebrations",
+    "People of Bondoukou"
+   ]
+  },
+  {
+   "file": "File:Kourbi Celebrations in Bondoukou ap 005.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Kourbi_Celebrations_in_Bondoukou_ap_005.jpg/1280px-Kourbi_Celebrations_in_Bondoukou_ap_005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kourbi_Celebrations_in_Bondoukou_ap_005.jpg",
+   "width": 2448,
+   "height": 3264,
+   "artist": "Slav4|Ariel palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kourbi Celebrations in Bondoukou",
+   "date": "2014-07-26 11:35:59",
+   "categories": [
+    "Kourbi Celebrations",
+    "People of Bondoukou"
+   ]
+  },
+  {
+   "file": "File:Kourbi Celebrations in Bondoukou ap 007.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Kourbi_Celebrations_in_Bondoukou_ap_007.jpg/1280px-Kourbi_Celebrations_in_Bondoukou_ap_007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kourbi_Celebrations_in_Bondoukou_ap_007.jpg",
+   "width": 2448,
+   "height": 3264,
+   "artist": "Slav4|Ariel palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kourbi Celebrations in Bondoukou",
+   "date": "2014-07-26 11:35:59",
+   "categories": [
+    "Kourbi Celebrations",
+    "People of Bondoukou"
+   ]
+  },
+  {
+   "file": "File:Kourbi Celebrations in Bondoukou ap 011.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Kourbi_Celebrations_in_Bondoukou_ap_011.jpg/1280px-Kourbi_Celebrations_in_Bondoukou_ap_011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kourbi_Celebrations_in_Bondoukou_ap_011.jpg",
+   "width": 2448,
+   "height": 3264,
+   "artist": "Slav4|Ariel Palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kourbi Celebrations in Bondoukou",
+   "date": "2014-07-26 11:32:50",
+   "categories": [
+    "Kourbi Celebrations",
+    "People of Bondoukou"
+   ]
+  },
+  {
+   "file": "File:Kourbi Celebrations in Bondoukou ap 012.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Kourbi_Celebrations_in_Bondoukou_ap_012.jpg/1280px-Kourbi_Celebrations_in_Bondoukou_ap_012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kourbi_Celebrations_in_Bondoukou_ap_012.jpg",
+   "width": 2448,
+   "height": 3264,
+   "artist": "Slav4|Ariel Palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kourbi Celebrations in Bondoukou",
+   "date": "2014-07-26 11:32:50",
+   "categories": [
+    "Kourbi Celebrations",
+    "People of Bondoukou"
+   ]
+  },
+  {
+   "file": "File:Samory Tore House ap 001.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Samory_Tore_House_ap_001.jpg/1280px-Samory_Tore_House_ap_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Samory_Tore_House_ap_001.jpg",
+   "width": 2048,
+   "height": 1536,
+   "artist": "Slav4|slav4",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Samory Toure's House in Bondoukou",
+   "date": "2014-07-11 10:54:10",
+   "categories": [
+    "Buildings in Bondoukou",
+    "Samory Touré"
+   ]
+  },
+  {
+   "file": "File:Samory Tore House ap 002.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Samory_Tore_House_ap_002.jpg/1280px-Samory_Tore_House_ap_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Samory_Tore_House_ap_002.jpg",
+   "width": 2048,
+   "height": 1536,
+   "artist": "Slav4|slav4",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Samory Toure's House in Bondoukou",
+   "date": "2014-07-11 10:53:48",
+   "categories": [
+    "Buildings in Bondoukou",
+    "Samory Touré"
+   ]
+  },
+  {
+   "file": "File:Samory Tore House ap 003.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Samory_Tore_House_ap_003.jpg/1280px-Samory_Tore_House_ap_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Samory_Tore_House_ap_003.jpg",
+   "width": 2048,
+   "height": 1536,
+   "artist": "Slav4|slav4",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Samory Toure's House in Bondoukou",
+   "date": "2014-07-11 10:53:38",
+   "categories": [
+    "Buildings in Bondoukou",
+    "Samory Touré"
+   ]
+  },
+  {
+   "file": "File:Bondoukou Market ap 012.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Bondoukou_Market_ap_012.jpg/1280px-Bondoukou_Market_ap_012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bondoukou_Market_ap_012.jpg",
+   "width": 2048,
+   "height": 1536,
+   "artist": "Slav4|Ariel Palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Largest market in Bondoukou, located in KoKo neighborhood.",
+   "date": "2014-07-20 11:23:03",
+   "categories": [
+    "Bondoukou market"
+   ]
+  },
+  {
+   "file": "File:Bondoukou Market ap 010.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Bondoukou_Market_ap_010.jpg/1280px-Bondoukou_Market_ap_010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bondoukou_Market_ap_010.jpg",
+   "width": 2048,
+   "height": 1536,
+   "artist": "Slav4|Ariel Palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Largest market in Bondoukou, located in KoKo neighborhood.",
+   "date": "2014-07-20 11:21:45",
+   "categories": [
+    "Bondoukou market"
+   ]
+  },
+  {
+   "file": "File:Bondoukou Market ap 011.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Bondoukou_Market_ap_011.jpg/1280px-Bondoukou_Market_ap_011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bondoukou_Market_ap_011.jpg",
+   "width": 2048,
+   "height": 1536,
+   "artist": "Slav4|Ariel Palmon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Largest market in Bondoukou, located in KoKo neighborhood.",
+   "date": "2014-07-20 11:22:14",
+   "categories": [
+    "Bondoukou market"
+   ]
+  }
+ ]
+}

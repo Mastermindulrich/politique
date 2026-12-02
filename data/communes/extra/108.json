@@ -1,0 +1,49 @@
+{
+ "id": 108,
+ "name": "Dianra",
+ "department": "Dianra",
+ "region": "Béré",
+ "wikidata": "Q3026296",
+ "facts": {},
+ "people": [],
+ "places": [
+  {
+   "qid": "Q131758664",
+   "name": "Balladougou (Côte d'Ivoire)",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q131903852",
+   "name": "Lessoumasso",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q131903940",
+   "name": "Pétérikaha",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Dianra",
+  "url": "https://en.wikipedia.org/wiki/Dianra",
+  "text": "Dianra is a town in north-western Ivory Coast. It is a sub-prefecture of and the seat of Dianra Department in Béré Region, Woroba District. Dianra is also a commune. In 2021, the population of the sub-prefecture of Dianra was 61,527.\n\n\n== Villages ==\nThe twenty four villages of the sub-prefecture of Dianra and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Département de Dianra",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Dianra",
+  "text": "Le département de Dianra est un département de Côte d'Ivoire. \n\n\n== Histoire ==\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": []
+}

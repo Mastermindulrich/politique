@@ -1,0 +1,1126 @@
+{
+ "id": 12,
+ "name": "Bingerville",
+ "department": "Abidjan",
+ "region": "District autonome d'Abidjan",
+ "wikidata": "Q863795",
+ "facts": {
+  "elevation_m": 59.0,
+  "commonsCategory": "Bingerville"
+ },
+ "people": [
+  {
+   "qid": "Q370339",
+   "name": "Wilfried Bony",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-12-10",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Wilfried_Bony",
+   "en": "https://en.wikipedia.org/wiki/Wilfried_Bony",
+   "sitelinks": 49
+  },
+  {
+   "qid": "Q18637352",
+   "name": "Éric Bailly",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-04-12",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/%C3%89ric_Bailly",
+   "en": "https://en.wikipedia.org/wiki/Eric_Bailly",
+   "sitelinks": 45
+  },
+  {
+   "qid": "Q110531201",
+   "name": "Oumar Diakité",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2003-12-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Oumar_Diakit%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Oumar_Diakit%C3%A9",
+   "sitelinks": 26
+  },
+  {
+   "qid": "Q2092068",
+   "name": "Badra Ali Sangaré",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1986-05-30",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Badra_Sangar%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Badra_Ali_Sangar%C3%A9",
+   "sitelinks": 16
+  },
+  {
+   "qid": "Q1272260",
+   "name": "Paul-Siméon Ahouanan Djro",
+   "description": "prélat catholique ivoirien",
+   "occupations": "archevêque, prêtre catholique, évêque catholique",
+   "born": "1952-12-19",
+   "died": "2024-02-12",
+   "fr": "https://fr.wikipedia.org/wiki/Paul-Sim%C3%A9on_Ahouanan_Djro",
+   "en": "https://en.wikipedia.org/wiki/Paul-Sim%C3%A9on_Ahouanan_Djro",
+   "sitelinks": 14
+  },
+  {
+   "qid": "Q454773",
+   "name": "Amara Diané",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1982-08-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Amara_Dian%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Amara_Dian%C3%A9",
+   "sitelinks": 13
+  },
+  {
+   "qid": "Q3844079",
+   "name": "Mamadou Koné",
+   "description": "footballeur ivoirien (né en 1991)",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-12-25",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mamadou_Kon%C3%A9_(football,_1991)",
+   "en": "https://en.wikipedia.org/wiki/Mamadou_Kon%C3%A9_(footballer,_born_1991)",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q3132469",
+   "name": "Henriette Diabaté",
+   "description": "historienne et femme politique ivoirienne",
+   "occupations": "personnalité politique, ministre, historien ou historienne, professeur des universités ou professeure des universités",
+   "born": "1935-03-13",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Henriette_Diabat%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Henriette_Diabat%C3%A9",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q7517560",
+   "name": "Simeon Aké",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre, diplomate",
+   "born": "1932-01-04",
+   "died": "2003-01-08",
+   "fr": "https://fr.wikipedia.org/wiki/Sim%C3%A9on_Ak%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Simeon_Ak%C3%A9",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q17811436",
+   "name": "Fousseni Bamba",
+   "description": "footballeur guinéen et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-04-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Fousseni_Bamba",
+   "en": "https://en.wikipedia.org/wiki/Fousseni_Bamba",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q20798929",
+   "name": "Jean-Jacques Bougouhi",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1992-06-12",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Jacques_Bougouhi",
+   "en": "https://en.wikipedia.org/wiki/Jean-Jacques_Bougouhi",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q25435269",
+   "name": "Carolle Zahi",
+   "description": "athlète ivoirienne et française",
+   "occupations": "sprinteur, athlète",
+   "born": "1994-06-12",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Carolle_Zahi",
+   "en": "https://en.wikipedia.org/wiki/Carolle_Zahi",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q79626044",
+   "name": "Jeanne de Cavally",
+   "description": "autrice ivoirienne de livres pour la jeunesse",
+   "occupations": "écrivain ou écrivaine, instituteur",
+   "born": "1926-01-01",
+   "died": "1992-10-07",
+   "fr": "https://fr.wikipedia.org/wiki/Jeanne_de_Cavally",
+   "en": "https://en.wikipedia.org/wiki/Jeanne_de_Cavally",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q7453366",
+   "name": "Serge Wawa",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1986-01-01",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Serge_Wawa",
+   "sitelinks": 8
+  },
+  {
+   "qid": "Q1334085",
+   "name": "Stéphane Agbre Dasse",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-07-05",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/St%C3%A9phane_Dasse",
+   "en": "https://en.wikipedia.org/wiki/St%C3%A9phane_Agbre_Dasse",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q4315349",
+   "name": "Alli N'Dri",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1984-01-12",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Alli_N%27Dri",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q20036953",
+   "name": "Yacouba Nambelesseny Bamba",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-11-30",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Yacouba_Nambelesseny_Bamba",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q6774714",
+   "name": "Martial Yao",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1989-10-04",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Martial_Kouassi",
+   "en": "https://en.wikipedia.org/wiki/Martial_Yao",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q56630851",
+   "name": "Jean Morel Poé",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1996-12-15",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Jean_Morel_Po%C3%A9",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q62078349",
+   "name": "Adjehi Baru",
+   "description": "joueur de basket-ball ivoirien",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1991-12-10",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Adjehi_Baru",
+   "en": "https://en.wikipedia.org/wiki/Adjehi_Baru",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3198812",
+   "name": "Oumar Basakoulba Koné",
+   "description": "athlète handisport ivoirien",
+   "occupations": "athlète",
+   "born": "1978-07-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Oumar_Basakoulba_Kon%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Oumar_Basakoulba_Kone",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q2836363",
+   "name": "Ali Vanomo Bamba",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-07-02",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ali_Bamba",
+   "en": "https://en.wikipedia.org/wiki/Ali_Bamba",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3147923",
+   "name": "Idrissa Kouyaté",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1991-04-27",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Idrissa_Kouyat%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Idrissa_Kouyat%C3%A9",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q16729481",
+   "name": "Inters Gui",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1993-08-08",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Inters_Gui",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q16729481",
+   "name": "Inters Gui",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1992-08-08",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Inters_Gui",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q5271947",
+   "name": "Diarra Ali",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-01-10",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Ali_Diarra",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q5271947",
+   "name": "Diarra Ali",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-01-01",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Ali_Diarra",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3013639",
+   "name": "Daniel Aka Ahizi",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1953-12-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Daniel_Aka_Ahizi",
+   "en": "https://en.wikipedia.org/wiki/Daniel_Aka_Ahizi",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q51336809",
+   "name": "Ollo Kambou",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1986-01-01",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Ollo_Kambou",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q53378413",
+   "name": "Siriki Sanogo",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2001-12-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Siriki_Sanogo",
+   "en": "https://en.wikipedia.org/wiki/Siriki_Sanogo",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q56877166",
+   "name": "Lamine Fofana",
+   "description": "association football player",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1998-11-10",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Lamine_Fofana",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3228712",
+   "name": "Lebry Ouraga",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1984-12-31",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Lebry_Ouraga",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q5584010",
+   "name": "Goore Landry Romeo",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1985-12-21",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q28978430",
+   "name": "Dramane Konaté",
+   "description": "association football player",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-04-12",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Dramane_Konat%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q100799563",
+   "name": "Ange Mikael Fabrice Any",
+   "description": "",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1995-01-27",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q113365208",
+   "name": "Kader N'Chobi",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1995-11-17",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Kader_N%27Chobi",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3159961",
+   "name": "Jacques Samir Stenka",
+   "description": "peintre ivoirien",
+   "occupations": "artiste peintre",
+   "born": "1945-11-03",
+   "died": "2024-11-24",
+   "fr": "https://fr.wikipedia.org/wiki/Jacques_Samir_Stenka",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q16195929",
+   "name": "Aboubakar Camara",
+   "description": "Ivorian rugby union footballer and coach",
+   "occupations": "joueur ou joueuse de rugby à XV",
+   "born": "1965-12-26",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Aboubakar_Camara",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q139928704",
+   "name": "Henri N'Koumo",
+   "description": "écrivain ivoirien",
+   "occupations": "écrivain ou écrivaine, poète ou poétesse, critique littéraire",
+   "born": "1965-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q137048948",
+   "name": "Djinko Lamoussa",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1951-01-09",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q3051635",
+   "name": "Eloka",
+   "description": "bourgade peuplée par les Ébriés située sur le littoral ivoirien, proche d'Abidjan",
+   "type": "commune",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Eloka",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q3162386",
+   "name": "Jardin botanique de Bingerville",
+   "description": "jardin à Bingerville (Côte d'Ivoire)",
+   "type": "jardin botanique",
+   "image": "Jardin botanique de Bingerville.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Jardin_botanique_de_Bingerville",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q131521583",
+   "name": "Angorankoi",
+   "description": "village intra-urbain situé dans la commune de Bingerville, en Côte d'Ivoire",
+   "type": "village urbain",
+   "image": "Le village d'Angorankoi en 2024 01.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Angorankoi",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3495964",
+   "name": "stade de Bingerville",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "stade",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Stade_de_Bingerville",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3578520",
+   "name": "École supérieure interafricaine d'électricité de Bingerville",
+   "description": "",
+   "type": "institution universitaire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/%C3%89cole_sup%C3%A9rieure_interafricaine_d%27%C3%A9lectricit%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q111208598",
+   "name": "école militaire préparatoire technique",
+   "description": "établissement d'enseignement secondaire ivoirien",
+   "type": "école secondaire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/%C3%89cole_militaire_pr%C3%A9paratoire_technique_(C%C3%B4te_d%27Ivoire)",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564501",
+   "name": "Ebrah",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ebrah",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564857",
+   "name": "Eloka-Té",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Eloka-T%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564885",
+   "name": "Eloka-To",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Eloka-To",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q133973265",
+   "name": "Musée Charles Combes",
+   "description": "musée d'art contemporain",
+   "type": "musée d'art contemporain",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mus%C3%A9e_Charles_Combes",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q136409745",
+   "name": "Centre  des métiers de l'électricité (Côte d'Ivoire)",
+   "description": "centre de formation en électricité",
+   "type": "centre de formation",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141502092",
+   "name": "Orphelinat de Garçons de Bingerville",
+   "description": "orphelinat situé à Bingerville, en Côte d'Ivoire",
+   "type": "orphelinat",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Bingerville",
+  "url": "https://en.wikipedia.org/wiki/Bingerville",
+  "text": "Bingerville is a town in south-eastern Ivory Coast. It is a suburb of Abidjan city and one of four sub-prefectures of Abidjan Autonomous District. Bingerville is also a commune. The town is located about 10 kilometres east of Abidjan and lies on the Ébrié Lagoon. Villages in the sub-prefecture include Eloka.\nBingerville is home to École militaire préparatoire technique (EMPT), a military academy.\n\n\n== History ==\nBingerville (13,000 BP) and Iwo-Eleru (11,000 BP) are the most early microlithic industries in West Africa.\nOriginally a market town, Bingerville grew as the capital of the French colony from 1909 until 1934. It is named after Louis-Gustave Binger, a former French colonial governor. Many colonial buildings survive in the town, which is also known for its botanical gardens.\nPrior to the 2011 reorganisation of the subdivisions of Ivory Coast, Bingerville was part of the Lagunes Region.\n\n\n== Notable people ==\nMamadou Koné, footballer\nWilfried Bony, footballer\nEric Bailly, footballer\nDidier Drogba, footballer\nBadra Ali Sangaré, footballer\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:L'entrée de la réserve naturelle de Dahliafleur Bingerville - Green Card.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/L%27entr%C3%A9e_de_la_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg/1280px-L%27entr%C3%A9e_de_la_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:L%27entr%C3%A9e_de_la_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2023-03-29 09:32:46",
+   "categories": []
+  },
+  {
+   "file": "File:Réserve naturelle de Dahliafleur Bingerville - Green Card 8.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_8.jpg/1280px-R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_8.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2009-05-09 00:20:21",
+   "categories": []
+  },
+  {
+   "file": "File:Réserve naturelle de Dahliafleur Bingerville - Green Card 5.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_5.jpg/1280px-R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_5.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2009-05-09 00:34:21",
+   "categories": []
+  },
+  {
+   "file": "File:Bourgeon bambou réserve naturelle de Dahliafleur Bingerville - Green Card.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Bourgeon_bambou_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg/1280px-Bourgeon_bambou_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bourgeon_bambou_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg",
+   "width": 5616,
+   "height": 3744,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2009-05-09 01:29:28",
+   "categories": []
+  },
+  {
+   "file": "File:Pépinière d'Elaeis issus de graines sélectionnées - Maurice Bret - btv1b101038074.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/P%C3%A9pini%C3%A8re_d%27Elaeis_issus_de_graines_s%C3%A9lectionn%C3%A9es_-_Maurice_Bret_-_btv1b101038074.jpg/1280px-P%C3%A9pini%C3%A8re_d%27Elaeis_issus_de_graines_s%C3%A9lectionn%C3%A9es_-_Maurice_Bret_-_btv1b101038074.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:P%C3%A9pini%C3%A8re_d%27Elaeis_issus_de_graines_s%C3%A9lectionn%C3%A9es_-_Maurice_Bret_-_btv1b101038074.jpg",
+   "width": 5494,
+   "height": 3944,
+   "artist": "Bret, Maurice. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Nicotiana tabaccum Oléagineux Agronomie -- Histoire Palmier à huile Pépinières Côte d'Ivoire Amélioration des plantes Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1911date QS:P571,+19",
+   "categories": [
+    "1911 in Ivory Coast",
+    "Elaeis guineensis in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Jeune plant de palmier à huile qui a fait l'objet d'une sélection - Maurice Bret - btv1b101038057.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Jeune_plant_de_palmier_%C3%A0_huile_qui_a_fait_l%27objet_d%27une_s%C3%A9lection_-_Maurice_Bret_-_btv1b101038057.jpg/1280px-Jeune_plant_de_palmier_%C3%A0_huile_qui_a_fait_l%27objet_d%27une_s%C3%A9lection_-_Maurice_Bret_-_btv1b101038057.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Jeune_plant_de_palmier_%C3%A0_huile_qui_a_fait_l%27objet_d%27une_s%C3%A9lection_-_Maurice_Bret_-_btv1b101038057.jpg",
+   "width": 5482,
+   "height": 3859,
+   "artist": "Bret, Maurice. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Nicotiana tabaccum Oléagineux Agronomie -- Histoire Palmier à huile Côte d'Ivoire Croissance Amélioration des plantes Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1909date QS:P571,+19",
+   "categories": [
+    "1909 in Ivory Coast",
+    "Elaeis guineensis in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Réserve naturelle de Dahliafleur Bingerville - Green Card 4.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_4.jpg/1280px-R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_4.jpg",
+   "width": 5471,
+   "height": 3647,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2009-05-09 00:38:43",
+   "categories": []
+  },
+  {
+   "file": "File:Caféier Excelsa de Bangelan - Roland Portères - btv1b101113104.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Caf%C3%A9ier_Excelsa_de_Bangelan_-_Roland_Port%C3%A8res_-_btv1b101113104.jpg/1280px-Caf%C3%A9ier_Excelsa_de_Bangelan_-_Roland_Port%C3%A8res_-_btv1b101113104.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9ier_Excelsa_de_Bangelan_-_Roland_Port%C3%A8res_-_btv1b101113104.jpg",
+   "width": 5458,
+   "height": 3907,
+   "artist": "Porteres, Roland. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Physiologie Agronomie -- Histoire Fruits Côte d'Ivoire Plantes stimulantes Coffea excelsa Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1935date QS:P571,+19",
+   "categories": [
+    "1935 in Ivory Coast",
+    "Black and white photographs from Gallica",
+    "Coffee in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Point d'eau réserve naturelle de Dahliafleur Bingerville - Green Card.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Point_d%27eau_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg/1280px-Point_d%27eau_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Point_d%27eau_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg",
+   "width": 5436,
+   "height": 3559,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2009-05-09 00:20:59",
+   "categories": []
+  },
+  {
+   "file": "File:Aire de séchage du café au soleil à la station de Bingerville - Roland Portères - btv1b101113178.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Aire_de_s%C3%A9chage_du_caf%C3%A9_au_soleil_%C3%A0_la_station_de_Bingerville_-_Roland_Port%C3%A8res_-_btv1b101113178.jpg/1280px-Aire_de_s%C3%A9chage_du_caf%C3%A9_au_soleil_%C3%A0_la_station_de_Bingerville_-_Roland_Port%C3%A8res_-_btv1b101113178.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Aire_de_s%C3%A9chage_du_caf%C3%A9_au_soleil_%C3%A0_la_station_de_Bingerville_-_Roland_Port%C3%A8res_-_btv1b101113178.jpg",
+   "width": 5400,
+   "height": 3886,
+   "artist": "Porteres, Roland. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Agronomie -- Histoire Café Séchoirs à tabac Côte d'Ivoire Matériel Transformation des produits Plantes stimulantes Traitement Séchage naturel Expérimentation Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1934date QS:P571,+19",
+   "categories": [
+    "1934 in Ivory Coast",
+    "Black and white photographs from Gallica",
+    "Coffee in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Floraison chez Coffea robusta, vue d'ensemble du caféier en fleurs - Roland Portères - btv1b10111309r.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Floraison_chez_Coffea_robusta%2C_vue_d%27ensemble_du_caf%C3%A9ier_en_fleurs_-_Roland_Port%C3%A8res_-_btv1b10111309r.jpg/1280px-Floraison_chez_Coffea_robusta%2C_vue_d%27ensemble_du_caf%C3%A9ier_en_fleurs_-_Roland_Port%C3%A8res_-_btv1b10111309r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Floraison_chez_Coffea_robusta,_vue_d%27ensemble_du_caf%C3%A9ier_en_fleurs_-_Roland_Port%C3%A8res_-_btv1b10111309r.jpg",
+   "width": 5400,
+   "height": 3949,
+   "artist": "Porteres, Roland. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Agronomie -- Histoire Coffea canephora Caféiers Côte d'Ivoire Plantes stimulantes Méthodes et outils Floraison Expérimentation Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1934date QS:P571,+19",
+   "categories": [
+    "1934 in Ivory Coast",
+    "Coffee in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Aire de séchage du café au soleil avec les chariots mobiles et leurs rails pour les déplacer à la station de Bingerville - Roland Portères - btv1b101113089.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Aire_de_s%C3%A9chage_du_caf%C3%A9_au_soleil_avec_les_chariots_mobiles_et_leurs_rails_pour_les_d%C3%A9placer_%C3%A0_la_station_de_Bingerville_-_Roland_Port%C3%A8res_-_btv1b101113089.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Aire_de_s%C3%A9chage_du_caf%C3%A9_au_soleil_avec_les_chariots_mobiles_et_leurs_rails_pour_les_d%C3%A9placer_%C3%A0_la_station_de_Bingerville_-_Roland_Port%C3%A8res_-_btv1b101113089.jpg",
+   "width": 5386,
+   "height": 3895,
+   "artist": "Porteres, Roland. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Agronomie -- Histoire Café Séchoirs à tabac Côte d'Ivoire Transformation des produits Plantes stimulantes Matériel Traitement Transport Séchage naturel Expérimentation Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1934date QS:P571,+19",
+   "categories": [
+    "1934 in Ivory Coast",
+    "Black and white photographs from Gallica",
+    "Coffee in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Lecanium viride sur caféier sur la station de Bingerville - A. Mallamaire - btv1b10111282j.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Lecanium_viride_sur_caf%C3%A9ier_sur_la_station_de_Bingerville_-_A._Mallamaire_-_btv1b10111282j.jpg/1280px-Lecanium_viride_sur_caf%C3%A9ier_sur_la_station_de_Bingerville_-_A._Mallamaire_-_btv1b10111282j.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lecanium_viride_sur_caf%C3%A9ier_sur_la_station_de_Bingerville_-_A._Mallamaire_-_btv1b10111282j.jpg",
+   "width": 5374,
+   "height": 4965,
+   "artist": "Mallamaire, A. (botaniste). Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Agronomie -- Histoire Caféiers Côte d'Ivoire Plantes stimulantes Méthodes et outils Coffea, Coccidae, Lecanium viride Feuille Expérimentation Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1932date QS:P571,+19",
+   "categories": [
+    "1932 in Ivory Coast",
+    "Coffee in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Bambou réserve naturelle de Dahliafleur Bingerville - Green Card 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Bambou_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_2.jpg/1280px-Bambou_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bambou_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_2.jpg",
+   "width": 5322,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2023-03-29 09:49:59",
+   "categories": []
+  },
+  {
+   "file": "File:Cabane réserve naturelle de Dahliafleur Bingerville - Green Card.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Cabane_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg/1280px-Cabane_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cabane_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg",
+   "width": 5315,
+   "height": 3543,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2009-05-09 01:28:27",
+   "categories": []
+  },
+  {
+   "file": "File:Fruit d'un abre réserve naturelle de Dahliafleur Bingerville - Green Card.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Fruit_d%27un_abre_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg/1280px-Fruit_d%27un_abre_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fruit_d%27un_abre_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg",
+   "width": 5229,
+   "height": 3486,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2009-05-09 00:00:52",
+   "categories": []
+  },
+  {
+   "file": "File:Réserve naturelle de Dahliafleur Bingerville - Green Card.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg/1280px-R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg",
+   "width": 5089,
+   "height": 3393,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2009-05-09 01:53:35",
+   "categories": []
+  },
+  {
+   "file": "File:Fleur réserve naturelle de Dahliafleur Bingerville - Green Card 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Fleur_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_1.jpg/1280px-Fleur_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fleur_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_1.jpg",
+   "width": 4963,
+   "height": 3309,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2023-03-29 10:05:15",
+   "categories": []
+  },
+  {
+   "file": "File:Plante réserve naturelle de Dahliafleur Bingerville - Green Card.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Plante_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg/1280px-Plante_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Plante_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg",
+   "width": 4906,
+   "height": 3271,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2023-03-29 09:44:28",
+   "categories": []
+  },
+  {
+   "file": "File:Floraison chez Coffea Stenophylla - Roland Portères - btv1b10111314x.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Floraison_chez_Coffea_Stenophylla_-_Roland_Port%C3%A8res_-_btv1b10111314x.jpg/1280px-Floraison_chez_Coffea_Stenophylla_-_Roland_Port%C3%A8res_-_btv1b10111314x.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Floraison_chez_Coffea_Stenophylla_-_Roland_Port%C3%A8res_-_btv1b10111314x.jpg",
+   "width": 4650,
+   "height": 4639,
+   "artist": "Porteres, Roland. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Agronomie -- Histoire Côte d'Ivoire Plantes stimulantes Méthodes et outils Coffea stenophylla Floraison Expérimentation Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1934date QS:P571,+19",
+   "categories": [
+    "1934 in Ivory Coast",
+    "Coffee in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Chauves souris du Plateau 02.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Chauves_souris_du_Plateau_02.JPG/1280px-Chauves_souris_du_Plateau_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chauves_souris_du_Plateau_02.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Chauves souris du Plateau qui sortent pour aller au jardin botanique de Bingerville",
+   "date": "2014-10-27 17:40:07",
+   "categories": [
+    "Birds of Ivory Coast",
+    "Jardin Botanique de Bingerville",
+    "Sky over Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Chauves souris du Plateau 01.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Chauves_souris_du_Plateau_01.JPG/1280px-Chauves_souris_du_Plateau_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chauves_souris_du_Plateau_01.JPG",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Cyriac Gbogou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Chauves souris du Plateau qui sortent pour aller au jardin botanique de Bingerville",
+   "date": "2014-10-27 17:40:11",
+   "categories": [
+    "Birds of Ivory Coast",
+    "Jardin Botanique de Bingerville",
+    "Sky over Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Réserve naturelle de Dahliafleur Bingerville - Green Card 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_3.jpg/1280px-R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_3.jpg",
+   "width": 4452,
+   "height": 3744,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2009-05-09 00:40:23",
+   "categories": []
+  },
+  {
+   "file": "File:Uniforme en sac de café.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Uniforme_en_sac_de_caf%C3%A9.jpg/1280px-Uniforme_en_sac_de_caf%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Uniforme_en_sac_de_caf%C3%A9.jpg",
+   "width": 4160,
+   "height": 3120,
+   "artist": "ChefDuVillage",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image of Cultural Fashion or Adornment from",
+   "date": "2015-10-03 11:39:20",
+   "categories": [
+    "Bingerville",
+    "Clothing of Ivory Coast",
+    "Coffee bags",
+    "Dance of Ivory Coast",
+    "People of Ivory Coast in the 2010s"
+   ]
+  },
+  {
+   "file": "File:Dégâts de Stephanoderes sur Coffea Excelsa - A. Mallamaire - btv1b101112830.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/D%C3%A9g%C3%A2ts_de_Stephanoderes_sur_Coffea_Excelsa_-_A._Mallamaire_-_btv1b101112830.jpg/1280px-D%C3%A9g%C3%A2ts_de_Stephanoderes_sur_Coffea_Excelsa_-_A._Mallamaire_-_btv1b101112830.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:D%C3%A9g%C3%A2ts_de_Stephanoderes_sur_Coffea_Excelsa_-_A._Mallamaire_-_btv1b101112830.jpg",
+   "width": 4076,
+   "height": 5627,
+   "artist": "Mallamaire, A. (botaniste). Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Agronomie -- Histoire Café Céréales Côte d'Ivoire Plantes stimulantes Méthodes et outils Coffea excelsa, Scolytidae Expérimentation Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1932date QS:P571,+19",
+   "categories": [
+    "1932 in Ivory Coast",
+    "Coffee in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Floraison chez Coffea Robusta - Roland Portères - btv1b10111311k.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Floraison_chez_Coffea_Robusta_-_Roland_Port%C3%A8res_-_btv1b10111311k.jpg/1280px-Floraison_chez_Coffea_Robusta_-_Roland_Port%C3%A8res_-_btv1b10111311k.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Floraison_chez_Coffea_Robusta_-_Roland_Port%C3%A8res_-_btv1b10111311k.jpg",
+   "width": 3993,
+   "height": 5449,
+   "artist": "Porteres, Roland. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Agronomie -- Histoire Coffea canephora Caféiers Côte d'Ivoire Plantes stimulantes Méthodes et outils Fleur Expérimentation Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1934date QS:P571,+19",
+   "categories": [
+    "1934 in Ivory Coast",
+    "Coffee in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Allée des Eleis Poissoni de la station de Bingerville - Roland Portères - btv1b10111316t.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/All%C3%A9e_des_Eleis_Poissoni_de_la_station_de_Bingerville_-_Roland_Port%C3%A8res_-_btv1b10111316t.jpg/1280px-All%C3%A9e_des_Eleis_Poissoni_de_la_station_de_Bingerville_-_Roland_Port%C3%A8res_-_btv1b10111316t.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:All%C3%A9e_des_Eleis_Poissoni_de_la_station_de_Bingerville_-_Roland_Port%C3%A8res_-_btv1b10111316t.jpg",
+   "width": 3980,
+   "height": 5372,
+   "artist": "Porteres, Roland. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Oléagineux Agronomie -- Histoire Palmier à huile Côte d'Ivoire Palmier à huile Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1934date QS:P571,+19",
+   "categories": [
+    "1934 in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Des enfants qui jouent sur un vieux bateau.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Des_enfants_qui_jouent_sur_un_vieux_bateau.jpg/1280px-Des_enfants_qui_jouent_sur_un_vieux_bateau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_enfants_qui_jouent_sur_un_vieux_bateau.jpg",
+   "width": 3936,
+   "height": 2624,
+   "artist": "SYLLA Cheick 225",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Des enfants qui jouent sur un vieux bateau au bords de la lagune dans le village des lépreux à Bingerville",
+   "date": "2019-05-30 13:11:46",
+   "categories": [
+    "Bingerville",
+    "Children of Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Cueillette d'un élément de récolte d'Excelsa Bangelan - Roland Portères - btv1b101113121.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Cueillette_d%27un_%C3%A9l%C3%A9ment_de_r%C3%A9colte_d%27Excelsa_Bangelan_-_Roland_Port%C3%A8res_-_btv1b101113121.jpg/1280px-Cueillette_d%27un_%C3%A9l%C3%A9ment_de_r%C3%A9colte_d%27Excelsa_Bangelan_-_Roland_Port%C3%A8res_-_btv1b101113121.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Cueillette_d%27un_%C3%A9l%C3%A9ment_de_r%C3%A9colte_d%27Excelsa_Bangelan_-_Roland_Port%C3%A8res_-_btv1b101113121.jpg",
+   "width": 3907,
+   "height": 5386,
+   "artist": "Porteres, Roland. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Récolte Agronomie -- Histoire Fruits Côte d'Ivoire Plantes stimulantes Coffea excelsa Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1935date QS:P571,+19",
+   "categories": [
+    "1935 in Ivory Coast",
+    "Coffee in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Rameau fructifère chez Coffea excelsa - Roland Portères - btv1b10111318q.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Rameau_fructif%C3%A8re_chez_Coffea_excelsa_-_Roland_Port%C3%A8res_-_btv1b10111318q.jpg/1280px-Rameau_fructif%C3%A8re_chez_Coffea_excelsa_-_Roland_Port%C3%A8res_-_btv1b10111318q.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Rameau_fructif%C3%A8re_chez_Coffea_excelsa_-_Roland_Port%C3%A8res_-_btv1b10111318q.jpg",
+   "width": 3907,
+   "height": 5410,
+   "artist": "Porteres, Roland. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Agronomie -- Histoire Fruits Côte d'Ivoire Plantes stimulantes Coffea excelsa Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1935date QS:P571,+19",
+   "categories": [
+    "1935 in Ivory Coast",
+    "Black and white photographs from Gallica",
+    "Coffee in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Virescence des fleurs de caféiers Excelsa au 2ème degré - Roland Portères - btv1b10111307v.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Virescence_des_fleurs_de_caf%C3%A9iers_Excelsa_au_2%C3%A8me_degr%C3%A9_-_Roland_Port%C3%A8res_-_btv1b10111307v.jpg/1280px-Virescence_des_fleurs_de_caf%C3%A9iers_Excelsa_au_2%C3%A8me_degr%C3%A9_-_Roland_Port%C3%A8res_-_btv1b10111307v.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Virescence_des_fleurs_de_caf%C3%A9iers_Excelsa_au_2%C3%A8me_degr%C3%A9_-_Roland_Port%C3%A8res_-_btv1b10111307v.jpg",
+   "width": 3900,
+   "height": 5429,
+   "artist": "Porteres, Roland. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Agronomie -- Histoire Caféiers Côte d'Ivoire Plantes stimulantes Méthodes et outils Coffea excelsa Virescence Fleur Expérimentation Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1934date QS:P571,+19",
+   "categories": [
+    "1934 in Ivory Coast",
+    "Coffee in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Bourgeons floraux un jour avant l'épanouissement chez le caféier Excelsa - Roland Portères - btv1b10111313g.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Bourgeons_floraux_un_jour_avant_l%27%C3%A9panouissement_chez_le_caf%C3%A9ier_Excelsa_-_Roland_Port%C3%A8res_-_btv1b10111313g.jpg/1280px-Bourgeons_floraux_un_jour_avant_l%27%C3%A9panouissement_chez_le_caf%C3%A9ier_Excelsa_-_Roland_Port%C3%A8res_-_btv1b10111313g.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bourgeons_floraux_un_jour_avant_l%27%C3%A9panouissement_chez_le_caf%C3%A9ier_Excelsa_-_Roland_Port%C3%A8res_-_btv1b10111313g.jpg",
+   "width": 3895,
+   "height": 5410,
+   "artist": "Porteres, Roland. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Physiologie Agronomie -- Histoire Côte d'Ivoire Plantes stimulantes Coffea excelsa Bourgeon Fleur Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1935date QS:P571,+19",
+   "categories": [
+    "1935 in Ivory Coast",
+    "Coffee in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Virescence des fleurs de caféiers Excelsa au 1er degré - Roland Portères - btv1b10111315c.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Virescence_des_fleurs_de_caf%C3%A9iers_Excelsa_au_1er_degr%C3%A9_-_Roland_Port%C3%A8res_-_btv1b10111315c.jpg/1280px-Virescence_des_fleurs_de_caf%C3%A9iers_Excelsa_au_1er_degr%C3%A9_-_Roland_Port%C3%A8res_-_btv1b10111315c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Virescence_des_fleurs_de_caf%C3%A9iers_Excelsa_au_1er_degr%C3%A9_-_Roland_Port%C3%A8res_-_btv1b10111315c.jpg",
+   "width": 3890,
+   "height": 5368,
+   "artist": "Porteres, Roland. Photographe",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Agronomie -- Histoire Côte d'Ivoire Plantes stimulantes Maladies Coffea excelsa Fleur Virescence Bingerville Numérisé par le partenaire Appartient à l’ensemble documentaire : NmBA001 Langue : sans contenu linguistique Éditeur : [s.n.]",
+   "date": "1934date QS:P571,+19",
+   "categories": [
+    "1934 in Ivory Coast",
+    "Coffee in Ivory Coast",
+    "Historical images of Bingerville"
+   ]
+  },
+  {
+   "file": "File:Passage de marche, Dahliafleur, Bingerville, Abidjan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Passage_de_marche%2C_Dahliafleur%2C_Bingerville%2C_Abidjan.jpg/1280px-Passage_de_marche%2C_Dahliafleur%2C_Bingerville%2C_Abidjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Passage_de_marche,_Dahliafleur,_Bingerville,_Abidjan.jpg",
+   "width": 3837,
+   "height": 5000,
+   "artist": "Kayi Komaclo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A planned path in the forest in the natural reserve of Dahliafleur",
+   "date": "2023-01-02 16:02:14",
+   "categories": [
+    "Protected areas of Ivory Coast",
+    "Réserve naturelle de Dahliafleur"
+   ]
+  },
+  {
+   "file": "File:Feuillage d'abre réserve naturelle de Dahliafleur Bingerville - Green Card.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Feuillage_d%27abre_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg/1280px-Feuillage_d%27abre_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Feuillage_d%27abre_r%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card.jpg",
+   "width": 3744,
+   "height": 5616,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2009-05-08 23:55:57",
+   "categories": []
+  },
+  {
+   "file": "File:Réserve naturelle de Dahliafleur Bingerville - Green Card 6.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_6.jpg/1280px-R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9serve_naturelle_de_Dahliafleur_Bingerville_-_Green_Card_6.jpg",
+   "width": 3744,
+   "height": 5616,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Photo prise dans le cadre du projet Green Card, une expédition photo dédiée à la journée Wangari Maathai.",
+   "date": "2009-05-09 00:28:01",
+   "categories": []
+  }
+ ]
+}

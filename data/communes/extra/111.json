@@ -1,0 +1,609 @@
+{
+ "id": 111,
+ "name": "Kani",
+ "department": "Kani",
+ "region": "Worodougou",
+ "wikidata": "Q3192664",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q116838606",
+   "name": "Bamo Meïté",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2001-12-03",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bamo_Me%C3%AFt%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Bamo_Me%C3%AFt%C3%A9",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q116838606",
+   "name": "Bamo Meïté",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2001-06-20",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bamo_Me%C3%AFt%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Bamo_Me%C3%AFt%C3%A9",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q141865776",
+   "name": "Diomandé Mélama",
+   "description": "Ecrivain, auteur et agent fonction publique",
+   "occupations": "acteur ou actrice, écrivain ou écrivaine, attaché d'administration de l'État",
+   "born": "1964-05-03",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [],
+ "en": {
+  "title": "Kani, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/Kani,_Ivory_Coast",
+  "text": "Kani is a town in north-western Ivory Coast. It is a sub-prefecture of and the seat of Kani Department in Worodougou Region, Woroba District. Kani is also a commune.\nIn 2014, the population of the sub-prefecture of Kani was 31,211. \n\n\n== Villages ==\nThe fifteen villages of the sub-prefecture of Kani and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:ASC Leiden - van Achterberg Collection - 06 - 59 - Une petite mosquée de boue et une toguna - Kani Kombole, Mali - Nov.-déc. 1983.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/ASC_Leiden_-_van_Achterberg_Collection_-_06_-_59_-_Une_petite_mosqu%C3%A9e_de_boue_et_une_toguna_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg/1280px-ASC_Leiden_-_van_Achterberg_Collection_-_06_-_59_-_Une_petite_mosqu%C3%A9e_de_boue_et_une_toguna_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_van_Achterberg_Collection_-_06_-_59_-_Une_petite_mosqu%C3%A9e_de_boue_et_une_toguna_-_Kani_Kombole,_Mali_-_Nov.-d%C3%A9c._1983.jpg",
+   "width": 6933,
+   "height": 4532,
+   "artist": "Angeline A. van Achterberg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A small mosque of mud and two men under a roof on sticks: a toguna (palaver hut). On the left a blond woman with a backpack.",
+   "date": "November-December 19",
+   "categories": [
+    "A. A. van Achterberg Collection Achterberg-06"
+   ]
+  },
+  {
+   "file": "File:ASC Leiden - van Achterberg Collection - 06 - 60 - Cabanes carrées de stockage de boue - Kani Kombole, Mali - Nov.-déc. 1983.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/ASC_Leiden_-_van_Achterberg_Collection_-_06_-_60_-_Cabanes_carr%C3%A9es_de_stockage_de_boue_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg/1280px-ASC_Leiden_-_van_Achterberg_Collection_-_06_-_60_-_Cabanes_carr%C3%A9es_de_stockage_de_boue_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_van_Achterberg_Collection_-_06_-_60_-_Cabanes_carr%C3%A9es_de_stockage_de_boue_-_Kani_Kombole,_Mali_-_Nov.-d%C3%A9c._1983.jpg",
+   "width": 6933,
+   "height": 4532,
+   "artist": "Angeline A. van Achterberg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Square mud storage sheds raised on stones and mud houses under the baobab. In the background the Bandiagara Escarpment.",
+   "date": "November-December 19",
+   "categories": [
+    "A. A. van Achterberg Collection Achterberg-06"
+   ]
+  },
+  {
+   "file": "File:ASC Leiden - van Achterberg Collection - 06 - 61 - Hommes avec ânes et charrettes dans le sable vus d'en haut - Kani Kombole, Mali - Nov.-déc. 1983.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/ASC_Leiden_-_van_Achterberg_Collection_-_06_-_61_-_Hommes_avec_%C3%A2nes_et_charrettes_dans_le_sable_vus_d%27en_haut_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg/1280px-ASC_Leiden_-_van_Achterberg_Collection_-_06_-_61_-_Hommes_avec_%C3%A2nes_et_charrettes_dans_le_sable_vus_d%27en_haut_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_van_Achterberg_Collection_-_06_-_61_-_Hommes_avec_%C3%A2nes_et_charrettes_dans_le_sable_vus_d%27en_haut_-_Kani_Kombole,_Mali_-_Nov.-d%C3%A9c._1983.jpg",
+   "width": 6933,
+   "height": 4532,
+   "artist": "Angeline A. van Achterberg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Men with donkeys and carts in the sand seen from the rocks of the Bandiagara Escarpment.",
+   "date": "November-December 19",
+   "categories": [
+    "A. A. van Achterberg Collection Achterberg-06"
+   ]
+  },
+  {
+   "file": "File:ASC Leiden - van Achterberg Collection - 06 - 62 - Le village aux petits bâtiments carrés en terre battue - Kani Kombole, Mali - Nov.-déc. 1983.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/ASC_Leiden_-_van_Achterberg_Collection_-_06_-_62_-_Le_village_aux_petits_b%C3%A2timents_carr%C3%A9s_en_terre_battue_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg/1280px-ASC_Leiden_-_van_Achterberg_Collection_-_06_-_62_-_Le_village_aux_petits_b%C3%A2timents_carr%C3%A9s_en_terre_battue_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_van_Achterberg_Collection_-_06_-_62_-_Le_village_aux_petits_b%C3%A2timents_carr%C3%A9s_en_terre_battue_-_Kani_Kombole,_Mali_-_Nov.-d%C3%A9c._1983.jpg",
+   "width": 6933,
+   "height": 4532,
+   "artist": "Angeline A. van Achterberg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "The village with small square mud buildings in the sand at the foot of the Bandiagara Escarpment.",
+   "date": "November-December 19",
+   "categories": [
+    "A. A. van Achterberg Collection Achterberg-06"
+   ]
+  },
+  {
+   "file": "File:ASC Leiden - van Achterberg Collection - 06 - 63 - Le guide sur une haute paroi rocheuse où l'eau s'écoule - Kani Kombole, Mali - Nov.-déc. 1983.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/ASC_Leiden_-_van_Achterberg_Collection_-_06_-_63_-_Le_guide_sur_une_haute_paroi_rocheuse_o%C3%B9_l%27eau_s%27%C3%A9coule_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg/1280px-ASC_Leiden_-_van_Achterberg_Collection_-_06_-_63_-_Le_guide_sur_une_haute_paroi_rocheuse_o%C3%B9_l%27eau_s%27%C3%A9coule_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_van_Achterberg_Collection_-_06_-_63_-_Le_guide_sur_une_haute_paroi_rocheuse_o%C3%B9_l%27eau_s%27%C3%A9coule_-_Kani_Kombole,_Mali_-_Nov.-d%C3%A9c._1983.jpg",
+   "width": 6933,
+   "height": 4532,
+   "artist": "Angeline A. van Achterberg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "The guide is standing on a high rock wall where water runs off.",
+   "date": "November-December 19",
+   "categories": [
+    "A. A. van Achterberg Collection Achterberg-06"
+   ]
+  },
+  {
+   "file": "File:ASC Leiden - van Achterberg Collection - 06 - 64 - Trois femmes pilent le mil sous un baobab - Kani Kombole, Mali - Nov.-déc. 1983.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/ASC_Leiden_-_van_Achterberg_Collection_-_06_-_64_-_Trois_femmes_pilent_le_mil_sous_un_baobab_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg/1280px-ASC_Leiden_-_van_Achterberg_Collection_-_06_-_64_-_Trois_femmes_pilent_le_mil_sous_un_baobab_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_van_Achterberg_Collection_-_06_-_64_-_Trois_femmes_pilent_le_mil_sous_un_baobab_-_Kani_Kombole,_Mali_-_Nov.-d%C3%A9c._1983.jpg",
+   "width": 6933,
+   "height": 4532,
+   "artist": "Angeline A. van Achterberg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Three women are pounding millet under a baobab near nine straw baskets and five mortars.",
+   "date": "November-December 19",
+   "categories": [
+    "A. A. van Achterberg Collection Achterberg-06"
+   ]
+  },
+  {
+   "file": "File:ASC Leiden - van Achterberg Collection - 06 - 65 - Une petite mosquée carrée basse de boue jaune - Kani Kombole, Mali - Nov.-déc. 1983.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/ASC_Leiden_-_van_Achterberg_Collection_-_06_-_65_-_Une_petite_mosqu%C3%A9e_carr%C3%A9e_basse_de_boue_jaune_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg/1280px-ASC_Leiden_-_van_Achterberg_Collection_-_06_-_65_-_Une_petite_mosqu%C3%A9e_carr%C3%A9e_basse_de_boue_jaune_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_van_Achterberg_Collection_-_06_-_65_-_Une_petite_mosqu%C3%A9e_carr%C3%A9e_basse_de_boue_jaune_-_Kani_Kombole,_Mali_-_Nov.-d%C3%A9c._1983.jpg",
+   "width": 6933,
+   "height": 4532,
+   "artist": "Angeline A. van Achterberg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A small low square mosque of yellow mud at the foot of the Bandiagara Escarpment. Green trees.",
+   "date": "November-December 19",
+   "categories": [
+    "A. A. van Achterberg Collection Achterberg-06"
+   ]
+  },
+  {
+   "file": "File:ASC Leiden - van Achterberg Collection - 06 - 66 - Une mosquée à gauche et une toguna à droite - Kani Kombole, Mali - Nov.-déc. 1983.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/ASC_Leiden_-_van_Achterberg_Collection_-_06_-_66_-_Une_mosqu%C3%A9e_%C3%A0_gauche_et_une_toguna_%C3%A0_droite_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg/1280px-ASC_Leiden_-_van_Achterberg_Collection_-_06_-_66_-_Une_mosqu%C3%A9e_%C3%A0_gauche_et_une_toguna_%C3%A0_droite_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_van_Achterberg_Collection_-_06_-_66_-_Une_mosqu%C3%A9e_%C3%A0_gauche_et_une_toguna_%C3%A0_droite_-_Kani_Kombole,_Mali_-_Nov.-d%C3%A9c._1983.jpg",
+   "width": 6933,
+   "height": 4532,
+   "artist": "Angeline A. van Achterberg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A mosque on the left and a toguna on the right. The mosque is a small low square building of yellow mud at the foot of the Bandiagara Escarpment. Green trees.",
+   "date": "November-December 19",
+   "categories": [
+    "A. A. van Achterberg Collection Achterberg-06"
+   ]
+  },
+  {
+   "file": "File:JR Kani Station and Meitetsu Shin-Kani Station ac.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/JR_Kani_Station_and_Meitetsu_Shin-Kani_Station_ac.jpg/1280px-JR_Kani_Station_and_Meitetsu_Shin-Kani_Station_ac.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:JR_Kani_Station_and_Meitetsu_Shin-Kani_Station_ac.jpg",
+   "width": 6016,
+   "height": 4000,
+   "artist": "Asturio Cantabrio",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "岐阜県可児市にあるJR高山本線可児駅（左）と名鉄広見線新可児駅（右）。共通の駅前ロータリー。",
+   "date": "2019-07",
+   "categories": [
+    "Kani Station",
+    "Shin Kani Station"
+   ]
+  },
+  {
+   "file": "File:Kani River in Kani city ac.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Kani_River_in_Kani_city_ac.jpg/1280px-Kani_River_in_Kani_city_ac.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_River_in_Kani_city_ac.jpg",
+   "width": 6016,
+   "height": 4000,
+   "artist": "Asturio Cantabrio",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "可児川。岐阜県可児市の岐阜県道341号から。",
+   "date": "2019-07",
+   "categories": [
+    "Kani River"
+   ]
+  },
+  {
+   "file": "File:Kani City Hall ac (2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Kani_City_Hall_ac_%282%29.jpg/1280px-Kani_City_Hall_ac_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_City_Hall_ac_(2).jpg",
+   "width": 5860,
+   "height": 3895,
+   "artist": "Asturio Cantabrio",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "岐阜県可児市広見1丁目1にある可児市役所。",
+   "date": "2019-07",
+   "categories": [
+    "Kani City Hall"
+   ]
+  },
+  {
+   "file": "File:Kani City Hall ac (1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Kani_City_Hall_ac_%281%29.jpg/1280px-Kani_City_Hall_ac_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_City_Hall_ac_(1).jpg",
+   "width": 5848,
+   "height": 3888,
+   "artist": "Asturio Cantabrio",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "岐阜県可児市広見1丁目1にある可児市役所。",
+   "date": "2019-07",
+   "categories": [
+    "Kani City Hall"
+   ]
+  },
+  {
+   "file": "File:Khumjung-kani.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Khumjung-kani.jpg/1280px-Khumjung-kani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Khumjung-kani.jpg",
+   "width": 5737,
+   "height": 5042,
+   "artist": "MateoTimateo",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "S side of Khumjung kani",
+   "date": "2025-02-18 14:18:40",
+   "categories": [
+    "Architectural elements in Nepal",
+    "Gates",
+    "Khumjung village"
+   ]
+  },
+  {
+   "file": "File:Kani bush frog (Pseudophilautus kani) (27731576533).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Kani_bush_frog_%28Pseudophilautus_kani%29_%2827731576533%29.jpg/1280px-Kani_bush_frog_%28Pseudophilautus_kani%29_%2827731576533%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_bush_frog_(Pseudophilautus_kani)_(27731576533).jpg",
+   "width": 5400,
+   "height": 3600,
+   "artist": "Rison Thumboor from Thrissur, India",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Kani bush frog (Pseudophilautus kani)",
+   "date": "2016-07-16 19:28",
+   "categories": [
+    "Pseudophilautus kani"
+   ]
+  },
+  {
+   "file": "File:Kani bushfrog.(Pseudophilautus kani) കാണി കരിയിലത്തവള. (27716538567).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Kani_bushfrog.%28Pseudophilautus_kani%29_%E0%B4%95%E0%B4%BE%E0%B4%A3%E0%B4%BF_%E0%B4%95%E0%B4%B0%E0%B4%BF%E0%B4%AF%E0%B4%BF%E0%B4%B2%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%B5%E0%B4%B3._%2827716538567%29.jpg/1280px-Kani_bushfrog.%28Pseudophilautus_kani%29_%E0%B4%95%E0%B4%BE%E0%B4%A3%E0%B4%BF_%E0%B4%95%E0%B4%B0%E0%B4%BF%E0%B4%AF%E0%B4%BF%E0%B4%B2%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%B5%E0%B4%B3._%2827716538567%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_bushfrog.(Pseudophilautus_kani)_%E0%B4%95%E0%B4%BE%E0%B4%A3%E0%B4%BF_%E0%B4%95%E0%B4%B0%E0%B4%BF%E0%B4%AF%E0%B4%BF%E0%B4%B2%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%B5%E0%B4%B3._(27716538567).jpg",
+   "width": 5400,
+   "height": 3600,
+   "artist": "Rison Thumboor from Thrissur, India",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Kani bushfrog.(Pseudophilautus kani) കാണി കരിയിലത്തവള.",
+   "date": "2018-06-02 20:31",
+   "categories": [
+    "Pseudophilautus kani"
+   ]
+  },
+  {
+   "file": "File:Pseudophilautus kani (Kani bush frog) (27801717900).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Pseudophilautus_kani_%28Kani_bush_frog%29_%2827801717900%29.jpg/1280px-Pseudophilautus_kani_%28Kani_bush_frog%29_%2827801717900%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pseudophilautus_kani_(Kani_bush_frog)_(27801717900).jpg",
+   "width": 5400,
+   "height": 3600,
+   "artist": "Rison Thumboor from Thrissur, India",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Pseudophilautus kani (Kani bush frog)",
+   "date": "2016-06-24 20:03",
+   "categories": [
+    "Pseudophilautus kani"
+   ]
+  },
+  {
+   "file": "File:Kani City Dota Elementary School.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Kani_City_Dota_Elementary_School.jpg/1280px-Kani_City_Dota_Elementary_School.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_City_Dota_Elementary_School.jpg",
+   "width": 5000,
+   "height": 2400,
+   "artist": "Alpsdake",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kani City Dota Elementary School seen from Mount Hatobuki in Gifu Prefecture, Japan.",
+   "date": "2017-12-19 11:18:28",
+   "categories": [
+    "Buildings in Kani, Gifu",
+    "Education in Kani, Gifu",
+    "Elementary schools in Gifu prefecture",
+    "Views from Mount Hatobuki"
+   ]
+  },
+  {
+   "file": "File:Kani City from Mount Hatobuki before sunrise.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Kani_City_from_Mount_Hatobuki_before_sunrise.jpg/1280px-Kani_City_from_Mount_Hatobuki_before_sunrise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_City_from_Mount_Hatobuki_before_sunrise.jpg",
+   "width": 4624,
+   "height": 3472,
+   "artist": "Alpsdake",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Views of Kani City seen from Mount Hatobuki before sunrise in Kani, Gifu Prefecture, Japan.",
+   "date": "Taken on 1 January 2",
+   "categories": [
+    "Geography of Kani",
+    "Night in Gifu prefecture",
+    "Views from Mount Hatobuki"
+   ]
+  },
+  {
+   "file": "File:ASC Leiden - van Achterberg Collection - 06 - 67 - Un homme se tient debout sur une échelle Dogon - Kani Kombole, Mali - Nov.-déc. 1983.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/ASC_Leiden_-_van_Achterberg_Collection_-_06_-_67_-_Un_homme_se_tient_debout_sur_une_%C3%A9chelle_Dogon_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg/1280px-ASC_Leiden_-_van_Achterberg_Collection_-_06_-_67_-_Un_homme_se_tient_debout_sur_une_%C3%A9chelle_Dogon_-_Kani_Kombole%2C_Mali_-_Nov.-d%C3%A9c._1983.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_van_Achterberg_Collection_-_06_-_67_-_Un_homme_se_tient_debout_sur_une_%C3%A9chelle_Dogon_-_Kani_Kombole,_Mali_-_Nov.-d%C3%A9c._1983.jpg",
+   "width": 4532,
+   "height": 6933,
+   "artist": "Angeline A. van Achterberg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A man is standing on a Dogon ladder against a baobab tree and is peeling off the bark. The bark is used, among other things, for braiding. In the background the Bandiagara Escarpment.",
+   "date": "November-December 19",
+   "categories": [
+    "A. A. van Achterberg Collection Achterberg-06"
+   ]
+  },
+  {
+   "file": "File:Kani maranjandu.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Kani_maranjandu.jpg/1280px-Kani_maranjandu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_maranjandu.jpg",
+   "width": 4288,
+   "height": 2848,
+   "artist": "Biju Kumar",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kani maranjandu is a species of tree crab first identified in 2017 by Biju Kumar, Smrithy Raj and Peter Ng. This is the first fully arboreal tree crab described from India",
+   "date": "2017-04-10",
+   "categories": [
+    "Kani maranjandu"
+   ]
+  },
+  {
+   "file": "File:Kani bush frog (Pseudophilautus kani) (16127287144).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Kani_bush_frog_%28Pseudophilautus_kani%29_%2816127287144%29.jpg/1280px-Kani_bush_frog_%28Pseudophilautus_kani%29_%2816127287144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_bush_frog_(Pseudophilautus_kani)_(16127287144).jpg",
+   "width": 3600,
+   "height": 2700,
+   "artist": "Rison Thumboor from Thrissur, India",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Kani bush frog (Pseudophilautus kani)",
+   "date": "2015-02-28 20:41",
+   "categories": [
+    "Pseudophilautus kani"
+   ]
+  },
+  {
+   "file": "File:MT-Shin Kani Station and Kani Station.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/MT-Shin_Kani_Station_and_Kani_Station.JPG/1280px-MT-Shin_Kani_Station_and_Kani_Station.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:MT-Shin_Kani_Station_and_Kani_Station.JPG",
+   "width": 2816,
+   "height": 992,
+   "artist": "ButuCC",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "(Left) Central Japan Railway Taita Line Kani Station. (Right) Nagoya Railroad Hiromi Line Shin Kani Station.",
+   "date": "2014-11-03 07:44:39",
+   "categories": [
+    "Kani Station",
+    "Shin Kani Station"
+   ]
+  },
+  {
+   "file": "File:MT-Shin Kani Station and Kani Station 201806.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/MT-Shin_Kani_Station_and_Kani_Station_201806.jpg/1280px-MT-Shin_Kani_Station_and_Kani_Station_201806.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:MT-Shin_Kani_Station_and_Kani_Station_201806.jpg",
+   "width": 2816,
+   "height": 2112,
+   "artist": "ButuCC",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "(Left) Central Japan Railway Taita Line Kani Station. (Right) Nagoya Railroad Hiromi Line Shin Kani Station.",
+   "date": "2018-06-24 11:51:59",
+   "categories": [
+    "Kani Station",
+    "Shin Kani Station"
+   ]
+  },
+  {
+   "file": "File:MT-Shin Kani Station and Kani Station 2020.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/MT-Shin_Kani_Station_and_Kani_Station_2020.jpg/1280px-MT-Shin_Kani_Station_and_Kani_Station_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:MT-Shin_Kani_Station_and_Kani_Station_2020.jpg",
+   "width": 2816,
+   "height": 2112,
+   "artist": "ButuCC",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "(Left) Central Japan Railway Taita Line Kani Station. (Right) Nagoya Railroad Hiromi Line Shin Kani Station.",
+   "date": "2020-05-30 00:01:15",
+   "categories": [
+    "Kani Station",
+    "May 2020 in rail transport in Gifu prefecture",
+    "Shin Kani Station"
+   ]
+  },
+  {
+   "file": "File:Kani-qau.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Kani-qau.jpg/1280px-Kani-qau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani-qau.jpg",
+   "width": 2560,
+   "height": 1440,
+   "artist": "Mamazela",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Селение Верхний Кани (Северная Осетия)",
+   "date": "2019-05",
+   "categories": [
+    "Upper Kani"
+   ]
+  },
+  {
+   "file": "File:Kani maranjandu 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Kani_maranjandu_2.jpg/1280px-Kani_maranjandu_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_maranjandu_2.jpg",
+   "width": 2521,
+   "height": 1891,
+   "artist": "Biju Kumar",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kani maranjandu is a species of tree crab first identified in 2017 by Biju Kumar, Smrithy Raj and Peter Ng. This is the first fully arboreal tree crab described from India",
+   "date": "2017-04-10",
+   "categories": [
+    "Kani maranjandu"
+   ]
+  },
+  {
+   "file": "File:Kani Station-Building 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Kani_Station-Building_1.jpg/1280px-Kani_Station-Building_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_Station-Building_1.jpg",
+   "width": 2453,
+   "height": 1839,
+   "artist": "ButuCC",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Central Japan Railway Taita Line Kani Station building.",
+   "date": "2018-06-24 11:52:28",
+   "categories": [
+    "Kani Station",
+    "Shin Kani Station"
+   ]
+  },
+  {
+   "file": "File:Sapporo Kani Honke 札幌かに本家 (4936280159).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Sapporo_Kani_Honke_%E6%9C%AD%E5%B9%8C%E3%81%8B%E3%81%AB%E6%9C%AC%E5%AE%B6_%284936280159%29.jpg/1280px-Sapporo_Kani_Honke_%E6%9C%AD%E5%B9%8C%E3%81%8B%E3%81%AB%E6%9C%AC%E5%AE%B6_%284936280159%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sapporo_Kani_Honke_%E6%9C%AD%E5%B9%8C%E3%81%8B%E3%81%AB%E6%9C%AC%E5%AE%B6_(4936280159).jpg",
+   "width": 2256,
+   "height": 1496,
+   "artist": "Yusuke Kawasaki from Tokyo, Japan",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Sapporo Kani Honke 札幌かに本家",
+   "date": "2010-06-11 18:56",
+   "categories": [
+    "June 2010 in Hokkaido",
+    "Sapporo Kani Honke Sapporo-ekimae"
+   ]
+  },
+  {
+   "file": "File:かに道楽 道頓堀本店 Kani-Douraku - panoramio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/%E3%81%8B%E3%81%AB%E9%81%93%E6%A5%BD_%E9%81%93%E9%A0%93%E5%A0%80%E6%9C%AC%E5%BA%97_Kani-Douraku_-_panoramio.jpg/1280px-%E3%81%8B%E3%81%AB%E9%81%93%E6%A5%BD_%E9%81%93%E9%A0%93%E5%A0%80%E6%9C%AC%E5%BA%97_Kani-Douraku_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E3%81%8B%E3%81%AB%E9%81%93%E6%A5%BD_%E9%81%93%E9%A0%93%E5%A0%80%E6%9C%AC%E5%BA%97_Kani-Douraku_-_panoramio.jpg",
+   "width": 2112,
+   "height": 2816,
+   "artist": "iloverjoa",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "description": "かに道楽 道頓堀本店 Kani-Douraku",
+   "date": "Taken on 14 October ",
+   "categories": [
+    "Kani Dōraku crab (Dōtonbori)"
+   ]
+  },
+  {
+   "file": "File:John Kani 2015.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/John_Kani_2015.jpg/1280px-John_Kani_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:John_Kani_2015.jpg",
+   "width": 2025,
+   "height": 2501,
+   "artist": "US Embassy South Africa",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Kani at the US embassy in South Africa",
+   "date": "2015-09-07 14:01:39",
+   "categories": [
+    "John Kani"
+   ]
+  },
+  {
+   "file": "File:Kani Shoyu 1930.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Kani_Shoyu_1930.jpg/1280px-Kani_Shoyu_1930.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_Shoyu_1930.jpg",
+   "width": 1446,
+   "height": 928,
+   "artist": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "大分県北海部郡臼杵町（現・臼杵市）のカニ醤油。",
+   "date": "1930",
+   "categories": [
+    "Kani Shoyu"
+   ]
+  },
+  {
+   "file": "File:Mahdavi Kani Expressway (red).png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Mahdavi_Kani_Expressway_%28red%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Mahdavi_Kani_Expressway_(red).png",
+   "width": 1276,
+   "height": 783,
+   "artist": "Orijentolog",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Mahdavi Kani Expressway (marked in red)",
+   "date": "2023-03-19",
+   "categories": [
+    "Expressway maps of Tehran",
+    "Mahdavi Kani Expressway"
+   ]
+  },
+  {
+   "file": "File:Mohammad-Reza Mahdavi Kani portrait.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/63/Mohammad-Reza_Mahdavi_Kani_portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Mohammad-Reza_Mahdavi_Kani_portrait.jpg",
+   "width": 1200,
+   "height": 1800,
+   "artist": "Khamenei.ir",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "Mohammad-Reza Mahdavi Kani",
+   "date": "Unknown date",
+   "categories": [
+    "Mohammad Reza Mahdavi Kani"
+   ]
+  },
+  {
+   "file": "File:Kani City Tourism Exchange Center ac.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Kani_City_Tourism_Exchange_Center_ac.jpg/1280px-Kani_City_Tourism_Exchange_Center_ac.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_City_Tourism_Exchange_Center_ac.jpg",
+   "width": 5939,
+   "height": 3949,
+   "artist": "Asturio Cantabrio",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "岐阜県可児市兼山にある可児市観光交流館。",
+   "date": "2024-02",
+   "categories": [
+    "Buildings in Kani, Gifu",
+    "Kaneyama, Kani"
+   ]
+  },
+  {
+   "file": "File:Kani komamori jinjya.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Kani_komamori_jinjya.jpg/1280px-Kani_komamori_jinjya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_komamori_jinjya.jpg",
+   "width": 5232,
+   "height": 3488,
+   "artist": "コヲダ",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "子守神社(可児)拝殿",
+   "date": "2015-04-18 07:47:32",
+   "categories": [
+    "Buildings in Kani, Gifu",
+    "Shrines in Gifu prefecture"
+   ]
+  },
+  {
+   "file": "File:Kani Local Museum.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Kani_Local_Museum.jpg/1280px-Kani_Local_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_Local_Museum.jpg",
+   "width": 4928,
+   "height": 3264,
+   "artist": "mrkmksk",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "可児郷土歴史館",
+   "date": "2015-12-08",
+   "categories": [
+    "Kani Local Museum"
+   ]
+  }
+ ]
+}

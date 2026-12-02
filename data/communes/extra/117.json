@@ -1,0 +1,70 @@
+{
+ "id": 117,
+ "name": "Koun-Fao",
+ "department": "Koun-Fao",
+ "region": "Gontougo",
+ "wikidata": "Q3199299",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q68974973",
+   "name": "Ibrahim Cissé",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-01-11",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Ibrahim_Ciss%C3%A9_(footballer,_born_1999)",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q25190541",
+   "name": "Mohamed Coulibaly",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-05-17",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Mohamed_Coulibaly_(footballer,_born_1994)",
+   "sitelinks": 2
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q131612635",
+   "name": "Koffi Badoukro",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Koffi_Badoukro",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Koun-Fao",
+  "url": "https://en.wikipedia.org/wiki/Koun-Fao",
+  "text": "Koun-Fao is a town in eastern Ivory Coast. It is a sub-prefecture of and the seat of Koun-Fao Department in Gontougo Region, Zanzan District. Koun-Fao is also a commune.\nIn 2014, the population of the sub-prefecture of Koun-Fao was 31,982.\n\n\n== Villages ==\nThe twenty nine villages of the sub-prefecture of Koun-Fao and their population in 2014 are:\n\n\n== Notes =="
+ },
+ "departmentArticle": {
+  "title": "Koun-Fao (département)",
+  "url": "https://fr.wikipedia.org/wiki/Koun-Fao_(d%C3%A9partement)",
+  "text": "Le département de Koun-Fao est un département de Côte d'Ivoire.\n\n\n== Histoire ==\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:Soilioba.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/af/Soilioba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Soilioba.jpg",
+   "width": 1066,
+   "height": 1600,
+   "artist": "Moudey-net",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Né le 30 avril 1994 à Koun-Ahouzi/Koun-Fao, Soilio Coulibaly dit Soilioba est un jeune artiste ivoirien.",
+   "date": "2022-08-17",
+   "categories": [
+    "Unidentified men"
+   ]
+  }
+ ]
+}

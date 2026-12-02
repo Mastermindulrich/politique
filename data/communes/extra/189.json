@@ -1,0 +1,29 @@
+{
+ "id": 189,
+ "name": "Ayamé",
+ "department": "Aboisso",
+ "region": "Sud-Comoé",
+ "wikidata": "Q2874862",
+ "facts": {
+  "elevation_m": 82.0
+ },
+ "people": [],
+ "places": [
+  {
+   "qid": "Q141623124",
+   "name": "Pouponnière Shalom Soua d'Ayamé",
+   "description": "structure privée qui accueille des enfants en difficultés âgés de moins de 3 ans",
+   "type": "établissement humain",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Ayamé",
+  "url": "https://en.wikipedia.org/wiki/Ayam%C3%A9",
+  "text": "Ayamé is a town in south-eastern Ivory Coast, near the border of Ghana. It is a sub-prefecture and commune of Aboisso Department in Sud-Comoé Region, Comoé District.\nIn 2014, the population of the sub-prefecture of Ayamé was 14,195.\n\n\n== Villages ==\nThe eight villages of the sub-prefecture of Ayamé and their population in 2014 are:\n\nAyamé  (8 601)\nDiéviesso  (924)\nAkressi  (2 645)\nAmoakro  (695)\nBiaka  (293)\nEbokoffikro  (387)\nGnamienkro  (325)\nKoukourandoumi  (325)\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": []
+}

@@ -1,0 +1,781 @@
+{
+ "id": 191,
+ "name": "Bonoua",
+ "department": "Grand-Bassam",
+ "region": "Sud-Comoé",
+ "wikidata": "Q2910328",
+ "facts": {
+  "elevation_m": 30.0,
+  "commonsCategory": "Bonoua"
+ },
+ "people": [
+  {
+   "qid": "Q17093825",
+   "name": "Sylvain Gbohouo",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1988-10-29",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Sylvain_Gbohouo",
+   "en": "https://en.wikipedia.org/wiki/Sylvain_Gbohouo",
+   "sitelinks": 27
+  },
+  {
+   "qid": "Q1708107",
+   "name": "Joseph Téky Niangoran",
+   "description": "prélat catholique ivoirien",
+   "occupations": "évêque catholique, prêtre catholique",
+   "born": "1932-12-11",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Joseph_Niangoran_Teky",
+   "en": "https://en.wikipedia.org/wiki/Joseph_Niangoran_Teky",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q2134048",
+   "name": "Raymond Ahoua",
+   "description": "prélat catholique ivoirien",
+   "occupations": "évêque catholique, prêtre catholique",
+   "born": "1960-05-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Raymond_Ahoua",
+   "en": "",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q3062807",
+   "name": "Ezan Akélé",
+   "description": "homme politique de Côte d'Ivoire",
+   "occupations": "personnalité politique, ministre",
+   "born": "1942-03-19",
+   "died": "2023-12-01",
+   "fr": "https://fr.wikipedia.org/wiki/Ezan_Ak%C3%A9l%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Ezan_Ak%C3%A9l%C3%A9",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q133576385",
+   "name": "N’Tayé Aka",
+   "description": "roi des Abouré",
+   "occupations": "roi",
+   "born": "1790-01-01",
+   "died": "1873-01-01",
+   "fr": "https://fr.wikipedia.org/wiki/N%E2%80%99Tay%C3%A9_Aka",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q124342340",
+   "name": "Kadjo Amangoua",
+   "description": "figure emblématique de la résistance en Côte d'Ivoire au cours de la période coloniale",
+   "occupations": "",
+   "born": "1825-01-01",
+   "died": "1909-10-16",
+   "fr": "https://fr.wikipedia.org/wiki/Kadjo_Amangoua",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141328744",
+   "name": "Q141328744",
+   "description": "visual artist",
+   "occupations": "artiste visuel ou artiste visuelle",
+   "born": "1995-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141338453",
+   "name": "Q141338453",
+   "description": "artist from Ivory Coast",
+   "occupations": "artiste visuel ou artiste visuelle",
+   "born": "1995-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q16887427",
+   "name": "Musée du Parc M'Ploussoue de Bonoua",
+   "description": "musée en Côte d'Ivoire",
+   "type": "musée",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mus%C3%A9e_du_Parc_M%27Ploussoue_de_Bonoua",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q134125733",
+   "name": "Parc M'ploussoué",
+   "description": "parc naturel et muséographique à Bonoua",
+   "type": "parc national",
+   "image": "Parc M'ploussoué de Bonoua 29.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Parc_M%27ploussou%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q134304772",
+   "name": "Yaou (Bonoua)",
+   "description": "localité ivoirienne",
+   "type": "établissement humain",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Yaou_(Bonoua)",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q134391876",
+   "name": "Royaume Abouré-Ehivè",
+   "description": "organisation sociale traditionnelle installée dans la ville de Bonoua (sud-est de la Côte d'Ivoire)",
+   "type": "royaume",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Royaume_Abour%C3%A9-Ehiv%C3%A8",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q115899699",
+   "name": "Centre Don Orione pour handicapés physiques",
+   "description": "centre medicale à Bonoua, Côte d'Ivoire",
+   "type": "hôpital",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Bonoua",
+  "url": "https://en.wikipedia.org/wiki/Bonoua",
+  "text": "Bonoua is a town in south-eastern Ivory Coast. It is a sub-prefecture and commune of Grand-Bassam Department in Sud-Comoé Region, Comoé District.\nIn 2021, the population of the sub-prefecture of Bonoua was 118,388.\n\n\n== Villages ==\nThe fifteen villages of the sub-prefecture of Bonoua and their population in 2014 were:\n\n\n== References =="
+ },
+ "departmentArticle": {
+  "title": "Département de Grand-Bassam",
+  "url": "https://fr.wikipedia.org/wiki/D%C3%A9partement_de_Grand-Bassam",
+  "text": "Le département de Grand-Bassam est un département de Côte d'Ivoire. \nEn 2021, sa population s'élevait à 267 103 habitants et son chef-lieu est la ville de Grand-Bassam. Les sous-préfectures du département sont Bongo et Bonoua.\n\n\n== Notes et références ==\n\n\n== Liens externes ==\n\n Portail de la Côte d’Ivoire   Portail de la géographie"
+ },
+ "images": [
+  {
+   "file": "File:44 ème édition du Popo carnaval de Bonoua.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/44_%C3%A8me_%C3%A9dition_du_Popo_carnaval_de_Bonoua.jpg/1280px-44_%C3%A8me_%C3%A9dition_du_Popo_carnaval_de_Bonoua.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:44_%C3%A8me_%C3%A9dition_du_Popo_carnaval_de_Bonoua.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "44ème édition du Popo carnaval de Bonoua tenue en avril 2025",
+   "date": "2025-04-21 17:34:18",
+   "categories": [
+    "Bonoua",
+    "Culture of Ivory Coast",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Ananas de Bonoua 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Ananas_de_Bonoua_07.jpg/1280px-Ananas_de_Bonoua_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ananas_de_Bonoua_07.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image with the theme \"Farm to Plate\" from:",
+   "date": "2025-04-26 13:18:54",
+   "categories": [
+    "Ananas (fruit)",
+    "Bonoua",
+    "Pineapples in Ivory Coast",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Bienvenue à Bonoua 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Bienvenue_%C3%A0_Bonoua_03.jpg/1280px-Bienvenue_%C3%A0_Bonoua_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bienvenue_%C3%A0_Bonoua_03.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Panneau de bienvenue dans la bille de Bonoua",
+   "date": "2025-04-26 12:21:40",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Centre Don Orione de Bonoua 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Centre_Don_Orione_de_Bonoua_03.jpg/1280px-Centre_Don_Orione_de_Bonoua_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Centre_Don_Orione_de_Bonoua_03.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Centre sanitaire Don Orione de Bonoua",
+   "date": "2025-04-25 17:45:04",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Centre Don Orione de Bonoua 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Centre_Don_Orione_de_Bonoua_02.jpg/1280px-Centre_Don_Orione_de_Bonoua_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Centre_Don_Orione_de_Bonoua_02.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Centre sanitaire Don Orione de Bonoua",
+   "date": "2025-04-25 17:41:49",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Centre Don Orione de Bonoua 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Centre_Don_Orione_de_Bonoua_01.jpg/1280px-Centre_Don_Orione_de_Bonoua_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Centre_Don_Orione_de_Bonoua_01.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Centre sanitaire Don Orione de Bonoua",
+   "date": "2025-04-25 17:39:47",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Centre Don Orione de Bonoua 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Centre_Don_Orione_de_Bonoua_04.jpg/1280px-Centre_Don_Orione_de_Bonoua_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Centre_Don_Orione_de_Bonoua_04.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Centre sanitaire Don Orione de Bonoua",
+   "date": "2025-04-25 17:46:10",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Akwaba au village Popo carnaval de Bonoua 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Akwaba_au_village_Popo_carnaval_de_Bonoua_1.jpg/1280px-Akwaba_au_village_Popo_carnaval_de_Bonoua_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Akwaba_au_village_Popo_carnaval_de_Bonoua_1.jpg",
+   "width": 6720,
+   "height": 3786,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "44ème édition du Popo carnaval de Bonoua tenue en avril 2025",
+   "date": "2025-04-21 17:27:56",
+   "categories": [
+    "Bonoua",
+    "Culture of Ivory Coast",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Akwaba au village Popo carnaval de Bonoua 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Akwaba_au_village_Popo_carnaval_de_Bonoua_3.jpg/1280px-Akwaba_au_village_Popo_carnaval_de_Bonoua_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Akwaba_au_village_Popo_carnaval_de_Bonoua_3.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "44ème édition du Popo carnaval de Bonoua tenue en avril 2025",
+   "date": "2025-04-21 17:28:45",
+   "categories": [
+    "Bonoua",
+    "Culture of Ivory Coast",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Champs d'nanas à Bonoua 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Champs_d%27nanas_%C3%A0_Bonoua_01.jpg/1280px-Champs_d%27nanas_%C3%A0_Bonoua_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Champs_d%27nanas_%C3%A0_Bonoua_01.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image with the theme \"Farm to Plate\" from:",
+   "date": "2025-04-26 13:17:57",
+   "categories": [
+    "Bonoua",
+    "Pineapples in Ivory Coast",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Champs d'nanas à Bonoua 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Champs_d%27nanas_%C3%A0_Bonoua_02.jpg/1280px-Champs_d%27nanas_%C3%A0_Bonoua_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Champs_d%27nanas_%C3%A0_Bonoua_02.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image with the theme \"Farm to Plate\" from:",
+   "date": "2025-04-26 13:18:41",
+   "categories": [
+    "Bonoua",
+    "Pineapples in Ivory Coast",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Champs d'nanas à Bonoua 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Champs_d%27nanas_%C3%A0_Bonoua_03.jpg/1280px-Champs_d%27nanas_%C3%A0_Bonoua_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Champs_d%27nanas_%C3%A0_Bonoua_03.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Aman ADO",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "This is an image with the theme \"Farm to Plate\" from:",
+   "date": "2025-04-26 13:18:43",
+   "categories": [
+    "Bonoua",
+    "Fields in Ivory Coast",
+    "Pineapples in Ivory Coast",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 52.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_52.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_52.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_52.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 13:08:38",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 51.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_51.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_51.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_51.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 12:51:07",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 54.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_54.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_54.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_54.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 13:09:41",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 55.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_55.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_55.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_55.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 13:12:14",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 56.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_56.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_56.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_56.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 14:03:25",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 59.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_59.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_59.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_59.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 14:06:26",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 60.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_60.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_60.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_60.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 14:06:38",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 61.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_61.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_61.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_61.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 14:06:51",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 62.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_62.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_62.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_62.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 14:07:08",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 63.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_63.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_63.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_63.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 14:07:14",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 65.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_65.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_65.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_65.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 14:08:25",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 64.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_64.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_64.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_64.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 14:07:21",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 70.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_70.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_70.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_70.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 14:19:16",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 74.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_74.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_74.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_74.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 14:25:01",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 75.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_75.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_75.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_75.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 14:27:58",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 77.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_77.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_77.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_77.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 14:35:29",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua 79.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_79.jpg/1280px-Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_79.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_culinaire_de_la_44_%C3%A8me_%C3%A9dition_du_Popo_Carnaval_de_Bonoua_79.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Concours culinaire de la 44 ème édition du Popo Carnaval de Bonoua",
+   "date": "2025-04-27 14:38:54",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours Miss Popo Carnaval de Bonoua 44e Éditions 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_02.jpg/1280px-Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_02.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Défilé en tenue traditionnelle",
+   "date": "2025-04-25 22:00:49",
+   "categories": [
+    "Bonoua",
+    "Culture of Ivory Coast",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours Miss Popo Carnaval de Bonoua 44e Éditions 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_06.jpg/1280px-Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_06.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Défilé en tenue traditionnelle",
+   "date": "2025-04-25 22:05:51",
+   "categories": [
+    "Bonoua",
+    "Culture of Ivory Coast",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours Miss Popo Carnaval de Bonoua 44e Éditions 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_05.jpg/1280px-Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_05.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Défilé en tenue traditionnelle",
+   "date": "2025-04-25 22:05:12",
+   "categories": [
+    "Bonoua",
+    "Culture of Ivory Coast",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours Miss Popo Carnaval de Bonoua 44e Éditions 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_12.jpg/1280px-Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_12.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Défilé en tenue traditionnelle",
+   "date": "2025-04-25 22:13:43",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours Miss Popo Carnaval de Bonoua 44e Éditions 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_14.jpg/1280px-Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_14.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Défilé en tenue traditionnelle",
+   "date": "2025-04-25 22:15:30",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours Miss Popo Carnaval de Bonoua 44e Éditions 16.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_16.jpg/1280px-Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_16.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Défilé en tenue traditionnelle",
+   "date": "2025-04-25 22:16:05",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  },
+  {
+   "file": "File:Concours Miss Popo Carnaval de Bonoua 44e Éditions 17.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_17.jpg/1280px-Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Concours_Miss_Popo_Carnaval_de_Bonoua_44e_%C3%89ditions_17.jpg",
+   "width": 6720,
+   "height": 4480,
+   "artist": "Jean Yves ESSIGAN",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Défilé en tenue traditionnelle",
+   "date": "2025-04-25 22:17:05",
+   "categories": [
+    "Bonoua",
+    "Popo Carnaval",
+    "Wiki Popo Carnaval 2025"
+   ]
+  }
+ ]
+}

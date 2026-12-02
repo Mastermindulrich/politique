@@ -1,0 +1,479 @@
+{
+ "id": 128,
+ "name": "Azaguié",
+ "department": "Agboville",
+ "region": "Agnéby-Tiassa",
+ "wikidata": "Q2875068",
+ "facts": {},
+ "people": [
+  {
+   "qid": "Q1888117",
+   "name": "Mamadou Koulibaly",
+   "description": "homme politique, économiste et enseignant-chercheur ivoirien",
+   "occupations": "personnalité politique, ministre, enseignant-chercheur ou enseignante-chercheuse, économiste",
+   "born": "1957-04-21",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mamadou_Koulibaly",
+   "en": "https://en.wikipedia.org/wiki/Mamadou_Koulibaly",
+   "sitelinks": 6
+  },
+  {
+   "qid": "Q97368195",
+   "name": "Edmond Joseph Bouazo-Zégbéhi",
+   "description": "journaliste et homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1935-05-30",
+   "died": "2017-02-21",
+   "fr": "https://fr.wikipedia.org/wiki/Edmond_Joseph_Bouazo-Z%C3%A9gb%C3%A9hi",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131758224",
+   "name": "Dohia Mamadou Traoré",
+   "description": "auteur guinéen",
+   "occupations": "écrivain ou écrivaine",
+   "born": "1955-11-20",
+   "died": "2023-10-02",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q130564678",
+   "name": "Azaguié Makouguié",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Azagui%C3%A9_Makougui%C3%A9",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130564842",
+   "name": "Azaguié Aoua",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Azagui%C3%A9_Aoua",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130581751",
+   "name": "Abbè-Bégnini",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abb%C3%A8-B%C3%A9gnini",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q131639473",
+   "name": "Donkoi",
+   "description": "localité rurale sud de la Côte d'Ivoire dans la région de l'Agnéby-Tiassa",
+   "type": "établissement humain",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Donkoi",
+   "sitelinks": 1
+  }
+ ],
+ "en": {
+  "title": "Azaguié",
+  "url": "https://en.wikipedia.org/wiki/Azagui%C3%A9",
+  "text": "Azaguié is a town in south-eastern Ivory Coast. It is a sub-prefecture and commune of Agboville Department in Agnéby-Tiassa Region, Lagunes District. The border of Abidjan Autonomous District is three kilometres south of the town.\nIn 2021, the population of the sub-prefecture of Azaguié was 38,066.\n\n\n== Villages ==\nThe 6 villages of the sub-prefecture of Azaguié and their population in 2014 are:\n\nAbbé-Bégnini (2 627)\nAzaguié (13 876)\nAchiékoi (984)\nAzaguié-Makouguié (1 296)\nAzaguié-M'bromé (2 694)\nDonkoi (499)\n\n\n== References =="
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_04.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_04.jpg",
+   "width": 4607,
+   "height": 3201,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 16:56:51",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_07.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_07.jpg",
+   "width": 4606,
+   "height": 3238,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:19:28",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_08.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_08.jpg",
+   "width": 4606,
+   "height": 3213,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:19:31",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_13.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_13.jpg",
+   "width": 4606,
+   "height": 3244,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:42:14",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_06.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_06.jpg",
+   "width": 4606,
+   "height": 3213,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:19:24",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_10.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_10.jpg",
+   "width": 4606,
+   "height": 3244,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:19:38",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_14.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_14.jpg",
+   "width": 4592,
+   "height": 1891,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:42:41",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 16.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_16.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_16.jpg",
+   "width": 4592,
+   "height": 1887,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:43:44",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 18.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_18.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_18.jpg",
+   "width": 4592,
+   "height": 1887,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:44:09",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 17.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_17.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_17.jpg",
+   "width": 4592,
+   "height": 1891,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:44:04",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 19.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_19.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_19.jpg",
+   "width": 4592,
+   "height": 1877,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:44:15",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 20.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_20.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_20.jpg",
+   "width": 4592,
+   "height": 1877,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:44:18",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 22.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_22.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_22.jpg",
+   "width": 4592,
+   "height": 2016,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:44:40",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 21.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_21.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_21.jpg",
+   "width": 4592,
+   "height": 1882,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:44:22",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 25.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_25.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_25.jpg",
+   "width": 4592,
+   "height": 1887,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:45:21",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 28.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_28.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_28.jpg",
+   "width": 4592,
+   "height": 1882,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:45:45",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 30.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_30.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_30.jpg",
+   "width": 4592,
+   "height": 1896,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:45:58",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 33.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_33.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_33.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_33.jpg",
+   "width": 4592,
+   "height": 2016,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:47:58",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_23.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_23.jpg",
+   "width": 4592,
+   "height": 1882,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:44:53",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 26.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_26.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_26.jpg",
+   "width": 2016,
+   "height": 4451,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:45:24",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 27.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_27.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_27.jpg",
+   "width": 2016,
+   "height": 4418,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:45:26",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 32.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_32.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_32.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_32.jpg",
+   "width": 2016,
+   "height": 4393,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:46:40",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 24.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_24.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_24.jpg",
+   "width": 2016,
+   "height": 4451,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:44:57",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 29.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_29.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_29.jpg",
+   "width": 2016,
+   "height": 4435,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:45:47",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 31.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_31.jpg/1280px-Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_31.jpg",
+   "width": 2015,
+   "height": 4410,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2022-09-25 17:46:28",
+   "categories": [
+    "Ivory Coast"
+   ]
+  },
+  {
+   "file": "File:Visite d'une zone en lotissement à Azaguié-Blida 34.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/21/Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Visite_d%27une_zone_en_lotissement_%C3%A0_Azagui%C3%A9-Blida_34.jpg",
+   "width": 1148,
+   "height": 470,
+   "artist": "Kod B",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Ce fichier présente une parcelle en lotissement à Azaguié-Blida (village d'Anyama sis dans la ville d'Abidjan. Nous souhaitons mettre ce fichier sous licence libre.",
+   "date": "2023-03-12",
+   "categories": [
+    "Ivory Coast"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,893 @@
+{
+ "id": 75,
+ "name": "Man",
+ "department": "Man",
+ "region": "Tonkpi",
+ "wikidata": "Q1191011",
+ "facts": {
+  "elevation_m": 329.0,
+  "commonsCategory": "Man (Ivory Coast)",
+  "twinTowns": [
+   "Besançon",
+   "Port-sur-Saône"
+  ]
+ },
+ "people": [
+  {
+   "qid": "Q357802",
+   "name": "Robert Guéï",
+   "description": "militaire et homme d'État ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1941-03-16",
+   "died": "2002-09-19",
+   "fr": "https://fr.wikipedia.org/wiki/Robert_Gu%C3%A9%C3%AF",
+   "en": "https://en.wikipedia.org/wiki/Robert_Gu%C3%A9%C3%AF",
+   "sitelinks": 33
+  },
+  {
+   "qid": "Q26034793",
+   "name": "Zaynab Dosso",
+   "description": "athlète italienne",
+   "occupations": "athlète",
+   "born": "1999-09-12",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Zaynab_Dosso",
+   "en": "https://en.wikipedia.org/wiki/Zaynab_Dosso",
+   "sitelinks": 16
+  },
+  {
+   "qid": "Q66107406",
+   "name": "Yann Gboho",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2001-01-14",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Yann_Gboho",
+   "en": "https://en.wikipedia.org/wiki/Yann_Gboho",
+   "sitelinks": 15
+  },
+  {
+   "qid": "Q25429574",
+   "name": "Arthur Cissé",
+   "description": "sprinteur ivoirien",
+   "occupations": "sprinteur, athlète",
+   "born": "1996-12-29",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Arthur_Ciss%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Arthur_Ciss%C3%A9",
+   "sitelinks": 14
+  },
+  {
+   "qid": "Q112569573",
+   "name": "Maboundou Koné",
+   "description": "sprinteuse ivoirienne",
+   "occupations": "sprinteur, athlète",
+   "born": "1997-05-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Maboundou_Kon%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Maboundou_Kon%C3%A9",
+   "sitelinks": 9
+  },
+  {
+   "qid": "Q15051109",
+   "name": "Didier Boris Kadio",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-04-05",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Didier_Kadio",
+   "sitelinks": 7
+  },
+  {
+   "qid": "Q3166236",
+   "name": "Jean-Jacques Domoraud",
+   "description": "joueur de football ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1981-03-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Jacques_Domoraud",
+   "en": "https://en.wikipedia.org/wiki/Jean-Jacques_Domoraud",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q53710076",
+   "name": "Ambroise Gboho",
+   "description": "footballeur ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1994-08-06",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ambroise_Gboho",
+   "en": "https://en.wikipedia.org/wiki/Ambroise_Gboho",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q107180637",
+   "name": "Vigori Gbe",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-02-20",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Vigori_Gbe",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3559966",
+   "name": "Gilles Domoraud",
+   "description": "joueur de football ivoirien et français",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1979-02-15",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Gilles_Domoraud",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q59423255",
+   "name": "Michaela Koutouan",
+   "description": "joueuse de football ivoirienne",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1990-10-29",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Michaela_Koutouan",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q110929618",
+   "name": "Cédric Franck Don",
+   "description": "joueur de football équatorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2004-05-03",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/C%C3%A9dric_Don",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q85983770",
+   "name": "Bleu Brigitte",
+   "description": "actrice comédienne ivoirienne",
+   "occupations": "scénariste, acteur ou actrice, acteur ou actrice de théâtre, styliste",
+   "born": "1975-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Bleu_Brigitte",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q3301949",
+   "name": "Mawa Traoré",
+   "description": "artiste chanteuse ivoirienne",
+   "occupations": "artiste, chanteur ou chanteuse",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mawa_Traor%C3%A9",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q135222504",
+   "name": "Abdoulaye Oumou Sow",
+   "description": "journaliste, communicateur et militant politique guinéen",
+   "occupations": "journaliste, militant ou militante, agent de communication",
+   "born": "1990-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abdoulaye_Oumou_Sow",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q111974390",
+   "name": "Lafalaise Dion",
+   "description": "créatrice, artiste et styliste ivoirienne",
+   "occupations": "artiste, styliste",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Lafalaise_Dion",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141746940",
+   "name": "Guillaume Gbato",
+   "description": "journaliste et homme politique ivoirien",
+   "occupations": "journaliste",
+   "born": "1975-01-10",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Guillaume_Gbato",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q141598127",
+   "name": "Yaya Doumbia",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1972-01-01",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q141469970",
+   "name": "Georges Nagnon Dagbo",
+   "description": "Fonctionnaire ivoirien",
+   "occupations": "fonctionnaire",
+   "born": "1957-01-28",
+   "died": "2025-04-27",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q139555968",
+   "name": "Yodé Simplice Dion",
+   "description": "universitaire ivoirien",
+   "occupations": "professeur d'université",
+   "born": "1971-06-02",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  }
+ ],
+ "places": [
+  {
+   "qid": "Q21008111",
+   "name": "cathédrale Saint-Michel de Man",
+   "description": "bâtiment en Côte d'Ivoire",
+   "type": "cathédrale catholique",
+   "image": "Cathédrale Saint-Michel de Man.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_Saint-Michel_de_Man",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q23211571",
+   "name": "Dent de Man",
+   "description": "montagne en Côte d'Ivoire",
+   "type": "neck",
+   "image": "The Dent de Man mountain.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/Dent_de_Man_(montagne)",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q109315313",
+   "name": "université de Man",
+   "description": "établissement public ivoirien",
+   "type": "université publique",
+   "image": "",
+   "fr": "https://fr.wikipedia.org/wiki/Universit%C3%A9_de_Man",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q130614263",
+   "name": "forêt sacrée de Gbêpleu",
+   "description": "forêt sacrée en Côte d'Ivoire",
+   "type": "bois sacré",
+   "image": "Oumar à Gbepleu.jpg",
+   "fr": "https://fr.wikipedia.org/wiki/For%C3%AAt_sacr%C3%A9e_de_Gb%C3%AApleu",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q120065331",
+   "name": "Les cascades de Man",
+   "description": "lieu touristique en Côte d'Ivoire",
+   "type": "chute d'eau",
+   "image": "Les cascades de Man.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q134584271",
+   "name": "Zadepleu",
+   "description": "village de Côte d'Ivoire",
+   "type": "village de Côte d'Ivoire",
+   "image": "Village de Zadepleu.jpg",
+   "fr": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q140502549",
+   "name": "Bahe-Blahon",
+   "description": "village en Côte d'Ivoire",
+   "type": "",
+   "image": "",
+   "fr": "",
+   "sitelinks": 0
+  }
+ ],
+ "en": {
+  "title": "Man, Ivory Coast",
+  "url": "https://en.wikipedia.org/wiki/Man,_Ivory_Coast",
+  "text": "Man is a city in western Ivory Coast. It is the seat of both Montagnes District and Tonkpi Region. It is also a commune and the seat of and a sub-prefecture of Man Department. In the 2014 census, the city had a population of 149,041, making it the eighth-largest city in the country.\n\n\n== History ==\nIn November 2002, during conflict between government and rebel forces, the former rebel group Mouvement patriotique de Côte d'Ivoire (MPCI) held Man and the towns of Danané, Toulepleu, and Bloléquin.\n\n\n== Geography ==\n\nMan is part of Montagnes District and is an important market town lying between mountains, including Mount Toura and Mount Tonkoui (the two highest in the nation), and La Dent de Man, popular with hikers and most recently, rock climbers.\n\n\n== Climate ==\nMan has a tropical savanna climate (Köppen Aw).\n\n\n== Economy ==\n\nMan is an agricultural region, with many cocoa, rice, coffee, cassava, banana (plantain), and soybean plantations. The area is the largest producer of coffee in the Ivory Coast. It is the home of a UNICAFÉ (The National Coffee Manufacturer of Côte d'Ivoire) factory, and Nestlé operates several coffee plants in the area. The central market of Man buys and sells a large variety of fabrics (Yacouba traditional clothes, so-called Boubou Yacouba), and various Dan (Yacouba) masks.\nThere are a number of hotels, including \"Hotel les Casacades\", \"Tanhotel\", and \"Hotel Beau Sejour\", with facilities such as satellite TV, swimming pools and phone lines.\n\n\n== Landmarks ==\n\nThe city is the home of the Roman Catholic Diocese of Man, with its cathedral at the Cathédrale Saint-Michel.\nThe main attractions around Man are La Cascade waterfall, a large rocky outcrop which overlooks the town known as the La Dent de Man (the tooth of Man), and the monkey forest. La Cascade waterfall is situated at the west side of the town, and is surrounded by a bamboo forest, which is the habitat of many colorful dragonflies and a wide variety of butterflies. The monkey forest is a wooded area in which monkeys live; for a small fee tourists can persuade local residents to call the monkeys out of their forest habitat.\n\n\n== Villages ==\nThe twenty nine villages of the sub-prefecture of Man and their population in 2014 are:\n\n\n== References ==\n\n\n== External links ==\n\nIvorian rebels declare emergency; BBC; November 18, 2003"
+ },
+ "departmentArticle": null,
+ "images": [
+  {
+   "file": "File:Woman with watering can, Dent de Man.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Woman_with_watering_can%2C_Dent_de_Man.jpg/1280px-Woman_with_watering_can%2C_Dent_de_Man.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Woman_with_watering_can,_Dent_de_Man.jpg",
+   "width": 6000,
+   "height": 4000,
+   "artist": "FBilula",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Дорога к водопаду La cascade de Man",
+   "date": "2024-02-19 12:46:42",
+   "categories": [
+    "Clouds and blue sky",
+    "Featured pictures from Wiki Loves Africa 2024",
+    "February 2024 Ivory Coast photographs",
+    "Headcarrying in Ivory Coast",
+    "Ivory Coast",
+    "Landscapes of Ivory Coast",
+    "Man (Ivory Coast)",
+    "Volcanic plugs in Ivory Coast",
+    "Women standing on paths"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_01.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_01.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_02.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_02.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Des participantes des RAN 2025.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Des_participantes_des_RAN_2025.jpg/1280px-Des_participantes_des_RAN_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Des_participantes_des_RAN_2025.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "BeraDigle",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "description": "Un membre du staff exécutif et un membre du bureau exécutif",
+   "date": "2025-06-11",
+   "categories": [
+    "Journée culturelle - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_03.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_03.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_04.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_04.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_06.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_06.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_07.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_07.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 05.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_05.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_05.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 08.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_08.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_08.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 09.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_09.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_09.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 10.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_10.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_10.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_11.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_11.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 12.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_12.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_12.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 13.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_13.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_13.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 14.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_14.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_14.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 16.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_16.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_16.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_15.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_15.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 18.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_18.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_18.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 19.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_19.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_19.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 17.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_17.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_17.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 21.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_21.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_21.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 22.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_22.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_22.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 23.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_23.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_23.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 24.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_24.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_24.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 25.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_25.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_25.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 26.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_26.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_26.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 27.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_27.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_27.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 28.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_28.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_28.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 30.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_30.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_30.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 31.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_31.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_31.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 32.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_32.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_32.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_32.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 35.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_35.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_35.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_35.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 36.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_36.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_36.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_36.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 37.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_37.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_37.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_37.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  },
+  {
+   "file": "File:Journée d'études et de renforcement de capacité - RAN2025 38.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_38.jpg/1280px-Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_38.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_d%27%C3%A9tudes_et_de_renforcement_de_capacit%C3%A9_-_RAN2025_38.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Abiba Pauline",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "description": "La journée d’études des Rencontres Annuelles de Wikimédia Côte d’Ivoire est consacrée à des conférences, panels et ateliers pratiques autour du libre partage de la connaissance, visant à renforcer les compétences des participants et encourager les échanges sur les enjeux du mouvement Wikimedia.",
+   "date": "2025-05-23 19:49:07",
+   "categories": [
+    "Journée d'études - RAN2025",
+    "Rencontres Annuelles 2025, Man"
+   ]
+  }
+ ]
+}
