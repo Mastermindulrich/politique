@@ -56,13 +56,13 @@ export function Tile({ href, icon, title, value, hint, tone = "green" }: { href:
   );
 }
 
-export function PharmacyRow({ p, lang }: { p: Pharmacy; lang: Lang }) {
+export function PharmacyRow({ p, lang, showZone = true }: { p: Pharmacy; lang: Lang; showZone?: boolean }) {
   return (
     <li className="flex items-center gap-3 px-4 py-3">
       <span aria-hidden="true" className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green/10 font-bold text-green-deep">+</span>
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-bold leading-snug">{p.name}</span>
-        <span className="block text-[13px] leading-snug text-muted">{p.zone}{p.place ? ` · ${p.place}` : ""}</span>
+        {(showZone || p.place) && <span className="block text-[13px] leading-snug text-muted">{[showZone ? p.zone : null, p.place].filter(Boolean).join(" · ")}</span>}
       </span>
       {p.phone && (
         <a href={telHref(p.phone)} className="btn-soft btn-sm flex-none whitespace-nowrap" aria-label={`${lang === "fr" ? "Appeler" : "Call"} ${p.name}`}>

@@ -47,7 +47,7 @@ export default async function PharmaciesPage({ searchParams }: { searchParams: P
         [...groups].map(([zone, list]) => (
           <section key={zone} className="border-b border-line">
             <h2 className="bg-paper/60 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">{zone}</h2>
-            <ul className="divide-y divide-line">{list.map((p) => <PharmacyRow key={p.id} p={p} lang={lang} />)}</ul>
+            <ul className="divide-y divide-line">{list.map((p) => <PharmacyRow key={p.id} p={p} lang={lang} showZone={false} />)}</ul>
           </section>
         ))
       )}
