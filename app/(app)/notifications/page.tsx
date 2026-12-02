@@ -40,13 +40,16 @@ export default async function NotificationsPage() {
   const t = dict(lang);
   const supabase = await createClient();
   const { data } = await supabase.from("notifications").select("*").eq("user_id", viewer.id).neq("type", "message").order("created_at", { ascending: false }).limit(80);
-  const rows = (data ?? []) as Notification[];
-  const postIds = Array.from(new Set(rows.map((r) => r.post_id).filter((x): x is string => Boolean(x))));
-  const [authors, postsRes] = await Promise.all([
-    fetchAuthors(supabase, rows.map((r) => r.actor_id)),
-    postIds.length ? supabase.from("posts").select("id, text").in("id", postIds) : Promise.resolve({ data: [] }),
-  ]);
+  const all = (data ?? []) as Notification[];
+  const postIds = Array.from(new Set(all.map((r) => r.post_id).filter((x): x is string => Boolean(x))));
+  // Only posts that still exist: a deleted or hidden post (moderators and the author can
+  // still read those rows) takes its notifications with it.
+  const postsRes = postIds.length
+    ? await supabase.from("posts").select("id, text").in("id", postIds).is("deleted_at", null).eq("is_hidden", false)
+    : { data: [] };
   const posts = new Map(((postsRes.data ?? []) as { id: string; text: string }[]).map((p) => [p.id, p]));
+  const rows = all.filter((r) => !r.post_id || posts.has(r.post_id));
+  const authors = await fetchAuthors(supabase, rows.map((r) => r.actor_id));
   // Alerts, reminders and report updates point at their own rows: show what they are about.
   const refs = (t: Notification["type"]) => Array.from(new Set(rows.filter((r) => r.type === t && r.ref_id).map((r) => r.ref_id as string)));
   const [alertRes, reminderRes, reportRes] = await Promise.all([
@@ -61,7 +64,7 @@ export default async function NotificationsPage() {
   }
   for (const p of (reportRes.data ?? []) as { id: string; title: string; status: keyof typeof REPORT_STATUS }[]) detail.set(p.id, `${p.title} · ${(REPORT_STATUS[p.status] ?? REPORT_STATUS.nouvelle)[lang]}`);
   // Mark everything read now that it has been fetched for display.
-  if (rows.some((r) => !r.read_at)) await supabase.rpc("mark_notifications_read");
+  if (all.some((r) => !r.read_at)) await supabase.rpc("mark_notifications_read");
 
   const href = (n: Notification) => {
     if (n.type === "follow" && n.actor_id) return `/u/${authors.get(n.actor_id)?.handle ?? ""}`;
