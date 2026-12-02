@@ -32,7 +32,7 @@
    "qid": "Q141865776",
    "name": "Diomandé Mélama",
    "description": "Ecrivain, auteur et agent fonction publique",
-   "occupations": "acteur ou actrice, attaché d'administration de l'État, écrivain ou écrivaine",
+   "occupations": "attaché d'administration de l'État, écrivain ou écrivaine, acteur ou actrice",
    "born": "1964-05-03",
    "died": "",
    "fr": "",
@@ -247,21 +247,6 @@
    ]
   },
   {
-   "file": "File:Kani bushfrog.(Pseudophilautus kani) കാണി കരിയിലത്തവള. (27716538567).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Kani_bushfrog.%28Pseudophilautus_kani%29_%E0%B4%95%E0%B4%BE%E0%B4%A3%E0%B4%BF_%E0%B4%95%E0%B4%B0%E0%B4%BF%E0%B4%AF%E0%B4%BF%E0%B4%B2%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%B5%E0%B4%B3._%2827716538567%29.jpg/1280px-Kani_bushfrog.%28Pseudophilautus_kani%29_%E0%B4%95%E0%B4%BE%E0%B4%A3%E0%B4%BF_%E0%B4%95%E0%B4%B0%E0%B4%BF%E0%B4%AF%E0%B4%BF%E0%B4%B2%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%B5%E0%B4%B3._%2827716538567%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Kani_bushfrog.(Pseudophilautus_kani)_%E0%B4%95%E0%B4%BE%E0%B4%A3%E0%B4%BF_%E0%B4%95%E0%B4%B0%E0%B4%BF%E0%B4%AF%E0%B4%BF%E0%B4%B2%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%B5%E0%B4%B3._(27716538567).jpg",
-   "width": 5400,
-   "height": 3600,
-   "artist": "Rison Thumboor from Thrissur, India",
-   "license": "CC BY 2.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-   "description": "Kani bushfrog.(Pseudophilautus kani) കാണി കരിയിലത്തവള.",
-   "date": "2018-06-02 20:31",
-   "categories": [
-    "Pseudophilautus kani"
-   ]
-  },
-  {
    "file": "File:Kani bush frog (Pseudophilautus kani) (27731576533).jpg",
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Kani_bush_frog_%28Pseudophilautus_kani%29_%2827731576533%29.jpg/1280px-Kani_bush_frog_%28Pseudophilautus_kani%29_%2827731576533%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File:Kani_bush_frog_(Pseudophilautus_kani)_(27731576533).jpg",
@@ -272,6 +257,21 @@
    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
    "description": "Kani bush frog (Pseudophilautus kani)",
    "date": "2016-07-16 19:28",
+   "categories": [
+    "Pseudophilautus kani"
+   ]
+  },
+  {
+   "file": "File:Kani bushfrog.(Pseudophilautus kani) കാണി കരിയിലത്തവള. (27716538567).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Kani_bushfrog.%28Pseudophilautus_kani%29_%E0%B4%95%E0%B4%BE%E0%B4%A3%E0%B4%BF_%E0%B4%95%E0%B4%B0%E0%B4%BF%E0%B4%AF%E0%B4%BF%E0%B4%B2%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%B5%E0%B4%B3._%2827716538567%29.jpg/1280px-Kani_bushfrog.%28Pseudophilautus_kani%29_%E0%B4%95%E0%B4%BE%E0%B4%A3%E0%B4%BF_%E0%B4%95%E0%B4%B0%E0%B4%BF%E0%B4%AF%E0%B4%BF%E0%B4%B2%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%B5%E0%B4%B3._%2827716538567%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_bushfrog.(Pseudophilautus_kani)_%E0%B4%95%E0%B4%BE%E0%B4%A3%E0%B4%BF_%E0%B4%95%E0%B4%B0%E0%B4%BF%E0%B4%AF%E0%B4%BF%E0%B4%B2%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%B5%E0%B4%B3._(27716538567).jpg",
+   "width": 5400,
+   "height": 3600,
+   "artist": "Rison Thumboor from Thrissur, India",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "description": "Kani bushfrog.(Pseudophilautus kani) കാണി കരിയിലത്തവള.",
+   "date": "2018-06-02 20:31",
    "categories": [
     "Pseudophilautus kani"
    ]
@@ -289,6 +289,24 @@
    "date": "2016-06-24 20:03",
    "categories": [
     "Pseudophilautus kani"
+   ]
+  },
+  {
+   "file": "File:Kani City Dota Elementary School.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Kani_City_Dota_Elementary_School.jpg/1280px-Kani_City_Dota_Elementary_School.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kani_City_Dota_Elementary_School.jpg",
+   "width": 5000,
+   "height": 2400,
+   "artist": "Alpsdake",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Kani City Dota Elementary School seen from Mount Hatobuki in Gifu Prefecture, Japan.",
+   "date": "2017-12-19 11:18:28",
+   "categories": [
+    "Buildings in Kani, Gifu",
+    "Education in Kani, Gifu",
+    "Elementary schools in Gifu prefecture",
+    "Views from Mount Hatobuki"
    ]
   },
   {
@@ -585,21 +603,6 @@
    "date": "2015-12-08",
    "categories": [
     "Kani Local Museum"
-   ]
-  },
-  {
-   "file": "File:KANI SHOPPING PLAZA PATIO.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/KANI_SHOPPING_PLAZA_PATIO.jpg/1280px-KANI_SHOPPING_PLAZA_PATIO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:KANI_SHOPPING_PLAZA_PATIO.jpg",
-   "width": 4608,
-   "height": 3456,
-   "artist": "Opqr",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "description": "可児ショッピングプラザパティオ",
-   "date": "2017-05-24 13:45:56",
-   "categories": [
-    "Buildings in Kani, Gifu"
    ]
   }
  ]

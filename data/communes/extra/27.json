@@ -10,6 +10,17 @@
  },
  "people": [
   {
+   "qid": "Q56877164",
+   "name": "Timité Bassori",
+   "description": "écrivain et cinéaste ivoirien",
+   "occupations": "romancier ou romancière, scénariste de cinéma, réalisateur ou réalisatrice de cinéma",
+   "born": "1933-12-30",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Timit%C3%A9_Bassori",
+   "en": "https://en.wikipedia.org/wiki/Timit%C3%A9_Bassori",
+   "sitelinks": 6
+  },
+  {
    "qid": "Q6171458",
    "name": "Jean Romaric Kevin Koffi",
    "description": "joueur de football ivoirien",
@@ -18,17 +29,6 @@
    "died": "",
    "fr": "",
    "en": "https://en.wikipedia.org/wiki/Jean_Romaric_Kevin_Koffi",
-   "sitelinks": 6
-  },
-  {
-   "qid": "Q56877164",
-   "name": "Timité Bassori",
-   "description": "écrivain et cinéaste ivoirien",
-   "occupations": "réalisateur ou réalisatrice de cinéma, romancier ou romancière, scénariste de cinéma",
-   "born": "1933-12-30",
-   "died": "",
-   "fr": "https://fr.wikipedia.org/wiki/Timit%C3%A9_Bassori",
-   "en": "https://en.wikipedia.org/wiki/Timit%C3%A9_Bassori",
    "sitelinks": 6
   },
   {
@@ -54,6 +54,17 @@
    "sitelinks": 4
   },
   {
+   "qid": "Q17418761",
+   "name": "Jennifer Yéo",
+   "description": "reine de beauté ivoirienne",
+   "occupations": "participante ou participant à un concours de beauté, mannequin",
+   "born": "1996-01-06",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Y%C3%A9o_Jennifer",
+   "en": "https://en.wikipedia.org/wiki/Y%C3%A9o_Jennifer",
+   "sitelinks": 3
+  },
+  {
    "qid": "Q13420338",
    "name": "Auguste Nobou",
    "description": "archevêque ivoirien",
@@ -62,17 +73,6 @@
    "died": "2006-10-12",
    "fr": "https://fr.wikipedia.org/wiki/Auguste_Nobou",
    "en": "",
-   "sitelinks": 3
-  },
-  {
-   "qid": "Q17418761",
-   "name": "Jennifer Yéo",
-   "description": "reine de beauté ivoirienne",
-   "occupations": "mannequin, participante ou participant à un concours de beauté",
-   "born": "1996-01-06",
-   "died": "",
-   "fr": "https://fr.wikipedia.org/wiki/Y%C3%A9o_Jennifer",
-   "en": "https://en.wikipedia.org/wiki/Y%C3%A9o_Jennifer",
    "sitelinks": 3
   },
   {
@@ -109,6 +109,17 @@
    "sitelinks": 1
   },
   {
+   "qid": "Q117307780",
+   "name": "Aly Verhutey",
+   "description": "chanteur burkinabè",
+   "occupations": "chanteur ou chanteuse",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Aly_Verhutey",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
    "qid": "Q138665986",
    "name": "Eba Aka Jerome",
    "description": "chanteur et compositeur ivoirien",
@@ -123,10 +134,21 @@
    "qid": "Q3576542",
    "name": "Zêdess",
    "description": "auteur-compositeur-interprète burkinabè",
-   "occupations": "auteur-compositeur-interprète ou auteure-compositrice-interprète, musicien ou musicienne, auteur-compositeur ou autrice-compositrice",
+   "occupations": "musicien ou musicienne, auteur-compositeur ou autrice-compositrice, auteur-compositeur-interprète ou auteure-compositrice-interprète",
    "born": "1966-03-17",
    "died": "",
    "fr": "https://fr.wikipedia.org/wiki/Z%C3%AAdess",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q116695965",
+   "name": "Fatho Amoy",
+   "description": "",
+   "occupations": "",
+   "born": "1935-09-01",
+   "died": "2019-06-01",
+   "fr": "https://fr.wikipedia.org/wiki/Fatho_Amoy",
    "en": "",
    "sitelinks": 1
   },
