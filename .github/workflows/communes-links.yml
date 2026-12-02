@@ -1,0 +1,25 @@
+name: Communes people links
+# Checks the Wikipedia links of people on the Découvertes pages (scripts/communes/check_links.py).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/communes/check_links.py
+      - .github/workflows/communes-links.yml
+permissions:
+  contents: write
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/communes/check_links.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/communes/extra/linkcheck.json
+          git diff --cached --quiet || git commit -m "Communes: people link check"
+          git pull --rebase -q || true
+          git push
