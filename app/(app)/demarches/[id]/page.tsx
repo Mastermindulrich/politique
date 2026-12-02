@@ -35,9 +35,9 @@ export default async function DemarchePage({ params }: { params: Promise<{ id: s
 
   return (
     <>
-      <PageHeader title={fr ? "Démarche" : "Procedure"} back="/bibliotheque/demarches" />
+      <PageHeader title={fr ? "Démarche" : "Procedure"} back="/demarches" />
       <article className="px-4 pb-6 pt-4">
-        <Link href={`/bibliotheque/demarches#${d.theme}`} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-orange">
+        <Link href={`/demarches#${d.theme}`} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-orange">
           <ThemeIcon theme={d.theme} className="h-4 w-4" />
           {fr ? THEMES[d.theme].fr : THEMES[d.theme].en}
         </Link>
@@ -110,7 +110,7 @@ export default async function DemarchePage({ params }: { params: Promise<{ id: s
         <footer className="mt-6 border-t border-line pt-4 text-[12px] leading-relaxed text-muted">
           <p>{fr ? "Source" : "Source"} : <a href={d.source} target="_blank" rel="noopener noreferrer" className="break-all underline">{d.source.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a></p>
           <p className="mt-1">{fr ? `Vérifié le ${d.checked}.` : `Checked on ${d.checked}.`} {fr ? "Les montants, délais et pièces peuvent changer : confirmez auprès du service avant de vous déplacer. POLITIQUE n'est pas un service de l'État et ne collecte aucun paiement." : "Fees, delays and documents can change: confirm with the office before going. POLITIQUE is not a government service and collects no payment."}</p>
-          <Link href="/bibliotheque/demarches" className="mt-3 inline-block font-semibold text-green-deep hover:underline">{fr ? "← Toutes les démarches" : "← All procedures"}</Link>
+          <Link href="/demarches" className="mt-3 inline-block font-semibold text-green-deep hover:underline">{fr ? "← Toutes les démarches" : "← All procedures"}</Link>
         </footer>
       </article>
     </>
