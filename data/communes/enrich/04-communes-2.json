@@ -1627,5 +1627,395 @@
     "c": "Le décorticage du maïs en famille"
    }
   ]
+ },
+ {
+  "id": 171,
+  "story": [
+   "Le village de « Sé-dougou », « le village sous le karité », aurait été créé au XVIIIe siècle par le marabout Mema Moussa Fofana. Le nom est devenu Seydougou au fil du temps. La sous-préfecture a été créée en 1974.",
+   "Elle couvre environ 700 km² de plateaux et de collines granitiques, jusqu'à la frontière de la Guinée (côté Balala). Les pluies atteignent près de 1 600 mm par an sur des sols très fertiles. Un marché hebdomadaire, chaque jeudi, rassemble les commerçants d'Odienné et des villages voisins."
+  ],
+  "facts": [
+   {
+    "l": "Sous-préfecture depuis",
+    "v": "30 octobre 1974"
+   },
+   {
+    "l": "Superficie",
+    "v": "≈ 700 km²"
+   },
+   {
+    "l": "Frontière",
+    "v": "Guinée"
+   },
+   {
+    "l": "Marché",
+    "v": "Le jeudi"
+   },
+   {
+    "l": "Pluviométrie",
+    "v": "≈ 1 600 mm par an"
+   }
+  ],
+  "assets": [
+   "Des sols très fertiles pour toutes les cultures.",
+   "L'anacarde, le riz, le maïs, le fonio et l'arachide.",
+   "Un élevage bovin important.",
+   "Une zone de passage des commerçants venus de Guinée."
+  ],
+  "photos": []
+ },
+ {
+  "id": 172,
+  "story": [
+   "Afféry, parfois appelée Grand Aféri, est une commune du département d'Akoupé, à 12 km de son chef-lieu sur la route d'Agboville. Son nom vient de « maféri », expression agni et ashanti qui signifie « je suis fatigué de », souvenir des migrations akan.",
+   "Ce gros bourg akyé, à 106 m d'altitude, compte 47 109 habitants dans sa sous-préfecture en 2021. Il vit des cultures de la forêt de La Mé : cacao, café, hévéa et palmier à huile."
+  ],
+  "facts": [
+   {
+    "l": "Autres noms",
+    "v": "Aféri, Grand Aféri"
+   },
+   {
+    "l": "Distance d'Akoupé",
+    "v": "12 km"
+   },
+   {
+    "l": "Altitude",
+    "v": "106 m"
+   },
+   {
+    "l": "Population",
+    "v": "47 109 habitants (2021)"
+   }
+  ],
+  "assets": [
+   "Un nom qui raconte l'histoire des migrations akan.",
+   "Le cacao, le café et l'hévéa de La Mé.",
+   "La culture akyé."
+  ],
+  "people": [
+   {
+    "n": "Célestin-Virgile Adiko",
+    "d": "Diplomate, historien, dramaturge et homme politique, né en 1935.",
+    "u": "https://fr.wikipedia.org/wiki/C%C3%A9lestin-Virgile_Adiko"
+   },
+   {
+    "n": "Serge Money",
+    "d": "Rappeur devenu avocat, né en 1975.",
+    "u": "https://fr.wikipedia.org/wiki/Serge_Money"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 173,
+  "story": [
+   "Commune depuis 1985, Agou est la porte d'entrée du département d'Adzopé, sur l'axe bitumé Abidjan-Adzopé. Elle réunit sept villages du canton Tchoya, en pays akyé : Ayalo, N'guessankoi, Agou, Diapé, Andé, Grand-Akoudzin et Boudépé.",
+   "L'histoire du chef-lieu rappelle une femme forte, Aponin, la mère d'Apo, venue du canton Lépin, qui dirigea la localité avec autorité. La commune compte un lycée, trois collèges publics, un centre de santé urbain et un centre de santé dans presque chaque village, tous reliés à l'électricité."
+  ],
+  "facts": [
+   {
+    "l": "Commune depuis",
+    "v": "17 octobre 1985"
+   },
+   {
+    "l": "Villages",
+    "v": "7 (canton Tchoya)"
+   },
+   {
+    "l": "Écoles",
+    "v": "5 maternelles, 18 primaires, 1 lycée, 3 collèges publics"
+   },
+   {
+    "l": "Microfinance",
+    "v": "CECKA, portée par les femmes"
+   }
+  ],
+  "assets": [
+   "La proximité d'Abidjan et une route bitumée.",
+   "Deux unités de transformation du manioc à Diapé et Andé.",
+   "L'attiéké des femmes d'Agou et leur caisse d'épargne.",
+   "Des bas-fonds propices à la pisciculture et au maraîchage."
+  ],
+  "highlights": [
+   {
+    "k": "economie",
+    "t": "La caisse Kêlécho",
+    "d": "La Caisse d'épargne et de crédit Kêlécho d'Agou est portée par les femmes de la commune."
+   },
+   {
+    "k": "saveurs",
+    "t": "L'attiéké d'Agou",
+    "d": "La fabrication de l'attiéké est la grande activité des femmes."
+   }
+  ],
+  "people": [
+   {
+    "n": "Abdoulaye Bakayoko",
+    "d": "Footballeur ivoirien, né en 2002.",
+    "u": "https://en.wikipedia.org/wiki/Abdoulaye_Bakayoko"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 174,
+  "story": [
+   "Zikisso est un chef-lieu de commune et de sous-préfecture du département de Lakota, dans le Lôh-Djiboua. Ses habitants, les Zikiyés, appartiennent au peuple dida.",
+   "La région de Zikisso a fait l'objet d'une thèse universitaire sur l'identité socioculturelle des Dida (Paris IV, 2001), signe de la richesse de ses traditions."
+  ],
+  "facts": [
+   {
+    "l": "Habitants",
+    "v": "Les Zikiyés"
+   },
+   {
+    "l": "Villages",
+    "v": "5 dans la sous-préfecture"
+   },
+   {
+    "l": "Département",
+    "v": "Lakota"
+   }
+  ],
+  "assets": [
+   "La culture dida, connue pour ses pagnes de raphia.",
+   "Une commune à taille humaine.",
+   "Le cacao, le café et les vivriers."
+  ],
+  "photos": []
+ },
+ {
+  "id": 175,
+  "story": [
+   "Anoumaba est un chef-lieu de commune du département de M'Batto, dans le Moronou. La limite du district des Lagunes passe à dix kilomètres au sud de la ville.",
+   "Sa sous-préfecture regroupe treize villages, dont Kongoti. En pays agni, la commune vit de l'agriculture de l'ancienne boucle du cacao."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "13 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "22 572 habitants (2021)"
+   },
+   {
+    "l": "Département",
+    "v": "M'Batto"
+   }
+  ],
+  "assets": [
+   "Une commune de l'ancienne boucle du cacao.",
+   "Les chefferies et fêtes traditionnelles agni.",
+   "Le cacao, le café, l'igname et la banane plantain."
+  ],
+  "people": [
+   {
+    "n": "Bruno Kouamé",
+    "d": "Évêque ivoirien, né en 1927.",
+    "u": "https://fr.wikipedia.org/wiki/Bruno_Kouam%C3%A9"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 176,
+  "story": [
+   "Aka Tiémélé, originaire du village de Ménou, fonda un campement à l'écart pour protéger les siens lorsque son fils fut le premier touché par une épidémie de variole. Le campement, d'abord appelé Attakro, s'agrandit avec les quartiers Akpossi, Kamelankro, Kouakro et Sogephia.",
+   "La voie ferrée de la Régie Abidjan-Niger traversa le campement, qui devint une ville avec sous-préfecture, mairie, écoles et collège. Son centre de santé, dirigé par un médecin, couvre aujourd'hui vingt-cinq villages, et des barrages hydro-agricoles soutiennent l'agriculture."
+  ],
+  "facts": [
+   {
+    "l": "Fondateur",
+    "v": "Aka Tiémélé, venu de Ménou"
+   },
+   {
+    "l": "Rail",
+    "v": "Ligne Abidjan-Niger"
+   },
+   {
+    "l": "Santé",
+    "v": "Centre de santé couvrant 25 villages"
+   },
+   {
+    "l": "Population",
+    "v": "32 554 habitants (2021)"
+   }
+  ],
+  "assets": [
+   "Une ville née du rail.",
+   "Des barrages hydro-agricoles.",
+   "Un centre de santé qui rayonne sur 25 villages.",
+   "Le cacao, le café et les vivriers."
+  ],
+  "photos": []
+ },
+ {
+  "id": 177,
+  "story": [
+   "Grand-Zattry, aussi appelée Zadieguhé, est une sous-préfecture et commune du département de Soubré, dans la Nawa. Avec 112 049 habitants en 2021, c'est l'une des sous-préfectures les plus peuplées du sud-ouest.",
+   "Ses vingt-quatre villages sont au cœur de la Nawa, première région productrice de cacao de Côte d'Ivoire, où le pays bété a accueilli des planteurs de tout le pays et de la sous-région."
+  ],
+  "facts": [
+   {
+    "l": "Autre nom",
+    "v": "Zadieguhé"
+   },
+   {
+    "l": "Population",
+    "v": "112 049 habitants (2021)"
+   },
+   {
+    "l": "Villages",
+    "v": "24 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Une grande sous-préfecture de plus de 100 000 habitants.",
+   "Le cœur de la première région cacaoyère du pays.",
+   "Le café, l'hévéa et le riz."
+  ],
+  "photos": []
+ },
+ {
+  "id": 178,
+  "story": [
+   "Mayo a été érigée en commune par décret du 2 avril 1998, dans le département de Soubré. Depuis 2012, c'est le seul chef-lieu de commune du pays qui ne soit pas aussi chef-lieu de sous-préfecture.",
+   "La commune regroupe quatre villages. Elle est dirigée depuis 2013 par la maire Laure Baflan Donwahi, et vit des plantations de la Nawa, première région cacaoyère du pays."
+  ],
+  "facts": [
+   {
+    "l": "Commune depuis",
+    "v": "2 avril 1998"
+   },
+   {
+    "l": "Villages",
+    "v": "4"
+   },
+   {
+    "l": "Particularité",
+    "v": "Seule commune sans sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Une place unique dans le découpage territorial.",
+   "Le cacao, le café, l'hévéa et le riz.",
+   "La proximité de Soubré et de son barrage."
+  ],
+  "photos": []
+ },
+ {
+  "id": 179,
+  "story": [
+   "Guiembé est un chef-lieu de commune du département de Dikodougou, dans le Poro. Sa sous-préfecture regroupe vingt-deux villages.",
+   "Comme tout le Poro, la commune vit au rythme du poro, l'école traditionnelle de formation à la vie des Sénoufo, des fêtes Boloye et Wambélé, et des danses des forgerons et du balafon."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "22 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "19 872 habitants (2021)"
+   }
+  ],
+  "assets": [
+   "Les traditions sénoufo du Poro.",
+   "Le coton, l'anacarde et les vivriers.",
+   "La lutte traditionnelle des jeunes, le gbinhou."
+  ],
+  "photos": []
+ },
+ {
+  "id": 180,
+  "story": [
+   "Karakoro est une localité à l'est de Korhogo, bordée par le département de Sinématiali au nord, Komborodougou à l'est et Napié au sud. Sa sous-préfecture compte soixante-quatorze villages.",
+   "Les traditions du Poro y restent vivantes : la lutte gbinhou des garçons, pratiquée au clair de lune, le katohô des jeunes filles, les fêtes Boloye et Wambélé, et la musique du balafon."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "74 dans la sous-préfecture"
+   },
+   {
+    "l": "Département",
+    "v": "Korhogo"
+   }
+  ],
+  "assets": [
+   "Un vaste territoire de soixante-quatorze villages.",
+   "Le folklore sénoufo : gbinhou, katohô, balafon.",
+   "Le coton, l'anacarde et la mangue."
+  ],
+  "highlights": [
+   {
+    "k": "fete",
+    "t": "Le gbinhou au clair de lune",
+    "d": "La lutte traditionnelle des jeunes garçons rapproche les familles de la région."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 181,
+  "story": [
+   "Komborodougou, aussi appelée Kogaha, est une commune du département de Korhogo. L'explorateur Louis-Gustave Binger la traversa le samedi 26 janvier 1889, lors de son voyage du Niger au golfe de Guinée, et la nota sous le nom de Koroniodougou.",
+   "Sa sous-préfecture regroupe quarante-trois villages, à six kilomètres de la limite du district de la Vallée du Bandama. Coton, anacarde et mangue y font vivre les familles."
+  ],
+  "facts": [
+   {
+    "l": "Autre nom",
+    "v": "Kogaha"
+   },
+   {
+    "l": "Binger",
+    "v": "Passage le 26 janvier 1889"
+   },
+   {
+    "l": "Villages",
+    "v": "43 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Une étape du voyage historique de Binger.",
+   "Les traditions sénoufo du Poro.",
+   "Le coton, l'anacarde et la mangue."
+  ],
+  "people": [
+   {
+    "n": "Soro Guefala",
+    "d": "Écrivain ivoirien, né en 1956."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 182,
+  "story": [
+   "Napié, de son nom complet Napiéolédougou, est une commune du département de Korhogo, sur la route qui descend vers le sud. Sa sous-préfecture regroupe soixante-deux villages et 31 004 habitants en 2021.",
+   "Dans les villages, les bois sacrés et l'initiation du poro gardent une place importante, comme les danses des forgerons et du balafon."
+  ],
+  "facts": [
+   {
+    "l": "Nom complet",
+    "v": "Napiéolédougou"
+   },
+   {
+    "l": "Villages",
+    "v": "62 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "31 004 habitants (2021)"
+   }
+  ],
+  "assets": [
+   "Un grand territoire rural de soixante-deux villages.",
+   "Les traditions du Poro.",
+   "Le coton, l'anacarde, la mangue et l'igname."
+  ],
+  "photos": []
  }
 ]
