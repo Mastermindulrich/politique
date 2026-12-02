@@ -110,6 +110,34 @@
   ]
  },
  {
+  "id": 15,
+  "story": [
+   "Attiégouakro a été fondée par Nanan Boniki, qui découvrit ces terres au retour d'une partie de chasse. Le village s'appelait alors Bonikikro ; les Français lui donnèrent ensuite le nom du chef Attiégoua.",
+   "Chef-lieu d'un département créé en 1997, la commune fait partie du district autonome de Yamoussoukro. Le département compte 29 villages sur 1 100 km², avec deux sous-préfectures : Attiégouakro et Lolobo."
+  ],
+  "facts": [
+   {
+    "l": "Département",
+    "v": "Créé en 1997, 1 100 km², 29 villages"
+   },
+   {
+    "l": "Sous-préfectures",
+    "v": "Attiégouakro, Lolobo"
+   },
+   {
+    "l": "Ancien nom",
+    "v": "Bonikikro"
+   }
+  ],
+  "assets": [
+   "À 18 km seulement de Yamoussoukro, la capitale politique.",
+   "Cinq écoles primaires, un lycée et un centre de santé urbain.",
+   "Les directions départementales de l'agriculture, de la construction et des eaux et forêts.",
+   "Des terres agricoles fertiles en plein pays baoulé."
+  ],
+  "photos": []
+ },
+ {
   "id": 16,
   "story": [
    "Le premier nom du village serait Gbogré-Djigbi. En 1471, les navigateurs portugais baptisent le fleuve « Rio San Andrea », qui donnera Sassandra. Hollandais, Anglais puis Français y commercent : la ville devient un port d'exportation du bois, avec son wharf et ses entrepôts.",
@@ -421,6 +449,53 @@
   ]
  },
  {
+  "id": 20,
+  "story": [
+   "Le nom Guéyo vient de « Gué », le nom d'une femme, et de « youo », les enfants : Guéyo signifie « les enfants de Gué ».",
+   "Chef-lieu de commune, de sous-préfecture et de département dans la Nawa, Guéyo est entourée de villages de planteurs, au cœur de la première région productrice de cacao du pays."
+  ],
+  "facts": [
+   {
+    "l": "Signification du nom",
+    "v": "« Les enfants de Gué »"
+   },
+   {
+    "l": "District",
+    "v": "Bas-Sassandra"
+   }
+  ],
+  "assets": [
+   "Une terre de cacao et de café dans la Nawa.",
+   "Un chef-lieu de département qui dessert les villages alentour.",
+   "Une identité forte, attachée à la mémoire de son ancêtre fondatrice."
+  ],
+  "photos": []
+ },
+ {
+  "id": 21,
+  "story": [
+   "Méagui est une localité bakwé du sud-ouest, dans la Nawa. Portée par l'essor du cacao, elle compte plus de 150 000 habitants dans sa sous-préfecture au recensement de 2021.",
+   "La ville s'équipe : un hôpital général de 110 lits a ouvert le 6 avril 2022, avec urgences, imagerie médicale, maternité et bloc opératoire, et un commissariat de police a été inauguré en août 2022."
+  ],
+  "facts": [
+   {
+    "l": "Peuple d'origine",
+    "v": "Bakwé"
+   },
+   {
+    "l": "Hôpital général",
+    "v": "110 lits, ouvert en 2022"
+   }
+  ],
+  "assets": [
+   "Un hôpital général moderne de 110 lits.",
+   "Une population jeune et en forte croissance.",
+   "Au cœur de la première région cacaoyère du pays, sur la route de San-Pédro.",
+   "Le cacao, le café et l'hévéa."
+  ],
+  "photos": []
+ },
+ {
   "id": 22,
   "story": [
    "La côte a été nommée au XVe siècle par l'explorateur portugais Soeiro da Costa, en l'honneur de saint Pierre. Mais l'histoire moderne de San-Pédro commence en 1968, avec un grand projet d'aménagement destiné à ouvrir le Sud-Ouest forestier : un port en eau profonde et une ville nouvelle sont alors construits.",
@@ -686,6 +761,96 @@
    {
     "l": "Wikipédia (anglais) : Abengourou",
     "u": "https://en.wikipedia.org/wiki/Abengourou"
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "story": [
+   "Autrefois appelée Assikasso, Agnibilékrou signifie « le village d'Agnini Bilé ». Ce chef signa un traité de protectorat avec Treich-Laplène en 1887, puis un traité d'alliance et de commerce avec Binger en 1889. Le poste devient subdivision en janvier 1959.",
+   "Ville frontalière du Ghana, Agnibilékrou est peuplée d'Agni Djuablin et d'Agni Abbè, avec une forte communauté abron et ghanéenne. Le roi des Djuablin, Nanan Kabran Dyé II, a été intronisé le 10 octobre 2020. Musulmans, chrétiens et fidèles des religions traditionnelles y vivent ensemble."
+  ],
+  "facts": [
+   {
+    "l": "Ancien nom",
+    "v": "Assikasso"
+   },
+   {
+    "l": "Roi des Djuablin",
+    "v": "Nanan Kabran Dyé II (2020)"
+   },
+   {
+    "l": "Frontière",
+    "v": "Ghana"
+   }
+  ],
+  "assets": [
+   "Un commerce florissant : bois, café, cacao et volaille.",
+   "Une ville-carrefour ouverte sur le Ghana.",
+   "Une royauté djuablin vivante.",
+   "Deux clubs de football et des tournois de maracana très populaires.",
+   "Un exemple de diversité culturelle et religieuse."
+  ],
+  "photos": [
+   {
+    "f": "Un tam-tam à Assikasso (Côte d'Ivoire).jpg",
+    "c": "Un tam-tam à Assikasso, carte postale ancienne"
+   },
+   {
+    "f": "Poste d'Assikasso (Côte d'Ivoire).jpg",
+    "c": "Le poste d'Assikasso au début du XXe siècle"
+   },
+   {
+    "f": "Agnibelekro Moske ap 001.jpg",
+    "c": "La grande mosquée d'Agnibilékrou"
+   }
+  ],
+  "people": [
+   {
+    "n": "Kouassi Brou",
+    "d": "Nageur ivoirien, né en 1992.",
+    "u": "https://en.wikipedia.org/wiki/Kouassi_Brou"
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "story": [
+   "Le royaume de Bettié a été fondé au XVIIIe siècle par les Agni, au bord du fleuve Comoé. Le 12 mars 1889, son roi Bénié Couamié reçoit Binger et Treich-Laplène en grande cérémonie et les accueille dans une maison de construction européenne.",
+   "Bettié a accueilli dès 1890 l'une des sept premières écoles de village du pays, avec Assinie, Grand-Bassam et Jacqueville. Elle est aujourd'hui chef-lieu de département de l'Indénié-Djuablin."
+  ],
+  "facts": [
+   {
+    "l": "Royaume",
+    "v": "Agni, fondé au XVIIIe siècle"
+   },
+   {
+    "l": "Première école",
+    "v": "Vers 1890, parmi les 7 premières du pays"
+   },
+   {
+    "l": "Fleuve",
+    "v": "Comoé"
+   }
+  ],
+  "assets": [
+   "Une histoire royale racontée par les explorateurs.",
+   "L'une des plus anciennes écoles de Côte d'Ivoire.",
+   "Le fleuve Comoé et ses paysages.",
+   "Les cultures de l'Est : hévéa, cacao, palmier à huile.",
+   "La terre natale de l'écrivain Jean-Marie Adiaffi."
+  ],
+  "photos": [
+   {
+    "f": "Pg277 Habitation à l'européenne avec en palmes à Bettié.jpg",
+    "c": "Une habitation à l'européenne à Bettié, gravure de 1892"
+   }
+  ],
+  "people": [
+   {
+    "n": "Jean-Marie Adiaffi",
+    "d": "Écrivain et cinéaste, auteur de La Carte d'identité (1941-1999).",
+    "u": "https://fr.wikipedia.org/wiki/Jean-Marie_Adiaffi"
    }
   ]
  },
@@ -985,6 +1150,92 @@
   ]
  },
  {
+  "id": 30,
+  "story": [
+   "Tiapoum est un jeune département du royaume des Adouvlê, du peuple nzima. La ville s'étend sur la rive nord du Tano, qui marque ici la frontière avec le Ghana.",
+   "Le département réunit trois sous-préfectures, Tiapoum, Noé et Nouamou, et des villages comme N'zobenou, Frambo et Edjembo. À Noé se trouve le principal poste routier entre la Côte d'Ivoire et le Ghana."
+  ],
+  "facts": [
+   {
+    "l": "Peuple d'origine",
+    "v": "Nzima (royaume des Adouvlê)"
+   },
+   {
+    "l": "Sous-préfectures",
+    "v": "Tiapoum, Noé, Nouamou"
+   },
+   {
+    "l": "Frontière",
+    "v": "Ghana, par le fleuve Tano"
+   }
+  ],
+  "assets": [
+   "Noé, la grande porte terrestre vers le Ghana et Accra.",
+   "Les lagunes et le fleuve Tano, riches en poissons.",
+   "La noix de coco, le palmier à huile et l'hévéa.",
+   "À 50 km d'Aboisso et 150 km d'Abidjan."
+  ],
+  "people": [
+   {
+    "n": "Masouratou Djiré Youssouf",
+    "d": "Joueuse de basket-ball ivoirienne, née en 1984.",
+    "u": "https://fr.wikipedia.org/wiki/Masouratou_Djir%C3%A9_Youssouf"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 31,
+  "story": [
+   "L'explorateur René Caillié fit halte à Minignan en 1827, sur la route de Tombouctou, avec une caravane de noix de cola. Il décrit un village de huit à neuf cents habitants, dans un pays que l'on appelait le Foulou.",
+   "Aujourd'hui chef-lieu de la région du Folon, Minignan est la ville la plus proche des frontières de la Guinée et du Mali. Peuls et Malinkés y vivent de l'élevage et des cultures de savane."
+  ],
+  "facts": [
+   {
+    "l": "Chef-lieu de région",
+    "v": "Folon"
+   },
+   {
+    "l": "Frontières proches",
+    "v": "Guinée, Mali"
+   },
+   {
+    "l": "Passage de René Caillié",
+    "v": "1827"
+   }
+  ],
+  "assets": [
+   "Le chef-lieu de la région du Folon.",
+   "Une tradition d'élevage portée par les Peuls.",
+   "Des savanes de karité, de néré et d'anacarde.",
+   "Un carrefour commercial vers la Guinée et le Mali."
+  ],
+  "photos": []
+ },
+ {
+  "id": 32,
+  "story": [
+   "Kaniasso est le chef-lieu d'un département de la région du Folon, dans le district du Denguélé. Sa population est surtout malinké.",
+   "La ville accueille le Festilad, un festival culturel qui a reçu l'écrivain Tidiss Koné en 2026."
+  ],
+  "facts": [
+   {
+    "l": "Peuple",
+    "v": "Malinké"
+   },
+   {
+    "l": "Région",
+    "v": "Folon"
+   }
+  ],
+  "assets": [
+   "Un festival culturel, le Festilad.",
+   "Les traditions mandingues du Nord-Ouest.",
+   "L'anacarde, l'igname et l'élevage."
+  ],
+  "photos": []
+ },
+ {
   "id": 33,
   "story": [
    "La région a d'abord été peuplée de Sénoufo, puis de Malinké arrivés par vagues aux XVe et XVIe siècles. Vers 1750, Odienné était habitée par quatre grandes familles alliées : les Kamaté, les Komara, les Diarrassouba et les Cissé. La ville a été fondée par le chef malinké Vakaba Touré, dont le tombeau se trouve à Odienné ; plus tard, Samory Touré y établit une base.",
@@ -1089,6 +1340,108 @@
     "u": "https://en.wikipedia.org/wiki/Odienn%C3%A9"
    }
   ]
+ },
+ {
+  "id": 34,
+  "story": [
+   "Selon la tradition, Gbéléban a été fondé au pied d'un arbre par les frères Koma et Fa Mossa, venus de Guinée et descendants d'un certain Jagboyé, originaire de Jenbaya au Mali. La chefferie est ensuite passée des Traoré aux Cissé.",
+   "Sous-préfecture dès 1974, fermée puis rouverte en 1997, Gbéléban est devenue chef-lieu de département le 4 juillet 2012. Le département compte trois sous-préfectures : Gbéléban, Samango et Seydougou."
+  ],
+  "facts": [
+   {
+    "l": "Département",
+    "v": "Depuis le 4 juillet 2012"
+   },
+   {
+    "l": "Sous-préfectures",
+    "v": "Gbéléban, Samango, Seydougou"
+   },
+   {
+    "l": "Frontière",
+    "v": "Guinée, à quelques centaines de mètres"
+   }
+  ],
+  "assets": [
+   "Une histoire fondatrice qui relie Guinée, Mali et Côte d'Ivoire.",
+   "Un poste frontalier vers la Guinée.",
+   "Un club de taekwondo et des tournois de maracana qui rassemblent la jeunesse.",
+   "Le berceau de la famille maternelle du président Alassane Ouattara."
+  ],
+  "people": [
+   {
+    "n": "Hadja Nabintou Cissé",
+    "d": "Mère du président Alassane Ouattara, liée à Gbéléban."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 35,
+  "story": [
+   "Madinani se trouve entre Odienné et Boundiali, dans la région du Kabadougou. Malinkés et Sénoufos y vivent ensemble ; la langue d'origine est un parler sénoufo, et le dioula est compris de tous.",
+   "Le département couvre 3 445 km² et trois sous-préfectures : Madinani, Fengolo et N'Goloblasso. Il dispose d'un hôpital à Madinani et de cinq centres de santé ruraux."
+  ],
+  "facts": [
+   {
+    "l": "Département",
+    "v": "3 445 km², 3 sous-préfectures"
+   },
+   {
+    "l": "Point culminant",
+    "v": "894 m, chaîne de Madinani"
+   },
+   {
+    "l": "Peuples",
+    "v": "Malinké, Sénoufo"
+   }
+  ],
+  "assets": [
+   "Une chaîne de collines qui culmine à 894 mètres.",
+   "Une ville-étape entre Odienné et Boundiali.",
+   "Le coton, l'anacarde et l'igname.",
+   "Un hôpital et cinq centres de santé ruraux."
+  ],
+  "photos": [
+   {
+    "f": "Le braiseur de viande.jpg",
+    "c": "Chez le vendeur de viande braisée"
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "story": [
+   "Samatiguila signifie « chez le maître des éléphants » : son fondateur, N'golodjan Koné, était un redoutable chasseur. Les Koné restent les propriétaires terriens ; les Camara, Diaby, Soumahoro, Bereté, Diabaté et Savané les ont rejoints.",
+   "René Caillié y passa cinq jours en juillet 1827. La ville est connue dans tout le pays pour ses commerçants et ses compagnies de transport. Sa mosquée en banco du XVIIIe siècle est inscrite depuis 2021 au patrimoine mondial de l'UNESCO."
+  ],
+  "facts": [
+   {
+    "l": "Signification du nom",
+    "v": "« Chez le maître des éléphants »"
+   },
+   {
+    "l": "Patrimoine mondial UNESCO",
+    "v": "Mosquée soudanaise, inscrite en 2021"
+   },
+   {
+    "l": "Département",
+    "v": "Depuis le 14 août 2008"
+   }
+  ],
+  "assets": [
+   "Une mosquée soudanaise classée au patrimoine mondial de l'UNESCO.",
+   "Une ville de grands commerçants et de transporteurs.",
+   "Un haut lieu de l'islam et de l'enseignement coranique.",
+   "À 30 km de la frontière malienne."
+  ],
+  "people": [
+   {
+    "n": "Fatima Koné",
+    "d": "Miss Côte d'Ivoire 2025.",
+    "u": "https://fr.wikipedia.org/wiki/Fatima_Kon%C3%A9"
+   }
+  ],
+  "photos": []
  },
  {
   "id": 38,
@@ -1685,6 +2038,259 @@
    {
     "l": "Wikipédia (anglais) : Agboville",
     "u": "https://en.wikipedia.org/wiki/Agboville"
+   }
+  ]
+ },
+ {
+  "id": 57,
+  "story": [
+   "Sikensi est le cœur du pays abidji. La ville était coupée en deux quartiers, Sikensi A et Sikensi B, séparés pendant 59 ans ; ils ont été réunifiés en 2008 à l'initiative du chef central Antoine Sassou N'Guessan.",
+   "Chef-lieu de département, Sikensi a inauguré sa préfecture le 27 décembre 2013. La ville vit de l'agriculture et de sa proximité avec Abidjan et Dabou."
+  ],
+  "facts": [
+   {
+    "l": "Peuple d'origine",
+    "v": "Abidji"
+   },
+   {
+    "l": "Réunification",
+    "v": "Sikensi A et B réunis en 2008"
+   },
+   {
+    "l": "Préfecture",
+    "v": "Inaugurée le 27 décembre 2013"
+   }
+  ],
+  "assets": [
+   "Une communauté unie : la réconciliation des deux quartiers en 2008.",
+   "Une culture abidji vivante, avec ses chants et ses fêtes.",
+   "Une ville proche d'Abidjan, sur l'axe de Dabou.",
+   "Une vie sportive animée autour du Football Club de Sikensi."
+  ],
+  "highlights": [
+   {
+    "k": "culture",
+    "t": "Le pays abidji",
+    "d": "Sikensi est la capitale culturelle des Abidji, connus pour leurs chants et leur fête traditionnelle."
+   },
+   {
+    "k": "site",
+    "t": "L'hôtel communal",
+    "d": "La mairie de Sikensi, au centre de la ville.",
+    "photo": "L'Hôtel communal de sikensi.jpg"
+   }
+  ],
+  "photos": [
+   {
+    "f": "L'Hôtel communal de sikensi.jpg",
+    "c": "L'hôtel communal"
+   },
+   {
+    "f": "Ténues de sport du Football Club de Sikensi 01.jpg",
+    "c": "Les tenues du Football Club de Sikensi"
+   }
+  ],
+  "people": [
+   {
+    "n": "Pascal Dikébié N'Guessan",
+    "d": "Homme politique ivoirien (1936-2002)."
+   },
+   {
+    "n": "N'dri Etty Macaire",
+    "d": "Écrivain, président de l'Association des écrivains de Côte d'Ivoire."
+   }
+  ]
+ },
+ {
+  "id": 59,
+  "story": [
+   "Tiassalé s'est construite sur les rives du Bandama. Le capitaine Marchand occupe la ville en 1893 ; en 1934 est bâti le pont de Tiassalé, long de 300 mètres et porté par 22 arches, devenu le symbole de la ville.",
+   "La population mêle des Baoulé, descendants de Tanoh Adjo, des Agni, des Abidji et des Abbey. Tiassalé est jumelée avec Ottignies-Louvain-la-Neuve, en Belgique."
+  ],
+  "facts": [
+   {
+    "l": "Pont de Tiassalé",
+    "v": "1934, 300 m, 22 arches"
+   },
+   {
+    "l": "Fleuve",
+    "v": "Bandama"
+   },
+   {
+    "l": "Jumelage",
+    "v": "Ottignies-Louvain-la-Neuve (Belgique)"
+   }
+  ],
+  "assets": [
+   "Le pont historique de 1934 sur le Bandama.",
+   "Un fleuve riche en biodiversité, propice à la pêche et aux balades.",
+   "Une ville carrefour entre Abidjan, Divo et Yamoussoukro.",
+   "Une tradition de handball avec Tiassalé HBC et Bandama HB.",
+   "Le site d'Ahouakro et ses blocs de granit."
+  ],
+  "highlights": [
+   {
+    "k": "site",
+    "t": "Le pont de Tiassalé",
+    "d": "Construit en 1934, il franchit le Bandama sur 300 mètres grâce à 22 arches.",
+    "photo": "The Tiassalé bridge.jpg"
+   },
+   {
+    "k": "nature",
+    "t": "Le fleuve Bandama",
+    "d": "Ses rives boisées abritent une faune et une flore remarquables.",
+    "photo": "Tiassalé - Fleuve Bandama - biodiversité 01.jpg"
+   },
+   {
+    "k": "nature",
+    "t": "Le site d'Ahouakro",
+    "d": "Un paysage de gros rochers de granit dans la sous-préfecture."
+   }
+  ],
+  "photos": [
+   {
+    "f": "Tiassalé - Fleuve Bandama - biodiversité 01.jpg",
+    "c": "Le fleuve Bandama"
+   },
+   {
+    "f": "The Tiassalé bridge.jpg",
+    "c": "Le pont de Tiassalé"
+   },
+   {
+    "f": "Pont de Tiassalé 02.JPG",
+    "c": "Le pont de Tiassalé"
+   },
+   {
+    "f": "Moyen de transport de passagers et marchandises à Tiassalé.jpg",
+    "c": "La traversée du fleuve à Tiassalé"
+   }
+  ],
+  "people": [
+   {
+    "n": "Alphonse Boni",
+    "d": "Magistrat, premier président de la Cour suprême ivoirienne."
+   },
+   {
+    "n": "Danièle Boni-Claverie",
+    "d": "Femme politique, ancienne ministre.",
+    "u": "https://fr.wikipedia.org/wiki/Dani%C3%A8le_Boni-Claverie"
+   },
+   {
+    "n": "Akissi Kouamé",
+    "d": "Femme politique ivoirienne."
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "story": [
+   "Dabou est la capitale du pays adioukrou. En février 1843, un traité est signé avec la confédération de Débrimou, et un fort est construit pour surveiller la lagune ; ses vestiges se visitent encore.",
+   "La ville s'est développée autour de son wharf et de son pont métallique sur l'Agnéby, bâti en 1931-1932 et surnommé le « pont Eiffel ». Aujourd'hui, Dabou vit de l'hévéa, du palmier à huile et de l'enseignement, avec son école normale."
+  ],
+  "facts": [
+   {
+    "l": "Peuple d'origine",
+    "v": "Adioukrou"
+   },
+   {
+    "l": "Fort de Dabou",
+    "v": "Traité de 1843"
+   },
+   {
+    "l": "Pont « Eiffel »",
+    "v": "1931-1932, sur l'Agnéby"
+   },
+   {
+    "l": "Sous-préfecture",
+    "v": "Depuis 1961"
+   }
+  ],
+  "assets": [
+   "Un patrimoine colonial rare : le fort de 1843 et le pont métallique.",
+   "Les fêtes de génération adioukrou, spectaculaires et très suivies.",
+   "Les plantations d'hévéa et de palmier à huile.",
+   "À une heure d'Abidjan, entre lagune et rivière Agnéby.",
+   "Une terre de personnalités : Robert Beugré Mambé, Pierre Fakhoury, Regina Yaou."
+  ],
+  "highlights": [
+   {
+    "k": "site",
+    "t": "Le fort de Dabou",
+    "d": "Bâti après le traité de 1843, il rappelle les débuts de la présence française sur la lagune.",
+    "photo": "Le Fort de Dabou 06.jpg"
+   },
+   {
+    "k": "site",
+    "t": "Le pont « Eiffel »",
+    "d": "Pont métallique construit en 1931-1932 sur l'Agnéby.",
+    "photo": "Le Pont Eiffel de Dabou 07.jpg"
+   },
+   {
+    "k": "fete",
+    "t": "La fête de génération",
+    "d": "Rite adioukrou de passage des classes d'âge, comme à Débrimou en septembre 2024.",
+    "photo": "Fête de generation à Débrmou(Dabou) 07.jpg"
+   },
+   {
+    "k": "saveurs",
+    "t": "Le choukouya",
+    "d": "La viande grillée vendue dans les rues de Dabou.",
+    "photo": "Vendeur de viande (choukouya).jpg"
+   }
+  ],
+  "photos": [
+   {
+    "f": "Vendeur de viande (choukouya).jpg",
+    "c": "Le choukouya"
+   },
+   {
+    "f": "Fête de generation à Débrmou(Dabou) 07.jpg",
+    "c": "La fête de génération"
+   },
+   {
+    "f": "Le Pont Eiffel de Dabou 07.jpg",
+    "c": "Le pont « Eiffel »"
+   },
+   {
+    "f": "Le Fort de Dabou 06.jpg",
+    "c": "Le fort de Dabou"
+   },
+   {
+    "f": "Paroisse Immaculée Conception de Dabou 02.jpg",
+    "c": "La paroisse de l'Immaculée Conception"
+   },
+   {
+    "f": "Parc dabou 08.jpg",
+    "c": "Un parc de Dabou"
+   },
+   {
+    "f": "Jeune homme en tenu traditionnel exécutant des pas de danse.jpg",
+    "c": "Danse en tenue traditionnelle"
+   },
+   {
+    "f": "La rivière Agnéby 2.jpg",
+    "c": "La rivière Agnéby"
+   }
+  ],
+  "people": [
+   {
+    "n": "Robert Beugré Mambé",
+    "d": "Homme politique, Premier ministre.",
+    "u": "https://fr.wikipedia.org/wiki/Robert_Beugr%C3%A9_Mamb%C3%A9"
+   },
+   {
+    "n": "Pierre Fakhoury",
+    "d": "Architecte de la basilique de Yamoussoukro.",
+    "u": "https://fr.wikipedia.org/wiki/Pierre_Fakhoury"
+   },
+   {
+    "n": "Regina Yaou",
+    "d": "Romancière ivoirienne.",
+    "u": "https://fr.wikipedia.org/wiki/Regina_Yaou"
+   },
+   {
+    "n": "Jacqueline Oble",
+    "d": "Juriste et ancienne ministre de la Justice."
    }
   ]
  }

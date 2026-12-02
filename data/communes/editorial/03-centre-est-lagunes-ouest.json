@@ -85,11 +85,11 @@
 {"id":60,"featured":true,"tagline":"Capitale traditionnelle des Adioukrou, au bord de la lagune","intro":"Aux portes d'Abidjan, Dabou est le chef-lieu des Grands-Ponts et la capitale traditionnelle du peuple adioukrou. Son wharf en fit un grand centre économique à l'époque coloniale.",
  "highlights":[
   {"k":"site","t":"Le fort de Dabou","d":"Construit au bord de la lagune Ébrié après le traité signé en 1843 avec la confédération de Débrimou, il subsiste à l'état de vestiges."},
-  {"k":"culture","t":"Les cérémonies adioukrou","d":"Chants et danses accompagnent les intronisations et les fêtes de classes d'âge.","photo":"Un groupe de femme chantant en dansant.jpg"},
+  {"k":"culture","t":"Les cérémonies adioukrou","d":"Chants et danses accompagnent les intronisations et les fêtes de classes d'âge.","photo":"Un groupe de femme chantant en dansant 1.jpg"},
   {"k":"economie","t":"Palmier à huile et hévéa","d":"L'agriculture industrielle, portée notamment par la SAPH, fait vivre la région."},
   {"k":"saveurs","t":"L'attiéké de Dabou","d":"Le pays adioukrou est l'un des berceaux de l'attiéké."}],
  "products":["Attiéké","Huile de palme","Hévéa","Poisson de lagune"],
- "photos":[{"f":"Un groupe de femme chantant en dansant.jpg","c":"Femmes chantant lors d'une intronisation"},{"f":"Un groupe d’homme et de femme chantant en marchant.jpg","c":"Cortège d'intronisation"},{"f":"Une femme interprétant des chants.jpg","c":"Une chanteuse"}]},
+ "photos":[{"f":"Un groupe de femme chantant en dansant 1.jpg","c":"Femmes chantant lors d'une intronisation"},{"f":"Un groupe d’homme et de femme chantant en marchant.jpg","c":"Cortège d'intronisation"},{"f":"Une femme interprétant des chants.jpg","c":"Une chanteuse"}]},
 
 {"id":61,"featured":true,"tagline":"« La ville des trois eaux » : l'océan, le Bandama et la lagune","intro":"À une centaine de kilomètres d'Abidjan, Grand-Lahou se trouve là où se rencontrent l'Atlantique, le Bandama et la lagune Tagba. Menacée par l'érosion, la ville a été déplacée en 1973, à 15 km du vieux Lahou.",
  "highlights":[
