@@ -2579,5 +2579,315 @@
    "Le coton, l'anacarde, le maïs et l'élevage."
   ],
   "photos": []
+ },
+ {
+  "id": 195,
+  "story": [
+   "Bin-Houyé est une sous-préfecture de l'ouest montagneux, à 700 km d'Abidjan, entre Toulépleu (27 km) et Zouan-Hounien (21 km). Le fleuve Nuon y forme trois kilomètres de frontière naturelle avec le Libéria, et le Cavally la sépare de Bloléquin à l'est.",
+   "Sur un plateau légèrement incliné, ponctué de mamelons, les forêts-galeries longent les deux fleuves, à côté de forêts classées. Singes, rongeurs et de nombreuses espèces d'oiseaux peuplent la région, sous un climat tropical humide. La commune dispose d'une radio rurale et d'un terrain municipal de football."
+  ],
+  "facts": [
+   {
+    "l": "Superficie",
+    "v": "≈ 500 km²"
+   },
+   {
+    "l": "Fleuves",
+    "v": "Nuon, Cavally"
+   },
+   {
+    "l": "Température moyenne",
+    "v": "25 °C"
+   },
+   {
+    "l": "Distance d'Abidjan",
+    "v": "700 km"
+   },
+   {
+    "l": "Peuple",
+    "v": "Dan (Yacouba)"
+   }
+  ],
+  "assets": [
+   "Deux fleuves et leurs forêts-galeries.",
+   "Une faune riche, avec singes et oiseaux.",
+   "Une radio rurale.",
+   "Le cacao, le café, l'hévéa, le riz et la cola."
+  ],
+  "people": [
+   {
+    "n": "Zan Tiato Daniel",
+    "d": "Enseignant et écrivain, né en 1962.",
+    "u": "https://fr.wikipedia.org/wiki/Zan_Tiato_Daniel"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 196,
+  "story": [
+   "Gbonné, érigée en commune en 1995 avec pour premier maire Bleu Voua, est à 29 km de Man et 80 km de Biankouma. Sa sous-préfecture, de 2 330 km², réunit les cantons toura de Gorsé, Yrigué et Walou, et vingt-cinq villages.",
+   "Capitale du pays toura, Gbonné est réputée pour le Yabele, sa fête de l'igname et des masques, où l'on confie aux ancêtres ses attentes personnelles et communautaires. La ville a son marché, une institution de formation féminine et plusieurs écoles."
+  ],
+  "facts": [
+   {
+    "l": "Commune depuis",
+    "v": "1995"
+   },
+   {
+    "l": "Superficie",
+    "v": "2 330 km²"
+   },
+   {
+    "l": "Cantons",
+    "v": "Gorsé, Yrigué, Walou"
+   },
+   {
+    "l": "Distance de Man",
+    "v": "29 km"
+   },
+   {
+    "l": "Fête",
+    "v": "Yabele"
+   }
+  ],
+  "assets": [
+   "Le Yabele, fête de l'igname et des masques.",
+   "Les paysages de montagne du Tonkpi.",
+   "Un marché animé et des écoles.",
+   "L'igname, le café, le cacao et la cola."
+  ],
+  "highlights": [
+   {
+    "k": "economie",
+    "t": "Le marché de Gbonné",
+    "d": "Le grand rendez-vous des producteurs des trois cantons.",
+    "photo": "Marché de la ville de Gbonné 03.jpg"
+   }
+  ],
+  "photos": [
+   {
+    "f": "Marché de la ville de Gbonné 03.jpg",
+    "c": "Le marché de Gbonné"
+   },
+   {
+    "f": "Mairie de Gbonné.jpg",
+    "c": "La mairie"
+   },
+   {
+    "f": "Eglise Catholique Gbonné 2.jpg",
+    "c": "L'église catholique"
+   }
+  ]
+ },
+ {
+  "id": 197,
+  "story": [
+   "La légende fait venir les Dan de Logoualé de la région de Samatiguila, près d'Odienné, sous la conduite d'un chasseur d'éléphants émérite, Mah Loh Dendeh. Le campement devint village, puis ville. Cinq familles en sont à l'origine : Klon, Kpé, Bleüh, Zhouhou et Ziho.",
+   "Commune depuis 1985, à 32 km de Man sur l'axe Duékoué-Man, Logoualé regroupe vingt-sept villages sur 1 825 km². En zone forestière fertile, elle produit café, cacao, hévéa, huile de palme, riz et maraîchage, et possède des gisements de fer et de manganèse."
+  ],
+  "facts": [
+   {
+    "l": "Commune depuis",
+    "v": "1985"
+   },
+   {
+    "l": "Superficie",
+    "v": "1 825 km²"
+   },
+   {
+    "l": "Villages",
+    "v": "27"
+   },
+   {
+    "l": "Distance de Man",
+    "v": "32 km"
+   },
+   {
+    "l": "Football",
+    "v": "Tonkpi FC"
+   }
+  ],
+  "assets": [
+   "Une terre forestière fertile.",
+   "Des gisements de fer et de manganèse.",
+   "La culture dan et ses légendes de chasseurs.",
+   "Le café, le cacao, l'hévéa et le riz."
+  ],
+  "people": [
+   {
+    "n": "O'Nel Mala",
+    "d": "Chanteur de musique évangélique, né en 1972.",
+    "u": "https://fr.wikipedia.org/wiki/O%E2%80%99Nel_Mala"
+   },
+   {
+    "n": "Parfait Guiagon",
+    "d": "Footballeur, né en 2001.",
+    "u": "https://fr.wikipedia.org/wiki/Parfait_Guiagon"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 198,
+  "story": [
+   "Sangouiné est une commune du département de Man, sur l'axe Man-Danané, à 28 km de Man et 42 km de Danané. Sa sous-préfecture regroupe vingt-quatre villages.",
+   "Sa population a fortement augmenté, de 36 832 habitants en 2014 à 63 521 en 2021. Le Makindé FC y porte les couleurs de la ville, au cœur du pays dan des masques et des échassiers."
+  ],
+  "facts": [
+   {
+    "l": "Distances",
+    "v": "Man 28 km, Danané 42 km"
+   },
+   {
+    "l": "Villages",
+    "v": "24 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "63 521 habitants (2021)"
+   },
+   {
+    "l": "Football",
+    "v": "Makindé FC"
+   }
+  ],
+  "assets": [
+   "Une étape sur la route des montagnes.",
+   "Une population en forte croissance.",
+   "Le café, le cacao, le riz, la cola et l'hévéa."
+  ],
+  "photos": []
+ },
+ {
+  "id": 199,
+  "story": [
+   "Djibrosso, aussi appelée Karadjandougou, « la terre du peuple Karadjan », est une sous-préfecture du département de Kani. Elle réunit treize villages : Djibrosso, Madji, Moyako, Moritiédougou, Koumbara, Dabé, Souasso, Naminguin, Djorofa, Borabadougou, Séguédjan, Métro et Toté.",
+   "De grandes familles forment l'ossature de la communauté. Les Koné y sont considérés comme les autochtones, détenteurs de la terre, aux côtés des Diomandé, chefs de village et de canton, et des familles Bakayoko, Fofana, Bamba, Coulibaly, Cissé, Dosso et Touré. La population a presque doublé entre 2014 et 2021."
+  ],
+  "facts": [
+   {
+    "l": "Autre nom",
+    "v": "Karadjandougou"
+   },
+   {
+    "l": "Villages",
+    "v": "13"
+   },
+   {
+    "l": "Population",
+    "v": "22 484 habitants (2021)"
+   }
+  ],
+  "assets": [
+   "Une organisation sociale ancienne autour des grandes familles.",
+   "Une population en forte croissance.",
+   "L'anacarde, le coton, le riz et l'igname."
+  ],
+  "photos": []
+ },
+ {
+  "id": 200,
+  "story": [
+   "Morondo est une localité du nord-ouest, à 64 km de Kani, son chef-lieu de département, dans la région du Worodougou dont la capitale est Séguéla.",
+   "Sa sous-préfecture regroupe neuf villages et 19 283 habitants en 2021. Le Worodougou, « pays de la cola », a longtemps été un carrefour du commerce de la noix de cola."
+  ],
+  "facts": [
+   {
+    "l": "Distance de Kani",
+    "v": "64 km"
+   },
+   {
+    "l": "Villages",
+    "v": "9 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "19 283 habitants (2021)"
+   }
+  ],
+  "assets": [
+   "Une histoire liée au commerce de la cola.",
+   "L'anacarde, le coton, l'igname et le maïs.",
+   "Les paysages de savane du Worodougou."
+  ],
+  "photos": []
+ },
+ {
+  "id": 201,
+  "story": [
+   "Dualla, aussi écrite Dwalla, est un chef-lieu de commune du département de Séguéla. Sa sous-préfecture regroupe quatorze villages.",
+   "Petite commune de près de 10 000 habitants, elle partage la culture malinké du pays de Séguéla et vit de l'anacarde, du riz et de l'igname."
+  ],
+  "facts": [
+   {
+    "l": "Autre nom",
+    "v": "Dwalla"
+   },
+   {
+    "l": "Villages",
+    "v": "14 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "9 996 habitants (2021)"
+   }
+  ],
+  "assets": [
+   "Une commune à taille humaine.",
+   "La culture malinké du Worodougou.",
+   "L'anacarde, le riz et l'igname."
+  ],
+  "photos": []
+ },
+ {
+  "id": 202,
+  "story": [
+   "Sifié est un chef-lieu de commune du département de Séguéla, dans le Worodougou. Sa sous-préfecture regroupe vingt villages et 31 264 habitants en 2021.",
+   "À la rencontre de la savane et de la forêt, la commune cultive l'anacarde, un peu de cacao, le riz et l'igname."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "20 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "31 264 habitants (2021)"
+   }
+  ],
+  "assets": [
+   "Une position entre savane et forêt.",
+   "L'anacarde, le cacao, le riz et l'igname.",
+   "Le pays de la cola."
+  ],
+  "photos": []
+ },
+ {
+  "id": 203,
+  "story": [
+   "Worofla est un chef-lieu de commune du département de Séguéla, dans le Worodougou. Avec trente villages, comme Tiéma, et 66 713 habitants en 2021, c'est l'une des sous-préfectures les plus peuplées du département.",
+   "« Woro » désigne la noix de cola en malinké : la région a été l'une des grandes routes de ce commerce. Aujourd'hui, l'anacarde, le coton et les vivriers font vivre ses villages."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "30 dans la sous-préfecture"
+   },
+   {
+    "l": "Population",
+    "v": "66 713 habitants (2021)"
+   },
+   {
+    "l": "Croissance",
+    "v": "+49 % entre 2014 et 2021"
+   }
+  ],
+  "assets": [
+   "Une grande sous-préfecture en forte croissance.",
+   "L'héritage du commerce de la cola.",
+   "L'anacarde, le coton, le riz, l'igname et le maïs."
+  ],
+  "photos": []
  }
 ]
