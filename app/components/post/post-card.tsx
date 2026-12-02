@@ -5,6 +5,7 @@ import { joinHref } from "@/lib/join";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { deletePost, toggleBookmark, toggleLike, toggleRepost } from "@/lib/actions";
+import { haptic } from "@/lib/haptics";
 import { pinPost } from "@/lib/social-actions";
 import { formatCount, t as dict, timeAgo } from "@/lib/i18n";
 import { social } from "@/lib/i18n-social";
@@ -70,6 +71,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
 
   function like() {
     if (!canAct) return router.push(joinHref());
+    haptic();
     const on = !liked;
     setLiked(on);
     setLikes((n) => n + (on ? 1 : -1));
@@ -77,6 +79,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   }
   function repost() {
     if (!canAct) return router.push(joinHref());
+    haptic();
     const on = !reposted;
     setReposted(on);
     setReposts((n) => n + (on ? 1 : -1));
@@ -84,6 +87,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   }
   function bookmark() {
     if (!canAct) return router.push(joinHref());
+    haptic();
     const on = !bookmarked;
     setBookmarked(on);
     start(() => void toggleBookmark(post.id, on));
