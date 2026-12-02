@@ -67,7 +67,7 @@
    "qid": "Q113565267",
    "name": "Kouamé Gilles Romuald Kacou",
    "description": "humoriste ivoirien",
-   "occupations": "chanteur ou chanteuse, humoriste, acteur ou actrice de théâtre",
+   "occupations": "chanteur ou chanteuse, acteur ou actrice de théâtre, humoriste",
    "born": "",
    "died": "",
    "fr": "https://fr.wikipedia.org/wiki/Boukary",
@@ -97,17 +97,6 @@
    "sitelinks": 0
   },
   {
-   "qid": "Q135164762",
-   "name": "Aziz 47",
-   "description": "medium et métaphysicien ivoirien",
-   "occupations": "médium",
-   "born": "",
-   "died": "",
-   "fr": "",
-   "en": "",
-   "sitelinks": 0
-  },
-  {
    "qid": "Q131683904",
    "name": "Q131683904",
    "description": "",
@@ -124,6 +113,17 @@
    "description": "homme politique ivoirien",
    "occupations": "",
    "born": "1978-03-30",
+   "died": "",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q135164762",
+   "name": "Aziz 47",
+   "description": "medium et métaphysicien ivoirien",
+   "occupations": "médium",
+   "born": "",
    "died": "",
    "fr": "",
    "en": "",
