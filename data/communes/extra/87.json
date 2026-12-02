@@ -43,17 +43,6 @@
    "sitelinks": 2
   },
   {
-   "qid": "Q3284838",
-   "name": "Mamadou Koné",
-   "description": "magistrat et homme politique ivoirien",
-   "occupations": "personnalité politique",
-   "born": "1952-09-18",
-   "died": "2024-04-08",
-   "fr": "https://fr.wikipedia.org/wiki/Mamadou_Kon%C3%A9_(homme_politique)",
-   "en": "",
-   "sitelinks": 1
-  },
-  {
    "qid": "Q136779325",
    "name": "Jessica Bamba",
    "description": "présentatrice, maîtresse de cérémonie, productrice et actrice ivoirienne",
@@ -61,6 +50,17 @@
    "born": "",
    "died": "",
    "fr": "https://fr.wikipedia.org/wiki/Jessica_Bamba",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3284838",
+   "name": "Mamadou Koné",
+   "description": "magistrat et homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1952-09-18",
+   "died": "2024-04-08",
+   "fr": "https://fr.wikipedia.org/wiki/Mamadou_Kon%C3%A9_(homme_politique)",
    "en": "",
    "sitelinks": 1
   }
