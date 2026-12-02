@@ -9,6 +9,7 @@ import { errorText } from "@/lib/i18n-social";
 import { prepareImage } from "@/lib/image-shrink";
 import { browserClient } from "@/lib/supabase/lazy";
 import type { FeedPost, LinkPreview, Media } from "@/lib/types";
+import { MentionSuggest, mentionAt } from "./mention-suggest";
 import { LinkCard } from "./post/link-card";
 import { I } from "./ui/icons";
 
@@ -41,6 +42,17 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   const [pending, start] = useTransition();
   const fileRef = useRef<HTMLInputElement>(null);
   const areaRef = useRef<HTMLTextAreaElement>(null);
+  const [mention, setMention] = useState<{ start: number; q: string } | null>(null);
+  const pickMention = (handle: string) => {
+    const el = areaRef.current;
+    if (!el || !mention) return;
+    const caret = el.selectionStart ?? text.length;
+    const next = `${text.slice(0, mention.start)}@${handle} ${text.slice(caret)}`;
+    setText(next);
+    setMention(null);
+    const pos = mention.start + handle.length + 2;
+    requestAnimationFrame(() => { el.focus(); el.setSelectionRange(pos, pos); });
+  };
 
   // The card for the first link in the text, fetched once the person pauses typing.
   const [link, setLink] = useState<{ preview: LinkPreview; sig: string } | null>(null);
@@ -150,16 +162,20 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         autoFocus={autoFocus}
         onChange={(e) => {
           setText(e.target.value);
+          setMention(mentionAt(e.target.value, e.target.selectionStart ?? e.target.value.length));
           e.target.style.height = "auto";
           e.target.style.height = Math.min(e.target.scrollHeight, 320) + "px";
         }}
         onKeyDown={(e) => {
           if ((e.metaKey || e.ctrlKey) && e.key === "Enter") submit();
         }}
+        onBlur={() => setTimeout(() => setMention(null), 150)}
         rows={compact ? 2 : 3}
         placeholder={parentId ? t.composer.replyPlaceholder : t.composer.placeholder}
         className={`w-full resize-none bg-transparent ${compact ? "text-[16px]" : "text-[19px]"} leading-snug text-ink placeholder:text-muted focus:outline-none`}
       />
+
+      <MentionSuggest q={mention?.q ?? null} lang={lang} onPick={pickMention} />
 
       {quotedPreview && (
         <div className="mb-2 rounded-2xl border border-line p-3 text-[14px]">
