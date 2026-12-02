@@ -4,6 +4,7 @@ import { t as dict } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { getSettings } from "@/lib/settings";
 import { supabaseConfigured } from "@/lib/supabase/server";
+import { phoneLoginEnabled } from "@/lib/sms";
 import { SignupForm } from "./signup-form";
 
 export const metadata: Metadata = { title: "Créer un compte", robots: { index: false } };
@@ -23,7 +24,7 @@ export default async function SignupPage() {
           {lang === "fr" ? "Les inscriptions sont momentanément fermées. Revenez un peu plus tard." : "Sign-ups are closed for the moment. Please come back a little later."}
         </p>
       ) : (
-        <div className="mt-5"><SignupForm lang={lang} /></div>
+        <div className="mt-5"><SignupForm lang={lang} phoneEnabled={phoneLoginEnabled()} /></div>
       )}
       <p className="mt-6 border-t border-line pt-5 text-[14px] text-muted">
         {t.auth.hasAccount} <Link href="/connexion" className="font-semibold text-green-deep hover:underline">{t.auth.loginTitle}</Link>

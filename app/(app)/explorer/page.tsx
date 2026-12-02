@@ -15,6 +15,32 @@ import { loadCommune } from "@/lib/feed-actions";
 import { t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Official, Profile } from "@/lib/types";
+import { OPPORTUNITY_LABEL, type OpportunityKind } from "@/lib/everyday";
+import { searchStatic, type Hit } from "@/lib/search-static";
+
+/** One block of search results that are not people or posts. */
+function HitSection({ title, hits, icon }: { title: string; hits: Hit[]; icon: keyof typeof I }) {
+  if (!hits.length) return null;
+  const Icon = I[icon];
+  return (
+    <section className="border-b border-line">
+      <h2 className="px-4 pt-3 font-display text-[18px] font-bold">{title}</h2>
+      <ul className="pb-1">
+        {hits.map((h) => (
+          <li key={h.href + h.title}>
+            <Link href={h.href} className="flex items-center gap-3 px-4 py-2.5 hover:bg-paper">
+              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><Icon className="h-5 w-5" /></span>
+              <span className="min-w-0">
+                <span className="block truncate text-[15px] font-bold">{h.title}</span>
+                <span className="block truncate text-[13px] text-muted">{h.hint}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export const metadata: Metadata = { title: "Explorer" };
 
@@ -51,11 +77,21 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
 
   // --- Search results -----------------------------------------------------------
   if (q) {
-    const [people, posts, officials] = await Promise.all([
+    const like = q.replace(/[%,()\\*]/g, "");
+    const today = new Date().toISOString().slice(0, 10);
+    const [people, posts, officials, pharmRes, jobsRes] = await Promise.all([
       supabase.rpc("search_profiles", { q, lim: 10 }),
       searchPosts(supabase, q, viewer?.id ?? null),
-      supabase.from("officials").select("*").or(`full_name.ilike.%${q.replace(/[%,()]/g, "")}%,title.ilike.%${q.replace(/[%,()]/g, "")}%,party.ilike.%${q.replace(/[%,()]/g, "")}%`).limit(5),
+      supabase.from("officials").select("*").or(`full_name.ilike.%${like}%,title.ilike.%${like}%,party.ilike.%${like}%`).limit(5),
+      // One search bar for everything: this week's pharmacies and open offers too.
+      like.length >= 3 ? supabase.from("pharmacies_garde").select("id, name, zone, phone, commune_id").lte("starts_on", today).gte("ends_on", today).or(`name.ilike.%${like}%,zone.ilike.%${like}%`).limit(6) : Promise.resolve({ data: [] }),
+      like.length >= 3 ? supabase.from("opportunities").select("id, title, organisation, kind").or(`deadline.is.null,deadline.gte.${today}`).or(`title.ilike.%${like}%,organisation.ilike.%${like}%`).limit(5) : Promise.resolve({ data: [] }),
     ]);
+    const found = searchStatic(q, lang);
+    const pharm = ((pharmRes.data ?? []) as { id: string; name: string; zone: string; phone: string | null; commune_id: number | null }[]).map((p) => ({ href: `/ma-commune/pharmacies?commune=${p.commune_id ?? ""}`, title: p.name, hint: `${p.zone}${p.phone ? ` · ${p.phone}` : ""}` }));
+    const jobs = ((jobsRes.data ?? []) as { id: string; title: string; organisation: string; kind: OpportunityKind }[]).map((o) => ({ href: `/demarches/emplois?q=${encodeURIComponent(o.title.slice(0, 60))}`, title: o.title, hint: `${OPPORTUNITY_LABEL[o.kind]?.[lang] ?? ""} · ${o.organisation}` }));
+    const anyStatic = Object.values(found).some((l) => l.length) || pharm.length > 0 || jobs.length > 0;
+    const fr = lang === "fr";
     const profiles = (people.data ?? []) as Profile[];
     // So the button says "Abonné" for the accounts the viewer already follows.
     const followed = new Set<string>();
@@ -67,6 +103,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
     return (
       <>
         {header}
+        <HitSection title={fr ? "Services" : "Services"} hits={found.services} icon="sparkle" />
         {offs.length > 0 && (
           <section className="border-b border-line">
             <h2 className="px-4 pt-3 font-display text-[18px] font-bold">{t.explore.officials}</h2>
@@ -104,7 +141,14 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
             </ul>
           </section>
         )}
-        <Feed initial={posts} viewerId={viewer?.id ?? null} lang={lang} lowData={viewer?.low_data} empty={profiles.length || offs.length ? " " : t.explore.noResults} />
+        <HitSection title={fr ? "Démarches" : "Procedures"} hits={found.demarches} icon="clipboard" />
+        <HitSection title={fr ? "Pharmacies de garde cette semaine" : "On-duty pharmacies this week"} hits={pharm} icon="cross" />
+        <HitSection title={fr ? "Emplois et concours" : "Jobs and exams"} hits={jobs} icon="briefcase" />
+        <HitSection title={fr ? "Bibliothèque" : "Library"} hits={found.library} icon="book" />
+        <HitSection title={fr ? "Communes" : "Communes"} hits={found.communes} icon="pin" />
+        <HitSection title={fr ? "Numéros utiles" : "Useful numbers"} hits={found.numbers} icon="phone" />
+        {posts.length > 0 && <h2 className="border-t border-line px-4 pt-3 font-display text-[18px] font-bold">{fr ? "Publications" : "Posts"}</h2>}
+        <Feed initial={posts} viewerId={viewer?.id ?? null} lang={lang} lowData={viewer?.low_data} empty={profiles.length || offs.length || anyStatic ? " " : t.explore.noResults} />
       </>
     );
   }

@@ -54,12 +54,16 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
   const [followRes, followsMeRes, blockRes, muteRes, officialsRes, posts] = await Promise.all([
     viewer && !isMe ? supabase.from("follows").select("follower_id").eq("follower_id", viewer.id).eq("followee_id", profile.id).maybeSingle() : Promise.resolve({ data: null }),
     viewer && !isMe ? supabase.from("follows").select("follower_id").eq("follower_id", profile.id).eq("followee_id", viewer.id).maybeSingle() : Promise.resolve({ data: null }),
-    viewer && !isMe ? supabase.from("blocks").select("blocker_id").eq("blocker_id", viewer.id).eq("blocked_id", profile.id).maybeSingle() : Promise.resolve({ data: null }),
+    // Like X: "i_blocked", "blocked_me", "both" or "none", only ever about the viewer.
+    viewer && !isMe ? supabase.rpc("block_state", { other: profile.id }) : Promise.resolve({ data: "none" }),
     viewer && !isMe ? supabase.from("mutes").select("muter_id").eq("muter_id", viewer.id).eq("muted_id", profile.id).maybeSingle() : Promise.resolve({ data: null }),
     supabase.from("officials").select("*").or(`profile_id.eq.${profile.id},personal_profile_id.eq.${profile.id}`),
     fetchProfilePosts(supabase, profile.id, tab, viewer?.id ?? null),
   ]);
   const officials = (officialsRes.data ?? []) as Official[];
+  const blockState = (blockRes.data as string | null) ?? "none";
+  const iBlocked = blockState === "i_blocked" || blockState === "both";
+  const blockedMe = blockState === "blocked_me" || blockState === "both";
   const suspended = profile.suspended_until && new Date(profile.suspended_until) > new Date();
   const city = profile.shown_commune_id ? communeById.get(profile.shown_commune_id)?.name : null;
   const tabs: { key: Tab; label: string }[] = [
@@ -88,7 +92,8 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
                   lang={lang}
                   signedIn={Boolean(viewer)}
                   following={Boolean(followRes.data)}
-                  blocked={Boolean(blockRes.data)}
+                  blocked={iBlocked}
+                  blockedMe={blockedMe}
                   muted={Boolean(muteRes.data)}
                   isModerator={Boolean(viewer?.is_moderator || viewer?.is_admin)}
                   suspended={Boolean(suspended)}
@@ -139,6 +144,21 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
         <Tabs label="Profil" className="mt-3 border-b border-line" items={tabs.map((x) => ({ href: x.key === "posts" ? `/u/${profile.handle}` : `/u/${profile.handle}?tab=${x.key}`, label: x.label, on: tab === x.key }))} />
       </div>
 
+      {blockedMe ? (
+        <div className="px-4 py-10 text-center">
+          <p className="font-display text-[22px] font-bold">{lang === "fr" ? `Vous êtes bloqué` : "You're blocked"}</p>
+          <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-muted">
+            {lang === "fr" ? `Vous ne pouvez pas suivre @${profile.handle}, lui écrire, ni voir ses publications ou y répondre.` : `You can't follow @${profile.handle}, message them, or see and reply to their posts.`}
+          </p>
+        </div>
+      ) : iBlocked ? (
+        <div className="px-4 py-10 text-center">
+          <p className="font-display text-[22px] font-bold">{lang === "fr" ? `Vous avez bloqué @${profile.handle}` : `You blocked @${profile.handle}`}</p>
+          <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-muted">
+            {lang === "fr" ? "Ce compte ne peut plus vous suivre, vous écrire, vous mentionner ni voir vos publications. Débloquez-le depuis le menu ⋯ pour voir les siennes." : "This account can no longer follow you, message you, mention you or see your posts. Unblock it from the ⋯ menu to see theirs."}
+          </p>
+        </div>
+      ) : (
       <Feed
         key={tab}
         initial={posts}
@@ -150,6 +170,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
         loadMore={loadProfile.bind(null, profile.id, tab)}
         empty={lang === "fr" ? "Rien à afficher ici pour l'instant." : "Nothing to show here yet."}
       />
+      )}
     </>
   );
 }

@@ -2,33 +2,43 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { requestLoginCode } from "@/lib/auth-actions";
+import { requestLoginCode, requestPhoneLoginCode } from "@/lib/auth-actions";
 import { t as dict } from "@/lib/i18n";
+import { normalizePhone } from "@/lib/phone";
 import { CodeStep } from "../code-step";
+import { ContactField } from "../contact-field";
 import { Spinner } from "@/app/components/ui/spinner";
 
-export function LoginForm({ lang, next }: { lang: "fr" | "en"; next: string }) {
+export function LoginForm({ lang, next, phoneEnabled = false }: { lang: "fr" | "en"; next: string; phoneEnabled?: boolean }) {
   const t = dict(lang);
+  const fr = lang === "fr";
   const router = useRouter();
-  const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
+  const [mode, setMode] = useState<"email" | "phone">("email");
+  const [value, setValue] = useState("");
+  const [sentTo, setSentTo] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
   const message = (code: string) =>
     code === "no_account"
-      ? lang === "fr" ? "Aucun compte n'est associé à cette adresse. Créez-en un." : "No account with this address. Create one."
+      ? mode === "phone"
+        ? fr ? "Aucun compte n'utilise ce numéro. Connectez-vous par e-mail, puis ajoutez votre numéro dans les paramètres, ou créez un compte." : "No account uses this number. Log in by email and add your number in Settings, or create an account."
+        : fr ? "Aucun compte n'est associé à cette adresse. Créez-en un." : "No account with this address. Create one."
       : code === "rate"
-        ? lang === "fr" ? "Trop de tentatives. Patientez une minute avant de réessayer." : "Too many attempts. Wait a minute."
-        : t.auth.error;
+        ? fr ? "Trop de tentatives. Patientez une minute avant de réessayer." : "Too many attempts. Wait a minute."
+        : code === "invalid" && mode === "phone"
+          ? fr ? "Ce numéro n'est pas valide. Exemple : 07 01 02 03 04." : "This number is not valid. Example: 07 01 02 03 04."
+          : t.auth.error;
 
-  if (sent) {
+  const request = (to: string) => (to.includes("@") ? requestLoginCode(to, lang) : requestPhoneLoginCode(to));
+
+  if (sentTo) {
     return (
       <CodeStep
-        email={email}
+        email={sentTo}
         lang={lang}
-        onBack={() => setSent(false)}
-        onResend={async () => (await requestLoginCode(email, lang)).ok}
+        onBack={() => setSentTo(null)}
+        onResend={async () => (await request(sentTo)).ok}
         onDone={() => { router.replace(next); router.refresh(); }}
       />
     );
@@ -41,16 +51,15 @@ export function LoginForm({ lang, next }: { lang: "fr" | "en"; next: string }) {
         e.preventDefault();
         start(async () => {
           setError(null);
-          const r = await requestLoginCode(email.trim(), lang);
+          const to = mode === "phone" ? normalizePhone(value) : value.trim();
+          if (!to) return setError(message("invalid"));
+          const r = await request(to);
           if (!r.ok) return setError(message(r.error));
-          setSent(true);
+          setSentTo(to);
         });
       }}
     >
-      <label>
-        <span className="label">{t.auth.email}</span>
-        <input className="input" type="email" required autoFocus autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      </label>
+      <ContactField lang={lang} phoneEnabled={phoneEnabled} mode={mode} setMode={setMode} value={value} setValue={setValue} autoFocus />
       {error && <p role="alert" className="text-[14px] font-medium text-orange">{error}</p>}
       <button type="submit" className="btn-primary" disabled={pending}>{pending && <Spinner />}<span>{t.auth.sendCode}</span></button>
     </form>

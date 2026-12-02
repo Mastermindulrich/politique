@@ -19,7 +19,7 @@ export default async function WelcomePage() {
   const priv = await getMyPrivate();
   const askPlace = !priv?.vote_region_id && viewer.account_type !== "institution" && viewer.account_type !== "media";
   const askName = Boolean(viewer.needs_name);
-  if (!askPlace && !askName) redirect("/mes-elus");
+  if (!askPlace && !askName) redirect("/ma-commune");
   const lang = viewer.lang;
   return (
     <div className="flex min-h-screen flex-col bg-paper">

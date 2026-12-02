@@ -3,6 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Explore, the officials directory, profiles, posts and the idea box stay readable signed out.
 const PROTECTED = ["/accueil", "/notifications", "/messages", "/mes-elus", "/parametres", "/admin", "/signets", "/barometre", "/bienvenue"];
+// Members-only pages whose sub-pages stay public (on-duty pharmacies, prices, useful numbers...).
+const PROTECTED_EXACT = ["/ma-commune", "/demarches/rappels"];
 const AUTH_PAGES = ["/connexion", "/inscription", "/rejoindre"];
 // The landing pages are static: members are sent to their feed from here instead.
 const LANDING = ["/", "/en"];
@@ -54,7 +56,7 @@ export async function middleware(req: NextRequest) {
       to.pathname = "/en";
       return NextResponse.redirect(to);
     }
-    return within(path, PROTECTED) ? toJoin() : res;
+    return within(path, PROTECTED) || PROTECTED_EXACT.includes(path) ? toJoin() : res;
   }
 
   // Fast path: a session token that is still valid for a while needs no refresh, so the
@@ -89,7 +91,7 @@ export async function middleware(req: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const signedIn = Boolean(data?.claims?.sub);
 
-  if (!signedIn && within(path, PROTECTED)) return withCookies(toLogin(), res);
+  if (!signedIn && (within(path, PROTECTED) || PROTECTED_EXACT.includes(path))) return withCookies(toLogin(), res);
   if (signedIn && (within(path, AUTH_PAGES) || LANDING.includes(path))) {
     const to = req.nextUrl.clone();
     to.pathname = "/accueil";

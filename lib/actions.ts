@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { answerSummons, summons } from "@/lib/assistant";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { z } from "zod";
@@ -58,6 +60,8 @@ export async function createPost(input: z.infer<typeof postSchema>): Promise<Res
     await supabase.from("polls").insert({ post_id: data.id, options: poll.options, ends_at: ends });
   }
   if (!noLink && !(media && media.length) && !poll && !quotedId) await attachLink(data.id, text, link).catch(() => undefined);
+  // @politique was called: it answers in the thread once the response is sent.
+  if (summons(text)) after(() => answerSummons(data.id));
   revalidatePath("/accueil");
   if (parentId) revalidatePath(`/p/${parentId}`);
   return { ok: true, data: { id: data.id } };
@@ -232,7 +236,7 @@ export async function updatePrivateProfile(input: z.infer<typeof privateSchema>)
   const supabase = await createClient();
   const { error } = await supabase.from("private_profiles").upsert({ user_id: viewer.id, ...parsed.data });
   if (error) return { ok: false, error: error.message };
-  revalidatePath("/mes-elus");
+  revalidatePath("/ma-commune");
   revalidatePath("/parametres");
   return { ok: true };
 }

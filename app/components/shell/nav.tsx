@@ -18,7 +18,7 @@ type Unread = { notifications: number; messages: number };
  * waiting on the server (300-700 ms per tap from Canada or Abidjan). Kept at most 30 s old
  * (next.config staleTimes). Notifications and messages are left out: they must be live.
  */
-const warm = (href: string) => href === "/accueil" || href === "/explorer" || href === "/decouvertes" || href === "/mes-elus" || href === "/elus" || href.startsWith("/u/");
+const warm = (href: string) => href === "/accueil" || href === "/explorer" || href === "/decouvertes" || href === "/ma-commune" || href === "/elus" || href.startsWith("/u/");
 
 type Item = { href: string; label: string; icon: keyof typeof I; badge?: number; match?: string[] };
 type Lang = "fr" | "en";
@@ -35,7 +35,7 @@ function items(lang: Lang, handle: string | null, unread: Unread, isModerator: b
     ...pub,
     { href: "/explorer", label: t.explore, icon: "search", match: ["/explorer", "/t/"] },
     { href: "/decouvertes", label: lang === "fr" ? "Découvertes" : "Discoveries", icon: "pin" },
-    { href: "/mes-elus", label: t.myOfficials, icon: "landmark", match: ["/mes-elus", "/elus", "/interpellations", "/barometre", "/idees"] },
+    { href: "/ma-commune", label: lang === "fr" ? "Ma commune" : "My commune", icon: "landmark", match: ["/ma-commune", "/mes-elus", "/elus", "/interpellations", "/barometre", "/idees"] },
     { href: "/demarches", label: lang === "fr" ? "Démarches" : "Procedures", icon: "clipboard" },
     { href: "/bibliotheque", label: lang === "fr" ? "Bibliothèque" : "Library", icon: "book" },
     { href: "/notifications", label: t.notifications, icon: "bell", badge: unread.notifications },
@@ -154,7 +154,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
     ? [
         { href: "/accueil", label: t.home, icon: "home" },
         { href: "/explorer", label: t.explore, icon: "search", match: ["/explorer", "/t/"] },
-        { href: "/mes-elus", label: t.myOfficials, icon: "landmark", match: ["/mes-elus", "/elus", "/interpellations", "/barometre", "/idees"] },
+        { href: "/ma-commune", label: lang === "fr" ? "Ma commune" : "My commune", icon: "landmark", match: ["/ma-commune", "/mes-elus", "/elus", "/interpellations", "/barometre", "/idees"] },
         { href: "/notifications", label: t.notifications, icon: "bell", badge: unread.notifications },
         { href: "/messages", label: t.messages, icon: "mail", badge: unread.messages },
       ]
@@ -177,7 +177,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
         { href: "/signets", label: t.bookmarks, icon: "bookmark" },
         { href: `/u/${handle}`, label: t.profile, icon: "user" },
         { href: "/barometre", label: lang === "fr" ? "Baromètre" : "Barometer", icon: "chart" },
-        { href: "/idees", label: lang === "fr" ? "Boîte à idées" : "Idea box", icon: "bulb" },
+        { href: "/idees", label: lang === "fr" ? "Signalements et idées" : "Reports and ideas", icon: "bulb" },
         { href: "/parametres", label: t.settings, icon: "settings" },
         ...(isModerator ? [{ href: "/admin", label: t.admin, icon: "shield" as const }] : []),
         ...(isStaff ? [{ href: "/controle", label: lang === "fr" ? "Centre de contrôle" : "Control center", icon: "sliders" as const }] : []),

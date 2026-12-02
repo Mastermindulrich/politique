@@ -201,7 +201,8 @@ export type Notification = {
   actor_id: string | null;
   type:
     | "like" | "reply" | "repost" | "quote" | "follow" | "mention" | "poll_end"
-    | "interpellation_answer" | "official_post" | "verification" | "moderation" | "message" | "following_post";
+    | "interpellation_answer" | "official_post" | "verification" | "moderation" | "message" | "following_post"
+    | "alert" | "reminder" | "report_update";
   post_id: string | null;
   ref_id: string | null;
   read_at: string | null;
@@ -296,6 +297,12 @@ export type Proposition = {
   votes_count: number;
   status: "nouvelle" | "etudiee" | "adoptee" | "refusee";
   response_post_id: string | null;
+  /** 0015: a problem to fix ("signalement") or an idea. */
+  kind?: "idee" | "signalement";
+  category?: string | null;
+  place?: string | null;
+  photo_url?: string | null;
+  status_changed_at?: string | null;
   created_at: string;
   author?: FeedPost["author"];
   voted?: boolean;

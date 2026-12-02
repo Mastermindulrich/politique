@@ -51,6 +51,26 @@ export default async function DemarchesPage() {
         <a href="#portails" className="pill flex-none whitespace-nowrap">{fr ? "Portails" : "Portals"}</a>
       </nav>
 
+      {/* Everyday tools that sit with the procedures. */}
+      <section className="border-b border-line px-4 py-4">
+        <div className="grid grid-cols-3 gap-2">
+          {[
+            { href: "/demarches/rappels", icon: "clock" as const, fr: "Mes rappels", en: "Reminders", hint: { fr: "Expiration de vos papiers", en: "When papers expire" } },
+            { href: "/demarches/emplois", icon: "briefcase" as const, fr: "Emplois", en: "Jobs", hint: { fr: "Offres et concours", en: "Offers and exams" } },
+            { href: "/demarches/elections", icon: "ballot" as const, fr: "Élections", en: "Elections", hint: { fr: "Liste électorale", en: "Electoral list" } },
+          ].map((x) => {
+            const Icon = I[x.icon];
+            return (
+              <Link key={x.href} href={x.href} className="card tap flex flex-col gap-2 p-3 hover:bg-paper/60">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-green/10 text-green-deep"><Icon className="h-[18px] w-[18px]" /></span>
+                <span className="text-[14px] font-bold leading-tight">{fr ? x.fr : x.en}</span>
+                <span className="text-[12px] leading-snug text-muted">{fr ? x.hint.fr : x.hint.en}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
       {/* The most requested ones. */}
       <section className="border-b border-line px-4 py-5">
         <h2 className="section-title">{fr ? "Les plus demandées" : "Most requested"}</h2>
@@ -93,11 +113,11 @@ export default async function DemarchesPage() {
           {place ? (
             <>
               <Link href={`/decouvertes/${communeSlug(priv!.vote_commune_id!)}`} className="btn-soft btn-sm">{fr ? `Découvrir ${place.commune}` : `Discover ${place.commune}`}</Link>
-              <Link href="/mes-elus" className="btn-ghost btn-sm">{fr ? "Mon maire et mes élus" : "My mayor and officials"}</Link>
+              <Link href="/ma-commune" className="btn-ghost btn-sm">{fr ? "Mon maire et mes élus" : "My mayor and officials"}</Link>
             </>
           ) : (
             <>
-              <Link href={viewer ? "/mes-elus" : "/inscription"} className="btn-soft btn-sm">{fr ? "Indiquer ma commune" : "Set my commune"}</Link>
+              <Link href={viewer ? "/ma-commune" : "/inscription"} className="btn-soft btn-sm">{fr ? "Indiquer ma commune" : "Set my commune"}</Link>
               <Link href="/decouvertes" className="btn-ghost btn-sm">{fr ? "Découvrir les communes" : "Discover the communes"}</Link>
             </>
           )}

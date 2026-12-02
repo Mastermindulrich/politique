@@ -2,6 +2,7 @@ import webpush from "web-push";
 import { createServiceClient } from "@/lib/supabase/server";
 import { messagePreview } from "@/lib/dm-media";
 import { apnsConfigured, fcmConfigured, NATIVE_PREFIX, sendNative } from "@/lib/native-push";
+import { DOC_LABEL, REPORT_STATUS, daysUntil, type DocType } from "@/lib/everyday";
 import { DEFAULT_PREFS, describe, hrefFor, type Lang, type NotifType } from "@/lib/notify";
 
 /**
@@ -37,7 +38,7 @@ export type PushPayload = {
 };
 export type CallInfo = { id: string; caller: string; video: boolean; first?: boolean; cancelOnly?: boolean };
 
-const URGENT: NotifType[] = ["message", "reply", "mention", "quote", "official_post", "interpellation_answer", "moderation", "verification"];
+const URGENT: NotifType[] = ["message", "reply", "mention", "quote", "official_post", "interpellation_answer", "moderation", "verification", "alert"];
 
 /** Sends every subscription of a user one payload. Removes subscriptions the push service says are gone. */
 async function sendTo(subs: Sub[], payload: PushPayload) {
@@ -105,6 +106,27 @@ export async function dispatchNotifications(ids: string[]) {
   const actors = Array.from(new Set(list.map((r) => r.actor_id).filter((x): x is string => Boolean(x))));
   const postIds = Array.from(new Set(list.map((r) => r.post_id).filter((x): x is string => Boolean(x))));
   const convIds = Array.from(new Set(list.filter((r) => r.type === "message" && r.ref_id).map((r) => r.ref_id as string)));
+  const refsOf = (t: NotifType) => Array.from(new Set(list.filter((r) => r.type === t && r.ref_id).map((r) => r.ref_id as string)));
+  const [alertIds, reminderIds, reportIds] = [refsOf("alert"), refsOf("reminder"), refsOf("report_update")];
+  const [alertRes, reminderRes, reportRes] = await Promise.all([
+    alertIds.length ? svc.from("commune_alerts").select("id, title").in("id", alertIds) : Promise.resolve({ data: [] }),
+    reminderIds.length ? svc.from("document_reminders").select("id, doc_type, label, expires_on").in("id", reminderIds) : Promise.resolve({ data: [] }),
+    reportIds.length ? svc.from("propositions").select("id, title, status, kind").in("id", reportIds) : Promise.resolve({ data: [] }),
+  ]);
+  const detail = new Map<string, (l: Lang) => string>();
+  for (const a of (alertRes.data ?? []) as { id: string; title: string }[]) detail.set(a.id, () => a.title);
+  for (const r of (reminderRes.data ?? []) as { id: string; doc_type: DocType; label: string | null; expires_on: string }[]) {
+    detail.set(r.id, (l) => {
+      const d = daysUntil(r.expires_on);
+      const doc = (DOC_LABEL[r.doc_type] ?? DOC_LABEL.autre)[l] + (r.label ? ` (${r.label})` : "");
+      if (d < 0) return l === "fr" ? `${doc} : expiré.` : `${doc}: expired.`;
+      if (d === 0) return l === "fr" ? `${doc} : expire aujourd'hui.` : `${doc}: expires today.`;
+      return l === "fr" ? `${doc} : expire dans ${d} jours.` : `${doc}: expires in ${d} days.`;
+    });
+  }
+  for (const p of (reportRes.data ?? []) as { id: string; title: string; status: keyof typeof REPORT_STATUS; kind: string }[]) {
+    detail.set(p.id, (l) => `${p.title} : ${(REPORT_STATUS[p.status] ?? REPORT_STATUS.nouvelle)[l]}`);
+  }
 
   const [subsRes, recipRes, actorRes, postRes, prefRes, msgRes, unreadRes] = await Promise.all([
     svc.from("push_subscriptions").select("id, user_id, endpoint, p256dh, auth").in("user_id", users),
@@ -139,6 +161,7 @@ export async function dispatchNotifications(ids: string[]) {
       messageText: msg ? messagePreview(msg.text, msg.media, lang.get(r.user_id) ?? "fr") || null : null,
       lang: lang.get(r.user_id) ?? "fr",
       previews: previews.get(r.user_id) ?? DEFAULT_PREFS.previews,
+      detail: r.ref_id ? detail.get(r.ref_id)?.(lang.get(r.user_id) ?? "fr") ?? null : null,
     });
     const res = await sendTo(mine, {
       title,

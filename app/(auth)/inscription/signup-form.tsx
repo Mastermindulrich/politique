@@ -11,6 +11,8 @@ import { slugify } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
 import type { AccountType } from "@/lib/types";
 import { CodeStep } from "../code-step";
+import { ContactField } from "../contact-field";
+import { normalizePhone } from "@/lib/phone";
 import { Spinner } from "@/app/components/ui/spinner";
 
 const TYPES: AccountType[] = ["citoyen", "elu", "institution", "media"];
@@ -19,7 +21,7 @@ const TYPE_LABELS: Record<"fr" | "en", Record<AccountType, string>> = {
   en: { citoyen: "Citizen", elu: "Elected official", institution: "Institution", media: "Media" },
 };
 
-export function SignupForm({ lang }: { lang: "fr" | "en" }) {
+export function SignupForm({ lang, phoneEnabled = false }: { lang: "fr" | "en"; phoneEnabled?: boolean }) {
   const t = dict(lang);
   const router = useRouter();
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -28,6 +30,8 @@ export function SignupForm({ lang }: { lang: "fr" | "en" }) {
   const [handleTouched, setHandleTouched] = useState(false);
   const [handleFree, setHandleFree] = useState<boolean | null>(null);
   const [email, setEmail] = useState("");
+  const [contactMode, setContactMode] = useState<"email" | "phone">("email");
+  const phone = contactMode === "phone" ? normalizePhone(email) : null;
   const [type, setType] = useState<AccountType>("citoyen");
   const [place, setPlace] = useState<VotingPlace>(emptyVotingPlace);
   const [error, setError] = useState<string | null>(null);
@@ -54,7 +58,8 @@ export function SignupForm({ lang }: { lang: "fr" | "en" }) {
   const handleValid = /^[a-z0-9_]{3,20}$/.test(handle);
 
   const form = () => ({
-    email: email.trim(),
+    email: contactMode === "email" ? email.trim() : undefined,
+    phone: phone ?? undefined,
     display_name: displayName.trim(),
     handle,
     lang,
@@ -129,10 +134,8 @@ export function SignupForm({ lang }: { lang: "fr" | "en" }) {
             {handleValid && handleFree === false && <span role="alert" className="mt-1 block text-[13px] font-medium text-orange">{t.auth.handleTaken}</span>}
             {handleValid && handleFree === true && <span className="mt-1 block text-[13px] font-medium text-green-deep">{lang === "fr" ? "Disponible" : "Available"}</span>}
           </label>
-          <label>
-            <span className="label">{t.auth.email}</span>
-            <input className="input" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-          </label>
+          <ContactField lang={lang} phoneEnabled={phoneEnabled} mode={contactMode} setMode={setContactMode} value={email} setValue={setEmail} />
+          {contactMode === "phone" && email.trim().length >= 8 && !phone && <span role="alert" className="-mt-3 block text-[13px] font-medium text-orange">{lang === "fr" ? "Numéro non valide. Exemple : 07 01 02 03 04." : "Invalid number. Example: 07 01 02 03 04."}</span>}
           <fieldset>
             <legend className="label">{t.auth.accountType}</legend>
             <div className="grid grid-cols-2 gap-2">
@@ -152,7 +155,7 @@ export function SignupForm({ lang }: { lang: "fr" | "en" }) {
             )}
           </fieldset>
           {error && <p role="alert" className="text-[14px] font-medium text-orange">{error}</p>}
-          <button type="submit" className="btn-primary" disabled={!handleValid || handleFree === false}>{t.auth.next}</button>
+          <button type="submit" className="btn-primary" disabled={!handleValid || handleFree === false || (contactMode === "phone" && !phone)}>{t.auth.next}</button>
         </form>
       )}
 
@@ -185,14 +188,14 @@ export function SignupForm({ lang }: { lang: "fr" | "en" }) {
 
       {step === 3 && (
         <CodeStep
-          email={email.trim()}
+          email={phone ?? email.trim()}
           lang={lang}
           onBack={() => setStep(2)}
           onResend={send}
           signup={form()}
           onDone={() => {
             // Officials, institutions and media go straight to the badge request.
-            router.replace(type === "citoyen" ? "/mes-elus" : `/parametres?badge=${type}#verification`);
+            router.replace(type === "citoyen" ? "/ma-commune" : `/parametres?badge=${type}#verification`);
             router.refresh();
           }}
         />

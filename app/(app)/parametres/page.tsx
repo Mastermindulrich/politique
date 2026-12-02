@@ -9,6 +9,8 @@ import type { AccountType, Official, VerificationRequest } from "@/lib/types";
 import { LangSwitch } from "@/app/components/lang-switch";
 import { DEFAULT_PREFS, type Prefs } from "@/lib/notify";
 import { NotificationSettings } from "./notification-settings";
+import { PhoneLink } from "./phone-link";
+import { phoneLoginEnabled } from "@/lib/sms";
 import { AccountSection, PeopleList, PrefsForm, ProfileForm, VerificationForm, VoteForm } from "./settings-forms";
 
 export const metadata: Metadata = { title: "Paramètres", robots: { index: false } };
@@ -97,6 +99,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         </Section>
       )}
       <Section id="compte" title={t.settings.security}>
+        {phoneLoginEnabled() && <div className="mb-5 border-b border-line pb-5"><PhoneLink lang={lang} current={userRes.data.user?.phone || null} /></div>}
         <AccountSection lang={lang} email={userRes.data.user?.email ?? ""} handle={viewer.handle} canDelete={Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY)} />
       </Section>
     </>

@@ -8,9 +8,9 @@ import { I } from "@/app/components/ui/icons";
 import { moderate, startConversation, toggleBlock, toggleMute } from "@/lib/actions";
 import { t as dict } from "@/lib/i18n";
 
-type Props = { userId: string; lang: "fr" | "en"; signedIn: boolean; following: boolean; blocked: boolean; muted: boolean; isModerator: boolean; suspended: boolean };
+type Props = { userId: string; lang: "fr" | "en"; signedIn: boolean; following: boolean; blocked: boolean; muted: boolean; isModerator: boolean; suspended: boolean; blockedMe?: boolean };
 
-export function ProfileActions({ userId, lang, signedIn, following, blocked: b0, muted: m0, isModerator, suspended }: Props) {
+export function ProfileActions({ userId, lang, signedIn, following, blocked: b0, muted: m0, isModerator, suspended, blockedMe = false }: Props) {
   const t = dict(lang);
   const router = useRouter();
   const [menu, setMenu] = useState(false);
@@ -64,7 +64,7 @@ export function ProfileActions({ userId, lang, signedIn, following, blocked: b0,
           )}
         </div>
       )}
-      {signedIn && !blocked && (
+      {signedIn && !blocked && !blockedMe && (
         <button
           type="button"
           aria-label={t.profile.message}
@@ -81,8 +81,8 @@ export function ProfileActions({ userId, lang, signedIn, following, blocked: b0,
         </button>
       )}
       {blocked ? (
-        <span className="chip bg-orange-soft text-orange">{t.profile.block}</span>
-      ) : (
+        <span className="chip bg-orange-soft text-orange">{lang === "fr" ? "Bloqué" : "Blocked"}</span>
+      ) : blockedMe ? null : (
         <FollowButton userId={userId} initial={following} lang={lang} signedIn={signedIn} />
       )}
       {report && <ReportDialog profileId={userId} t={t} onClose={() => setReport(false)} />}
