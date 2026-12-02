@@ -2187,5 +2187,373 @@
     "u": "https://fr.wikipedia.org/wiki/Eliane_Ekra"
    }
   ]
+ },
+ {
+  "id": 101,
+  "story": [
+   "Katiola, Katiokaha en tagwana, réunit deux peuples : les Tagbana, cultivateurs du groupe sénoufo, et les Mangoro, du groupe mandingue, potiers et chasseurs. Les quartiers en « -kaha » sont des villages tagbana ; Mangôrôsso est le village mangoro.",
+   "Les catholiques y ont ouvert une mission en 1909 et bâti la cathédrale Sainte-Jeanne-d'Arc avec l'aide des écoliers de la mission. Département depuis 1969 et chef-lieu du Hambol, Katiola est desservie par le chemin de fer et un aérodrome."
+  ],
+  "facts": [
+   {
+    "l": "Nom tagwana",
+    "v": "Katiokaha"
+   },
+   {
+    "l": "Chef-lieu de région",
+    "v": "Hambol"
+   },
+   {
+    "l": "Mission catholique",
+    "v": "Depuis 1909"
+   },
+   {
+    "l": "Pluviométrie",
+    "v": "1 100 à 1 200 mm par an"
+   }
+  ],
+  "assets": [
+   "La poterie mangoro et son école réputée.",
+   "La cathédrale Sainte-Jeanne-d'Arc, l'une des plus belles du pays.",
+   "Une gare et un aérodrome.",
+   "Deux hôpitaux généraux et sept centres de santé urbains.",
+   "L'anacarde, l'igname et le coton."
+  ],
+  "highlights": [
+   {
+    "k": "artisanat",
+    "t": "Les étapes de la poterie",
+    "d": "Conception, lissage et cuisson : un savoir-faire transmis jusque dans les écoles.",
+    "photo": "L'étape de la cuisson.jpg"
+   }
+  ],
+  "photos": [
+   {
+    "f": "L'étape de la cuisson.jpg",
+    "c": "Les étapes de la poterie"
+   },
+   {
+    "f": "MosqueeKatiola2.jpg",
+    "c": "La mosquée de Katiola"
+   }
+  ],
+  "people": [
+   {
+    "n": "Seydou Diarra",
+    "d": "Premier ministre de 2000 et de 2003 à 2005 (1933-2020).",
+    "u": "https://fr.wikipedia.org/wiki/Seydou_Diarra"
+   },
+   {
+    "n": "Thomas d'Aquin Ouattara",
+    "d": "Premier général de l'armée ivoirienne."
+   },
+   {
+    "n": "Gaston Ouassénan Koné",
+    "d": "Militaire, écrivain et homme politique, né en 1939.",
+    "u": "https://fr.wikipedia.org/wiki/Gaston_Ouass%C3%A9nan_Kon%C3%A9"
+   },
+   {
+    "n": "Camara Nangala",
+    "d": "Écrivain, né en 1955.",
+    "u": "https://fr.wikipedia.org/wiki/Camara_Nangala"
+   },
+   {
+    "n": "David Thio",
+    "d": "Boxeur, né en 1966.",
+    "u": "https://fr.wikipedia.org/wiki/David_Thio"
+   }
+  ]
+ },
+ {
+  "id": 102,
+  "story": [
+   "Dabakala est une ville du pays djimini, où vivent aussi de nombreux Malinké. Binger y passa le 26 janvier 1889. Au temps de l'empire de Samory, la ville fut un grand centre de forge : 300 à 400 forgerons y fabriquaient des copies de fusils européens.",
+   "Elle a accueilli l'une des 18 écoles de village créées en 1903. Département depuis 1975, Dabakala compte neuf sous-préfectures. L'industriel Pierre Billon, fondateur de la SIFCA, en était originaire, et son fils Jean-Louis Billon en a été maire."
+  ],
+  "facts": [
+   {
+    "l": "Peuples",
+    "v": "Djimini, Malinké"
+   },
+   {
+    "l": "Première école",
+    "v": "1903"
+   },
+   {
+    "l": "Département",
+    "v": "Depuis 1975, environ 150 000 habitants"
+   }
+  ],
+  "assets": [
+   "Une longue tradition de forgerons.",
+   "L'une des plus anciennes écoles du pays.",
+   "Une vie sportive riche : football, handball, volley-ball.",
+   "L'anacarde, l'igname et le coton.",
+   "Les papillons de la savane du Nord-Est."
+  ],
+  "people": [
+   {
+    "n": "Jean-Louis Billon",
+    "d": "Homme d'affaires et homme politique, ancien ministre du Commerce."
+   },
+   {
+    "n": "Fodé Bangaly Diakité",
+    "d": "Footballeur, né en 1985.",
+    "u": "https://en.wikipedia.org/wiki/Fod%C3%A9_Bangaly_Diakit%C3%A9"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 103,
+  "story": [
+   "Niakaramadougou est une ville tagbana du Hambol, longtemps rattachée au département de Katiola avant de devenir chef-lieu de département.",
+   "Elle se trouve sur la grande route Bouaké-Korhogo. Le complexe sucrier Ferké 2, du groupe SUCAF, est implanté dans le département."
+  ],
+  "facts": [
+   {
+    "l": "Peuple",
+    "v": "Tagbana"
+   },
+   {
+    "l": "Sucrerie",
+    "v": "Ferké 2 (SUCAF)"
+   }
+  ],
+  "assets": [
+   "Une étape sur l'axe Bouaké-Korhogo.",
+   "Le complexe sucrier Ferké 2.",
+   "L'anacarde, le coton et l'igname."
+  ],
+  "photos": []
+ },
+ {
+  "id": 104,
+  "story": [
+   "Touba est la capitale du Bafing et du peuple mahou, un peuple malinké de l'Ouest, entre Odienné, Séguéla et Man, près de la Guinée. Elle a accueilli en 1903 l'une des 18 premières écoles de village du pays.",
+   "Ville de marché, Touba est connue pour ses danses d'échassiers dans les villages voisins. En 1984, elle a été ville-étape du rallye Paris-Dakar, lors de son unique passage en Côte d'Ivoire. Elle est jumelée avec Lons-le-Saunier."
+  ],
+  "facts": [
+   {
+    "l": "Chef-lieu de région",
+    "v": "Bafing"
+   },
+   {
+    "l": "Villages",
+    "v": "313 dans le département"
+   },
+   {
+    "l": "Paris-Dakar",
+    "v": "Ville-étape en 1984"
+   },
+   {
+    "l": "Aéroport",
+    "v": "Mahana"
+   }
+  ],
+  "assets": [
+   "Les danses d'échassiers des villages mahou.",
+   "Un grand marché agricole et d'élevage.",
+   "Un aéroport, à Mahana.",
+   "Une terre d'artistes, comme la chorégraphe Béatrice Kombé."
+  ],
+  "photos": [
+   {
+    "f": "Sokorodougou.jpg",
+    "c": "Sokorodougou, sur la route de Touba à Odienné"
+   }
+  ],
+  "people": [
+   {
+    "n": "Béatrice Kombé Gnapa",
+    "d": "Chorégraphe, fondatrice de la compagnie Tché Tché (1972-2007).",
+    "u": "https://fr.wikipedia.org/wiki/B%C3%A9atrice_Kombe_Gnapa"
+   },
+   {
+    "n": "Lamine Fadiga",
+    "d": "Homme politique et diplomate, né en 1918.",
+    "u": "https://fr.wikipedia.org/wiki/Lamine_Fadiga"
+   },
+   {
+    "n": "Nady Bamba",
+    "d": "Journaliste, née en 1974.",
+    "u": "https://fr.wikipedia.org/wiki/Nady_Bamba"
+   },
+   {
+    "n": "Fadika Sarra",
+    "d": "Femme politique, née en 1946.",
+    "u": "https://fr.wikipedia.org/wiki/Fadika_Sarra"
+   }
+  ]
+ },
+ {
+  "id": 105,
+  "story": [
+   "Koro a été fondée entre le XIVe et le XVIe siècle par El-Hadji Moussa Bakayoko, le Mèman, l'Ancêtre, qui fit sept fois le pèlerinage à La Mecque à une époque où l'on voyageait à pied et à dos de chameau. Le nom vient du korokoro-soun, l'arbre près duquel il fonda le village ; selon la tradition, une source jaillit après ses prières près d'une termitière.",
+   "On y parle le koroka, l'un des huit dialectes du mahouka. La chefferie revient aux Bakayoko, descendants du fondateur. Outre le Lomba (Maouloud), deux grandes fêtes rassemblent chaque année villageois et diaspora : l'accueil des pèlerins de retour de La Mecque et le sacrifice annuel en l'honneur des ancêtres."
+  ],
+  "facts": [
+   {
+    "l": "Fondation",
+    "v": "Entre le XIVe et le XVIe siècle"
+   },
+   {
+    "l": "Dialecte",
+    "v": "Koroka (mahouka)"
+   },
+   {
+    "l": "Origine du nom",
+    "v": "L'arbre korokoro-soun"
+   },
+   {
+    "l": "Distance de Touba",
+    "v": "40 km, sur l'axe bitumé Man-Odienné"
+   }
+  ],
+  "assets": [
+   "Un haut lieu spirituel du pays mahou.",
+   "Trois grandes fêtes annuelles qui réunissent la diaspora.",
+   "Le complexe sucrier de Borotou-Koro.",
+   "Un carrefour sur la route bitumée Man-Odienné.",
+   "Un centre culturel et une mosquée construits par la communauté."
+  ],
+  "highlights": [
+   {
+    "k": "fete",
+    "t": "L'accueil des pèlerins",
+    "d": "Chaque année, les pèlerins de retour de La Mecque, vêtus de blanc, bénissent la communauté."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 106,
+  "story": [
+   "Vers 1550, les Diomandé, apparentés aux Camara de l'empire du Mali, franchissent le Férédougouba, fondent Missadougou puis Sianon et prennent possession du Bafing. D'autres familles malinké les rejoignent au fil des siècles : Bamba, Koné, Fadika, Touré, Bakayoko, Sanogo, Diabaté.",
+   "Département depuis le 14 juin 2009, Ouaninou compte six sous-préfectures et 103 villages, pour 65 981 habitants en 2021, dont 60 % de jeunes. Mahou et Dan y vivent sur les derniers contreforts de la dorsale guinéenne, entre le Férédougouba et le Yah, qui marquent la frontière avec la Guinée."
+  ],
+  "facts": [
+   {
+    "l": "Département",
+    "v": "Depuis 2009, 65 981 habitants (2021)"
+   },
+   {
+    "l": "Sous-préfectures",
+    "v": "Ouaninou, Koonan, Santa, Saboudougou, Gbélo, Gouékan"
+   },
+   {
+    "l": "Rivières",
+    "v": "Férédougouba, Yah, Bên"
+   },
+   {
+    "l": "Population jeune",
+    "v": "60 %"
+   }
+  ],
+  "assets": [
+   "Un relief de hauts plateaux et de vallées au panorama spectaculaire.",
+   "Les masques échassiers de Binvè.",
+   "La mosquée historique de Ganhoué.",
+   "Le riz pluvial et irrigué, l'élevage et le commerce.",
+   "Un sous-sol riche en minerais."
+  ],
+  "highlights": [
+   {
+    "k": "culture",
+    "t": "Les échassiers de Binvè",
+    "d": "Des masques de réjouissance du pays mahou.",
+    "photo": "Les masques échassiers de Binver de Ouaninou.jpg"
+   },
+   {
+    "k": "site",
+    "t": "La mosquée de Ganhoué",
+    "d": "Une mosquée historique du département.",
+    "photo": "La mosquée de Ganhoué.jpg"
+   }
+  ],
+  "photos": [
+   {
+    "f": "La mosquée de Ganhoué.jpg",
+    "c": "La mosquée de Ganhoué"
+   },
+   {
+    "f": "Les masques échassiers de Binver de Ouaninou.jpg",
+    "c": "Les échassiers de Binvè"
+   },
+   {
+    "f": "Un échassier de Binvè, village de Ouaninou dans la région du Bafing.jpg",
+    "c": "Un échassier à Binvè"
+   }
+  ]
+ },
+ {
+  "id": 107,
+  "story": [
+   "Poste administratif dès 1898, subdivision en 1902, Mankono est devenue chef-lieu de département en 1979 et capitale de la région du Béré en 2012. Avec 10 660 km², son département est l'un des plus étendus du pays.",
+   "La ville, peuplée surtout de Mandé musulmans, commerçants, guérisseurs ou cultivateurs, a accueilli en 1903 l'une des 18 premières écoles de village. La nuit et le lendemain de la Tabaski, les hommes célèbrent le « Doh », une fête coutumière."
+  ],
+  "facts": [
+   {
+    "l": "Chef-lieu de région",
+    "v": "Béré"
+   },
+   {
+    "l": "Département",
+    "v": "10 660 km², environ 210 000 habitants"
+   },
+   {
+    "l": "Poste administratif",
+    "v": "Depuis 1898"
+   },
+   {
+    "l": "Route bitumée",
+    "v": "Vers Bouaké, depuis 2019"
+   }
+  ],
+  "assets": [
+   "La capitale du Béré, l'un des plus vastes départements du pays.",
+   "Le Doh, fête coutumière après la Tabaski.",
+   "Une route bitumée vers Bouaké.",
+   "L'anacarde, le coton, l'igname et le riz.",
+   "Un hôpital général."
+  ],
+  "highlights": [
+   {
+    "k": "fete",
+    "t": "Le Doh",
+    "d": "Une fête coutumière célébrée par les hommes la nuit et le lendemain de la Tabaski."
+   }
+  ],
+  "people": [
+   {
+    "n": "Marie-Élise Gbèdo",
+    "d": "Avocate et femme politique béninoise, née à Mankono en 1954."
+   },
+   {
+    "n": "Adama Fofana",
+    "d": "Footballeur, né en 1999.",
+    "u": "https://fr.wikipedia.org/wiki/Adama_Fofana"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 108,
+  "story": [
+   "Dianra est une localité du nord du Béré, longtemps rattachée au département de Mankono, aujourd'hui chef-lieu de son propre département.",
+   "Sa sous-préfecture compte 24 villages et 61 527 habitants au recensement de 2021. Selon la tradition de Séguélon, le bouvier fondateur de cette ville voisine venait de Yérétchélé, dans la sous-préfecture de Dianra."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "24 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Une terre de coton et d'anacarde.",
+   "Une population jeune et active.",
+   "Les traditions de la savane du Nord."
+  ],
+  "photos": []
  }
 ]
