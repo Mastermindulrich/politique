@@ -213,6 +213,10 @@ function apnsRequest(host: string, token: string, headers: Record<string, string
 
 const bundleId = () => process.env.APNS_BUNDLE_ID || "com.politiqueci.app";
 
+// These get through Focus modes on iPhone (the app has the Time Sensitive Notifications
+// entitlement). Kept short on purpose: people turn the permission off when it is overused.
+const TIME_SENSITIVE = new Set(["call", "message", "alert"]);
+
 export async function sendApns(token: string, m: NativeMessage): Promise<NativeResult> {
   return apnsSend(
     token,
@@ -224,7 +228,13 @@ export async function sendApns(token: string, m: NativeMessage): Promise<NativeR
       "apns-collapse-id": m.tag.slice(0, 64),
     },
     {
-      aps: { alert: { title: m.title, body: m.body }, sound: "default", "thread-id": m.tag, ...(typeof m.badge === "number" ? { badge: m.badge } : {}) },
+      aps: {
+        alert: { title: m.title, body: m.body },
+        sound: "default",
+        "thread-id": m.tag,
+        "interruption-level": TIME_SENSITIVE.has(m.type) ? "time-sensitive" : "active",
+        ...(typeof m.badge === "number" ? { badge: m.badge } : {}),
+      },
       url: m.url,
       type: m.type,
     },
