@@ -43,7 +43,7 @@ export default async function BarometerPage() {
   if (!b) {
     return (
       <>
-        <PageHeader title={t.barometer.title} back="/mes-elus" />
+        <PageHeader title={t.barometer.title} back="/ma-commune" />
         <p className="border-b border-line px-4 py-3.5 text-[14px] leading-relaxed text-muted">{t.barometer.intro}</p>
         <Empty>{t.barometer.none}</Empty>
       </>
@@ -64,7 +64,7 @@ export default async function BarometerPage() {
 
   return (
     <>
-      <PageHeader title={t.barometer.title} subtitle={month} back="/mes-elus" />
+      <PageHeader title={t.barometer.title} subtitle={month} back="/ma-commune" />
       <p className="border-b border-line px-4 py-3.5 text-[14px] leading-relaxed text-muted">{t.barometer.intro}</p>
       <section className="border-b border-line px-4 py-5">
         <h2 className="font-display text-[22px] font-bold leading-tight">{b.question}</h2>

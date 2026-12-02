@@ -34,7 +34,7 @@ export function WelcomeForm({ lang, askName = false, askPlace = true }: { lang: 
             if (!r.ok) return setError(t.auth.error);
           }
           await completeOnboarding();
-          router.replace("/mes-elus");
+          router.replace("/ma-commune");
           router.refresh();
         });
       }}

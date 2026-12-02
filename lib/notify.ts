@@ -7,7 +7,7 @@ import type { Notification } from "@/lib/types";
 export type NotifType = Notification["type"];
 export type Lang = "fr" | "en";
 
-export const CATEGORIES = ["messages", "replies", "mentions", "follows", "following_posts", "official_posts", "civic", "likes", "reposts"] as const;
+export const CATEGORIES = ["messages", "replies", "mentions", "follows", "following_posts", "official_posts", "alerts", "reminders", "civic", "likes", "reposts"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 export function categoryOf(t: NotifType): Category | "account" {
@@ -22,7 +22,10 @@ export function categoryOf(t: NotifType): Category | "account" {
     case "official_post": return "official_posts";
     case "message": return "messages";
     case "interpellation_answer":
+    case "report_update":
     case "poll_end": return "civic";
+    case "alert": return "alerts";
+    case "reminder": return "reminders";
     default: return "account";
   }
 }
@@ -61,6 +64,9 @@ const COPY = {
     moderation: "Vous avez un avis de la modération",
     message: "vous a écrit",
     poll_end: "Un sondage est terminé",
+    alert: "Alerte dans votre commune",
+    reminder: "Un de vos papiers arrive à expiration",
+    report_update: "Votre signalement a changé de statut",
     newMessage: "Nouveau message",
     someone: "Quelqu'un",
   },
@@ -78,6 +84,9 @@ const COPY = {
     moderation: "A moderation notice concerns you",
     message: "sent you a message",
     poll_end: "A poll has ended",
+    alert: "Alert in your commune",
+    reminder: "One of your documents is about to expire",
+    report_update: "Your report's status changed",
     newMessage: "New message",
     someone: "Someone",
   },
@@ -91,7 +100,9 @@ export const CATEGORY_LABELS: Record<Lang, Record<Category, { label: string; hel
     follows: { label: "Nouveaux abonnés", help: "Quand quelqu'un s'abonne à vous." },
     following_posts: { label: "Publications de vos abonnements", help: "Quand un compte que vous suivez publie." },
     official_posts: { label: "Publications de vos élus", help: "Quand un élu de votre circonscription publie." },
-    civic: { label: "Interpellations et sondages", help: "Réponses aux interpellations que vous soutenez, fin des sondages." },
+    alerts: { label: "Alertes de ma commune", help: "Coupures, inondations, routes fermées là où vous votez." },
+    reminders: { label: "Rappels de mes papiers", help: "Avant l'expiration de vos documents." },
+    civic: { label: "Interpellations, signalements et sondages", help: "Réponses aux interpellations que vous soutenez, suivi de vos signalements, fin des sondages." },
     likes: { label: "J'aime", help: "Quand on aime vos publications." },
     reposts: { label: "Republications", help: "Quand on republie vos publications." },
   },
@@ -102,7 +113,9 @@ export const CATEGORY_LABELS: Record<Lang, Record<Category, { label: string; hel
     follows: { label: "New followers", help: "When someone follows you." },
     following_posts: { label: "Posts from accounts you follow", help: "When an account you follow posts." },
     official_posts: { label: "Posts from your officials", help: "When an official for where you vote posts." },
-    civic: { label: "Public questions and polls", help: "Answers to questions you back, polls that end." },
+    alerts: { label: "Alerts in my commune", help: "Cuts, floods, closed roads where you vote." },
+    reminders: { label: "Document reminders", help: "Before your documents expire." },
+    civic: { label: "Public questions, reports and polls", help: "Answers to questions you back, updates on your reports, polls that end." },
     likes: { label: "Likes", help: "When someone likes your posts." },
     reposts: { label: "Reposts", help: "When someone reposts your posts." },
   },
@@ -115,6 +128,8 @@ export type NotifContext = {
   actorName: string | null;
   postText?: string | null;
   messageText?: string | null;
+  /** Alerts, reminders and report updates: the alert title, the document, the report. */
+  detail?: string | null;
   lang: Lang;
   previews?: boolean;
 };
@@ -135,6 +150,10 @@ export function describe(n: NotifContext): { title: string; body: string } {
     case "moderation":
     case "poll_end":
       return { title: "POLITIQUE", body: c[n.type] };
+    case "alert":
+    case "reminder":
+    case "report_update":
+      return { title: c[n.type], body: n.detail ? clip(n.detail, 180) : "" };
     default:
       if (!quote) return { title: who, body: c[n.type] };
       return { title: who, body: n.lang === "fr" ? `${c[n.type]} : « ${quote} »` : `${c[n.type]}: “${quote}”` };
@@ -147,6 +166,9 @@ export function hrefFor(n: { type: NotifType; post_id: string | null; ref_id: st
   if (n.type === "follow" && n.actorHandle) return `/u/${n.actorHandle}`;
   if (n.type === "interpellation_answer" && n.ref_id) return `/interpellations/${n.ref_id}`;
   if (n.type === "verification") return "/parametres#verification";
+  if (n.type === "alert") return "/ma-commune/alertes";
+  if (n.type === "reminder") return "/demarches/rappels";
+  if (n.type === "report_update") return "/idees?type=signalement";
   if (n.post_id) return `/p/${n.post_id}`;
   return "/notifications";
 }

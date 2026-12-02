@@ -192,7 +192,7 @@ export function SignupForm({ lang }: { lang: "fr" | "en" }) {
           signup={form()}
           onDone={() => {
             // Officials, institutions and media go straight to the badge request.
-            router.replace(type === "citoyen" ? "/mes-elus" : `/parametres?badge=${type}#verification`);
+            router.replace(type === "citoyen" ? "/ma-commune" : `/parametres?badge=${type}#verification`);
             router.refresh();
           }}
         />

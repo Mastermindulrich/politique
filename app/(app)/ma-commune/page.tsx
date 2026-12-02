@@ -1,0 +1,224 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { AlertCard, Tile, fcfa } from "@/app/components/everyday";
+import { OfficialCard, StatusChip } from "@/app/components/official-card";
+import { PageHeader } from "@/app/components/shell/shell";
+import { I } from "@/app/components/ui/icons";
+import { communeLabel, departmentById, regionById } from "@/lib/ci-geo";
+import { communeSlug } from "@/lib/communes";
+import { activeAlerts, currentPrices, openOpportunities, pharmaciesNow } from "@/lib/data/everyday";
+import { attachProfiles, getMyPrivate } from "@/lib/data/people";
+import { REPORT_LABEL, REPORT_STATUS, USEFUL_NUMBERS, telHref, type ReportCategory } from "@/lib/everyday";
+import { t as dict, formatDate } from "@/lib/i18n";
+import { createClient, getViewer } from "@/lib/supabase/server";
+import type { Barometer, Interpellation, Official, Permanence, Proposition } from "@/lib/types";
+
+export const metadata: Metadata = { title: "Ma commune" };
+
+/**
+ * "Ma commune": everything about where the member votes, in one place. Their elected
+ * officials (formerly "Mes élus"), what is happening today (alerts, on-duty pharmacies,
+ * prices), what neighbours report and propose, and the civic tools.
+ */
+export default async function MyCommunePage() {
+  const viewer = await getViewer();
+  if (!viewer) redirect("/connexion?next=/ma-commune");
+  const lang = viewer.lang;
+  const fr = lang === "fr";
+  const t = dict(lang);
+  const supabase = await createClient();
+  const priv = await getMyPrivate();
+  const cid = priv?.vote_commune_id ?? null;
+  const place = communeLabel(cid);
+  const placeText = place
+    ? `${place.commune} · ${place.region}`
+    : priv?.vote_department_id
+      ? departmentById.get(priv.vote_department_id)?.name
+      : priv?.vote_region_id
+        ? regionById.get(priv.vote_region_id)?.name
+        : null;
+
+  // The match happens inside the database function; nothing about the place leaves this request.
+  const { data: mine } = await supabase.rpc("my_officials");
+  const officials = await attachProfiles(supabase, (mine ?? []) as Official[]);
+  const ids = officials.map((o) => o.id);
+  const now = new Date().toISOString();
+
+  const [alerts, pharmacies, prices, jobs, interRes, permRes, baroRes, reportsRes] = await Promise.all([
+    activeAlerts(supabase, cid, 5),
+    cid ? pharmaciesNow(supabase, cid) : Promise.resolve([]),
+    currentPrices(supabase),
+    openOpportunities(supabase, { communeId: cid, limit: 40 }),
+    ids.length ? supabase.from("interpellations").select("*").in("official_id", ids).eq("status", "ouverte").order("upvotes_count", { ascending: false }).limit(4) : Promise.resolve({ data: [] }),
+    ids.length ? supabase.from("permanences").select("*").in("official_id", ids).in("status", ["planifiee", "en_cours"]).order("starts_at").limit(3) : Promise.resolve({ data: [] }),
+    supabase.from("barometers").select("*").lte("opens_at", now).gte("closes_at", now).order("month", { ascending: false }).limit(1).maybeSingle(),
+    cid ? supabase.from("propositions").select("*").eq("commune_id", cid).order("created_at", { ascending: false }).limit(4) : Promise.resolve({ data: [] }),
+  ]);
+  const interpellations = (interRes.data ?? []) as Interpellation[];
+  const permanences = (permRes.data ?? []) as Permanence[];
+  const barometer = baroRes.data as Barometer | null;
+  const reports = (reportsRes.data ?? []) as (Proposition & { kind?: string; category?: ReportCategory | null })[];
+  const byId = new Map(officials.map((o) => [o.id, o]));
+  const superPrice = prices.find((p) => p.product === "super");
+  const emergency = USEFUL_NUMBERS.filter((n) => n.group === "urgence").slice(0, 3);
+  const q = cid ? `?commune=${cid}` : "";
+
+  return (
+    <>
+      <PageHeader title={fr ? "Ma commune" : "My commune"} subtitle={place?.commune} />
+
+      <section className="border-b border-line px-4 py-4">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-orange">{formatDate(now, lang)}</p>
+        <h1 className="mt-1 font-display text-[26px] font-bold leading-tight">{place ? place.commune : fr ? "Votre commune" : "Your commune"}</h1>
+        {placeText ? (
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[14px] text-muted">
+            <I.pin className="h-4 w-4 text-green-deep" />
+            <span>{t.myOfficials.yourVotingPlace} <b className="text-ink">{placeText}</b></span>
+            <span className="chip bg-paper text-muted">{t.myOfficials.privateNote}</span>
+            <Link href="/parametres#vote" className="font-semibold text-green-deep hover:underline">{t.common.edit}</Link>
+          </p>
+        ) : (
+          <p className="mt-2 text-[14px] text-muted">
+            {t.myOfficials.setLocation} <Link href="/parametres#vote" className="font-semibold text-green-deep hover:underline">{t.common.edit}</Link>
+          </p>
+        )}
+      </section>
+
+      {/* Today: what is going on, then the shortcuts. */}
+      <section className="border-b border-line px-4 py-4">
+        <div className="flex items-baseline justify-between">
+          <h2 className="section-title">{fr ? "Aujourd'hui" : "Today"}</h2>
+          <Link href={`/ma-commune/alertes${q}`} className="text-[14px] font-semibold text-green-deep">{fr ? "Toutes les alertes" : "All alerts"}</Link>
+        </div>
+        {alerts.length > 0 ? (
+          <div className="mt-3 space-y-2">{alerts.slice(0, 3).map((a) => <AlertCard key={a.id} a={a} lang={lang} compact />)}</div>
+        ) : (
+          <p className="mt-2 text-[14px] text-muted">{fr ? "Aucune alerte en cours pour votre commune." : "No current alert for your commune."}</p>
+        )}
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <Tile href={`/ma-commune/pharmacies${q}`} icon="cross" title={fr ? "Pharmacies de garde" : "On-duty pharmacies"} value={cid ? String(pharmacies.length) : undefined} hint={cid ? (pharmacies.length ? (fr ? "cette semaine" : "this week") : fr ? "Liste de la semaine" : "This week's list") : fr ? "Par commune" : "By commune"} />
+          <Tile href="/ma-commune/prix" icon="fuel" title={fr ? "Prix du mois" : "Prices this month"} value={superPrice ? fcfa(superPrice.price_fcfa, lang) : undefined} hint={superPrice ? (fr ? "le litre de super" : "per litre of super") : undefined} tone="orange" />
+          <Tile href="/ma-commune/numeros" icon="phone" title={fr ? "Numéros utiles" : "Useful numbers"} value="185 · 180 · 170" hint={fr ? "SAMU, pompiers, police" : "Ambulance, fire, police"} tone="ink" />
+          <Tile href={`/idees${q}${q ? "&" : "?"}type=signalement`} icon="alert" title={fr ? "Signaler un problème" : "Report a problem"} hint={fr ? "Route, ordures, éclairage…" : "Road, rubbish, lights…"} tone="orange" />
+          <Tile href="/demarches/emplois" icon="briefcase" title={fr ? "Emplois et concours" : "Jobs and exams"} value={jobs.length ? String(jobs.length) : undefined} hint={fr ? "offres ouvertes" : "open offers"} />
+          <Tile href="/demarches/rappels" icon="clock" title={fr ? "Mes rappels" : "My reminders"} hint={fr ? "CNI, passeport, permis…" : "ID, passport, licence…"} tone="ink" />
+        </div>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {emergency.map((n) => (
+            <li key={n.id}>
+              <a href={telHref(n.numbers[0])} className="pill flex items-center gap-1.5"><I.phone className="h-3.5 w-3.5" />{n.name[lang]} <b className="tabular-nums">{n.numbers[0]}</b></a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* The elected officials for where the member votes. */}
+      <section className="border-b border-line">
+        <div className="flex items-baseline justify-between px-4 pt-4">
+          <h2 className="section-title">{t.myOfficials.title}</h2>
+          <Link href="/elus" className="text-[14px] font-semibold text-green-deep">{fr ? "Tous les élus" : "All officials"}</Link>
+        </div>
+        {officials.length === 0 ? (
+          <p className="px-4 py-4 text-[14px] text-muted">{placeText ? t.myOfficials.none : t.myOfficials.setLocation}</p>
+        ) : (
+          <ul>{officials.map((o) => <li key={o.id}><OfficialCard o={o} lang={lang} /></li>)}</ul>
+        )}
+      </section>
+
+      {permanences.length > 0 && (
+        <section className="border-b border-line">
+          <h2 className="px-4 pt-4 font-display text-[18px] font-bold">{t.permanence.upcoming}</h2>
+          <ul>
+            {permanences.map((p) => (
+              <li key={p.id}>
+                <Link href={p.post_id ? `/p/${p.post_id}` : `/elus/${p.official_id}`} className="flex items-start gap-3 px-4 py-3 hover:bg-paper/60">
+                  <I.calendar className="mt-0.5 h-5 w-5 flex-none text-green-deep" />
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-2 text-[15px] font-bold">{p.title} <StatusChip status={p.status} label={t.permanence.status[p.status]} /></span>
+                    <span className="block text-[13px] text-muted">{byId.get(p.official_id)?.full_name} · {formatDate(p.starts_at, lang, true)}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* What neighbours report and propose. */}
+      <section className="border-b border-line">
+        <div className="flex items-baseline justify-between px-4 pt-4">
+          <h2 className="section-title">{fr ? "Signalements et idées" : "Reports and ideas"}</h2>
+          <Link href={`/idees${q}`} className="text-[14px] font-semibold text-green-deep">{t.common.showMore}</Link>
+        </div>
+        {reports.length === 0 ? (
+          <p className="px-4 py-3 text-[14px] text-muted">{fr ? "Rien encore pour votre commune. Signalez un problème ou proposez une idée : le maire le voit." : "Nothing yet for your commune. Report a problem or propose an idea: the mayor sees it."}</p>
+        ) : (
+          <ul>
+            {reports.map((r) => {
+              const isReport = r.kind === "signalement";
+              const cat = r.category ? REPORT_LABEL[r.category] : null;
+              return (
+                <li key={r.id}>
+                  <Link href={`/idees${q}${q ? "&" : "?"}type=${isReport ? "signalement" : "idee"}#${r.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-paper/60">
+                    <span aria-hidden="true" className="flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-line text-[17px]">{isReport ? cat?.emoji ?? "📌" : "💡"}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[15px] font-semibold">{r.title}</span>
+                      <span className="block text-[13px] text-muted">{isReport ? REPORT_STATUS[r.status][lang] : t.ideas.status[r.status]} · {r.votes_count} {isReport ? (fr ? "confirmations" : "confirmations") : fr ? "soutiens" : "supporters"}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        <div className="flex gap-2 px-4 pb-4 pt-1">
+          <Link href={`/idees${q}${q ? "&" : "?"}type=signalement&nouveau=1`} className="btn-soft btn-sm"><I.alert className="h-4 w-4" />{fr ? "Signaler" : "Report"}</Link>
+          <Link href={`/idees${q}${q ? "&" : "?"}type=idee&nouveau=1`} className="btn-ghost btn-sm"><I.bulb className="h-4 w-4" />{fr ? "Proposer une idée" : "Propose an idea"}</Link>
+        </div>
+      </section>
+
+      {interpellations.length > 0 && (
+        <section className="border-b border-line">
+          <h2 className="px-4 pt-4 font-display text-[18px] font-bold">{t.myOfficials.interpellations}</h2>
+          <ul>
+            {interpellations.map((i) => (
+              <li key={i.id}>
+                <Link href={`/interpellations/${i.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-paper/60">
+                  <span className="flex h-11 w-11 flex-none flex-col items-center justify-center rounded-xl border border-line text-[13px] font-bold">{i.upvotes_count}</span>
+                  <span className="min-w-0">
+                    <span className="block text-[15px] font-semibold leading-snug">{i.title}</span>
+                    <span className="block truncate text-[13px] text-muted">→ {byId.get(i.official_id)?.full_name}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div className="grid gap-3 p-4 sm:grid-cols-2">
+        <Link href="/barometre" className="rounded-2xl border border-line p-4 hover:bg-paper/60">
+          <I.chart className="h-6 w-6 text-green-deep" />
+          <h2 className="mt-2 font-display text-[17px] font-bold">{t.myOfficials.barometer}</h2>
+          <p className="mt-1 text-[14px] text-muted">{barometer ? barometer.question : t.barometer.none}</p>
+        </Link>
+        <Link href="/demarches/elections" className="rounded-2xl border border-line p-4 hover:bg-paper/60">
+          <I.ballot className="h-6 w-6 text-green-deep" />
+          <h2 className="mt-2 font-display text-[17px] font-bold">{fr ? "Élections" : "Elections"}</h2>
+          <p className="mt-1 text-[14px] text-muted">{fr ? "Liste électorale, carte d'électeur, prochains scrutins et comment voter." : "Electoral roll, voter card, upcoming elections and how to vote."}</p>
+        </Link>
+        <Link href={cid ? `/decouvertes/${communeSlug(cid)}` : "/decouvertes"} className="rounded-2xl border border-line p-4 hover:bg-paper/60">
+          <I.pin className="h-6 w-6 text-orange" />
+          <h2 className="mt-2 font-display text-[17px] font-bold">{fr ? "Découvrir" : "Discover"} {place?.commune ?? ""}</h2>
+          <p className="mt-1 text-[14px] text-muted">{fr ? "Ce que votre commune a de spécial : sites, culture, saveurs et fêtes." : "What makes your commune special: sights, culture, flavours and festivals."}</p>
+        </Link>
+        <Link href="/demarches#commune" className="rounded-2xl border border-line p-4 hover:bg-paper/60">
+          <I.clipboard className="h-6 w-6 text-orange" />
+          <h2 className="mt-2 font-display text-[17px] font-bold">{fr ? "Démarches à la mairie" : "At the town hall"}</h2>
+          <p className="mt-1 text-[14px] text-muted">{fr ? "État civil, légalisation, certificat de résidence : où aller et quoi apporter." : "Civil status, certified copies, residence certificate: where to go and what to bring."}</p>
+        </Link>
+      </div>
+    </>
+  );
+}

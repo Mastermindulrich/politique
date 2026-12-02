@@ -232,7 +232,7 @@ export async function updatePrivateProfile(input: z.infer<typeof privateSchema>)
   const supabase = await createClient();
   const { error } = await supabase.from("private_profiles").upsert({ user_id: viewer.id, ...parsed.data });
   if (error) return { ok: false, error: error.message };
-  revalidatePath("/mes-elus");
+  revalidatePath("/ma-commune");
   revalidatePath("/parametres");
   return { ok: true };
 }

@@ -14,7 +14,7 @@ import { I } from "./ui/icons";
 type Lang = "fr" | "en";
 
 /** A button that reveals a form in place. Keeps the civic pages calm until someone wants to act. */
-function Reveal({ label, children, signedIn, icon }: { label: string; children: (close: () => void) => React.ReactNode; signedIn: boolean; icon?: React.ReactNode }) {
+export function Reveal({ label, children, signedIn, icon }: { label: string; children: (close: () => void) => React.ReactNode; signedIn: boolean; icon?: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
   if (!open) {
@@ -28,7 +28,7 @@ function Reveal({ label, children, signedIn, icon }: { label: string; children: 
   return <div className="sheet-up w-full rounded-2xl border border-line bg-card p-4 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.15)]">{children(() => setOpen(false))}</div>;
 }
 
-function useSubmit() {
+export function useSubmit() {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState(false);
@@ -43,7 +43,7 @@ function useSubmit() {
   return { pending, error, run };
 }
 
-function FormActions({ pending, error, submit, onCancel, lang }: { pending: boolean; error: boolean; submit: string; onCancel: () => void; lang: Lang }) {
+export function FormActions({ pending, error, submit, onCancel, lang }: { pending: boolean; error: boolean; submit: string; onCancel: () => void; lang: Lang }) {
   const t = dict(lang);
   return (
     <>

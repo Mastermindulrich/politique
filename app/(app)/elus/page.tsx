@@ -85,7 +85,7 @@ export default async function OfficialsPage({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <PageHeader title={t.officials.title} back={viewer ? "/mes-elus" : undefined} />
+      <PageHeader title={t.officials.title} back={viewer ? "/ma-commune" : undefined} />
       <div className="border-b border-line px-4 py-3">
         <p className="text-[14px] leading-relaxed text-muted">
           {fr
