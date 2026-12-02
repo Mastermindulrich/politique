@@ -721,5 +721,551 @@
    "L'élevage, l'anacarde et le coton."
   ],
   "photos": []
+ },
+ {
+  "id": 146,
+  "story": [
+   "Bodokro est un chef-lieu de commune du département de Béoumi, dans la région du Gbêkê, au centre du pays. La commune se trouve dans le pays baoulé, non loin du lac de Kossou.",
+   "Ses villages vivent de l'igname, de l'anacarde et du manioc. Les églises, comme celle de la CMA à Ahounzé, rythment la vie des villages."
+  ],
+  "facts": [
+   {
+    "l": "Département",
+    "v": "Béoumi"
+   },
+   {
+    "l": "Région",
+    "v": "Gbêkê"
+   }
+  ],
+  "assets": [
+   "La proximité du lac de Kossou.",
+   "Les traditions baoulé : pagnes, danses et fête de l'igname.",
+   "L'igname, l'anacarde et le manioc."
+  ],
+  "photos": []
+ },
+ {
+  "id": 147,
+  "story": [
+   "Brobo, aussi écrite Gorobo, est une commune du département de Bouaké, dans la région du Gbêkê. Sa sous-préfecture regroupe dix-neuf villages.",
+   "Aux portes de Bouaké, deuxième ville du pays, la commune nourrit les marchés de la ville avec ses ignames, son anacarde et ses légumes."
+  ],
+  "facts": [
+   {
+    "l": "Autre nom",
+    "v": "Gorobo"
+   },
+   {
+    "l": "Villages",
+    "v": "19 dans la sous-préfecture"
+   },
+   {
+    "l": "Département",
+    "v": "Bouaké"
+   }
+  ],
+  "assets": [
+   "La proximité du grand marché de Bouaké.",
+   "L'igname, l'anacarde et le maraîchage.",
+   "Les traditions baoulé du Gbêkê."
+  ],
+  "people": [
+   {
+    "n": "Louis Kouakou-Habonouan",
+    "d": "Homme politique, député de Brobo de 2011 à 2016.",
+    "u": "https://fr.wikipedia.org/wiki/Louis_Kouakou-Habonouan"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 148,
+  "story": [
+   "Djébonoua, aussi appelée Djébonouan ou N'Djébonoua, est une commune du département de Bouaké, à environ 15 km au sud de la ville, sur l'autoroute qui mène à Yamoussoukro.",
+   "Sa sous-préfecture compte quarante-sept villages. Le poste de péage de Djébonoua, sur l'axe Yamoussoukro-Bouaké, est un repère pour tous les voyageurs du Centre."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "47 dans la sous-préfecture"
+   },
+   {
+    "l": "Distance de Bouaké",
+    "v": "≈ 15 km"
+   },
+   {
+    "l": "Route",
+    "v": "Axe Yamoussoukro – Bouaké (péage)"
+   }
+  ],
+  "assets": [
+   "Une position stratégique sur l'axe Yamoussoukro-Bouaké.",
+   "Un débouché direct vers les marchés de Bouaké.",
+   "L'igname, l'anacarde et le manioc."
+  ],
+  "people": [
+   {
+    "n": "Adama Koné",
+    "d": "Footballeur ivoirien, né en 1987.",
+    "u": "https://en.wikipedia.org/wiki/Adama_Kon%C3%A9"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 149,
+  "story": [
+   "Le nom Diabo viendrait de « swi djaha », l'éléphant rouquin, et de « bo », la forêt : la forêt des éléphants rouquins, découverte par un chasseur selon la tradition orale. Fondée par Akpatou Koko et son cadet Akpatou Kouakou, avec les quartiers Aounianou, N'Denou et Tandokro, Diabo est devenue commune en 1985.",
+   "À 15 km de Bouaké par une route bitumée, la ville est habitée à 99 % par les Baoulé Gbloh, des tribus Bre et Mamela. Sa population est jeune (70 %). Son grand marché du vendredi accueille environ 680 personnes, et une gare routière de deux hectares relie la commune à la région."
+  ],
+  "facts": [
+   {
+    "l": "Commune depuis",
+    "v": "17 octobre 1985"
+   },
+   {
+    "l": "Villages",
+    "v": "27 dans la sous-préfecture"
+   },
+   {
+    "l": "Peuple",
+    "v": "Baoulé Gbloh (Bre, Mamela)"
+   },
+   {
+    "l": "Marché",
+    "v": "Le vendredi"
+   },
+   {
+    "l": "Distance de Bouaké",
+    "v": "15 km"
+   }
+  ],
+  "assets": [
+   "L'attiéké de Diabo, qui fait vivre plus de 90 % des foyers et emploie plus de 500 personnes.",
+   "Une jeunesse nombreuse et dynamique.",
+   "L'anacarde, culture principale de la région.",
+   "Une gare routière et un grand marché hebdomadaire."
+  ],
+  "highlights": [
+   {
+    "k": "economie",
+    "t": "Le marché du vendredi",
+    "d": "Environ 680 commerçants et acheteurs s'y retrouvent chaque semaine."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 150,
+  "story": [
+   "Diégonéfla a été créée en 1908 : quinze Gban venus de Tiegba, Bronda et Goueda s'y installèrent. Les villages voisins la jugeaient trop petite, d'où son nom gban, Guiézala, « ce village prendra des proportions plus grandes que les vôtres ». La prophétie s'est réalisée : la ville compte 75 167 habitants en 2024, au cœur de la boucle du cacao.",
+   "Traversée par un affluent de la Sangoué, la ville dispose d'un centre de santé urbain, d'une maternité et de plusieurs cliniques. Chaque fin d'année, elle célèbre le Festidiego, son festival culturel. Le monument du patriarche Kplé Kaouly, fondateur de la ville, se dresse à l'espace Kaouly."
+  ],
+  "facts": [
+   {
+    "l": "Fondation",
+    "v": "1908"
+   },
+   {
+    "l": "Population",
+    "v": "75 167 habitants (2024)"
+   },
+   {
+    "l": "Villages",
+    "v": "14 dans la sous-préfecture"
+   },
+   {
+    "l": "Langues",
+    "v": "Gban, français, dioula"
+   },
+   {
+    "l": "Festival",
+    "v": "Festidiego (fin d'année)"
+   }
+  ],
+  "assets": [
+   "Une ville en forte croissance au cœur de la boucle du cacao.",
+   "Le Festidiego, fête culturelle de fin d'année.",
+   "Des services de santé : CSU, maternité, cliniques, pharmacies.",
+   "Le manioc, le cacao, le riz, le café et la banane plantain."
+  ],
+  "highlights": [
+   {
+    "k": "site",
+    "t": "Le monument Kplé Kaouly",
+    "d": "Il honore le patriarche fondateur, à l'espace Kaouly du quartier Gban 1."
+   },
+   {
+    "k": "fete",
+    "t": "Le Festidiego",
+    "d": "Le festival culturel de fin d'année de la ville."
+   }
+  ],
+  "people": [
+   {
+    "n": "Josée Nahi",
+    "d": "Footballeuse internationale ivoirienne, née en 1989.",
+    "u": "https://fr.wikipedia.org/wiki/Jos%C3%A9e_Nahi"
+   },
+   {
+    "n": "Jean Thierry Lazare",
+    "d": "Footballeur international ivoirien, né en 1998.",
+    "u": "https://fr.wikipedia.org/wiki/Jean_Thierry_Lazare"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 151,
+  "story": [
+   "Guibéroua tire son nom de « Guibéhi-youa », les enfants de Guibéhi. Sous-préfecture depuis 1961 et commune depuis 1985, elle se trouve sur l'axe Gagnoa-Issia, à 27 km de Gagnoa et 311 km d'Abidjan, sur une vaste pénéplaine de bas-fonds et de petites collines.",
+   "Ville de l'aire culturelle bété, elle accueille toutes les communautés du pays et de la CEDEAO. Elle dispose d'un hôpital créé en 1989, d'une maternité, du lycée municipal et de collèges, dont le collège Grebalo qui transporte gratuitement les élèves des villages voisins."
+  ],
+  "facts": [
+   {
+    "l": "Sous-préfecture depuis",
+    "v": "1961"
+   },
+   {
+    "l": "Commune depuis",
+    "v": "1985"
+   },
+   {
+    "l": "Altitude",
+    "v": "230 m"
+   },
+   {
+    "l": "Distances",
+    "v": "Gagnoa 27 km, Issia 50 km, Abidjan 311 km"
+   },
+   {
+    "l": "Football",
+    "v": "AS AGIR Guibéroua (Ligue 2)"
+   }
+  ],
+  "assets": [
+   "Le cacao, porté par des coopératives comme Zomadré.",
+   "Un club en Ligue 2, l'AS AGIR Guibéroua.",
+   "Un centre rural et artisanal rénové.",
+   "Des écoles engagées, avec transport gratuit des élèves."
+  ],
+  "people": [
+   {
+    "n": "Marie Gnahoré",
+    "d": "Sprinteuse ivoirienne, née en 1976.",
+    "u": "https://fr.wikipedia.org/wiki/Marie_Gnahor%C3%A9"
+   },
+   {
+    "n": "Ida Guehai",
+    "d": "Footballeuse internationale ivoirienne, née en 1994.",
+    "u": "https://fr.wikipedia.org/wiki/Ida_Guehai"
+   },
+   {
+    "n": "Baroan Tagro",
+    "d": "Footballeur, né en 1977.",
+    "u": "https://en.wikipedia.org/wiki/Baroan_Tagro"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 152,
+  "story": [
+   "Ouragahio est une ville bété au nord de Gagnoa, l'une des trois communes du département avec Gagnoa et Guibéroua. Sa sous-préfecture compte 50 150 habitants en 2021.",
+   "C'est une pépinière de talents du football : les internationaux Franck Kessié, Serge Aurier, Wilfried Singo, Bénie Traoré et Datro Fofana y sont nés. Son club, l'AS des clubs de Ouragahio, a été promu en Ligue 1 en 2008, et son stade est en rénovation."
+  ],
+  "facts": [
+   {
+    "l": "Département",
+    "v": "Gagnoa"
+   },
+   {
+    "l": "Langue",
+    "v": "Bété"
+   },
+   {
+    "l": "Football",
+    "v": "ASC Ouragahio, Ligue 1 en 2008"
+   }
+  ],
+  "assets": [
+   "Une terre de champions du football ivoirien.",
+   "Le stade de Ouragahio, en rénovation.",
+   "Le cacao et le café de la boucle du cacao."
+  ],
+  "highlights": [
+   {
+    "k": "culture",
+    "t": "La pépinière des Éléphants",
+    "d": "Kessié, Aurier, Singo, Bénie Traoré, Datro Fofana : tous sont nés à Ouragahio."
+   }
+  ],
+  "people": [
+   {
+    "n": "Laurent Gbagbo",
+    "d": "Ancien président de la République, né en 1945 à Mama, dans la sous-préfecture.",
+    "u": "https://fr.wikipedia.org/wiki/Laurent_Gbagbo"
+   },
+   {
+    "n": "Franck Kessié",
+    "d": "Milieu de terrain international, champion d'Afrique 2024.",
+    "u": "https://fr.wikipedia.org/wiki/Franck_Kessi%C3%A9"
+   },
+   {
+    "n": "Serge Aurier",
+    "d": "Défenseur international, champion d'Afrique 2015.",
+    "u": "https://fr.wikipedia.org/wiki/Serge_Aurier"
+   },
+   {
+    "n": "Wilfried Singo",
+    "d": "Défenseur international, né en 2000.",
+    "u": "https://fr.wikipedia.org/wiki/Wilfried_Singo"
+   },
+   {
+    "n": "Datro Fofana",
+    "d": "Attaquant, né en 2002.",
+    "u": "https://fr.wikipedia.org/wiki/Datro_Fofana"
+   },
+   {
+    "n": "Bénie Traoré",
+    "d": "Attaquant, né en 2002.",
+    "u": "https://fr.wikipedia.org/wiki/B%C3%A9nie_Traor%C3%A9"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 153,
+  "story": [
+   "Au XVIIe siècle, fuyant une guerre de succession face aux Ashanti, le peuple bron (abron) du roi Tan Datê quitta la région de Koumassi, dans l'actuel Ghana, pour s'établir vers Bondoukou. Le roi Abo Koffi, dit Abomeré, né à Yakassé, fonda ensuite le village d'Assuéfry.",
+   "Aujourd'hui, la commune couvre 277 km², à 12 km de la frontière ghanéenne, 18 km de Transua, 50 km de Bondoukou et 388 km d'Abidjan. Son grand marché du vendredi attire commerçants et acheteurs des deux côtés de la frontière, et la chefferie traditionnelle reste au cœur de la vie communale."
+  ],
+  "facts": [
+   {
+    "l": "Superficie",
+    "v": "277 km²"
+   },
+   {
+    "l": "Frontière",
+    "v": "Ghana, à 12 km"
+   },
+   {
+    "l": "Villages",
+    "v": "27 dans la sous-préfecture"
+   },
+   {
+    "l": "Marché",
+    "v": "Le vendredi"
+   },
+   {
+    "l": "Football",
+    "v": "Djara Sports"
+   }
+  ],
+  "assets": [
+   "Un grand marché transfrontalier chaque vendredi.",
+   "Une caisse mutuelle d'épargne et de crédit pour les initiatives locales.",
+   "L'anacarde, le cacao, le café et l'exploitation forestière.",
+   "Une chefferie abron très présente."
+  ],
+  "highlights": [
+   {
+    "k": "culture",
+    "t": "Le roi Abomeré",
+    "d": "Le fondateur d'Assuéfry, héritier de la migration abron venue du Ghana."
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 154,
+  "story": [
+   "Kouassi-Datékro est un chef-lieu de commune du département de Koun-Fao, dans la région du Gontougo. Sa sous-préfecture compte 30 328 habitants en 2021.",
+   "Plusieurs grandes figures politiques sont liées à la commune, dont le diplomate Amara Essy, ancien ministre des Affaires étrangères et ancien président de la Commission de l'Union africaine."
+  ],
+  "facts": [
+   {
+    "l": "Département",
+    "v": "Koun-Fao"
+   },
+   {
+    "l": "Population",
+    "v": "30 328 habitants (2021)"
+   }
+  ],
+  "assets": [
+   "Une commune liée à de grands serviteurs de l'État.",
+   "Les cultures agni et abron.",
+   "L'anacarde, le cacao et l'igname."
+  ],
+  "people": [
+   {
+    "n": "Amara Essy",
+    "d": "Diplomate, ancien ministre des Affaires étrangères, ancien président de la Commission de l'UA.",
+    "u": "https://fr.wikipedia.org/wiki/Amara_Essy"
+   },
+   {
+    "n": "Kobenan Kouassi Adjoumani",
+    "d": "Homme politique, ministre.",
+    "u": "https://fr.wikipedia.org/wiki/Kobenan_Kouassi_Adjoumani"
+   },
+   {
+    "n": "Innocent Kobena Anaky",
+    "d": "Ancien ministre, fondateur du MFA."
+   },
+   {
+    "n": "Kouadio-Yves Dabila",
+    "d": "Footballeur, né en 1997.",
+    "u": "https://fr.wikipedia.org/wiki/Kouadio-Yves_Dabila"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "id": 155,
+  "story": [
+   "Bassawa est un chef-lieu de commune du département de Dabakala, dans le Hambol, à trois kilomètres au nord de la limite du district des Lacs. La commune a été créée en 1985 et a connu trois maires : Ouattara Yassolé (1985-2001), Ouattara Sanga (2001-2018), puis Karidioula Souleymane.",
+   "Sa sous-préfecture réunit vingt-deux villages. Dans la savane arborée du département de Dabakala, les Djimini, du groupe sénoufo, cultivent l'anacarde et l'igname."
+  ],
+  "facts": [
+   {
+    "l": "Commune depuis",
+    "v": "1985"
+   },
+   {
+    "l": "Villages",
+    "v": "22 dans la sous-préfecture"
+   },
+   {
+    "l": "Département",
+    "v": "Dabakala (créé en 1975)"
+   }
+  ],
+  "assets": [
+   "Une vie communale stable depuis près de quarante ans.",
+   "La culture djimini.",
+   "L'anacarde et l'igname de la savane."
+  ],
+  "photos": []
+ },
+ {
+  "id": 156,
+  "story": [
+   "Boniérédougou est un chef-lieu de commune du département de Dabakala, dans le Hambol. Sa sous-préfecture regroupe vingt-cinq villages.",
+   "Le paysage est celui de la savane arborée à boisée. Les Djimini, du groupe sénoufo, y vivent de l'agriculture, avec l'anacarde et l'igname."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "25 dans la sous-préfecture"
+   },
+   {
+    "l": "Département",
+    "v": "Dabakala"
+   }
+  ],
+  "assets": [
+   "La culture djimini du Hambol.",
+   "L'anacarde et l'igname.",
+   "Les paysages de savane."
+  ],
+  "photos": []
+ },
+ {
+  "id": 157,
+  "story": [
+   "Foumbolo est un chef-lieu de commune du département de Dabakala, avec vingt-trois villages dans sa sous-préfecture.",
+   "Ses habitants sont les Djimini. Ils font partie du groupe sénoufo et en partagent la culture ; leur langue s'apparente au tagbana, au niarafolo, au tchiébara, au palaga et au djamala."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "23 dans la sous-préfecture"
+   },
+   {
+    "l": "Peuple",
+    "v": "Djimini (groupe sénoufo)"
+   }
+  ],
+  "assets": [
+   "La langue et la culture djimini.",
+   "Une parenté avec les autres peuples sénoufo.",
+   "L'anacarde et l'igname."
+  ],
+  "photos": []
+ },
+ {
+  "id": 158,
+  "story": [
+   "Satama-Sokoro est un chef-lieu de commune du département de Dabakala, dans le Hambol. Sa sous-préfecture regroupe quatorze villages.",
+   "La commune est voisine de Satama-Sokoura. Djimini et Dioula y cultivent l'anacarde et l'igname dans la savane du centre-nord."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "14 dans la sous-préfecture"
+   },
+   {
+    "l": "Département",
+    "v": "Dabakala"
+   }
+  ],
+  "assets": [
+   "Les cultures djimini et dioula.",
+   "L'anacarde et l'igname.",
+   "Les paysages de savane."
+  ],
+  "photos": []
+ },
+ {
+  "id": 159,
+  "story": [
+   "Satama-Sokoura est un chef-lieu de commune du département de Dabakala, voisine de Satama-Sokoro. Sa sous-préfecture regroupe dix villages.",
+   "Comme tout le département de Dabakala, la commune vit de l'agriculture dans la savane arborée : l'anacarde et l'igname en sont les principales cultures."
+  ],
+  "facts": [
+   {
+    "l": "Villages",
+    "v": "10 dans la sous-préfecture"
+   },
+   {
+    "l": "Département",
+    "v": "Dabakala"
+   }
+  ],
+  "assets": [
+   "Une commune rurale à taille humaine.",
+   "L'anacarde et l'igname.",
+   "Les traditions djimini et dioula."
+  ],
+  "photos": []
+ },
+ {
+  "id": 160,
+  "story": [
+   "Fronan est une sous-préfecture du département de Katiola, dans le Hambol, devenue commune en 2005. Sa sous-préfecture compte 56 796 habitants en 2021.",
+   "La ville abrite une Institution de formation et d'éducation féminine, l'un des 90 centres de ce type dans le pays, qui offre aux femmes et aux jeunes filles non scolarisées une formation et une chance de s'insérer."
+  ],
+  "facts": [
+   {
+    "l": "Commune depuis",
+    "v": "2005"
+   },
+   {
+    "l": "Population",
+    "v": "56 796 habitants (2021)"
+   },
+   {
+    "l": "Villages",
+    "v": "8 dans la sous-préfecture"
+   }
+  ],
+  "assets": [
+   "Un centre de formation pour les femmes et les jeunes filles.",
+   "Le pays tagbana, du groupe sénoufo.",
+   "L'anacarde, le coton et l'igname."
+  ],
+  "photos": []
  }
 ]
