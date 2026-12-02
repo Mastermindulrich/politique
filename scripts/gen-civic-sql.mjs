@@ -9,7 +9,7 @@
 //     page, in "Mes élus", in the commune feed and in the main feed;
 //   - a project ("projet") becomes a tracked promise of the office, dated and
 //     linked to its source, with the status the source reports.
-// Everything is published by the platform's own editorial account (@politique,
+// Everything is published by the platform's own editorial account (@redaction,
 // an "institution" account), never under a person's name, and every item cites
 // its source. Ids are derived from the content key, and rows are inserted with
 // ON CONFLICT DO NOTHING, so re-running never duplicates anything nor overwrites
@@ -22,7 +22,7 @@ import path from "node:path";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dir = path.join(here, "../data/civic");
 const officialsDir = path.join(here, "../data/officials");
-export const EDITOR_HANDLE = "politique";
+export const EDITOR_HANDLE = "redaction";
 
 const offices = new Set();
 const deputies = []; // { key, communes: [name] }

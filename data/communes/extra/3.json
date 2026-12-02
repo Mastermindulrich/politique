@@ -64,6 +64,17 @@
    "sitelinks": 4
   },
   {
+   "qid": "Q129668063",
+   "name": "Abdoulaye Kanté",
+   "description": "Ivorian footballer (born July 2005)",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2005-07-09",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Abdoulaye_Kant%C3%A9",
+   "en": "https://en.wikipedia.org/wiki/Abdoulaye_Kant%C3%A9_(footballer,_born_2005)",
+   "sitelinks": 3
+  },
+  {
    "qid": "Q133869020",
    "name": "Djé D'Avilla",
    "description": "joueur de football ivorien",
@@ -580,22 +591,6 @@
    ]
   },
   {
-   "file": "File:Groupe de femmes en uniforme 02.jpg",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/39/Groupe_de_femmes_en_uniforme_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_02.jpg",
-   "width": 1200,
-   "height": 800,
-   "artist": "Valtecheproduction",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
-   "date": "2025-12-27 14:28:14",
-   "categories": [
-    "Uniforms",
-    "Women wearing uniforms in Côte d'Ivoire"
-   ]
-  },
-  {
    "file": "File:Groupe de femmes en uniforme 04.jpg",
    "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Groupe_de_femmes_en_uniforme_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_04.jpg",
@@ -615,6 +610,22 @@
    "file": "File:Groupe de femmes en uniforme 05.jpg",
    "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/07/Groupe_de_femmes_en_uniforme_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_05.jpg",
+   "width": 1200,
+   "height": 1800,
+   "artist": "Valtecheproduction",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
+   "date": "2025-12-27 14:28:14",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Groupe de femmes en uniforme 07.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Groupe_de_femmes_en_uniforme_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_07.jpg",
    "width": 1200,
    "height": 1800,
    "artist": "Valtecheproduction",
@@ -676,11 +687,11 @@
    ]
   },
   {
-   "file": "File:Groupe de femmes en uniforme 06.jpg",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Groupe_de_femmes_en_uniforme_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_06.jpg",
+   "file": "File:Groupe de femmes en uniforme 02.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/39/Groupe_de_femmes_en_uniforme_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_02.jpg",
    "width": 1200,
-   "height": 1800,
+   "height": 800,
    "artist": "Valtecheproduction",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -692,9 +703,9 @@
    ]
   },
   {
-   "file": "File:Groupe de femmes en uniforme 07.jpg",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Groupe_de_femmes_en_uniforme_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_07.jpg",
+   "file": "File:Groupe de femmes en uniforme 06.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Groupe_de_femmes_en_uniforme_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_06.jpg",
    "width": 1200,
    "height": 1800,
    "artist": "Valtecheproduction",
