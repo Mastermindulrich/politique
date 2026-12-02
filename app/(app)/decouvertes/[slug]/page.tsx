@@ -73,6 +73,11 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
             <img src={photoUrl(cover, 960)} alt={cover.caption ?? s.name} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
           )}
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+          {s.photos.length > 1 && !lowData && (
+            <a href="#photos" className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-[13px] font-semibold text-white backdrop-blur hover:bg-black/70">
+              <I.image className="h-4 w-4" /> {s.photos.length} photos
+            </a>
+          )}
           <div className="absolute inset-x-0 bottom-0 p-4 text-white">
             <p className="flex items-center gap-1.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white/85">
               <I.pin className="h-3.5 w-3.5" /> {s.department === s.name ? s.region : `${s.department} · ${s.region}`}
@@ -83,6 +88,18 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
         </div>
       </div>
       {cover && !lowData && <p className="px-4 pt-1.5"><Credit p={cover} /></p>}
+      {s.photos.length > 2 && !lowData && (
+        <ul className="no-scrollbar mt-2 flex gap-2 overflow-x-auto px-4">
+          {s.photos.slice(1, 9).map((p) => (
+            <li key={p.file} className="flex-none">
+              <a href="#photos" className="block h-[74px] w-[104px] overflow-hidden rounded-xl border border-line">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photoUrl(p, 250)} alt={p.caption ?? s.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {/* Facts and actions */}
       <div className="border-b border-line px-4 pb-4 pt-3">
@@ -98,6 +115,51 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
           <a href={share} target="_blank" rel="noopener noreferrer" className="btn-ghost btn-sm"><I.whatsapp className="h-4 w-4" /> {fr ? "Partager" : "Share"}</a>
         </div>
       </div>
+
+      {/* Key facts */}
+      {(s.facts.length > 0 || s.coords) && (
+        <section className="border-b border-line px-4 py-4">
+          <h2 className="section-title">{fr ? "En bref" : "At a glance"}</h2>
+          <dl className="mt-3 grid grid-cols-2 gap-2.5">
+            <div className="rounded-2xl bg-paper/70 px-3.5 py-3">
+              <dt className="text-[12px] font-semibold uppercase tracking-[0.05em] text-muted">{fr ? "Région" : "Region"}</dt>
+              <dd className="mt-0.5 text-[14.5px] font-semibold leading-snug">{s.region}</dd>
+            </div>
+            {s.department !== s.name && (
+              <div className="rounded-2xl bg-paper/70 px-3.5 py-3">
+                <dt className="text-[12px] font-semibold uppercase tracking-[0.05em] text-muted">{fr ? "Département" : "Department"}</dt>
+                <dd className="mt-0.5 text-[14.5px] font-semibold leading-snug">{s.department}</dd>
+              </div>
+            )}
+            {s.facts.map((f) => (
+              <div key={f.l} className={`rounded-2xl bg-paper/70 px-3.5 py-3 ${f.v.length > 34 ? "col-span-2" : ""}`}>
+                <dt className="text-[12px] font-semibold uppercase tracking-[0.05em] text-muted">{f.l}</dt>
+                <dd className="mt-0.5 text-[14.5px] font-semibold leading-snug">{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+          {s.coords && (
+            <a href={`https://www.openstreetmap.org/?mlat=${s.coords.lat}&mlon=${s.coords.lon}#map=13/${s.coords.lat}/${s.coords.lon}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-green-deep hover:underline">
+              <I.pin className="h-4 w-4" /> {fr ? "Voir sur la carte" : "See on the map"}
+            </a>
+          )}
+        </section>
+      )}
+
+      {/* Strengths */}
+      {s.assets.length > 0 && (
+        <section className="border-b border-line px-4 py-4">
+          <h2 className="section-title">{fr ? "Ses atouts" : "Its strengths"}</h2>
+          <ul className="mt-3 flex flex-col gap-2.5">
+            {s.assets.map((a) => (
+              <li key={a} className="flex items-start gap-2.5 text-[15px] leading-snug">
+                <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><I.check className="h-3.5 w-3.5" /></span>
+                <span>{a}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* The town hall's own words */}
       {(hasHall || canEdit) && (
@@ -121,6 +183,16 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
           )}
           {!hasHall && <p className="mt-2 text-[14px] leading-relaxed text-muted">{fr ? "Ajoutez votre mot d'accueil, votre prochain événement et le site de la mairie." : "Add your welcome word, your next event and the town hall website."}</p>}
           {canEdit && <div className="mt-3"><ShowcaseForm communeId={s.id} name={s.name} initial={hall} lang={lang} /></div>}
+        </section>
+      )}
+
+      {/* History and identity */}
+      {s.story.length > 0 && (
+        <section className="border-b border-line px-4 py-4">
+          <h2 className="section-title">{fr ? "Histoire et identité" : "History and identity"}</h2>
+          <div className="mt-2 flex flex-col gap-2.5 text-[15px] leading-relaxed">
+            {s.story.map((t) => <p key={t.slice(0, 40)}>{t}</p>)}
+          </div>
         </section>
       )}
 
@@ -177,8 +249,29 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
         </section>
       )}
 
-      {s.photos.length > 1 && !lowData && (
+      {s.people.length > 0 && (
         <section className="border-b border-line px-4 py-4">
+          <h2 className="section-title">{fr ? "Ils sont d'ici" : "Notable people"}</h2>
+          <ul className="mt-3 flex flex-col gap-3">
+            {s.people.map((w) => (
+              <li key={w.n} className="flex items-start gap-3">
+                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-paper font-display text-[15px] font-bold text-green-deep">{w.n.replace(/^(Le |La )/, "").slice(0, 1)}</span>
+                <span className="min-w-0">
+                  {w.u ? (
+                    <a href={w.u} target="_blank" rel="noopener noreferrer" className="block text-[15px] font-bold leading-snug hover:underline">{w.n}</a>
+                  ) : (
+                    <span className="block text-[15px] font-bold leading-snug">{w.n}</span>
+                  )}
+                  <span className="mt-0.5 block text-[14px] leading-snug text-muted">{w.d}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {s.photos.length > 1 && !lowData && (
+        <section id="photos" className="scroll-mt-16 border-b border-line px-4 py-4">
           <h2 className="section-title">{fr ? "En images" : "In pictures"}</h2>
           <ul className="mt-3 grid grid-cols-2 gap-3">
             {s.photos.map((p) => (

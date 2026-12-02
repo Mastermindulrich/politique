@@ -37,6 +37,14 @@ export type Showcase = {
   coords: { lat: number; lon: number } | null;
   sources: { l: string; u: string }[];
   featured?: boolean;
+  /** History and identity, a few short paragraphs. */
+  story: string[];
+  /** Key facts ("Peuples", "Superficie", "Depuis Abidjan"...). */
+  facts: { l: string; v: string }[];
+  /** The commune's strengths, one sentence each. */
+  assets: string[];
+  /** Notable people born in or linked to the commune, with their Wikipedia article. */
+  people: { n: string; d: string; u?: string }[];
 };
 
 export const showcases = built as Showcase[];
