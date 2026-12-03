@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { S } from "@/app/components/ui/icons-social";
+import { Sheet } from "@/app/components/ui/sheet";
 import { leaveConversation } from "@/lib/social-actions";
 import { t as dict } from "@/lib/i18n";
 import { social } from "@/lib/i18n-social";
@@ -15,31 +16,30 @@ export function LeaveGroup({ conversationId, lang }: { conversationId: string; l
   const [pending, start] = useTransition();
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} aria-label={s.messages.leave} title={s.messages.leave} className="-mr-2 flex-none rounded-full p-2 text-muted hover:bg-paper hover:text-ink">
+      <button type="button" onClick={() => setOpen(true)} aria-label={s.messages.leave} title={s.messages.leave} className="icon-btn -mr-2" >
         <S.exit className="h-5 w-5" />
       </button>
-      {open && (
-        <div role="dialog" aria-modal="true" aria-label={s.messages.leave} className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4" onClick={() => setOpen(false)}>
-          <div className="w-full max-w-sm rounded-t-3xl bg-card p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
-            <h2 className="font-display text-xl font-bold">{s.messages.leave}</h2>
-            <p className="mt-2 text-[15px] text-muted">{s.messages.leaveConfirm}</p>
-            <div className="mt-5 flex gap-2">
-              <button type="button" className="btn-ghost flex-1" onClick={() => setOpen(false)}>{t.common.cancel}</button>
-              <button
-                type="button"
-                className="btn-dark flex-1"
-                disabled={pending}
-                onClick={() => start(async () => {
-                  const r = await leaveConversation(conversationId);
-                  if (r.ok) router.replace("/messages");
-                })}
-              >
-                {s.messages.leave}
-              </button>
-            </div>
+      {/* The shared sheet: it rises, carries a grab handle, and a tap outside or the back gesture closes it. */}
+      <Sheet open={open} onClose={() => setOpen(false)} label={s.messages.leave}>
+        <div className="px-5 pb-2 pt-1">
+          <h2 className="font-display text-center text-xl font-bold">{s.messages.leave}</h2>
+          <p className="mt-2 text-center text-[15px] leading-relaxed text-muted">{s.messages.leaveConfirm}</p>
+          <div className="mt-5 space-y-2">
+            <button
+              type="button"
+              className="btn w-full bg-[#E5484D] text-white active:scale-[0.98]"
+              disabled={pending}
+              onClick={() => start(async () => {
+                const r = await leaveConversation(conversationId);
+                if (r.ok) router.replace("/messages");
+              })}
+            >
+              {pending ? t.common.loading : s.messages.leave}
+            </button>
+            <button type="button" className="btn btn-ghost w-full active:scale-[0.98]" onClick={() => setOpen(false)}>{t.common.cancel}</button>
           </div>
         </div>
-      )}
+      </Sheet>
     </>
   );
 }

@@ -17,6 +17,8 @@ import { fetchProfilePosts } from "@/lib/data/posts";
 import { formatDate, t as dict, timeAgo } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Interpellation, Official, Permanence, Promise_ } from "@/lib/types";
+// The pill row is shared with the other browse pages, where it lives.
+import { Pills } from "@/app/(app)/explorer/pills";
 
 type Tab = "interpellations" | "promesses" | "permanences" | "posts";
 type PromiseUpdate = { id: string; promise_id: string; author_id: string; new_status: Promise_["status"] | null; text: string; source_url: string | null; created_at: string };
@@ -85,10 +87,13 @@ export default async function OfficialPage({ params, searchParams }: { params: P
     body = (
       <>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
-          <div className="flex gap-2 text-[13px] font-semibold">
-            <Link href={`/elus/${o.id}`} className={!sortNew ? "pill-on" : "pill"}>{t.interpellation.sortTop}</Link>
-            <Link href={`/elus/${o.id}?tri=recentes`} className={sortNew ? "pill-on" : "pill"}>{t.interpellation.sortNew}</Link>
-          </div>
+          <Pills
+            label={t.interpellation.sortTop}
+            items={[
+              { href: `/elus/${o.id}`, label: t.interpellation.sortTop, on: !sortNew },
+              { href: `/elus/${o.id}?tri=recentes`, label: t.interpellation.sortNew, on: sortNew },
+            ]}
+          />
           {!isOfficial && <InterpellationForm officialId={o.id} lang={lang} signedIn={Boolean(viewer)} />}
         </div>
         {rows.length === 0 ? (
@@ -98,10 +103,10 @@ export default async function OfficialPage({ params, searchParams }: { params: P
             {rows.map((r) => {
               const a = authors.get(r.author_id);
               return (
-                <li key={r.id} className="flex gap-3 border-b border-line px-4 py-3">
+                <li key={r.id} className="flex gap-3 border-b border-line py-3 pl-4">
                   <InterpellationVote id={r.id} initial={voted.has(r.id)} count={r.upvotes_count} lang={lang} signedIn={Boolean(viewer)} disabled={r.status !== "ouverte"} />
-                  <Link href={`/interpellations/${r.id}`} className="min-w-0 flex-1">
-                    <span className="block text-[16px] font-semibold leading-snug hover:underline">{r.title}</span>
+                  <Link href={`/interpellations/${r.id}`} className="tap-row -my-3 min-w-0 flex-1 py-3 pr-4">
+                    <span className="block text-[16px] font-semibold leading-snug">{r.title}</span>
                     <span className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-muted">
                       <StatusChip status={r.status} label={t.interpellation.status[r.status]} />
                       {a && <span>@{a.handle}</span>}
@@ -190,7 +195,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
                 <h3 className="mt-2 text-[16px] font-semibold">{p.title}</h3>
                 {p.description && <p className="mt-1 text-[14px] text-muted">{p.description}</p>}
                 {p.post_id && p.status !== "annulee" && (
-                  <Link href={`/p/${p.post_id}`} className="mt-2 inline-block text-[14px] font-semibold text-green-deep hover:underline">{t.permanence.askNow} →</Link>
+                  <Link href={`/p/${p.post_id}`} className="text-action mt-2 text-[14px]">{t.permanence.askNow} →</Link>
                 )}
                 {isOfficial && <PermanenceControls id={p.id} status={p.status} lang={lang} />}
               </li>
@@ -232,7 +237,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
         </div>
         {o.bio && <p className="mt-3 text-[15px] leading-snug">{o.bio}</p>}
         {o.commune_id && showcaseById.has(o.commune_id) && (
-          <Link href={`/decouvertes/${showcaseById.get(o.commune_id)!.slug}`} className="mt-3 flex items-center gap-3 rounded-2xl border border-line px-3 py-2.5 transition-colors hover:bg-paper/60 active:bg-line/50">
+          <Link href={`/decouvertes/${showcaseById.get(o.commune_id)!.slug}`} className="tap-row mt-3 flex items-center gap-3 rounded-2xl border border-line px-3 py-2.5">
             <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-orange-soft text-orange"><I.pin className="h-[18px] w-[18px]" /></span>
             <span className="min-w-0 flex-1">
               <span className="block text-[12px] font-semibold uppercase tracking-wide text-muted">{lang === "fr" ? "Découvertes" : "Discoveries"}</span>
@@ -242,7 +247,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
         )}
         {o.vacant && o.note && <p className="mt-3 rounded-xl bg-orange-soft px-3 py-2 text-[14px] text-orange">{o.note}</p>}
         {o.personal && (
-          <Link href={`/u/${o.personal.handle}`} className="mt-3 flex items-center gap-3 rounded-2xl border border-line px-3 py-2.5 transition-colors hover:bg-paper/60 active:bg-line/50">
+          <Link href={`/u/${o.personal.handle}`} className="tap-row mt-3 flex items-center gap-3 rounded-2xl border border-line px-3 py-2.5">
             <Avatar src={o.personal.avatar_url} name={o.personal.display_name} size={36} />
             <span className="min-w-0 flex-1">
               <span className="block text-[12px] font-semibold uppercase tracking-wide text-muted">{lang === "fr" ? "Compte personnel du titulaire" : "Holder's personal account"}</span>
@@ -275,11 +280,11 @@ export default async function OfficialPage({ params, searchParams }: { params: P
           ) : (
             <p className="rounded-xl border border-line bg-paper px-3 py-2 text-[13px] text-muted">
               {t.officials.notOnPlatform}{" "}
-              <Link href={`/parametres?fonction=${o.id}#verification`} className="font-semibold text-green-deep hover:underline">{t.officials.claim}</Link>
+              <Link href={`/parametres?fonction=${o.id}#verification`} className="text-action">{t.officials.claim}</Link>
             </p>
           )}
           {o.profile && !o.personal && !isOfficial && (
-            <Link href={`/parametres?fonction=${o.id}&lien=personnel#verification`} className="text-[13px] font-semibold text-muted hover:text-ink hover:underline">
+            <Link href={`/parametres?fonction=${o.id}&lien=personnel#verification`} className="text-action text-[13px] !text-muted hover:!text-ink">
               {lang === "fr" ? "Vous êtes le titulaire ? Reliez votre compte personnel" : "Are you the holder? Link your personal account"}
             </Link>
           )}
@@ -292,7 +297,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
         )}
       </div>
 
-      <Tabs label={o.full_name} className="border-b border-line" items={tabs.map((x) => ({ href: x.key === "interpellations" ? `/elus/${o.id}` : `/elus/${o.id}?tab=${x.key}`, label: x.label, on: tab === x.key }))} />
+      <Tabs label={o.full_name} className="sub-bar bar border-b border-line" items={tabs.map((x) => ({ href: x.key === "interpellations" ? `/elus/${o.id}` : `/elus/${o.id}?tab=${x.key}`, label: x.label, on: tab === x.key }))} />
       {body}
     </>
   );

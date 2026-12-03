@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ReportDialog } from "@/app/components/post/report-dialog";
 import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
+import { Sheet, useConfirm } from "@/app/components/ui/sheet";
 import { markConversationRead, sendMessage, toggleBlock } from "@/lib/actions";
 import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, stickerOf } from "@/lib/dm-media";
 import { prepare, removeUploaded, signPaths, tooBig, upload } from "@/lib/dm-upload";
@@ -19,6 +20,7 @@ import { ComposerPanel, type PanelTab } from "./composer-panel";
 import { ReactionChips, ReactionDetails, ReactionMenu } from "./reactions";
 import { StickerView } from "./sticker";
 import { haptic } from "@/lib/haptics";
+import { clearDraft, getDraft, setDraft } from "@/lib/dm-drafts";
 
 type Props = { conversationId: string; viewerId: string; lang: "fr" | "en"; initial: Message[]; initialUrls: Record<string, string>; initialReactions: MessageReaction[]; gifs: boolean; members: FeedPost["author"][] };
 
@@ -79,10 +81,13 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const [viewing, setViewing] = useState<DmAttachment | null>(null);
   const [reactions, setReactions] = useState<MessageReaction[]>(initialReactions);
   const [panel, setPanel] = useState<PanelTab | null>(null);
-  const [menuFor, setMenuFor] = useState<{ id: string; rect: DOMRect } | null>(null);
+  const [menuFor, setMenuFor] = useState<string | null>(null);
+  // The bubble under the finger, so it can sink while the long press is counted down.
+  const [pressing, setPressing] = useState<string | null>(null);
   const [detailsFor, setDetailsFor] = useState<string | null>(null);
   const [reportFor, setReportFor] = useState<string | null>(null);
   const router = useRouter();
+  const ask = useConfirm();
   const press = useRef<{ timer: number; x: number; y: number; fired: boolean } | null>(null);
   const [, start] = useTransition();
   const log = useRef<HTMLDivElement>(null);
@@ -103,6 +108,28 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     setTouch(window.matchMedia("(pointer: coarse)").matches);
     setCanVoice(voiceSupported());
   }, []);
+
+  // A message begun here and left unsent comes back exactly as it was (lib/dm-drafts.ts), and what
+  // is typed from now on is kept as it is written. Drafts never leave this phone.
+  const restored = useRef(false);
+  useEffect(() => {
+    restored.current = false;
+    const saved = getDraft(conversationId);
+    if (saved) setText(saved);
+    restored.current = true;
+    if (!saved) return;
+    requestAnimationFrame(() => {
+      const el = areaRef.current;
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 148) + "px";
+    });
+  }, [conversationId]);
+  useEffect(() => {
+    if (!restored.current) return;
+    const id = window.setTimeout(() => setDraft(conversationId, text), 200);
+    return () => window.clearTimeout(id);
+  }, [conversationId, text]);
 
   /** Read the latest stored messages and add any that are not on screen yet. */
   const catchUp = useCallback(async () => {
@@ -366,6 +393,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
 
   function send() {
     if (!canSend) return;
+    haptic("light");
     const body = text.trim();
     const media = ready.map((d) => d.att!);
     const sent = drafts;
@@ -380,11 +408,15 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     const tmp: Message = { id: `tmp-${Date.now()}`, conversation_id: conversationId, sender_id: viewerId, text: body, media, created_at: new Date().toISOString(), deleted_at: null };
     setMessages((m) => [...m, tmp]);
     setText("");
+    // Cleared here and not left to the delayed save: leaving the conversation straight after
+    // sending would otherwise keep the sent words as a draft.
+    clearDraft(conversationId);
     if (areaRef.current) areaRef.current.style.height = "";
     setDrafts((d) => d.filter((x) => x.status === "error"));
     start(async () => {
       const r = await sendMessage(conversationId, body, media).catch(() => ({ ok: false as const, error: "network" }));
       if (!r.ok) {
+        haptic("error");
         setError(t.common.error);
         setMessages((m) => m.filter((x) => x.id !== tmp.id));
         setText(body);
@@ -394,6 +426,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       const id = r.data!.id;
       setMessages((m) => (m.some((x) => x.id === id) ? m.filter((x) => x.id !== tmp.id) : m.map((x) => (x.id === tmp.id ? { ...x, id } : x))));
     });
+    // One message after another without the keyboard sliding away in between.
+    areaRef.current?.focus({ preventScroll: true });
   }
 
   /** The viewer's reaction: the same emoji again removes it, another one replaces it. */
@@ -403,7 +437,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     const current = before.find((r) => r.message_id === messageId && r.user_id === viewerId)?.emoji ?? null;
     const next = emoji && emoji !== current ? emoji : null;
     setReactions((cur) => applyReaction(cur, messageId, viewerId, next));
-    if (next) haptic("LIGHT", { web: true });
+    if (next) haptic("selection");
     const { error: err } = await supabaseBrowser().rpc("set_message_reaction", { mid: messageId, reaction: next });
     if (err) {
       setReactions(before);
@@ -451,26 +485,29 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   // Long press on a phone: the reactions open where the finger is, the phone's own menu does not.
   const pressStart = (id: string) => (e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType === "mouse" || id.startsWith("tmp-")) return;
-    const target = e.currentTarget;
     const timer = window.setTimeout(() => {
       if (!press.current) return;
       press.current.fired = true;
-      haptic("MEDIUM", { web: true });
+      haptic("medium");
       (document.activeElement as HTMLElement | null)?.blur?.();
       setPanel(null);
-      setMenuFor({ id, rect: target.getBoundingClientRect() });
+      setPressing(null);
+      setMenuFor(id);
     }, LONG_PRESS);
     press.current = { timer, x: e.clientX, y: e.clientY, fired: false };
+    setPressing(id);
   };
   const pressMove = (e: React.PointerEvent) => {
     const p = press.current;
     if (p && !p.fired && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 10) {
       window.clearTimeout(p.timer);
       press.current = null;
+      setPressing(null);
     }
   };
   const pressEnd = () => {
     const p = press.current;
+    setPressing(null);
     if (p && !p.fired) {
       window.clearTimeout(p.timer);
       press.current = null;
@@ -520,7 +557,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                 <div className={`group/msg relative flex max-w-[78%] flex-col gap-0.5 ${mine ? "items-end self-end" : "items-start self-start"} ${pending ? "opacity-60" : ""} ${rx.length && !last ? "mb-1.5" : ""}`}>
                   {isGroup && !mine && first && byId.get(m.sender_id) && <span className="mb-0.5 ml-3 inline-flex items-center gap-1 text-[12px] font-medium text-muted">{byId.get(m.sender_id)!.display_name}<NameBadge p={byId.get(m.sender_id)!} size={12} lang={lang} /></span>}
                   <div
-                    className={`relative flex flex-col gap-0.5 ${mine ? "items-end" : "items-start"} ${touch ? "no-callout" : ""} ${menuFor?.id === m.id ? "z-[81] scale-[1.02] transition-transform" : ""}`}
+                    data-mid={m.id}
+                    className={`relative flex flex-col gap-0.5 transition-transform ${mine ? "items-end" : "items-start"} ${touch ? "no-callout" : ""} ${menuFor === m.id ? "z-[81] scale-[1.02]" : pressing === m.id ? "scale-[0.97]" : ""}`}
                     onPointerDown={pressStart(m.id)}
                     onPointerMove={pressMove}
                     onPointerUp={pressEnd}
@@ -535,9 +573,9 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                     )}
                     {atts.length > 0 && <MessageAttachments items={atts} urls={urls} mine={mine} lang={lang} onOpen={setViewing} onLoaded={onMediaLoaded} />}
                     {m.text && (jumbo ? (
-                      <p className="px-1 text-[46px] leading-[1.15]">{m.text.trim()}</p>
+                      <p className="selectable px-1 text-[46px] leading-[1.15]">{m.text.trim()}</p>
                     ) : (
-                      <p className={`whitespace-pre-wrap break-words rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}>{m.text}</p>
+                      <p className={`selectable whitespace-pre-wrap break-words rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}>{m.text}</p>
                     ))}
                     {/* On a computer: a smiley beside the message on hover opens the reactions. */}
                     {!touch && !pending && (
@@ -545,7 +583,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                         type="button"
                         aria-label={t.messages.react}
                         title={t.messages.react}
-                        onClick={(e) => setMenuFor({ id: m.id, rect: (e.currentTarget.parentElement as HTMLElement).getBoundingClientRect() })}
+                        onClick={() => setMenuFor(m.id)}
                         className={`absolute top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-bg text-muted opacity-0 shadow-sm ring-1 ring-line/70 transition hover:text-ink focus:opacity-100 group-hover/msg:opacity-100 ${mine ? "right-full mr-2" : "left-full ml-2"}`}
                       >
                         <I.smile className="h-[18px] w-[18px]" />
@@ -599,7 +637,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                     {t.messages.retry}
                   </button>
                 )}
-                <button type="button" aria-label={`${t.messages.remove} ${d.name}`} onClick={() => removeDraft(d.key)} className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur">
+                <button type="button" aria-label={`${t.messages.remove} ${d.name}`} onClick={() => removeDraft(d.key)} className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur before:absolute before:-inset-[10px] before:content-['']">
                   <I.x className="h-3.5 w-3.5" />
                 </button>
               </li>
@@ -607,20 +645,21 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
           </ul>
         )}
 
-        {menu && !recording && (
-          <div className="dock-sheet mb-2 grid grid-cols-3 gap-2" role="menu">
+        <Sheet open={menu && !recording} onClose={() => setMenu(false)} label={t.messages.attach}>
+          <div className="grid grid-cols-3 gap-2 px-3 pb-2 pt-1" role="menu">
             {[
               { icon: <I.image className="h-6 w-6" />, label: t.messages.library, on: () => libraryRef.current?.click(), show: true },
               { icon: <I.camera className="h-6 w-6" />, label: t.messages.camera, on: () => cameraRef.current?.click(), show: touch },
               { icon: <I.file className="h-6 w-6" />, label: t.messages.file, on: () => fileRef.current?.click(), show: true },
             ].filter((x) => x.show).map((x) => (
-              <button key={x.label} type="button" role="menuitem" onClick={x.on} className="flex flex-col items-center gap-1.5 rounded-2xl bg-paper px-2 py-3 text-[13px] font-semibold text-ink ring-1 ring-line/60 transition active:scale-95">
+              // The sheet gets out of the way first: the system picker opens over the chat, not over it.
+              <button key={x.label} type="button" role="menuitem" onClick={() => { setMenu(false); window.setTimeout(x.on, 10); }} className="flex min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-2xl bg-paper px-2 py-3 text-[13px] font-semibold text-ink ring-1 ring-line/60 transition active:scale-95">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-green-soft text-green-deep">{x.icon}</span>
                 {x.label}
               </button>
             ))}
           </div>
-        )}
+        </Sheet>
 
         {panel && !recording && (
           <ComposerPanel lang={lang} tab={panel} setTab={setPanel} gifs={gifs} onEmoji={insertEmoji} onSticker={(id) => sendSpecial({ type: "sticker", id })} onGif={(g: DmGif) => { sendSpecial(g); setPanel(null); }} />
@@ -647,8 +686,9 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                 aria-label={menu ? t.messages.attachClose : t.messages.attach}
                 aria-expanded={menu}
                 disabled={drafts.length >= DM_MAX_FILES}
+                onPointerDown={(e) => e.preventDefault()}
                 onClick={() => { setPanel(null); setMenu((x) => !x); }}
-                className={`mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full transition ${menu ? "bg-green text-white" : "text-green-deep hover:bg-green-soft"} disabled:opacity-40`}
+                className={`relative mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full transition before:absolute before:-inset-1 before:content-[''] ${menu ? "bg-green text-white" : "text-green-deep hover:bg-green-soft"} disabled:opacity-40`}
               >
                 <I.plus className={`h-[22px] w-[22px] transition-transform duration-200 ${menu ? "rotate-45" : ""}`} />
               </button>
@@ -682,6 +722,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                 type="button"
                 aria-label={panel ? t.messages.emojiClose : t.messages.emojiOpen}
                 aria-expanded={Boolean(panel)}
+                onPointerDown={(e) => e.preventDefault()}
                 onClick={() => {
                   setMenu(false);
                   if (panel) {
@@ -693,16 +734,16 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                     setPanel("emoji");
                   }
                 }}
-                className={`mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full transition active:scale-90 ${panel ? "bg-green-soft text-green-deep" : "text-muted hover:bg-green-soft hover:text-green-deep"}`}
+                className={`relative mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full transition before:absolute before:-inset-1 before:content-[''] active:scale-90 ${panel ? "bg-green-soft text-green-deep" : "text-muted hover:bg-green-soft hover:text-green-deep"}`}
               >
                 {panel && touch ? <KeyboardIcon /> : <I.smile className="h-[22px] w-[22px]" />}
               </button>
               {canVoice && !text.trim() && !drafts.length ? (
-                <button type="button" aria-label={t.messages.record} onClick={startVoice} disabled={sendingVoice} className="mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full text-green-deep transition hover:bg-green-soft active:scale-90">
+                <button type="button" aria-label={t.messages.record} onPointerDown={(e) => e.preventDefault()} onClick={startVoice} disabled={sendingVoice} className="relative mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full text-green-deep transition before:absolute before:-inset-1 before:content-[''] hover:bg-green-soft active:scale-90">
                   {sendingVoice ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-green/30 border-t-green" /> : <I.mic className="h-[22px] w-[22px]" />}
                 </button>
               ) : (
-                <button type="submit" aria-label={t.messages.send} disabled={!canSend} className="send-pop mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full bg-green text-white shadow-sm transition active:scale-90 disabled:bg-green/40">
+                <button type="submit" aria-label={t.messages.send} onPointerDown={(e) => e.preventDefault()} disabled={!canSend} className="send-pop relative mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full bg-green text-white shadow-sm transition before:absolute before:-inset-1 before:content-[''] active:scale-90 disabled:bg-green/40">
                   {uploading ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : <I.send className="h-[18px] w-[18px] -translate-x-px translate-y-px" />}
                 </button>
               )}
@@ -712,28 +753,36 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       </div>
 
       {menuFor && (() => {
-        const msg = messages.find((x) => x.id === menuFor.id);
+        const msg = messages.find((x) => x.id === menuFor);
         const theirs = Boolean(msg && msg.sender_id !== viewerId && !msg.id.startsWith("tmp-"));
         const sender = msg ? byId.get(msg.sender_id) : undefined;
         return (
           <ReactionMenu
-            anchor={menuFor.rect}
+            messageId={menuFor}
             mine={msg?.sender_id === viewerId}
-            current={reactions.find((r) => r.message_id === menuFor.id && r.user_id === viewerId)?.emoji ?? null}
+            current={reactions.find((r) => r.message_id === menuFor && r.user_id === viewerId)?.emoji ?? null}
             text={msg?.text ?? ""}
             lang={lang}
-            onPick={(e) => void react(menuFor.id, e)}
+            onPick={(e) => void react(menuFor, e)}
             onClose={() => setMenuFor(null)}
-            onReport={theirs ? () => setReportFor(menuFor.id) : undefined}
+            onReport={theirs ? () => setReportFor(menuFor) : undefined}
             onBlock={
               theirs && !isGroup && sender
                 ? () => {
-                    const q = lang === "fr" ? `Bloquer @${sender.handle} ? Ce compte ne pourra plus vous écrire.` : `Block @${sender.handle}? They will no longer be able to message you.`;
-                    if (!window.confirm(q)) return;
-                    start(async () => {
-                      await toggleBlock(sender.id, true);
-                      router.push("/messages");
-                    });
+                    void (async () => {
+                      const ok = await ask({
+                        title: lang === "fr" ? `Bloquer @${sender.handle} ?` : `Block @${sender.handle}?`,
+                        body: lang === "fr" ? "Ce compte ne pourra plus vous écrire." : "They will no longer be able to message you.",
+                        confirm: t.profile.block,
+                        cancel: t.common.cancel,
+                        danger: true,
+                      });
+                      if (!ok) return;
+                      start(async () => {
+                        await toggleBlock(sender.id, true);
+                        router.push("/messages");
+                      });
+                    })();
                   }
                 : undefined
             }

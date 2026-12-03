@@ -1,7 +1,6 @@
 "use client";
 
 import { nameHelp, nameOk } from "@/lib/names";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { emptyVotingPlace, VotingPlaceFields, votingPlaceComplete, type VotingPlace } from "@/app/components/voting-place";
@@ -12,6 +11,7 @@ import { t as dict } from "@/lib/i18n";
 import type { AccountType } from "@/lib/types";
 import { CodeStep } from "../code-step";
 import { ContactField } from "../contact-field";
+import { LegalLink } from "../legal-link";
 import { normalizePhone } from "@/lib/phone";
 import { Spinner } from "@/app/components/ui/spinner";
 
@@ -56,6 +56,13 @@ export function SignupForm({ lang, phoneEnabled = false }: { lang: "fr" | "en"; 
   }, [handle]);
 
   const handleValid = /^[a-z0-9_]{3,20}$/.test(handle);
+  /** The form says what is missing itself, so the browser's own bubble never has to. */
+  const emailProblem = () => {
+    if (contactMode !== "email") return null;
+    const v = email.trim();
+    if (!v) return lang === "fr" ? "Tapez votre adresse e-mail." : "Type your email address.";
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? null : lang === "fr" ? "Cette adresse e-mail n'est pas valide." : "This email address is not valid.";
+  };
 
   const form = () => ({
     email: contactMode === "email" ? email.trim() : undefined,
@@ -101,17 +108,21 @@ export function SignupForm({ lang, phoneEnabled = false }: { lang: "fr" | "en"; 
       {step === 1 && (
         <form
           className="flex flex-col gap-4"
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
             setError(null);
             if (!nameOk(displayName)) return setError(nameHelp(lang));
             if (!handleValid || handleFree === false) return;
+            const problem = emailProblem();
+            if (problem) return setError(problem);
+            if (contactMode === "phone" && !phone) return setError(lang === "fr" ? "Numéro non valide. Exemple : 07 01 02 03 04." : "Invalid number. Example: 07 01 02 03 04.");
             setStep(2);
           }}
         >
           <label>
             <span className="label">{t.auth.displayName}</span>
-            <input className="input" required minLength={2} maxLength={50} autoFocus autoComplete="name" value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
+            <input className="input" required minLength={2} maxLength={50} autoFocus autoComplete="name" autoCorrect="off" enterKeyHint="next" value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
             {displayName.trim().length > 0 && !nameOk(displayName) && <span className="mt-1 block text-[13px] text-muted">{nameHelp(lang)}</span>}
           </label>
           <label>
@@ -125,7 +136,9 @@ export function SignupForm({ lang, phoneEnabled = false }: { lang: "fr" | "en"; 
                 maxLength={20}
                 autoComplete="username"
                 autoCapitalize="none"
+                autoCorrect="off"
                 spellCheck={false}
+                enterKeyHint="next"
                 value={handle}
                 onChange={(e) => { setHandleTouched(true); setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, "")); }}
               />
@@ -162,6 +175,7 @@ export function SignupForm({ lang, phoneEnabled = false }: { lang: "fr" | "en"; 
       {step === 2 && (
         <form
           className="flex flex-col gap-5"
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
             if (!votingPlaceComplete(place)) return;
@@ -175,9 +189,9 @@ export function SignupForm({ lang, phoneEnabled = false }: { lang: "fr" | "en"; 
           {error && <p role="alert" className="text-[14px] font-medium text-orange">{error}</p>}
           <p className="text-[13px] leading-relaxed text-muted">
             {lang === "fr" ? "En créant un compte, vous acceptez les " : "By creating an account you accept the "}
-            <Link href="/regles" target="_blank" className="font-semibold text-green-deep hover:underline">{lang === "fr" ? "règles de la communauté" : "community rules"}</Link>
+            <LegalLink doc="rules" lang={lang}>{lang === "fr" ? "règles de la communauté" : "community rules"}</LegalLink>
             {lang === "fr" ? " et la " : " and the "}
-            <Link href="/confidentialite" target="_blank" className="font-semibold text-green-deep hover:underline">{lang === "fr" ? "politique de confidentialité" : "privacy policy"}</Link>.
+            <LegalLink doc="privacy" lang={lang}>{lang === "fr" ? "politique de confidentialité" : "privacy policy"}</LegalLink>.
           </p>
           <div className="flex gap-2">
             <button type="button" className="btn-ghost" onClick={() => setStep(1)}>{t.auth.back}</button>

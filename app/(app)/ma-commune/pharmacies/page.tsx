@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CommunePicker, PharmacyRow, SourceNote } from "@/app/components/everyday";
+import { PharmacyRow, SourceNote } from "@/app/components/everyday";
+import { CommunePicker } from "../commune-picker";
 import { PharmacyImport } from "@/app/components/everyday-forms";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
 import { communeById } from "@/lib/ci-geo";

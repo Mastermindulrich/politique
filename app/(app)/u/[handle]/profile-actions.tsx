@@ -1,10 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { FollowButton } from "@/app/components/follow-button";
 import { ReportDialog } from "@/app/components/post/report-dialog";
 import { I } from "@/app/components/ui/icons";
+import { ActionSheet, useConfirm, type SheetAction } from "@/app/components/ui/sheet";
+import { haptic } from "@/lib/haptics";
 import { moderate, startConversation, toggleBlock, toggleMute } from "@/lib/actions";
 import { t as dict } from "@/lib/i18n";
 
@@ -12,55 +14,121 @@ type Props = { userId: string; lang: "fr" | "en"; signedIn: boolean; following: 
 
 export function ProfileActions({ userId, lang, signedIn, following, blocked: b0, muted: m0, isModerator, suspended, blockedMe = false }: Props) {
   const t = dict(lang);
+  const fr = lang === "fr";
   const router = useRouter();
+  const ask = useConfirm();
   const [menu, setMenu] = useState(false);
+  const [phone, setPhone] = useState(false);
   const [blocked, setBlocked] = useState(b0);
   const [muted, setMuted] = useState(m0);
   const [report, setReport] = useState(false);
   const [pending, start] = useTransition();
+
+  // On a phone the menu rises from the bottom edge, where the thumb already is; on a wide screen
+  // it stays the small panel hanging under the button.
+  useEffect(() => {
+    const narrow = window.matchMedia("(max-width: 639px)");
+    const read = () => setPhone(narrow.matches);
+    read();
+    narrow.addEventListener("change", read);
+    return () => narrow.removeEventListener("change", read);
+  }, []);
+
+  const toggleMuted = () => {
+    const on = !muted;
+    setMuted(on);
+    start(() => void toggleMute(userId, on));
+  };
+
+  // Blocking, suspending and banning are asked for first: they are not something to do by mistake.
+  const askThenBlock = () =>
+    void (async () => {
+      const on = !blocked;
+      if (on && !(await ask({
+        title: fr ? "Bloquer ce compte ?" : "Block this account?",
+        body: fr ? "Vous ne verrez plus ses publications et il ne pourra plus vous suivre ni vous écrire." : "You will no longer see their posts, and they cannot follow you or write to you.",
+        confirm: t.profile.block,
+        cancel: t.common.cancel,
+        danger: true,
+      }))) return;
+      setBlocked(on);
+      start(async () => {
+        await toggleBlock(userId, on);
+        router.refresh();
+      });
+    })();
+
+  const askThenModerate = (action: "suspend" | "ban" | "unban") =>
+    void (async () => {
+      if (action !== "unban") {
+        const ok = await ask({
+          title: action === "suspend" ? t.admin.suspend7 : t.admin.ban,
+          body: action === "suspend"
+            ? fr ? "Le compte ne pourra plus publier pendant sept jours. La personne en est prévenue." : "The account cannot post for seven days. The person is told."
+            : fr ? "Le compte est fermé définitivement." : "The account is closed for good.",
+          confirm: action === "suspend" ? t.admin.suspend7 : t.admin.ban,
+          cancel: t.common.cancel,
+          danger: true,
+        });
+        if (!ok) return;
+      }
+      start(async () => {
+        await moderate({ userId, action });
+        router.refresh();
+      });
+    })();
+
+  const actions: SheetAction[] = [
+    { label: muted ? t.profile.unmute : t.profile.mute, onSelect: toggleMuted },
+    { label: blocked ? t.profile.unblock : t.profile.block, onSelect: askThenBlock, danger: !blocked },
+    { label: t.profile.report, icon: <I.flag className="h-[18px] w-[18px]" />, onSelect: () => setReport(true) },
+    ...(isModerator
+      ? suspended
+        ? [{ label: fr ? "Lever la suspension" : "Lift suspension", onSelect: () => askThenModerate("unban") }]
+        : [
+            { label: t.admin.suspend7, onSelect: () => askThenModerate("suspend"), danger: true },
+            { label: t.admin.ban, onSelect: () => askThenModerate("ban"), danger: true },
+          ]
+      : []),
+  ];
 
   const item = "flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60";
   return (
     <div className="flex items-center gap-2">
       {signedIn && (
         <div className="relative">
-          <button type="button" aria-label={t.nav.more} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)} className="btn-ghost btn-sm w-9 !px-0">
+          <button
+            type="button"
+            aria-label={t.nav.more}
+            aria-haspopup="menu"
+            aria-expanded={menu}
+            onClick={() => { haptic("light"); setMenu((m) => !m); }}
+            className="icon-btn text-ink"
+          >
             <I.more className="h-5 w-5" />
           </button>
-          {menu && (
-            <>
-              <div className="fixed inset-0 z-10" onClick={() => setMenu(false)} />
-              <div role="menu" className="fade-in absolute right-0 z-20 mt-1 w-60 overflow-hidden rounded-2xl border border-line/70 bg-card py-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.06)]">
-                <button role="menuitem" type="button" className={item} onClick={() => { setMenu(false); const on = !muted; setMuted(on); start(() => void toggleMute(userId, on)); }}>
-                  {muted ? t.profile.unmute : t.profile.mute}
-                </button>
-                <button role="menuitem" type="button" className={item} onClick={() => { setMenu(false); const on = !blocked; setBlocked(on); start(async () => { await toggleBlock(userId, on); router.refresh(); }); }}>
-                  {blocked ? t.profile.unblock : t.profile.block}
-                </button>
-                <button role="menuitem" type="button" className={item} onClick={() => { setMenu(false); setReport(true); }}>
-                  <I.flag className="h-[18px] w-[18px]" /> {t.profile.report}
-                </button>
-                {isModerator && (
-                  <>
-                    <hr className="my-1 border-line" />
-                    {suspended ? (
-                      <button role="menuitem" type="button" className={item} onClick={() => { setMenu(false); start(async () => { await moderate({ userId, action: "unban" }); router.refresh(); }); }}>
-                        {lang === "fr" ? "Lever la suspension" : "Lift suspension"}
-                      </button>
-                    ) : (
-                      <>
-                        <button role="menuitem" type="button" className={`${item} text-orange`} onClick={() => { setMenu(false); start(async () => { await moderate({ userId, action: "suspend" }); router.refresh(); }); }}>
-                          {t.admin.suspend7}
-                        </button>
-                        <button role="menuitem" type="button" className={`${item} text-orange`} onClick={() => { setMenu(false); start(async () => { await moderate({ userId, action: "ban" }); router.refresh(); }); }}>
-                          {t.admin.ban}
-                        </button>
-                      </>
-                    )}
-                  </>
-                )}
-              </div>
-            </>
+          {phone ? (
+            <ActionSheet open={menu} onClose={() => setMenu(false)} actions={actions} cancel={t.common.cancel} />
+          ) : (
+            menu && (
+              <>
+                <div className="fixed inset-0 z-10" onClick={() => setMenu(false)} />
+                <div role="menu" className="fade-in absolute right-0 z-20 mt-1 w-60 overflow-hidden rounded-2xl border border-line/70 bg-card py-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.06)]">
+                  {actions.map((a) => (
+                    <button
+                      key={a.label}
+                      role="menuitem"
+                      type="button"
+                      className={`${item} ${a.danger ? "text-orange" : ""}`}
+                      onClick={() => { setMenu(false); a.onSelect(); }}
+                    >
+                      {a.icon}
+                      {a.label}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )
           )}
         </div>
       )}
@@ -69,9 +137,10 @@ export function ProfileActions({ userId, lang, signedIn, following, blocked: b0,
           type="button"
           aria-label={t.profile.message}
           disabled={pending}
-          className="btn-ghost btn-sm w-9 !px-0"
+          className="icon-btn text-ink"
           onClick={() =>
             start(async () => {
+              haptic("light");
               const r = await startConversation(userId);
               if (r.ok && r.data) router.push(`/messages/${r.data.id}`);
             })
@@ -81,7 +150,7 @@ export function ProfileActions({ userId, lang, signedIn, following, blocked: b0,
         </button>
       )}
       {blocked ? (
-        <span className="chip bg-orange-soft text-orange">{lang === "fr" ? "Bloqué" : "Blocked"}</span>
+        <span className="chip bg-orange-soft text-orange">{fr ? "Bloqué" : "Blocked"}</span>
       ) : blockedMe ? null : (
         <FollowButton userId={userId} initial={following} lang={lang} signedIn={signedIn} />
       )}

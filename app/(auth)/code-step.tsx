@@ -1,22 +1,35 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { verifyCode } from "@/lib/auth-actions";
 import { t as dict } from "@/lib/i18n";
 import { formatPhone } from "@/lib/phone";
 import { Spinner } from "@/app/components/ui/spinner";
 
+/** How long before a second code can be asked for. */
+const RESEND_WAIT = 30;
+
 /** Second half of both log-in and sign-up: type the code received by email. */
 export function CodeStep({ email, lang, onDone, onResend, onBack, signup }: { email: string; lang: "fr" | "en"; onDone: () => void; onResend: () => Promise<boolean>; onBack: () => void; signup?: Parameters<typeof verifyCode>[2] }) {
   const t = dict(lang);
+  const fr = lang === "fr";
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [resent, setResent] = useState(false);
+  const [left, setLeft] = useState(0);
   const [pending, start] = useTransition();
+  const form = useRef<HTMLFormElement>(null);
   const byPhone = !email.includes("@");
+
+  // Counts the wait down so the button can say how long is left instead of just being dead.
+  useEffect(() => {
+    if (left <= 0) return;
+    const id = window.setTimeout(() => setLeft((s) => s - 1), 1000);
+    return () => window.clearTimeout(id);
+  }, [left]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (code.length < 6) return setError(fr ? "Tapez les six chiffres du code." : "Type the six digits of the code.");
     start(async () => {
       setError(null);
       const r = await verifyCode(email, code, signup);
@@ -26,36 +39,47 @@ export function CodeStep({ email, lang, onDone, onResend, onBack, signup }: { em
   };
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4">
+    <form ref={form} noValidate onSubmit={submit} className="flex flex-col gap-4">
       <p className="text-[15px] text-muted">
-        {t.auth.codeSent} <b className="break-all text-ink">{byPhone ? formatPhone(email) : email}</b>{byPhone ? (lang === "fr" ? " par WhatsApp ou SMS" : " by WhatsApp or SMS") : ""}.
+        {t.auth.codeSent} <b className="break-all text-ink">{byPhone ? formatPhone(email) : email}</b>{byPhone ? (fr ? " par WhatsApp ou SMS" : " by WhatsApp or SMS") : ""}.
       </p>
       <label>
-        <span className="label">{byPhone ? (lang === "fr" ? "Code reçu" : "Code received") : t.auth.code}</span>
+        <span className="label">{byPhone ? (fr ? "Code reçu" : "Code received") : t.auth.code}</span>
         <input
           className="input text-center font-display text-[22px] tracking-[0.3em]"
           inputMode="numeric"
+          enterKeyHint="done"
           autoComplete="one-time-code"
-          pattern="[0-9 ]{6,9}"
-          maxLength={9}
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           required
           autoFocus
           value={code}
-          onChange={(e) => setCode(e.target.value.replace(/[^\d ]/g, ""))}
+          onChange={(e) => {
+            const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
+            setCode(digits);
+            setError(null);
+            // The phone fills the code in by itself: the step should not then wait for a tap.
+            if (digits.length === 6) window.setTimeout(() => form.current?.requestSubmit(), 0);
+          }}
         />
       </label>
       {!byPhone && <p className="text-[13px] text-muted">{t.auth.spamHint}</p>}
       {error && <p role="alert" className="text-[14px] font-medium text-orange">{error}</p>}
-      <button type="submit" className="btn-primary" disabled={pending || code.replace(/\s/g, "").length < 6}>{pending && <Spinner />}<span>{t.auth.verify}</span></button>
+      <button type="submit" className="btn-primary" disabled={pending || code.length < 6}>{pending && <Spinner />}<span>{t.auth.verify}</span></button>
       <div className="flex items-center justify-between text-[14px]">
-        <button type="button" className="font-semibold text-muted hover:text-ink" onClick={onBack}>{t.auth.back}</button>
+        <button type="button" className="text-action !text-muted" onClick={onBack}>{t.auth.back}</button>
         <button
           type="button"
-          className="font-semibold text-green-deep hover:underline disabled:opacity-60"
-          disabled={pending || resent}
-          onClick={() => start(async () => { if (await onResend()) setResent(true); else setError(t.auth.error); })}
+          className="text-action disabled:opacity-60"
+          disabled={pending || left > 0}
+          onClick={() => start(async () => {
+            if (await onResend()) setLeft(RESEND_WAIT);
+            else setError(t.auth.error);
+          })}
         >
-          {resent ? `${t.auth.resend} ✓` : t.auth.resend}
+          {left > 0 ? `${t.auth.resend} · ${left} s` : t.auth.resend}
         </button>
       </div>
     </form>

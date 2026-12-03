@@ -1,7 +1,9 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 import { createPost } from "@/lib/actions";
+import { haptic } from "@/lib/haptics";
 import { previewLink } from "@/lib/social-actions";
 import { communes } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
@@ -28,13 +30,21 @@ type Props = {
   compact?: boolean;
   defaultCommuneId?: number | null;
   onPosted?: (id: string) => void;
+  /**
+   * CSS selector of an element elsewhere on the page that should hold the "Publier" button, so a
+   * parent can put it in a sheet's header where a phone expects it. Without it the button stays
+   * at the bottom of the composer, as before.
+   */
+  actionsSlot?: string;
 };
 
-export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, autoFocus, compact, defaultCommuneId = null, onPosted }: Props) {
+export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, autoFocus, compact, defaultCommuneId = null, onPosted, actionsSlot }: Props) {
   const t = dict(lang);
   const [text, setText] = useState("");
   const [media, setMedia] = useState<Media[]>([]);
   const [uploading, setUploading] = useState(false);
+  // The photos chosen a moment ago, shown from the phone's own copy while they travel.
+  const [previews, setPreviews] = useState<{ url: string; video: boolean }[]>([]);
   const [poll, setPoll] = useState<{ options: string[]; days: number } | null>(null);
   const [communeId, setCommuneId] = useState<number | null>(defaultCommuneId);
   const [showPlace, setShowPlace] = useState(false);
@@ -43,6 +53,13 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   const fileRef = useRef<HTMLInputElement>(null);
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const [mention, setMention] = useState<{ start: number; q: string } | null>(null);
+  // The button can be asked to live in a header elsewhere on the page; that element only exists
+  // once the page is in the browser.
+  const [slot, setSlot] = useState<Element | null>(null);
+  useEffect(() => {
+    if (!actionsSlot) return;
+    setSlot(document.querySelector(actionsSlot));
+  }, [actionsSlot]);
   const pickMention = (handle: string) => {
     const el = areaRef.current;
     if (!el || !mention) return;
@@ -77,13 +94,17 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
     if (!files?.length) return;
     setError(null);
     setUploading(true);
+    const chosen = Array.from(files).slice(0, 4 - media.length);
+    // Waiting on the network before anything appears feels broken; the phone already has the file.
+    const shown = chosen.map((f) => ({ url: URL.createObjectURL(f), video: f.type.startsWith("video/") }));
+    setPreviews(shown);
     try {
       const supabase = await browserClient();
       const { data: auth } = await supabase.auth.getUser();
       const uid = auth.user?.id;
       if (!uid) throw new Error("auth");
       const next: Media[] = [];
-      for (const original of Array.from(files).slice(0, 4 - media.length)) {
+      for (const original of chosen) {
         const isVideo = original.type.startsWith("video/");
         // Photos go up in their original quality, without their hidden metadata (GPS position).
         const small = isVideo ? null : await prepareImage(original, "post");
@@ -112,9 +133,12 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
       setMedia((m) => [...m, ...next].slice(0, 4));
       if (next.length) setPoll(null);
     } catch {
+      haptic("error");
       setError(t.common.error);
     } finally {
       setUploading(false);
+      setPreviews([]);
+      shown.forEach((p) => URL.revokeObjectURL(p.url));
       if (fileRef.current) fileRef.current.value = "";
     }
   }
@@ -134,6 +158,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         noLink: Boolean(url && url === noCard),
       });
       if (!r.ok) {
+        haptic("error");
         setError(errorText(r.error, lang, t.common.error));
         return;
       }
@@ -147,8 +172,15 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
     });
   }
 
+  const publish = (
+    <button type="button" onClick={submit} disabled={!canPost} className="btn-primary btn-sm h-9 px-4">
+      {parentId ? t.composer.reply : t.composer.post}
+    </button>
+  );
+
   return (
     <div>
+      {actionsSlot && slot && createPortal(publish, slot)}
       {replyTo && (
         <div className="mb-1 text-[13px] text-muted">
           {t.feed.replyingTo} <span className="text-green-deep">@{replyTo}</span>
@@ -186,12 +218,12 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         </div>
       )}
 
-      {media.length > 0 && (
-        <ul className={`mb-2 grid gap-2 ${media.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+      {(media.length > 0 || previews.length > 0) && (
+        <ul className={`mb-2 grid gap-2 ${media.length + previews.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
           {media.map((m, i) => (
             <li key={m.url} className="relative overflow-hidden rounded-2xl border border-line bg-paper">
               {m.type === "video" ? <video src={m.url} className="max-h-64 w-full bg-black" controls preload="metadata" /> : <img src={m.url} alt="" className="max-h-64 w-full object-cover" />}
-              <button type="button" aria-label={t.composer.remove} onClick={() => setMedia((x) => x.filter((_, j) => j !== i))} className="absolute right-2 top-2 rounded-full bg-black/70 p-1.5 text-white">
+              <button type="button" aria-label={t.composer.remove} onClick={() => setMedia((x) => x.filter((_, j) => j !== i))} className="absolute right-2 top-2 rounded-full bg-black/70 p-1.5 text-white before:absolute before:-inset-2 before:content-['']">
                 <I.x className="h-4 w-4" />
               </button>
               {m.type === "image" && (
@@ -205,6 +237,12 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
                   className="w-full border-t border-line bg-card px-3 py-2 text-[16px] focus:outline-none sm:text-[13px]"
                 />
               )}
+            </li>
+          ))}
+          {previews.map((p) => (
+            <li key={p.url} className="relative overflow-hidden rounded-2xl border border-line bg-paper">
+              {p.video ? <video src={p.url} muted playsInline className="max-h-64 w-full bg-black object-cover" /> : <img src={p.url} alt="" className="max-h-64 w-full object-cover" />}
+              <span className="absolute inset-0 flex items-center justify-center bg-black/35 text-[13px] font-semibold text-white">{t.composer.uploading}</span>
             </li>
           ))}
         </ul>
@@ -230,7 +268,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
                   onChange={(e) => setPoll((p) => p && { ...p, options: p.options.map((x, j) => (j === i ? e.target.value : x)) })}
                 />
                 {poll.options.length > 2 && (
-                  <button type="button" aria-label={t.composer.remove} className="rounded-full p-2 text-muted hover:bg-paper active:bg-line/50" onClick={() => setPoll((p) => p && { ...p, options: p.options.filter((_, j) => j !== i) })}>
+                  <button type="button" aria-label={t.composer.remove} className="icon-btn" onClick={() => setPoll((p) => p && { ...p, options: p.options.filter((_, j) => j !== i) })}>
                     <I.x className="h-4 w-4" />
                   </button>
                 )}
@@ -239,7 +277,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
           </div>
           <div className="mt-2 flex items-center justify-between gap-2">
             {poll.options.length < 4 ? (
-              <button type="button" className="text-[14px] font-semibold text-green-deep" onClick={() => setPoll((p) => p && { ...p, options: [...p.options, ""] })}>
+              <button type="button" className="text-action text-[14px]" onClick={() => { haptic("selection"); setPoll((p) => p && { ...p, options: [...p.options, ""] }); }}>
                 + {t.composer.option}
               </button>
             ) : <span />}
@@ -251,7 +289,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
                 ))}
               </select>
             </label>
-            <button type="button" className="text-[13px] font-semibold text-orange" onClick={() => setPoll(null)}>{t.composer.remove}</button>
+            <button type="button" className="text-action text-[13px] text-orange" onClick={() => setPoll(null)}>{t.composer.remove}</button>
           </div>
         </div>
       )}
@@ -271,18 +309,18 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
       {error && <p role="alert" className="mb-2 text-[13px] font-medium text-orange">{error}</p>}
 
       <div className="flex items-center justify-between gap-2 border-t border-line pt-2">
-        <div className="-ml-2 flex items-center text-green-deep">
+        <div className="-ml-1.5 flex items-center gap-0.5 text-green-deep">
           <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" multiple hidden onChange={(e) => onFiles(e.target.files)} />
-          <button type="button" aria-label={t.composer.addImage} disabled={media.length >= 4 || Boolean(poll) || uploading} onClick={() => fileRef.current?.click()} className="rounded-full p-2 hover:bg-green-soft disabled:opacity-40">
+          <button type="button" aria-label={t.composer.addImage} disabled={media.length >= 4 || Boolean(poll) || uploading} onClick={() => fileRef.current?.click()} className="icon-btn text-green-deep hover:bg-green-soft hover:text-green-deep disabled:opacity-40">
             <I.image className="h-5 w-5" />
           </button>
           {!parentId && !quotedId && (
-            <button type="button" aria-label={t.composer.addPoll} aria-pressed={Boolean(poll)} disabled={media.length > 0} onClick={() => setPoll((p) => (p ? null : { options: ["", ""], days: 3 }))} className="rounded-full p-2 hover:bg-green-soft disabled:opacity-40">
+            <button type="button" aria-label={t.composer.addPoll} aria-pressed={Boolean(poll)} disabled={media.length > 0} onClick={() => { haptic("selection"); setPoll((p) => (p ? null : { options: ["", ""], days: 3 })); }} className="icon-btn text-green-deep hover:bg-green-soft hover:text-green-deep disabled:opacity-40">
               <I.poll className="h-5 w-5" />
             </button>
           )}
           {!parentId && (
-            <button type="button" aria-label={t.composer.location} aria-pressed={showPlace} onClick={() => setShowPlace((s) => !s)} className={`rounded-full p-2 hover:bg-green-soft ${communeId ? "bg-green-soft" : ""}`}>
+            <button type="button" aria-label={t.composer.location} aria-pressed={showPlace} onClick={() => { haptic("selection"); setShowPlace((s) => !s); }} className={`icon-btn text-green-deep hover:bg-green-soft hover:text-green-deep ${communeId ? "bg-green-soft" : ""}`}>
               <I.pin className="h-5 w-5" />
             </button>
           )}
@@ -294,9 +332,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
               {left}
             </span>
           )}
-          <button type="button" onClick={submit} disabled={!canPost} className="btn-primary btn-sm">
-            {parentId ? t.composer.reply : t.composer.post}
-          </button>
+          {!actionsSlot && publish}
         </div>
       </div>
     </div>

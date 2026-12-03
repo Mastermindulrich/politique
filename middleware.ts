@@ -6,6 +6,10 @@ const PROTECTED = ["/accueil", "/notifications", "/messages", "/mes-elus", "/par
 // Members-only pages whose sub-pages stay public (on-duty pharmacies, prices, useful numbers...).
 const PROTECTED_EXACT = ["/ma-commune", "/demarches/rappels"];
 const AUTH_PAGES = ["/connexion", "/inscription", "/rejoindre"];
+// Inside the iPhone and Android apps there is no website to browse: someone who is not signed in
+// gets the join screen and nothing else. The stores require the rules and the privacy notice to
+// stay reachable from there, and /auth carries the link sent by e-mail.
+const OPEN_IN_APP = ["/rejoindre", "/connexion", "/inscription", "/regles", "/confidentialite", "/auth"];
 // The landing pages are static: members are sent to their feed from here instead.
 const LANDING = ["/", "/en"];
 
@@ -48,9 +52,13 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(to);
   };
 
+  const inApp = (req.headers.get("user-agent") || "").includes("PolitiqueApp");
+
   // Visitors carry no session cookie: nothing to check or refresh, so no network call.
   const hasSession = req.cookies.getAll().some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
   if (!hasSession) {
+    // In the app, every other address leads to the join screen (see OPEN_IN_APP).
+    if (inApp && !within(path, OPEN_IN_APP)) return LANDING.includes(path) ? NextResponse.redirect(new URL("/rejoindre", req.url)) : toJoin();
     // A visitor who chose English gets the English landing page.
     if (path === "/" && req.cookies.get("lang")?.value === "en") {
       const to = req.nextUrl.clone();
@@ -92,6 +100,9 @@ export async function middleware(req: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const signedIn = Boolean(data?.claims?.sub);
 
+  // The session has run out: in the app that means the join screen again, not a public page.
+  if (!signedIn && inApp && !within(path, OPEN_IN_APP))
+    return withCookies(LANDING.includes(path) ? NextResponse.redirect(new URL("/rejoindre", req.url)) : toJoin(), res);
   if (!signedIn && (within(path, PROTECTED) || PROTECTED_EXACT.includes(path))) return withCookies(toLogin(), res);
   if (signedIn && (within(path, AUTH_PAGES) || LANDING.includes(path))) {
     const to = req.nextUrl.clone();

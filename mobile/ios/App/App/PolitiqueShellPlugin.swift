@@ -13,10 +13,74 @@ public class PolitiqueShellPlugin: CAPPlugin, CAPBridgedPlugin {
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "setTheme", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setBadge", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "haptic", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "primeHaptics", returnType: CAPPluginReturnPromise),
     ]
 
     /// Set by MainViewController.
     var onTheme: ((Bool) -> Void)?
+
+    /// The Taptic Engine only answers a generator that was woken shortly before. Building one for
+    /// each tap (what the stock Haptics plugin does) often gives nothing at all, so the generators
+    /// are kept here, woken when the page loads and woken again after every tap.
+    private lazy var light = UIImpactFeedbackGenerator(style: .light)
+    private lazy var medium = UIImpactFeedbackGenerator(style: .medium)
+    private lazy var heavy = UIImpactFeedbackGenerator(style: .heavy)
+    private lazy var rigid: UIImpactFeedbackGenerator = {
+        if #available(iOS 13.0, *) { return UIImpactFeedbackGenerator(style: .rigid) }
+        return UIImpactFeedbackGenerator(style: .heavy)
+    }()
+    private lazy var selection = UISelectionFeedbackGenerator()
+    private lazy var notice = UINotificationFeedbackGenerator()
+
+    /// Wake the engine, so the first tap of the session is felt like the others.
+    @objc func primeHaptics(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { self.prepareAll() }
+        call.resolve()
+    }
+
+    private func prepareAll() {
+        light.prepare()
+        medium.prepare()
+        heavy.prepare()
+        rigid.prepare()
+        selection.prepare()
+        notice.prepare()
+    }
+
+    /// One tap felt in the hand. `style`: light, medium, heavy, rigid, selection, success, warning, error.
+    @objc func haptic(_ call: CAPPluginCall) {
+        let style = (call.getString("style") ?? "light").lowercased()
+        DispatchQueue.main.async {
+            switch style {
+            case "selection":
+                self.selection.selectionChanged()
+                self.selection.prepare()
+            case "success":
+                self.notice.notificationOccurred(.success)
+                self.notice.prepare()
+            case "warning":
+                self.notice.notificationOccurred(.warning)
+                self.notice.prepare()
+            case "error":
+                self.notice.notificationOccurred(.error)
+                self.notice.prepare()
+            case "medium":
+                self.medium.impactOccurred()
+                self.medium.prepare()
+            case "heavy":
+                self.heavy.impactOccurred()
+                self.heavy.prepare()
+            case "rigid":
+                self.rigid.impactOccurred()
+                self.rigid.prepare()
+            default:
+                self.light.impactOccurred()
+                self.light.prepare()
+            }
+        }
+        call.resolve()
+    }
 
     @objc func setTheme(_ call: CAPPluginCall) {
         let dark = call.getBool("dark") ?? false

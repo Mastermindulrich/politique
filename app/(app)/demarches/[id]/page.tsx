@@ -95,7 +95,7 @@ export default async function DemarchePage({ params }: { params: Promise<{ id: s
             <ul className="mt-2 grid gap-2">
               {d.links.map((l) => (
                 <li key={l.u}>
-                  <a href={l.u} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 rounded-2xl border border-line px-3.5 py-3 text-[15px] font-semibold hover:bg-paper/60 active:bg-line/50">
+                  <a href={l.u} target="_blank" rel="noopener noreferrer" className="tap-row flex items-center justify-between gap-3 rounded-2xl border border-line px-3.5 py-3 text-[15px] font-semibold">
                     {l.l}
                     <I.share className="h-4 w-4 flex-none text-muted" />
                   </a>
@@ -110,7 +110,7 @@ export default async function DemarchePage({ params }: { params: Promise<{ id: s
         <footer className="mt-6 border-t border-line pt-4 text-[12px] leading-relaxed text-muted">
           <p>{fr ? "Source" : "Source"} : <a href={d.source} target="_blank" rel="noopener noreferrer" className="break-all underline">{d.source.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a></p>
           <p className="mt-1">{fr ? `Vérifié le ${d.checked}.` : `Checked on ${d.checked}.`} {fr ? "Les montants, délais et pièces peuvent changer : confirmez auprès du service avant de vous déplacer. POLITIQUE n'est pas un service de l'État et ne collecte aucun paiement." : "Fees, delays and documents can change: confirm with the office before going. POLITIQUE is not a government service and collects no payment."}</p>
-          <Link href="/demarches" className="mt-3 inline-block font-semibold text-green-deep hover:underline">{fr ? "← Toutes les démarches" : "← All procedures"}</Link>
+          <Link href="/demarches" className="text-action mt-3">{fr ? "← Toutes les démarches" : "← All procedures"}</Link>
         </footer>
       </article>
     </>

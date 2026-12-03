@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { haptic } from "@/lib/haptics";
 import { I } from "@/app/components/ui/icons";
 import { zipStore } from "@/lib/zip-store";
 
@@ -18,13 +19,15 @@ export function LibraryPicker({ items, lang }: { items: PickerItem[]; lang: "fr"
   const total = picked.reduce((n, i) => n + i.bytes, 0);
   const all = picked.length === items.length;
 
-  const toggle = (id: string) =>
+  const toggle = (id: string) => {
+    haptic("selection");
     setChosen((s) => {
       const n = new Set(s);
       if (n.has(id)) n.delete(id);
       else n.add(id);
       return n;
     });
+  };
 
   function save(blob: Blob, name: string) {
     const url = URL.createObjectURL(blob);
@@ -68,7 +71,7 @@ export function LibraryPicker({ items, lang }: { items: PickerItem[]; lang: "fr"
     <section className="border-b border-line px-4 py-5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="section-title">{fr ? "Composer mon dossier" : "Build my bundle"}</h2>
-        <button type="button" onClick={() => setChosen(all ? new Set() : new Set(items.map((i) => i.id)))} className="text-[13px] font-semibold text-green-deep hover:underline">
+        <button type="button" onClick={() => { haptic("selection"); setChosen(all ? new Set() : new Set(items.map((i) => i.id))); }} className="text-action text-[13px]">
           {all ? (fr ? "Tout décocher" : "Clear all") : fr ? "Tout cocher" : "Select all"}
         </button>
       </div>

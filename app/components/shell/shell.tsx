@@ -10,6 +10,7 @@ import { Avatar } from "../ui/avatar";
 import { NameBadge } from "../ui/badge";
 import { FollowButton } from "../follow-button";
 import { NavLinks, MobileNav, ComposeFab } from "./nav";
+import { BackButton } from "./back-button";
 import { SearchBox } from "./search-box";
 import { NotificationCenter } from "../notify/notification-center";
 import { I } from "../ui/icons";
@@ -56,9 +57,9 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
   const staff = Boolean(viewer?.is_admin || viewer?.is_owner);
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-[1280px] justify-center">
+    <div className="mx-auto flex min-h-[100dvh] w-full max-w-[1280px] justify-center">
       {/* Left rail */}
-      <header className="sticky top-0 hidden h-screen w-[72px] flex-none flex-col justify-between border-r border-line px-2 py-3 sm:flex xl:w-[260px] xl:px-4">
+      <header className="sticky top-0 hidden h-[100dvh] w-[72px] flex-none flex-col justify-between border-r border-line px-2 py-3 sm:flex xl:w-[260px] xl:px-4">
         <div className="flex flex-col gap-1">
           <Link href={viewer ? "/accueil" : "/"} className="tap mb-2 flex h-12 items-center rounded-full px-3" aria-label="POLITIQUE">
             <Wordmark />
@@ -94,11 +95,11 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
       </header>
 
       {/* Main column */}
-      <main className={`min-h-screen w-full min-w-0 max-w-[620px] border-line sm:border-r sm:pb-0 ${viewer ? "pb-[calc(4.5rem+env(safe-area-inset-bottom))]" : "pb-[calc(8.5rem+env(safe-area-inset-bottom))]"}`}>{children}</main>
+      <main className={`min-h-[100dvh] w-full min-w-0 max-w-[620px] border-line sm:border-r sm:pb-0 ${viewer ? "pb-[calc(4.5rem+env(safe-area-inset-bottom))]" : "pb-[calc(8.5rem+env(safe-area-inset-bottom))]"}`}>{children}</main>
 
       {/* Right rail: streamed in after the page, so a slow list never holds the page back. */}
       {!hideRight && (
-        <aside className="sticky top-0 hidden h-screen w-[340px] flex-none flex-col gap-4 overflow-y-auto px-5 py-3 lg:flex">
+        <aside className="sticky top-0 hidden h-[100dvh] w-[340px] flex-none flex-col gap-4 overflow-y-auto px-5 py-3 lg:flex">
           <SearchBox placeholder={t.explore.search} hideOn="/explorer" />
           {!viewer && <JoinCard lang={lang} />}
           <Suspense fallback={<RailSkeleton />}>
@@ -221,14 +222,15 @@ async function RightRail({ viewer, lang }: { viewer: Profile | null; lang: "fr" 
 }
 
 /** Sticky page title bar for the main column. */
-export function PageHeader({ title, subtitle, back, children }: { title: string; subtitle?: string; back?: string; children?: React.ReactNode }) {
+export function PageHeader({ title, subtitle, back, backLabel, children }: { title: string; subtitle?: string; back?: string; backLabel?: string; children?: React.ReactNode }) {
   return (
     <div className="bar sticky top-0 z-30 border-b">
       <div className="flex min-h-[54px] items-center gap-2 px-4 py-1.5">
+        {/* A real back, not a link to a parent page: the screen behind comes back where it was. */}
         {back && (
-          <Link href={back} aria-label="Retour" className="tap relative -ml-2 mr-1 flex h-9 w-9 before:absolute before:-inset-1 before:content-[''] flex-none items-center justify-center rounded-full text-ink hover:bg-paper active:bg-line/70">
+          <BackButton to={back} label={backLabel ?? "Retour"} className="tap relative -ml-2 mr-1 flex h-9 w-9 before:absolute before:-inset-1 before:content-[''] flex-none items-center justify-center rounded-full text-ink hover:bg-paper active:bg-line/70">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>
-          </Link>
+          </BackButton>
         )}
         <div className="min-w-0 flex-1">
           <h1 className="truncate font-display text-[19px] font-bold leading-tight tracking-[-0.01em]">{title}</h1>
@@ -240,24 +242,7 @@ export function PageHeader({ title, subtitle, back, children }: { title: string;
   );
 }
 
-/**
- * Underlined tab strip (feed, profile, official). Like X: the green bar is as wide as the
- * label, the strip scrolls sideways instead of wrapping when the labels don't fit.
- */
-export function Tabs({ label, items, className = "" }: { label: string; items: { href: string; label: string; on: boolean; phoneOnly?: boolean }[]; className?: string }) {
-  return (
-    <nav aria-label={label} className={`no-scrollbar flex overflow-x-auto ${className}`}>
-      {items.map((x) => (
-        <Link key={x.href} href={x.href} aria-current={x.on ? "page" : undefined} className={`tap-row flex h-[52px] min-w-fit flex-1 items-stretch justify-center whitespace-nowrap px-4 text-[15px] ${x.phoneOnly ? "sm:hidden" : ""}`}>
-          <span className={`relative flex items-center ${x.on ? "font-bold text-ink" : "font-medium text-muted"}`}>
-            {x.label}
-            <span aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-1 rounded-full transition-colors ${x.on ? "bg-green" : "bg-transparent"}`} />
-          </span>
-        </Link>
-      ))}
-    </nav>
-  );
-}
+export { Tabs } from "./tabs";
 
 export function Empty({ children }: { children: React.ReactNode }) {
   return <div className="mx-auto max-w-[340px] px-6 py-16 text-center text-[15px] leading-relaxed text-muted">{children}</div>;

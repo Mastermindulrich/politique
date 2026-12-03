@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
 import { stickerPacks } from "@/lib/stickers";
 import type { DmGif } from "@/lib/types";
@@ -39,7 +40,11 @@ export function rememberEmoji(e: string) {
 }
 
 /** Every emoji, by group, with a search in French and English and the skin tones. */
-export function EmojiGrid({ lang, onPick, height = 300 }: { lang: Lang; onPick: (emoji: string) => void; height?: number }) {
+/** The panel stands exactly where the keyboard stood, so swapping one for the other does not jump.
+ *  `--kb` falls back to nothing when the keyboard is closed, hence the floor. */
+const PANEL_HEIGHT = "max(300px, var(--kb-last, 300px))";
+
+export function EmojiGrid({ lang, onPick, height = PANEL_HEIGHT }: { lang: Lang; onPick: (emoji: string) => void; height?: number | string }) {
   const t = dict(lang).messages;
   const [rows, setRows] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
@@ -124,9 +129,9 @@ export function EmojiGrid({ lang, onPick, height = 300 }: { lang: Lang; onPick: 
         </div>
       </div>
       {!found && (
-        <div className="flex flex-none gap-0.5 overflow-x-auto px-1 pb-1" role="tablist">
+        <div className="no-scrollbar snap-x flex flex-none gap-0.5 overflow-x-auto px-1 pb-1" role="tablist">
           {[{ icon: "🕘", i: -1, label: t.recent }, ...GROUP_ICONS.map((icon, i) => ({ icon, i, label: t.emojiGroups[i] }))].map((x) => (
-            <button key={x.i} type="button" role="tab" aria-selected={active === x.i} aria-label={x.label} title={x.label} onClick={() => jump(x.i)} className={`flex h-9 min-w-8 flex-1 items-center justify-center rounded-lg text-[19px] transition ${active === x.i ? "bg-green-soft" : "opacity-70 hover:bg-paper hover:opacity-100"}`}>
+            <button key={x.i} type="button" role="tab" aria-selected={active === x.i} aria-label={x.label} title={x.label} onClick={() => jump(x.i)} className={`flex h-10 min-w-10 flex-1 snap-start items-center justify-center rounded-lg text-[19px] transition ${active === x.i ? "bg-green-soft" : "opacity-70 hover:bg-paper hover:opacity-100"}`}>
               {x.icon}
             </button>
           ))}
@@ -160,10 +165,10 @@ function StickerGrid({ lang, onPick }: { lang: Lang; onPick: (id: string) => voi
   const [pack, setPack] = useState<"politique" | "noto">("politique");
   const cur = packs.find((p) => p.key === pack)!;
   return (
-    <div className="flex h-[300px] flex-col">
-      <div className="flex flex-none gap-2 px-1 pb-2">
+    <div className="flex flex-col" style={{ height: PANEL_HEIGHT }}>
+      <div className="no-scrollbar snap-x flex flex-none gap-2 overflow-x-auto px-1 pb-2">
         {packs.map((p) => (
-          <button key={p.key} type="button" onClick={() => setPack(p.key)} className={`pill ${pack === p.key ? "pill-on" : ""}`}>
+          <button key={p.key} type="button" onClick={() => { haptic("selection"); setPack(p.key); }} className={`pill h-10 flex-none snap-start ${pack === p.key ? "pill-on" : ""}`}>
             {p.key === "politique" ? t.packPolitique : t.packAnimated}
           </button>
         ))}
@@ -216,9 +221,25 @@ function GifGrid({ lang, onPick }: { lang: Lang; onPick: (gif: DmGif) => void })
     return () => window.clearTimeout(id);
   }, [q, load]);
 
+  const sentinel = useRef<HTMLDivElement>(null);
+
+  // The next page loads as the end of the list comes into view, so there is nothing to press.
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el || next === null || busy) return;
+    const io = new IntersectionObserver(
+      (entries) => { if (entries.some((e) => e.isIntersecting)) void load(q.trim(), next); },
+      { rootMargin: "400px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [next, busy, q, load]);
+
   const cols = [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
+  // Grey tiles hold the place of the GIFs still coming, so the list does not jump when they land.
+  const skeletons = [[1.2, 0.85, 1.1], [0.9, 1.25, 1]];
   return (
-    <div className="flex h-[300px] flex-col">
+    <div className="flex flex-col" style={{ height: PANEL_HEIGHT }}>
       <div className="flex-none px-1 pb-2">
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.searchGif} aria-label={t.searchGif} enterKeyHint="search" className="search-field h-10 w-full rounded-full bg-paper px-4 text-[16px] ring-1 ring-line/70 focus:outline-none focus:ring-green/60" />
       </div>
@@ -233,13 +254,14 @@ function GifGrid({ lang, onPick }: { lang: Lang; onPick: (gif: DmGif) => void })
                   <img src={g.url} alt="" loading="lazy" className="h-full w-full object-cover" />
                 </button>
               ))}
+              {busy && !failed && skeletons[ci].map((ratio, i) => (
+                <span key={`s-${i}`} aria-hidden="true" className="skeleton block w-full rounded-xl" style={{ aspectRatio: String(ratio) }} />
+              ))}
             </div>
           ))}
         </div>
-        {busy && <div className="flex justify-center py-4"><span className="h-6 w-6 animate-spin rounded-full border-2 border-green/30 border-t-green" /></div>}
-        {!busy && next !== null && items.length > 0 && (
-          <button type="button" onClick={() => void load(q.trim(), next)} className="btn-soft btn-sm mx-auto my-3 block">{t.moreGifs}</button>
-        )}
+        {/* Watched instead of a "more" button: crossing it asks for the next page. */}
+        <div ref={sentinel} aria-hidden="true" className="h-1 w-full" />
         <p className="pb-2 pt-1 text-center text-[11px] font-semibold uppercase tracking-wide text-muted">{t.poweredGiphy}</p>
       </div>
     </div>
@@ -266,9 +288,9 @@ export function ComposerPanel({ lang, tab, setTab, gifs, onEmoji, onSticker, onG
   ];
   return (
     <div className="dock-sheet mb-2 rounded-3xl bg-bg p-2 ring-1 ring-line/70">
-      <div className="mb-2 flex gap-1 rounded-full bg-paper p-1" role="tablist">
+      <div className="no-scrollbar snap-x mb-2 flex gap-1 overflow-x-auto rounded-full bg-paper p-1" role="tablist">
         {tabs.map((x) => (
-          <button key={x.key} type="button" role="tab" aria-selected={tab === x.key} onClick={() => setTab(x.key)} className={`h-8 flex-1 rounded-full text-[14px] font-semibold transition ${tab === x.key ? "bg-bg text-ink shadow-sm ring-1 ring-line/60" : "text-muted hover:text-ink"}`}>
+          <button key={x.key} type="button" role="tab" aria-selected={tab === x.key} onClick={() => { haptic("selection"); setTab(x.key); }} className={`h-10 flex-1 snap-start rounded-full text-[14px] font-semibold transition ${tab === x.key ? "bg-bg text-ink shadow-sm ring-1 ring-line/60" : "text-muted hover:text-ink"}`}>
             {x.label}
           </button>
         ))}

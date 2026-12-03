@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { joinHref } from "@/lib/join";
 import { useState, useTransition } from "react";
 import { toggleFollow } from "@/lib/actions";
+import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
 
 export function FollowButton({ userId, initial, lang, signedIn, size = "sm" }: { userId: string; initial: boolean; lang: "fr" | "en"; signedIn: boolean; size?: "sm" | "md" }) {
@@ -16,12 +17,15 @@ export function FollowButton({ userId, initial, lang, signedIn, size = "sm" }: {
     <button
       type="button"
       aria-pressed={on}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
+      /* A finger on a touch screen also "enters" the button, so a mouse-only swap left the label
+         reading "Se désabonner" and swallowed the first tap. Only a real mouse changes it. */
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
+      onPointerLeave={() => setHover(false)}
       onClick={(e) => {
         e.stopPropagation();
         e.preventDefault();
         if (!signedIn) return router.push(joinHref());
+        haptic("light");
         const next = !on;
         setOn(next);
         start(async () => {

@@ -8,6 +8,7 @@ import { getMyPrivate } from "@/lib/data/people";
 import { AT_THE_MAIRIE, MODE_LABEL, PORTALS, THEMES, THEME_ORDER, demarcheById, demarches } from "@/lib/demarches";
 import { getLang } from "@/lib/lang";
 import { getViewer } from "@/lib/supabase/server";
+import { AnchorPills } from "./anchors";
 import { ModeBadge, ThemeIcon } from "./ui";
 
 export const metadata: Metadata = {
@@ -43,13 +44,14 @@ export default async function DemarchesPage() {
         </p>
       </section>
 
-      <nav aria-label={fr ? "Thèmes" : "Topics"} className="no-scrollbar flex gap-2 overflow-x-auto border-b border-line px-4 pb-4">
-        <a href="#commune" className="pill flex-none whitespace-nowrap">{fr ? "Ma commune" : "My commune"}</a>
-        {THEME_ORDER.map((t) => (
-          <a key={t} href={`#${t}`} className="pill flex-none whitespace-nowrap">{fr ? THEMES[t].fr : THEMES[t].en}</a>
-        ))}
-        <a href="#portails" className="pill flex-none whitespace-nowrap">{fr ? "Portails" : "Portals"}</a>
-      </nav>
+      <AnchorPills
+        label={fr ? "Thèmes" : "Topics"}
+        items={[
+          { id: "commune", label: fr ? "Ma commune" : "My commune" },
+          ...THEME_ORDER.map((t) => ({ id: t, label: fr ? THEMES[t].fr : THEMES[t].en })),
+          { id: "portails", label: fr ? "Portails" : "Portals" },
+        ]}
+      />
 
       {/* Everyday tools that sit with the procedures. */}
       <section className="border-b border-line px-4 py-4">
@@ -77,7 +79,7 @@ export default async function DemarchesPage() {
         <ul className="mt-3 space-y-2">
           {FEATURED.map((id) => demarcheById.get(id)!).map((d) => (
             <li key={d.id}>
-              <Link href={`/demarches/${d.id}`} className="card flex items-start gap-3 p-3.5 hover:bg-paper/60 active:bg-line/50">
+              <Link href={`/demarches/${d.id}`} className="tap-row card flex items-start gap-3 p-3.5">
                 <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green/10 text-green-deep"><ThemeIcon theme={d.theme} className="h-5 w-5" /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-bold leading-snug">{d.title}</span>
@@ -92,7 +94,7 @@ export default async function DemarchesPage() {
       </section>
 
       {/* Local: what is done at the town hall, with the viewer's commune. */}
-      <section id="commune" className="scroll-mt-16 border-b border-line px-4 py-5">
+      <section id="commune" className="border-b border-line px-4 py-5">
         <h2 className="section-title">{place ? (fr ? `Ma commune : ${place.commune}` : `My commune: ${place.commune}`) : fr ? "À la mairie" : "At the town hall"}</h2>
         <p className="mt-1 text-[14px] leading-snug text-muted">
           {place
@@ -102,7 +104,7 @@ export default async function DemarchesPage() {
         <ul className="mt-3 divide-y divide-line rounded-2xl border border-line">
           {AT_THE_MAIRIE.map((id) => demarcheById.get(id)!).map((d) => (
             <li key={d.id}>
-              <Link href={`/demarches/${d.id}`} className="flex items-center justify-between gap-3 px-3.5 py-3 text-[15px] hover:bg-paper/60 active:bg-line/50">
+              <Link href={`/demarches/${d.id}`} className="tap-row flex items-center justify-between gap-3 px-3.5 py-3 text-[15px]">
                 <span className="min-w-0 font-semibold leading-snug">{d.title}</span>
                 <Chevron />
               </Link>
@@ -129,7 +131,7 @@ export default async function DemarchesPage() {
         const items = demarches.filter((d) => d.theme === t);
         if (!items.length) return null;
         return (
-          <section key={t} id={t} className="scroll-mt-16 border-b border-line">
+          <section key={t} id={t} className="border-b border-line">
             <h2 className="flex items-center gap-2 px-4 pt-4 font-display text-[18px] font-bold">
               <ThemeIcon theme={t} className="h-5 w-5 text-orange" />
               {fr ? THEMES[t].fr : THEMES[t].en}
@@ -137,7 +139,7 @@ export default async function DemarchesPage() {
             <ul className="pb-2">
               {items.map((d) => (
                 <li key={d.id}>
-                  <Link href={`/demarches/${d.id}`} className="flex items-start gap-3 px-4 py-3 hover:bg-paper/60 active:bg-line/50">
+                  <Link href={`/demarches/${d.id}`} className="tap-row flex items-start gap-3 px-4 py-3">
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15px] font-bold leading-snug">{d.title}</span>
                       <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-muted">{d.summary}</span>
@@ -155,12 +157,12 @@ export default async function DemarchesPage() {
         );
       })}
 
-      <section id="portails" className="scroll-mt-16 border-b border-line px-4 py-5">
+      <section id="portails" className="border-b border-line px-4 py-5">
         <h2 className="section-title">{fr ? "Portails officiels" : "Official portals"}</h2>
         <ul className="mt-3 space-y-2">
           {PORTALS.map((p) => (
             <li key={p.u}>
-              <a href={p.u} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl border border-line p-3.5 hover:bg-paper/60 active:bg-line/50">
+              <a href={p.u} target="_blank" rel="noopener noreferrer" className="tap-row flex items-center gap-3 rounded-2xl border border-line p-3.5">
                 <I.globe className="h-5 w-5 flex-none text-green-deep" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-bold">{p.l} ↗</span>

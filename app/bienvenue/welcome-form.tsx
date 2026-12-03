@@ -20,8 +20,11 @@ export function WelcomeForm({ lang, askName = false, askPlace = true }: { lang: 
   return (
     <form
       className="flex flex-col gap-5"
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
+        // The form says what is still missing itself, so the browser's own bubble never has to.
+        if (askName && !nameOk(name)) return setError(nameHelp(lang));
         if (!ready) return;
         start(async () => {
           setError(null);
@@ -42,7 +45,7 @@ export function WelcomeForm({ lang, askName = false, askPlace = true }: { lang: 
       {askName && (
         <label>
           <span className="label">{t.auth.displayName}</span>
-          <input className="input" required minLength={2} maxLength={50} autoFocus autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+          <input className="input" required minLength={2} maxLength={50} autoFocus autoComplete="name" autoCorrect="off" enterKeyHint={askPlace ? "next" : "done"} value={name} onChange={(e) => setName(e.target.value)} />
           {name.trim().length > 0 && !nameOk(name) && <span className="mt-1 block text-[13px] text-muted">{nameHelp(lang)}</span>}
         </label>
       )}

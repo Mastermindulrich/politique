@@ -39,19 +39,19 @@ export default async function ElectionsPage() {
         <h2 className="section-title">{fr ? "Ce que vous pouvez faire maintenant" : "What you can do now"}</h2>
         <ul className="mt-3 space-y-2">
           <li>
-            <a href="https://www.cei.ci/liste-electorale-definitive-2025/" target="_blank" rel="noopener noreferrer" className="card flex items-center gap-3 p-3.5 hover:bg-paper/60 active:bg-line/50">
+            <a href="https://www.cei.ci/liste-electorale-definitive-2025/" target="_blank" rel="noopener noreferrer" className="tap-row card flex items-center gap-3 p-3.5">
               <I.ballot className="h-5 w-5 flex-none text-green-deep" />
               <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold">{fr ? "Vérifier mon inscription" : "Check my registration"} ↗</span><span className="block text-[13px] text-muted">{fr ? "Liste électorale définitive 2025, sur le site de la CEI" : "Final 2025 electoral list, on the CEI site"}</span></span>
             </a>
           </li>
           <li>
-            <Link href="/demarches/carte-electeur" className="card flex items-center gap-3 p-3.5 hover:bg-paper/60 active:bg-line/50">
+            <Link href="/demarches/carte-electeur" className="tap-row card flex items-center gap-3 p-3.5">
               <I.file className="h-5 w-5 flex-none text-green-deep" />
               <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold">{fr ? "S'inscrire sur la liste électorale" : "Register to vote"}</span><span className="block text-[13px] text-muted">{fr ? "Les pièces à préparer pour la prochaine révision" : "The documents to prepare for the next revision"}</span></span>
             </Link>
           </li>
           <li>
-            <Link href="/demarches/rappels" className="card flex items-center gap-3 p-3.5 hover:bg-paper/60 active:bg-line/50">
+            <Link href="/demarches/rappels" className="tap-row card flex items-center gap-3 p-3.5">
               <I.clock className="h-5 w-5 flex-none text-green-deep" />
               <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold">{fr ? "Garder ma CNI à jour" : "Keep my ID card valid"}</span><span className="block text-[13px] text-muted">{fr ? "Une CNI valide est demandée pour s'inscrire et voter. Ajoutez un rappel." : "A valid ID is needed to register and vote. Add a reminder."}</span></span>
             </Link>

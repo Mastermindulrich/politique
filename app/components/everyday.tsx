@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { communeById, communes } from "@/lib/ci-geo";
+import { communeById } from "@/lib/ci-geo";
 import { ALERT_LABEL, LEVEL_LABEL, telHref, type CommuneAlert, type Pharmacy } from "@/lib/everyday";
 import { formatDate } from "@/lib/i18n";
 import { I } from "./ui/icons";
@@ -79,22 +79,6 @@ export function SourceNote({ children }: { children: React.ReactNode }) {
 }
 
 export const fcfa = (n: number, lang: Lang) => `${n.toLocaleString(lang === "fr" ? "fr-FR" : "en-US", { maximumFractionDigits: 3 })} FCFA`;
-
-/** A plain GET form to switch commune on the daily-service pages (works without JavaScript). */
-export function CommunePicker({ action, communeId, lang, allLabel }: { action: string; communeId: number | null; lang: Lang; allLabel?: string }) {
-  return (
-    <form action={action} className="flex gap-2">
-      <label className="flex-1">
-        <span className="sr-only">{lang === "fr" ? "Commune" : "Commune"}</span>
-        <select name="commune" className="select h-11" defaultValue={communeId ?? ""}>
-          <option value="">{allLabel ?? (lang === "fr" ? "Toutes les communes" : "All communes")}</option>
-          {[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-        </select>
-      </label>
-      <button type="submit" className="btn-ghost h-11">OK</button>
-    </form>
-  );
-}
 
 /** Whether this member may publish alerts or offers (mirror of can_publish_service in 0015). */
 export function canPublishService(v: { is_moderator: boolean; is_admin: boolean; is_owner?: boolean; verified: boolean; account_type: string } | null) {

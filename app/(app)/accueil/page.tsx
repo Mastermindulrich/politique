@@ -56,6 +56,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
           <Feed
             key={following ? "following" : "foryou"}
+            cacheKey={following ? "feed:following" : "feed:foryou"}
             initial={posts}
             viewerId={viewer.id}
             lang={viewer.lang}

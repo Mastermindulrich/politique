@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { confirmPhoneLink, requestPhoneLink } from "@/lib/auth-actions";
 import { formatPhone, normalizePhone } from "@/lib/phone";
 
@@ -15,6 +15,7 @@ export function PhoneLink({ lang, current }: { lang: "fr" | "en"; current: strin
   const [code, setCode] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const form = useRef<HTMLFormElement>(null);
 
   if (!open) {
     return (
@@ -29,9 +30,14 @@ export function PhoneLink({ lang, current }: { lang: "fr" | "en"; current: strin
   }
   return (
     <form
+      ref={form}
       className="flex flex-col gap-3"
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
+        // Each case says what is wrong here, so the browser's own bubble never has to.
+        if (sent && code.length < 6) return setMsg(fr ? "Tapez les six chiffres du code." : "Type the six digits of the code.");
+        if (!sent && !value.trim()) return setMsg(fr ? "Tapez votre numéro de téléphone." : "Type your phone number.");
         start(async () => {
           setMsg(null);
           if (!sent) {
@@ -52,18 +58,36 @@ export function PhoneLink({ lang, current }: { lang: "fr" | "en"; current: strin
       {!sent ? (
         <label>
           <span className="label">{fr ? "Numéro de téléphone" : "Phone number"}</span>
-          <input className="input" type="tel" inputMode="tel" autoComplete="tel" required placeholder="07 01 02 03 04" value={value} onChange={(e) => setValue(e.target.value)} />
+          <input className="input" type="tel" inputMode="tel" enterKeyHint="send" autoComplete="tel" autoCapitalize="none" autoCorrect="off" spellCheck={false} required placeholder="07 01 02 03 04" value={value} onChange={(e) => setValue(e.target.value)} />
         </label>
       ) : (
         <label>
           <span className="label">{fr ? `Code envoyé au ${formatPhone(sent)}` : `Code sent to ${formatPhone(sent)}`}</span>
-          <input className="input text-center font-display text-[20px] tracking-[0.3em]" inputMode="numeric" autoComplete="one-time-code" required maxLength={9} value={code} onChange={(e) => setCode(e.target.value.replace(/[^\d ]/g, ""))} />
+          <input
+            className="input text-center font-display text-[20px] tracking-[0.3em]"
+            inputMode="numeric"
+            enterKeyHint="done"
+            autoComplete="one-time-code"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            required
+            autoFocus
+            value={code}
+            onChange={(e) => {
+              const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
+              setCode(digits);
+              setMsg(null);
+              // The phone fills the code in by itself: it should not then wait for a tap.
+              if (digits.length === 6) window.setTimeout(() => form.current?.requestSubmit(), 0);
+            }}
+          />
         </label>
       )}
       {msg && <p role="alert" className="text-[14px] font-medium text-orange">{msg}</p>}
       <div className="flex gap-2">
         <button type="button" className="btn-ghost btn-sm" onClick={() => { setOpen(false); setSent(null); setMsg(null); }}>{fr ? "Annuler" : "Cancel"}</button>
-        <button type="submit" className="btn-primary btn-sm" disabled={pending}>{sent ? (fr ? "Valider" : "Confirm") : fr ? "Recevoir un code" : "Send a code"}</button>
+        <button type="submit" className="btn-primary btn-sm" disabled={pending || (sent !== null && code.length < 6)}>{sent ? (fr ? "Valider" : "Confirm") : fr ? "Recevoir un code" : "Send a code"}</button>
       </div>
     </form>
   );

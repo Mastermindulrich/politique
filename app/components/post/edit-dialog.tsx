@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { editPost, getPostEdits } from "@/lib/social-actions";
+import { haptic } from "@/lib/haptics";
+import { Sheet } from "../ui/sheet";
 import { errorText, social } from "@/lib/i18n-social";
 import { t as dict, formatDate } from "@/lib/i18n";
 import type { LinkPreview } from "@/lib/types";
@@ -9,14 +11,15 @@ import type { LinkPreview } from "@/lib/types";
 const MAX = 500;
 type Lang = "fr" | "en";
 
-function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+/** Both dialogs here are the app's one sheet, with their own title at the top. */
+function Panel({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   return (
-    <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4" onClick={onClose}>
-      <div className="max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-card p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+    <Sheet open onClose={onClose} label={title}>
+      <div className="px-5 pb-2 pt-1">
         <h2 className="font-display text-xl font-bold">{title}</h2>
         {children}
       </div>
-    </div>
+    </Sheet>
   );
 }
 
@@ -35,13 +38,16 @@ export function EditDialog({ postId, text, lang, onClose, onSaved }: { postId: s
     setError(null);
     start(async () => {
       const r = await editPost(postId, value);
-      if (!r.ok) return setError(errorText(r.error, lang, t.common.error));
+      if (!r.ok) {
+        haptic("error");
+        return setError(errorText(r.error, lang, t.common.error));
+      }
       onSaved(r.data!);
     });
   }
 
   return (
-    <Sheet title={s.post.editTitle} onClose={onClose}>
+    <Panel title={s.post.editTitle} onClose={onClose}>
       <p className="mt-1 text-[13px] text-muted">{s.post.editHint}</p>
       <label className="sr-only" htmlFor={`edit-${postId}`}>{s.post.editTitle}</label>
       <textarea
@@ -61,7 +67,7 @@ export function EditDialog({ postId, text, lang, onClose, onSaved }: { postId: s
           <button type="button" className="btn-primary btn-sm" disabled={!canSave} onClick={save}>{pending ? t.common.loading : s.post.save}</button>
         </div>
       </div>
-    </Sheet>
+    </Panel>
   );
 }
 
@@ -77,7 +83,7 @@ export function HistoryDialog({ postId, current, lang, onClose }: { postId: stri
   }, [postId]);
 
   return (
-    <Sheet title={s.post.history} onClose={onClose}>
+    <Panel title={s.post.history} onClose={onClose}>
       <ol className="mt-4 flex flex-col gap-3">
         <li className="rounded-2xl border border-green/30 bg-green-soft px-4 py-3">
           <span className="text-[12px] font-semibold uppercase tracking-wide text-green-deep">{s.post.current}</span>
@@ -92,6 +98,6 @@ export function HistoryDialog({ postId, current, lang, onClose }: { postId: stri
         ))}
       </ol>
       <button type="button" className="btn-ghost mt-5 w-full" onClick={onClose}>{t.common.close}</button>
-    </Sheet>
+    </Panel>
   );
 }

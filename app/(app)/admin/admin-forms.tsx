@@ -6,6 +6,7 @@ import { createBarometer, moderate, reviewVerification, upsertOfficial } from "@
 import { communes, departments, regions } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
 import type { Mandate } from "@/lib/types";
+import { useConfirm } from "@/app/components/ui/sheet";
 
 type Lang = "fr" | "en";
 
@@ -29,17 +30,30 @@ function useAct() {
 export function ReportActions({ reportId, postId, userId, lang }: { reportId: string; postId: string | null; userId: string | null; lang: Lang }) {
   const t = dict(lang);
   const { pending, error, done, run } = useAct();
-  if (done) return <p className="text-[14px] font-semibold text-green-deep">{t.admin.actioned}</p>;
-  const act = (action: "hide_post" | "suspend" | "ban" | "dismiss") => {
-    if (action === "ban" && !window.confirm(lang === "fr" ? "Bannir ce compte définitivement ?" : "Ban this account permanently?")) return;
+  const ask = useConfirm();
+  // The hook must run on every render, so the early return comes after it.
+  const act = async (action: "hide_post" | "suspend" | "ban" | "dismiss") => {
+    // Banning cannot be taken back, so it is asked in the app's own sheet, not the browser's box.
+    if (
+      action === "ban" &&
+      !(await ask({
+        title: lang === "fr" ? "Bannir ce compte ?" : "Ban this account?",
+        body: lang === "fr" ? "Le bannissement est définitif." : "A ban is permanent.",
+        confirm: t.admin.ban,
+        cancel: lang === "fr" ? "Annuler" : "Cancel",
+        danger: true,
+      }))
+    )
+      return;
     run(() => moderate({ reportId, postId: postId ?? undefined, userId: userId ?? undefined, action }));
   };
+  if (done) return <p className="text-[14px] font-semibold text-green-deep">{t.admin.actioned}</p>;
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {postId && <button type="button" className="btn-dark btn-sm" disabled={pending} onClick={() => act("hide_post")}>{t.admin.hidePost}</button>}
-      {userId && <button type="button" className="btn-ghost btn-sm" disabled={pending} onClick={() => act("suspend")}>{t.admin.suspend7}</button>}
-      {userId && <button type="button" className="btn-ghost btn-sm text-orange" disabled={pending} onClick={() => act("ban")}>{t.admin.ban}</button>}
-      <button type="button" className="btn-ghost btn-sm" disabled={pending} onClick={() => act("dismiss")}>{t.admin.dismiss}</button>
+      {postId && <button type="button" className="btn-dark btn-sm" disabled={pending} onClick={() => void act("hide_post")}>{t.admin.hidePost}</button>}
+      {userId && <button type="button" className="btn-ghost btn-sm" disabled={pending} onClick={() => void act("suspend")}>{t.admin.suspend7}</button>}
+      {userId && <button type="button" className="btn-ghost btn-sm text-orange" disabled={pending} onClick={() => void act("ban")}>{t.admin.ban}</button>}
+      <button type="button" className="btn-ghost btn-sm" disabled={pending} onClick={() => void act("dismiss")}>{t.admin.dismiss}</button>
       {error && <span role="alert" className="text-[13px] font-medium text-orange">{t.common.error}</span>}
     </div>
   );

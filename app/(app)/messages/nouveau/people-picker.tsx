@@ -46,7 +46,7 @@ export function PeoplePicker({ lang }: { lang: "fr" | "en" }) {
     start(async () => {
       const r = picked.length === 1 ? await startConversation(picked[0].id) : await createGroup(title.trim(), picked.map((p) => p.id));
       if (!r.ok) return setError(errorText(r.error, lang, t.common.error));
-      router.push(`/messages/${r.data!.id}`);
+      router.replace(`/messages/${r.data!.id}`);
     });
   }
 
@@ -55,14 +55,14 @@ export function PeoplePicker({ lang }: { lang: "fr" | "en" }) {
       <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-paper px-3 py-2 focus-within:border-green">
         <span className="text-[14px] font-semibold text-muted">{s.messages.to}</span>
         {picked.map((p) => (
-          <button key={p.id} type="button" onClick={() => toggle(p)} aria-label={`${s.filter.remove} ${p.display_name}`} className="flex items-center gap-1.5 rounded-full bg-green-soft py-1 pl-1 pr-2 text-[13px] font-semibold text-green-deep">
+          <button key={p.id} type="button" onClick={() => toggle(p)} aria-label={`${s.filter.remove} ${p.display_name}`} className="relative flex items-center gap-1.5 rounded-full bg-green-soft py-1 pl-1 pr-2 text-[13px] font-semibold text-green-deep before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-['']">
             <Avatar src={p.avatar_url} name={p.display_name} size={22} />
             <span className="max-w-[9rem] truncate">{p.display_name}</span>
             <I.x className="h-3.5 w-3.5" />
           </button>
         ))}
         <label className="sr-only" htmlFor="people-q">{s.messages.searchPeople}</label>
-        <input id="people-q" autoFocus autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} placeholder={s.messages.searchPeople} className="min-w-[8rem] flex-1 bg-transparent py-1 text-[16px] focus:outline-none" />
+        <input id="people-q" autoFocus autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={s.messages.searchPeople} className="min-w-[8rem] flex-1 bg-transparent py-1 text-[16px] focus:outline-none" />
       </div>
 
       {picked.length > 1 && (
@@ -86,7 +86,7 @@ export function PeoplePicker({ lang }: { lang: "fr" | "en" }) {
         <ul className="-mx-4 mt-3 border-t border-line">
           {results.map((p) => (
             <li key={p.id}>
-              <button type="button" onClick={() => toggle(p)} aria-pressed={isPicked(p.id)} className="flex w-full items-center gap-3 border-b border-line px-4 py-3 text-left hover:bg-paper/60 active:bg-line/50">
+              <button type="button" onClick={() => toggle(p)} aria-pressed={isPicked(p.id)} className="tap-row flex min-h-[44px] w-full items-center gap-3 border-b border-line px-4 py-3 text-left active:scale-100">
                 <Avatar src={p.avatar_url} name={p.display_name} size={44} />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1 text-[15px] font-bold"><span className="truncate">{p.display_name}</span>{p.verified && <VerifiedBadge type={p.account_type} size={16} />}</span>
