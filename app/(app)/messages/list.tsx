@@ -25,6 +25,9 @@ export type Row = {
  * The conversations, newest first, with two things the server cannot know: a conversation you
  * have started writing in comes to the top with its draft shown, and a conversation you have just
  * read loses its unread dot at once, without waiting for the server to answer.
+ *
+ * An unread message takes the line back from the draft. Showing the draft over it hid the fact
+ * that someone had written, which is the one thing this list exists to tell you.
  */
 export function ConversationList({ rows, lang }: { rows: Row[]; lang: "fr" | "en" }) {
   const [drafts, setDrafts] = useState<Record<string, { text: string; at: number }>>({});
@@ -78,8 +81,10 @@ export function ConversationList({ rows, lang }: { rows: Row[]; lang: "fr" | "en
   return (
     <ul>
       {ordered.map((c) => {
-        const draft = drafts[c.id]?.text;
         const unread = c.unread && !((seen[c.id] ?? 0) > c.at);
+        // A message that arrived since wins the line: the draft is still waiting in the
+        // conversation, but what is new there is what you need to see from the list.
+        const draft = unread ? undefined : drafts[c.id]?.text;
         return (
           <li key={c.id}>
             <Link
@@ -97,7 +102,7 @@ export function ConversationList({ rows, lang }: { rows: Row[]; lang: "fr" | "en
                   {c.badge}
                   {c.time && <span className="flex-none text-[13px] text-muted">· {c.time}</span>}
                 </div>
-                <p className={`mt-0.5 truncate text-[15px] ${unread && !draft ? "font-semibold text-ink" : "text-muted"}`}>
+                <p className={`mt-0.5 truncate text-[15px] ${unread ? "font-semibold text-ink" : "text-muted"}`}>
                   {draft ? (
                     <>
                       <span className="font-semibold text-[#E5484D]">{lang === "fr" ? "Brouillon" : "Draft"} : </span>
