@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { detectLang } from "@/lib/detect-lang";
+import { haptic } from "@/lib/haptics";
 import { translatePost } from "@/lib/translate-actions";
 import { PostText } from "./post-text";
 
@@ -33,7 +34,10 @@ export function TranslatableText({ postId, text, lang, className }: { postId: st
     if (translated) return setShowing(true);
     start(async () => {
       const r = await translatePost(postId, lang).catch(() => null);
-      if (!r || !r.ok) return setNote(t.failed);
+      if (!r || !r.ok) {
+        haptic("error");
+        return setNote(t.failed);
+      }
       if (r.same) return setNote(t.same);
       setTranslated(r.text);
       setShowing(true);
@@ -46,7 +50,8 @@ export function TranslatableText({ postId, text, lang, className }: { postId: st
         type="button"
         onClick={(e) => { e.stopPropagation(); toggle(); }}
         disabled={pending}
-        className="mt-1 inline-flex items-center gap-1.5 rounded-full text-[13px] font-semibold text-green-deep hover:underline disabled:opacity-60"
+        // Small words still need a finger-sized target: the ring around it is invisible but pressable.
+        className="relative mt-1 inline-flex items-center gap-1.5 rounded-full text-[13px] font-semibold text-green-deep before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:underline disabled:opacity-60"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[15px] w-[15px]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h9M8.5 3v2M6 5c.5 3 3 6 6 7.5M11 5c-.8 3.5-3.5 6.5-7 8" /><path d="m13 20 4-9 4 9M14.3 17h5.4" /></svg>
         <span>{pending ? t.working : showing ? t.original : t.translate}</span>

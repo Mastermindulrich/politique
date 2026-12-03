@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { votePoll } from "@/lib/actions";
+import { haptic } from "@/lib/haptics";
 import type { Poll } from "@/lib/types";
 import type { Dict } from "@/lib/i18n";
 
@@ -24,11 +25,13 @@ export function PollCard({ poll, voted, canVote, t, lang }: { poll: Poll; voted:
 
   function vote(i: number) {
     if (showResults || pending) return;
+    haptic("selection");
     setChoice(i);
     setCounts((c) => c.map((v, j) => (j === i ? v + 1 : v)));
     start(async () => {
       const r = await votePoll(poll.post_id, i);
       if (!r.ok) {
+        haptic("error");
         setChoice(null);
         setCounts(poll.counts);
       }
@@ -37,14 +40,14 @@ export function PollCard({ poll, voted, canVote, t, lang }: { poll: Poll; voted:
 
   return (
     <div className="mt-3" onClick={(e) => e.stopPropagation()}>
-      <ul className="flex flex-col gap-1.5">
+      <ul className="flex flex-col gap-2">
         {poll.options.map((label, i) => {
           const pct = total ? Math.round((100 * counts[i]) / total) : 0;
           const top = showResults && total > 0 && counts[i] === Math.max(...counts);
           return (
             <li key={i}>
               {showResults ? (
-                <div className="relative h-10 overflow-hidden rounded-xl border border-line">
+                <div className="relative h-11 overflow-hidden rounded-xl border border-line">
                   <span className={`absolute inset-y-0 left-0 ${top ? "bg-green-soft" : "bg-paper"}`} style={{ width: `${pct}%` }} />
                   <span className="relative flex h-full items-center justify-between px-3 text-[14px]">
                     <span className={`flex items-center gap-1.5 ${top ? "font-bold" : "font-medium"}`}>
@@ -55,7 +58,7 @@ export function PollCard({ poll, voted, canVote, t, lang }: { poll: Poll; voted:
                   </span>
                 </div>
               ) : (
-                <button type="button" onClick={() => vote(i)} disabled={pending} className="h-10 w-full rounded-xl border border-green px-3 text-left text-[14px] font-semibold text-green-deep transition-colors hover:bg-green-soft active:scale-[0.98] active:bg-green-soft">
+                <button type="button" onClick={() => vote(i)} disabled={pending} className="h-11 w-full rounded-xl border border-green px-3 text-left text-[14px] font-semibold text-green-deep transition-colors hover:bg-green-soft active:scale-[0.98] active:bg-green-soft">
                   {label}
                 </button>
               )}
