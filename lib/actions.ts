@@ -288,15 +288,22 @@ export async function signOut() {
 
 /** Permanently deletes the account. Every table cascades from auth.users. */
 /**
- * The login itself (Supabase auth user) goes too, as the App Store requires, but only when it was
- * created by POLITIQUE and the other site sharing this Supabase project has nothing for this person
- * (its tables point at the login and would be emptied with it). Otherwise only POLITIQUE's data is
- * gone, as before. Any failure leaves the login in place: the POLITIQUE account is already deleted.
+ * The login itself (Supabase auth user) goes too, as the App Store requires, when it was created for
+ * POLITIQUE and the other site sharing this Supabase project has nothing for this person (its tables
+ * point at the login and would be emptied with it). "Created for POLITIQUE": the login was made at
+ * most a day before the POLITIQUE profile (sign-up e-mails can take a few hours), or it carries
+ * POLITIQUE's sign-up metadata. A login that existed long before (someone from the other site who
+ * joined later) is kept, and only POLITIQUE's data is gone. Any failure leaves the login in place:
+ * the POLITIQUE account is already deleted.
  */
-async function deleteLoginIfOnlyPolitique(admin: NonNullable<ReturnType<typeof createServiceClient>>, uid: string) {
+async function deleteLoginIfOnlyPolitique(admin: NonNullable<ReturnType<typeof createServiceClient>>, uid: string, joinedAt: string | null) {
   try {
     const { data } = await admin.auth.admin.getUserById(uid);
-    if ((data.user?.user_metadata as { app?: string } | undefined)?.app !== "politique") return;
+    const user = data.user;
+    if (!user) return;
+    const tagged = (user.user_metadata as { app?: string } | undefined)?.app === "politique";
+    const madeForUs = joinedAt !== null && Date.parse(joinedAt) - Date.parse(user.created_at) < 24 * 3600 * 1000;
+    if (!tagged && !madeForUs) return;
     const other = admin.schema("public");
     const counts = await Promise.all(
       ["orders", "saved_projects", "lab_projects"].map((t) => other.from(t).select("user_id", { count: "exact", head: true }).eq("user_id", uid)),
@@ -318,9 +325,10 @@ export async function deleteAccount(confirmHandle: string): Promise<Result> {
   // handed to the owner, so they do not block the deletion.
   const { data: owner } = await admin.from("profiles").select("id").eq("is_owner", true).limit(1).maybeSingle();
   if (owner) await admin.rpc("detach_member", { uid: viewer.id, heir: owner.id });
+  const { data: joined } = await admin.from("profiles").select("created_at").eq("id", viewer.id).maybeSingle();
   const { error } = await admin.from("profiles").delete().eq("id", viewer.id);
   if (error) return { ok: false, error: error.message };
-  await deleteLoginIfOnlyPolitique(admin, viewer.id);
+  await deleteLoginIfOnlyPolitique(admin, viewer.id, (joined as { created_at: string } | null)?.created_at ?? null);
   const supabase = await createClient();
   await supabase.auth.signOut();
   redirect("/");
