@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ReportDialog } from "@/app/components/post/report-dialog";
 import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
+import { Sheet, useConfirm } from "@/app/components/ui/sheet";
 import { markConversationRead, sendMessage, toggleBlock } from "@/lib/actions";
 import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, stickerOf } from "@/lib/dm-media";
 import { prepare, removeUploaded, signPaths, tooBig, upload } from "@/lib/dm-upload";
@@ -80,10 +81,13 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const [viewing, setViewing] = useState<DmAttachment | null>(null);
   const [reactions, setReactions] = useState<MessageReaction[]>(initialReactions);
   const [panel, setPanel] = useState<PanelTab | null>(null);
-  const [menuFor, setMenuFor] = useState<{ id: string; rect: DOMRect } | null>(null);
+  const [menuFor, setMenuFor] = useState<string | null>(null);
+  // The bubble under the finger, so it can sink while the long press is counted down.
+  const [pressing, setPressing] = useState<string | null>(null);
   const [detailsFor, setDetailsFor] = useState<string | null>(null);
   const [reportFor, setReportFor] = useState<string | null>(null);
   const router = useRouter();
+  const ask = useConfirm();
   const press = useRef<{ timer: number; x: number; y: number; fired: boolean } | null>(null);
   const [, start] = useTransition();
   const log = useRef<HTMLDivElement>(null);
@@ -474,26 +478,29 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   // Long press on a phone: the reactions open where the finger is, the phone's own menu does not.
   const pressStart = (id: string) => (e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType === "mouse" || id.startsWith("tmp-")) return;
-    const target = e.currentTarget;
     const timer = window.setTimeout(() => {
       if (!press.current) return;
       press.current.fired = true;
       haptic("medium");
       (document.activeElement as HTMLElement | null)?.blur?.();
       setPanel(null);
-      setMenuFor({ id, rect: target.getBoundingClientRect() });
+      setPressing(null);
+      setMenuFor(id);
     }, LONG_PRESS);
     press.current = { timer, x: e.clientX, y: e.clientY, fired: false };
+    setPressing(id);
   };
   const pressMove = (e: React.PointerEvent) => {
     const p = press.current;
     if (p && !p.fired && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 10) {
       window.clearTimeout(p.timer);
       press.current = null;
+      setPressing(null);
     }
   };
   const pressEnd = () => {
     const p = press.current;
+    setPressing(null);
     if (p && !p.fired) {
       window.clearTimeout(p.timer);
       press.current = null;
@@ -543,7 +550,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                 <div className={`group/msg relative flex max-w-[78%] flex-col gap-0.5 ${mine ? "items-end self-end" : "items-start self-start"} ${pending ? "opacity-60" : ""} ${rx.length && !last ? "mb-1.5" : ""}`}>
                   {isGroup && !mine && first && byId.get(m.sender_id) && <span className="mb-0.5 ml-3 inline-flex items-center gap-1 text-[12px] font-medium text-muted">{byId.get(m.sender_id)!.display_name}<NameBadge p={byId.get(m.sender_id)!} size={12} lang={lang} /></span>}
                   <div
-                    className={`relative flex flex-col gap-0.5 ${mine ? "items-end" : "items-start"} ${touch ? "no-callout" : ""} ${menuFor?.id === m.id ? "z-[81] scale-[1.02] transition-transform" : ""}`}
+                    data-mid={m.id}
+                    className={`selectable relative flex flex-col gap-0.5 transition-transform ${mine ? "items-end" : "items-start"} ${touch ? "no-callout" : ""} ${menuFor === m.id ? "z-[81] scale-[1.02]" : pressing === m.id ? "scale-[0.97]" : ""}`}
                     onPointerDown={pressStart(m.id)}
                     onPointerMove={pressMove}
                     onPointerUp={pressEnd}
@@ -568,7 +576,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                         type="button"
                         aria-label={t.messages.react}
                         title={t.messages.react}
-                        onClick={(e) => setMenuFor({ id: m.id, rect: (e.currentTarget.parentElement as HTMLElement).getBoundingClientRect() })}
+                        onClick={() => setMenuFor(m.id)}
                         className={`absolute top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-bg text-muted opacity-0 shadow-sm ring-1 ring-line/70 transition hover:text-ink focus:opacity-100 group-hover/msg:opacity-100 ${mine ? "right-full mr-2" : "left-full ml-2"}`}
                       >
                         <I.smile className="h-[18px] w-[18px]" />

@@ -32,6 +32,12 @@ export function LoginForm({ lang, next, phoneEnabled = false }: { lang: "fr" | "
 
   const request = (to: string) => (to.includes("@") ? requestLoginCode(to, lang) : requestPhoneLoginCode(to));
 
+  /** The form says what is wrong itself, so the browser's own bubble never has to. */
+  const emailProblem = (v: string) =>
+    !v ? (fr ? "Tapez votre adresse e-mail." : "Type your email address.")
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? (fr ? "Cette adresse e-mail n'est pas valide." : "This email address is not valid.")
+        : null;
+
   if (sentTo) {
     return (
       <CodeStep
@@ -47,8 +53,14 @@ export function LoginForm({ lang, next, phoneEnabled = false }: { lang: "fr" | "
   return (
     <form
       className="flex flex-col gap-4"
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
+        setError(null);
+        if (mode === "email") {
+          const problem = emailProblem(value.trim());
+          if (problem) return setError(problem);
+        }
         start(async () => {
           setError(null);
           const to = mode === "phone" ? normalizePhone(value) : value.trim();

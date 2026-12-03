@@ -1,0 +1,116 @@
+import type { Doc } from "./doc-body";
+
+/**
+ * The text of the two documents every member accepts. It lives here, apart from the pages that
+ * show it, so the sign-up screen can put the same words in a sheet instead of sending someone out
+ * to a browser.
+ */
+
+const rulesFr: Doc = {
+  title: "Règles de la communauté",
+  updated: "Version du 12 novembre 2026",
+  intro: "POLITIQUE existe pour rapprocher les citoyens et celles et ceux qui les représentent. On peut tout y contester : une décision, un bilan, une promesse. On n'y attaque pas les personnes pour ce qu'elles sont.",
+  sections: [
+    { h: "1. On débat des idées et des actes", p: ["La critique d'un élu, d'un parti ou d'une institution est libre, y compris quand elle est dure. Elle porte sur des actes, des votes, des déclarations, des résultats."] },
+    {
+      h: "2. Ce qui est interdit",
+      ul: [
+        "Les propos haineux, tribalistes, xénophobes ou religieux visant une personne ou un groupe pour son origine, son ethnie, sa région, sa nationalité, sa religion, son sexe ou son handicap.",
+        "Les appels à la violence, les menaces et l'intimidation, contre qui que ce soit.",
+        "Le harcèlement : s'acharner sur une personne, publier son adresse, son numéro ou des informations privées.",
+        "L'usurpation d'identité. Les comptes parodiques sont permis s'ils l'indiquent clairement dans leur nom et leur présentation.",
+        "La désinformation électorale : faux résultats, fausses dates ou faux lieux de vote, fausses consignes de la CEI.",
+        "L'achat de voix, la vente de cartes d'électeur et toute sollicitation d'argent en échange d'un vote.",
+        "Le spam, les faux comptes et les campagnes coordonnées pour gonfler artificiellement un sujet.",
+        "Les contenus à caractère sexuel et les images de violence gratuite.",
+      ],
+    },
+    { h: "3. Les comptes vérifiés", p: ["Un badge vert identifie une élue ou un élu, un badge gris une institution, un badge orange un média. Le badge est accordé après vérification d'une pièce d'identité et d'un justificatif de fonction. Il atteste l'identité, pas la justesse de ce qui est publié.", "Les élus s'engagent à répondre eux-mêmes ou par leur équipe déclarée, et à ne pas supprimer une réponse officielle à une interpellation."] },
+    { h: "4. Interpellations, promesses et permanences", p: ["Une interpellation est une question publique et précise adressée à un élu. Une promesse suivie doit s'appuyer sur une source : discours, programme, article de presse. Les mises à jour d'une promesse citent elles aussi leur source."] },
+    { h: "5. Contexte et vérification des faits", p: ["Les modérateurs et les médias vérifiés peuvent ajouter une étiquette à une publication : contexte, information contestée, fausse information, satire, communication officielle. Une étiquette ne supprime pas la publication : elle éclaire le lecteur."] },
+    { h: "6. Signalements et sanctions", p: ["Toute publication, tout profil et tout message peut être signalé. Un membre de l'équipe examine chaque signalement. Selon la gravité, la publication est masquée, le compte est suspendu sept jours, ou le compte est banni. La personne concernée est prévenue par une notification."] },
+    { h: "7. Périodes électorales", p: ["Pendant les campagnes et le jour du vote, la modération est renforcée. Les règles de la Commission électorale indépendante et la loi ivoirienne s'appliquent aux contenus publiés ici comme ailleurs."] },
+  ],
+};
+
+const rulesEn: Doc = {
+  title: "Community rules",
+  updated: "Version of 12 November 2026",
+  intro: "POLITIQUE exists to bring citizens closer to the people who represent them. Everything can be challenged here: a decision, a record, a promise. People are not attacked for who they are.",
+  sections: [
+    { h: "1. Debate ideas and actions", p: ["Criticism of an official, a party or an institution is free, even when it is harsh. It is about actions, votes, statements and results."] },
+    {
+      h: "2. What is not allowed",
+      ul: [
+        "Hateful, tribalist, xenophobic or religious attacks on a person or group because of origin, ethnicity, region, nationality, religion, sex or disability.",
+        "Calls for violence, threats and intimidation, against anyone.",
+        "Harassment: piling on a person, publishing their address, phone number or private information.",
+        "Impersonation. Parody accounts are allowed when the name and bio say so clearly.",
+        "Election misinformation: fake results, fake voting dates or places, fake instructions from the electoral commission (CEI).",
+        "Vote buying, selling voter cards and any request for money in exchange for a vote.",
+        "Spam, fake accounts and coordinated campaigns to inflate a topic.",
+        "Sexual content and gratuitous violent imagery.",
+      ],
+    },
+    { h: "3. Verified accounts", p: ["A green badge marks an elected official, a grey badge an institution, an orange badge a media outlet. The badge is granted after checking an ID and proof of office. It certifies identity, not the accuracy of what is posted.", "Officials commit to answering themselves or through their declared team, and to not deleting an official answer to a public question."] },
+    { h: "4. Public questions, promises and office hours", p: ["An interpellation is a precise public question to an official. A tracked promise must rely on a source: a speech, a manifesto, a press article. Updates to a promise cite their source too."] },
+    { h: "5. Context and fact-checking", p: ["Moderators and verified media can add a label to a post: context, disputed, false, satire, official communication. A label does not remove the post, it informs the reader."] },
+    { h: "6. Reports and sanctions", p: ["Every post, profile and message can be reported. A team member reviews the report. Depending on severity: the post is hidden, the account is suspended for seven days, or the account is banned. The person concerned is told by notification."] },
+    { h: "7. Election periods", p: ["During campaigns and on polling day, moderation is reinforced. The rules of the Independent Electoral Commission and Ivorian law apply to content published here as anywhere else."] },
+  ],
+};
+
+const privacyFr: Doc = {
+  title: "Politique de confidentialité",
+  updated: "Version du 12 novembre 2026",
+  intro: "Cette page explique quelles données POLITIQUE collecte, à quoi elles servent et qui peut les voir. Le point le plus important : votre lieu de vote est privé.",
+  sections: [
+    {
+      h: "1. Votre lieu de vote est privé",
+      p: ["À l'inscription, vous indiquez la région, le département et la commune où vous votez, et si vous le souhaitez votre quartier ou village. Cette information sert à deux choses : vous montrer les élus dont le mandat couvre cet endroit, et compter des résultats par commune sans identifier personne."],
+      ul: [
+        "Elle n'apparaît ni sur votre profil, ni dans vos publications, ni dans les résultats de recherche.",
+        "Aucun autre utilisateur ne peut la consulter, y compris les élus et les modérateurs.",
+        "Un élu ne voit jamais la liste de ses électeurs. Il voit seulement des totaux arrondis, et seulement au-delà d'un seuil : 50 personnes pour le nombre d'électeurs inscrits sur POLITIQUE, 50 votes par commune pour le baromètre, 20 soutiens pour la part d'électeurs d'une interpellation.",
+        "Vous pouvez la modifier à tout moment dans les paramètres.",
+      ],
+    },
+    { h: "2. Ce qui est public", p: ["Votre nom, votre nom d'utilisateur, votre présentation, votre photo, vos publications, vos réponses, vos republications et la liste de vos abonnements sont publics. La commune affichée sur votre profil est facultative et sans lien avec votre lieu de vote."] },
+    { h: "3. Ce qui est réservé à vous", p: ["Votre adresse e-mail, votre lieu de vote, vos publications enregistrées, vos votes aux sondages et au baromètre, vos soutiens aux interpellations, vos messages privés (visibles par vous et votre correspondant) et vos notifications."] },
+    { h: "4. Vérification des comptes", p: ["Pour obtenir un badge, un élu, une institution ou un média transmet une pièce d'identité et un justificatif de fonction. Ces documents sont stockés dans un espace privé, consultables uniquement par l'équipe de vérification, et ne sont jamais publiés."] },
+    { h: "5. Données techniques", p: ["Nous utilisons des cookies strictement nécessaires : votre session, votre langue et votre thème. Nous comptons les vues des publications de façon agrégée. Nous n'utilisons pas de cookies publicitaires et nous ne vendons aucune donnée."] },
+    { h: "6. Où sont les données", p: ["Les données sont hébergées chez nos prestataires techniques : Supabase pour la base de données et les fichiers, Vercel pour le site, Resend pour les e-mails. Ils agissent pour notre compte et selon nos instructions."] },
+    { h: "7. Vos droits", p: ["Conformément à la loi ivoirienne n° 2013-450 du 19 juin 2013 relative à la protection des données à caractère personnel, vous pouvez accéder à vos données, les corriger, vous opposer à leur traitement et les faire supprimer. La suppression du compte, depuis les paramètres, efface définitivement vos publications, vos messages et vos données privées. Votre identifiant de connexion est supprimé avec le compte, sauf s'il sert aussi à un autre service : il est alors supprimé sur simple demande. L'autorité de contrôle est l'ARTCI."] },
+    { h: "8. Mineurs", p: ["POLITIQUE s'adresse aux personnes en âge de voter. Les comptes de personnes de moins de 18 ans ne sont pas autorisés."] },
+    { h: "9. Changements", p: ["Si cette politique change sur un point important, en particulier la confidentialité du lieu de vote, vous serez prévenu avant l'entrée en vigueur et vous pourrez refuser."] },
+  ],
+};
+
+const privacyEn: Doc = {
+  title: "Privacy policy",
+  updated: "Version of 12 November 2026",
+  intro: "This page explains what data POLITIQUE collects, what it is used for and who can see it. The most important point: your voting place is private.",
+  sections: [
+    {
+      h: "1. Your voting place is private",
+      p: ["At sign-up you give the region, department and commune where you vote, and optionally your neighbourhood or village. This is used for two things: showing you the officials whose mandate covers that place, and counting results per commune without identifying anyone."],
+      ul: [
+        "It never appears on your profile, in your posts or in search results.",
+        "No other user can look it up, including officials and moderators.",
+        "An official never sees the list of their voters. They only see rounded totals, and only above a threshold: 50 people for the number of voters registered on POLITIQUE, 50 votes per commune for the barometer, 20 supporters for the share of constituents on a public question.",
+        "You can change it at any time in Settings.",
+      ],
+    },
+    { h: "2. What is public", p: ["Your display name, handle, bio, photo, posts, replies, reposts and the list of accounts you follow are public. The commune shown on your profile is optional and unrelated to your voting place."] },
+    { h: "3. What only you can see", p: ["Your email address, your voting place, your bookmarks, your poll and barometer votes, the public questions you support, your direct messages (visible to you and the other person) and your notifications."] },
+    { h: "4. Account verification", p: ["To get a badge, an official, institution or media outlet sends an ID and proof of office. These documents are stored in a private space, viewable only by the verification team, and are never published."] },
+    { h: "5. Technical data", p: ["We use strictly necessary cookies: your session, your language and your theme. We count post views in aggregate. We do not use advertising cookies and we do not sell data."] },
+    { h: "6. Where the data lives", p: ["Data is hosted by our technical providers: Supabase for the database and files, Vercel for the site, Resend for email. They act on our behalf and under our instructions."] },
+    { h: "7. Your rights", p: ["Under Ivorian law no. 2013-450 of 19 June 2013 on the protection of personal data, you can access your data, correct it, object to its processing and have it deleted. Deleting your account, from Settings, permanently erases your posts, messages and private data. Your login is deleted with the account, unless it is also used by another service, in which case it is deleted on request. The supervisory authority is ARTCI."] },
+    { h: "8. Minors", p: ["POLITIQUE is for people of voting age. Accounts for people under 18 are not allowed."] },
+    { h: "9. Changes", p: ["If this policy changes on an important point, in particular the privacy of the voting place, you will be told before it takes effect and you will be able to refuse."] },
+  ],
+};
+
+export const rulesDoc: Record<"fr" | "en", Doc> = { fr: rulesFr, en: rulesEn };
+export const privacyDoc: Record<"fr" | "en", Doc> = { fr: privacyFr, en: privacyEn };
