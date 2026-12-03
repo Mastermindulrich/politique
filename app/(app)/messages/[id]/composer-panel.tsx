@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
 import { stickerPacks } from "@/lib/stickers";
 import type { DmGif } from "@/lib/types";
@@ -39,7 +40,11 @@ export function rememberEmoji(e: string) {
 }
 
 /** Every emoji, by group, with a search in French and English and the skin tones. */
-export function EmojiGrid({ lang, onPick, height = 300 }: { lang: Lang; onPick: (emoji: string) => void; height?: number }) {
+/** The panel stands exactly where the keyboard stood, so swapping one for the other does not jump.
+ *  `--kb` falls back to nothing when the keyboard is closed, hence the floor. */
+const PANEL_HEIGHT = "max(300px, var(--kb, 300px))";
+
+export function EmojiGrid({ lang, onPick, height = PANEL_HEIGHT }: { lang: Lang; onPick: (emoji: string) => void; height?: number | string }) {
   const t = dict(lang).messages;
   const [rows, setRows] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
@@ -124,9 +129,9 @@ export function EmojiGrid({ lang, onPick, height = 300 }: { lang: Lang; onPick: 
         </div>
       </div>
       {!found && (
-        <div className="flex flex-none gap-0.5 overflow-x-auto px-1 pb-1" role="tablist">
+        <div className="no-scrollbar snap-x flex flex-none gap-0.5 overflow-x-auto px-1 pb-1" role="tablist">
           {[{ icon: "🕘", i: -1, label: t.recent }, ...GROUP_ICONS.map((icon, i) => ({ icon, i, label: t.emojiGroups[i] }))].map((x) => (
-            <button key={x.i} type="button" role="tab" aria-selected={active === x.i} aria-label={x.label} title={x.label} onClick={() => jump(x.i)} className={`flex h-9 min-w-8 flex-1 items-center justify-center rounded-lg text-[19px] transition ${active === x.i ? "bg-green-soft" : "opacity-70 hover:bg-paper hover:opacity-100"}`}>
+            <button key={x.i} type="button" role="tab" aria-selected={active === x.i} aria-label={x.label} title={x.label} onClick={() => jump(x.i)} className={`flex h-10 min-w-10 flex-1 snap-start items-center justify-center rounded-lg text-[19px] transition ${active === x.i ? "bg-green-soft" : "opacity-70 hover:bg-paper hover:opacity-100"}`}>
               {x.icon}
             </button>
           ))}
@@ -160,10 +165,10 @@ function StickerGrid({ lang, onPick }: { lang: Lang; onPick: (id: string) => voi
   const [pack, setPack] = useState<"politique" | "noto">("politique");
   const cur = packs.find((p) => p.key === pack)!;
   return (
-    <div className="flex h-[300px] flex-col">
-      <div className="flex flex-none gap-2 px-1 pb-2">
+    <div className="flex flex-col" style={{ height: PANEL_HEIGHT }}>
+      <div className="no-scrollbar snap-x flex flex-none gap-2 overflow-x-auto px-1 pb-2">
         {packs.map((p) => (
-          <button key={p.key} type="button" onClick={() => setPack(p.key)} className={`pill ${pack === p.key ? "pill-on" : ""}`}>
+          <button key={p.key} type="button" onClick={() => { haptic("selection"); setPack(p.key); }} className={`pill h-10 flex-none snap-start ${pack === p.key ? "pill-on" : ""}`}>
             {p.key === "politique" ? t.packPolitique : t.packAnimated}
           </button>
         ))}

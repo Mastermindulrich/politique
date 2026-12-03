@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { signOut } from "@/lib/actions";
+import { haptic } from "@/lib/haptics";
+import { Sheet, useConfirm } from "../ui/sheet";
 import { t as dict } from "@/lib/i18n";
 import { site } from "@/lib/content";
 import { useUnread } from "@/lib/unread-store";
@@ -24,6 +26,24 @@ type Item = { href: string; label: string; icon: keyof typeof I; badge?: number;
 type Lang = "fr" | "en";
 
 const NONE: Unread = { notifications: 0, messages: 0 };
+
+/** Where each tab had got to, so switching tabs never loses your place. */
+const SCROLL = "tab-scroll:";
+function rememberScroll(path: string) {
+  try {
+    sessionStorage.setItem(SCROLL + path, String(window.scrollY));
+  } catch {}
+}
+function takeScroll(path: string): number {
+  try {
+    const v = sessionStorage.getItem(SCROLL + path);
+    if (v === null) return 0;
+    sessionStorage.removeItem(SCROLL + path);
+    return Number(v) || 0;
+  } catch {
+    return 0;
+  }
+}
 
 function items(lang: Lang, handle: string | null, unread: Unread, isModerator: boolean, signedIn: boolean, isStaff = false): Item[] {
   const t = dict(lang).nav;
@@ -150,6 +170,13 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
   // Any navigation closes the menu.
   useEffect(() => setMenu(false), [pathname]);
 
+  // Coming back to a tab puts you where you had got to, as in X or Instagram, instead of at the
+  // top of a page that has to load its list again.
+  useEffect(() => {
+    const y = takeScroll(pathname);
+    if (y > 0) requestAnimationFrame(() => window.scrollTo(0, y));
+  }, [pathname]);
+
   const list: Item[] = signedIn
     ? [
         { href: "/accueil", label: t.home, icon: "home" },
@@ -187,19 +214,22 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
 
   return (
     <>
-      <nav aria-label="Navigation" className="bar fixed inset-x-0 bottom-0 z-40 border-t sm:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+      <nav aria-label="Navigation" className="bar hide-with-keyboard fixed inset-x-0 bottom-0 z-40 border-t sm:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
         <div className="mx-auto flex h-[58px] max-w-[620px] items-stretch px-1">
           {list.map((it) => {
             const Icon = I[it.icon];
             const on = active(pathname, it);
             return (
-              <Link key={it.href} href={it.href} prefetch={warm(it.href) || undefined} aria-label={it.label} aria-current={on ? "page" : undefined} onClick={(e) => {
+              <Link key={it.href} href={it.href} replace scroll={false} prefetch={warm(it.href) || undefined} aria-label={it.label} aria-current={on ? "page" : undefined} onClick={(e) => {
+                haptic("selection");
                 // Like X and Facebook: tapping the tab you are on brings you back to the top.
                 if (pathname === it.href) {
                   e.preventDefault();
                   window.scrollTo({ top: 0, behavior: "smooth" });
+                  return;
                 }
-              }} className={`tap group relative flex flex-1 flex-col items-center justify-center active:scale-90 ${on ? "text-ink" : "text-muted"}`}>
+                rememberScroll(pathname);
+              }} className={`group relative flex flex-1 flex-col items-center justify-center ${on ? "text-ink" : "text-muted"}`}>
                 {/* Like X: the current tab is the filled, darker icon; no pill behind it. */}
                 <span className="relative flex h-10 w-12 items-center justify-center rounded-full transition-colors duration-150 group-active:bg-line/60">
                   <Icon className="h-[26px] w-[26px]" filled={on} />
@@ -209,7 +239,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
             );
           })}
           {signedIn && (
-            <button type="button" aria-label={t.more} aria-haspopup="dialog" aria-expanded={menu} onClick={() => setMenu(true)} className="tap group flex flex-1 items-center justify-center active:scale-90">
+            <button type="button" aria-label={t.more} aria-haspopup="dialog" aria-expanded={menu} onClick={() => setMenu(true)} className="group flex flex-1 items-center justify-center">
               <span className="flex h-10 w-12 items-center justify-center rounded-full transition-colors duration-150 group-active:bg-line/60">
                 <Avatar src={avatar} name={name || handle || "?"} size={28} className={menuOn ? "ring-2 ring-ink ring-offset-2 ring-offset-bg" : "ring-1 ring-line"} />
               </span>
@@ -218,11 +248,9 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
         </div>
       </nav>
 
-      {menu && (
-        <div role="dialog" aria-modal="true" aria-label={t.more} className="fade-in fixed inset-0 z-50 flex items-end bg-black/50 sm:hidden" onClick={() => setMenu(false)}>
-          <div className="sheet-up max-h-[88vh] w-full overflow-y-auto rounded-t-[28px] bg-card px-2 pt-2 shadow-2xl" style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 12px)" }} onClick={(e) => e.stopPropagation()}>
-            <span aria-hidden="true" className="mx-auto mb-2 block h-1 w-10 rounded-full bg-line" />
-            <Link href={`/u/${handle}`} className="tap-row flex items-center gap-3 rounded-2xl px-3 py-3">
+      <Sheet open={menu} onClose={() => setMenu(false)} label={t.more} className="px-2">
+        <div>
+            <Link href={`/u/${handle}`} onClick={() => setMenu(false)} className="tap-row flex items-center gap-3 rounded-2xl px-3 py-3 active:scale-100">
               <Avatar src={avatar} name={name || handle || "?"} size={48} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[17px] font-bold">{name}</span>
@@ -237,7 +265,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
                 const on = active(pathname, it);
                 return (
                   <li key={it.href}>
-                    <Link href={it.href} aria-current={on ? "page" : undefined} className={`tap-row flex h-[52px] items-center gap-4 rounded-2xl px-3 text-[16px] ${on ? "font-bold" : "font-medium"}`}>
+                    <Link href={it.href} onClick={() => setMenu(false)} aria-current={on ? "page" : undefined} className={`tap-row flex h-[56px] items-center gap-4 rounded-2xl px-3 text-[16px] active:scale-100 ${on ? "font-bold" : "font-medium"}`}>
                       <Icon className="h-6 w-6" filled={on} />
                       {it.label}
                     </Link>
@@ -246,28 +274,50 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
               })}
             </ul>
             <div className="mx-3 my-1 border-t border-line" />
-            <div className="flex items-center justify-between px-3 py-2">
-              <span className="text-[15px] font-medium">{lang === "fr" ? "Langue" : "Language"}</span>
+            {/* Rows, not a footer of small print: everything in this sheet is the same size under the finger. */}
+            <div className="flex min-h-[56px] items-center justify-between rounded-2xl px-3">
+              <span className="text-[16px] font-medium">{lang === "fr" ? "Langue" : "Language"}</span>
               <LangSwitch lang={lang} />
             </div>
+            <Link href="/regles" onClick={() => setMenu(false)} className="tap-row flex h-[56px] items-center gap-4 rounded-2xl px-3 text-[16px] font-medium active:scale-100">
+              {lang === "fr" ? "Règles et confidentialité" : "Rules and privacy"}
+            </Link>
+            <a href={`mailto:${site.contact}`} className="tap-row flex h-[56px] items-center gap-4 rounded-2xl px-3 text-[16px] font-medium active:scale-100">
+              {lang === "fr" ? "Nous contacter" : "Contact us"}
+            </a>
             <div className="mx-3 my-1 border-t border-line" />
-            <div className="flex items-center justify-between px-3 py-2">
-              <span className="flex gap-4 text-[13px] text-muted">
-                <Link href="/regles" className="hover:underline">{lang === "fr" ? "Règles" : "Rules"}</Link>
-                <Link href="/confidentialite" className="hover:underline">{lang === "fr" ? "Confidentialité" : "Privacy"}</Link>
-                <a href={`mailto:${site.contact}`} className="hover:underline">Contact</a>
-              </span>
-              <form action={signOut} data-signout>
-                <button type="submit" className="tap flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-semibold text-muted hover:bg-paper active:bg-line/60">
-                  <I.logout className="h-[18px] w-[18px]" />
-                  {t.logout}
-                </button>
-              </form>
-            </div>
-          </div>
+            <SignOutRow lang={lang} label={t.logout} />
         </div>
-      )}
+      </Sheet>
     </>
+  );
+}
+
+/** Signing out is not something to do by mistake, so the app asks first, in its own sheet. */
+function SignOutRow({ lang, label }: { lang: Lang; label: string }) {
+  const ask = useConfirm();
+  const form = useRef<HTMLFormElement>(null);
+  return (
+    <form ref={form} action={signOut} data-signout>
+      <button
+        type="button"
+        onClick={async () => {
+          haptic("medium");
+          const ok = await ask({
+            title: lang === "fr" ? "Se déconnecter ?" : "Sign out?",
+            body: lang === "fr" ? "Vous devrez entrer un nouveau code pour revenir." : "You will need a new code to come back.",
+            confirm: label,
+            cancel: lang === "fr" ? "Annuler" : "Cancel",
+            danger: true,
+          });
+          if (ok) form.current?.requestSubmit();
+        }}
+        className="tap-row flex h-[56px] w-full items-center gap-4 rounded-2xl px-3 text-left text-[16px] font-semibold text-[#E5484D] active:scale-100"
+      >
+        <I.logout className="h-6 w-6" />
+        {label}
+      </button>
+    </form>
   );
 }
 
@@ -285,17 +335,22 @@ export function ComposeFab({ lang }: { lang: Lang }) {
         type="button"
         aria-label={t.nav.post}
         onClick={() => setOpen(true)}
-        className="tap fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-green text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_12px_rgba(10,122,74,0.28),0_1px_3px_rgba(0,0,0,0.12)] active:scale-90 active:bg-[#085C39] sm:hidden"
+        className="tap hide-with-keyboard fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-green text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_12px_rgba(10,122,74,0.28),0_1px_3px_rgba(0,0,0,0.12)] active:scale-90 active:bg-[#085C39] sm:hidden"
         style={{ bottom: "calc(env(safe-area-inset-bottom) + 74px)" }}
       >
         <I.plus className="h-7 w-7" />
       </button>
       {open && (
-        <div role="dialog" aria-modal="true" aria-label={t.nav.post} className="sheet-up fixed inset-0 z-50 overflow-y-auto bg-card p-4 sm:hidden">
-          <div className="-mx-4 -mt-4 mb-3 flex h-[54px] items-center px-2" style={{ marginTop: "calc(-1rem + env(safe-area-inset-top))" }}>
-            <button type="button" onClick={() => setOpen(false)} className="tap rounded-full px-3 py-2 text-[16px] font-medium text-ink hover:bg-paper active:bg-line/60">{t.common.cancel}</button>
+        <div role="dialog" aria-modal="true" aria-label={t.nav.post} className="sheet-rise fixed inset-0 z-[70] flex flex-col overflow-hidden bg-card sm:hidden">
+          {/* Cancel on the left, Publier on the right, as in X: with the keyboard up, the button to
+              post must never be the thing hidden behind it. */}
+          <div className="flex h-[54px] flex-none items-center justify-between px-2" style={{ marginTop: "env(safe-area-inset-top)" }}>
+            <button type="button" onClick={() => { haptic("light"); setOpen(false); }} className="tap rounded-full px-3 py-2 text-[16px] font-medium text-ink hover:bg-paper active:bg-line/60">{t.common.cancel}</button>
+            <div data-composer-actions />
           </div>
-          <Composer lang={lang} autoFocus onPosted={(id) => { setOpen(false); router.push(`/p/${id}`); }} />
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4">
+            <Composer lang={lang} autoFocus actionsSlot="[data-composer-actions]" onPosted={(id) => { setOpen(false); router.push(`/p/${id}`); }} />
+          </div>
         </div>
       )}
     </>

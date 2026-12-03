@@ -48,6 +48,17 @@ html {
   -webkit-text-size-adjust: 100%;
   /* The grey flash phones paint on every tap is replaced by our own press states below. */
   -webkit-tap-highlight-color: transparent;
+  /* A link to an anchor lands below the sticky header, not under it. */
+  scroll-padding-top: 76px;
+}
+html.in-app {
+  scroll-padding-top: calc(76px + env(safe-area-inset-top));
+  /* An app does not zoom and does not rubber-band past its own ends. */
+  touch-action: pan-x pan-y;
+  overscroll-behavior-y: none;
+}
+html.in-app body {
+  overscroll-behavior-y: none;
 }
 
 body {
@@ -76,7 +87,9 @@ select,
     transition-duration: 150ms;
     transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  button:not(:disabled):active {
+  /* Small controls dip under the finger. Whole rows and full-width buttons tint instead: a large
+     block that shrinks reads as a web page, not as an app. */
+  button:not(:disabled):not(.tap-row):not([data-row]):not([role="tab"]):active {
     transform: scale(0.96);
   }
   [role="menuitem"]:active,
@@ -108,8 +121,13 @@ select,
   .btn-dark {
     @apply btn bg-ink text-bg hover:opacity-90 active:opacity-75 disabled:opacity-45;
   }
+  /* 36 px to the eye, 44 px under the finger. */
   .btn-sm {
-    @apply h-9 px-4 text-[14px];
+    @apply relative h-9 px-4 text-[14px] before:absolute before:-inset-y-1 before:inset-x-0 before:content-[''];
+  }
+  /* A word used as a button ("Tout voir", "Modifier"): small text, full-size touch area. */
+  .text-action {
+    @apply tap relative -my-2 inline-flex min-h-[44px] items-center font-semibold text-green-deep active:opacity-60;
   }
   /* Quiet button for secondary actions (filters, inline tools). */
   .btn-soft {
@@ -179,7 +197,7 @@ select,
 
   /* Filter pills (cities, mandates, sort order): quiet until chosen, then solid ink. */
   .pill {
-    @apply tap inline-flex h-9 flex-none items-center whitespace-nowrap rounded-full border border-line bg-bg px-4 text-[14px] font-semibold text-ink hover:bg-paper active:bg-line/60;
+    @apply tap relative inline-flex h-9 flex-none items-center whitespace-nowrap rounded-full border border-line bg-bg px-4 text-[14px] font-semibold text-ink before:absolute before:-inset-y-1 before:inset-x-0 before:content-[''] hover:bg-paper active:bg-line/60;
   }
   .pill-on {
     @apply pill border-ink bg-ink text-bg hover:bg-ink;
@@ -229,6 +247,22 @@ select,
 @keyframes sheet-up {
   from { transform: translateY(24px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
+}
+/* The shared sheet (app/components/ui/sheet.tsx) comes all the way up from the bottom edge. */
+@keyframes sheet-rise {
+  from { transform: translate3d(0, 100%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+.sheet-rise {
+  animation: sheet-rise 0.3s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  will-change: transform;
+}
+@keyframes toast-pop {
+  from { transform: translateY(12px) scale(0.96); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.toast-pop {
+  animation: toast-pop 0.22s cubic-bezier(0.2, 0.9, 0.2, 1.2) both;
 }
 @keyframes rise {
   from { transform: translateY(10px); opacity: 0; }
@@ -283,6 +317,10 @@ select,
   .btn,
   .tap {
     transform: none !important;
+  }
+  .sheet-rise,
+  .toast-pop {
+    animation: fade-in 0.01ms ease-out both;
   }
 }
 
@@ -352,12 +390,24 @@ html.in-app button,
 html.in-app [role="button"] {
   -webkit-touch-callout: none;
 }
-html.in-app button,
-html.in-app nav,
-html.in-app [role="button"],
-html.in-app [role="tab"] {
+/* In the apps nothing is selectable by a long press, the way a native screen behaves. Only what
+   people actually copy stays selectable: what they type, a post, a message, a law. */
+html.in-app {
   -webkit-user-select: none;
   user-select: none;
+}
+html.in-app :is(input, textarea, [contenteditable="true"], .post-text, .selectable),
+html.in-app :is(input, textarea, [contenteditable="true"], .post-text, .selectable) * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+html.in-app :is(img, a) {
+  -webkit-user-drag: none;
+}
+
+/* While the keyboard is up, the bars at the bottom of the screen step out of the way. */
+html.kb-open .hide-with-keyboard {
+  display: none;
 }
 
 /* In the apps the page runs under the status bar (viewport-fit=cover, no native inset): the sticky

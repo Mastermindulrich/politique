@@ -3,6 +3,9 @@
 import { useState, useTransition } from "react";
 import { submitReport } from "@/lib/actions";
 import type { Dict } from "@/lib/i18n";
+import { haptic } from "@/lib/haptics";
+import { Sheet } from "../ui/sheet";
+import { I } from "../ui/icons";
 
 type Reason = "haine" | "harcelement" | "desinformation" | "spam" | "violence" | "usurpation" | "contenu_adulte" | "autre";
 
@@ -13,9 +16,9 @@ export function ReportDialog({ postId, profileId, messageId, t, onClose }: { pos
   const [pending, start] = useTransition();
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="report-title" className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4" onClick={onClose}>
-      <div className="max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl bg-card p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-3xl sm:pb-6" onClick={(e) => e.stopPropagation()}>
-        <h2 id="report-title" className="font-display text-xl font-bold">{t.report.title}</h2>
+    <Sheet open onClose={onClose} label={t.report.title}>
+      <div className="px-5 pb-2 pt-1">
+        <h2 className="font-display text-xl font-bold">{t.report.title}</h2>
         {done ? (
           <>
             <p className="mt-3 text-[15px] text-muted">{t.report.sent}</p>
@@ -29,17 +32,34 @@ export function ReportDialog({ postId, profileId, messageId, t, onClose }: { pos
               start(async () => {
                 const r = await submitReport({ postId, profileId, messageId, reason, details: details || undefined });
                 if (r.ok) setDone(true);
+                else haptic("error");
               });
             }}
           >
             <fieldset>
               <legend className="label">{t.report.reason}</legend>
-              <div className="flex flex-col gap-1">
+              {/* Full-width rows with a check at the end, like a native list, rather than small
+                  web radio dots: the radio itself stays for the keyboard and screen readers. */}
+              <div className="flex flex-col">
                 {(Object.keys(t.report.reasons) as Reason[]).map((r) => (
-                  <label key={r} className="tap-row flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2.5">
-                    <input type="radio" name="reason" value={r} checked={reason === r} onChange={() => setReason(r)} className="h-4 w-4 accent-green" />
-                    <span className="text-[15px]">{t.report.reasons[r]}</span>
-                  </label>
+                  <div key={r}>
+                    <input
+                      type="radio"
+                      id={`reason-${r}`}
+                      name="reason"
+                      value={r}
+                      checked={reason === r}
+                      onChange={() => { haptic("selection"); setReason(r); }}
+                      className="peer sr-only"
+                    />
+                    <label
+                      htmlFor={`reason-${r}`}
+                      className="tap-row flex min-h-[52px] cursor-pointer items-center justify-between gap-3 rounded-2xl px-3 text-[16px] peer-checked:font-semibold peer-checked:text-green-deep peer-focus-visible:ring-2 peer-focus-visible:ring-green"
+                    >
+                      <span>{t.report.reasons[r]}</span>
+                      {reason === r && <I.check className="h-5 w-5 flex-none text-green-deep" />}
+                    </label>
+                  </div>
                 ))}
               </div>
             </fieldset>
@@ -54,6 +74,6 @@ export function ReportDialog({ postId, profileId, messageId, t, onClose }: { pos
           </form>
         )}
       </div>
-    </div>
+    </Sheet>
   );
 }

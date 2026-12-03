@@ -4,10 +4,24 @@ import { useEffect, useRef } from "react";
 
 /**
  * Phones: the conversation takes the whole visible screen, above the bottom bar, like a chat app.
- * Its height follows the *visible* viewport (window.visualViewport), so when the keyboard opens
- * the message box sits right on top of it instead of sliding under the bar or off screen.
+ *
+ * The message box must sit exactly on top of the keyboard. Two things say where the keyboard is,
+ * and neither is enough on its own: the visible part of the page (`window.visualViewport`), which
+ * the website relies on, and, inside the app, the keyboard itself, which announces its height as
+ * it starts to open. The app's web view does not always shrink the page, and that is what left
+ * the keyboard covering the box. Whichever says the keyboard is taller wins.
+ *
  * Wider screens keep the normal column layout.
  */
+
+type KeyboardInfo = { keyboardHeight?: number };
+type KeyboardPlugin = {
+  addListener: (
+    event: string,
+    cb: (info: KeyboardInfo) => void,
+  ) => Promise<{ remove: () => void }> | { remove: () => void };
+};
+
 export function ChatViewport({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -16,6 +30,8 @@ export function ChatViewport({ children }: { children: React.ReactNode }) {
     const vv = window.visualViewport;
     const phone = window.matchMedia("(max-width: 639px)");
     const html = document.documentElement;
+    // What the keyboard itself says, inside the app. -1 means "it has not said anything".
+    let native = -1;
 
     function fit() {
       if (!el) return;
@@ -23,16 +39,22 @@ export function ChatViewport({ children }: { children: React.ReactNode }) {
         el.style.removeProperty("height");
         el.style.removeProperty("transform");
         html.classList.remove("chat-open");
+        html.style.removeProperty("--kb");
         return;
       }
       html.classList.add("chat-open");
-      const h = vv ? vv.height : window.innerHeight;
+      const full = window.innerHeight;
+      const seen = vv ? vv.height : full;
+      // The keyboard's height, from whichever source knows about it.
+      const keyboard = Math.max(native > 0 ? native : 0, Math.max(0, full - seen));
+      const h = Math.max(220, full - keyboard);
       // iOS pans the page when the keyboard opens; follow the visible area.
       const top = vv ? vv.offsetTop : 0;
       el.style.height = `${h}px`;
       el.style.transform = top ? `translateY(${top}px)` : "";
       // Keyboard open: the home-indicator gap is covered by the keyboard, so drop it.
-      el.dataset.keyboard = window.innerHeight - h > 120 ? "open" : "closed";
+      el.dataset.keyboard = keyboard > 120 ? "open" : "closed";
+      html.style.setProperty("--kb", `${Math.round(keyboard)}px`);
       // Keep the newest message in view as the space changes.
       const log = el.querySelector<HTMLElement>("[data-chat-log]");
       if (log && log.scrollHeight - log.scrollTop - log.clientHeight < 200) log.scrollTop = log.scrollHeight;
@@ -43,12 +65,46 @@ export function ChatViewport({ children }: { children: React.ReactNode }) {
     vv?.addEventListener("scroll", fit);
     window.addEventListener("resize", fit);
     phone.addEventListener("change", fit);
+
+    // Inside the app: the keyboard announces itself before it is on screen, so the message box
+    // rises with it instead of after it.
+    let stops: Array<{ remove: () => void }> = [];
+    let dropped = false;
+    const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+    if (cap?.isNativePlatform?.()) {
+      void import("@capacitor/core")
+        .then(async ({ registerPlugin }) => {
+          const keyboard = registerPlugin<KeyboardPlugin>("Keyboard");
+          const on = async (event: string, value: (i: KeyboardInfo) => number) => {
+            const handle = await keyboard.addListener(event, (info) => {
+              native = value(info);
+              fit();
+              // The keyboard slides in over ~250 ms; follow it to the end.
+              window.setTimeout(fit, 60);
+              window.setTimeout(fit, 180);
+              window.setTimeout(fit, 320);
+            });
+            if (dropped) handle.remove();
+            else stops.push(handle);
+          };
+          await on("keyboardWillShow", (i) => i.keyboardHeight ?? 0);
+          await on("keyboardDidShow", (i) => i.keyboardHeight ?? 0);
+          await on("keyboardWillHide", () => 0);
+          await on("keyboardDidHide", () => 0);
+        })
+        .catch(() => {});
+    }
+
     return () => {
+      dropped = true;
+      stops.forEach((s) => s.remove());
+      stops = [];
       vv?.removeEventListener("resize", fit);
       vv?.removeEventListener("scroll", fit);
       window.removeEventListener("resize", fit);
       phone.removeEventListener("change", fit);
       html.classList.remove("chat-open");
+      html.style.removeProperty("--kb");
     };
   }, []);
 

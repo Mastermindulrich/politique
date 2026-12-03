@@ -19,6 +19,7 @@ import { ComposerPanel, type PanelTab } from "./composer-panel";
 import { ReactionChips, ReactionDetails, ReactionMenu } from "./reactions";
 import { StickerView } from "./sticker";
 import { haptic } from "@/lib/haptics";
+import { getDraft, setDraft } from "@/lib/dm-drafts";
 
 type Props = { conversationId: string; viewerId: string; lang: "fr" | "en"; initial: Message[]; initialUrls: Record<string, string>; initialReactions: MessageReaction[]; gifs: boolean; members: FeedPost["author"][] };
 
@@ -103,6 +104,28 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     setTouch(window.matchMedia("(pointer: coarse)").matches);
     setCanVoice(voiceSupported());
   }, []);
+
+  // A message begun here and left unsent comes back exactly as it was (lib/dm-drafts.ts), and what
+  // is typed from now on is kept as it is written. Drafts never leave this phone.
+  const restored = useRef(false);
+  useEffect(() => {
+    restored.current = false;
+    const saved = getDraft(conversationId);
+    if (saved) setText(saved);
+    restored.current = true;
+    if (!saved) return;
+    requestAnimationFrame(() => {
+      const el = areaRef.current;
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 148) + "px";
+    });
+  }, [conversationId]);
+  useEffect(() => {
+    if (!restored.current) return;
+    const id = window.setTimeout(() => setDraft(conversationId, text), 200);
+    return () => window.clearTimeout(id);
+  }, [conversationId, text]);
 
   /** Read the latest stored messages and add any that are not on screen yet. */
   const catchUp = useCallback(async () => {
@@ -403,7 +426,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     const current = before.find((r) => r.message_id === messageId && r.user_id === viewerId)?.emoji ?? null;
     const next = emoji && emoji !== current ? emoji : null;
     setReactions((cur) => applyReaction(cur, messageId, viewerId, next));
-    if (next) haptic("LIGHT", { web: true });
+    if (next) haptic("selection");
     const { error: err } = await supabaseBrowser().rpc("set_message_reaction", { mid: messageId, reaction: next });
     if (err) {
       setReactions(before);
@@ -455,7 +478,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     const timer = window.setTimeout(() => {
       if (!press.current) return;
       press.current.fired = true;
-      haptic("MEDIUM", { web: true });
+      haptic("medium");
       (document.activeElement as HTMLElement | null)?.blur?.();
       setPanel(null);
       setMenuFor({ id, rect: target.getBoundingClientRect() });

@@ -47,7 +47,8 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
         <Link href="/inscription" className="btn-primary h-12">{fr ? "Créer mon compte" : "Create my account"}</Link>
         <Link href={login} className="btn-ghost h-12">{fr ? "J'ai déjà un compte" : "I already have an account"}</Link>
       </div>
-      <p className="mt-6 border-t border-line pt-5 text-[14px] text-muted">
+      {/* Only on the website: in the app there is nothing to look around before joining. */}
+      <p className="mt-6 border-t border-line pt-5 text-[14px] text-muted [html.in-app_&]:hidden">
         {fr ? "Vous pouvez aussi continuer à découvrir : " : "You can also keep looking around: "}
         <Link href="/explorer" className="font-semibold text-green-deep hover:underline">{fr ? "Explorer" : "Explore"}</Link>
         {" · "}

@@ -180,7 +180,27 @@ export function InAppShell() {
 
     const links = listenAppLinks((path) => router.push(path));
 
+    // While the keyboard is up, the tab bar and the compose button step out of the way instead of
+    // floating over the keyboard, the way they do in every chat app.
+    const editable = (t: EventTarget | null) =>
+      t instanceof HTMLElement && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+    const onFocusIn = (e: FocusEvent) => {
+      if (editable(e.target)) html.classList.add("kb-open");
+    };
+    const onFocusOut = (e: FocusEvent) => {
+      if (!editable(e.target)) return;
+      // A tap that moves from one field to the next must not make the bars flash back in.
+      window.setTimeout(() => {
+        if (!editable(document.activeElement)) html.classList.remove("kb-open");
+      }, 80);
+    };
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("focusout", onFocusOut);
+
     return () => {
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
+      html.classList.remove("kb-open");
       document.removeEventListener("click", onClick, true);
       observer.disconnect();
       scheme.removeEventListener("change", theme);
