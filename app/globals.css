@@ -123,8 +123,9 @@ select,
   .tap-row {
     @apply transition-colors duration-150 hover:bg-paper active:bg-line/50;
   }
+  /* 36 px to the eye, 44 px under the finger (Apple's minimum touch target). */
   .icon-btn {
-    @apply tap inline-flex h-9 w-9 flex-none items-center justify-center rounded-full text-muted hover:bg-paper hover:text-ink active:bg-line/70;
+    @apply tap relative inline-flex h-9 w-9 before:absolute before:-inset-1 before:content-[''] flex-none items-center justify-center rounded-full text-muted hover:bg-paper hover:text-ink active:bg-line/70;
   }
 
   /* Underlined tab strip used by the feed, profile and explore pages. */
@@ -342,3 +343,90 @@ html.chat-open body {
 /* A long press on a message opens its reactions, not the phone's own text menu. */
 .no-callout { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 @media (prefers-reduced-motion: reduce) { .dock-sheet, .send-pop, .react-dim, .react-bar, .react-emoji, .react-pop { animation: none; } }
+
+/* Inside the iPhone/Android app (html.in-app, set in app/layout.tsx): no web-style long-press
+   menus on links, images and buttons, and no text selection on controls. Post text stays selectable. */
+html.in-app a,
+html.in-app img,
+html.in-app button,
+html.in-app [role="button"] {
+  -webkit-touch-callout: none;
+}
+html.in-app button,
+html.in-app nav,
+html.in-app [role="button"],
+html.in-app [role="tab"] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* In the apps the page runs under the status bar (viewport-fit=cover, no native inset): the sticky
+   headers start below it, frosted like the rest of the bar. Only html.in-app, so the website keeps
+   its exact spacing. */
+html.in-app .bar.top-0 {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* A loading strip across the status bar reads as a website. The app's pages answer from the router
+   cache or the skeletons in loading.tsx, so the strip is simply not shown there. */
+html.in-app .nav-progress {
+  display: none;
+}
+
+/* Pull to refresh in the apps (app/components/shell/in-app.tsx renders it only there): a small disc
+   that slides out from under the top bar as the page is pulled, its arc filling up, then spins until
+   the fresh page is on screen. Sits beneath the frosted bar (z-30), so it emerges through the blur. */
+.pull-indicator {
+  position: fixed;
+  left: 50%;
+  top: calc(env(safe-area-inset-top) + 6px);
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-top: -40px;
+  border-radius: 9999px;
+  background: rgb(var(--card));
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 4px 14px rgb(0 0 0 / 0.14),
+    0 0 0 0.5px rgb(var(--line));
+  color: rgb(var(--muted));
+  opacity: 0;
+  transform: translate3d(-50%, 0, 0);
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s ease;
+}
+.pull-indicator.is-pulling {
+  transition: none;
+}
+.pull-indicator svg {
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+}
+.pull-indicator circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 56.55;
+  stroke-dashoffset: 56.55;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+.pull-indicator.is-refreshing svg {
+  animation: pull-spin 0.8s linear infinite;
+}
+.pull-indicator.is-refreshing circle {
+  stroke-dashoffset: 14 !important;
+}
+@keyframes pull-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -61,7 +61,7 @@ export default async function DemarchesPage() {
           ].map((x) => {
             const Icon = I[x.icon];
             return (
-              <Link key={x.href} href={x.href} className="card tap flex flex-col gap-2 p-3 hover:bg-paper/60">
+              <Link key={x.href} href={x.href} className="card tap flex flex-col gap-2 p-3 hover:bg-paper/60 active:bg-line/50">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-green/10 text-green-deep"><Icon className="h-[18px] w-[18px]" /></span>
                 <span className="text-[14px] font-bold leading-tight">{fr ? x.fr : x.en}</span>
                 <span className="text-[12px] leading-snug text-muted">{fr ? x.hint.fr : x.hint.en}</span>
@@ -77,7 +77,7 @@ export default async function DemarchesPage() {
         <ul className="mt-3 space-y-2">
           {FEATURED.map((id) => demarcheById.get(id)!).map((d) => (
             <li key={d.id}>
-              <Link href={`/demarches/${d.id}`} className="card flex items-start gap-3 p-3.5 hover:bg-paper/60">
+              <Link href={`/demarches/${d.id}`} className="card flex items-start gap-3 p-3.5 hover:bg-paper/60 active:bg-line/50">
                 <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green/10 text-green-deep"><ThemeIcon theme={d.theme} className="h-5 w-5" /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-bold leading-snug">{d.title}</span>
@@ -102,7 +102,7 @@ export default async function DemarchesPage() {
         <ul className="mt-3 divide-y divide-line rounded-2xl border border-line">
           {AT_THE_MAIRIE.map((id) => demarcheById.get(id)!).map((d) => (
             <li key={d.id}>
-              <Link href={`/demarches/${d.id}`} className="flex items-center justify-between gap-3 px-3.5 py-3 text-[15px] hover:bg-paper/60">
+              <Link href={`/demarches/${d.id}`} className="flex items-center justify-between gap-3 px-3.5 py-3 text-[15px] hover:bg-paper/60 active:bg-line/50">
                 <span className="min-w-0 font-semibold leading-snug">{d.title}</span>
                 <Chevron />
               </Link>
@@ -137,7 +137,7 @@ export default async function DemarchesPage() {
             <ul className="pb-2">
               {items.map((d) => (
                 <li key={d.id}>
-                  <Link href={`/demarches/${d.id}`} className="flex items-start gap-3 px-4 py-3 hover:bg-paper/60">
+                  <Link href={`/demarches/${d.id}`} className="flex items-start gap-3 px-4 py-3 hover:bg-paper/60 active:bg-line/50">
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15px] font-bold leading-snug">{d.title}</span>
                       <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-muted">{d.summary}</span>
@@ -160,7 +160,7 @@ export default async function DemarchesPage() {
         <ul className="mt-3 space-y-2">
           {PORTALS.map((p) => (
             <li key={p.u}>
-              <a href={p.u} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl border border-line p-3.5 hover:bg-paper/60">
+              <a href={p.u} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl border border-line p-3.5 hover:bg-paper/60 active:bg-line/50">
                 <I.globe className="h-5 w-5 flex-none text-green-deep" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-bold">{p.l} ↗</span>

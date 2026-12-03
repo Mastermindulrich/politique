@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Suspense } from "react";
 import { NavProgress } from "./components/shell/nav-progress";
 import { site } from "@/lib/content";
+import { InAppShell } from "./components/shell/in-app";
 
 // Fonts ship with the site (no request to another server, no flash of fallback text).
 const sans = localFont({ src: "./fonts/inter-latin.woff2", variable: "--font-sans", weight: "100 900", display: "swap" });
@@ -42,8 +43,9 @@ export const metadata: Metadata = {
 
 // The root layout reads no cookie on the server, so public pages can be served from the
 // edge cache. Theme and language come from the visitor's cookies, applied before paint.
+// Inside the iPhone/Android app (user agent PolitiqueApp) the page gets `in-app` for native feel.
 const prefs =
-  "(function(){try{var c=document.cookie,d=document.documentElement,t=c.match(/(?:^|; )theme=(light|dark|system)/),l=c.match(/(?:^|; )lang=(fr|en)/);if(t)d.setAttribute('data-theme',t[1]);if(l)d.lang=l[1]}catch(e){}})()";
+  "(function(){try{var c=document.cookie,d=document.documentElement;if(/PolitiqueApp/.test(navigator.userAgent))d.classList.add('in-app');var t=c.match(/(?:^|; )theme=(light|dark|system)/),l=c.match(/(?:^|; )lang=(fr|en)/);if(t)d.setAttribute('data-theme',t[1]);if(l)d.lang=l[1]}catch(e){}})()";
 
 // Page translation (Safari, Chrome, Google Translate) swaps the text React wrote for its own
 // nodes. When React later adds or removes a node next to that text, the browser throws and
@@ -63,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Suspense fallback={null}>
           <NavProgress />
         </Suspense>
+        <InAppShell />
         {children}
       </body>
     </html>

@@ -64,6 +64,17 @@
    "sitelinks": 4
   },
   {
+   "qid": "Q120152017",
+   "name": "Ayanne",
+   "description": "chanteuse ivoirienne",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1992-10-15",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ayanne",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
    "qid": "Q129668063",
    "name": "Abdoulaye Kanté",
    "description": "Ivorian footballer (born July 2005)",
@@ -495,9 +506,9 @@
    ]
   },
   {
-   "file": "File:Dames en tenue de danse traditionnelle 03.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Dames_en_tenue_de_danse_traditionnelle_03.jpg/1280px-Dames_en_tenue_de_danse_traditionnelle_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Dames_en_tenue_de_danse_traditionnelle_03.jpg",
+   "file": "File:Dames en tenue de danse traditionnelle 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Dames_en_tenue_de_danse_traditionnelle_02.jpg/1280px-Dames_en_tenue_de_danse_traditionnelle_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dames_en_tenue_de_danse_traditionnelle_02.jpg",
    "width": 2400,
    "height": 1600,
    "artist": "Valtechproductionci",
@@ -511,9 +522,9 @@
    ]
   },
   {
-   "file": "File:Dames en tenue de danse traditionnelle 02.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Dames_en_tenue_de_danse_traditionnelle_02.jpg/1280px-Dames_en_tenue_de_danse_traditionnelle_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Dames_en_tenue_de_danse_traditionnelle_02.jpg",
+   "file": "File:Dames en tenue de danse traditionnelle 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Dames_en_tenue_de_danse_traditionnelle_03.jpg/1280px-Dames_en_tenue_de_danse_traditionnelle_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dames_en_tenue_de_danse_traditionnelle_03.jpg",
    "width": 2400,
    "height": 1600,
    "artist": "Valtechproductionci",
@@ -623,22 +634,6 @@
    ]
   },
   {
-   "file": "File:Groupe de femmes en uniforme 07.jpg",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Groupe_de_femmes_en_uniforme_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_07.jpg",
-   "width": 1200,
-   "height": 1800,
-   "artist": "Valtecheproduction",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
-   "date": "2025-12-27 14:28:14",
-   "categories": [
-    "Uniforms",
-    "Women wearing uniforms in Côte d'Ivoire"
-   ]
-  },
-  {
    "file": "File:Groupe de femmes en uniforme 08.jpg",
    "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/66/Groupe_de_femmes_en_uniforme_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_08.jpg",
@@ -706,6 +701,22 @@
    "file": "File:Groupe de femmes en uniforme 06.jpg",
    "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Groupe_de_femmes_en_uniforme_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_06.jpg",
+   "width": 1200,
+   "height": 1800,
+   "artist": "Valtecheproduction",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
+   "date": "2025-12-27 14:28:14",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
+   "file": "File:Groupe de femmes en uniforme 07.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Groupe_de_femmes_en_uniforme_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_07.jpg",
    "width": 1200,
    "height": 1800,
    "artist": "Valtecheproduction",

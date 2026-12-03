@@ -32,7 +32,10 @@ export function ReactionChips({ items, viewerId, mine, onOpen, lang }: { items: 
  * What a long press (phone) or the smiley button (computer) opens on a message: the quick
  * reactions with "+" for every emoji, and Copy for a text. The rest of the chat dims.
  */
-export function ReactionMenu({ anchor, mine, current, text, lang, onPick, onClose }: {
+/** A row of the action card under the reactions, iOS context-menu style: label left, icon right. */
+const item = "flex w-full items-center justify-between gap-6 border-b border-line/60 px-4 py-3 text-left text-[16px] transition-colors last:border-b-0 active:scale-100 active:bg-paper";
+
+export function ReactionMenu({ anchor, mine, current, text, lang, onPick, onClose, onReport, onBlock }: {
   anchor: DOMRect;
   mine: boolean;
   current: string | null;
@@ -40,8 +43,13 @@ export function ReactionMenu({ anchor, mine, current, text, lang, onPick, onClos
   lang: Lang;
   onPick: (emoji: string) => void;
   onClose: () => void;
+  /** Someone else's message: report it to the moderators. */
+  onReport?: () => void;
+  /** Someone else's message in a one-to-one chat: block the sender. */
+  onBlock?: () => void;
 }) {
   const t = dict(lang).messages;
+  const p = dict(lang).profile;
   const [more, setMore] = useState(false);
   const [copied, setCopied] = useState(false);
   const bar = useRef<HTMLDivElement>(null);
@@ -72,7 +80,7 @@ export function ReactionMenu({ anchor, mine, current, text, lang, onPick, onClos
 
   return (
     <div className="fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-label={t.react}>
-      <button type="button" aria-label={t.close} onClick={onClose} className="react-dim absolute inset-0 h-full w-full cursor-default bg-black/25 backdrop-blur-[2px]" />
+      <button type="button" aria-label={t.close} onClick={onClose} className="react-dim absolute inset-0 h-full w-full cursor-default bg-black/25 backdrop-blur-[2px] active:scale-100" />
       {!more && (
         <div ref={bar} className="react-bar absolute flex flex-col gap-2" style={{ top: pos?.top ?? -999, left: pos?.left ?? 0, alignItems: mine ? "flex-end" : "flex-start" }}>
           <div className="flex items-center gap-0.5 rounded-full bg-bg p-1 shadow-xl ring-1 ring-line/70">
@@ -85,20 +93,36 @@ export function ReactionMenu({ anchor, mine, current, text, lang, onPick, onClos
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
             </button>
           </div>
-          {text.trim() && (
-            <button
-              type="button"
-              onClick={() => {
-                void navigator.clipboard?.writeText(text).then(() => {
-                  setCopied(true);
-                  window.setTimeout(onClose, 600);
-                }).catch(onClose);
-              }}
-              className="flex items-center gap-2 rounded-2xl bg-bg px-4 py-2.5 text-[15px] font-semibold shadow-xl ring-1 ring-line/70 active:scale-95"
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
-              {copied ? t.copied : t.copy}
-            </button>
+          {(text.trim() || onReport || onBlock) && (
+            <div className="min-w-[210px] overflow-hidden rounded-2xl bg-bg shadow-xl ring-1 ring-line/70">
+              {text.trim() && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    void navigator.clipboard?.writeText(text).then(() => {
+                      setCopied(true);
+                      window.setTimeout(onClose, 600);
+                    }).catch(onClose);
+                  }}
+                  className={item}
+                >
+                  {copied ? t.copied : t.copy}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+                </button>
+              )}
+              {onReport && (
+                <button type="button" onClick={() => { onClose(); onReport(); }} className={item}>
+                  {p.report}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
+                </button>
+              )}
+              {onBlock && (
+                <button type="button" onClick={() => { onClose(); onBlock(); }} className={`${item} text-orange`}>
+                  {p.block}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round"><circle cx="12" cy="12" r="8.5" /><path d="m6 6 12 12" /></svg>
+                </button>
+              )}
+            </div>
           )}
         </div>
       )}
@@ -130,7 +154,7 @@ export function ReactionDetails({ items, viewerId, people, lang, onRemove, onClo
   }, [onClose]);
   return (
     <div className="fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-label={t.reactions}>
-      <button type="button" aria-label={t.close} onClick={onClose} className="react-dim absolute inset-0 h-full w-full cursor-default bg-black/30" />
+      <button type="button" aria-label={t.close} onClick={onClose} className="react-dim absolute inset-0 h-full w-full cursor-default bg-black/30 active:scale-100" />
       <div className="dock-sheet absolute inset-x-0 bottom-0 mx-auto w-full max-w-[480px] rounded-t-3xl bg-bg px-2 pt-3 shadow-2xl ring-1 ring-line/70 sm:bottom-auto sm:top-1/3 sm:rounded-3xl" style={{ paddingBottom: "max(env(safe-area-inset-bottom), 12px)" }}>
         <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-line sm:hidden" />
         <p className="px-3 pb-2 text-[17px] font-bold">{t.reactions} · {items.length}</p>

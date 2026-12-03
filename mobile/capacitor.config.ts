@@ -38,7 +38,10 @@ const config: CapacitorConfig = {
   plugins: {
     SystemBars: { insetsHandling: "native", initialViewportFitValueHint: "cover" },
     SplashScreen: {
-      launchShowDuration: 1200,
+      // The page hides the splash as soon as it is painted (app/components/shell/in-app.tsx);
+      // this is the ceiling for a slow connection.
+      launchShowDuration: 3000,
+      launchFadeOutDuration: 200,
       launchAutoHide: true,
       backgroundColor: "#16181C",
       showSpinner: false,
@@ -46,6 +49,9 @@ const config: CapacitorConfig = {
       splashFullScreen: false,
       splashImmersive: false,
     },
+    // The page keeps its own keyboard handling (chat-viewport.tsx follows visualViewport);
+    // the plugin is only used to hide the "< > Done" bar above the iPhone keyboard.
+    Keyboard: { resize: "none" },
     PushNotifications: {
       // In the foreground the site already shows its own live banner and sound.
       presentationOptions: [],

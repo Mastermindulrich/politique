@@ -6,7 +6,7 @@ export function LinkCard({ link, lowData = false, onRemove }: { link: LinkPrevie
   const picture = link.image && !lowData;
   return (
     <div className="relative mt-3">
-      <a href={link.url} target="_blank" rel="noopener noreferrer nofollow ugc" onClick={(e) => e.stopPropagation()} className="flex overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:bg-paper/60">
+      <a href={link.url} target="_blank" rel="noopener noreferrer nofollow ugc" onClick={(e) => e.stopPropagation()} className="flex overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:bg-paper/60 active:bg-line/50">
         {picture && <img src={link.image} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-auto w-24 flex-none border-r border-line bg-paper object-cover sm:w-32" />}
         <span className="flex min-w-0 flex-1 flex-col justify-center gap-0.5 px-3 py-2.5">
           <span className="truncate text-[12px] uppercase tracking-wide text-muted">{link.site}</span>

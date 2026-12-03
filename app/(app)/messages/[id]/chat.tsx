@@ -1,9 +1,11 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useCallback, useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { ReportDialog } from "@/app/components/post/report-dialog";
 import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
-import { markConversationRead, sendMessage } from "@/lib/actions";
+import { markConversationRead, sendMessage, toggleBlock } from "@/lib/actions";
 import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, stickerOf } from "@/lib/dm-media";
 import { prepare, removeUploaded, signPaths, tooBig, upload } from "@/lib/dm-upload";
 import { t as dict } from "@/lib/i18n";
@@ -16,6 +18,7 @@ import { TypingBubble } from "./typing";
 import { ComposerPanel, type PanelTab } from "./composer-panel";
 import { ReactionChips, ReactionDetails, ReactionMenu } from "./reactions";
 import { StickerView } from "./sticker";
+import { haptic } from "@/lib/haptics";
 
 type Props = { conversationId: string; viewerId: string; lang: "fr" | "en"; initial: Message[]; initialUrls: Record<string, string>; initialReactions: MessageReaction[]; gifs: boolean; members: FeedPost["author"][] };
 
@@ -78,6 +81,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const [panel, setPanel] = useState<PanelTab | null>(null);
   const [menuFor, setMenuFor] = useState<{ id: string; rect: DOMRect } | null>(null);
   const [detailsFor, setDetailsFor] = useState<string | null>(null);
+  const [reportFor, setReportFor] = useState<string | null>(null);
+  const router = useRouter();
   const press = useRef<{ timer: number; x: number; y: number; fired: boolean } | null>(null);
   const [, start] = useTransition();
   const log = useRef<HTMLDivElement>(null);
@@ -231,7 +236,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     // Scroll the message list itself, never the page (scrollIntoView also moved the whole page on iPhone).
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, []);
-  useEffect(toBottom, [messages.length, toBottom]);
+  // Before the first paint, so the chat opens on the latest message instead of flashing the oldest.
+  useLayoutEffect(toBottom, [messages.length, toBottom]);
   // The "…" bubble appearing keeps the bottom in view when the reader is already there.
   const typingCount = typingNow.length;
   useEffect(() => {
@@ -397,7 +403,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     const current = before.find((r) => r.message_id === messageId && r.user_id === viewerId)?.emoji ?? null;
     const next = emoji && emoji !== current ? emoji : null;
     setReactions((cur) => applyReaction(cur, messageId, viewerId, next));
-    if (next && typeof navigator.vibrate === "function") navigator.vibrate(8);
+    if (next) haptic("LIGHT", { web: true });
     const { error: err } = await supabaseBrowser().rpc("set_message_reaction", { mid: messageId, reaction: next });
     if (err) {
       setReactions(before);
@@ -449,7 +455,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     const timer = window.setTimeout(() => {
       if (!press.current) return;
       press.current.fired = true;
-      if (typeof navigator.vibrate === "function") navigator.vibrate(10);
+      haptic("MEDIUM", { web: true });
       (document.activeElement as HTMLElement | null)?.blur?.();
       setPanel(null);
       setMenuFor({ id, rect: target.getBoundingClientRect() });
@@ -565,6 +571,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
           />
         )}
       </div>
+      {/* On a fresh load the server's HTML is painted before React runs: put it on the latest message now. */}
+      <script dangerouslySetInnerHTML={{ __html: "(function(){var l=document.querySelector('[data-chat-log]');if(l)l.scrollTop=l.scrollHeight})()" }} />
       {/* The dock: attachments tray, attach sheet and the message pill, frosted above the list. */}
       <div className="chat-composer flex-none border-t border-line/70 bg-bg/90 px-3 pt-2 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/75">
         {error && <p role="alert" className="mb-2 px-1 text-[13px] font-medium text-orange">{error}</p>}
@@ -703,17 +711,36 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
         </form>
       </div>
 
-      {menuFor && (
-        <ReactionMenu
-          anchor={menuFor.rect}
-          mine={messages.find((x) => x.id === menuFor.id)?.sender_id === viewerId}
-          current={reactions.find((r) => r.message_id === menuFor.id && r.user_id === viewerId)?.emoji ?? null}
-          text={messages.find((x) => x.id === menuFor.id)?.text ?? ""}
-          lang={lang}
-          onPick={(e) => void react(menuFor.id, e)}
-          onClose={() => setMenuFor(null)}
-        />
-      )}
+      {menuFor && (() => {
+        const msg = messages.find((x) => x.id === menuFor.id);
+        const theirs = Boolean(msg && msg.sender_id !== viewerId && !msg.id.startsWith("tmp-"));
+        const sender = msg ? byId.get(msg.sender_id) : undefined;
+        return (
+          <ReactionMenu
+            anchor={menuFor.rect}
+            mine={msg?.sender_id === viewerId}
+            current={reactions.find((r) => r.message_id === menuFor.id && r.user_id === viewerId)?.emoji ?? null}
+            text={msg?.text ?? ""}
+            lang={lang}
+            onPick={(e) => void react(menuFor.id, e)}
+            onClose={() => setMenuFor(null)}
+            onReport={theirs ? () => setReportFor(menuFor.id) : undefined}
+            onBlock={
+              theirs && !isGroup && sender
+                ? () => {
+                    const q = lang === "fr" ? `Bloquer @${sender.handle} ? Ce compte ne pourra plus vous écrire.` : `Block @${sender.handle}? They will no longer be able to message you.`;
+                    if (!window.confirm(q)) return;
+                    start(async () => {
+                      await toggleBlock(sender.id, true);
+                      router.push("/messages");
+                    });
+                  }
+                : undefined
+            }
+          />
+        );
+      })()}
+      {reportFor && <ReportDialog messageId={reportFor} t={t} onClose={() => setReportFor(null)} />}
       {detailsFor && (
         <ReactionDetails
           items={reactions.filter((r) => r.message_id === detailsFor)}

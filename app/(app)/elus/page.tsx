@@ -113,7 +113,7 @@ export default async function OfficialsPage({ searchParams }: { searchParams: Pr
           <ul className="grid grid-cols-1 gap-2 px-4 pb-6 sm:grid-cols-2">
             {SECTIONS.map((s) => (
               <li key={s.key}>
-                <Link href={href({ inst: s.key })} className="card flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-paper/60">
+                <Link href={href({ inst: s.key })} className="card flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-paper/60 active:bg-line/50">
                   <span className="min-w-0">
                     <span className="block text-[15px] font-bold">{fr ? s.frLong : s.enLong}</span>
                     <span className="block text-[13px] text-muted">{counts[s.key] ?? 0} {fr ? "comptes officiels" : "official accounts"}</span>

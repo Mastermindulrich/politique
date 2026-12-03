@@ -128,7 +128,7 @@ export async function dispatchNotifications(ids: string[]) {
     detail.set(p.id, (l) => `${p.title} : ${(REPORT_STATUS[p.status] ?? REPORT_STATUS.nouvelle)[l]}`);
   }
 
-  const [subsRes, recipRes, actorRes, postRes, prefRes, msgRes, unreadRes] = await Promise.all([
+  const [subsRes, recipRes, actorRes, postRes, prefRes, msgRes, unreadRes, convRes] = await Promise.all([
     svc.from("push_subscriptions").select("id, user_id, endpoint, p256dh, auth").in("user_id", users),
     svc.from("profiles").select("id, lang").in("id", users),
     actors.length ? svc.from("profiles").select("id, display_name, handle, avatar_url").in("id", actors) : Promise.resolve({ data: [] }),
@@ -137,6 +137,8 @@ export async function dispatchNotifications(ids: string[]) {
     // The newest message per conversation is the one that just arrived.
     convIds.length ? svc.from("messages").select("conversation_id, sender_id, text, media, created_at").in("conversation_id", convIds).is("deleted_at", null).order("created_at", { ascending: false }).limit(convIds.length * 5) : Promise.resolve({ data: [] }),
     svc.from("notifications").select("user_id").in("user_id", users).is("read_at", null).neq("type", "message").limit(5000),
+    // Unread conversations, counted like unread_counts() so the app icon matches the badges in the app.
+    svc.from("conversation_members").select("user_id, last_read_at, conversations!inner(last_message_at)").in("user_id", users).not("conversations.last_message_at", "is", null).limit(5000),
   ]);
 
   const subs = (subsRes.data ?? []) as Sub[];
@@ -147,6 +149,11 @@ export async function dispatchNotifications(ids: string[]) {
   const msgs = (msgRes.data ?? []) as { conversation_id: string; sender_id: string; text: string; media: unknown }[];
   const unread = new Map<string, number>();
   for (const r of (unreadRes.data ?? []) as { user_id: string }[]) unread.set(r.user_id, (unread.get(r.user_id) ?? 0) + 1);
+  type ConvRow = { user_id: string; last_read_at: string | null; conversations: { last_message_at: string | null } | { last_message_at: string | null }[] | null };
+  for (const r of (convRes.data ?? []) as ConvRow[]) {
+    const c = Array.isArray(r.conversations) ? r.conversations[0] : r.conversations;
+    if (c?.last_message_at && (!r.last_read_at || Date.parse(r.last_read_at) < Date.parse(c.last_message_at))) unread.set(r.user_id, (unread.get(r.user_id) ?? 0) + 1);
+  }
 
   let sent = 0, removed = 0;
   for (const r of list) {
@@ -173,7 +180,8 @@ export async function dispatchNotifications(ids: string[]) {
       badge: "/icons/badge-96.png",
       ts: new Date(r.created_at).getTime(),
       type: r.type,
-      unread: unread.get(r.user_id),
+      // The app icon's count: unread notifications plus unread conversations (0 clears it).
+      unread: unread.get(r.user_id) ?? 0,
     });
     sent += res.sent;
     removed += res.removed;

@@ -14,7 +14,7 @@ export function ReportDialog({ postId, profileId, messageId, t, onClose }: { pos
 
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="report-title" className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4" onClick={onClose}>
-      <div className="w-full max-w-md rounded-t-3xl bg-card p-6 sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+      <div className="max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl bg-card p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-3xl sm:pb-6" onClick={(e) => e.stopPropagation()}>
         <h2 id="report-title" className="font-display text-xl font-bold">{t.report.title}</h2>
         {done ? (
           <>
@@ -36,7 +36,7 @@ export function ReportDialog({ postId, profileId, messageId, t, onClose }: { pos
               <legend className="label">{t.report.reason}</legend>
               <div className="flex flex-col gap-1">
                 {(Object.keys(t.report.reasons) as Reason[]).map((r) => (
-                  <label key={r} className="flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 hover:bg-paper">
+                  <label key={r} className="tap-row flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2.5">
                     <input type="radio" name="reason" value={r} checked={reason === r} onChange={() => setReason(r)} className="h-4 w-4 accent-green" />
                     <span className="text-[15px]">{t.report.reasons[r]}</span>
                   </label>

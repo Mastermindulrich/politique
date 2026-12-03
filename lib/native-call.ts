@@ -25,6 +25,7 @@ type CallPlugin = {
 };
 
 const VOIP_KEY = "native-voip-endpoint";
+const VOIP_SYNCED = "voip-synced";
 
 let cached: Promise<CallPlugin | null> | null = null;
 function plugin(): Promise<CallPlugin | null> {
@@ -44,14 +45,22 @@ function store(k: string, v?: string | null) {
 
 async function saveVoip(token: string) {
   const endpoint = `${NATIVE_HOST}ios-voip/${token}`;
-  if (store(VOIP_KEY) === endpoint) return;
+  // Saved again once per launch, like the alert token: the server drops a token APNs once refused,
+  // and a phone that only saved it "when it changed" would then never ring natively again.
+  try {
+    if (sessionStorage.getItem(VOIP_SYNCED) === endpoint) return;
+  } catch {}
   const r = await fetch("/api/push/subscribe", {
     method: "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ endpoint, keys: { p256dh: "ios-voip", auth: "native" } }),
   }).catch(() => null);
-  if (r?.ok) store(VOIP_KEY, endpoint);
+  if (!r?.ok) return;
+  store(VOIP_KEY, endpoint);
+  try {
+    sessionStorage.setItem(VOIP_SYNCED, endpoint);
+  } catch {}
 }
 
 /** Calls answered before the page was ready: Android's answer link, or the CallKit screen. */

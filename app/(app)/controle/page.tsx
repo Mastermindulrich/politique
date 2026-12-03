@@ -109,7 +109,7 @@ export default async function ControlCenter({ searchParams }: { searchParams: Pr
             {c.tabs[k]}
           </Link>
         ))}
-        <Link href="/admin" className="flex-none px-4 py-3 text-[14px] font-semibold text-muted hover:bg-paper">{c.moderation} →</Link>
+        <Link href="/admin" className="flex-none px-4 py-3 text-[14px] font-semibold text-muted hover:bg-paper active:bg-line/50">{c.moderation} →</Link>
       </nav>
       {tab === "apercu" && <Overview supabase={supabase} lang={lang} />}
       {tab === "reglages" && <Settings lang={lang} owner={owner} />}

@@ -165,19 +165,24 @@ export async function sendFcm(token: string, m: NativeMessage): Promise<NativeRe
 // ---------------------------------------------------------------------------
 // iPhone: APNs over HTTP/2 with a token (.p8) key
 // ---------------------------------------------------------------------------
-let apnsJwt: { value: string; at: number } | null = null;
+let apnsJwt: { value: string; iat: number } | null = null;
 
 export const apnsConfigured = () => Boolean(process.env.APNS_KEY && process.env.APNS_KEY_ID && process.env.APNS_TEAM_ID);
 
+/**
+ * Apple refuses a provider token refreshed more often than every 20 minutes (429
+ * TooManyProviderTokenUpdates) and one older than an hour. Pushes leave from many short-lived
+ * server instances, so every instance signs the same `iat`, rounded to the half hour: they all
+ * present the identical token, and it changes exactly once every 30 minutes.
+ */
 function apnsToken() {
-  const now = Math.floor(Date.now() / 1000);
-  // Apple wants a token refreshed between 20 and 60 minutes.
-  if (apnsJwt && now - apnsJwt.at < 40 * 60) return apnsJwt.value;
+  const iat = Math.floor(Date.now() / 1000 / 1800) * 1800;
+  if (apnsJwt?.iat === iat) return apnsJwt.value;
   const key = createPrivateKey(secretText(process.env.APNS_KEY));
   const head = b64url(JSON.stringify({ alg: "ES256", kid: process.env.APNS_KEY_ID }));
-  const claims = b64url(JSON.stringify({ iss: process.env.APNS_TEAM_ID, iat: now }));
+  const claims = b64url(JSON.stringify({ iss: process.env.APNS_TEAM_ID, iat }));
   const sig = cryptoSign("sha256", Buffer.from(`${head}.${claims}`), { key, dsaEncoding: "ieee-p1363" });
-  apnsJwt = { value: `${head}.${claims}.${b64url(sig)}`, at: now };
+  apnsJwt = { value: `${head}.${claims}.${b64url(sig)}`, iat };
   return apnsJwt.value;
 }
 
@@ -231,7 +236,9 @@ export async function sendApns(token: string, m: NativeMessage): Promise<NativeR
       aps: {
         alert: { title: m.title, body: m.body },
         sound: "default",
-        "thread-id": m.tag,
+        // How iOS stacks them: one stack per conversation, one for calls, one for everything else
+        // (like X or Facebook). apns-collapse-id above still makes a newer push replace an older one.
+        "thread-id": m.type === "message" ? m.tag : m.type === "call" || m.call ? "calls" : "activity",
         "interruption-level": TIME_SENSITIVE.has(m.type) ? "time-sensitive" : "active",
         ...(typeof m.badge === "number" ? { badge: m.badge } : {}),
       },

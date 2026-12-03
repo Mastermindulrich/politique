@@ -39,6 +39,9 @@ final class CallManager: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
         config.maximumCallsPerCallGroup = 1
         config.supportedHandleTypes = [.generic]
         config.includesCallsInRecents = false
+        // The button that brings the member back to POLITIQUE on the lock-screen and in-call screens
+        // (a 40 pt white-on-transparent template, Assets.xcassets/CallKitIcon).
+        config.iconTemplateImageData = UIImage(named: "CallKitIcon")?.pngData()
         provider = CXProvider(configuration: config)
         super.init()
         provider.setDelegate(self, queue: nil)
@@ -81,20 +84,25 @@ final class CallManager: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
         update.supportsUngrouping = false
         update.supportsDTMF = false
 
-        // The caller gave up: stop ringing. Apple still wants a reported call for this push.
+        // The caller gave up: stop ringing. iOS 13+ terminates an app whose VoIP push does not report
+        // an incoming call, and stops delivering VoIP pushes to repeat offenders, so this push gets
+        // its own reported-then-ended call even when the ringing call is simply ended.
         if (d["type"] as? String) == "call_cancel" {
-            if let info = calls[uuid], info["answered"] == nil, info["reported"] != nil {
-                provider.reportCall(with: uuid, endedAt: nil, reason: .remoteEnded)
-                calls[uuid] = nil
-                completion()
+            if let info = calls[uuid], info["reported"] != nil {
+                if info["answered"] == nil {
+                    provider.reportCall(with: uuid, endedAt: nil, reason: .remoteEnded)
+                    calls[uuid] = nil
+                }
+                reportAndEnd(UUID(), update, completion)
                 return
             }
             calls[uuid] = nil
             reportAndEnd(uuid, update, completion)
             return
         }
+        // A second ring push for a call already on screen: same rule, a throwaway reported call.
         if calls[uuid]?["reported"] != nil {
-            completion()
+            reportAndEnd(UUID(), update, completion)
             return
         }
 
