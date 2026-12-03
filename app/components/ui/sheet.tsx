@@ -14,18 +14,38 @@ export function useScrollLock(active: boolean) {
     if (!active) return;
     const html = document.documentElement;
     const body = document.body;
-    const keptHtml = html.style.overflow;
-    const keptBody = body.style.overflow;
-    const keptOver = html.style.overscrollBehavior;
-    html.style.overflow = "hidden";
-    body.style.overflow = "hidden";
+    // `overflow: hidden` does not hold the page on iPhone: WKWebView keeps scrolling behind the
+    // sheet and loses the place, which left the page blank behind a sheet dragged down. Holding
+    // the body at a fixed negative offset keeps the page exactly where it was, and visible.
+    const y = window.scrollY;
+    const kept = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      overscroll: html.style.overscrollBehavior,
+    };
+    body.style.position = "fixed";
+    body.style.top = `${-y}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
     html.style.overscrollBehavior = "none";
     html.classList.add("overlay-open");
     return () => {
-      html.style.overflow = keptHtml;
-      body.style.overflow = keptBody;
-      html.style.overscrollBehavior = keptOver;
+      body.style.position = kept.position;
+      body.style.top = kept.top;
+      body.style.left = kept.left;
+      body.style.right = kept.right;
+      body.style.width = kept.width;
+      html.style.overscrollBehavior = kept.overscroll;
       html.classList.remove("overlay-open");
+      // Back to the same place, with no smooth scrolling animating the jump.
+      const behavior = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+      window.scrollTo(0, y);
+      html.style.scrollBehavior = behavior;
     };
   }, [active]);
 }
