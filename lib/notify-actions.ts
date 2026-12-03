@@ -29,3 +29,27 @@ export async function sendTestNotification(): Promise<{ ok: boolean; sent: numbe
   const r = await sendTestPush(viewer.id, viewer.lang);
   return { ok: r.sent > 0, sent: r.sent, configured: r.configured };
 }
+
+/**
+ * Removes one notification. The row belongs to the member either way: the delete policy
+ * added in 0016 is scoped to user_id, so this can only ever reach their own.
+ */
+export async function deleteNotification(id: string): Promise<Result> {
+  const viewer = await getViewer();
+  if (!viewer) return { ok: false, error: "unauthenticated" };
+  if (!z.string().uuid().safeParse(id).success) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("notifications").delete().eq("id", id).eq("user_id", viewer.id);
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
+
+/** Empties the list. Messages keep their own notifications, which the Messages tab owns. */
+export async function clearNotifications(): Promise<Result> {
+  const viewer = await getViewer();
+  if (!viewer) return { ok: false, error: "unauthenticated" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("notifications").delete().eq("user_id", viewer.id).neq("type", "message");
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
