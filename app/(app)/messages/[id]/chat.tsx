@@ -20,7 +20,7 @@ import { ComposerPanel, type PanelTab } from "./composer-panel";
 import { ReactionChips, ReactionDetails, ReactionMenu } from "./reactions";
 import { StickerView } from "./sticker";
 import { haptic } from "@/lib/haptics";
-import { getDraft, setDraft } from "@/lib/dm-drafts";
+import { clearDraft, getDraft, setDraft } from "@/lib/dm-drafts";
 
 type Props = { conversationId: string; viewerId: string; lang: "fr" | "en"; initial: Message[]; initialUrls: Record<string, string>; initialReactions: MessageReaction[]; gifs: boolean; members: FeedPost["author"][] };
 
@@ -408,6 +408,9 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     const tmp: Message = { id: `tmp-${Date.now()}`, conversation_id: conversationId, sender_id: viewerId, text: body, media, created_at: new Date().toISOString(), deleted_at: null };
     setMessages((m) => [...m, tmp]);
     setText("");
+    // Cleared here and not left to the delayed save: leaving the conversation straight after
+    // sending would otherwise keep the sent words as a draft.
+    clearDraft(conversationId);
     if (areaRef.current) areaRef.current.style.height = "";
     setDrafts((d) => d.filter((x) => x.status === "error"));
     start(async () => {

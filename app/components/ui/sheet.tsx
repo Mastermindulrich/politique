@@ -34,11 +34,16 @@ export function useScrollLock(active: boolean) {
  * An open sheet is a step you can come back from: the phone's back gesture and Android's back
  * button close it instead of leaving the page.
  */
+/** Everything open right now, newest last: one back gesture closes one layer, not all of them. */
+const stack: symbol[] = [];
+
 export function useOverlayHistory(open: boolean, close: () => void) {
   const closeRef = useRef(close);
   closeRef.current = close;
   useEffect(() => {
     if (!open) return;
+    const me = Symbol("overlay");
+    stack.push(me);
     let ours = true;
     try {
       history.pushState({ ...history.state, overlay: Date.now() }, "");
@@ -46,12 +51,16 @@ export function useOverlayHistory(open: boolean, close: () => void) {
       ours = false;
     }
     const onPop = () => {
+      // Only the layer on top answers; the ones underneath wait for their own gesture.
+      if (stack[stack.length - 1] !== me) return;
       ours = false;
       closeRef.current();
     };
     window.addEventListener("popstate", onPop);
     return () => {
       window.removeEventListener("popstate", onPop);
+      const at = stack.lastIndexOf(me);
+      if (at >= 0) stack.splice(at, 1);
       // Closed by a tap: take our own step out of the history again.
       if (ours && (history.state as { overlay?: number } | null)?.overlay) history.back();
     };

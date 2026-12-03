@@ -13,7 +13,7 @@ export default function NotFound() {
       </p>
       <p className="mt-1 max-w-sm text-[13px] leading-relaxed text-muted" lang="en">This page does not exist or is no longer available.</p>
       <div className="mt-7 flex flex-wrap justify-center gap-2">
-        <Link href="/accueil" className="btn-primary h-11 px-6">Retour à l&apos;accueil</Link>
+        <Link href="/" className="btn-primary h-11 px-6">Retour à l&apos;accueil</Link>
         <Link href="/explorer" className="btn-ghost h-11 px-6">Explorer</Link>
         <Link href="/elus" className="btn-ghost h-11 px-6">Les élus</Link>
       </div>

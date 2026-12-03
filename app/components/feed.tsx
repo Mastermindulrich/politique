@@ -95,8 +95,10 @@ export function Feed({ initial, viewerId, lang, lowData, isModerator, showReason
     return () => clearTimeout(timer);
   }, [posts]);
 
-  function more() {
-    if (!loadMore || pending || done || failed || !posts.length) return;
+  // `retrying` lets the Try again button through: `failed` is still true in this render, and the
+  // button's own call would otherwise be turned away by the guard below and do nothing.
+  function more(retrying = false) {
+    if (!loadMore || pending || done || !posts.length || (failed && !retrying)) return;
     const last = posts[posts.length - 1] as FeedPost & { created_at_sort?: string };
     start(async () => {
       // A page that fails to load is this strip's problem, not the whole screen's: without this the
@@ -139,12 +141,12 @@ export function Feed({ initial, viewerId, lang, lowData, isModerator, showReason
       {failed && (
         <div className="flex flex-col items-center gap-2 py-6">
           <p className="text-[14px] text-muted">{l.failed}</p>
-          <button type="button" onClick={() => { setFailed(false); more(); }} className="btn-ghost btn-sm">{l.retry}</button>
+          <button type="button" onClick={() => { setFailed(false); more(true); }} className="btn-ghost btn-sm">{l.retry}</button>
         </div>
       )}
       {!done && !failed && !pending && (
         <div ref={sentinel} className="flex justify-center py-6">
-          <button type="button" onClick={more} className="btn-ghost btn-sm">{t.feed.loadMore}</button>
+          <button type="button" onClick={() => more()} className="btn-ghost btn-sm">{t.feed.loadMore}</button>
         </div>
       )}
     </div>

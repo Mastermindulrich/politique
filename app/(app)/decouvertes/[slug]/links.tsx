@@ -41,6 +41,8 @@ export function MapLink({ lat, lon, name, className, children }: { lat: number; 
       href={web}
       target="_blank"
       rel="noopener noreferrer"
+      // The app's own handler opens outside addresses in a browser sheet; this link is handled here.
+      data-native-link=""
       className={className}
       onClick={(e) => {
         if (!isNativeApp()) return;
@@ -63,6 +65,7 @@ export function ShareLink({ text, className, children }: { text: string; classNa
       href={`https://wa.me/?text=${encodeURIComponent(text)}`}
       target="_blank"
       rel="noopener noreferrer"
+      data-native-link=""
       className={className}
       onClick={(e) => {
         if (!isNativeApp()) return;

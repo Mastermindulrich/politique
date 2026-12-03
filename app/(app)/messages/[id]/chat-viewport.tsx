@@ -55,6 +55,9 @@ export function ChatViewport({ children }: { children: React.ReactNode }) {
       // Keyboard open: the home-indicator gap is covered by the keyboard, so drop it.
       el.dataset.keyboard = keyboard > 120 ? "open" : "closed";
       html.style.setProperty("--kb", `${Math.round(keyboard)}px`);
+      // The emoji and sticker panels open by putting the keyboard away, so they need the height it
+      // had, not the nothing it has now.
+      if (keyboard > 180) html.style.setProperty("--kb-last", `${Math.round(keyboard)}px`);
       // Keep the newest message in view as the space changes.
       const log = el.querySelector<HTMLElement>("[data-chat-log]");
       if (log && log.scrollHeight - log.scrollTop - log.clientHeight < 200) log.scrollTop = log.scrollHeight;

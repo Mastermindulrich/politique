@@ -23,7 +23,7 @@ export function ErrorScreen({ onRetry }: { onRetry: () => void }) {
       </p>
       <div className="mt-7 flex flex-wrap justify-center gap-2">
         <button type="button" onClick={onRetry} className="btn-primary h-11 px-6">Réessayer</button>
-        <Link href="/accueil" className="btn-ghost h-11 px-6">Retour à l&apos;accueil</Link>
+        <Link href="/" className="btn-ghost h-11 px-6">Retour à l&apos;accueil</Link>
       </div>
     </main>
   );

@@ -42,7 +42,7 @@ export function rememberEmoji(e: string) {
 /** Every emoji, by group, with a search in French and English and the skin tones. */
 /** The panel stands exactly where the keyboard stood, so swapping one for the other does not jump.
  *  `--kb` falls back to nothing when the keyboard is closed, hence the floor. */
-const PANEL_HEIGHT = "max(300px, var(--kb, 300px))";
+const PANEL_HEIGHT = "max(300px, var(--kb-last, 300px))";
 
 export function EmojiGrid({ lang, onPick, height = PANEL_HEIGHT }: { lang: Lang; onPick: (emoji: string) => void; height?: number | string }) {
   const t = dict(lang).messages;

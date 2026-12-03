@@ -153,6 +153,8 @@ export function InAppShell() {
         return;
       }
       if (to.protocol !== "https:" && to.protocol !== "http:") return;
+      // Links that hand the address to a native app of their own (maps, WhatsApp) do it themselves.
+      if (a.hasAttribute("data-native-link")) return;
       if (
         to.origin === location.origin &&
         a.target !== "_blank" &&
@@ -182,24 +184,32 @@ export function InAppShell() {
 
     // While the keyboard is up, the tab bar and the compose button step out of the way instead of
     // floating over the keyboard, the way they do in every chat app.
-    const editable = (t: EventTarget | null) =>
-      t instanceof HTMLElement && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+    // Only fields that actually bring up a keyboard count. A checkbox or a file button takes focus
+    // without one, and hiding the bars for those would look like a glitch.
+    const TYPING = new Set(["text", "search", "email", "tel", "url", "password", "number", ""]);
+    const editable = (t: EventTarget | null) => {
+      if (!(t instanceof HTMLElement)) return false;
+      if (t.tagName === "TEXTAREA" || t.isContentEditable) return true;
+      return t instanceof HTMLInputElement && TYPING.has(t.type);
+    };
+    const settle = () => {
+      if (editable(document.activeElement)) html.classList.add("kb-open");
+      else html.classList.remove("kb-open");
+    };
     const onFocusIn = (e: FocusEvent) => {
       if (editable(e.target)) html.classList.add("kb-open");
     };
-    const onFocusOut = (e: FocusEvent) => {
-      if (!editable(e.target)) return;
-      // A tap that moves from one field to the next must not make the bars flash back in.
-      window.setTimeout(() => {
-        if (!editable(document.activeElement)) html.classList.remove("kb-open");
-      }, 80);
-    };
+    // A tap that moves from one field to the next must not make the bars flash back in; and a field
+    // that is removed from the page sends no focusout at all, so every tap checks again.
+    const onFocusOut = () => window.setTimeout(settle, 80);
     document.addEventListener("focusin", onFocusIn);
     document.addEventListener("focusout", onFocusOut);
+    document.addEventListener("pointerup", onFocusOut);
 
     return () => {
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("focusout", onFocusOut);
+      document.removeEventListener("pointerup", onFocusOut);
       html.classList.remove("kb-open");
       document.removeEventListener("click", onClick, true);
       observer.disconnect();

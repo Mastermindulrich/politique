@@ -27,6 +27,9 @@ type Lang = "fr" | "en";
 
 const NONE: Unread = { notifications: 0, messages: 0 };
 
+/** The screens the bottom bar leads to: only these remember where they had got to. */
+const TAB_ROOTS = new Set(["/accueil", "/explorer", "/ma-commune", "/notifications", "/messages", "/decouvertes", "/elus", "/demarches", "/bibliotheque", "/connexion"]);
+
 /** Where each tab had got to, so switching tabs never loses your place. */
 const SCROLL = "tab-scroll:";
 function rememberScroll(path: string) {
@@ -173,8 +176,11 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
   // Coming back to a tab puts you where you had got to, as in X or Instagram, instead of at the
   // top of a page that has to load its list again.
   useEffect(() => {
+    if (!TAB_ROOTS.has(pathname)) return;
+    // Always place the page, even at zero: the links do not scroll by themselves any more, so a
+    // tab opened for the first time would otherwise keep the previous screen's offset.
     const y = takeScroll(pathname);
-    if (y > 0) requestAnimationFrame(() => window.scrollTo(0, y));
+    requestAnimationFrame(() => window.scrollTo(0, y));
   }, [pathname]);
 
   const list: Item[] = signedIn

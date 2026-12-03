@@ -11,7 +11,7 @@ export function Tabs({ label, items, className = "" }: { label: string; items: {
   return (
     <nav aria-label={label} className={`no-scrollbar flex overflow-x-auto ${className}`}>
       {items.map((x) => (
-        <Link key={x.href} href={x.href} replace scroll={false} onClick={() => haptic("selection")} aria-current={x.on ? "page" : undefined} className={`tap-row flex h-[52px] min-w-fit flex-1 items-stretch justify-center whitespace-nowrap px-4 text-[15px] active:scale-100 ${x.phoneOnly ? "sm:hidden" : ""}`}>
+        <Link key={x.href} href={x.href} replace onClick={() => haptic("selection")} aria-current={x.on ? "page" : undefined} className={`tap-row flex h-[52px] min-w-fit flex-1 items-stretch justify-center whitespace-nowrap px-4 text-[15px] active:scale-100 ${x.phoneOnly ? "sm:hidden" : ""}`}>
           <span className={`relative flex items-center ${x.on ? "font-bold text-ink" : "font-medium text-muted"}`}>
             {x.label}
             <span aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-1 rounded-full transition-colors ${x.on ? "bg-green" : "bg-transparent"}`} />
