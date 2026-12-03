@@ -56,6 +56,8 @@ export function useScrollLock(active: boolean) {
  */
 /** Everything open right now, newest last: one back gesture closes one layer, not all of them. */
 const stack: symbol[] = [];
+/** Names each layer's own history step, so a layer only ever removes the one it added. */
+let overlaySeq = 0;
 
 export function useOverlayHistory(open: boolean, close: () => void) {
   const closeRef = useRef(close);
@@ -65,8 +67,9 @@ export function useOverlayHistory(open: boolean, close: () => void) {
     const me = Symbol("overlay");
     stack.push(me);
     let ours = true;
+    const stamp = ++overlaySeq;
     try {
-      history.pushState({ ...history.state, overlay: Date.now() }, "");
+      history.pushState({ ...history.state, overlay: stamp }, "");
     } catch {
       ours = false;
     }
@@ -76,13 +79,30 @@ export function useOverlayHistory(open: boolean, close: () => void) {
       ours = false;
       closeRef.current();
     };
+    /**
+     * A link inside a sheet closes it and goes somewhere else. The new address is only pushed a
+     * moment later, once the page it leads to has been fetched, so our own step is still the one
+     * on top when the sheet closes. Taking it out then cancelled the journey that was being
+     * prepared, and every entry of the profile menu looked dead. So: a link was tapped, the step
+     * stays, and it is the step the back gesture returns to.
+     */
+    let leaving = false;
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      // Opening a mail app or another tab does not move this page, so those still clean up.
+      if (!a || a.target || a.hasAttribute("download")) return;
+      if (/^(mailto|tel|sms):/i.test(a.getAttribute("href") ?? "")) return;
+      leaving = true;
+    };
     window.addEventListener("popstate", onPop);
+    document.addEventListener("click", onClick, true);
     return () => {
       window.removeEventListener("popstate", onPop);
+      document.removeEventListener("click", onClick, true);
       const at = stack.lastIndexOf(me);
       if (at >= 0) stack.splice(at, 1);
-      // Closed by a tap: take our own step out of the history again.
-      if (ours && (history.state as { overlay?: number } | null)?.overlay) history.back();
+      // Closed by a tap, staying on this page: take our own step out of the history again.
+      if (ours && !leaving && (history.state as { overlay?: number } | null)?.overlay === stamp) history.back();
     };
   }, [open]);
 }
