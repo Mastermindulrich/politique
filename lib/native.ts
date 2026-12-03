@@ -101,21 +101,10 @@ export async function nativePushState(): Promise<PushState> {
 
 /** Permission prompt, token, saved for the signed-in member. */
 export async function enableNativePush(): Promise<PushState> {
-  const platform = nativePlatform();
-  if (!platform) return "unsupported";
-  try {
-    const P = await push();
-    let perm = await P.checkPermissions();
-    if (perm.receive !== "granted") perm = await P.requestPermissions();
-    if (perm.receive === "denied") return "denied";
-    if (perm.receive !== "granted") return "default";
-    const token = await fetchToken();
-    if (!token) return "off";
-    store.set(OFF_KEY, null);
-    return (await saveToken(platform, token)) ? "on" : "off";
-  } catch {
-    return "off";
-  }
+  if (!nativePlatform()) return "unsupported";
+  // Turning it back on clears an earlier "off" first.
+  store.set(OFF_KEY, null);
+  return ensureNativePush({ ask: true });
 }
 
 async function forgetEndpoint() {
@@ -145,18 +134,78 @@ export async function forgetNativeDevice() {
   } catch {}
 }
 
-/** Keeps the token current and tied to whoever is signed in (tokens rotate). Once per app session. */
-export async function syncNativePush() {
-  const platform = nativePlatform();
-  if (!platform || store.get(OFF_KEY)) return;
+/**
+ * What happened the last time this phone tried to register, for the check in Settings.
+ *
+ * Registration used to fail in silence: if the member never tapped "Activer" in the few seconds
+ * the card was on screen, or a token was refused, nothing said so and the phone stayed unknown to
+ * Apple and Google for good. Every attempt is recorded here and `pushDiagnostics()` reads it back.
+ */
+export type PushAttempt = {
+  at: number;
+  platform: Platform;
+  permission: string;
+  token: boolean;
+  saved: boolean;
+  error?: string;
+};
+
+const LAST_KEY = "native-push-last";
+
+export function pushDiagnostics(): PushAttempt | null {
   try {
-    if (sessionStorage.getItem("push-synced")) return;
-    const perm = await (await push()).checkPermissions();
-    if (perm.receive !== "granted") return;
+    const raw = store.get(LAST_KEY);
+    return raw ? (JSON.parse(raw) as PushAttempt) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Registers this phone, asking the operating system first if it has never been asked.
+ *
+ * Runs on every app start and whenever the app comes back to the front, so a token that rotated,
+ * a save the network lost, or a permission granted later all heal themselves. `ask: false` only
+ * refreshes a phone that already has permission. Turning notifications off in Settings sets
+ * `OFF_KEY`, and that choice is kept.
+ */
+export async function ensureNativePush(opts: { ask?: boolean } = {}): Promise<PushState> {
+  const platform = nativePlatform();
+  if (!platform) return "unsupported";
+  if (store.get(OFF_KEY)) return "off";
+  let permission = "unknown";
+  const note = (token: boolean, saved: boolean, error?: string) =>
+    store.set(LAST_KEY, JSON.stringify({ at: Date.now(), platform, permission, token, saved, error }));
+  try {
+    const P = await push();
+    let perm = await P.checkPermissions();
+    permission = perm.receive;
+    // Never asked: the app asks for itself. Unlike the website, this needs no tap.
+    if (perm.receive !== "granted" && opts.ask !== false) {
+      perm = await P.requestPermissions();
+      permission = perm.receive;
+    }
+    if (perm.receive !== "granted") {
+      note(false, false);
+      return perm.receive === "denied" ? "denied" : "default";
+    }
     const token = await fetchToken();
-    if (token && (await saveToken(platform, token)))
-      sessionStorage.setItem("push-synced", "1");
-  } catch {}
+    if (!token) {
+      note(false, false, "no-token");
+      return "off";
+    }
+    const saved = await saveToken(platform, token);
+    note(true, saved, saved ? undefined : "not-saved");
+    return saved ? "on" : "off";
+  } catch (e) {
+    note(false, false, String(e).slice(0, 120));
+    return "off";
+  }
+}
+
+/** Keeps the token current and tied to whoever is signed in (tokens rotate). */
+export async function syncNativePush() {
+  return ensureNativePush({ ask: false });
 }
 
 /** A push that arrived while the app was open (iOS and Android show nothing by themselves then). */
@@ -212,11 +261,30 @@ export async function initNative(navigate: (path: string) => void, onReceived?: 
       tag: typeof d.tag === "string" ? d.tag : url,
     });
   });
+  // Register this phone now, and again whenever the app comes back to the front. This is what
+  // makes notifications and calls arrive with the app closed: without a token saved here, the
+  // servers do not know the phone exists. It heals a rotated token and a save the network lost.
+  void ensureNativePush();
+  const appPlugin = await import("@capacitor/core")
+    .then(({ registerPlugin }) => registerPlugin<AppStatePlugin>("App"))
+    .catch(() => null);
+  const resumed = await appPlugin?.addListener("appStateChange", ({ isActive }) => {
+    if (isActive) void ensureNativePush({ ask: false });
+  });
+
   return () => {
     void tapped.remove();
     void received.remove();
+    void resumed?.remove();
   };
 }
+
+type AppStatePlugin = {
+  addListener: (
+    event: "appStateChange",
+    cb: (s: { isActive: boolean }) => void,
+  ) => Promise<{ remove: () => void }>;
+};
 
 type ShellBadge = { setBadge: (o: { count: number }) => Promise<void> };
 let shellBadge: Promise<ShellBadge | null> | null = null;

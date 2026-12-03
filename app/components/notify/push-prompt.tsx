@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Lang } from "@/lib/notify";
+import { isNativeApp } from "@/lib/native";
 import { enablePush, pushState, type PushState } from "@/lib/push-client";
 import { I } from "../ui/icons";
 
@@ -54,6 +55,9 @@ export function PushPrompt({ lang }: { lang: Lang }) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    // Inside the app the operating system is asked directly on first launch (lib/native.ts), so
+    // this card would be a second ask on top of it.
+    if (isNativeApp()) return;
     if (dismissedRecently()) return;
     const timer = window.setTimeout(async () => {
       const s = await pushState();

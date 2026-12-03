@@ -5,7 +5,7 @@ import { chime } from "@/app/components/notify/notification-center";
 import { haptic } from "@/lib/haptics";
 import { CATEGORIES, CATEGORY_LABELS, defaultPref, type Category, type Lang, type Prefs } from "@/lib/notify";
 import { sendTestNotification, updateNotificationPrefs } from "@/lib/notify-actions";
-import { isNativeApp } from "@/lib/native";
+import { isNativeApp, pushDiagnostics, type PushAttempt } from "@/lib/native";
 import { disablePush, enablePush, pushState, type PushState } from "@/lib/push-client";
 
 const copy = {
@@ -36,6 +36,14 @@ const copy = {
     push: "Push",
     saved: "Enregistré",
     error: "Une erreur s'est produite.",
+    checkTitle: "Vérification de cet appareil",
+    checkBridge: "Lien avec l'application",
+    checkPerm: "Autorisation du téléphone",
+    checkToken: "Identifiant reçu d'Apple ou Google",
+    checkSaved: "Enregistré sur nos serveurs",
+    checkNever: "Jamais tenté",
+    checkYes: "Oui",
+    checkNo: "Non",
   },
   en: {
     device: "This device",
@@ -64,6 +72,14 @@ const copy = {
     push: "Push",
     saved: "Saved",
     error: "Something went wrong.",
+    checkTitle: "This device's check",
+    checkBridge: "Link to the app",
+    checkPerm: "Phone permission",
+    checkToken: "Identifier from Apple or Google",
+    checkSaved: "Saved on our servers",
+    checkNever: "Never attempted",
+    checkYes: "Yes",
+    checkNo: "No",
   },
 };
 
@@ -184,6 +200,9 @@ export function NotificationSettings({ lang, initial }: { lang: Lang; initial: P
             </>
           )}
         </div>
+        {/* Inside the app: why this phone does or does not receive anything. Without it, a phone
+            that never registered looked exactly like one that did. */}
+        {isNativeApp() && <DeviceCheck t={t} />}
       </div>
 
       {/* General */}
@@ -257,6 +276,39 @@ export function NotificationSettings({ lang, initial }: { lang: Lang; initial: P
         </ul>
       </div>
       <p role="status" className="min-h-[20px] text-[14px] font-medium text-green-deep">{status}</p>
+    </div>
+  );
+}
+
+/**
+ * The app's own notification check. A phone that never registered used to look exactly like one
+ * that did, which is how every app install stayed invisible to Apple and Google unnoticed.
+ */
+function DeviceCheck({ t }: { t: (typeof copy)[Lang] }) {
+  const [last, setLast] = useState<PushAttempt | null | undefined>(undefined);
+  useEffect(() => {
+    setLast(pushDiagnostics());
+  }, []);
+  if (last === undefined) return null;
+  const bridge = typeof window !== "undefined" && Boolean((window as unknown as { Capacitor?: unknown }).Capacitor);
+  const rows: [string, string][] = [
+    [t.checkBridge, bridge ? t.checkYes : t.checkNo],
+    [t.checkPerm, last ? last.permission : t.checkNever],
+    [t.checkToken, last ? (last.token ? t.checkYes : t.checkNo) : t.checkNever],
+    [t.checkSaved, last ? (last.saved ? t.checkYes : t.checkNo) : t.checkNever],
+  ];
+  return (
+    <div className="mt-4 rounded-xl bg-bg p-3">
+      <p className="text-[13px] font-semibold">{t.checkTitle}</p>
+      <dl className="mt-2 flex flex-col gap-1">
+        {rows.map(([k, v]) => (
+          <div key={k} className="flex items-baseline justify-between gap-3 text-[13px]">
+            <dt className="text-muted">{k}</dt>
+            <dd className="font-medium">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      {last?.error && <p className="mt-2 break-all text-[12px] text-muted">{last.error}</p>}
     </div>
   );
 }

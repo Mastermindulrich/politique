@@ -2,8 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!-- Builds are only made in CI for TestFlight and the App Store, which use Apple's live
+	     notification servers. The export step normally rewrites this from the distribution
+	     profile; saying it here means a build can never be signed for the test servers while
+	     we send to the live ones. -->
 	<key>aps-environment</key>
-	<string>development</string>
+	<string>production</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
 		<string>applinks:www.politique-ci.com</string>
