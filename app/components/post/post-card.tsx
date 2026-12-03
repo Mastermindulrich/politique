@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { joinHref } from "@/lib/join";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { deletePost, toggleBookmark, toggleLike, toggleRepost } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { pinPost } from "@/lib/social-actions";
@@ -22,6 +22,14 @@ import { PollCard } from "./poll-card";
 import { TranslatableText } from "./translatable-text";
 import { ReportDialog } from "./report-dialog";
 import { Composer } from "../composer";
+import { ActionSheet, Sheet, useConfirm, type SheetAction } from "../ui/sheet";
+import { useToast } from "../ui/toast";
+
+/** Words this card needs that are not in the shared dictionaries yet. */
+const L = {
+  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment." },
+  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again." },
+};
 
 type Props = {
   post: FeedPost;
@@ -46,6 +54,8 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   const [reposts, setReposts] = useState(post.repost_count);
   const [bookmarked, setBookmarked] = useState(post.bookmarked);
   const [menu, setMenu] = useState(false);
+  // On a phone the "…" opens a sheet from the bottom; from a mouse it stays a dropdown.
+  const [sheet, setSheet] = useState(false);
   const [report, setReport] = useState(false);
   const [quote, setQuote] = useState(false);
   const [replying, setReplying] = useState(false);
@@ -54,12 +64,20 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   useEffect(() => setReplyDelta(0), [post.reply_count]);
   const replies = post.reply_count + replyDelta;
   const [gone, setGone] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [body, setBody] = useState({ text: post.text, edited_at: post.edited_at, link: post.link ?? null });
   const [pinned, setPinned] = useState(post.is_pinned);
   const [editing, setEditing] = useState(false);
   const [history, setHistory] = useState(false);
   const [, start] = useTransition();
+  const w = L[lang];
+  const toast = useToast();
+  const ask = useConfirm();
+  // A press on the card itself tints it, but only once it is clear the finger is not scrolling or
+  // aiming at a control: see the pointer handlers below.
+  const [pressed, setPressed] = useState(false);
+  const pressTimer = useRef(0);
+  const pressFrom = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => () => window.clearTimeout(pressTimer.current), []);
 
   if (gone) return null;
   const canAct = Boolean(viewerId);
@@ -92,15 +110,21 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     setBookmarked(on);
     start(() => void toggleBookmark(post.id, on));
     setMenu(false);
+    // The strip says what happened and offers the way to the list, instead of a silent change.
+    toast(on ? { text: w.saved, action: { label: w.see, href: "/signets" } } : { text: w.unsaved });
   }
   async function share() {
     const url = `${window.location.origin}${href}`;
     if (navigator.share) {
       try { await navigator.share({ url, text: body.text.slice(0, 120) }); return; } catch { /* cancelled */ }
     }
-    await navigator.clipboard?.writeText(url);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    try {
+      await navigator.clipboard.writeText(url);
+      toast({ text: t.post.copied });
+    } catch {
+      haptic("error");
+      toast({ text: w.failed, error: true });
+    }
   }
   function pin() {
     const on = !pinned;
@@ -112,13 +136,36 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
       else router.refresh();
     });
   }
-  function remove() {
+  async function remove() {
     setMenu(false);
+    haptic("warning");
+    // Deleting cannot be undone, so it is asked for first.
+    if (!(await ask({ title: w.deleteTitle, body: w.deleteBody, confirm: t.post.delete, cancel: t.common.cancel, danger: true }))) return;
     start(async () => {
       const r = await deletePost(post.id);
       if (r.ok) setGone(true);
+      else {
+        haptic("error");
+        toast({ text: w.failed, error: true });
+      }
     });
   }
+  function whatsapp() {
+    const url = `https://wa.me/?text=${encodeURIComponent(`${body.text.slice(0, 200)} ${window.location.origin}${href}`)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  // The same list of things you can do with a post, shown as a sheet on a phone.
+  const menuActions: SheetAction[] = [
+    ...(canAct ? [{ label: bookmarked ? t.post.unbookmark : t.post.bookmark, onSelect: bookmark, icon: <I.bookmark className="h-[18px] w-[18px]" filled={bookmarked} /> }] : []),
+    { label: t.post.share, onSelect: share, icon: <I.share className="h-[18px] w-[18px]" /> },
+    { label: t.post.whatsapp, onSelect: whatsapp, icon: <I.whatsapp className="h-[18px] w-[18px]" /> },
+    ...(canEdit ? [{ label: s.post.edit, onSelect: () => setEditing(true), icon: <S.pencil className="h-[18px] w-[18px]" /> }] : []),
+    ...(mine && post.kind !== "reply" ? [{ label: pinned ? s.post.unpin : s.post.pin, onSelect: pin, icon: <S.pushpin className="h-[18px] w-[18px]" /> }] : []),
+    ...(body.edited_at ? [{ label: s.post.history, onSelect: () => setHistory(true), icon: <S.clock className="h-[18px] w-[18px]" /> }] : []),
+    ...(canAct && viewerId !== post.author_id ? [{ label: t.post.report, onSelect: () => setReport(true), icon: <I.flag className="h-[18px] w-[18px]" /> }] : []),
+    ...(viewerId === post.author_id || isModerator ? [{ label: t.post.delete, onSelect: remove, danger: true, icon: <I.trash className="h-[18px] w-[18px]" /> }] : []),
+  ];
 
   const labelTone = (l: FeedPost["labels"][number]["label"]) =>
     l === "fausse" ? "border-orange/40 bg-orange-soft text-orange" : l === "officiel" ? "border-green/30 bg-green-soft text-green-deep" : "border-line bg-paper text-muted";
@@ -157,31 +204,45 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
           <div className="flex items-start justify-between gap-2">
             {/* One line, like X: the name and handle shrink with an ellipsis, the time always shows. */}
             <div className={`min-w-0 ${detail ? "flex flex-col gap-0.5" : "flex items-center gap-1"} text-[15px] leading-5`}>
-              <Link href={`/u/${post.author.handle}`} className={`inline-flex min-w-0 items-center gap-1 font-bold hover:underline ${detail ? "max-w-full" : "max-w-[72%] flex-none"}`}>
+              {/* These sit on one line and are only a few millimetres tall, so each one carries an
+                  invisible ring that makes it comfortable to hit. */}
+              <Link href={`/u/${post.author.handle}`} className={`relative inline-flex min-w-0 items-center gap-1 font-bold before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:underline ${detail ? "max-w-full" : "max-w-[72%] flex-none"}`}>
                 <span className="truncate">{post.author.display_name}</span>
                 <NameBadge p={post.author} lang={lang} verifiedTitle={t.profile.verified} />
               </Link>
-              <span className="min-w-0 shrink truncate text-muted">@{post.author.handle}</span>
+              <Link href={`/u/${post.author.handle}`} className="relative min-w-0 shrink truncate text-muted before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:underline">@{post.author.handle}</Link>
               {!detail && (
                 <>
                   <span aria-hidden="true" className="flex-none text-muted">·</span>
-                  <Link href={href} className="flex-none text-muted hover:underline" title={new Date(post.created_at).toLocaleString()}>
+                  <Link href={href} className="relative flex-none text-muted before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:underline" title={new Date(post.created_at).toLocaleString()}>
                     <time dateTime={post.created_at}>{timeAgo(post.created_at, lang)}</time>
                   </Link>
                 </>
               )}
               {!detail && body.edited_at && (
-                <button type="button" onClick={() => setHistory(true)} className="flex-none text-[13px] text-muted hover:underline">· {s.post.edited}</button>
+                <button type="button" onClick={() => setHistory(true)} className="relative flex-none text-[13px] text-muted before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:underline">· {s.post.edited}</button>
               )}
             </div>
             <div className="relative flex-none">
-              <button type="button" aria-label={t.nav.more} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)} className="tap -mr-3 -mt-2 rounded-full p-3 text-muted hover:bg-paper hover:text-ink active:bg-line/60">
+              {/* Under the finger the list rises from the bottom of the screen, where the hand is;
+                  with a mouse it stays the small menu next to the button. */}
+              <button
+                type="button"
+                aria-label={t.nav.more}
+                aria-haspopup="dialog"
+                aria-expanded={sheet}
+                onClick={() => { haptic("medium"); setSheet(true); }}
+                className="icon-btn -mr-1.5 -mt-1 h-11 w-11 sm:hidden"
+              >
+                <I.more className="h-5 w-5" />
+              </button>
+              <button type="button" aria-label={t.nav.more} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)} className="tap -mr-3 -mt-2 hidden rounded-full p-3 text-muted hover:bg-paper hover:text-ink active:bg-line/60 sm:block">
                 <I.more className="h-5 w-5" />
               </button>
               {menu && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setMenu(false)} />
-                  <div role="menu" className="fade-in absolute right-0 z-20 mt-1 w-60 overflow-hidden rounded-2xl border border-line/70 bg-card py-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.06)]">
+                  <div role="menu" className="fade-in absolute right-0 z-20 mt-1 hidden w-60 sm:block overflow-hidden rounded-2xl border border-line/70 bg-card py-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.06)]">
                     {canAct && (
                       <button role="menuitem" type="button" onClick={bookmark} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
                         <I.bookmark className="h-[18px] w-[18px]" filled={bookmarked} /> {bookmarked ? t.post.unbookmark : t.post.bookmark}
@@ -249,7 +310,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
             </div>
           ))}
 
-          {post.media.length > 0 && !post.is_hidden && <MediaGrid media={post.media} lowData={lowData} compact={variant === "compact"} />}
+          {post.media.length > 0 && !post.is_hidden && <MediaGrid media={post.media} lowData={lowData} compact={variant === "compact"} lang={lang} />}
           {body.link && !post.is_hidden && post.media.length === 0 && !post.poll && !post.quoted && <LinkCard link={body.link} lowData={lowData} />}
           {post.poll && <PollCard poll={post.poll} voted={post.voted} canVote={canAct} t={t.post} lang={lang} />}
 
@@ -286,34 +347,47 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
             </div>
           )}
 
+          {/* Each control is 44 px tall under the finger and reaches a little further still with its
+              invisible ring. Only the round icon tints on a press: the row itself holding still is
+              what makes a tap on "like" feel like a tap on "like" and not on the whole post. */}
           <div className={`-ml-2 flex items-center justify-between ${detail ? "mt-1 max-w-md" : "mt-2 max-w-sm"} text-muted`}>
-            <button type="button" onClick={() => (canAct ? setReplying((r) => !r) : router.push(joinHref()))} className="tap flex items-center gap-1.5 rounded-full p-2 text-[13px] hover:bg-green-soft hover:text-green-deep active:scale-90 active:bg-green-soft" aria-label={`${t.post.reply} (${replies})`}>
-              <I.reply className="h-[18px] w-[18px]" />
+            <button data-row type="button" onClick={() => (canAct ? setReplying((r) => !r) : router.push(joinHref()))} className="group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep" aria-label={`${t.post.reply} (${replies})`}>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full transition-colors group-hover:bg-green-soft group-active:bg-green-soft">
+                <I.reply className="h-[18px] w-[18px]" />
+              </span>
               <span>{formatCount(replies, lang)}</span>
             </button>
-            <button type="button" onClick={repost} aria-pressed={reposted} className={`tap flex items-center gap-1.5 rounded-full p-2 text-[13px] hover:bg-green-soft hover:text-green-deep active:scale-90 active:bg-green-soft ${reposted ? "text-green-deep" : ""}`} aria-label={reposted ? t.post.unrepost : t.post.repost}>
-              <span key={reposted ? "on" : "off"} className={reposted ? "pop" : ""}><I.repost className="h-[18px] w-[18px]" /></span>
+            <button data-row type="button" onClick={repost} aria-pressed={reposted} className={`group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep ${reposted ? "text-green-deep" : ""}`} aria-label={reposted ? t.post.unrepost : t.post.repost}>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full transition-colors group-hover:bg-green-soft group-active:bg-green-soft">
+                <span key={reposted ? "on" : "off"} className={reposted ? "pop" : ""}><I.repost className="h-[18px] w-[18px]" /></span>
+              </span>
               <span>{formatCount(reposts, lang)}</span>
             </button>
             {canAct && (
-              <button type="button" onClick={() => setQuote(true)} className="tap flex items-center gap-1.5 rounded-full p-2 text-[13px] hover:bg-green-soft hover:text-green-deep active:scale-90 active:bg-green-soft" aria-label={t.post.quote}>
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M10 7H6.5A1.5 1.5 0 0 0 5 8.5V12h5V7zM10 12c0 3-1.5 5-4.5 5.5" /><path d="M19 7h-3.5A1.5 1.5 0 0 0 14 8.5V12h5V7zM19 12c0 3-1.5 5-4.5 5.5" /></svg>
+              <button data-row type="button" onClick={() => { haptic("medium"); setQuote(true); }} className="group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep" aria-label={t.post.quote}>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full transition-colors group-hover:bg-green-soft group-active:bg-green-soft">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M10 7H6.5A1.5 1.5 0 0 0 5 8.5V12h5V7zM10 12c0 3-1.5 5-4.5 5.5" /><path d="M19 7h-3.5A1.5 1.5 0 0 0 14 8.5V12h5V7zM19 12c0 3-1.5 5-4.5 5.5" /></svg>
+                </span>
                 <span>{formatCount(post.quote_count, lang)}</span>
               </button>
             )}
-            <button type="button" onClick={like} aria-pressed={liked} className={`tap flex items-center gap-1.5 rounded-full p-2 text-[13px] hover:bg-orange-soft hover:text-orange active:scale-90 active:bg-orange-soft ${liked ? "text-orange" : ""}`} aria-label={t.post.like}>
-              <span key={liked ? "on" : "off"} className={liked ? "pop" : ""}><I.heart className="h-[18px] w-[18px]" filled={liked} /></span>
+            <button data-row type="button" onClick={like} aria-pressed={liked} className={`group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-orange ${liked ? "text-orange" : ""}`} aria-label={t.post.like}>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full transition-colors group-hover:bg-orange-soft group-active:bg-orange-soft">
+                <span key={liked ? "on" : "off"} className={liked ? "pop" : ""}><I.heart className="h-[18px] w-[18px]" filled={liked} /></span>
+              </span>
               <span>{formatCount(likes, lang)}</span>
             </button>
             {!detail && (
-              <span className="flex items-center gap-1.5 p-2 text-[13px]" title={t.post.views}>
-                <I.eye className="h-[18px] w-[18px]" />
+              /* A count, not a button: nothing happens when it is touched, so it takes no press. */
+              <span className="pointer-events-none relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] before:absolute before:-inset-1 before:content-['']" title={t.post.views}>
+                <span className="flex h-8 w-8 items-center justify-center"><I.eye className="h-[18px] w-[18px]" /></span>
                 {post.view_count > 0 && <span>{formatCount(post.view_count, lang)}</span>}
               </span>
             )}
-            <button type="button" onClick={share} className="tap flex items-center gap-1.5 rounded-full p-2 text-[13px] hover:bg-green-soft hover:text-green-deep active:scale-90 active:bg-green-soft" aria-label={t.post.share}>
-              <I.share className="h-[18px] w-[18px]" />
-              {copied && <span className="text-green-deep">{t.post.copied}</span>}
+            <button data-row type="button" onClick={share} className="group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep" aria-label={t.post.share}>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full transition-colors group-hover:bg-green-soft group-active:bg-green-soft">
+                <I.share className="h-[18px] w-[18px]" />
+              </span>
             </button>
           </div>
 
@@ -328,20 +402,45 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
       {report && <ReportDialog postId={post.id} t={t} onClose={() => setReport(false)} />}
       {editing && <EditDialog postId={post.id} text={body.text} lang={lang} onClose={() => setEditing(false)} onSaved={(p) => { setBody(p); setEditing(false); }} />}
       {history && <HistoryDialog postId={post.id} current={body.text} lang={lang} onClose={() => setHistory(false)} />}
-      {quote && viewerId && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4" onClick={() => setQuote(false)}>
-          <div className="w-full max-w-lg rounded-t-3xl bg-card p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:rounded-3xl sm:pb-4" onClick={(e) => e.stopPropagation()}>
+      {viewerId && (
+        <Sheet open={quote} onClose={() => setQuote(false)} label={t.post.quote}>
+          <div className="px-4 pb-2 pt-1">
             <Composer lang={lang} quotedId={post.id} quotedPreview={{ ...post, text: body.text }} autoFocus onPosted={() => { setQuote(false); router.refresh(); }} />
           </div>
-        </div>
+        </Sheet>
       )}
+      <ActionSheet open={sheet} onClose={() => setSheet(false)} actions={menuActions} cancel={t.common.cancel} />
     </>
   );
 
   if (detail) return <article className="px-4 pt-3">{content}</article>;
+
+  /**
+   * `:active` on the card tinted the whole post the moment a finger landed anywhere on it, even on
+   * the like button or at the start of a scroll. The tint now waits a moment, and never arrives at
+   * all if the finger was aiming at a control or has started to move.
+   */
+  const stopPress = () => {
+    window.clearTimeout(pressTimer.current);
+    pressFrom.current = null;
+    setPressed(false);
+  };
   return (
     <article
-      className={`relative cursor-pointer px-4 py-3 transition-colors duration-150 hover:bg-paper/60 active:bg-paper ${variant === "thread" ? "" : "border-b border-line"}`}
+      data-pressed={pressed ? "" : undefined}
+      className={`relative cursor-pointer px-4 py-3 transition-colors duration-150 hover:bg-paper/60 data-[pressed]:bg-paper ${variant === "thread" ? "" : "border-b border-line"}`}
+      onPointerDown={(e) => {
+        const target = e.target as HTMLElement;
+        if (target.closest("a, button, video, input, textarea, label, [role=dialog]")) return;
+        pressFrom.current = { x: e.clientX, y: e.clientY };
+        pressTimer.current = window.setTimeout(() => setPressed(true), 80);
+      }}
+      onPointerMove={(e) => {
+        const from = pressFrom.current;
+        if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 8) stopPress();
+      }}
+      onPointerUp={stopPress}
+      onPointerCancel={stopPress}
       onClick={(e) => {
         const target = e.target as HTMLElement;
         if (target.closest("a, button, video, input, textarea, label, [role=dialog]")) return;
@@ -357,7 +456,7 @@ function CommuneTag({ id }: { id: number }) {
   const l = communeLabel(id);
   if (!l) return null;
   return (
-    <Link href={`/explorer?ville=${id}`} className="mt-2 inline-flex items-center gap-1 text-[13px] text-muted hover:text-green-deep" onClick={(e) => e.stopPropagation()}>
+    <Link href={`/explorer?ville=${id}`} className="relative mt-2 inline-flex items-center gap-1 text-[13px] text-muted before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:text-green-deep" onClick={(e) => e.stopPropagation()}>
       <I.pin className="h-3.5 w-3.5" /> {l.commune}
     </Link>
   );

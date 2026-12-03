@@ -135,14 +135,13 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
             )}
             <span className="inline-flex items-center gap-1"><I.calendar className="h-4 w-4" />{t.profile.joined} {new Date(profile.created_at).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { month: "long", year: "numeric" })}</span>
           </div>
-          <div className="mt-3 flex gap-5 text-[14px]">
+          <div className="mb-3 mt-3 flex gap-5 text-[14px]">
             <span><b>{formatCount(profile.following_count, lang)}</b> <span className="text-muted">{t.profile.followingCount}</span></span>
             <span><b>{formatCount(profile.followers_count, lang)}</b> <span className="text-muted">{t.profile.followers}</span></span>
           </div>
         </div>
-
-        <Tabs label="Profil" className="mt-3 border-b border-line" items={tabs.map((x) => ({ href: x.key === "posts" ? `/u/${profile.handle}` : `/u/${profile.handle}?tab=${x.key}`, label: x.label, on: tab === x.key }))} />
       </div>
+      <Tabs label="Profil" className="sub-bar bar border-b border-line" items={tabs.map((x) => ({ href: x.key === "posts" ? `/u/${profile.handle}` : `/u/${profile.handle}?tab=${x.key}`, label: x.label, on: tab === x.key }))} />
 
       {blockedMe ? (
         <div className="px-4 py-10 text-center">

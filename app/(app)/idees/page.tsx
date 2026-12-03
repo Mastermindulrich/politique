@@ -11,6 +11,7 @@ import { REPORT_LABEL, REPORT_STATUS, type ReportCategory } from "@/lib/everyday
 import { t as dict, timeAgo } from "@/lib/i18n";
 import { createClient, getViewer, getViewerPrivate } from "@/lib/supabase/server";
 import type { Proposition } from "@/lib/types";
+import { CommuneFilter, FilterTabs } from "./controls";
 
 export const metadata: Metadata = { title: "Signalements et idées" };
 
@@ -65,26 +66,17 @@ export default async function IdeasPage({ searchParams }: { searchParams: Promis
         <p className="text-[14px] leading-relaxed text-muted">
           {fr ? "Un nid-de-poule, un lampadaire éteint, des ordures, ou une idée pour améliorer la commune. Les voisins soutiennent, la mairie et les élus répondent, et vous êtes prévenu quand le statut change." : "A pothole, a broken street light, rubbish, or an idea to improve the commune. Neighbours support, the town hall and officials respond, and you are told when the status changes."}
         </p>
-        <form action="/idees" className="mt-3 flex gap-2">
-          {tab !== "tout" && <input type="hidden" name="type" value={tab} />}
-          <label className="flex-1">
-            <span className="sr-only">{t.ideas.commune}</span>
-            <select name="commune" className="select h-11" defaultValue={communeId ?? ""}>
-              <option value="" disabled>{t.explore.chooseCity}</option>
-              {[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
-          </label>
-          <button type="submit" className="btn-ghost h-11">OK</button>
-        </form>
+        <CommuneFilter
+          label={t.explore.chooseCity}
+          communeId={communeId}
+          kind={tab === "tout" ? undefined : tab}
+          communes={[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => ({ id: c.id, name: c.name }))}
+        />
       </div>
       <div className="border-b border-line px-4 py-3">
         <ReportIdeaForm communeId={communeId} lang={lang} signedIn={Boolean(viewer)} initialKind={tab === "idee" ? "idee" : "signalement"} open={sp.nouveau === "1"} />
       </div>
-      <nav className="flex border-b border-line" aria-label={fr ? "Filtrer" : "Filter"}>
-        {TABS.map((x) => (
-          <Link key={x.k} href={href(x.k)} aria-current={tab === x.k ? "page" : undefined} className={`flex-1 py-3 text-center text-[14px] font-semibold ${tab === x.k ? "border-b-2 border-green text-ink" : "text-muted"}`}>{x.l}</Link>
-        ))}
-      </nav>
+      <FilterTabs label={fr ? "Filtrer" : "Filter"} items={TABS.map((x) => ({ href: href(x.k), label: x.l, on: tab === x.k }))} />
       {!communeId ? (
         <Empty>{fr ? "Choisissez une commune pour voir ses signalements et ses idées." : "Choose a commune to see its reports and ideas."}</Empty>
       ) : rows.length === 0 ? (

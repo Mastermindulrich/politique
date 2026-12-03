@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { AlertCard, CommunePicker, canPublishService } from "@/app/components/everyday";
+import { AlertCard, canPublishService } from "@/app/components/everyday";
+import { CommunePicker } from "../commune-picker";
 import { AlertForm, CancelAlertButton } from "@/app/components/everyday-forms";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
 import { communeById } from "@/lib/ci-geo";

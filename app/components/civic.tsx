@@ -8,6 +8,7 @@ import {
   createProposition, setPermanenceStatus, setPropositionStatus, toggleInterpellationVote, togglePropositionVote, voteBarometer,
 } from "@/lib/actions";
 import { communes } from "@/lib/ci-geo";
+import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
 import { I } from "./ui/icons";
 
@@ -141,7 +142,7 @@ export function PromiseForm({ officialId, lang, signedIn }: { officialId: string
           <h3 className="font-display text-[17px] font-bold">{t.promises.new}</h3>
           <label><span className="label">{t.promises.titleField}</span><input className="input" required minLength={5} maxLength={200} value={f.title} onChange={set("title")} /></label>
           <label><span className="label">{t.promises.description}</span><textarea className="textarea" maxLength={2000} value={f.description} onChange={set("description")} /></label>
-          <label><span className="label">{t.promises.source}</span><input className="input" type="url" required value={f.source_url} onChange={set("source_url")} placeholder="https://" /></label>
+          <label><span className="label">{t.promises.source}</span><input className="input" type="url" required value={f.source_url} onChange={set("source_url")} placeholder="https://" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="done" /></label>
           <div className="grid grid-cols-2 gap-3">
             <label><span className="label">{t.promises.madeAt}</span><input className="input" type="date" value={f.made_at} onChange={set("made_at")} /></label>
             <label><span className="label">{t.promises.dueAt}</span><input className="input" type="date" value={f.due_at} onChange={set("due_at")} /></label>
@@ -164,14 +165,14 @@ export function PromiseUpdateForm({ promiseId, lang, signedIn, canSetStatus }: {
   const [source, setSource] = useState("");
   const [status, setStatus] = useState<string>("");
   if (!open) {
-    return <button type="button" className="text-[13px] font-semibold text-green-deep" onClick={() => (signedIn ? setOpen(true) : router.push(joinHref()))}>+ {t.promises.update}</button>;
+    return <button type="button" className="text-action text-[13px]" onClick={() => (signedIn ? setOpen(true) : router.push(joinHref()))}>+ {t.promises.update}</button>;
   }
   return (
     <form className="mt-2 flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); run(() => addPromiseUpdate({ promiseId, text, source_url: source || null, new_status: status || null }), () => { setOpen(false); setText(""); setSource(""); }); }}>
       <textarea className="textarea min-h-[64px]" required maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} placeholder={t.promises.updateText} aria-label={t.promises.updateText} />
-      <input className="input h-10" type="url" value={source} onChange={(e) => setSource(e.target.value)} placeholder={t.promises.source} aria-label={t.promises.source} />
+      <input className="input h-10" type="url" value={source} onChange={(e) => setSource(e.target.value)} placeholder={t.promises.source} aria-label={t.promises.source} autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="done" />
       {canSetStatus && (
-        <select className="select h-10" value={status} onChange={(e) => setStatus(e.target.value)} aria-label={t.promises.setStatus}>
+        <select className="select h-10 text-[16px] sm:text-[14px]" value={status} onChange={(e) => { haptic("selection"); setStatus(e.target.value); }} aria-label={t.promises.setStatus}>
           <option value="">{t.promises.setStatus}</option>
           {PROMISE_STATUSES.map((s) => <option key={s} value={s}>{t.promises.status[s]}</option>)}
         </select>
@@ -237,7 +238,7 @@ export function BarometerVote({ id, options, lang }: { id: string; options: stri
         <legend className="sr-only">{t.barometer.vote}</legend>
         {options.map((o, i) => (
           <label key={i} className={`tap flex min-h-[52px] cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-[15px] font-semibold transition-colors active:scale-[0.98] ${choice === i ? "border-green bg-green-soft text-green-deep ring-1 ring-green" : "border-line bg-card hover:bg-paper"}`}>
-            <input type="radio" name="baro" className="sr-only" checked={choice === i} onChange={() => setChoice(i)} />
+            <input type="radio" name="baro" className="sr-only" checked={choice === i} onChange={() => { haptic("selection"); setChoice(i); }} />
             <span aria-hidden="true" className={`flex h-5 w-5 flex-none items-center justify-center rounded-full border-2 transition-colors ${choice === i ? "border-green bg-green" : "border-line"}`}>
               {choice === i && <span className="h-2 w-2 rounded-full bg-white" />}
             </span>
@@ -267,7 +268,7 @@ export function PropositionForm({ communeId, lang, signedIn }: { communeId: numb
           <h3 className="font-display text-[17px] font-bold">{t.ideas.new}</h3>
           <label>
             <span className="label">{t.ideas.commune}</span>
-            <select className="select" required value={commune} onChange={(e) => setCommune(e.target.value ? Number(e.target.value) : "")}>
+            <select className="select h-10 text-[16px] sm:text-[14px]" required value={commune} onChange={(e) => setCommune(e.target.value ? Number(e.target.value) : "")}>
               <option value="" disabled>—</option>
               {[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
@@ -316,7 +317,7 @@ export function PropositionStatus({ id, status, lang }: { id: string; status: (t
   const t = dict(lang);
   const { pending, run } = useSubmit();
   return (
-    <select className="rounded-lg border border-line bg-card px-2 py-1 text-[13px]" aria-label="Statut" disabled={pending} value={status} onChange={(e) => run(() => setPropositionStatus(id, e.target.value as (typeof PROP_STATUSES)[number]))}>
+    <select className="select h-10 w-auto text-[16px] sm:text-[14px]" aria-label="Statut" disabled={pending} value={status} onChange={(e) => { haptic("selection"); const v = e.target.value as (typeof PROP_STATUSES)[number]; run(() => setPropositionStatus(id, v)); }}>
       {PROP_STATUSES.map((s) => <option key={s} value={s}>{t.ideas.status[s]}</option>)}
     </select>
   );

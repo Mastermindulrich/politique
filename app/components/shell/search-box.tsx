@@ -31,6 +31,10 @@ export function SearchBox({ placeholder, initial = "", autoFocus = false, hideOn
         onChange={(e) => setQ(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
+        enterKeyHint="search"
         className="search-field"
       />
     </form>

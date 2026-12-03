@@ -76,11 +76,11 @@ export default async function MyCommunePage() {
             <I.pin className="h-4 w-4 text-green-deep" />
             <span>{t.myOfficials.yourVotingPlace} <b className="text-ink">{placeText}</b></span>
             <span className="chip bg-paper text-muted">{t.myOfficials.privateNote}</span>
-            <Link href="/parametres#vote" className="font-semibold text-green-deep hover:underline">{t.common.edit}</Link>
+            <Link href="/parametres#vote" className="text-action">{t.common.edit}</Link>
           </p>
         ) : (
           <p className="mt-2 text-[14px] text-muted">
-            {t.myOfficials.setLocation} <Link href="/parametres#vote" className="font-semibold text-green-deep hover:underline">{t.common.edit}</Link>
+            {t.myOfficials.setLocation} <Link href="/parametres#vote" className="text-action">{t.common.edit}</Link>
           </p>
         )}
       </section>
@@ -89,7 +89,7 @@ export default async function MyCommunePage() {
       <section className="border-b border-line px-4 py-4">
         <div className="flex items-baseline justify-between">
           <h2 className="section-title">{fr ? "Aujourd'hui" : "Today"}</h2>
-          <Link href={`/ma-commune/alertes${q}`} className="text-[14px] font-semibold text-green-deep">{fr ? "Toutes les alertes" : "All alerts"}</Link>
+          <Link href={`/ma-commune/alertes${q}`} className="text-action text-[14px]">{fr ? "Toutes les alertes" : "All alerts"}</Link>
         </div>
         {alerts.length > 0 ? (
           <div className="mt-3 space-y-2">{alerts.slice(0, 3).map((a) => <AlertCard key={a.id} a={a} lang={lang} compact />)}</div>
@@ -117,7 +117,7 @@ export default async function MyCommunePage() {
       <section className="border-b border-line">
         <div className="flex items-baseline justify-between px-4 pt-4">
           <h2 className="section-title">{t.myOfficials.title}</h2>
-          <Link href="/elus" className="text-[14px] font-semibold text-green-deep">{fr ? "Tous les élus" : "All officials"}</Link>
+          <Link href="/elus" className="text-action text-[14px]">{fr ? "Tous les élus" : "All officials"}</Link>
         </div>
         {officials.length === 0 ? (
           <p className="px-4 py-4 text-[14px] text-muted">{placeText ? t.myOfficials.none : t.myOfficials.setLocation}</p>
@@ -132,7 +132,7 @@ export default async function MyCommunePage() {
           <ul>
             {permanences.map((p) => (
               <li key={p.id}>
-                <Link href={p.post_id ? `/p/${p.post_id}` : `/elus/${p.official_id}`} className="flex items-start gap-3 px-4 py-3 hover:bg-paper/60 active:bg-line/50">
+                <Link href={p.post_id ? `/p/${p.post_id}` : `/elus/${p.official_id}`} className="tap-row flex items-start gap-3 px-4 py-3">
                   <I.calendar className="mt-0.5 h-5 w-5 flex-none text-green-deep" />
                   <span className="min-w-0">
                     <span className="flex items-center gap-2 text-[15px] font-bold">{p.title} <StatusChip status={p.status} label={t.permanence.status[p.status]} /></span>
@@ -149,7 +149,7 @@ export default async function MyCommunePage() {
       <section className="border-b border-line">
         <div className="flex items-baseline justify-between px-4 pt-4">
           <h2 className="section-title">{fr ? "Signalements et idées" : "Reports and ideas"}</h2>
-          <Link href={`/idees${q}`} className="text-[14px] font-semibold text-green-deep">{t.common.showMore}</Link>
+          <Link href={`/idees${q}`} className="text-action text-[14px]">{t.common.showMore}</Link>
         </div>
         {reports.length === 0 ? (
           <p className="px-4 py-3 text-[14px] text-muted">{fr ? "Rien encore pour votre commune. Signalez un problème ou proposez une idée : le maire le voit." : "Nothing yet for your commune. Report a problem or propose an idea: the mayor sees it."}</p>
@@ -160,7 +160,7 @@ export default async function MyCommunePage() {
               const cat = r.category ? REPORT_LABEL[r.category] : null;
               return (
                 <li key={r.id}>
-                  <Link href={`/idees${q}${q ? "&" : "?"}type=${isReport ? "signalement" : "idee"}#${r.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-paper/60 active:bg-line/50">
+                  <Link href={`/idees${q}${q ? "&" : "?"}type=${isReport ? "signalement" : "idee"}#${r.id}`} className="tap-row flex items-center gap-3 px-4 py-3">
                     <span aria-hidden="true" className="flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-line text-[17px]">{isReport ? cat?.emoji ?? "📌" : "💡"}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[15px] font-semibold">{r.title}</span>
@@ -184,7 +184,7 @@ export default async function MyCommunePage() {
           <ul>
             {interpellations.map((i) => (
               <li key={i.id}>
-                <Link href={`/interpellations/${i.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-paper/60 active:bg-line/50">
+                <Link href={`/interpellations/${i.id}`} className="tap-row flex items-center gap-3 px-4 py-3">
                   <span className="flex h-11 w-11 flex-none flex-col items-center justify-center rounded-xl border border-line text-[13px] font-bold">{i.upvotes_count}</span>
                   <span className="min-w-0">
                     <span className="block text-[15px] font-semibold leading-snug">{i.title}</span>
@@ -198,22 +198,22 @@ export default async function MyCommunePage() {
       )}
 
       <div className="grid gap-3 p-4 sm:grid-cols-2">
-        <Link href="/barometre" className="rounded-2xl border border-line p-4 hover:bg-paper/60 active:bg-line/50">
+        <Link href="/barometre" className="tap-row rounded-2xl border border-line p-4">
           <I.chart className="h-6 w-6 text-green-deep" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{t.myOfficials.barometer}</h2>
           <p className="mt-1 text-[14px] text-muted">{barometer ? barometer.question : t.barometer.none}</p>
         </Link>
-        <Link href="/demarches/elections" className="rounded-2xl border border-line p-4 hover:bg-paper/60 active:bg-line/50">
+        <Link href="/demarches/elections" className="tap-row rounded-2xl border border-line p-4">
           <I.ballot className="h-6 w-6 text-green-deep" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{fr ? "Élections" : "Elections"}</h2>
           <p className="mt-1 text-[14px] text-muted">{fr ? "Liste électorale, carte d'électeur, prochains scrutins et comment voter." : "Electoral roll, voter card, upcoming elections and how to vote."}</p>
         </Link>
-        <Link href={cid ? `/decouvertes/${communeSlug(cid)}` : "/decouvertes"} className="rounded-2xl border border-line p-4 hover:bg-paper/60 active:bg-line/50">
+        <Link href={cid ? `/decouvertes/${communeSlug(cid)}` : "/decouvertes"} className="tap-row rounded-2xl border border-line p-4">
           <I.pin className="h-6 w-6 text-orange" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{fr ? "Découvrir" : "Discover"} {place?.commune ?? ""}</h2>
           <p className="mt-1 text-[14px] text-muted">{fr ? "Ce que votre commune a de spécial : sites, culture, saveurs et fêtes." : "What makes your commune special: sights, culture, flavours and festivals."}</p>
         </Link>
-        <Link href="/demarches#commune" className="rounded-2xl border border-line p-4 hover:bg-paper/60 active:bg-line/50">
+        <Link href="/demarches#commune" className="tap-row rounded-2xl border border-line p-4">
           <I.clipboard className="h-6 w-6 text-orange" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{fr ? "Démarches à la mairie" : "At the town hall"}</h2>
           <p className="mt-1 text-[14px] text-muted">{fr ? "État civil, légalisation, certificat de résidence : où aller et quoi apporter." : "Civil status, certified copies, residence certificate: where to go and what to bring."}</p>

@@ -88,7 +88,7 @@ export default async function InterpellationPage({ params }: { params: Promise<{
         <section>
           <h2 className="flex items-center justify-between px-4 pt-4 font-display text-[17px] font-bold">
             {t.post.replies}
-            <Link href={`/p/${question.id}`} className="text-[13px] font-semibold text-green-deep hover:underline">{t.feed.showThread}</Link>
+            <Link href={`/p/${question.id}`} className="text-action text-[13px]">{t.feed.showThread}</Link>
           </h2>
           {replies.length === 0 ? (
             <p className="px-4 py-6 text-[14px] text-muted">{lang === "fr" ? "Aucun citoyen n'a encore réagi. Ouvrez la discussion pour participer." : "No citizen replies yet. Open the thread to take part."}</p>

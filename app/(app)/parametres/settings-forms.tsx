@@ -3,8 +3,10 @@
 import { nameHelp } from "@/lib/names";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Avatar } from "@/app/components/ui/avatar";
+import { useConfirm } from "@/app/components/ui/sheet";
+import { haptic, hapticsAvailable } from "@/lib/haptics";
 import { VotingPlaceFields, votingPlaceComplete, type VotingPlace } from "@/app/components/voting-place";
 import { deleteAccount, requestVerification, signOut, toggleBlock, toggleMute, updatePrefs, updatePrivateProfile, updateProfile, updateProfileImage } from "@/lib/actions";
 import { communes } from "@/lib/ci-geo";
@@ -92,8 +94,12 @@ export function ProfileForm({ viewer, lang }: { viewer: Profile; lang: Lang }) {
   return (
     <form
       className="flex flex-col gap-4"
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
+        // Each field says what is wrong itself, so the browser's own bubble never has to.
+        if (displayName.trim().length < 2) return setState("invalid_name");
+        if (!/^[a-z0-9_]{3,20}$/.test(handle)) return setState("handle_shape");
         const site = website.trim();
         run(() => updateProfile({ display_name: displayName.trim(), handle, bio: bio.trim() || null, website: site ? (/^https?:\/\//i.test(site) ? site : `https://${site}`) : null, avatar_url: avatar, banner_url: banner, shown_commune_id: commune }));
       }}
@@ -115,13 +121,13 @@ export function ProfileForm({ viewer, lang }: { viewer: Profile; lang: Lang }) {
       </div>
       <label>
         <span className="label">{t.settings.displayName}</span>
-        <input className="input" required maxLength={50} value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
+        <input className="input" required maxLength={50} autoCorrect="off" enterKeyHint="next" value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
       </label>
       <label>
         <span className="label">{t.settings.handle}</span>
         <span className="relative block">
           <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[15px] text-muted">@</span>
-          <input className="input pl-8" required minLength={3} maxLength={20} pattern="[a-z0-9_]{3,20}" autoCapitalize="none" spellCheck={false} value={handle} onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} />
+          <input className="input pl-8" required minLength={3} maxLength={20} autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={handle} onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} />
         </span>
       </label>
       <label>
@@ -130,7 +136,7 @@ export function ProfileForm({ viewer, lang }: { viewer: Profile; lang: Lang }) {
       </label>
       <label>
         <span className="label">{t.settings.website}</span>
-        <input className="input" maxLength={200} inputMode="url" placeholder="https://" value={website} onChange={(e) => setWebsite(e.target.value)} />
+        <input className="input" type="url" maxLength={200} inputMode="url" enterKeyHint="done" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="https://" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </label>
       <label>
         <span className="label">{t.settings.shownCommune}</span>
@@ -144,7 +150,7 @@ export function ProfileForm({ viewer, lang }: { viewer: Profile; lang: Lang }) {
             : "This commune shows on your profile. It is unrelated to your voting place, which stays private."}
         </span>
       </label>
-      <SaveRow pending={pending || uploading} state={state} label={t.settings.save} lang={lang} errors={{ handle_taken: t.auth.handleTaken, reserved_name: lang === "fr" ? "Ce nom est réservé à POLITIQUE et à son équipe." : "This name is reserved for POLITIQUE and its team.", invalid_name: nameHelp(lang), upload: lang === "fr" ? "Image refusée (JPG, PNG ou WebP, 5 Mo max)." : "Image rejected (JPG, PNG or WebP, 5 MB max)." }} />
+      <SaveRow pending={pending || uploading} state={state} label={t.settings.save} lang={lang} errors={{ handle_taken: t.auth.handleTaken, handle_shape: lang === "fr" ? "Nom d'utilisateur : de 3 à 20 caractères, lettres, chiffres ou _." : "Handle: 3 to 20 characters, letters, digits or _.", reserved_name: lang === "fr" ? "Ce nom est réservé à POLITIQUE et à son équipe." : "This name is reserved for POLITIQUE and its team.", invalid_name: nameHelp(lang), upload: lang === "fr" ? "Image refusée (JPG, PNG ou WebP, 5 Mo max)." : "Image rejected (JPG, PNG or WebP, 5 MB max)." }} />
     </form>
   );
 }
@@ -159,6 +165,7 @@ export function VoteForm({ initial, lang }: { initial: VotingPlace; lang: Lang }
   return (
     <form
       className="flex flex-col gap-4"
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
         if (!votingPlaceComplete(place)) return;
@@ -176,30 +183,85 @@ export function VoteForm({ initial, lang }: { initial: VotingPlace; lang: Lang }
 // ---------------------------------------------------------------------------
 export function PrefsForm({ lang, theme, lowData }: { lang: Lang; theme: Profile["theme"]; lowData: boolean }) {
   const t = dict(lang);
-  const { pending, state, run } = useSave();
+  const { state, run } = useSave();
   const [th, setTh] = useState(theme);
   const [low, setLow] = useState(lowData);
+
+  // A preference takes effect the moment it is touched, the way a phone's own settings do. Nothing
+  // here is worth a Save button, and the notification settings next door already work this way.
+  const save = (next: { theme?: Profile["theme"]; low_data?: boolean }) =>
+    run(() => updatePrefs({ lang, theme: next.theme ?? th, low_data: next.low_data ?? low }));
+
   return (
-    <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); run(() => updatePrefs({ lang, theme: th, low_data: low })); }}>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label>
-          <span className="label">{t.settings.theme}</span>
-          <select className="select" value={th} onChange={(e) => setTh(e.target.value as Profile["theme"])}>
-            <option value="system">{t.settings.themes.system}</option>
-            <option value="light">{t.settings.themes.light}</option>
-            <option value="dark">{t.settings.themes.dark}</option>
-          </select>
-        </label>
-      </div>
-      <label className="flex items-start gap-3 text-[14px]">
-        <input type="checkbox" className="mt-0.5 h-5 w-5 accent-[#0A7A4A]" checked={low} onChange={(e) => setLow(e.target.checked)} />
-        <span>
+    <div className="flex flex-col gap-2">
+      <label className="mb-2 block">
+        <span className="label">{t.settings.theme}</span>
+        <select
+          className="select"
+          value={th}
+          onChange={(e) => {
+            const v = e.target.value as Profile["theme"];
+            setTh(v);
+            haptic("selection");
+            save({ theme: v });
+          }}
+        >
+          <option value="system">{t.settings.themes.system}</option>
+          <option value="light">{t.settings.themes.light}</option>
+          <option value="dark">{t.settings.themes.dark}</option>
+        </select>
+      </label>
+      <label className="tap-row -mx-4 flex min-h-[52px] items-center justify-between gap-4 px-4">
+        <span className="text-[14px]">
           <span className="font-semibold">{t.settings.lowData}</span>
           <span className="block text-muted">{t.settings.lowDataHelp}</span>
         </span>
+        <input
+          type="checkbox"
+          className="h-5 w-5 flex-none accent-[#0A7A4A]"
+          checked={low}
+          onChange={(e) => {
+            setLow(e.target.checked);
+            haptic("selection");
+            save({ low_data: e.target.checked });
+          }}
+        />
       </label>
-      <SaveRow pending={pending} state={state} label={t.settings.save} lang={lang} />
-    </form>
+      <VibrationRow lang={lang} />
+      <p role="status" className="min-h-[20px] px-0 text-[14px] font-medium">
+        {state === "saved" && <span className="text-green-deep">{t.settings.saved}</span>}
+        {state !== "saved" && state !== "idle" && <span className="text-orange">{t.common.error}</span>}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * A row to check that the phone answers a tap. Haptics only exist inside the app: a web page on an
+ * iPhone is given no access to the Taptic Engine at all, so the row says so rather than feeling broken.
+ */
+function VibrationRow({ lang }: { lang: Lang }) {
+  const fr = lang === "fr";
+  const [available, setAvailable] = useState<boolean | null>(null);
+  useEffect(() => {
+    void hapticsAvailable().then(setAvailable);
+  }, []);
+  return (
+    <button
+      type="button"
+      disabled={available === false}
+      onClick={() => haptic("medium")}
+      className="tap-row -mx-4 flex min-h-[52px] w-full items-center justify-between gap-4 px-4 text-left active:scale-100 disabled:opacity-60"
+    >
+      <span className="text-[14px]">
+        <span className="font-semibold">{fr ? "Vibration au toucher" : "Touch vibration"}</span>
+        <span className="block text-muted">
+          {available === false
+            ? fr ? "Non disponible sur cet appareil" : "Not available on this device"
+            : fr ? "Touchez cette ligne pour sentir la vibration. Elle ne fonctionne que dans l'application." : "Tap this row to feel the vibration. It only works in the app."}
+        </span>
+      </span>
+    </button>
   );
 }
 
@@ -212,6 +274,47 @@ const BADGES: Exclude<AccountType, "citoyen">[] = ["elu", "institution", "media"
 export type OfficeOption = Pick<Official, "id" | "full_name" | "mandate" | "title" | "institution" | "profile_id" | "personal_profile_id" | "vacant">;
 
 const INSTITUTION_LABEL: Record<string, string> = { presidence: "Présidence", gouvernement: "Gouvernement", assemblee: "Assemblée nationale", senat: "Sénat", district: "Districts autonomes", region: "Conseils régionaux", commune: "Mairies", prefectoral: "Corps préfectoral" };
+
+/**
+ * A document picker that looks like the rest of the app. The browser's own "Choose file" button is
+ * a piece of the web page, grey and square, and on a phone it says nothing about what was chosen:
+ * this is a tile the size of a thumb that shows the picture once one is picked.
+ */
+function DocField({ label, file, onPick, lang }: { label: string; file: File | null; onPick: (f: File | null) => void; lang: Lang }) {
+  const [preview, setPreview] = useState<string | null>(null);
+
+  // A picked photo is shown straight from the phone, before anything is uploaded.
+  useEffect(() => {
+    if (!file || !file.type.startsWith("image/")) {
+      setPreview(null);
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+
+  return (
+    <label className="block">
+      <span className="label">{label}</span>
+      <input type="file" accept={DOC_TYPES.join(",")} className="sr-only" onChange={(e) => onPick(e.target.files?.[0] ?? null)} />
+      <span className="tap flex h-24 cursor-pointer items-center gap-3 rounded-2xl border border-dashed border-line bg-paper/50 px-3">
+        {preview ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={preview} alt="" className="h-[72px] w-[72px] flex-none rounded-xl object-cover" />
+        ) : (
+          <span aria-hidden="true" className="flex h-[72px] w-[72px] flex-none items-center justify-center rounded-xl bg-paper text-[20px] font-bold text-muted">
+            {file ? "PDF" : "+"}
+          </span>
+        )}
+        <span className="min-w-0 flex-1 text-[13px] font-semibold">
+          <span className="block truncate text-ink">{file ? file.name : lang === "fr" ? "Choisir un fichier" : "Choose a file"}</span>
+          <span className="block text-muted">{lang === "fr" ? "JPG, PNG ou PDF" : "JPG, PNG or PDF"}</span>
+        </span>
+      </span>
+    </label>
+  );
+}
 
 export function VerificationForm({ lang, userId, defaultType, defaultName, officials, defaultOfficial = "", defaultKind = "office" }: { lang: Lang; userId: string; defaultType: AccountType; defaultName: string; officials: OfficeOption[]; defaultOfficial?: string; defaultKind?: "office" | "personal" }) {
   const t = dict(lang);
@@ -239,8 +342,12 @@ export function VerificationForm({ lang, userId, defaultType, defaultName, offic
   return (
     <form
       className="flex flex-col gap-4"
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
+        // Each case says what is missing here, so the browser's own bubble never has to.
+        if (fullName.trim().length < 2) return setState("name");
+        if (type !== "elu" && !organisation.trim()) return setState("organisation");
         if (!idDoc || !proof) return setState("docs");
         run(async () => {
           const [documentPath, proofPath] = await Promise.all([upload(idDoc, "piece"), upload(proof, "justificatif")]);
@@ -262,7 +369,7 @@ export function VerificationForm({ lang, userId, defaultType, defaultName, offic
       </fieldset>
       <label>
         <span className="label">{t.settings.fullName}</span>
-        <input className="input" required minLength={2} maxLength={120} value={fullName} onChange={(e) => setFullName(e.target.value)} />
+        <input className="input" required minLength={2} maxLength={120} autoCorrect="off" enterKeyHint="next" value={fullName} onChange={(e) => setFullName(e.target.value)} />
       </label>
       {type === "elu" ? (
         <>
@@ -296,25 +403,19 @@ export function VerificationForm({ lang, userId, defaultType, defaultName, offic
       ) : (
         <label>
           <span className="label">{t.settings.organisation}</span>
-          <input className="input" required maxLength={120} value={organisation} onChange={(e) => setOrganisation(e.target.value)} />
+          <input className="input" required maxLength={120} autoCorrect="off" enterKeyHint="next" value={organisation} onChange={(e) => setOrganisation(e.target.value)} />
         </label>
       )}
       <div className="grid gap-4 sm:grid-cols-2">
-        <label>
-          <span className="label">{t.settings.document}</span>
-          <input type="file" required accept={DOC_TYPES.join(",")} className="block w-full text-[13px] text-muted file:mr-3 file:h-10 file:rounded-full file:border-0 file:bg-paper file:px-4 file:text-[13px] file:font-semibold file:text-ink" onChange={(e) => setIdDoc(e.target.files?.[0] ?? null)} />
-        </label>
-        <label>
-          <span className="label">{t.settings.proof}</span>
-          <input type="file" required accept={DOC_TYPES.join(",")} className="block w-full text-[13px] text-muted file:mr-3 file:h-10 file:rounded-full file:border-0 file:bg-paper file:px-4 file:text-[13px] file:font-semibold file:text-ink" onChange={(e) => setProof(e.target.files?.[0] ?? null)} />
-        </label>
+        <DocField label={t.settings.document} file={idDoc} onPick={setIdDoc} lang={lang} />
+        <DocField label={t.settings.proof} file={proof} onPick={setProof} lang={lang} />
       </div>
       <p className="text-[13px] leading-relaxed text-muted">
         {lang === "fr"
           ? "JPG, PNG ou PDF, 10 Mo max. Vos documents ne sont visibles que par l'équipe de vérification."
           : "JPG, PNG or PDF, 10 MB max. Your documents are only visible to the verification team."}
       </p>
-      <SaveRow pending={pending} state={state} label={t.settings.request} lang={lang} errors={{ docs: lang === "fr" ? "Ajoutez les deux documents (JPG, PNG ou PDF, 10 Mo max)." : "Add both documents (JPG, PNG or PDF, 10 MB max)." }} />
+      <SaveRow pending={pending} state={state} label={t.settings.request} lang={lang} errors={{ docs: lang === "fr" ? "Ajoutez les deux documents (JPG, PNG ou PDF, 10 Mo max)." : "Add both documents (JPG, PNG or PDF, 10 MB max).", name: lang === "fr" ? "Tapez vos nom et prénoms." : "Type your full name.", organisation: lang === "fr" ? "Indiquez votre organisation." : "Name your organisation." }} />
     </form>
   );
 }
@@ -370,25 +471,61 @@ export function PeopleList({ lang, blocked, muted }: { lang: Lang; blocked: Pers
 // ---------------------------------------------------------------------------
 export function AccountSection({ lang, email, handle, canDelete }: { lang: Lang; email: string; handle: string; canDelete: boolean }) {
   const t = dict(lang);
+  const fr = lang === "fr";
+  const ask = useConfirm();
   const [open, setOpen] = useState(false);
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState(false);
   const [pending, start] = useTransition();
+  const signOutForm = useRef<HTMLFormElement>(null);
+  const matches = confirm.replace(/^@/, "").toLowerCase() === handle.toLowerCase();
+
   return (
     <div className="flex flex-col gap-4">
       <p className="text-[14px]"><span className="text-muted">{t.settings.email} : </span><b className="break-all">{email}</b></p>
-      <form action={signOut} data-signout><button type="submit" className="btn-ghost btn-sm">{t.settings.logout}</button></form>
+      {/* The form stays: signing out also unsubscribes this phone from the account's notifications,
+          which the app watches for by its submit. The button only asks first. */}
+      <form ref={signOutForm} action={signOut} data-signout>
+        <button
+          type="button"
+          className="btn-ghost btn-sm"
+          onClick={async () => {
+            haptic("medium");
+            const ok = await ask({
+              title: fr ? "Se déconnecter ?" : "Sign out?",
+              body: fr ? "Vous devrez entrer un nouveau code pour revenir." : "You will need a new code to come back.",
+              confirm: t.settings.logout,
+              cancel: t.common.cancel,
+              danger: true,
+            });
+            if (ok) signOutForm.current?.requestSubmit();
+          }}
+        >
+          {t.settings.logout}
+        </button>
+      </form>
       {canDelete && (
         <div className="rounded-2xl border border-line p-4">
           <h3 className="text-[15px] font-bold">{t.settings.delete}</h3>
           <p className="mt-1 text-[14px] text-muted">{t.settings.deleteHelp}</p>
           {!open ? (
-            <button type="button" className="mt-3 text-[14px] font-semibold text-orange hover:underline" onClick={() => setOpen(true)}>{t.settings.delete}</button>
+            <button type="button" className="text-action mt-3 !text-orange" onClick={() => setOpen(true)}>{t.settings.delete}</button>
           ) : (
             <form
               className="mt-3 flex flex-col gap-3"
-              onSubmit={(e) => {
+              noValidate
+              onSubmit={async (e) => {
                 e.preventDefault();
+                if (!matches) return setError(true);
+                haptic("warning");
+                const ok = await ask({
+                  title: fr ? "Supprimer votre compte ?" : "Delete your account?",
+                  body: t.settings.deleteHelp,
+                  confirm: t.settings.delete,
+                  cancel: t.common.cancel,
+                  danger: true,
+                });
+                if (!ok) return;
                 start(async () => {
                   setError(false);
                   const r = await deleteAccount(confirm);
@@ -397,13 +534,13 @@ export function AccountSection({ lang, email, handle, canDelete }: { lang: Lang;
               }}
             >
               <label>
-                <span className="label">{lang === "fr" ? `Tapez @${handle} pour confirmer` : `Type @${handle} to confirm`}</span>
-                <input className="input" value={confirm} autoCapitalize="none" spellCheck={false} onChange={(e) => setConfirm(e.target.value)} />
+                <span className="label">{fr ? `Tapez @${handle} pour confirmer` : `Type @${handle} to confirm`}</span>
+                <input className="input" value={confirm} autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="done" onChange={(e) => { setConfirm(e.target.value); setError(false); }} />
               </label>
-              {error && <p role="alert" className="text-[13px] font-medium text-orange">{t.common.error}</p>}
+              {error && <p role="alert" className="text-[13px] font-medium text-orange">{matches ? t.common.error : fr ? `Tapez @${handle} exactement.` : `Type @${handle} exactly.`}</p>}
               <div className="flex gap-2">
                 <button type="button" className="btn-ghost btn-sm" onClick={() => setOpen(false)}>{t.common.cancel}</button>
-                <button type="submit" className="btn-sm btn bg-orange text-white" disabled={pending || confirm.replace(/^@/, "").toLowerCase() !== handle.toLowerCase()}>{t.settings.delete}</button>
+                <button type="submit" className="btn-sm btn bg-orange text-white" disabled={pending || !matches}>{t.settings.delete}</button>
               </div>
             </form>
           )}

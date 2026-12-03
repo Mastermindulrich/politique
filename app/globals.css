@@ -480,3 +480,14 @@ html.in-app .nav-progress {
     transform: rotate(360deg);
   }
 }
+
+/* Tab strips inside a page (a profile, an official) stay under the page header as the page scrolls,
+   the way the tabs of an app stay put while only the list beneath them moves. */
+.sub-bar {
+  position: sticky;
+  top: 55px;
+  z-index: 20;
+}
+html.in-app .sub-bar {
+  top: calc(55px + env(safe-area-inset-top));
+}

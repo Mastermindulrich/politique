@@ -57,7 +57,7 @@ export default async function LibraryPage() {
       </section>
 
       {/* Laws and codes */}
-      <section id="lois" className="scroll-mt-16 border-t border-line px-4 pb-1 pt-5">
+      <section id="lois" className="border-t border-line px-4 pb-1 pt-5">
         <h2 className="section-title">{fr ? "Lois et codes" : "Laws and codes"}</h2>
         <p className="mt-1 text-[14px] leading-snug text-muted">{fr ? "Chaque texte renvoie à sa source ; les éditions POLITIQUE se lisent en ligne et se téléchargent, une par une ou toutes ensemble." : "Each text links its source; POLITIQUE editions can be read online and downloaded, one by one or all together."}</p>
         {editions.length > 0 && (
@@ -102,7 +102,7 @@ export default async function LibraryPage() {
                           ) : (
                             <span className="chip bg-paper text-muted">{fr ? "Édition POLITIQUE en préparation" : "POLITIQUE edition in preparation"}</span>
                           )}
-                          <a href={e.officialUrl} target="_blank" rel="noopener noreferrer" className="text-[13px] font-semibold text-green-deep hover:underline">{e.transcription ? (fr ? "Source du texte" : "Text source") : fr ? "Texte officiel" : "Official text"} ↗</a>
+                          <a href={e.officialUrl} target="_blank" rel="noopener noreferrer" className="text-action text-[13px]">{e.transcription ? (fr ? "Source du texte" : "Text source") : fr ? "Texte officiel" : "Official text"} ↗</a>
                         </div>
                       </div>
                     </div>

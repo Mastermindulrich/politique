@@ -6,7 +6,7 @@ import { I } from "@/app/components/ui/icons";
 import { getLang } from "@/lib/lang";
 import { CATEGORY_LABEL, EDITION_NOTICE, articleLabel, builtEditions, library, libraryById, ordinal, sectionLabel, type Edition } from "@/lib/library";
 import { getViewer } from "@/lib/supabase/server";
-import { GoToArticle } from "./goto";
+import { GoToArticle, JumpLink } from "./goto";
 
 // Edition texts, loaded only for the page that shows them.
 const loadEdition = (id: string) => import(`@/data/library/${id}.json`) as Promise<{ default: unknown }>;
@@ -71,9 +71,9 @@ export default async function LibraryBook({ params }: { params: Promise<{ id: st
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px] text-muted transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
               </summary>
               <ol className="mt-2">
-                {edition.blocks.some((b) => b.type === "preambule") && <li><a href="#preambule" className="block border-b border-line py-2 text-[14px] hover:text-green-deep">{fr ? "Préambule" : "Preamble"}</a></li>}
+                {edition.blocks.some((b) => b.type === "preambule") && <li><JumpLink to="preambule" className="tap-row flex min-h-[44px] items-center border-b border-line py-2 text-[14px]">{fr ? "Préambule" : "Preamble"}</JumpLink></li>}
                 {heads.map(({ b: t, i }) => (t.type === "titre" || t.type === "livre") && (
-                  <li key={i}><a href={`#d-${i}`} className="flex gap-3 border-b border-line py-2 text-[14px] hover:text-green-deep"><span className="w-16 flex-none text-[12px] font-semibold uppercase tracking-wide text-green-deep">{t.type === "livre" ? "Livre" : "Titre"} {t.num}</span>{cap(t.title)}</a></li>
+                  <li key={i}><JumpLink to={`d-${i}`} className="tap-row flex min-h-[44px] items-center gap-3 border-b border-line py-2 text-[14px]"><span className="w-16 flex-none text-[12px] font-semibold uppercase tracking-wide text-green-deep">{t.type === "livre" ? "Livre" : "Titre"} {t.num}</span>{cap(t.title)}</JumpLink></li>
                 ))}
               </ol>
             </details>
@@ -82,14 +82,14 @@ export default async function LibraryBook({ params }: { params: Promise<{ id: st
             {edition.blocks.map((b, i) => {
               if (b.type === "preambule")
                 return (
-                  <section key={i} id="preambule" className="scroll-mt-20 pt-4">
+                  <section key={i} id="preambule" className="pt-4">
                     <h2 className="font-display text-[20px] font-bold">{fr ? "Préambule" : "Preamble"}</h2>
                     {b.paras.map((p, j) => <p key={j} className="mt-2">{p}</p>)}
                   </section>
                 );
               if (b.type === "livre")
                 return (
-                  <h2 key={i} id={`d-${i}`} className="mt-12 scroll-mt-20 rounded-[14px] bg-ink px-4 py-5 text-bg">
+                  <h2 key={i} id={`d-${i}`} className="mt-12 rounded-[14px] bg-ink px-4 py-5 text-bg">
                     <span className="block text-[12px] font-semibold uppercase tracking-[0.16em] text-orange">Livre {ordinal(b.num)}</span>
                     <span className="mt-1 block font-display text-[21px] font-bold leading-tight">{cap(b.title)}</span>
                   </h2>
@@ -102,7 +102,7 @@ export default async function LibraryBook({ params }: { params: Promise<{ id: st
                 );
               if (b.type === "titre")
                 return (
-                  <h2 key={i} id={`d-${i}`} className="mt-10 scroll-mt-20 border-t border-line pt-6">
+                  <h2 key={i} id={`d-${i}`} className="mt-10 border-t border-line pt-6">
                     <span className="block text-[12px] font-semibold uppercase tracking-[0.16em] text-orange">Titre {ordinal(b.num)}</span>
                     <span className="mt-1 block font-display text-[20px] font-bold leading-tight">{cap(b.title)}</span>
                   </h2>
@@ -116,9 +116,9 @@ export default async function LibraryBook({ params }: { params: Promise<{ id: st
                 );
               if (b.type === "article")
                 return (
-                  <article key={i} id={`article-${b.num}`} className="mt-4 scroll-mt-20 rounded-xl transition-shadow">
+                  <article key={i} id={`article-${b.num}`} className="mt-4 rounded-xl transition-shadow">
                     <h4 className="flex items-baseline gap-2 text-[14px] font-bold">
-                      <a href={`#article-${b.num}`} className="hover:text-green-deep">{articleLabel(b)}</a>
+                      <JumpLink to={`article-${b.num}`} className="hover:text-green-deep">{articleLabel(b)}</JumpLink>
                     </h4>
                     {b.paras.map((p, j) => <p key={j} className={`mt-1 ${/^[—-] /.test(p) ? "pl-5 -indent-5" : ""}`}>{p}</p>)}
                   </article>
@@ -132,7 +132,7 @@ export default async function LibraryBook({ params }: { params: Promise<{ id: st
           {fr
             ? "Nous préparons l'édition POLITIQUE de ce texte, à lire ici et à télécharger. En attendant, le texte officiel est disponible auprès de l'institution qui le publie."
             : "We are preparing the POLITIQUE edition of this text, to read here and download. Meanwhile the official text is available from the institution that publishes it."}{" "}
-          <Link href="/bibliotheque" className="font-semibold text-green-deep hover:underline">{fr ? "Retour à la bibliothèque" : "Back to the library"}</Link>
+          <Link href="/bibliotheque" className="text-action">{fr ? "Retour à la bibliothèque" : "Back to the library"}</Link>
         </p>
       )}
       <p className="border-t border-line px-4 py-5 text-[12px] leading-relaxed text-muted">{EDITION_NOTICE}</p>

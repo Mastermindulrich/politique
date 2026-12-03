@@ -17,6 +17,8 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Official, Profile } from "@/lib/types";
 import { OPPORTUNITY_LABEL, type OpportunityKind } from "@/lib/everyday";
 import { searchStatic, type Hit } from "@/lib/search-static";
+import { CityPicker } from "./city-picker";
+import { Pills } from "./pills";
 
 /** One block of search results that are not people or posts. */
 function HitSection({ title, hits, icon }: { title: string; hits: Hit[]; icon: keyof typeof I }) {
@@ -28,7 +30,7 @@ function HitSection({ title, hits, icon }: { title: string; hits: Hit[]; icon: k
       <ul className="pb-1">
         {hits.map((h) => (
           <li key={h.href + h.title}>
-            <Link href={h.href} className="flex items-center gap-3 px-4 py-2.5 hover:bg-paper active:bg-line/50">
+            <Link href={h.href} className="tap-row flex items-center gap-3 px-4 py-2.5">
               <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><Icon className="h-5 w-5" /></span>
               <span className="min-w-0">
                 <span className="block truncate text-[15px] font-bold">{h.title}</span>
@@ -61,18 +63,17 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       <div className="px-4 py-2">
       <h1 className="sr-only">{t.explore.title}</h1>
       <SearchBox placeholder={t.explore.search} initial={q} />
-      <nav aria-label={t.explore.byCity} className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4 pb-0.5">
-        <Link href="/explorer" className={!cityId && !q ? "pill-on" : "pill"}>{t.explore.everywhere}</Link>
-        {CITIES.map((name) => {
-          const c = communes.find((x) => x.name === name);
-          if (!c) return null;
-          return (
-            <Link key={c.id} href={`/explorer?ville=${c.id}`} className={cityId === c.id ? "pill-on" : "pill"}>
-              {name}
-            </Link>
-          );
-        })}
-      </nav>
+      <Pills
+        label={t.explore.byCity}
+        className="-mx-4 mt-2.5 px-4 pb-0.5"
+        items={[
+          { href: "/explorer", label: t.explore.everywhere, on: !cityId && !q },
+          ...CITIES.flatMap((name) => {
+            const c = communes.find((x) => x.name === name);
+            return c ? [{ href: `/explorer?ville=${c.id}`, label: name, on: cityId === c.id }] : [];
+          }),
+        ]}
+      />
       </div>
     </div>
   );
@@ -112,7 +113,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
             <ul>
               {offs.map((o) => (
                 <li key={o.id}>
-                  <Link href={`/elus/${o.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-paper active:bg-line/50">
+                  <Link href={`/elus/${o.id}`} className="tap-row flex items-center gap-3 px-4 py-3">
                     <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><I.landmark className="h-5 w-5" /></span>
                     <span className="min-w-0">
                       <span className="block truncate text-[15px] font-bold">{o.full_name}</span>
@@ -129,8 +130,8 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
             <h2 className="px-4 pt-3 font-display text-[18px] font-bold">{t.explore.people}</h2>
             <ul>
               {profiles.map((p) => (
-                <li key={p.id} className="flex items-center gap-3 px-4 py-3">
-                  <Link href={`/u/${p.handle}`} className="flex min-w-0 flex-1 items-center gap-3">
+                <li key={p.id} className="flex items-center gap-3 pr-4">
+                  <Link href={`/u/${p.handle}`} className="tap-row flex min-w-0 flex-1 items-center gap-3 py-3 pl-4">
                     <Avatar src={p.avatar_url} name={p.display_name} size={40} />
                     <span className="min-w-0">
                       <span className="flex items-center gap-1 text-[15px] font-bold"><span className="truncate">{p.display_name}</span><NameBadge p={p} size={16} lang={lang} /></span>
@@ -199,7 +200,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
           <ol>
             {trends.map((tr, i) => (
               <li key={tr.tag}>
-                <Link href={`/t/${encodeURIComponent(tr.tag)}`} className="flex items-baseline gap-3 px-4 py-2.5 hover:bg-paper active:bg-line/50">
+                <Link href={`/t/${encodeURIComponent(tr.tag)}`} className="tap-row flex items-baseline gap-3 px-4 py-2.5">
                   <span className="w-5 text-[13px] tabular-nums text-muted">{i + 1}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[16px] font-bold">#{tr.tag}</span>
@@ -216,12 +217,12 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
         <section className="border-b border-line">
           <div className="flex items-baseline justify-between px-4 pt-3">
             <h2 className="font-display text-[19px] font-bold">{cityName ? `${t.explore.officials} · ${cityName}` : t.explore.officials}</h2>
-            <Link href="/elus" className="text-[14px] font-semibold text-green-deep">{t.common.showMore}</Link>
+            <Link href="/elus" className="text-action text-[14px]">{t.common.showMore}</Link>
           </div>
           <ul className="py-1">
             {officials.map((o) => (
               <li key={o.id}>
-                <Link href={`/elus/${o.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-paper active:bg-line/50">
+                <Link href={`/elus/${o.id}`} className="tap-row flex items-center gap-3 px-4 py-2.5">
                   <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><I.landmark className="h-5 w-5" /></span>
                   <span className="min-w-0">
                     <span className="block truncate text-[15px] font-bold">{o.full_name}</span>
@@ -239,8 +240,8 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
           <h2 className="px-4 pt-3 font-display text-[19px] font-bold">{t.explore.whoToFollow}</h2>
           <ul className="py-1">
             {suggestions.map((p) => (
-              <li key={p.id} className="flex items-center gap-3 px-4 py-2.5">
-                <Link href={`/u/${p.handle}`} className="flex min-w-0 flex-1 items-center gap-3">
+              <li key={p.id} className="flex items-center gap-3 pr-4">
+                <Link href={`/u/${p.handle}`} className="tap-row flex min-w-0 flex-1 items-center gap-3 py-2.5 pl-4">
                   <Avatar src={p.avatar_url} name={p.display_name} size={40} />
                   <span className="min-w-0">
                     <span className="flex items-center gap-1 text-[15px] font-bold"><span className="truncate">{p.display_name}</span><NameBadge p={p} size={16} lang={lang} /></span>
@@ -259,18 +260,10 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       ) : (
         <section className="px-4 py-4">
           <h2 className="font-display text-[19px] font-bold">{t.explore.byCity}</h2>
-          <form action="/explorer" className="mt-3 flex gap-2">
-            <label className="flex-1">
-              <span className="sr-only">{t.explore.chooseCity}</span>
-              <select name="ville" className="select" defaultValue="">
-                <option value="" disabled>{t.explore.chooseCity}</option>
-                {[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => (
-                  <option key={c.id} value={c.id}>{c.name}</option>
-                ))}
-              </select>
-            </label>
-            <button type="submit" className="btn-primary">OK</button>
-          </form>
+          <CityPicker
+            label={t.explore.chooseCity}
+            cities={[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => ({ id: c.id, name: c.name }))}
+          />
           {!viewer && <Empty>{lang === "fr" ? "Créez un compte pour suivre vos élus et participer." : "Create an account to follow your officials and take part."}</Empty>}
         </section>
       )}

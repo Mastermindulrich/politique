@@ -107,7 +107,9 @@ export function ReportIdeaForm({ communeId, lang, signedIn, initialKind, open: s
       <label><span className="label">{isReport ? (fr ? "Détails" : "Details") : fr ? "Votre proposition" : "Your proposal"}</span><textarea className="textarea" required maxLength={2000} value={body} onChange={(e) => setBody(e.target.value)} /></label>
       {isReport && (
         <div>
-          <input ref={fileRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void upload(f); e.target.value = ""; }} />
+          {/* No `capture`: a report is often written at home from a photo already taken, so the phone
+              must offer the library as well as the camera. */}
+          <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void upload(f); e.target.value = ""; }} />
           {photo ? (
             <div className="flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}

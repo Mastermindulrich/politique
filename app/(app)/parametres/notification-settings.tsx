@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { chime } from "@/app/components/notify/notification-center";
+import { haptic } from "@/lib/haptics";
 import { CATEGORIES, CATEGORY_LABELS, defaultPref, type Category, type Lang, type Prefs } from "@/lib/notify";
 import { sendTestNotification, updateNotificationPrefs } from "@/lib/notify-actions";
 import { isNativeApp } from "@/lib/native";
@@ -66,19 +67,30 @@ const copy = {
   },
 };
 
+/**
+ * A real checkbox under the paint, so the whole row can be a label: anywhere on the row turns the
+ * setting on or off, which is how a phone's own settings behave.
+ */
 function Switch({ checked, onChange, label, disabled = false }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
-      disabled={disabled}
-      onClick={() => onChange(!checked)}
-      className={`relative h-7 w-12 flex-none rounded-full transition-colors duration-150 disabled:opacity-40 ${checked ? "bg-green" : "bg-line"}`}
-    >
-      <span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform duration-150 ${checked ? "translate-x-[22px]" : "translate-x-0.5"}`} />
-    </button>
+    <span className="relative inline-flex h-7 w-12 flex-none items-center">
+      <input
+        type="checkbox"
+        role="switch"
+        aria-label={label}
+        checked={checked}
+        disabled={disabled}
+        onChange={(e) => {
+          haptic("selection");
+          onChange(e.target.checked);
+        }}
+        className="peer absolute inset-0 m-0 h-full w-full cursor-pointer appearance-none rounded-full bg-line transition-colors duration-150 checked:bg-green disabled:cursor-default disabled:opacity-40"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0.5 h-6 w-6 translate-x-0.5 rounded-full bg-white shadow transition-transform duration-150 peer-checked:translate-x-[22px] peer-disabled:opacity-40"
+      />
+    </span>
   );
 }
 
@@ -176,7 +188,7 @@ export function NotificationSettings({ lang, initial }: { lang: Lang; initial: P
 
       {/* General */}
       <div className="flex flex-col gap-4">
-        <div className="flex items-start justify-between gap-4">
+        <label className="tap-row -mx-4 flex min-h-[52px] items-center justify-between gap-4 px-4">
           <span className="text-[14px]">
             <span className="font-semibold">{t.sound}</span>
             <span className="block text-muted">{t.soundHelp}</span>
@@ -189,22 +201,22 @@ export function NotificationSettings({ lang, initial }: { lang: Lang; initial: P
               if (v) chime("message");
             }}
           />
-        </div>
-        <div className="flex items-start justify-between gap-4">
+        </label>
+        <label className="tap-row -mx-4 flex min-h-[52px] items-center justify-between gap-4 px-4">
           <span className="text-[14px]">
             <span className="font-semibold">{t.previews}</span>
             <span className="block text-muted">{t.previewsHelp}</span>
           </span>
           <Switch checked={prefs.previews} label={t.previews} onChange={(v) => setPrefs((p) => ({ ...p, previews: v }))} />
-        </div>
+        </label>
         <div>
-          <div className="flex items-start justify-between gap-4">
+          <label className="tap-row -mx-4 flex min-h-[52px] items-center justify-between gap-4 px-4">
             <span className="text-[14px]">
               <span className="font-semibold">{t.quiet}</span>
               <span className="block text-muted">{t.quietHelp}</span>
             </span>
             <Switch checked={quietOn} label={t.quiet} onChange={(v) => setPrefs((p) => ({ ...p, quiet_start: v ? 22 : null, quiet_end: v ? 7 : null }))} />
-          </div>
+          </label>
           {quietOn && (
             <div className="mt-2 flex items-center gap-2 text-[14px]">
               <span>{t.from}</span>
@@ -231,7 +243,7 @@ export function NotificationSettings({ lang, initial }: { lang: Lang; initial: P
         </div>
         <ul>
           {CATEGORIES.map((c) => (
-            <li key={c} className="flex items-center justify-between gap-4 border-b border-line py-3 last:border-b-0">
+            <li key={c} className="-mx-4 flex min-h-[52px] items-center justify-between gap-4 border-b border-line px-4 py-3 last:border-b-0">
               <span className="min-w-0 text-[14px]">
                 <span className="font-semibold">{labels[c].label}</span>
                 <span className="block text-muted">{labels[c].help}</span>

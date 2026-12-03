@@ -12,6 +12,7 @@ import { formatDate } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Official } from "@/lib/types";
+import { JumpLink, MapLink, ShareLink } from "./links";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = showcaseBySlug.get((await params).slug);
@@ -59,7 +60,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
   const cover = s.photos[0];
   const tagline = hall?.tagline || s.tagline;
   const url = `${site.origin}/decouvertes/${s.slug}`;
-  const share = `https://wa.me/?text=${encodeURIComponent(`${s.name} : ${tagline} ${url}`)}`;
+  const share = `${s.name} : ${tagline} ${url}`;
 
   return (
     <>
@@ -74,9 +75,9 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
           )}
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
           {s.photos.length > 1 && !lowData && (
-            <a href="#photos" className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-[13px] font-semibold text-white backdrop-blur hover:bg-black/70">
+            <JumpLink to="photos" className="absolute right-3 top-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-[13px] font-semibold text-white backdrop-blur hover:bg-black/70">
               <I.image className="h-4 w-4" /> {s.photos.length} photos
-            </a>
+            </JumpLink>
           )}
           <div className="absolute inset-x-0 bottom-0 p-4 text-white">
             <p className="flex items-center gap-1.5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white/85">
@@ -89,13 +90,13 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
       </div>
       {cover && !lowData && <p className="px-4 pt-1.5"><Credit p={cover} /></p>}
       {s.photos.length > 2 && !lowData && (
-        <ul className="no-scrollbar mt-2 flex gap-2 overflow-x-auto px-4">
+        <ul className="no-scrollbar mt-2 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain scroll-px-4 px-4">
           {s.photos.slice(1, 9).map((p) => (
-            <li key={p.file} className="flex-none">
-              <a href="#photos" className="block h-[74px] w-[104px] overflow-hidden rounded-xl border border-line">
+            <li key={p.file} className="flex-none snap-start">
+              <JumpLink to="photos" className="block h-[74px] w-[104px] overflow-hidden rounded-xl border border-line">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={photoUrl(p, 250)} alt={p.caption ?? s.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-              </a>
+              </JumpLink>
             </li>
           ))}
         </ul>
@@ -112,7 +113,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
         <div className="mt-4 flex flex-wrap gap-2">
           <Link href={`/explorer?ville=${s.id}`} className="btn-primary btn-sm">{fr ? `Publications à ${s.name}` : `Posts in ${s.name}`}</Link>
           <Link href={`/idees?commune=${s.id}`} className="btn-ghost btn-sm"><I.bulb className="h-4 w-4" /> {fr ? "Boîte à idées" : "Idea box"}</Link>
-          <a href={share} target="_blank" rel="noopener noreferrer" className="btn-ghost btn-sm"><I.whatsapp className="h-4 w-4" /> {fr ? "Partager" : "Share"}</a>
+          <ShareLink text={share} className="btn-ghost btn-sm"><I.whatsapp className="h-4 w-4" /> {fr ? "Partager" : "Share"}</ShareLink>
         </div>
       </div>
 
@@ -139,9 +140,9 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
             ))}
           </dl>
           {s.coords && (
-            <a href={`https://www.openstreetmap.org/?mlat=${s.coords.lat}&mlon=${s.coords.lon}#map=13/${s.coords.lat}/${s.coords.lon}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-green-deep hover:underline">
+            <MapLink lat={s.coords.lat} lon={s.coords.lon} name={s.name} className="text-action mt-3 gap-1.5 text-[14px]">
               <I.pin className="h-4 w-4" /> {fr ? "Voir sur la carte" : "See on the map"}
-            </a>
+            </MapLink>
           )}
         </section>
       )}
@@ -271,7 +272,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
       )}
 
       {s.photos.length > 1 && !lowData && (
-        <section id="photos" className="scroll-mt-16 border-b border-line px-4 py-4">
+        <section id="photos" className="border-b border-line px-4 py-4">
           <h2 className="section-title">{fr ? "En images" : "In pictures"}</h2>
           <ul className="mt-3 grid grid-cols-2 gap-3">
             {s.photos.map((p) => (
@@ -292,7 +293,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
       <section className="border-b border-line">
         <div className="flex items-baseline justify-between px-4 pt-4">
           <h2 className="section-title">{fr ? `Les élus de ${s.name}` : `${s.name}'s officials`}</h2>
-          <Link href={`/elus?q=${encodeURIComponent(s.name)}`} className="text-[14px] font-semibold text-green-deep">{fr ? "Voir plus" : "Show more"}</Link>
+          <Link href={`/elus?q=${encodeURIComponent(s.name)}`} className="text-action text-[14px]">{fr ? "Voir plus" : "Show more"}</Link>
         </div>
         {officials.length === 0 ? (
           <p className="px-4 py-4 text-[14px] text-muted">{fr ? "Les élus de cette commune apparaîtront ici." : "This commune's officials will appear here."}</p>
@@ -310,7 +311,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
                 ? "Le maire dont le compte est certifié peut ajouter ici son mot d'accueil, le prochain événement de la commune et son site officiel."
                 : "A mayor with a verified account can add a welcome word, the commune's next event and its official website here."}
             </p>
-            <Link href={viewer ? "/parametres#verification" : "/inscription"} className="mt-2 inline-block text-[14px] font-semibold text-green-deep hover:underline">{fr ? "Faire certifier mon compte" : "Get my account verified"}</Link>
+            <Link href={viewer ? "/parametres#verification" : "/inscription"} className="text-action mt-2 text-[14px]">{fr ? "Faire certifier mon compte" : "Get my account verified"}</Link>
           </div>
         </section>
       )}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Form from "next/form";
 import { getLang } from "@/lib/lang";
 import Link from "next/link";
 import { OfficialCard } from "@/app/components/official-card";
@@ -9,6 +10,8 @@ import { attachProfiles } from "@/lib/data/people";
 import { t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Institution, Official } from "@/lib/types";
+// The pill row is shared with the other browse pages, where it lives.
+import { Pills } from "@/app/(app)/explorer/pills";
 
 export const metadata: Metadata = { title: "Les élus", description: "L'annuaire des institutions et des élus de Côte d'Ivoire sur POLITIQUE : Présidence, Gouvernement, Assemblée nationale, Sénat, conseils régionaux, mairies et corps préfectoral." };
 
@@ -92,17 +95,31 @@ export default async function OfficialsPage({ searchParams }: { searchParams: Pr
             ? "Chaque fonction publique a son compte officiel, au nom de son titulaire actuel. Le compte reste attaché à la fonction et passe au successeur ; le titulaire peut aussi relier son compte personnel."
             : "Every public office has an official account, under its current holder's name. The account stays with the office and passes to the successor; the holder can also link a personal account."}
         </p>
-        <form action="/elus" role="search" className="relative mt-3">
+        {/* A search that moves to the results without reloading the whole document. */}
+        <Form action="/elus" role="search" className="relative mt-3">
           {section && <input type="hidden" name="inst" value={section.key} />}
           <I.search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted" />
-          <input type="search" name="q" defaultValue={q} placeholder={t.officials.search} aria-label={t.officials.search} className="search-field" />
-        </form>
-        <nav aria-label={fr ? "Institutions" : "Institutions"} className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4">
-          <Link href={href({ q })} className={!section ? "pill-on" : "pill"}>{t.officials.all}</Link>
-          {SECTIONS.map((s) => (
-            <Link key={s.key} href={href({ q, inst: s.key })} className={section?.key === s.key ? "pill-on" : "pill"}>{fr ? s.fr : s.en}</Link>
-          ))}
-        </nav>
+          <input
+            type="search"
+            name="q"
+            defaultValue={q}
+            placeholder={t.officials.search}
+            aria-label={t.officials.search}
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="search"
+            className="search-field"
+          />
+        </Form>
+        <Pills
+          label={fr ? "Institutions" : "Institutions"}
+          className="-mx-4 mt-3 px-4"
+          items={[
+            { href: href({ q }), label: t.officials.all, on: !section },
+            ...SECTIONS.map((x) => ({ href: href({ q, inst: x.key }), label: fr ? x.fr : x.en, on: section?.key === x.key })),
+          ]}
+        />
       </div>
 
       {!browsing ? (
@@ -113,7 +130,7 @@ export default async function OfficialsPage({ searchParams }: { searchParams: Pr
           <ul className="grid grid-cols-1 gap-2 px-4 pb-6 sm:grid-cols-2">
             {SECTIONS.map((s) => (
               <li key={s.key}>
-                <Link href={href({ inst: s.key })} className="card flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-paper/60 active:bg-line/50">
+                <Link href={href({ inst: s.key })} className="tap-row card flex items-center justify-between gap-3 px-4 py-3.5">
                   <span className="min-w-0">
                     <span className="block text-[15px] font-bold">{fr ? s.frLong : s.enLong}</span>
                     <span className="block text-[13px] text-muted">{counts[s.key] ?? 0} {fr ? "comptes officiels" : "official accounts"}</span>
