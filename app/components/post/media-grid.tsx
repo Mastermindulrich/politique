@@ -22,12 +22,19 @@ export function MediaGrid({ media, lowData = false, compact = false }: { media: 
     <>
       <div className={`mt-3 grid gap-0.5 overflow-hidden rounded-2xl border border-line ${cls}`} onClick={(e) => e.stopPropagation()}>
         {media.map((m, i) => (
-          <div key={i} className={`relative bg-paper ${n === 3 && i === 0 ? "row-span-2" : ""} ${compact ? "max-h-56" : ""}`}>
+          <div
+            key={i}
+            className={`relative bg-paper ${n === 3 && i === 0 ? "row-span-2" : ""} ${compact ? "max-h-56" : ""}`}
+            // A lone photo keeps its own shape (no taller than 4:3 portrait), so its space is held
+            // before it loads and the feed never jumps. Photos posted before sizes were recorded
+            // simply size themselves as before.
+            style={n === 1 && m.type === "image" && m.width && m.height ? { aspectRatio: Math.max(m.width / m.height, 0.75), maxHeight: compact ? 224 : 520 } : undefined}
+          >
             {m.type === "video" ? (
               <video src={m.url} poster={m.poster} controls preload="metadata" playsInline className="h-full w-full max-h-[520px] bg-black object-contain" />
             ) : (
-              <button type="button" onClick={() => setOpen(i)} className="block h-full w-full">
-                <img src={m.url} alt={m.alt ?? ""} loading="lazy" className={`h-full w-full object-cover ${n === 1 ? "max-h-[520px]" : "aspect-square"}`} />
+              <button type="button" onClick={() => setOpen(i)} className="block h-full w-full active:scale-100">
+                <img src={m.url} alt={m.alt ?? ""} loading="lazy" decoding="async" width={m.width} height={m.height} className={`h-full w-full object-cover ${n === 1 ? "max-h-[520px]" : "aspect-square"}`} />
               </button>
             )}
           </div>

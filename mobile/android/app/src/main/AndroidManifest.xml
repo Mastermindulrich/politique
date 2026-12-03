@@ -18,6 +18,14 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- politique-ci.com links open in the app (App Links). Verified once
+                 public/.well-known/assetlinks.json carries the Play signing key's fingerprint. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="www.politique-ci.com" />
+            </intent-filter>
         </activity>
 
         <!-- Incoming calls ring natively: our Firebase service replaces the push plugin's one. -->

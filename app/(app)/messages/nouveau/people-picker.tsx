@@ -86,7 +86,7 @@ export function PeoplePicker({ lang }: { lang: "fr" | "en" }) {
         <ul className="-mx-4 mt-3 border-t border-line">
           {results.map((p) => (
             <li key={p.id}>
-              <button type="button" onClick={() => toggle(p)} aria-pressed={isPicked(p.id)} className="flex w-full items-center gap-3 border-b border-line px-4 py-3 text-left hover:bg-paper/60">
+              <button type="button" onClick={() => toggle(p)} aria-pressed={isPicked(p.id)} className="flex w-full items-center gap-3 border-b border-line px-4 py-3 text-left hover:bg-paper/60 active:bg-line/50">
                 <Avatar src={p.avatar_url} name={p.display_name} size={44} />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1 text-[15px] font-bold"><span className="truncate">{p.display_name}</span>{p.verified && <VerifiedBadge type={p.account_type} size={16} />}</span>

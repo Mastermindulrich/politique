@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { messagePreview } from "@/lib/dm-media";
 import { describe, hrefFor, type Lang, type NotifType } from "@/lib/notify";
-import { initNative } from "@/lib/native";
+import { type ForegroundPush, clearDelivered, initNative, isNativeApp, setNativeBadge } from "@/lib/native";
 import { forgetDevice, registerWorker, syncPush } from "@/lib/push-client";
 import { browserClient } from "@/lib/supabase/lazy";
 import { unreadStore, useUnread } from "@/lib/unread-store";
@@ -62,14 +62,26 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
   const router = useRouter();
   const unread = useUnread();
   const [toasts, setToasts] = useState<Toast[]>([]);
+  // The real counts have arrived (before that the store says 0, which must not clear the app icon).
+  const [known, setKnown] = useState(false);
   const sound = useRef(true);
   const path = useRef(pathname);
   path.current = pathname;
+  // When each page last got a banner, so a push for the same thing does not show a second one.
+  const recent = useRef(new Map<string, number>());
 
   // First counts from the server, then live.
   useEffect(() => {
     let live = true;
-    if (initial) Promise.resolve(initial).then((u) => live && unreadStore.set(u), () => {});
+    if (initial)
+      Promise.resolve(initial).then(
+        (u) => {
+          if (!live) return;
+          unreadStore.set(u);
+          setKnown(true);
+        },
+        () => {},
+      );
     return () => {
       live = false;
     };
@@ -78,7 +90,9 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
   const refresh = useCallback(async () => {
     const { data } = await (await browserClient()).rpc("unread_counts");
     const u = (data as { notifications: number; messages: number }[] | null)?.[0];
-    if (u) unreadStore.set({ notifications: Number(u.notifications), messages: Number(u.messages) });
+    if (!u) return;
+    unreadStore.set({ notifications: Number(u.notifications), messages: Number(u.messages) });
+    setKnown(true);
   }, []);
 
   // Sound preference, read once and updated live by the settings form.
@@ -117,11 +131,34 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
         lang,
       });
       const toast: Toast = { id: row.id, title, body, href: hrefFor({ ...row, actorHandle: a?.handle }), avatar: a?.avatar_url ?? null, name: a?.display_name ?? "POLITIQUE", type: row.type };
-      setToasts((t) => [toast, ...t.filter((x) => x.id !== row.id && !(row.type === "message" && x.type === "message" && x.href === toast.href))].slice(0, MAX_TOASTS));
+      recent.current.set(toast.href, Date.now());
+      setToasts((t) => [toast, ...t.filter((x) => x.id !== row.id && !(x.id.startsWith("push:") && x.href === toast.href) && !(row.type === "message" && x.type === "message" && x.href === toast.href))].slice(0, MAX_TOASTS));
       if (sound.current && document.visibilityState === "visible") chime(row.type === "message" ? "message" : "other");
       window.setTimeout(() => dismiss(row.id), TOAST_MS);
     },
     [lang, dismiss],
+  );
+
+  // A push that reached the open app (iOS and Android stay silent then). Usually the live connection
+  // has already shown it; it matters when that connection is still waking up after the app was in
+  // the background, or the page sat behind the in-app browser.
+  const showPush = useCallback(
+    (p: ForegroundPush) => {
+      const href = p.url;
+      const seen = recent.current.get(href);
+      if (seen && Date.now() - seen < 15000) return;
+      if (path.current === href) return;
+      if (p.type === "message" && path.current.startsWith("/messages")) return;
+      recent.current.set(href, Date.now());
+      const id = `push:${href}`;
+      const type = (p.type || "mention") as NotifType;
+      setToasts((t) => [{ id, title: p.title, body: p.body, href, avatar: null, name: "POLITIQUE", type }, ...t.filter((x) => x.href !== href)].slice(0, MAX_TOASTS));
+      if (type === "message") unreadStore.set((u) => ({ ...u, messages: u.messages + 1 }));
+      else if (path.current !== "/notifications") unreadStore.set((u) => ({ ...u, notifications: u.notifications + 1 }));
+      if (sound.current && document.visibilityState === "visible") chime(type === "message" ? "message" : "other");
+      window.setTimeout(() => dismiss(id), TOAST_MS);
+    },
+    [dismiss],
   );
 
   // Live notifications over Supabase Realtime.
@@ -170,6 +207,9 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
     if (pathname === "/notifications") unreadStore.set((u) => ({ ...u, notifications: 0 }));
     if (pathname.startsWith("/messages")) unreadStore.set((u) => ({ ...u, messages: 0 }));
     setToasts((t) => t.filter((x) => x.href !== pathname));
+    // In the apps, the notifications for what is now on screen leave Notification Center too.
+    if (pathname === "/notifications") void clearDelivered((_, type) => type !== "message");
+    else if (pathname.startsWith("/messages/")) void clearDelivered((url) => url === pathname || url.startsWith(`${pathname}?`));
   }, [pathname]);
 
   // Count in the tab title and on the installed app's icon.
@@ -184,10 +224,14 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
     const mo = new MutationObserver(apply);
     mo.observe(document.head, { childList: true, subtree: true, characterData: true });
     const nav = navigator as Navigator & { setAppBadge?: (n?: number) => Promise<void>; clearAppBadge?: () => Promise<void> };
-    if (total && nav.setAppBadge) nav.setAppBadge(total).catch(() => {});
+    // The apps' icon (WKWebView and Android's WebView have no Badging API).
+    if (isNativeApp()) {
+      if (known) void setNativeBadge(total);
+    }
+    else if (total && nav.setAppBadge) nav.setAppBadge(total).catch(() => {});
     else if (!total && nav.clearAppBadge) nav.clearAppBadge().catch(() => {});
     return () => mo.disconnect();
-  }, [total]);
+  }, [total, known]);
 
   // Service worker: register, keep the subscription with this account, follow taps on notifications.
   useEffect(() => {
@@ -195,7 +239,7 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
     // Inside the Android/iOS app: notification channels and taps on native notifications.
     let stopNative: (() => void) | undefined;
     let gone = false;
-    void initNative((path) => router.push(path)).then((stop) => (gone ? stop() : (stopNative = stop)));
+    void initNative((path) => router.push(path), showPush).then((stop) => (gone ? stop() : (stopNative = stop)));
     const onMsg = (e: MessageEvent) => {
       if (e.data?.kind === "navigate" && typeof e.data.url === "string") router.push(new URL(e.data.url).pathname);
     };
@@ -205,6 +249,7 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
       if ((e.target as HTMLElement | null)?.closest?.("[data-signout]")) {
         try {
           sessionStorage.removeItem("push-synced");
+          sessionStorage.removeItem("voip-synced");
         } catch {}
         void forgetDevice();
       }
@@ -221,7 +266,7 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("keydown", unlock);
     };
-  }, [router]);
+  }, [router, showPush]);
 
   return (
     <>

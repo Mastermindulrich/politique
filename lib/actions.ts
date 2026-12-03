@@ -287,6 +287,25 @@ export async function signOut() {
 }
 
 /** Permanently deletes the account. Every table cascades from auth.users. */
+/**
+ * The login itself (Supabase auth user) goes too, as the App Store requires, but only when it was
+ * created by POLITIQUE and the other site sharing this Supabase project has nothing for this person
+ * (its tables point at the login and would be emptied with it). Otherwise only POLITIQUE's data is
+ * gone, as before. Any failure leaves the login in place: the POLITIQUE account is already deleted.
+ */
+async function deleteLoginIfOnlyPolitique(admin: NonNullable<ReturnType<typeof createServiceClient>>, uid: string) {
+  try {
+    const { data } = await admin.auth.admin.getUserById(uid);
+    if ((data.user?.user_metadata as { app?: string } | undefined)?.app !== "politique") return;
+    const other = admin.schema("public");
+    const counts = await Promise.all(
+      ["orders", "saved_projects", "lab_projects"].map((t) => other.from(t).select("user_id", { count: "exact", head: true }).eq("user_id", uid)),
+    );
+    if (counts.some((r) => r.error || r.count !== 0)) return;
+    await admin.auth.admin.deleteUser(uid);
+  } catch {}
+}
+
 export async function deleteAccount(confirmHandle: string): Promise<Result> {
   const viewer = await viewerOrFail();
   if (confirmHandle.replace(/^@/, "").toLowerCase() !== viewer.handle.toLowerCase()) return { ok: false, error: "confirm" };
@@ -301,6 +320,7 @@ export async function deleteAccount(confirmHandle: string): Promise<Result> {
   if (owner) await admin.rpc("detach_member", { uid: viewer.id, heir: owner.id });
   const { error } = await admin.from("profiles").delete().eq("id", viewer.id);
   if (error) return { ok: false, error: error.message };
+  await deleteLoginIfOnlyPolitique(admin, viewer.id);
   const supabase = await createClient();
   await supabase.auth.signOut();
   redirect("/");

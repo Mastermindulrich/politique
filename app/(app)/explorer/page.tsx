@@ -28,7 +28,7 @@ function HitSection({ title, hits, icon }: { title: string; hits: Hit[]; icon: k
       <ul className="pb-1">
         {hits.map((h) => (
           <li key={h.href + h.title}>
-            <Link href={h.href} className="flex items-center gap-3 px-4 py-2.5 hover:bg-paper">
+            <Link href={h.href} className="flex items-center gap-3 px-4 py-2.5 hover:bg-paper active:bg-line/50">
               <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><Icon className="h-5 w-5" /></span>
               <span className="min-w-0">
                 <span className="block truncate text-[15px] font-bold">{h.title}</span>
@@ -112,7 +112,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
             <ul>
               {offs.map((o) => (
                 <li key={o.id}>
-                  <Link href={`/elus/${o.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-paper">
+                  <Link href={`/elus/${o.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-paper active:bg-line/50">
                     <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><I.landmark className="h-5 w-5" /></span>
                     <span className="min-w-0">
                       <span className="block truncate text-[15px] font-bold">{o.full_name}</span>
@@ -199,7 +199,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
           <ol>
             {trends.map((tr, i) => (
               <li key={tr.tag}>
-                <Link href={`/t/${encodeURIComponent(tr.tag)}`} className="flex items-baseline gap-3 px-4 py-2.5 hover:bg-paper">
+                <Link href={`/t/${encodeURIComponent(tr.tag)}`} className="flex items-baseline gap-3 px-4 py-2.5 hover:bg-paper active:bg-line/50">
                   <span className="w-5 text-[13px] tabular-nums text-muted">{i + 1}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[16px] font-bold">#{tr.tag}</span>
@@ -221,7 +221,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
           <ul className="py-1">
             {officials.map((o) => (
               <li key={o.id}>
-                <Link href={`/elus/${o.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-paper">
+                <Link href={`/elus/${o.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-paper active:bg-line/50">
                   <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><I.landmark className="h-5 w-5" /></span>
                   <span className="min-w-0">
                     <span className="block truncate text-[15px] font-bold">{o.full_name}</span>

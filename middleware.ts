@@ -18,7 +18,8 @@ const MAIN_HOST = "www.politique-ci.com";
 
 export async function middleware(req: NextRequest) {
   const host = (req.headers.get("host") || "").toLowerCase();
-  if (OLD_HOSTS.includes(host) && !req.nextUrl.pathname.startsWith("/api/")) {
+  // Apple fetches the universal-link file on each associated domain and does not follow redirects.
+  if (OLD_HOSTS.includes(host) && !req.nextUrl.pathname.startsWith("/api/") && !req.nextUrl.pathname.startsWith("/.well-known/")) {
     const to = new URL(req.nextUrl.pathname + req.nextUrl.search, `https://${MAIN_HOST}`);
     return NextResponse.redirect(to, 308);
   }

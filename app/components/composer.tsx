@@ -105,7 +105,9 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
           continue;
         }
         const { data } = supabase.storage.from("politique-media").getPublicUrl(path);
-        next.push({ type: isVideo ? "video" : "image", url: data.publicUrl, alt: "" });
+        // The photo's size travels with the post so the feed can hold its space before it loads.
+        const size = isVideo ? null : small?.width && small.height ? { width: small.width, height: small.height } : await measure(file);
+        next.push({ type: isVideo ? "video" : "image", url: data.publicUrl, alt: "", ...(size ?? {}) });
       }
       setMedia((m) => [...m, ...next].slice(0, 4));
       if (next.length) setPoll(null);
@@ -228,7 +230,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
                   onChange={(e) => setPoll((p) => p && { ...p, options: p.options.map((x, j) => (j === i ? e.target.value : x)) })}
                 />
                 {poll.options.length > 2 && (
-                  <button type="button" aria-label={t.composer.remove} className="rounded-full p-2 text-muted hover:bg-paper" onClick={() => setPoll((p) => p && { ...p, options: p.options.filter((_, j) => j !== i) })}>
+                  <button type="button" aria-label={t.composer.remove} className="rounded-full p-2 text-muted hover:bg-paper active:bg-line/50" onClick={() => setPoll((p) => p && { ...p, options: p.options.filter((_, j) => j !== i) })}>
                     <I.x className="h-4 w-4" />
                   </button>
                 )}
@@ -299,4 +301,16 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
       </div>
     </div>
   );
+}
+
+/** Pixel size of a photo as it will display, or null when the browser cannot decode it here. */
+async function measure(blob: Blob): Promise<{ width: number; height: number } | null> {
+  try {
+    const bmp = await createImageBitmap(blob);
+    const size = { width: bmp.width, height: bmp.height };
+    bmp.close();
+    return size.width && size.height ? size : null;
+  } catch {
+    return null;
+  }
 }

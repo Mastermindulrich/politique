@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { haptic } from "@/lib/haptics";
 import { listenAppLinks } from "@/lib/native";
 
@@ -23,7 +23,6 @@ type SplashPlugin = {
 };
 type ShellPlugin = {
   setTheme: (o: { dark: boolean }) => Promise<void>;
-  endRefresh: () => Promise<void>;
 };
 
 /** The page's resolved look: the member's choice, or the phone's setting. */
@@ -35,43 +34,61 @@ function isDark() {
   );
 }
 
+/** Capacitor's bridge, present only inside the apps. */
+function capacitor() {
+  return (
+    window as unknown as {
+      Capacitor?: {
+        isNativePlatform?: () => boolean;
+        getPlatform?: () => string;
+      };
+    }
+  ).Capacitor;
+}
+
+/** Pull-to-refresh: how far the indicator travels before a release reloads, and its furthest point. */
+const PULL_TRIGGER = 64;
+const PULL_MAX = 92;
+/** Length of the indicator's circle (r = 9): the arc fills as the page is pulled. */
+const ARC = 2 * Math.PI * 9;
+
+/** Back under the top bar (the CSS transition does the sliding). */
+function hideIndicator(el: HTMLElement) {
+  el.classList.remove("is-pulling", "is-refreshing");
+  el.style.transform = "";
+  el.style.opacity = "";
+  const dial = el.querySelector<SVGSVGElement>("svg");
+  if (dial) dial.style.transform = "";
+  const arc = el.querySelector<SVGCircleElement>("circle");
+  if (arc) arc.style.strokeDashoffset = "";
+}
+
 /**
  * Native behaviour for the iPhone and Android apps (html.in-app, see app/layout.tsx). Does nothing
  * on the website. Native plugins are reached through the bridge, so the site ships no plugin code.
  *  - the splash goes as soon as the page is painted
- *  - status bar text and the area behind the bounce follow the page's light or dark theme
+ *  - status bar text and the area behind the web view follow the page's light or dark theme
  *  - no pinch zoom, no "< > Done" strip above the iPhone keyboard
- *  - links to other sites and files to download open in an in-app browser sheet
- *  - pull to refresh (native spinner, MainViewController.swift) reloads the page's data
+ *  - links to other sites, new-tab links and files to download open in an in-app browser sheet
+ *  - pull down at the top of a page to reload its data (drawn here: the apps turn off the web
+ *    view's rubber band so the bars never detach, which also silences the native spinner)
  *  - a politique-ci.com link tapped in another app opens that page here
  */
 export function InAppShell() {
   const router = useRouter();
+  const [native, setNative] = useState(false);
+  const indicator = useRef<HTMLDivElement>(null);
   const [refreshing, startRefresh] = useTransition();
-  const shell = useRef<ShellPlugin | null>(null);
-  const pulled = useRef(false);
-
-  // The native spinner stops when the fresh page is on screen.
-  useEffect(() => {
-    if (!refreshing && pulled.current) {
-      pulled.current = false;
-      void shell.current?.endRefresh().catch(() => {});
-    }
-  }, [refreshing]);
+  // A reload the member asked for by pulling, and when it started (the spinner shows at least 600 ms).
+  const pull = useRef({ active: false, since: 0 });
 
   useEffect(() => {
     const html = document.documentElement;
     if (!html.classList.contains("in-app")) return;
-    const cap = (
-      window as unknown as {
-        Capacitor?: {
-          isNativePlatform?: () => boolean;
-          getPlatform?: () => string;
-        };
-      }
-    ).Capacitor;
+    const cap = capacitor();
     if (!cap?.isNativePlatform?.()) return;
     const ios = cap.getPlatform?.() === "ios";
+    setNative(true);
 
     // An app never zooms like a web page.
     const meta = document.querySelector('meta[name="viewport"]');
@@ -82,27 +99,29 @@ export function InAppShell() {
       );
     }
 
-    let browser: BrowserPlugin | null = null;
     let statusBar: StatusBarPlugin | null = null;
+    let shell: ShellPlugin | null = null;
     const theme = () => {
       const dark = isDark();
       // "DARK" is the style for dark backgrounds: light status bar text.
       void statusBar
         ?.setStyle({ style: dark ? "DARK" : "LIGHT" })
         .catch(() => {});
-      void shell.current?.setTheme({ dark }).catch(() => {});
+      void shell?.setTheme({ dark }).catch(() => {});
     };
     const observer = new MutationObserver(theme);
     const scheme = matchMedia("(prefers-color-scheme: dark)");
 
-    void import("@capacitor/core")
+    // The plugins arrive with the bridge module; a tap that comes first waits for them (see onClick).
+    const ready: Promise<BrowserPlugin | null> = import("@capacitor/core")
       .then(({ registerPlugin }) => {
-        browser = registerPlugin<BrowserPlugin>("Browser");
         statusBar = registerPlugin<StatusBarPlugin>("StatusBar");
-        if (ios) shell.current = registerPlugin<ShellPlugin>("PolitiqueShell");
-        // Painted: the splash can go (it goes by itself after 3 s anyway, see mobile/capacitor.config.ts).
-        void registerPlugin<SplashPlugin>("SplashScreen")
-          .hide({ fadeOutDuration: 200 })
+        if (ios) shell = registerPlugin<ShellPlugin>("PolitiqueShell");
+        // Painted, in the real typeface: the splash can go once the fonts are in (or after 1.5 s, so
+        // a slow network never holds it; it goes by itself after 3 s anyway, mobile/capacitor.config.ts).
+        const splash = registerPlugin<SplashPlugin>("SplashScreen");
+        void Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 1500))])
+          .then(() => splash.hide({ fadeOutDuration: 200 }))
           .catch(() => {});
         void registerPlugin<KeyboardPlugin>("Keyboard")
           .setAccessoryBarVisible({ isVisible: false })
@@ -113,17 +132,20 @@ export function InAppShell() {
           attributeFilter: ["data-theme"],
         });
         scheme.addEventListener("change", theme);
+        return registerPlugin<BrowserPlugin>("Browser");
       })
-      .catch(() => {});
+      .catch(() => null);
 
-    // Other sites, and files to download, open in the in-app browser sheet (Safari View Controller,
-    // Custom Tab) instead of replacing the app's page. mailto:, tel: and blob: keep their own handling.
+    // Other sites, links meant for a new tab (an app has no tabs: the sheet shows them over the
+    // current page, a half-filled form included) and files to download open in the in-app browser
+    // sheet (Safari View Controller, Custom Tab) instead of replacing the app's page or jumping to
+    // Safari. mailto:, tel: and blob: keep their own handling.
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0) return;
       const a = (e.target as HTMLElement | null)?.closest?.(
         "a[href]",
       ) as HTMLAnchorElement | null;
-      if (!a || !browser) return;
+      if (!a) return;
       let to: URL;
       try {
         to = new URL(a.href, location.href);
@@ -131,31 +153,30 @@ export function InAppShell() {
         return;
       }
       if (to.protocol !== "https:" && to.protocol !== "http:") return;
-      if (to.origin === location.origin && !a.hasAttribute("download")) return;
+      if (
+        to.origin === location.origin &&
+        a.target !== "_blank" &&
+        !a.hasAttribute("download")
+      )
+        return;
       e.preventDefault();
-      const target = to.href;
-      void browser
-        .open({
-          url: target,
-          presentationStyle: "popover",
-          toolbarColor: isDark() ? "#0e0f11" : "#ffffff",
-        })
+      const url = to.href;
+      void ready
+        .then((browser) =>
+          browser
+            ? browser.open({
+                url,
+                presentationStyle: "popover",
+                toolbarColor: isDark() ? "#0e0f11" : "#ffffff",
+              })
+            : Promise.reject(new Error("no browser")),
+        )
         .catch(() => {
-          location.href = target;
+          // No sheet available: the phone opens it its own way.
+          location.href = url;
         });
     };
     document.addEventListener("click", onClick, true);
-
-    // Native pull-to-refresh asks the page to reload its data. Inside a conversation (a full-screen
-    // overlay with its own scrolling) there is nothing to reload this way.
-    const w = window as unknown as { __politiquePull?: () => boolean };
-    w.__politiquePull = () => {
-      if (html.classList.contains("chat-open")) return false;
-      haptic();
-      pulled.current = true;
-      startRefresh(() => router.refresh());
-      return true;
-    };
 
     const links = listenAppLinks((path) => router.push(path));
 
@@ -163,10 +184,158 @@ export function InAppShell() {
       document.removeEventListener("click", onClick, true);
       observer.disconnect();
       scheme.removeEventListener("change", theme);
-      delete w.__politiquePull;
       void links.then((stop) => stop());
     };
-  }, [router, startRefresh]);
+  }, [router]);
 
-  return null;
+  // Pull to refresh, the gesture every feed app has: pulling down at the very top of a page draws a
+  // spinner out from under the top bar; let go once its circle is full and the page's data reloads.
+  useEffect(() => {
+    if (!native) return;
+    const el = indicator.current;
+    if (!el) return;
+    const html = document.documentElement;
+    const arc = el.querySelector<SVGCircleElement>("circle");
+    const dial = el.querySelector<SVGSVGElement>("svg");
+    const state = pull.current;
+    let startX = 0;
+    let startY = 0;
+    let armed = false;
+    let pulling = false;
+    let dist = 0;
+    let frame = 0;
+    let safety = 0;
+
+    const scrollTop = () => window.scrollY || html.scrollTop || 0;
+    // Inside something that scrolls by itself (a conversation, a sheet, a carousel) the pull is its own.
+    const ownScroller = (t: EventTarget | null) => {
+      const start = t instanceof Element ? t : null;
+      if (!start || start.closest('[role="dialog"]')) return true;
+      for (let n: Element | null = start; n && n !== document.body; n = n.parentElement) {
+        const o = getComputedStyle(n).overflowY;
+        if ((o === "auto" || o === "scroll") && n.scrollHeight > n.clientHeight)
+          return true;
+      }
+      return false;
+    };
+    const paint = () => {
+      frame = 0;
+      const p = Math.min(dist / PULL_TRIGGER, 1);
+      el.style.transform = `translate3d(-50%, ${dist}px, 0)`;
+      el.style.opacity = String(Math.min(dist / 28, 1));
+      if (dial) dial.style.transform = `rotate(${dist * 2.5}deg)`;
+      if (arc) arc.style.strokeDashoffset = String(ARC * (1 - 0.8 * p));
+    };
+
+    const onStart = (e: TouchEvent) => {
+      armed = false;
+      pulling = false;
+      if (state.active || e.touches.length !== 1) return;
+      if (
+        html.classList.contains("chat-open") ||
+        document.body.style.overflow === "hidden"
+      )
+        return;
+      if (scrollTop() > 0 || ownScroller(e.target)) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      armed = true;
+    };
+    const onMove = (e: TouchEvent) => {
+      if (!armed) return;
+      const dy = e.touches[0].clientY - startY;
+      const dx = e.touches[0].clientX - startX;
+      if (!pulling) {
+        // Scrolling the page, or swiping sideways: not a pull.
+        if (
+          dy < 0 ||
+          scrollTop() > 0 ||
+          (Math.abs(dx) > 10 && Math.abs(dx) > dy)
+        ) {
+          armed = false;
+          return;
+        }
+        if (dy < 12) return;
+        pulling = true;
+        // The spinner comes out from under the page's top bar, when there is one.
+        const bar = document.querySelector(".bar.top-0");
+        const bottom = bar ? bar.getBoundingClientRect().bottom : 0;
+        el.style.top = bottom > 0 ? `${bottom}px` : "";
+        el.classList.add("is-pulling");
+      }
+      // The indicator follows at about half the finger's speed, like a rubber band.
+      const next = Math.min(PULL_MAX, (dy - 12) * 0.55);
+      if (next >= PULL_TRIGGER && dist < PULL_TRIGGER) haptic();
+      dist = next;
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    const onEnd = () => {
+      if (!armed) return;
+      armed = false;
+      if (!pulling) return;
+      pulling = false;
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      if (dist < PULL_TRIGGER) {
+        dist = 0;
+        hideIndicator(el);
+        return;
+      }
+      // Full circle: reload. The spinner rests below the bar until the fresh page is on screen.
+      const since = performance.now();
+      state.active = true;
+      state.since = since;
+      dist = 0;
+      el.classList.remove("is-pulling");
+      el.classList.add("is-refreshing");
+      el.style.transform = `translate3d(-50%, ${PULL_TRIGGER}px, 0)`;
+      el.style.opacity = "1";
+      startRefresh(() => router.refresh());
+      // Never spin for ever, whatever the network does.
+      window.clearTimeout(safety);
+      safety = window.setTimeout(() => {
+        if (state.active && state.since === since) {
+          state.active = false;
+          hideIndicator(el);
+        }
+      }, 8000);
+    };
+
+    const opts: AddEventListenerOptions = { passive: true };
+    document.addEventListener("touchstart", onStart, opts);
+    document.addEventListener("touchmove", onMove, opts);
+    document.addEventListener("touchend", onEnd, opts);
+    document.addEventListener("touchcancel", onEnd, opts);
+    return () => {
+      document.removeEventListener("touchstart", onStart, opts);
+      document.removeEventListener("touchmove", onMove, opts);
+      document.removeEventListener("touchend", onEnd, opts);
+      document.removeEventListener("touchcancel", onEnd, opts);
+      if (frame) cancelAnimationFrame(frame);
+      window.clearTimeout(safety);
+    };
+  }, [native, router, startRefresh]);
+
+  // The fresh page is on screen: the spinner slides back under the bar (after its minimum showing).
+  useEffect(() => {
+    const state = pull.current;
+    if (refreshing || !state.active) return;
+    const wait = Math.max(0, 600 - (performance.now() - state.since));
+    const t = window.setTimeout(() => {
+      state.active = false;
+      if (indicator.current) hideIndicator(indicator.current);
+    }, wait);
+    return () => window.clearTimeout(t);
+  }, [refreshing]);
+
+  if (!native) return null;
+  return (
+    <div ref={indicator} className="pull-indicator" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+      </svg>
+    </div>
+  );
 }

@@ -132,7 +132,7 @@ export default async function MyCommunePage() {
           <ul>
             {permanences.map((p) => (
               <li key={p.id}>
-                <Link href={p.post_id ? `/p/${p.post_id}` : `/elus/${p.official_id}`} className="flex items-start gap-3 px-4 py-3 hover:bg-paper/60">
+                <Link href={p.post_id ? `/p/${p.post_id}` : `/elus/${p.official_id}`} className="flex items-start gap-3 px-4 py-3 hover:bg-paper/60 active:bg-line/50">
                   <I.calendar className="mt-0.5 h-5 w-5 flex-none text-green-deep" />
                   <span className="min-w-0">
                     <span className="flex items-center gap-2 text-[15px] font-bold">{p.title} <StatusChip status={p.status} label={t.permanence.status[p.status]} /></span>
@@ -160,7 +160,7 @@ export default async function MyCommunePage() {
               const cat = r.category ? REPORT_LABEL[r.category] : null;
               return (
                 <li key={r.id}>
-                  <Link href={`/idees${q}${q ? "&" : "?"}type=${isReport ? "signalement" : "idee"}#${r.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-paper/60">
+                  <Link href={`/idees${q}${q ? "&" : "?"}type=${isReport ? "signalement" : "idee"}#${r.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-paper/60 active:bg-line/50">
                     <span aria-hidden="true" className="flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-line text-[17px]">{isReport ? cat?.emoji ?? "📌" : "💡"}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[15px] font-semibold">{r.title}</span>
@@ -184,7 +184,7 @@ export default async function MyCommunePage() {
           <ul>
             {interpellations.map((i) => (
               <li key={i.id}>
-                <Link href={`/interpellations/${i.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-paper/60">
+                <Link href={`/interpellations/${i.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-paper/60 active:bg-line/50">
                   <span className="flex h-11 w-11 flex-none flex-col items-center justify-center rounded-xl border border-line text-[13px] font-bold">{i.upvotes_count}</span>
                   <span className="min-w-0">
                     <span className="block text-[15px] font-semibold leading-snug">{i.title}</span>
@@ -198,22 +198,22 @@ export default async function MyCommunePage() {
       )}
 
       <div className="grid gap-3 p-4 sm:grid-cols-2">
-        <Link href="/barometre" className="rounded-2xl border border-line p-4 hover:bg-paper/60">
+        <Link href="/barometre" className="rounded-2xl border border-line p-4 hover:bg-paper/60 active:bg-line/50">
           <I.chart className="h-6 w-6 text-green-deep" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{t.myOfficials.barometer}</h2>
           <p className="mt-1 text-[14px] text-muted">{barometer ? barometer.question : t.barometer.none}</p>
         </Link>
-        <Link href="/demarches/elections" className="rounded-2xl border border-line p-4 hover:bg-paper/60">
+        <Link href="/demarches/elections" className="rounded-2xl border border-line p-4 hover:bg-paper/60 active:bg-line/50">
           <I.ballot className="h-6 w-6 text-green-deep" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{fr ? "Élections" : "Elections"}</h2>
           <p className="mt-1 text-[14px] text-muted">{fr ? "Liste électorale, carte d'électeur, prochains scrutins et comment voter." : "Electoral roll, voter card, upcoming elections and how to vote."}</p>
         </Link>
-        <Link href={cid ? `/decouvertes/${communeSlug(cid)}` : "/decouvertes"} className="rounded-2xl border border-line p-4 hover:bg-paper/60">
+        <Link href={cid ? `/decouvertes/${communeSlug(cid)}` : "/decouvertes"} className="rounded-2xl border border-line p-4 hover:bg-paper/60 active:bg-line/50">
           <I.pin className="h-6 w-6 text-orange" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{fr ? "Découvrir" : "Discover"} {place?.commune ?? ""}</h2>
           <p className="mt-1 text-[14px] text-muted">{fr ? "Ce que votre commune a de spécial : sites, culture, saveurs et fêtes." : "What makes your commune special: sights, culture, flavours and festivals."}</p>
         </Link>
-        <Link href="/demarches#commune" className="rounded-2xl border border-line p-4 hover:bg-paper/60">
+        <Link href="/demarches#commune" className="rounded-2xl border border-line p-4 hover:bg-paper/60 active:bg-line/50">
           <I.clipboard className="h-6 w-6 text-orange" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{fr ? "Démarches à la mairie" : "At the town hall"}</h2>
           <p className="mt-1 text-[14px] text-muted">{fr ? "État civil, légalisation, certificat de résidence : où aller et quoi apporter." : "Civil status, certified copies, residence certificate: where to go and what to bring."}</p>

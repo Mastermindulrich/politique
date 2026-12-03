@@ -68,7 +68,7 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
           <LangSwitch lang={lang} className="mt-3 self-center lg:hidden xl:self-start" />
         </div>
         {viewer ? (
-          <Link href={`/u/${viewer.handle}`} className="tap flex items-center gap-3 rounded-full p-2 hover:bg-paper">
+          <Link href={`/u/${viewer.handle}`} className="tap flex items-center gap-3 rounded-full p-2 hover:bg-paper active:bg-line/50">
             <Avatar src={viewer.avatar_url} name={viewer.display_name} size={40} />
             <span className="hidden min-w-0 xl:block">
               <span className="flex items-center gap-1 truncate text-[15px] font-bold">
@@ -226,7 +226,7 @@ export function PageHeader({ title, subtitle, back, children }: { title: string;
     <div className="bar sticky top-0 z-30 border-b">
       <div className="flex min-h-[54px] items-center gap-2 px-4 py-1.5">
         {back && (
-          <Link href={back} aria-label="Retour" className="tap -ml-2 mr-1 flex h-9 w-9 flex-none items-center justify-center rounded-full text-ink hover:bg-paper active:bg-line/70">
+          <Link href={back} aria-label="Retour" className="tap relative -ml-2 mr-1 flex h-9 w-9 before:absolute before:-inset-1 before:content-[''] flex-none items-center justify-center rounded-full text-ink hover:bg-paper active:bg-line/70">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>
           </Link>
         )}

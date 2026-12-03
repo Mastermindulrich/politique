@@ -120,27 +120,14 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     });
   }
 
-  const Wrapper = ({ children }: { children: React.ReactNode }) =>
-    detail ? (
-      <article className="px-4 pt-3">{children}</article>
-    ) : (
-      <article
-        className={`relative cursor-pointer px-4 py-3 transition-colors duration-150 hover:bg-paper/60 active:bg-paper ${variant === "thread" ? "" : "border-b border-line"}`}
-        onClick={(e) => {
-          const target = e.target as HTMLElement;
-          if (target.closest("a, button, video, input, textarea, [role=dialog]")) return;
-          router.push(href);
-        }}
-      >
-        {children}
-      </article>
-    );
-
   const labelTone = (l: FeedPost["labels"][number]["label"]) =>
     l === "fausse" ? "border-orange/40 bg-orange-soft text-orange" : l === "officiel" ? "border-green/30 bg-green-soft text-green-deep" : "border-line bg-paper text-muted";
 
-  return (
-    <Wrapper>
+  // A plain element, not a component declared in here: a component defined inside PostCard would be a
+  // new type on every render, so React would rebuild the whole post (images reloading, videos
+  // restarting) each time a like or a menu toggled.
+  const content = (
+    <>
       {post.reposted_by && (
         <div className="mb-1 flex items-center gap-2 pl-8 text-[13px] font-semibold text-muted">
           <I.repost className="h-4 w-4" />
@@ -188,7 +175,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               )}
             </div>
             <div className="relative flex-none">
-              <button type="button" aria-label={t.nav.more} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)} className="tap -mr-2 -mt-1 rounded-full p-2 text-muted hover:bg-paper hover:text-ink active:bg-line/60">
+              <button type="button" aria-label={t.nav.more} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)} className="tap -mr-3 -mt-2 rounded-full p-3 text-muted hover:bg-paper hover:text-ink active:bg-line/60">
                 <I.more className="h-5 w-5" />
               </button>
               {menu && (
@@ -267,7 +254,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
           {post.poll && <PollCard poll={post.poll} voted={post.voted} canVote={canAct} t={t.post} lang={lang} />}
 
           {post.quoted && (
-            <Link href={`/p/${post.quoted.id}`} className="mt-3 block rounded-2xl border border-line p-3 hover:bg-paper/60" onClick={(e) => e.stopPropagation()}>
+            <Link href={`/p/${post.quoted.id}`} className="tap-row mt-3 block rounded-2xl border border-line p-3" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-center gap-1.5 text-[14px]">
                 <Avatar src={post.quoted.author.avatar_url} name={post.quoted.author.display_name} size={20} />
                 <span className="font-bold">{post.quoted.author.display_name}</span>
@@ -343,12 +330,26 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
       {history && <HistoryDialog postId={post.id} current={body.text} lang={lang} onClose={() => setHistory(false)} />}
       {quote && viewerId && (
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4" onClick={() => setQuote(false)}>
-          <div className="w-full max-w-lg rounded-t-3xl bg-card p-4 sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-lg rounded-t-3xl bg-card p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:rounded-3xl sm:pb-4" onClick={(e) => e.stopPropagation()}>
             <Composer lang={lang} quotedId={post.id} quotedPreview={{ ...post, text: body.text }} autoFocus onPosted={() => { setQuote(false); router.refresh(); }} />
           </div>
         </div>
       )}
-    </Wrapper>
+    </>
+  );
+
+  if (detail) return <article className="px-4 pt-3">{content}</article>;
+  return (
+    <article
+      className={`relative cursor-pointer px-4 py-3 transition-colors duration-150 hover:bg-paper/60 active:bg-paper ${variant === "thread" ? "" : "border-b border-line"}`}
+      onClick={(e) => {
+        const target = e.target as HTMLElement;
+        if (target.closest("a, button, video, input, textarea, label, [role=dialog]")) return;
+        router.push(href);
+      }}
+    >
+      {content}
+    </article>
   );
 }
 

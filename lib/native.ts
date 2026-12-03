@@ -159,11 +159,14 @@ export async function syncNativePush() {
   } catch {}
 }
 
+/** A push that arrived while the app was open (iOS and Android show nothing by themselves then). */
+export type ForegroundPush = { title: string; body: string; url: string; type: string; tag: string };
+
 /**
- * App-wide native hooks: Android notification channels, and opening the right page when a
- * notification is tapped. Returns a cleanup function.
+ * App-wide native hooks: Android notification channels, opening the right page when a
+ * notification is tapped, and pushes received while the app is open. Returns a cleanup function.
  */
-export async function initNative(navigate: (path: string) => void) {
+export async function initNative(navigate: (path: string) => void, onReceived?: (p: ForegroundPush) => void) {
   const platform = nativePlatform();
   if (!platform) return () => {};
   const P = await push();
@@ -189,11 +192,62 @@ export async function initNative(navigate: (path: string) => void) {
       vibration: true,
     }).catch(() => {});
   }
-  const h = await P.addListener("pushNotificationActionPerformed", (a) => {
+  const tapped = await P.addListener("pushNotificationActionPerformed", (a) => {
     const url = (a.notification.data as { url?: unknown } | undefined)?.url;
-    if (typeof url === "string" && url.startsWith("/")) navigate(url);
+    if (typeof url !== "string" || !url.startsWith("/")) return;
+    // Already on that page (the app was opened on it at launch): no second navigation.
+    if (url === location.pathname + location.search) return;
+    navigate(url);
   });
-  return () => void h.remove();
+  const received = await P.addListener("pushNotificationReceived", (n) => {
+    const d = (n.data ?? {}) as { url?: unknown; type?: unknown; tag?: unknown; aps?: { alert?: { title?: string; body?: string } } };
+    const url = typeof d.url === "string" && d.url.startsWith("/") ? d.url : null;
+    // Calls ring through CallKit or the Android call screen, never as a banner.
+    if (!url || d.type === "call" || d.type === "call_cancel") return;
+    onReceived?.({
+      title: n.title || d.aps?.alert?.title || "POLITIQUE",
+      body: n.body || d.aps?.alert?.body || "",
+      url,
+      type: typeof d.type === "string" ? d.type : "",
+      tag: typeof d.tag === "string" ? d.tag : url,
+    });
+  });
+  return () => {
+    void tapped.remove();
+    void received.remove();
+  };
+}
+
+type ShellBadge = { setBadge: (o: { count: number }) => Promise<void> };
+let shellBadge: Promise<ShellBadge | null> | null = null;
+
+/**
+ * The number on the app icon, kept equal to the unread badges inside the app. iOS through the app's
+ * own plugin (mobile/ios/App/App/PolitiqueShellPlugin.swift); Android launchers count the
+ * notifications still in the shade, so there the read ones are simply cleared.
+ */
+export async function setNativeBadge(count: number) {
+  const platform = nativePlatform();
+  if (!platform) return;
+  if (platform === "ios") {
+    shellBadge ??= import("@capacitor/core").then(({ registerPlugin }) => registerPlugin<ShellBadge>("PolitiqueShell")).catch(() => null);
+    await (await shellBadge)?.setBadge({ count: Math.max(0, count) }).catch(() => {});
+  }
+  if (count === 0) await (await push()).removeAllDeliveredNotifications().catch(() => {});
+}
+
+/** Removes the delivered notifications that point at a page now read (a conversation, the list). */
+export async function clearDelivered(match: (url: string, type: string) => boolean) {
+  if (!nativePlatform()) return;
+  try {
+    const P = await push();
+    const { notifications } = await P.getDeliveredNotifications();
+    const done = notifications.filter((n) => {
+      const d = (n.data ?? {}) as { url?: unknown; type?: unknown };
+      return typeof d.url === "string" && match(d.url, typeof d.type === "string" ? d.type : "");
+    });
+    if (done.length) await P.removeDeliveredNotifications({ notifications: done });
+  } catch {}
 }
 
 const LINK_HOSTS = [
@@ -232,18 +286,25 @@ export async function listenAppLinks(navigate: (path: string) => void) {
         cb: (d: { url: string }) => void,
       ) => Promise<Handle>;
     }>("App");
+    // One door for the link the app was opened with and the links tapped while it runs. Each handled
+    // link is remembered: on iOS getLaunchUrl is the last link opened in this process, so without
+    // that a page reload would send the member back to it.
+    let lastAt = 0;
+    const open = (url: string | undefined) => {
+      const path = linkPath(url);
+      if (!url || !path) return;
+      // At cold start the same link arrives twice (launch URL, then the retained appUrlOpen event).
+      if (sessionStorage.getItem(LAUNCH_KEY) === url && Date.now() - lastAt < 3000)
+        return;
+      lastAt = Date.now();
+      sessionStorage.setItem(LAUNCH_KEY, url);
+      if (path !== location.pathname + location.search + location.hash)
+        navigate(path);
+    };
     const launch = await App.getLaunchUrl().catch(() => undefined);
-    const first = linkPath(launch?.url);
-    // The launch link stays the same for the whole run: open it once, not on every reload.
-    if (first && sessionStorage.getItem(LAUNCH_KEY) !== launch!.url) {
-      sessionStorage.setItem(LAUNCH_KEY, launch!.url!);
-      if (first !== location.pathname + location.search + location.hash)
-        navigate(first);
-    }
-    const h = await App.addListener("appUrlOpen", (d) => {
-      const path = linkPath(d.url);
-      if (path) navigate(path);
-    });
+    if (launch?.url && sessionStorage.getItem(LAUNCH_KEY) !== launch.url)
+      open(launch.url);
+    const h = await App.addListener("appUrlOpen", (d) => open(d.url));
     return () => void h.remove();
   } catch {
     return () => {};
