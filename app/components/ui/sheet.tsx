@@ -8,43 +8,62 @@ import { haptic } from "@/lib/haptics";
  * Shared behaviour
  * ------------------------------------------------------------------ */
 
-/** While something covers the screen, the page underneath holds still. */
+/**
+ * While something covers the screen, the page underneath holds still.
+ *
+ * Counted across the whole app, in one place, because overlays overlap: a sheet opens over a
+ * sheet, a call screen over both, and each used to remember the page's state for itself and put
+ * that back when it closed. Whichever closed last won, and when that was the one which had opened
+ * first, it put back "locked" and nothing on the site scrolled again until the page was reloaded.
+ * Now the first overlay to open locks the page and the last one to close unlocks it, whatever
+ * order they come and go in.
+ */
+let locks = 0;
+let kept: { position: string; top: string; left: string; right: string; width: string; overscroll: string; y: number } | null = null;
+
 export function useScrollLock(active: boolean) {
   useEffect(() => {
     if (!active) return;
     const html = document.documentElement;
     const body = document.body;
-    // `overflow: hidden` does not hold the page on iPhone: WKWebView keeps scrolling behind the
-    // sheet and loses the place, which left the page blank behind a sheet dragged down. Holding
-    // the body at a fixed negative offset keeps the page exactly where it was, and visible.
-    const y = window.scrollY;
-    const kept = {
-      position: body.style.position,
-      top: body.style.top,
-      left: body.style.left,
-      right: body.style.right,
-      width: body.style.width,
-      overscroll: html.style.overscrollBehavior,
-    };
-    body.style.position = "fixed";
-    body.style.top = `${-y}px`;
-    body.style.left = "0";
-    body.style.right = "0";
-    body.style.width = "100%";
-    html.style.overscrollBehavior = "none";
-    html.classList.add("overlay-open");
+    locks += 1;
+    if (locks === 1) {
+      // `overflow: hidden` does not hold the page on iPhone: WKWebView keeps scrolling behind the
+      // sheet and loses the place, which left the page blank behind a sheet dragged down. Holding
+      // the body at a fixed negative offset keeps the page exactly where it was, and visible.
+      kept = {
+        position: body.style.position,
+        top: body.style.top,
+        left: body.style.left,
+        right: body.style.right,
+        width: body.style.width,
+        overscroll: html.style.overscrollBehavior,
+        y: window.scrollY,
+      };
+      body.style.position = "fixed";
+      body.style.top = `${-kept.y}px`;
+      body.style.left = "0";
+      body.style.right = "0";
+      body.style.width = "100%";
+      html.style.overscrollBehavior = "none";
+      html.classList.add("overlay-open");
+    }
     return () => {
-      body.style.position = kept.position;
-      body.style.top = kept.top;
-      body.style.left = kept.left;
-      body.style.right = kept.right;
-      body.style.width = kept.width;
-      html.style.overscrollBehavior = kept.overscroll;
+      locks = Math.max(0, locks - 1);
+      if (locks > 0 || !kept) return;
+      const was = kept;
+      kept = null;
+      body.style.position = was.position;
+      body.style.top = was.top;
+      body.style.left = was.left;
+      body.style.right = was.right;
+      body.style.width = was.width;
+      html.style.overscrollBehavior = was.overscroll;
       html.classList.remove("overlay-open");
       // Back to the same place, with no smooth scrolling animating the jump.
       const behavior = html.style.scrollBehavior;
       html.style.scrollBehavior = "auto";
-      window.scrollTo(0, y);
+      window.scrollTo(0, was.y);
       html.style.scrollBehavior = behavior;
     };
   }, [active]);

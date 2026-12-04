@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { signOut } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
-import { Sheet, useConfirm } from "../ui/sheet";
+import { Sheet, useConfirm, useScrollLock } from "../ui/sheet";
 import { t as dict } from "@/lib/i18n";
 import { site } from "@/lib/content";
 import { useUnread } from "@/lib/unread-store";
@@ -94,18 +94,21 @@ function Badge({ n, small = false }: { n?: number; small?: boolean }) {
   );
 }
 
-/** Closes a dialog on Escape and stops the page behind it from scrolling. */
+/**
+ * Closes a dialog on Escape and stops the page behind it from scrolling.
+ *
+ * The page is held by useScrollLock, which counts every overlay at once. This used to keep the
+ * page's state for itself, and the menu puts a Sheet on screen, which holds the page as well: two
+ * keepers of one value. Closing the menu by a swipe or a tap outside put back what the second of
+ * them had seen, which was "locked", and nothing on the site scrolled again until it was reloaded.
+ */
 function useDialog(open: boolean, close: () => void) {
+  useScrollLock(open);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      document.removeEventListener("keydown", onKey);
-    };
+    return () => document.removeEventListener("keydown", onKey);
   }, [open, close]);
 }
 

@@ -261,11 +261,8 @@ export function InAppShell() {
       armed = false;
       pulling = false;
       if (state.active || e.touches.length !== 1) return;
-      if (
-        html.classList.contains("chat-open") ||
-        document.body.style.overflow === "hidden"
-      )
-        return;
+      // A conversation, or anything covering the screen: the pull belongs to that, not to the page.
+      if (html.classList.contains("chat-open") || html.classList.contains("overlay-open")) return;
       if (scrollTop() > 0 || ownScroller(e.target)) return;
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;

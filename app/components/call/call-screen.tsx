@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Avatar } from "@/app/components/ui/avatar";
+import { useScrollLock } from "@/app/components/ui/sheet";
 import type { CallDict } from "@/lib/call-i18n";
 import type { CallView } from "./call-provider";
 
@@ -84,15 +85,9 @@ export function CallScreen({ view, local, remote, t, onAccept, onDecline, onHang
   const [touch, setTouch] = useState(false);
   useEffect(() => setTouch(window.matchMedia("(pointer: coarse)").matches), []);
 
-  // Lock the page behind the call (phones scroll otherwise).
-  useEffect(() => {
-    const html = document.documentElement;
-    const before = html.style.overflow;
-    html.style.overflow = "hidden";
-    return () => {
-      html.style.overflow = before;
-    };
-  }, []);
+  // Lock the page behind the call (phones scroll otherwise), through the one counted lock: a sheet
+  // opened over a call and closed again must not decide on its own that the page is free.
+  useScrollLock(true);
 
   const peer = view.peer;
   const showRemoteVideo = view.remoteCam && Boolean(remote?.getVideoTracks().length) && (view.phase === "active" || view.phase === "connecting");
