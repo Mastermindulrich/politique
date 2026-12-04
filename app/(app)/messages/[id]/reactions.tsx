@@ -37,6 +37,12 @@ const CopyIcon = () => (
 const ReportIcon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
 );
+const ReplyIcon = () => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M9 7 4 12l5 5" /><path d="M4 12h9a7 7 0 0 1 7 7v1" /></svg>
+);
+const ForwardIcon = () => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="m15 7 5 5-5 5" /><path d="M20 12h-9a7 7 0 0 0-7 7v1" /></svg>
+);
 const BlockIcon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round"><circle cx="12" cy="12" r="8.5" /><path d="m6 6 12 12" /></svg>
 );
@@ -49,7 +55,7 @@ const BlockIcon = () => (
  * The message is named by its id, not by a rectangle measured once: the keyboard closing or the
  * list growing moves the bubble, and a remembered rectangle would leave the bar behind.
  */
-export function ReactionMenu({ messageId, mine, current, text, lang, onPick, onClose, onReport, onBlock }: {
+export function ReactionMenu({ messageId, mine, current, text, lang, onPick, onClose, onReply, onForward, onReport, onBlock }: {
   messageId: string;
   mine: boolean;
   current: string | null;
@@ -57,6 +63,10 @@ export function ReactionMenu({ messageId, mine, current, text, lang, onPick, onC
   lang: Lang;
   onPick: (emoji: string) => void;
   onClose: () => void;
+  /** Answer this message in particular, quoted above the answer. */
+  onReply?: () => void;
+  /** Send it on to another conversation. */
+  onForward?: () => void;
   /** Someone else's message: report it to the moderators. */
   onReport?: () => void;
   /** Someone else's message in a one-to-one chat: block the sender. */
@@ -111,6 +121,9 @@ export function ReactionMenu({ messageId, mine, current, text, lang, onPick, onC
 
   const body = text.trim();
   const actions: SheetAction[] = [];
+  // Answering comes first: it is what a conversation does most.
+  if (onReply) actions.push({ label: t.reply, icon: <ReplyIcon />, onSelect: onReply });
+  if (onForward) actions.push({ label: t.forward, icon: <ForwardIcon />, onSelect: onForward });
   if (body) {
     actions.push({
       label: t.copy,

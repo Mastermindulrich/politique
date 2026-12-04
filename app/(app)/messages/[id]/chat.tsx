@@ -21,8 +21,26 @@ import { ReactionChips, ReactionDetails, ReactionMenu } from "./reactions";
 import { StickerView } from "./sticker";
 import { haptic } from "@/lib/haptics";
 import { clearDraft, getDraft, setDraft } from "@/lib/dm-drafts";
+import { Quote } from "./quote";
+import { ForwardSheet } from "./forward-sheet";
+import { revealMessage } from "./chat-search";
 
-type Props = { conversationId: string; viewerId: string; lang: "fr" | "en"; initial: Message[]; initialUrls: Record<string, string>; initialReactions: MessageReaction[]; gifs: boolean; members: FeedPost["author"][] };
+type Props = {
+  conversationId: string;
+  viewerId: string;
+  lang: "fr" | "en";
+  initial: Message[];
+  initialUrls: Record<string, string>;
+  initialReactions: MessageReaction[];
+  gifs: boolean;
+  members: FeedPost["author"][];
+  /** How far the viewer had read when this screen was built, before it was marked read. */
+  lastReadAt: string | null;
+  /** How far each other member has read, as far as they allow it to be shown. */
+  initialReads: Record<string, string | null>;
+  /** The viewer sends read receipts, and therefore sees the other members' ticks. */
+  receipts: boolean;
+};
 
 /** An attachment waiting in the tray above the message box. */
 type Draft = { key: string; preview: string; name: string; kind: DmAttachment["type"]; status: "uploading" | "done" | "error"; att?: DmAttachment; file: File };
@@ -37,6 +55,8 @@ const mediaKey = (media: unknown) => (Array.isArray(media) ? (media as DmMedia[]
 const samePaths = (a: unknown, b: unknown) => mediaKey(a) === mediaKey(b);
 /** How long a finger stays on a message before its reactions open. */
 const LONG_PRESS = 420;
+/** How far a message is dragged to the right before letting go answers it, as on WhatsApp. */
+const REPLY_PULL = 56;
 
 /** A "sending…" copy that this stored row replaces. */
 const isEcho = (tmp: Message, row: Message) => tmp.id.startsWith("tmp-") && tmp.sender_id === row.sender_id && tmp.text === row.text && samePaths(tmp.media, row.media);
@@ -59,6 +79,29 @@ function applyReaction(list: MessageReaction[], messageId: string, userId: strin
   return emoji ? [...rest, { message_id: messageId, user_id: userId, emoji }] : rest;
 }
 
+/**
+ * One tick: sent and stored. Two: every other member has read it.
+ *
+ * There is no third state. WhatsApp's middle tick means "it reached their phone", which only its
+ * own servers can know; here nothing tells us that, and a tick that means nothing is worse than
+ * one tick fewer.
+ */
+function Ticks({ read, label }: { read: boolean; label: string }) {
+  return (
+    <span role="img" aria-label={label} title={label} className={`ml-1 inline-flex translate-y-[2px] ${read ? "text-green-deep" : "text-muted"}`}>
+      {read ? (
+        <svg aria-hidden="true" viewBox="0 0 18 14" className="h-[13px] w-[17px]" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round">
+          <path d="m1 8 3.2 3.4L10 3.4" /><path d="m6.6 8 3.2 3.4L16.6 3.4" />
+        </svg>
+      ) : (
+        <svg aria-hidden="true" viewBox="0 0 13 14" className="h-[13px] w-[12px]" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round">
+          <path d="m2 8 3.2 3.4L11 3.4" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
 function KeyboardIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
@@ -67,7 +110,7 @@ function KeyboardIcon() {
   );
 }
 
-export function Chat({ conversationId, viewerId, lang, initial, initialUrls, initialReactions, gifs, members }: Props) {
+export function Chat({ conversationId, viewerId, lang, initial, initialUrls, initialReactions, gifs, members, lastReadAt, initialReads, receipts }: Props) {
   const t = dict(lang);
   const [messages, setMessages] = useState(initial);
   const [urls, setUrls] = useState<Record<string, string>>(initialUrls);
@@ -86,9 +129,19 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const [pressing, setPressing] = useState<string | null>(null);
   const [detailsFor, setDetailsFor] = useState<string | null>(null);
   const [reportFor, setReportFor] = useState<string | null>(null);
+  const [replyTo, setReplyTo] = useState<Message | null>(null);
+  const [forwardFor, setForwardFor] = useState<string | null>(null);
+  // Which message is being dragged to the right to answer it. The bubble itself is moved straight
+  // on its own element, not through this: a hundred renders over one gesture would stutter.
+  const [swipe, setSwipe] = useState<string | null>(null);
+  const [reads, setReads] = useState<Record<string, string | null>>(initialReads);
+  // Sitting at the newest message, and how many have arrived since leaving it.
+  const [atBottom, setAtBottom] = useState(true);
+  const [behind, setBehind] = useState(0);
+  const atBottomRef = useRef(true);
   const router = useRouter();
   const ask = useConfirm();
-  const press = useRef<{ timer: number; x: number; y: number; fired: boolean } | null>(null);
+  const press = useRef<{ timer: number; x: number; y: number; fired: boolean; id: string; el: HTMLElement; swiping: boolean; dx: number; buzzed: boolean } | null>(null);
   const [, start] = useTransition();
   const log = useRef<HTMLDivElement>(null);
   const libraryRef = useRef<HTMLInputElement>(null);
@@ -152,12 +205,18 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
         setReactions((cur) => [...cur.filter((r) => !seen.has(r.message_id)), ...rx]);
       });
     }
+    // How far the others have read. Read here rather than only over Realtime: whether this table
+    // is published is not something the chat should depend on for a tick.
+    void supabaseBrowser().from("conversation_members").select("user_id, read_receipt_at").eq("conversation_id", conversationId).then(({ data: mem }: { data: { user_id: string; read_receipt_at: string | null }[] | null }) => {
+      if (!mem) return;
+      setReads(Object.fromEntries(mem.filter((m) => m.user_id !== viewerId).map((m) => [m.user_id, m.read_receipt_at])));
+    });
     const paths = rows.flatMap((r) => attachmentsOf(r.media).map((a) => a.path));
     if (paths.length) {
       const missing = Array.from(new Set(paths.filter((p) => !urlsRef.current[p])));
       if (missing.length) void signPaths(missing, DM_URL_TTL).then((signed) => setUrls((v) => ({ ...signed, ...v })));
     }
-  }, [conversationId]);
+  }, [conversationId, viewerId]);
 
   // Live delivery: new rows in this conversation arrive over Supabase Realtime.
   useEffect(() => {
@@ -188,6 +247,12 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       })
       .on("postgres_changes", { event: "INSERT", schema: "politique", table: "message_reactions", filter: `conversation_id=eq.${conversationId}` }, onReactionRow)
       .on("postgres_changes", { event: "UPDATE", schema: "politique", table: "message_reactions", filter: `conversation_id=eq.${conversationId}` }, onReactionRow)
+      // How far another member has read, when they let it be shown.
+      .on("postgres_changes", { event: "UPDATE", schema: "politique", table: "conversation_members", filter: `conversation_id=eq.${conversationId}` }, (payload: { new: { user_id?: string; read_receipt_at?: string | null } }) => {
+        const r = payload.new;
+        if (!r?.user_id || r.user_id === viewerId) return;
+        setReads((cur) => ({ ...cur, [r.user_id!]: r.read_receipt_at ?? null }));
+      })
       .on("postgres_changes", { event: "INSERT", schema: "politique", table: "messages", filter: `conversation_id=eq.${conversationId}` }, (payload: { new: Message }) => {
         const row = payload.new;
         setMessages((m) => (m.some((x) => x.id === row.id) ? m : mergeMessages(m, [row])));
@@ -196,6 +261,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
           void signPaths(missing, DM_URL_TTL).then((signed) => setUrls((u) => ({ ...signed, ...u })));
         }
         if (row.sender_id !== viewerId) {
+          // Reading further up: the list stays where it is, and the button says how many arrived.
+          if (!atBottomRef.current) setBehind((n) => n + 1);
           void markConversationRead(conversationId);
           setTyping((t) => {
             if (!t[row.sender_id]) return t;
@@ -263,8 +330,62 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     // Scroll the message list itself, never the page (scrollIntoView also moved the whole page on iPhone).
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, []);
-  // Before the first paint, so the chat opens on the latest message instead of flashing the oldest.
-  useLayoutEffect(toBottom, [messages.length, toBottom]);
+  /**
+   * The first message the viewer had not read when this screen was built. It is decided once: new
+   * messages arriving must not move the line, and reading on must not make it vanish mid-scroll.
+   */
+  const firstUnreadRef = useRef<string | null | undefined>(undefined);
+  if (firstUnreadRef.current === undefined) {
+    const at = initial.findIndex((m) => m.sender_id !== viewerId && (!lastReadAt || m.created_at > lastReadAt));
+    // Only worth a line and a jump when there is more than a message or two to catch up on.
+    firstUnreadRef.current = at >= 0 && initial.length - at > 2 ? initial[at].id : null;
+  }
+  const firstUnread = firstUnreadRef.current;
+
+  const messagesRef = useRef(messages);
+  messagesRef.current = messages;
+
+  /**
+   * Where the conversation opens, and where it goes afterwards. It opens on the first message not
+   * yet read when there are several, otherwise on the newest. After that, a new message only pulls
+   * the list down for a reader who is already at the bottom, or who has just sent it; someone
+   * reading further up stays where they are and is told what arrived.
+   */
+  const opened = useRef(false);
+  useLayoutEffect(() => {
+    const el = log.current;
+    if (!opened.current) {
+      opened.current = true;
+      const first = firstUnread && el ? el.querySelector<HTMLElement>(`[data-mid="${firstUnread}"]`) : null;
+      if (el && first) {
+        el.scrollTop = Math.max(0, first.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 72);
+        atBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
+        setAtBottom(atBottomRef.current);
+        return;
+      }
+      toBottom();
+      return;
+    }
+    const all = messagesRef.current;
+    if (atBottomRef.current || all[all.length - 1]?.sender_id === viewerId) toBottom();
+  }, [messages.length, firstUnread, toBottom, viewerId]);
+
+  // Whether the newest message is in view, so the list knows when to follow and when to hold.
+  useEffect(() => {
+    const el = log.current;
+    if (!el) return;
+    const onScroll = () => {
+      const near = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
+      if (near !== atBottomRef.current) {
+        atBottomRef.current = near;
+        setAtBottom(near);
+      }
+      if (near) setBehind(0);
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => el.removeEventListener("scroll", onScroll);
+  }, []);
   // The "…" bubble appearing keeps the bottom in view when the reader is already there.
   const typingCount = typingNow.length;
   useEffect(() => {
@@ -283,6 +404,20 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     const el = log.current;
     if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 480) el.scrollTop = el.scrollHeight;
   }, []);
+
+  /** Answer this message in particular: it is quoted above the message box, and the keyboard opens. */
+  const startReply = useCallback((m: Message) => {
+    if (m.id.startsWith("tmp-")) return;
+    haptic("light");
+    setMenuFor(null);
+    setPanel(null);
+    setReplyTo(m);
+    requestAnimationFrame(() => areaRef.current?.focus());
+  }, []);
+
+  const others = members.filter((m) => m.id !== viewerId).map((m) => m.id);
+  /** Read by everyone else: every other member's own read mark has passed this message. */
+  const readByAll = (iso: string) => others.length > 0 && others.every((id) => { const at = reads[id]; return Boolean(at && at >= iso); });
 
   async function addFiles(list: FileList | null) {
     setMenu(false);
@@ -405,21 +540,24 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       for (const d of ready) if (!next[d.att!.path]) next[d.att!.path] = d.preview;
       return next;
     });
-    const tmp: Message = { id: `tmp-${Date.now()}`, conversation_id: conversationId, sender_id: viewerId, text: body, media, created_at: new Date().toISOString(), deleted_at: null };
+    const quoted = replyTo;
+    const tmp: Message = { id: `tmp-${Date.now()}`, conversation_id: conversationId, sender_id: viewerId, text: body, media, created_at: new Date().toISOString(), deleted_at: null, reply_to: quoted?.id ?? null };
     setMessages((m) => [...m, tmp]);
     setText("");
+    setReplyTo(null);
     // Cleared here and not left to the delayed save: leaving the conversation straight after
     // sending would otherwise keep the sent words as a draft.
     clearDraft(conversationId);
     if (areaRef.current) areaRef.current.style.height = "";
     setDrafts((d) => d.filter((x) => x.status === "error"));
     start(async () => {
-      const r = await sendMessage(conversationId, body, media).catch(() => ({ ok: false as const, error: "network" }));
+      const r = await sendMessage(conversationId, body, media, quoted?.id).catch(() => ({ ok: false as const, error: "network" }));
       if (!r.ok) {
         haptic("error");
         setError(t.common.error);
         setMessages((m) => m.filter((x) => x.id !== tmp.id));
         setText(body);
+        setReplyTo(quoted);
         setDrafts((d) => [...sent.filter((x) => x.status === "done"), ...d]);
         return;
       }
@@ -486,7 +624,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const pressStart = (id: string) => (e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType === "mouse" || id.startsWith("tmp-")) return;
     const timer = window.setTimeout(() => {
-      if (!press.current) return;
+      if (!press.current || press.current.swiping) return;
       press.current.fired = true;
       haptic("medium");
       (document.activeElement as HTMLElement | null)?.blur?.();
@@ -494,20 +632,53 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       setPressing(null);
       setMenuFor(id);
     }, LONG_PRESS);
-    press.current = { timer, x: e.clientX, y: e.clientY, fired: false };
+    press.current = { timer, x: e.clientX, y: e.clientY, fired: false, id, el: e.currentTarget, swiping: false, dx: 0, buzzed: false };
     setPressing(id);
   };
   const pressMove = (e: React.PointerEvent) => {
     const p = press.current;
-    if (p && !p.fired && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 10) {
-      window.clearTimeout(p.timer);
-      press.current = null;
-      setPressing(null);
+    if (!p || p.fired) return;
+    const dx = e.clientX - p.x;
+    const dy = e.clientY - p.y;
+    if (!p.swiping) {
+      if (Math.hypot(dx, dy) <= 10) return;
+      // Clearly sideways and towards the right: the finger is pulling the message out to answer it.
+      // Anything else is the list being scrolled, and the gesture is given back to it.
+      if (dx > 0 && dx > Math.abs(dy) * 1.4) {
+        p.swiping = true;
+        window.clearTimeout(p.timer);
+        setPressing(null);
+        p.el.style.transition = "none";
+        setSwipe(p.id);
+      } else {
+        window.clearTimeout(p.timer);
+        press.current = null;
+        setPressing(null);
+        return;
+      }
+    }
+    // It follows the finger, and gives rather than stretching past the point of no return.
+    const next = Math.min(REPLY_PULL + 16, dx <= REPLY_PULL ? dx : REPLY_PULL + (dx - REPLY_PULL) * 0.3);
+    p.dx = next;
+    p.el.style.transform = `translateX(${next}px)`;
+    if (next >= REPLY_PULL && !p.buzzed) {
+      p.buzzed = true;
+      haptic("selection");
     }
   };
   const pressEnd = () => {
     const p = press.current;
     setPressing(null);
+    if (p?.swiping) {
+      setSwipe(null);
+      p.el.style.transition = "";
+      p.el.style.transform = "";
+      // The tap that ends the drag must not also open a photo: pressClick clears this.
+      p.fired = true;
+      const m = messagesRef.current.find((x) => x.id === p.id);
+      if (p.dx >= REPLY_PULL && m) startReply(m);
+      return;
+    }
     if (p && !p.fired) {
       window.clearTimeout(p.timer);
       press.current = null;
@@ -554,11 +725,21 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                 {showDay && (
                   <span className="my-4 self-center rounded-full bg-paper px-3 py-1 text-[12px] font-semibold text-muted">{fmtDay(m.created_at)}</span>
                 )}
+                {m.id === firstUnread && (
+                  <span className="my-3 self-center rounded-full bg-green-soft px-3 py-1 text-[12px] font-bold text-green-deep">{t.messages.unreadHere}</span>
+                )}
                 <div className={`group/msg relative flex max-w-[78%] flex-col gap-0.5 ${mine ? "items-end self-end" : "items-start self-start"} ${pending ? "opacity-60" : ""} ${rx.length && !last ? "mb-1.5" : ""}`}>
+                  {swipe === m.id && (
+                    <span aria-hidden="true" className="fade-in absolute left-0 top-1/2 -ml-9 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-paper text-green-deep">
+                      <I.reply className="h-4 w-4" />
+                    </span>
+                  )}
                   {isGroup && !mine && first && byId.get(m.sender_id) && <span className="mb-0.5 ml-3 inline-flex items-center gap-1 text-[12px] font-medium text-muted">{byId.get(m.sender_id)!.display_name}<NameBadge p={byId.get(m.sender_id)!} size={12} lang={lang} /></span>}
                   <div
                     data-mid={m.id}
                     className={`relative flex flex-col gap-0.5 transition-transform ${mine ? "items-end" : "items-start"} ${touch ? "no-callout" : ""} ${menuFor === m.id ? "z-[81] scale-[1.02]" : pressing === m.id ? "scale-[0.97]" : ""}`}
+                    // Up and down still belongs to the list; sideways is handled here.
+                    style={{ touchAction: "pan-y" }}
                     onPointerDown={pressStart(m.id)}
                     onPointerMove={pressMove}
                     onPointerUp={pressEnd}
@@ -566,6 +747,16 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                     onClickCapture={pressClick}
                     onContextMenu={(e) => { if (touch) e.preventDefault(); }}
                   >
+                    {m.reply_to && (
+                      <Quote
+                        message={messages.find((x) => x.id === m.reply_to) ?? null}
+                        people={byId}
+                        viewerId={viewerId}
+                        lang={lang}
+                        tone={mine ? "mine" : "theirs"}
+                        onTap={() => { if (m.reply_to) revealMessage(m.reply_to); }}
+                      />
+                    )}
                     {sticker && <StickerView id={sticker.id} size={136} />}
                     {gif && (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -594,6 +785,10 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                   {last && (
                     <span className={`mt-0.5 px-1 text-[11px] text-muted ${mine ? "text-right" : ""}`}>
                       {pending ? t.messages.sending : fmtTime(m.created_at)}
+                      {/* Ticks only for a member who sends receipts of their own: see Paramètres → Messages. */}
+                      {mine && !pending && receipts && (
+                        <Ticks read={readByAll(m.created_at)} label={readByAll(m.created_at) ? t.messages.readByAll : t.messages.sent} />
+                      )}
                     </span>
                   )}
                 </div>
@@ -609,6 +804,20 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
           />
         )}
       </div>
+      {/* Away from the newest message: one tap goes back to it, and says how many arrived meanwhile. */}
+      {!atBottom && (
+        <div className="pointer-events-none relative z-20 h-0">
+          <button
+            type="button"
+            aria-label={t.messages.jumpLatest}
+            onClick={() => { haptic("light"); setBehind(0); toBottom(); }}
+            className="pointer-events-auto absolute -top-14 right-3 flex min-h-[38px] items-center gap-1.5 rounded-full bg-bg px-3 text-[13px] font-bold text-ink shadow-lg ring-1 ring-line/70 transition active:scale-90"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
+            {behind > 0 && <span className="min-w-[18px] rounded-full bg-green px-1 text-center text-[12px] text-white">{behind > 99 ? "99+" : behind}</span>}
+          </button>
+        </div>
+      )}
       {/* On a fresh load the server's HTML is painted before React runs: put it on the latest message now. */}
       <script dangerouslySetInnerHTML={{ __html: "(function(){var l=document.querySelector('[data-chat-log]');if(l)l.scrollTop=l.scrollHeight})()" }} />
       {/* The dock: attachments tray, attach sheet and the message pill, frosted above the list. */}
@@ -660,6 +869,10 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
             ))}
           </div>
         </Sheet>
+
+        {replyTo && !recording && (
+          <Quote message={replyTo} people={byId} viewerId={viewerId} lang={lang} tone="composer" onCancel={() => setReplyTo(null)} />
+        )}
 
         {panel && !recording && (
           <ComposerPanel lang={lang} tab={panel} setTab={setPanel} gifs={gifs} onEmoji={insertEmoji} onSticker={(id) => sendSpecial({ type: "sticker", id })} onGif={(g: DmGif) => { sendSpecial(g); setPanel(null); }} />
@@ -765,6 +978,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
             lang={lang}
             onPick={(e) => void react(menuFor, e)}
             onClose={() => setMenuFor(null)}
+            onReply={msg && !msg.id.startsWith("tmp-") ? () => startReply(msg) : undefined}
+            onForward={msg && !msg.id.startsWith("tmp-") ? () => setForwardFor(msg.id) : undefined}
             onReport={theirs ? () => setReportFor(menuFor) : undefined}
             onBlock={
               theirs && !isGroup && sender
@@ -789,6 +1004,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
           />
         );
       })()}
+      {forwardFor && <ForwardSheet messageId={forwardFor} conversationId={conversationId} lang={lang} onClose={() => setForwardFor(null)} />}
       {reportFor && <ReportDialog messageId={reportFor} t={t} onClose={() => setReportFor(null)} />}
       {detailsFor && (
         <ReactionDetails

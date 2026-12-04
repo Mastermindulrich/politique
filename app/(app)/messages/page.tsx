@@ -54,8 +54,12 @@ export default async function MessagesPage() {
                     ? `${c.members.length} ${s.messages.members}`
                     : ""),
               time: c.last_message_at ? timeAgo(c.last_message_at, lang) : "",
-              unread: Boolean(c.last_message_at && (!me?.last_read_at || me.last_read_at < c.last_message_at)),
+              // Marked unread by hand counts as unread even though it has been read.
+              unread: Boolean(c.marked_unread) || Boolean(c.last_message_at && (!me?.last_read_at || me.last_read_at < c.last_message_at)),
               at: c.last_message_at ? Date.parse(c.last_message_at) : 0,
+              pinned: Boolean(c.pinned_at),
+              archived: Boolean(c.archived_at),
+              muted: Boolean(c.muted),
               avatar: <GroupAvatar people={c.is_group ? others.map((o) => o.profile) : other ? [other] : []} size={52} />,
               badge: !c.is_group && other ? <NameBadge p={other} size={16} lang={lang} /> : null,
             };

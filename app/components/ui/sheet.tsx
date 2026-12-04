@@ -8,24 +8,63 @@ import { haptic } from "@/lib/haptics";
  * Shared behaviour
  * ------------------------------------------------------------------ */
 
-/** While something covers the screen, the page underneath holds still. */
+/**
+ * While something covers the screen, the page underneath holds still.
+ *
+ * Counted across the whole app, in one place, because overlays overlap: a sheet opens over a
+ * sheet, a call screen over both, and each used to remember the page's state for itself and put
+ * that back when it closed. Whichever put it back last won, and when that one had opened first it
+ * had seen a page already held, so it put back "held" and nothing on the site scrolled again until
+ * the page was reloaded. Now the first overlay to open holds the page and the last one to let go
+ * releases it, in whatever order they come and go.
+ */
+let locks = 0;
+let kept: { position: string; top: string; left: string; right: string; width: string; overscroll: string; y: number } | null = null;
+
 export function useScrollLock(active: boolean) {
   useEffect(() => {
     if (!active) return;
     const html = document.documentElement;
     const body = document.body;
-    const keptHtml = html.style.overflow;
-    const keptBody = body.style.overflow;
-    const keptOver = html.style.overscrollBehavior;
-    html.style.overflow = "hidden";
-    body.style.overflow = "hidden";
-    html.style.overscrollBehavior = "none";
-    html.classList.add("overlay-open");
+    locks += 1;
+    if (locks === 1) {
+      // `overflow: hidden` does not hold the page on iPhone: WKWebView keeps scrolling behind the
+      // sheet and loses the place, which left the page blank behind a sheet dragged down. Holding
+      // the body at a fixed negative offset keeps the page exactly where it was, and visible.
+      kept = {
+        position: body.style.position,
+        top: body.style.top,
+        left: body.style.left,
+        right: body.style.right,
+        width: body.style.width,
+        overscroll: html.style.overscrollBehavior,
+        y: window.scrollY,
+      };
+      body.style.position = "fixed";
+      body.style.top = `${-kept.y}px`;
+      body.style.left = "0";
+      body.style.right = "0";
+      body.style.width = "100%";
+      html.style.overscrollBehavior = "none";
+      html.classList.add("overlay-open");
+    }
     return () => {
-      html.style.overflow = keptHtml;
-      body.style.overflow = keptBody;
-      html.style.overscrollBehavior = keptOver;
+      locks = Math.max(0, locks - 1);
+      if (locks > 0 || !kept) return;
+      const was = kept;
+      kept = null;
+      body.style.position = was.position;
+      body.style.top = was.top;
+      body.style.left = was.left;
+      body.style.right = was.right;
+      body.style.width = was.width;
+      html.style.overscrollBehavior = was.overscroll;
       html.classList.remove("overlay-open");
+      // Back to the same place, with no smooth scrolling animating the jump.
+      const behavior = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+      window.scrollTo(0, was.y);
+      html.style.scrollBehavior = behavior;
     };
   }, [active]);
 }
@@ -36,6 +75,8 @@ export function useScrollLock(active: boolean) {
  */
 /** Everything open right now, newest last: one back gesture closes one layer, not all of them. */
 const stack: symbol[] = [];
+/** Names each layer's own history step, so a layer only ever removes the one it added. */
+let overlaySeq = 0;
 
 export function useOverlayHistory(open: boolean, close: () => void) {
   const closeRef = useRef(close);
@@ -45,8 +86,9 @@ export function useOverlayHistory(open: boolean, close: () => void) {
     const me = Symbol("overlay");
     stack.push(me);
     let ours = true;
+    const stamp = ++overlaySeq;
     try {
-      history.pushState({ ...history.state, overlay: Date.now() }, "");
+      history.pushState({ ...history.state, overlay: stamp }, "");
     } catch {
       ours = false;
     }
@@ -56,13 +98,30 @@ export function useOverlayHistory(open: boolean, close: () => void) {
       ours = false;
       closeRef.current();
     };
+    /**
+     * A link inside a sheet closes it and goes somewhere else. The new address is only pushed a
+     * moment later, once the page it leads to has been fetched, so our own step is still the one
+     * on top when the sheet closes. Taking it out then cancelled the journey that was being
+     * prepared, and every entry of the profile menu looked dead. So: a link was tapped, the step
+     * stays, and it is the step the back gesture returns to.
+     */
+    let leaving = false;
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      // Opening a mail app or another tab does not move this page, so those still clean up.
+      if (!a || a.target || a.hasAttribute("download")) return;
+      if (/^(mailto|tel|sms):/i.test(a.getAttribute("href") ?? "")) return;
+      leaving = true;
+    };
     window.addEventListener("popstate", onPop);
+    document.addEventListener("click", onClick, true);
     return () => {
       window.removeEventListener("popstate", onPop);
+      document.removeEventListener("click", onClick, true);
       const at = stack.lastIndexOf(me);
       if (at >= 0) stack.splice(at, 1);
-      // Closed by a tap: take our own step out of the history again.
-      if (ours && (history.state as { overlay?: number } | null)?.overlay) history.back();
+      // Closed by a tap, staying on this page: take our own step out of the history again.
+      if (ours && !leaving && (history.state as { overlay?: number } | null)?.overlay === stamp) history.back();
     };
   }, [open]);
 }

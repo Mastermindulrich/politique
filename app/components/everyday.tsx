@@ -59,7 +59,13 @@ export function Tile({ href, icon, title, value, hint, tone = "green" }: { href:
 export function PharmacyRow({ p, lang, showZone = true }: { p: Pharmacy; lang: Lang; showZone?: boolean }) {
   return (
     <li className="flex items-center gap-3 px-4 py-3">
-      <span aria-hidden="true" className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green/10 font-bold text-green-deep">+</span>
+      {/* The pharmacy cross. A filled round "+" read as a button people kept tapping, so it is drawn
+          as the sign it stands for, with no shape that invites a tap. */}
+      <span aria-hidden="true" className="flex h-10 w-7 flex-none items-center justify-center text-green-deep">
+        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
+          <path d="M9.5 2h5a1 1 0 0 1 1 1v5.5H21a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5.5V21a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5.5H3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1h5.5V3a1 1 0 0 1 1-1Z" />
+        </svg>
+      </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-bold leading-snug">{p.name}</span>
         {(showZone || p.place) && <span className="block text-[13px] leading-snug text-muted">{[showZone ? p.zone : null, p.place].filter(Boolean).join(" · ")}</span>}

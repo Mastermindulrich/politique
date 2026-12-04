@@ -59,9 +59,47 @@ export function ChatViewport({ children }: { children: React.ReactNode }) {
       // had, not the nothing it has now.
       if (keyboard > 180) html.style.setProperty("--kb-last", `${Math.round(keyboard)}px`);
       // Keep the newest message in view as the space changes.
+      //
+      // This has to go on what the list looked like BEFORE the keyboard took its space, not after.
+      // Measured after, someone sitting at the newest message is suddenly a keyboard's height from
+      // the bottom, the list is left where it was, and the keyboard covers the last messages. That
+      // is the whole bug: `atBottom` is kept up to date by the list's own scrolling.
       const log = el.querySelector<HTMLElement>("[data-chat-log]");
-      if (log && log.scrollHeight - log.scrollTop - log.clientHeight < 200) log.scrollTop = log.scrollHeight;
+      if (log && atBottom) log.scrollTop = log.scrollHeight;
     }
+
+    // Whether the list is sitting at the newest message. Updated as the member scrolls, never
+    // during fit(), so a resize cannot change the answer it is about to be asked.
+    let atBottom = true;
+    function onLogScroll(e: Event) {
+      const log = e.target as HTMLElement | null;
+      if (!log?.dataset || !("chatLog" in log.dataset)) return;
+      atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 200;
+    }
+    // Capture: the list scrolls, not this element, and scroll events do not bubble.
+    el?.addEventListener("scroll", onLogScroll, true);
+
+    // Drag the conversation downwards and the keyboard goes away, leaving the message box where
+    // it was, as in WhatsApp. Only blurs: the list keeps scrolling by itself.
+    let touch: { y: number; done: boolean } | null = null;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" || el?.dataset.keyboard !== "open") return;
+      if (!(e.target as HTMLElement | null)?.closest?.("[data-chat-log]")) return;
+      touch = { y: e.clientY, done: false };
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!touch || touch.done) return;
+      if (e.clientY - touch.y < 48) return;
+      touch.done = true;
+      (document.activeElement as HTMLElement | null)?.blur?.();
+    };
+    const onUp = () => {
+      touch = null;
+    };
+    el?.addEventListener("pointerdown", onDown);
+    el?.addEventListener("pointermove", onMove);
+    el?.addEventListener("pointerup", onUp);
+    el?.addEventListener("pointercancel", onUp);
 
     fit();
     vv?.addEventListener("resize", fit);
@@ -106,6 +144,11 @@ export function ChatViewport({ children }: { children: React.ReactNode }) {
       vv?.removeEventListener("scroll", fit);
       window.removeEventListener("resize", fit);
       phone.removeEventListener("change", fit);
+      el?.removeEventListener("scroll", onLogScroll, true);
+      el?.removeEventListener("pointerdown", onDown);
+      el?.removeEventListener("pointermove", onMove);
+      el?.removeEventListener("pointerup", onUp);
+      el?.removeEventListener("pointercancel", onUp);
       html.classList.remove("chat-open");
       html.style.removeProperty("--kb");
     };

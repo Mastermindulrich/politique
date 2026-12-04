@@ -355,6 +355,16 @@ html.chat-open body {
   }
 }
 
+/* A message arrived at from a search result, or from the quote above an answer: it blinks once so
+   the eye finds it among the others. */
+.chat-flash { animation: chat-flash 1.3s ease-out; border-radius: 22px; }
+@keyframes chat-flash {
+  0% { background-color: rgba(10, 122, 74, 0); }
+  18%, 55% { background-color: rgba(10, 122, 74, .22); }
+  100% { background-color: rgba(10, 122, 74, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .chat-flash { animation-duration: .01s; } }
+
 /* Direct messages: the other person's "…" while they type. */
 .typing-bubble { animation: typing-in 160ms ease-out; }
 .typing-dot { width: 7px; height: 7px; border-radius: 9999px; background: currentColor; color: rgb(120 120 120); opacity: .45; animation: typing-dot 1.2s infinite ease-in-out; }
