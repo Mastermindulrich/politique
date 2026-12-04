@@ -22,6 +22,8 @@ export type Profile = {
   lang: "fr" | "en";
   theme: "system" | "light" | "dark";
   low_data: boolean;
+  /** Off: nothing is recorded when this member reads, and they see no one else's ticks either. */
+  read_receipts?: boolean;
   shown_commune_id: number | null;
   followers_count: number;
   following_count: number;
@@ -216,8 +218,13 @@ export type Conversation = {
   is_group: boolean;
   title: string | null;
   last_message_at: string | null;
-  members: { user_id: string; last_read_at: string | null; profile: FeedPost["author"] }[];
+  members: { user_id: string; last_read_at: string | null; read_receipt_at?: string | null; profile: FeedPost["author"] }[];
   last_message?: Pick<Message, "text" | "sender_id" | "created_at" | "media"> | null;
+  /** The viewer's own view of this conversation: kept per member, not shared. */
+  pinned_at?: string | null;
+  archived_at?: string | null;
+  marked_unread?: boolean;
+  muted?: boolean;
 };
 
 /** One photo or file sent in a direct message (private bucket "politique-dm"). */
@@ -256,6 +263,8 @@ export type Message = {
   media: DmMedia[];
   created_at: string;
   deleted_at: string | null;
+  /** The message this one answers, quoted above it. Null once that message is deleted. */
+  reply_to?: string | null;
 };
 
 export type Report = {

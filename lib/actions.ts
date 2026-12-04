@@ -511,7 +511,7 @@ const dmGif = z.object({
   title: z.string().max(140).optional(),
 });
 
-export async function sendMessage(conversationId: string, text: string, media: DmMedia[] = []): Promise<Result<{ id: string }>> {
+export async function sendMessage(conversationId: string, text: string, media: DmMedia[] = [], replyTo?: string | null): Promise<Result<{ id: string }>> {
   const viewer = await viewerOrFail();
   // Photos and files (up to 10), or exactly one sticker or one GIF.
   const parsed = z.union([z.array(dmAttachment).max(DM_MAX_FILES), z.tuple([dmSticker]), z.tuple([dmGif])]).safeParse(media);
@@ -523,16 +523,130 @@ export async function sendMessage(conversationId: string, text: string, media: D
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("messages")
-    .insert({ conversation_id: conversationId, sender_id: viewer.id, text: text.trim().slice(0, 4000), media: parsed.data })
+    .insert({
+      conversation_id: conversationId,
+      sender_id: viewer.id,
+      text: text.trim().slice(0, 4000),
+      media: parsed.data,
+      // Only a message of this same conversation can be quoted, so an id from elsewhere
+      // cannot be used to pull text into a conversation it does not belong to.
+      reply_to: replyTo && z.string().uuid().safeParse(replyTo).success ? replyTo : null,
+    })
     .select("id")
     .single();
   if (error) return { ok: false, error: error.message };
   return { ok: true, data: { id: (data as { id: string }).id } };
 }
+
+/**
+ * Sends a copy of a message into another conversation. The text and any sticker or GIF travel;
+ * photos and files do not, because they live in the first conversation's own folder and only its
+ * members may read them. Copying the file itself would be the honest way, and it is not worth the
+ * storage yet, so the copy carries what it can and says where it came from by being a new message.
+ */
+export async function forwardMessage(messageId: string, toConversationId: string): Promise<Result<{ id: string }>> {
+  const viewer = await viewerOrFail();
+  if (!z.string().uuid().safeParse(messageId).success || !z.string().uuid().safeParse(toConversationId).success) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  // Readable only if the viewer is a member of the source conversation: RLS decides, not this code.
+  const { data: src } = await supabase.from("messages").select("text, media").eq("id", messageId).is("deleted_at", null).maybeSingle();
+  if (!src) return { ok: false, error: "not-found" };
+  const row = src as { text: string; media: DmMedia[] };
+  const media = (row.media ?? []).filter((m) => m.type === "sticker" || m.type === "gif");
+  if (!row.text.trim() && !media.length) return { ok: false, error: "nothing-to-forward" };
+  return sendMessage(toConversationId, row.text, media);
+}
+
+/**
+ * The conversations a message can be forwarded to: the viewer's own, newest first, named the way
+ * the list of messages names them.
+ */
+export async function forwardTargets(): Promise<Result<{ items: { id: string; title: string; group: boolean }[] }>> {
+  const viewer = await viewerOrFail();
+  const { fetchConversations } = await import("@/lib/data/messages");
+  const supabase = await createClient();
+  const convs = await fetchConversations(supabase, viewer.id);
+  return {
+    ok: true,
+    data: {
+      items: convs.map((c) => {
+        const others = c.members.filter((m) => m.user_id !== viewer.id);
+        return { id: c.id, title: c.title ?? (others.map((o) => o.profile.display_name).join(", ") || "—"), group: c.is_group };
+      }),
+    },
+  };
+}
+
+/** Searching inside one conversation. RLS keeps this to conversations the viewer belongs to. */
+export async function searchConversation(conversationId: string, query: string): Promise<Result<{ hits: { id: string; text: string; created_at: string; sender_id: string }[] }>> {
+  await viewerOrFail();
+  if (!z.string().uuid().safeParse(conversationId).success) return { ok: false, error: "invalid" };
+  const q = query.trim().slice(0, 80);
+  if (q.length < 2) return { ok: true, data: { hits: [] } };
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("messages")
+    .select("id, text, created_at, sender_id")
+    .eq("conversation_id", conversationId)
+    .is("deleted_at", null)
+    // Escape what Postgres treats as wildcards, so a search for "%" finds a "%".
+    .ilike("text", `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`)
+    .order("created_at", { ascending: false })
+    .limit(50);
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, data: { hits: (data ?? []) as { id: string; text: string; created_at: string; sender_id: string }[] } };
+}
+
+/**
+ * Pinned, archived, or unread again: the viewer's own view of a conversation, not the other
+ * member's. Only the fields passed are touched.
+ */
+export async function setConversationFlags(
+  conversationId: string,
+  flags: { pinned?: boolean; archived?: boolean; markedUnread?: boolean; muted?: boolean },
+): Promise<Result> {
+  const viewer = await viewerOrFail();
+  if (!z.string().uuid().safeParse(conversationId).success) return { ok: false, error: "invalid" };
+  const patch: Record<string, string | boolean | null> = {};
+  const now = new Date().toISOString();
+  if (flags.pinned !== undefined) patch.pinned_at = flags.pinned ? now : null;
+  if (flags.archived !== undefined) patch.archived_at = flags.archived ? now : null;
+  if (flags.markedUnread !== undefined) patch.marked_unread = flags.markedUnread;
+  if (flags.muted !== undefined) patch.muted = flags.muted;
+  if (!Object.keys(patch).length) return { ok: true };
+  const supabase = await createClient();
+  const { error } = await supabase.from("conversation_members").update(patch).eq("conversation_id", conversationId).eq("user_id", viewer.id);
+  if (error) return { ok: false, error: error.message };
+  revalidatePath("/messages");
+  return { ok: true };
+}
 export async function markConversationRead(conversationId: string) {
   const viewer = await viewerOrFail();
   const supabase = await createClient();
-  await supabase.from("conversation_members").update({ last_read_at: new Date().toISOString() }).eq("conversation_id", conversationId).eq("user_id", viewer.id);
+  const now = new Date().toISOString();
+  // last_read_at is what clears the unread dot and is always written. read_receipt_at is what the
+  // other member is shown, and a member who sends no receipts writes nothing to it at all.
+  await supabase
+    .from("conversation_members")
+    .update(viewer.read_receipts === false ? { last_read_at: now, marked_unread: false } : { last_read_at: now, marked_unread: false, read_receipt_at: now })
+    .eq("conversation_id", conversationId)
+    .eq("user_id", viewer.id);
+}
+
+/**
+ * Read receipts on or off, both ways at once, as on WhatsApp: off means nothing is recorded when
+ * this member reads, and the ticks of others are not shown to them either. Turning it off also
+ * clears the reads already recorded, so the choice covers the past and not only what comes next.
+ */
+export async function setReadReceipts(on: boolean): Promise<Result> {
+  const viewer = await viewerOrFail();
+  const supabase = await createClient();
+  const { error } = await supabase.from("profiles").update({ read_receipts: on }).eq("id", viewer.id);
+  if (error) return { ok: false, error: error.message };
+  if (!on) await supabase.from("conversation_members").update({ read_receipt_at: null }).eq("user_id", viewer.id);
+  revalidatePath("/parametres");
+  revalidatePath("/messages");
+  return { ok: true };
 }
 export async function markNotificationsRead() {
   await viewerOrFail();

@@ -11,7 +11,7 @@ import { DEFAULT_PREFS, type Prefs } from "@/lib/notify";
 import { NotificationSettings } from "./notification-settings";
 import { PhoneLink } from "./phone-link";
 import { phoneLoginEnabled } from "@/lib/sms";
-import { AccountSection, PeopleList, PrefsForm, ProfileForm, VerificationForm, VoteForm } from "./settings-forms";
+import { AccountSection, PeopleList, PrefsForm, ProfileForm, ReadReceiptsForm, VerificationForm, VoteForm } from "./settings-forms";
 
 export const metadata: Metadata = { title: "Paramètres", robots: { index: false } };
 
@@ -73,6 +73,9 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       </Section>
       <Section id="preferences" title={t.settings.prefs}>
         <PrefsForm lang={lang} theme={viewer.theme} lowData={viewer.low_data} />
+      </Section>
+      <Section id="messages" title={t.settings.messagesSection}>
+        <ReadReceiptsForm lang={lang} on={viewer.read_receipts !== false} />
       </Section>
       <Section id="notifications" title="Notifications" help={lang === "fr" ? "Choisissez ce qui vous est signalé, dans l'app et sur vos appareils." : "Choose what you hear about, in the app and on your devices."}>
         <NotificationSettings lang={lang} initial={notifPrefs} />

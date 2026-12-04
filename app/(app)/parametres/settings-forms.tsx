@@ -8,7 +8,7 @@ import { Avatar } from "@/app/components/ui/avatar";
 import { useConfirm } from "@/app/components/ui/sheet";
 import { haptic, hapticsAvailable } from "@/lib/haptics";
 import { VotingPlaceFields, votingPlaceComplete, type VotingPlace } from "@/app/components/voting-place";
-import { deleteAccount, requestVerification, signOut, toggleBlock, toggleMute, updatePrefs, updatePrivateProfile, updateProfile, updateProfileImage } from "@/lib/actions";
+import { deleteAccount, requestVerification, setReadReceipts, signOut, toggleBlock, toggleMute, updatePrefs, updatePrivateProfile, updateProfile, updateProfileImage } from "@/lib/actions";
 import { communes } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
 import { prepareImage } from "@/lib/image-shrink";
@@ -229,6 +229,42 @@ export function PrefsForm({ lang, theme, lowData }: { lang: Lang; theme: Profile
       </label>
       <VibrationRow lang={lang} />
       <p role="status" className="min-h-[20px] px-0 text-[14px] font-medium">
+        {state === "saved" && <span className="text-green-deep">{t.settings.saved}</span>}
+        {state !== "saved" && state !== "idle" && <span className="text-orange">{t.common.error}</span>}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Read receipts, as on WhatsApp: one switch for both directions. Turned off, nothing is recorded
+ * when this member reads a message, so there is nothing for anyone to be shown, and the ticks of
+ * the other members stop being shown here in exchange.
+ */
+export function ReadReceiptsForm({ lang, on }: { lang: Lang; on: boolean }) {
+  const t = dict(lang);
+  const { state, run } = useSave();
+  const [value, setValue] = useState(on);
+  return (
+    <div className="flex flex-col gap-2">
+      <label className="tap-row -mx-4 flex min-h-[52px] items-center justify-between gap-4 px-4">
+        <span className="text-[14px]">
+          <span className="font-semibold">{t.settings.readReceipts}</span>
+          <span className="block text-muted">{t.settings.readReceiptsHelp}</span>
+        </span>
+        <input
+          type="checkbox"
+          className="h-5 w-5 flex-none accent-[#0A7A4A]"
+          checked={value}
+          onChange={(e) => {
+            const next = e.target.checked;
+            setValue(next);
+            haptic("selection");
+            run(() => setReadReceipts(next));
+          }}
+        />
+      </label>
+      <p role="status" className="min-h-[20px] text-[14px] font-medium">
         {state === "saved" && <span className="text-green-deep">{t.settings.saved}</span>}
         {state !== "saved" && state !== "idle" && <span className="text-orange">{t.common.error}</span>}
       </p>
