@@ -16,6 +16,7 @@ type Platform = "android" | "ios";
 type CapGlobal = {
   isNativePlatform?: () => boolean;
   getPlatform?: () => string;
+  isPluginAvailable?: (name: string) => boolean;
 };
 
 export const NATIVE_HOST = "https://native.invalid/";
@@ -35,8 +36,19 @@ export function nativePlatform(): Platform | null {
   return p === "android" || p === "ios" ? p : null;
 }
 
-const push = async () =>
-  (await import("@capacitor/push-notifications")).PushNotifications;
+/**
+ * The PushNotifications plugin, in a box.
+ *
+ * A Capacitor plugin is a Proxy that answers every property, `then` included, so it looks like a
+ * promise. Resolving a promise with it (returning it from an async function or a `.then`) makes
+ * JavaScript call its `then`, which goes to the phone as a method that does not exist: the native
+ * side drops the call and the promise never settles. That is how every app install hung here
+ * without an error and never registered for notifications or calls (found 2026-12-04). Always pass
+ * plugins around inside an object.
+ */
+type PushPlugin = (typeof import("@capacitor/push-notifications"))["PushNotifications"];
+let pushBox: Promise<{ P: PushPlugin }> | null = null;
+const pushPlugin = () => (pushBox ??= import("@capacitor/push-notifications").then((m) => ({ P: m.PushNotifications })));
 
 const store = {
   get: (k: string) => {
@@ -56,7 +68,7 @@ const store = {
 
 /** Asks the OS for this install's push token (FCM on Android, APNs on iPhone). */
 async function fetchToken(): Promise<string | null> {
-  const P = await push();
+  const P = (await pushPlugin()).P;
   return new Promise<string | null>((resolve) => {
     let done = false;
     const handles: Promise<{ remove: () => Promise<void> }>[] = [];
@@ -85,12 +97,13 @@ async function saveToken(platform: Platform, token: string) {
     }),
   });
   if (r.ok) store.set(TOKEN_KEY, endpoint);
+  else reportNative("save-refused", { kind: platform, status: r.status });
   return r.ok;
 }
 
 export async function nativePushState(): Promise<PushState> {
   try {
-    const perm = await (await push()).checkPermissions();
+    const perm = await ((await pushPlugin()).P).checkPermissions();
     if (perm.receive === "denied") return "denied";
     if (perm.receive !== "granted") return "default";
     return store.get(OFF_KEY) || !store.get(TOKEN_KEY) ? "off" : "on";
@@ -130,7 +143,7 @@ export async function disableNativePush(): Promise<PushState> {
 export async function forgetNativeDevice() {
   await forgetEndpoint();
   try {
-    await (await push()).unregister();
+    await ((await pushPlugin()).P).unregister();
   } catch {}
 }
 
@@ -151,6 +164,28 @@ export type PushAttempt = {
 };
 
 const LAST_KEY = "native-push-last";
+
+/**
+ * Sends one registration attempt to the server log (app/api/push/native-check), so a phone that
+ * cannot register is visible from the logs instead of only on the phone's own Settings page.
+ * No token, only whether there was one.
+ */
+export function reportNative(step: string, detail: Record<string, unknown> = {}) {
+  try {
+    const c = cap();
+    const body = JSON.stringify({
+      step,
+      platform: c?.getPlatform?.() ?? "none",
+      native: Boolean(c?.isNativePlatform?.()),
+      plugins: {
+        push: Boolean(c?.isPluginAvailable?.("PushNotifications")),
+        call: Boolean(c?.isPluginAvailable?.("PolitiqueCall")),
+      },
+      ...detail,
+    }).slice(0, 2000);
+    void fetch("/api/push/native-check", { method: "POST", body, keepalive: true, credentials: "include", headers: { "Content-Type": "application/json" } }).catch(() => {});
+  } catch {}
+}
 
 export function pushDiagnostics(): PushAttempt | null {
   try {
@@ -174,10 +209,12 @@ export async function ensureNativePush(opts: { ask?: boolean } = {}): Promise<Pu
   if (!platform) return "unsupported";
   if (store.get(OFF_KEY)) return "off";
   let permission = "unknown";
-  const note = (token: boolean, saved: boolean, error?: string) =>
+  const note = (token: boolean, saved: boolean, error?: string) => {
     store.set(LAST_KEY, JSON.stringify({ at: Date.now(), platform, permission, token, saved, error }));
+    reportNative("alert-token", { permission, token, saved, error, ask: opts.ask !== false });
+  };
   try {
-    const P = await push();
+    const P = (await pushPlugin()).P;
     let perm = await P.checkPermissions();
     permission = perm.receive;
     // Never asked: the app asks for itself. Unlike the website, this needs no tap.
@@ -217,8 +254,16 @@ export type ForegroundPush = { title: string; body: string; url: string; type: s
  */
 export async function initNative(navigate: (path: string) => void, onReceived?: (p: ForegroundPush) => void) {
   const platform = nativePlatform();
-  if (!platform) return () => {};
-  const P = await push();
+  if (!platform) {
+    // Inside the app but without its native bridge: nothing below can work. Say so in the logs.
+    if (typeof navigator !== "undefined" && navigator.userAgent.includes("PolitiqueApp")) reportNative("no-bridge");
+    return () => {};
+  }
+  // Register this phone first, before anything else here can fail or wait: without a token saved
+  // on our servers, notifications and calls never reach a closed app. It runs again whenever the
+  // app comes back to the front (below), which heals a rotated token and a save the network lost.
+  void ensureNativePush();
+  const P = (await pushPlugin()).P;
   if (platform === "android") {
     const lang = document.documentElement.lang === "en" ? "en" : "fr";
     await P.createChannel({
@@ -261,14 +306,11 @@ export async function initNative(navigate: (path: string) => void, onReceived?: 
       tag: typeof d.tag === "string" ? d.tag : url,
     });
   });
-  // Register this phone now, and again whenever the app comes back to the front. This is what
-  // makes notifications and calls arrive with the app closed: without a token saved here, the
-  // servers do not know the phone exists. It heals a rotated token and a save the network lost.
-  void ensureNativePush();
+  // Boxed: see pushPlugin().
   const appPlugin = await import("@capacitor/core")
-    .then(({ registerPlugin }) => registerPlugin<AppStatePlugin>("App"))
+    .then(({ registerPlugin }) => ({ app: registerPlugin<AppStatePlugin>("App") }))
     .catch(() => null);
-  const resumed = await appPlugin?.addListener("appStateChange", ({ isActive }) => {
+  const resumed = await appPlugin?.app.addListener("appStateChange", ({ isActive }) => {
     if (isActive) void ensureNativePush({ ask: false });
   });
 
@@ -287,7 +329,7 @@ type AppStatePlugin = {
 };
 
 type ShellBadge = { setBadge: (o: { count: number }) => Promise<void> };
-let shellBadge: Promise<ShellBadge | null> | null = null;
+let shellBadge: Promise<{ shell: ShellBadge } | null> | null = null;
 
 /**
  * The number on the app icon, kept equal to the unread badges inside the app. iOS through the app's
@@ -298,17 +340,18 @@ export async function setNativeBadge(count: number) {
   const platform = nativePlatform();
   if (!platform) return;
   if (platform === "ios") {
-    shellBadge ??= import("@capacitor/core").then(({ registerPlugin }) => registerPlugin<ShellBadge>("PolitiqueShell")).catch(() => null);
-    await (await shellBadge)?.setBadge({ count: Math.max(0, count) }).catch(() => {});
+    // Boxed: see pushPlugin().
+    shellBadge ??= import("@capacitor/core").then(({ registerPlugin }) => ({ shell: registerPlugin<ShellBadge>("PolitiqueShell") })).catch(() => null);
+    await (await shellBadge)?.shell.setBadge({ count: Math.max(0, count) }).catch(() => {});
   }
-  if (count === 0) await (await push()).removeAllDeliveredNotifications().catch(() => {});
+  if (count === 0) await ((await pushPlugin()).P).removeAllDeliveredNotifications().catch(() => {});
 }
 
 /** Removes the delivered notifications that point at a page now read (a conversation, the list). */
 export async function clearDelivered(match: (url: string, type: string) => boolean) {
   if (!nativePlatform()) return;
   try {
-    const P = await push();
+    const P = (await pushPlugin()).P;
     const { notifications } = await P.getDeliveredNotifications();
     const done = notifications.filter((n) => {
       const d = (n.data ?? {}) as { url?: unknown; type?: unknown };

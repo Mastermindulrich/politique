@@ -20,7 +20,7 @@ import { playHangupTone, setAudioMode, startRingback, startRingtone, unlockAudio
  */
 
 export type Phase = "idle" | "outgoing" | "incoming" | "connecting" | "active" | "ended";
-export type EndReason = "ended" | "declined" | "busy" | "noAnswer" | "failed" | "unavailable" | "blocked" | "micDenied" | "noDevice" | "unsupported" | "answeredElsewhere";
+export type EndReason = "ended" | "declined" | "busy" | "noAnswer" | "failed" | "unavailable" | "blocked" | "notFollowed" | "micDenied" | "noDevice" | "unsupported" | "answeredElsewhere";
 
 export type CallView = {
   phase: Phase;
@@ -295,7 +295,7 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
     if (r?.ok) trace(r.callId, "started", { video }, "caller");
     if (!r || !r.ok) {
       const err = r && !r.ok ? r.error : "failed";
-      return finish(err === "blocked" ? "blocked" : err === "unavailable" ? "unavailable" : "failed", false);
+      return finish(err === "blocked" ? "blocked" : err === "notFollowed" ? "notFollowed" : err === "unavailable" ? "unavailable" : "failed", false);
     }
     if (phase() !== "outgoing") {
       // Hung up while we were setting up.

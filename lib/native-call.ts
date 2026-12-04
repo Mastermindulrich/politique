@@ -14,7 +14,7 @@
  * On the website, every function here does nothing.
  */
 
-import { NATIVE_HOST, nativePlatform } from "./native";
+import { NATIVE_HOST, nativePlatform, reportNative } from "./native";
 
 type Handle = { remove: () => Promise<void> };
 type CallPlugin = {
@@ -27,10 +27,12 @@ type CallPlugin = {
 const VOIP_KEY = "native-voip-endpoint";
 const VOIP_SYNCED = "voip-synced";
 
-let cached: Promise<CallPlugin | null> | null = null;
-function plugin(): Promise<CallPlugin | null> {
+// Boxed: a plugin is a thenable Proxy, and a promise resolved with it never settles (lib/native.ts).
+let cached: Promise<{ p: CallPlugin } | null> | null = null;
+// Never `return` the plugin itself from an async function either: callers read `.p` from the box.
+function plugin(): Promise<{ p: CallPlugin } | null> {
   if (nativePlatform() !== "ios") return Promise.resolve(null);
-  cached ??= import("@capacitor/core").then(({ registerPlugin }) => registerPlugin<CallPlugin>("PolitiqueCall")).catch(() => null);
+  cached ??= import("@capacitor/core").then(({ registerPlugin }) => ({ p: registerPlugin<CallPlugin>("PolitiqueCall") })).catch(() => null);
   return cached;
 }
 
@@ -56,6 +58,7 @@ async function saveVoip(token: string) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ endpoint, keys: { p256dh: "ios-voip", auth: "native" } }),
   }).catch(() => null);
+  reportNative("voip-save", { saved: Boolean(r?.ok), status: r?.status ?? 0 });
   if (!r?.ok) return;
   store(VOIP_KEY, endpoint);
   try {
@@ -76,7 +79,7 @@ export async function takePendingAnswer(): Promise<string | null> {
     window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
     return answer ? id : null;
   }
-  const p = await plugin();
+  const p = (await plugin())?.p;
   if (!p) return null;
   try {
     return (await p.consumePendingAnswer()).call_id ?? null;
@@ -90,7 +93,7 @@ export async function takePendingAnswer(): Promise<string | null> {
  * CallKit screen. Returns a cleanup function.
  */
 export async function initNativeCalls(on: { answer: (callId: string) => void; end: (callId: string) => void }) {
-  const p = await plugin();
+  const p = (await plugin())?.p;
   if (!p) return () => {};
   const handles: Promise<Handle>[] = [
     p.addListener("voipToken", (d) => d.token && void saveVoip(d.token)),
@@ -100,13 +103,16 @@ export async function initNativeCalls(on: { answer: (callId: string) => void; en
   try {
     const { token } = await p.getVoipToken();
     if (token) await saveVoip(token);
-  } catch {}
+    else reportNative("voip-token", { token: false });
+  } catch (e) {
+    reportNative("voip-token", { token: false, error: String(e).slice(0, 160) });
+  }
   return () => handles.forEach((h) => void h.then((x) => x.remove()).catch(() => {}));
 }
 
 /** The page ended the call: close the CallKit call too. */
 export function endNativeCall(callId: string) {
-  void plugin().then((p) => p?.endCall({ callId }).catch(() => {}));
+  void plugin().then((b) => b?.p.endCall({ callId }).catch(() => {}));
 }
 
 /** Sign-out: this iPhone stops ringing for the member. */

@@ -16,7 +16,10 @@ export async function POST(req: NextRequest) {
     p_auth: body.keys.auth,
     p_user_agent: req.headers.get("user-agent")?.slice(0, 300) ?? null,
   });
-  if (error) return NextResponse.json({ error: "refused" }, { status: 401 });
+  if (error) {
+    console.error("push subscribe refused", body.endpoint.startsWith("https://native.invalid/") ? body.endpoint.split("/")[3] : "web", error.message.slice(0, 160));
+    return NextResponse.json({ error: "refused" }, { status: 401 });
+  }
   return NextResponse.json({ ok: true });
 }
 
