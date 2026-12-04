@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { confirmPhoneLink, requestPhoneLink } from "@/lib/auth-actions";
+import { CODE_MIN, codeDigits, shouldAutoSubmit } from "@/lib/otp-input";
 import { formatPhone, normalizePhone } from "@/lib/phone";
 
 /** Add a phone number to log in with a code by WhatsApp or SMS, as well as by e-mail. */
@@ -36,7 +37,7 @@ export function PhoneLink({ lang, current }: { lang: "fr" | "en"; current: strin
       onSubmit={(e) => {
         e.preventDefault();
         // Each case says what is wrong here, so the browser's own bubble never has to.
-        if (sent && code.length < 6) return setMsg(fr ? "Tapez les six chiffres du code." : "Type the six digits of the code.");
+        if (sent && code.length < CODE_MIN) return setMsg(fr ? "Tapez tous les chiffres du code reçu." : "Type every digit of the code you received.");
         if (!sent && !value.trim()) return setMsg(fr ? "Tapez votre numéro de téléphone." : "Type your phone number.");
         start(async () => {
           setMsg(null);
@@ -75,11 +76,11 @@ export function PhoneLink({ lang, current }: { lang: "fr" | "en"; current: strin
             autoFocus
             value={code}
             onChange={(e) => {
-              const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
+              const digits = codeDigits(e.target.value);
               setCode(digits);
               setMsg(null);
               // The phone fills the code in by itself: it should not then wait for a tap.
-              if (digits.length === 6) window.setTimeout(() => form.current?.requestSubmit(), 0);
+              if (shouldAutoSubmit(code, digits)) window.setTimeout(() => form.current?.requestSubmit(), 0);
             }}
           />
         </label>
@@ -87,7 +88,7 @@ export function PhoneLink({ lang, current }: { lang: "fr" | "en"; current: strin
       {msg && <p role="alert" className="text-[14px] font-medium text-orange">{msg}</p>}
       <div className="flex gap-2">
         <button type="button" className="btn-ghost btn-sm" onClick={() => { setOpen(false); setSent(null); setMsg(null); }}>{fr ? "Annuler" : "Cancel"}</button>
-        <button type="submit" className="btn-primary btn-sm" disabled={pending || (sent !== null && code.length < 6)}>{sent ? (fr ? "Valider" : "Confirm") : fr ? "Recevoir un code" : "Send a code"}</button>
+        <button type="submit" className="btn-primary btn-sm" disabled={pending || (sent !== null && code.length < CODE_MIN)}>{sent ? (fr ? "Valider" : "Confirm") : fr ? "Recevoir un code" : "Send a code"}</button>
       </div>
     </form>
   );
