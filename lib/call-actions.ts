@@ -1,13 +1,14 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
+import { after } from "next/server";
 import { broadcast, callsConfigured, iceServers, inboxTopic } from "@/lib/calls";
 import { callText } from "@/lib/call-i18n";
 import { pushCall } from "@/lib/push";
 import { allowed, getSettings } from "@/lib/settings";
 import { createClient, createServiceClient, getViewer } from "@/lib/supabase/server";
 
-type Fail = { ok: false; error: "unauthenticated" | "unavailable" | "forbidden" | "blocked" | "invalid" };
+type Fail = { ok: false; error: "unauthenticated" | "unavailable" | "forbidden" | "blocked" | "notFollowed" | "invalid" };
 export type Peer = { id: string; display_name: string; handle: string; avatar_url: string | null };
 export type StartedCall = { ok: true; callId: string; ice: RTCIceServer[]; peer: Peer };
 
@@ -16,8 +17,12 @@ const UUID = /^[0-9a-f-]{36}$/i;
 /**
  * Checks that the viewer may call in this conversation and returns the other member.
  * Calls are one-to-one: the conversation must have exactly two members, nobody blocked.
+ *
+ * `ringing`: the viewer is the one placing the call. A member can only be called by someone they
+ * follow (Ulrich, 2026-12-04); anyone can still send them a message. Checked here, on the server,
+ * so hiding a button is never what keeps a stranger from ringing someone's phone.
  */
-async function check(conversationId: string) {
+async function check(conversationId: string, ringing = false) {
   if (!UUID.test(conversationId)) return { ok: false, error: "invalid" } as Fail;
   const viewer = await getViewer();
   if (!viewer) return { ok: false, error: "unauthenticated" } as Fail;
@@ -39,6 +44,12 @@ async function check(conversationId: string) {
     const { data: blocked } = await svc.rpc("is_blocked_between", { a: viewer.id, b: other.id });
     if (blocked) return { ok: false, error: "blocked" } as Fail;
   }
+  if (ringing) {
+    // Fails closed: without the service client we cannot see the other member's follows.
+    if (!svc) return { ok: false, error: "unavailable" } as Fail;
+    const { data: follows } = await svc.from("follows").select("follower_id").eq("follower_id", other.id).eq("followee_id", viewer.id).maybeSingle();
+    if (!follows) return { ok: false, error: "notFollowed" } as Fail;
+  }
   const me: Peer = { id: viewer.id, display_name: viewer.display_name, handle: viewer.handle, avatar_url: viewer.avatar_url };
   return { ok: true as const, viewer: me, other };
 }
@@ -49,14 +60,17 @@ function ringPayload(callId: string, conversationId: string, video: boolean, fro
 
 /** Starts a call: relay credentials for the caller, and the other member's phones start ringing. */
 export async function startCall(conversationId: string, video: boolean): Promise<StartedCall | Fail> {
-  const c = await check(conversationId);
+  const c = await check(conversationId, true);
   if (!c.ok) return c;
   const ice = await iceServers();
   if (!ice) return { ok: false, error: "unavailable" };
   const callId = randomUUID();
   await broadcast(inboxTopic(c.other.id), "ring", ringPayload(callId, conversationId, Boolean(video), c.viewer));
   const t = callText(c.other.lang);
-  void pushCall(c.other.id, {
+  // The first ring is the only push an iPhone's CallKit hears, so it must not be lost: a promise
+  // left running after the response is not guaranteed to finish on Vercel. after() keeps the
+  // function alive until it is sent, without making the caller wait for Apple and Google.
+  const first = () => pushCall(c.other.id, {
     title: video ? t.pushVideo(c.viewer.display_name) : t.pushVoice(c.viewer.display_name),
     body: t.pushTap,
     url: `/messages/${conversationId}`,
@@ -64,7 +78,8 @@ export async function startCall(conversationId: string, video: boolean): Promise
     icon: c.viewer.avatar_url,
     ringing: true,
     call: { id: callId, caller: c.viewer.display_name, video: Boolean(video), first: true },
-  }).catch(() => {});
+  }).catch((e) => console.error("call push failed", (e as Error).message));
+  after(first);
   return { ok: true, callId, ice, peer: { id: c.other.id, display_name: c.other.display_name, handle: c.other.handle, avatar_url: c.other.avatar_url } };
 }
 
@@ -76,7 +91,7 @@ export async function startCall(conversationId: string, video: boolean): Promise
  */
 export async function ringAgain(callId: string, conversationId: string, video: boolean, push = false) {
   if (!UUID.test(callId)) return { ok: false };
-  const c = await check(conversationId);
+  const c = await check(conversationId, true);
   if (!c.ok) return { ok: false };
   await broadcast(inboxTopic(c.other.id), "ring", ringPayload(callId, conversationId, Boolean(video), c.viewer));
   if (push) {

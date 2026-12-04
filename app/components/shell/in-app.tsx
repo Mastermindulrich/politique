@@ -113,7 +113,8 @@ export function InAppShell() {
     const scheme = matchMedia("(prefers-color-scheme: dark)");
 
     // The plugins arrive with the bridge module; a tap that comes first waits for them (see onClick).
-    const ready: Promise<BrowserPlugin | null> = import("@capacitor/core")
+    // Boxed: a plugin is a thenable Proxy, and a promise resolved with it never settles (lib/native.ts).
+    const ready: Promise<{ browser: BrowserPlugin } | null> = import("@capacitor/core")
       .then(({ registerPlugin }) => {
         statusBar = registerPlugin<StatusBarPlugin>("StatusBar");
         if (ios) shell = registerPlugin<ShellPlugin>("PolitiqueShell");
@@ -132,7 +133,7 @@ export function InAppShell() {
           attributeFilter: ["data-theme"],
         });
         scheme.addEventListener("change", theme);
-        return registerPlugin<BrowserPlugin>("Browser");
+        return { browser: registerPlugin<BrowserPlugin>("Browser") };
       })
       .catch(() => null);
 
@@ -164,9 +165,9 @@ export function InAppShell() {
       e.preventDefault();
       const url = to.href;
       void ready
-        .then((browser) =>
-          browser
-            ? browser.open({
+        .then((box) =>
+          box
+            ? box.browser.open({
                 url,
                 presentationStyle: "popover",
                 toolbarColor: isDark() ? "#0e0f11" : "#ffffff",
