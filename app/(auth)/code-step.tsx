@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { verifyCode } from "@/lib/auth-actions";
 import { t as dict } from "@/lib/i18n";
+import { CODE_MIN, codeDigits, shouldAutoSubmit } from "@/lib/otp-input";
 import { formatPhone } from "@/lib/phone";
 import { Spinner } from "@/app/components/ui/spinner";
 
@@ -29,7 +30,7 @@ export function CodeStep({ email, lang, onDone, onResend, onBack, signup }: { em
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (code.length < 6) return setError(fr ? "Tapez les six chiffres du code." : "Type the six digits of the code.");
+    if (code.length < CODE_MIN) return setError(fr ? "Tapez tous les chiffres du code reçu." : "Type every digit of the code you received.");
     start(async () => {
       setError(null);
       const r = await verifyCode(email, code, signup);
@@ -57,17 +58,17 @@ export function CodeStep({ email, lang, onDone, onResend, onBack, signup }: { em
           autoFocus
           value={code}
           onChange={(e) => {
-            const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
+            const digits = codeDigits(e.target.value);
             setCode(digits);
             setError(null);
             // The phone fills the code in by itself: the step should not then wait for a tap.
-            if (digits.length === 6) window.setTimeout(() => form.current?.requestSubmit(), 0);
+            if (shouldAutoSubmit(code, digits)) window.setTimeout(() => form.current?.requestSubmit(), 0);
           }}
         />
       </label>
       {!byPhone && <p className="text-[13px] text-muted">{t.auth.spamHint}</p>}
       {error && <p role="alert" className="text-[14px] font-medium text-orange">{error}</p>}
-      <button type="submit" className="btn-primary" disabled={pending || code.length < 6}>{pending && <Spinner />}<span>{t.auth.verify}</span></button>
+      <button type="submit" className="btn-primary" disabled={pending || code.length < CODE_MIN}>{pending && <Spinner />}<span>{t.auth.verify}</span></button>
       <div className="flex items-center justify-between text-[14px]">
         <button type="button" className="text-action !text-muted" onClick={onBack}>{t.auth.back}</button>
         <button
