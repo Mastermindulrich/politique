@@ -501,3 +501,19 @@ html.in-app .nav-progress {
 html.in-app .sub-bar {
   top: calc(55px + env(safe-area-inset-top));
 }
+
+/* Full-screen layers that hold a text field (sheets, the phone compose screen) end at the top of the
+   keyboard instead of running under it. --kb-inset / --kb-top come from shell/keyboard-aware.tsx and
+   are 0 while the keyboard is down, so nothing moves then. */
+html .kb-fit {
+  top: var(--kb-top, 0px);
+  padding-bottom: var(--kb-inset, 0px);
+}
+html .kb-fit > [role="dialog"]:not(.sheet-full) {
+  max-height: min(88dvh, 100%);
+}
+@media (max-width: 639px) {
+  html .kb-fit > .sheet-full {
+    height: 100%;
+  }
+}

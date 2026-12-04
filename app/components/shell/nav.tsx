@@ -352,7 +352,7 @@ export function ComposeFab({ lang }: { lang: Lang }) {
         <I.plus className="h-7 w-7" />
       </button>
       {open && (
-        <div role="dialog" aria-modal="true" aria-label={t.nav.post} className="sheet-rise fixed inset-0 z-[70] flex flex-col overflow-hidden bg-card sm:hidden">
+        <div role="dialog" aria-modal="true" aria-label={t.nav.post} className="kb-fit sheet-rise fixed inset-0 z-[70] flex flex-col overflow-hidden bg-card sm:hidden">
           {/* Cancel on the left, Publier on the right, as in X: with the keyboard up, the button to
               post must never be the thing hidden behind it. */}
           <div className="flex h-[54px] flex-none items-center justify-between px-2" style={{ marginTop: "env(safe-area-inset-top)" }}>
