@@ -179,7 +179,8 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   );
 
   return (
-    <div>
+    // The keyboard keeps the whole box in view, Publier button included (shell/keyboard-aware.tsx).
+    <div data-kb-reveal>
       {actionsSlot && slot && createPortal(publish, slot)}
       {replyTo && (
         <div className="mb-1 text-[13px] text-muted">

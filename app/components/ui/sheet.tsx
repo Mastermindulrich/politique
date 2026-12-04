@@ -288,7 +288,7 @@ export function Sheet({ open, onClose, children, label, bare, full, className = 
   return createPortal(
     <div
       ref={backdrop}
-      className="fade-in fixed inset-0 z-[70] flex items-end justify-center bg-black/50 sm:items-center"
+      className="kb-fit fade-in fixed inset-0 z-[70] flex items-end justify-center bg-black/50 sm:items-center"
       onPointerDown={(e) => {
         if (e.target === e.currentTarget) start();
       }}
@@ -305,7 +305,7 @@ export function Sheet({ open, onClose, children, label, bare, full, className = 
         onPointerCancel={drag.onPointerCancel}
         className={`sheet-rise w-full overscroll-contain bg-card shadow-[0_-8px_40px_-12px_rgba(0,0,0,0.45)] ${
           full
-            ? "h-[100dvh] sm:h-auto sm:max-h-[88dvh] sm:max-w-lg sm:rounded-3xl"
+            ? "h-[100dvh] sheet-full sm:h-auto sm:max-h-[88dvh] sm:max-w-lg sm:rounded-3xl"
             : "max-h-[88dvh] overflow-y-auto rounded-t-[28px] sm:max-w-lg sm:rounded-3xl"
         } ${className}`}
         style={full ? undefined : { paddingBottom: "calc(env(safe-area-inset-bottom) + 10px)" }}
