@@ -99,8 +99,10 @@ function Badge({ n, small = false }: { n?: number; small?: boolean }) {
  *
  * The page is held by useScrollLock, which counts every overlay at once. This used to keep the
  * page's state for itself, and the menu puts a Sheet on screen, which holds the page as well: two
- * keepers of one value. Closing the menu by a swipe or a tap outside put back what the second of
- * them had seen, which was "locked", and nothing on the site scrolled again until it was reloaded.
+ * keepers of one value. The sheet opened first and saw a page that scrolled; this hook opened
+ * second and saw one that did not. Tapping an entry let the sheet release the page first and this
+ * hook put back "does not scroll" afterwards, and nothing on the site scrolled again until it was
+ * reloaded. Reproduced in a headless iPhone against the old code, and gone with this one.
  */
 function useDialog(open: boolean, close: () => void) {
   useScrollLock(open);

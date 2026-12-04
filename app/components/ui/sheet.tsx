@@ -13,10 +13,10 @@ import { haptic } from "@/lib/haptics";
  *
  * Counted across the whole app, in one place, because overlays overlap: a sheet opens over a
  * sheet, a call screen over both, and each used to remember the page's state for itself and put
- * that back when it closed. Whichever closed last won, and when that was the one which had opened
- * first, it put back "locked" and nothing on the site scrolled again until the page was reloaded.
- * Now the first overlay to open locks the page and the last one to close unlocks it, whatever
- * order they come and go in.
+ * that back when it closed. Whichever put it back last won, and when that one had opened first it
+ * had seen a page already held, so it put back "held" and nothing on the site scrolled again until
+ * the page was reloaded. Now the first overlay to open holds the page and the last one to let go
+ * releases it, in whatever order they come and go.
  */
 let locks = 0;
 let kept: { position: string; top: string; left: string; right: string; width: string; overscroll: string; y: number } | null = null;
