@@ -119,7 +119,13 @@ export type FeedPost = Post & {
   voted: number | null;
   reposted_by?: Pick<Profile, "handle" | "display_name"> | null;
   reason?: string | null;
+  /** Where the next page of this feed starts (the ranking moment for "Pour vous"). */
+  created_at_sort?: string;
+  /** Links, #hashtags and @mentions found by twitter-text on the server; see lib/text-entities.ts. */
+  entities?: TextEntity[];
 };
+
+export type TextEntity = { kind: "url" | "hashtag" | "mention"; start: number; end: number; value: string };
 
 export type Official = {
   id: string;

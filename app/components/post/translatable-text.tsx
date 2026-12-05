@@ -4,6 +4,7 @@ import { useMemo, useState, useTransition } from "react";
 import { detectLang } from "@/lib/detect-lang";
 import { haptic } from "@/lib/haptics";
 import { translatePost } from "@/lib/translate-actions";
+import type { TextEntity } from "@/lib/types";
 import { PostText } from "./post-text";
 
 type Lang = "fr" | "en";
@@ -17,7 +18,7 @@ const L = {
  * seems to be in the other language, or when it cannot tell. The translation is made
  * on the server once and reused; the original is always one tap away.
  */
-export function TranslatableText({ postId, text, lang, className }: { postId: string; text: string; lang: Lang; className?: string }) {
+export function TranslatableText({ postId, text, lang, className, entities }: { postId: string; text: string; lang: Lang; className?: string; entities?: TextEntity[] }) {
   const t = L[lang];
   const detected = useMemo(() => detectLang(text), [text]);
   const [translated, setTranslated] = useState<string | null>(null);
@@ -26,7 +27,7 @@ export function TranslatableText({ postId, text, lang, className }: { postId: st
   const [pending, start] = useTransition();
 
   const offer = text.trim().length > 0 && detected !== lang;
-  if (!offer) return <PostText text={text} className={className} />;
+  if (!offer) return <PostText text={text} className={className} entities={entities} />;
 
   const toggle = () => {
     setNote(null);
@@ -62,7 +63,7 @@ export function TranslatableText({ postId, text, lang, className }: { postId: st
           <p className="mt-1 text-[12px] text-muted">{t.from[detected ?? "unknown"]}</p>
         </>
       ) : (
-        <PostText text={text} className={className} />
+        <PostText text={text} className={className} entities={entities} />
       )}
       {note && <p role="status" className="mt-1 text-[12px] text-muted">{note}</p>}
     </div>

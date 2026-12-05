@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { deletePost, toggleBookmark, toggleLike, toggleRepost } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { pinPost } from "@/lib/social-actions";
+import { setNotInterested } from "@/lib/feed-control-actions";
 import { formatCount, t as dict, timeAgo } from "@/lib/i18n";
 import { social } from "@/lib/i18n-social";
 import type { FeedPost } from "@/lib/types";
@@ -27,8 +28,8 @@ import { useToast } from "../ui/toast";
 
 /** Words this card needs that are not in the shared dictionaries yet. */
 const L = {
-  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment." },
-  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again." },
+  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment.", notInterested: "Pas intéressé par ce post", dismissed: "Merci. Vous verrez moins de posts comme celui-ci.", undo: "Annuler", newVoice: "Nouvelle voix sur POLITIQUE" },
+  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again.", notInterested: "Not interested in this post", dismissed: "Thanks. You'll see fewer posts like this.", undo: "Undo", newVoice: "New voice on POLITIQUE" },
 };
 
 type Props = {
@@ -64,6 +65,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   useEffect(() => setReplyDelta(0), [post.reply_count]);
   const replies = post.reply_count + replyDelta;
   const [gone, setGone] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const [body, setBody] = useState({ text: post.text, edited_at: post.edited_at, link: post.link ?? null });
   const [pinned, setPinned] = useState(post.is_pinned);
   const [editing, setEditing] = useState(false);
@@ -81,6 +83,25 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
 
   if (gone) return null;
   const canAct = Boolean(viewerId);
+  if (dismissed) {
+    // In place of the post, a short line with a way back, as on X.
+    return (
+      <div role="status" className={`flex items-center justify-between gap-3 px-4 py-3.5 text-[14px] text-muted ${variant === "thread" ? "" : "border-b border-line"}`}>
+        <span>{L[lang].dismissed}</span>
+        <button
+          type="button"
+          className="btn-ghost btn-sm flex-none"
+          onClick={() => {
+            haptic();
+            setDismissed(false);
+            void setNotInterested(post.id, false);
+          }}
+        >
+          {L[lang].undo}
+        </button>
+      </div>
+    );
+  }
   const detail = variant === "detail";
   const href = `/p/${post.id}`;
   const mine = viewerId === post.author_id;
@@ -112,6 +133,21 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     setMenu(false);
     // The strip says what happened and offers the way to the list, instead of a silent change.
     toast(on ? { text: w.saved, action: { label: w.see, href: "/signets" } } : { text: w.unsaved });
+  }
+  // "Pas intéressé": only offered in "Pour vous", on other people's posts.
+  const canDismiss = canAct && !mine && showReason && variant === "feed";
+  function notInterested() {
+    setMenu(false);
+    haptic();
+    setDismissed(true);
+    start(async () => {
+      const r = await setNotInterested(post.id, true);
+      if (!r.ok) {
+        setDismissed(false);
+        haptic("error");
+        toast({ text: w.failed, error: true });
+      }
+    });
   }
   async function share() {
     const url = `${window.location.origin}${href}`;
@@ -163,6 +199,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     ...(canEdit ? [{ label: s.post.edit, onSelect: () => setEditing(true), icon: <S.pencil className="h-[18px] w-[18px]" /> }] : []),
     ...(mine && post.kind !== "reply" ? [{ label: pinned ? s.post.unpin : s.post.pin, onSelect: pin, icon: <S.pushpin className="h-[18px] w-[18px]" /> }] : []),
     ...(body.edited_at ? [{ label: s.post.history, onSelect: () => setHistory(true), icon: <S.clock className="h-[18px] w-[18px]" /> }] : []),
+    ...(canDismiss ? [{ label: w.notInterested, onSelect: notInterested, icon: <I.x className="h-[18px] w-[18px]" /> }] : []),
     ...(canAct && viewerId !== post.author_id ? [{ label: t.post.report, onSelect: () => setReport(true), icon: <I.flag className="h-[18px] w-[18px]" /> }] : []),
     ...(viewerId === post.author_id || isModerator ? [{ label: t.post.delete, onSelect: remove, danger: true, icon: <I.trash className="h-[18px] w-[18px]" /> }] : []),
   ];
@@ -185,6 +222,12 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
         <div className="mb-1 flex items-center gap-2 pl-8 text-[13px] font-semibold text-muted">
           <S.pushpin className="h-4 w-4" />
           {s.post.pinned}
+        </div>
+      )}
+      {showReason && post.reason === "nouvelle_voix" && !post.reposted_by && (
+        <div className="mb-1 flex items-center gap-2 pl-8 text-[13px] font-semibold text-muted">
+          <I.sparkle className="h-4 w-4" />
+          {w.newVoice}
         </div>
       )}
       {showReason && post.reason === "votre_elu" && (
@@ -269,6 +312,11 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
                         <S.clock className="h-[18px] w-[18px]" /> {s.post.history}
                       </button>
                     )}
+                    {canDismiss && (
+                      <button role="menuitem" type="button" onClick={notInterested} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                        <I.x className="h-[18px] w-[18px]" /> {w.notInterested}
+                      </button>
+                    )}
                     {canAct && viewerId !== post.author_id && (
                       <button role="menuitem" type="button" onClick={() => { setMenu(false); setReport(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
                         <I.flag className="h-[18px] w-[18px]" /> {t.post.report}
@@ -294,7 +342,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
           {post.is_hidden ? (
             <p className="mt-2 rounded-xl border border-line bg-paper px-3 py-2 text-[14px] text-muted">{t.post.hidden}</p>
           ) : (
-            <TranslatableText key={body.edited_at ?? "0"} postId={post.id} text={body.text} lang={lang} className={detail ? "mt-3 text-[18px] leading-[1.4]" : "mt-0.5"} />
+            <TranslatableText key={body.edited_at ?? "0"} postId={post.id} text={body.text} entities={body.text === post.text ? post.entities : undefined} lang={lang} className={detail ? "mt-3 text-[18px] leading-[1.4]" : "mt-0.5"} />
           )}
 
           {post.labels.map((l) => (

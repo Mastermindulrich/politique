@@ -7,6 +7,8 @@ import { Avatar } from "@/app/components/ui/avatar";
 import { I } from "@/app/components/ui/icons";
 import type { VotingPlace } from "@/app/components/voting-place";
 import { NotificationSettings } from "./notification-settings";
+import { MutedWords } from "./feed-controls";
+import { UnderTheHood, type VisibilityReport } from "./under-the-hood";
 import { PhoneLink } from "./phone-link";
 import { DeleteAccount, DisplayForm, PeopleList, ProfileForm, ReadReceiptsRow, SignOutButton, VerificationForm, VoteForm } from "./settings-forms";
 import { PageHeader } from "@/app/components/shell/shell";
@@ -32,10 +34,12 @@ export type SettingsData = {
   blocked: Person[];
   muted: Person[];
   notifPrefs: Prefs;
+  mutedWords: string[];
+  visibility: VisibilityReport;
 };
 
 /** The settings list and its screens, from data already fetched (page.tsx). */
-export function SettingsView({ viewer, email, phone, phoneOn, canDelete, votingPlace, request, officials, wanted, fonction, lien, blocked, muted, notifPrefs }: SettingsData) {
+export function SettingsView({ viewer, email, phone, phoneOn, canDelete, votingPlace, request, officials, wanted, fonction, lien, blocked, muted, notifPrefs, mutedWords, visibility }: SettingsData) {
   const lang = viewer.lang;
   const fr = lang === "fr";
   const t = dict(lang);
@@ -80,6 +84,8 @@ export function SettingsView({ viewer, email, phone, phoneOn, canDelete, votingP
       <Group>
         <LinkRow href="#confidentialite" icon={I.eye({ className: ic })} title={fr ? "Confidentialité" : "Privacy"} help={fr ? "Confirmations de lecture, appels, messages" : "Read receipts, calls, messages"} />
         <LinkRow href="#bloques" icon={I.people({ className: ic })} title={fr ? "Comptes bloqués et masqués" : "Blocked and muted accounts"} value={hiddenCount > 0 ? String(hiddenCount) : undefined} />
+        <LinkRow href="#mots-masques" icon={I.x({ className: ic })} title={fr ? "Mots masqués" : "Muted words"} help={fr ? "Ne plus voir certains mots ou #hashtags" : "Stop seeing some words or #hashtags"} value={mutedWords.length > 0 ? String(mutedWords.length) : undefined} />
+        <LinkRow href="#sous-le-capot" icon={I.sparkle({ className: ic })} title={fr ? "Sous le capot" : "Under the hood"} help={fr ? "Limites sur votre compte et vos publications" : "Limits on your account and posts"} />
       </Group>
 
       <GroupTitle>{fr ? "Préférences" : "Preferences"}</GroupTitle>
@@ -231,6 +237,16 @@ export function SettingsView({ viewer, email, phone, phoneOn, canDelete, votingP
       id: "bloques",
       title: fr ? "Comptes bloqués et masqués" : "Blocked and muted",
       content: <PeopleList lang={lang} blocked={blocked} muted={muted} />,
+    },
+    {
+      id: "mots-masques",
+      title: fr ? "Mots masqués" : "Muted words",
+      content: <MutedWords lang={lang} initial={mutedWords} />,
+    },
+    {
+      id: "sous-le-capot",
+      title: fr ? "Sous le capot" : "Under the hood",
+      content: <UnderTheHood lang={lang} report={visibility} />,
     },
     {
       id: "notifications",

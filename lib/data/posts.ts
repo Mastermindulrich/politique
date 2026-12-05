@@ -1,5 +1,7 @@
 import type { Db as SupabaseClient } from "@/lib/supabase/schema";
 import type { FeedPost, Poll, Post, PostLabel, Profile } from "@/lib/types";
+import { entitiesOf } from "@/lib/text-entities";
+import { hasMutedWord } from "@/lib/muted-words";
 
 export const AUTHOR_COLS = "id, handle, display_name, avatar_url, verified, account_type, is_owner";
 export const PAGE = 25;
@@ -57,13 +59,19 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
       reposted: reposted.has(r.id),
       bookmarked: bookmarked.has(r.id),
       voted: voted.get(r.id) ?? null,
+      entities: entitiesOf(r.text),
     };
   });
 }
 
-/** "Pour vous": ranked by the SQL function, then hydrated. */
-export async function fetchForYou(supabase: SupabaseClient, viewerId: string | null, offset = 0) {
-  const { data, error } = await supabase.rpc("feed_for_you", { lim: PAGE, before: new Date().toISOString(), off: offset });
+/**
+ * "Pour vous": ranked by the SQL function, then hydrated. `anchor` is when the member opened the
+ * feed: every page of one visit passes the same moment, so the order holds from page to page.
+ * It rides along on each post as created_at_sort, which <Feed> hands back for the next page.
+ */
+export async function fetchForYou(supabase: SupabaseClient, viewerId: string | null, offset = 0, anchor?: string) {
+  const at = anchor && !Number.isNaN(Date.parse(anchor)) ? anchor : new Date().toISOString();
+  const { data, error } = await supabase.rpc("feed_for_you", { lim: PAGE, before: at, off: offset });
   if (error || !data?.length) return [] as FeedPost[];
   const ranked = data as { post_id: string; score: number; reason: string }[];
   const { data: rows } = await supabase.from("posts").select("*").in("id", ranked.map((r) => r.post_id));
@@ -71,7 +79,13 @@ export async function fetchForYou(supabase: SupabaseClient, viewerId: string | n
   const ordered = ranked.map((r) => byId.get(r.post_id)).filter((p): p is Post => Boolean(p));
   const hydrated = await hydratePosts(supabase, ordered, viewerId);
   const reasons = new Map(ranked.map((r) => [r.post_id, r.reason]));
-  return hydrated.map((p) => ({ ...p, reason: reasons.get(p.id) ?? null }));
+  return hydrated.map((p) => ({ ...p, reason: reasons.get(p.id) ?? null, created_at_sort: at }));
+}
+
+/** The viewer's muted words, already lower case and without accents. */
+export async function fetchMutedWords(supabase: SupabaseClient, viewerId: string) {
+  const { data } = await supabase.from("muted_words").select("word").eq("user_id", viewerId).order("created_at", { ascending: false });
+  return ((data ?? []) as { word: string }[]).map((w) => w.word);
 }
 
 /** "Abonnements": chronological posts and reposts from followed accounts. */
@@ -79,9 +93,10 @@ export async function fetchFollowing(supabase: SupabaseClient, viewerId: string,
   const { data: f } = await supabase.from("follows").select("followee_id").eq("follower_id", viewerId);
   const ids = [viewerId, ...((f ?? []) as { followee_id: string }[]).map((x) => x.followee_id)];
   const cutoff = before ?? new Date().toISOString();
-  const [postsRes, repostsRes] = await Promise.all([
+  const [postsRes, repostsRes, muted] = await Promise.all([
     supabase.from("posts").select("*").in("author_id", ids).neq("kind", "reply").is("deleted_at", null).eq("is_hidden", false).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE),
     supabase.from("reposts").select("post_id, user_id, created_at").in("user_id", ids).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE),
+    fetchMutedWords(supabase, viewerId),
   ]);
   const posts = (postsRes.data ?? []) as Post[];
   const reposts = (repostsRes.data ?? []) as { post_id: string; user_id: string; created_at: string }[];
@@ -103,9 +118,14 @@ export async function fetchFollowing(supabase: SupabaseClient, viewerId: string,
   ];
   items.sort((a, b) => (a.at < b.at ? 1 : -1));
   const seen = new Set<string>();
+  // Muted words are taken out after paging, so a page full of them still moves the cursor on.
   const page = items.filter((i) => (seen.has(i.post.id) ? false : (seen.add(i.post.id), true))).slice(0, PAGE);
-  const hydrated = await hydratePosts(supabase, page.map((i) => i.post), viewerId);
-  return hydrated.map((p, i) => ({ ...p, reposted_by: page[i].by, created_at_sort: page[i].at })) as (FeedPost & { created_at_sort: string })[];
+  const shown = page.filter((i) => i.post.author_id === viewerId || !hasMutedWord(i.post.text, muted));
+  const hydrated = await hydratePosts(supabase, shown.map((i) => i.post), viewerId);
+  const out = hydrated.map((p, i) => ({ ...p, reposted_by: shown[i].by, created_at_sort: shown[i].at })) as (FeedPost & { created_at_sort: string })[];
+  // A full page where every post was muted would look like the end of the feed: read on instead.
+  if (!out.length && page.length === PAGE) return fetchFollowing(supabase, viewerId, page[page.length - 1].at);
+  return out;
 }
 
 export async function fetchPost(supabase: SupabaseClient, id: string, viewerId: string | null) {
