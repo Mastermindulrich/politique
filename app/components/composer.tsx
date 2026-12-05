@@ -9,6 +9,7 @@ import { communes } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
 import { errorText } from "@/lib/i18n-social";
 import { prepareImage } from "@/lib/image-shrink";
+import { thumbHashOf } from "@/lib/thumbhash";
 import { browserClient } from "@/lib/supabase/lazy";
 import type { FeedPost, LinkPreview, Media } from "@/lib/types";
 import { MentionSuggest, mentionAt } from "./mention-suggest";
@@ -130,7 +131,9 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         const { data } = supabase.storage.from("politique-media").getPublicUrl(path);
         // The photo's size travels with the post so the feed can hold its space before it loads.
         const size = isVideo ? null : small?.width && small.height ? { width: small.width, height: small.height } : await measure(file);
-        next.push({ type: isVideo ? "video" : "image", url: data.publicUrl, alt: "", ...(size ?? {}) });
+        // A blurred preview of about 25 bytes that readers see while the photo loads.
+        const thumbhash = isVideo ? null : await thumbHashOf(file);
+        next.push({ type: isVideo ? "video" : "image", url: data.publicUrl, alt: "", ...(size ?? {}), ...(thumbhash ? { thumbhash } : {}) });
       }
       setMedia((m) => [...m, ...next].slice(0, 4));
       if (next.length) setPoll(null);

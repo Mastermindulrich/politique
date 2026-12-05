@@ -57,6 +57,8 @@ export type Media = {
   height?: number;
   duration?: number;
   poster?: string;
+  /** ThumbHash of a photo (base64, about 25 bytes): its blurred preview while it loads. */
+  thumbhash?: string;
 };
 
 /** The card shown under a post that contains a link. Fetched and written by the server. */

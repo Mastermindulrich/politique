@@ -25,7 +25,7 @@ async function viewerOrFail() {
 // Posts
 // ---------------------------------------------------------------------------
 const mediaSchema = z.array(
-  z.object({ type: z.enum(["image", "video"]), url: z.string().url(), alt: z.string().max(400).optional(), width: z.number().optional(), height: z.number().optional(), duration: z.number().optional(), poster: z.string().optional() }),
+  z.object({ type: z.enum(["image", "video"]), url: z.string().url(), alt: z.string().max(400).optional(), width: z.number().optional(), height: z.number().optional(), duration: z.number().optional(), poster: z.string().optional(), thumbhash: z.string().max(64).regex(/^[A-Za-z0-9+/]+={0,2}$/).optional() }),
 ).max(4);
 
 const postSchema = z.object({

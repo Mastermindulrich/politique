@@ -534,3 +534,10 @@ html .kb-fit > [role="dialog"]:not(.sheet-full) {
   .odo-strip { transition: none; }
   .live-dot::after, .feed-new, .tile-bump { animation: none; }
 }
+
+/* Long feeds stay smooth: the browser skips laying out and painting posts far off screen and keeps
+   their last size, so scrolling and memory stay light after hundreds of posts (the idea behind
+   list virtualization, done by the browser). A post with its desktop menu open keeps painting so
+   the menu is not cut off. */
+.feed-item { content-visibility: auto; contain-intrinsic-size: auto 360px; }
+.feed-item:has([role="menu"]) { content-visibility: visible; }

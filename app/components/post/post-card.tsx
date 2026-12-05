@@ -545,7 +545,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   return (
     <article
       data-pressed={pressed ? "" : undefined}
-      className={`relative cursor-pointer px-4 py-3 transition-colors duration-150 hover:bg-paper/60 data-[pressed]:bg-paper ${variant === "thread" ? "" : "border-b border-line"}`}
+      className={`relative cursor-pointer px-4 py-3 transition-colors duration-150 hover:bg-paper/60 data-[pressed]:bg-paper ${variant === "thread" ? "" : "border-b border-line"} ${variant === "feed" ? "feed-item" : ""}`}
       onPointerDown={(e) => {
         const target = e.target as HTMLElement;
         if (target.closest("a, button, video, input, textarea, label, [role=dialog]")) return;
