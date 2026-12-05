@@ -1,4 +1,4 @@
--- 0019: which build of the iPhone and Android apps each phone runs, and a minimum build.
+-- 0020: which build of the iPhone and Android apps each phone runs, and a minimum build.
 --
 -- Ulrich (2026-12-05): "make everyone who uses the mobile app update to the current version upon
 -- opening the app" and "how many have the most current version". The apps never reported their
