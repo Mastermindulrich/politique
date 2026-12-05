@@ -48,8 +48,11 @@ export const metadata: Metadata = {
 // The root layout reads no cookie on the server, so public pages can be served from the
 // edge cache. Theme and language come from the visitor's cookies, applied before paint.
 // Inside the iPhone/Android app (user agent PolitiqueApp) the page gets `in-app` for native feel.
+// Android phones with 4 GB of memory or less, or 4 cores or fewer, and anyone on Data Saver get
+// `glass-lite`: the Liquid Glass shapes without the live blur, which those graphics chips pay for
+// on every frame of a scroll (see globals.css, "Glass fallbacks").
 const prefs =
-  "(function(){try{var c=document.cookie,d=document.documentElement;if(/PolitiqueApp/.test(navigator.userAgent))d.classList.add('in-app');var t=c.match(/(?:^|; )theme=(light|dark|system)/),l=c.match(/(?:^|; )lang=(fr|en)/);if(t)d.setAttribute('data-theme',t[1]);if(l)d.lang=l[1]}catch(e){}})()";
+  "(function(){try{var c=document.cookie,d=document.documentElement;if(/PolitiqueApp/.test(navigator.userAgent))d.classList.add('in-app');var n=navigator,m=n.deviceMemory,h=n.hardwareConcurrency,k=n.connection;if((/Android/.test(n.userAgent)&&((m&&m<=4)||(h&&h<=4)))||(k&&k.saveData))d.classList.add('glass-lite');var t=c.match(/(?:^|; )theme=(light|dark|system)/),l=c.match(/(?:^|; )lang=(fr|en)/);if(t)d.setAttribute('data-theme',t[1]);if(l)d.lang=l[1]}catch(e){}})()";
 
 // Page translation (Safari, Chrome, Google Translate) swaps the text React wrote for its own
 // nodes. When React later adds or removes a node next to that text, the browser throws and

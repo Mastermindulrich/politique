@@ -160,14 +160,14 @@ async function Queue({ supabase, lang }: { supabase: Client; lang: "fr" | "en" }
         <Link href="/admin" className="text-[13px] font-semibold text-green-deep hover:underline">{lang === "fr" ? "Toute la modération" : "All moderation"} →</Link>
       </div>
       {reports.length === 0 ? (
-        <p className="mt-3 rounded-2xl border border-line bg-card p-4 text-[14px] text-muted">{lang === "fr" ? "Aucun signalement en attente." : "No report waiting."}</p>
+        <p className="mt-3 card p-4 text-[14px] text-muted">{lang === "fr" ? "Aucun signalement en attente." : "No report waiting."}</p>
       ) : (
         <ul className="mt-3 flex flex-col gap-2.5">
           {reports.map((r) => {
             const post = r.post_id ? posts.get(r.post_id) : null;
             const target = people.get(post?.author_id ?? r.profile_id ?? "");
             return (
-              <li key={r.id} className="rounded-2xl border border-line bg-card p-4">
+              <li key={r.id} className="card p-4">
                 <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
                   <span className="chip bg-orange-soft text-orange">{t.report.reasons[r.reason as keyof typeof t.report.reasons] ?? r.reason}</span>
                   <span>{timeAgo(r.created_at, lang)}</span>

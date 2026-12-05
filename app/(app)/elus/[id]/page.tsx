@@ -237,7 +237,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
         </div>
         {o.bio && <p className="mt-3 text-[15px] leading-snug">{o.bio}</p>}
         {o.commune_id && showcaseById.has(o.commune_id) && (
-          <Link href={`/decouvertes/${showcaseById.get(o.commune_id)!.slug}`} className="tap-row mt-3 flex items-center gap-3 rounded-2xl border border-line px-3 py-2.5">
+          <Link href={`/decouvertes/${showcaseById.get(o.commune_id)!.slug}`} className="tap-row mt-3 flex items-center gap-3 card px-3 py-2.5">
             <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-orange-soft text-orange"><I.pin className="h-[18px] w-[18px]" /></span>
             <span className="min-w-0 flex-1">
               <span className="block text-[12px] font-semibold uppercase tracking-wide text-muted">{lang === "fr" ? "Découvertes" : "Discoveries"}</span>
@@ -247,7 +247,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
         )}
         {o.vacant && o.note && <p className="mt-3 rounded-xl bg-orange-soft px-3 py-2 text-[14px] text-orange">{o.note}</p>}
         {o.personal && (
-          <Link href={`/u/${o.personal.handle}`} className="tap-row mt-3 flex items-center gap-3 rounded-2xl border border-line px-3 py-2.5">
+          <Link href={`/u/${o.personal.handle}`} className="tap-row mt-3 flex items-center gap-3 card px-3 py-2.5">
             <Avatar src={o.personal.avatar_url} name={o.personal.display_name} size={36} />
             <span className="min-w-0 flex-1">
               <span className="block text-[12px] font-semibold uppercase tracking-wide text-muted">{lang === "fr" ? "Compte personnel du titulaire" : "Holder's personal account"}</span>

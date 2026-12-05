@@ -276,7 +276,7 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
         style={{ paddingTop: "max(env(safe-area-inset-top), 10px)" }}
       >
         {toasts.map((t) => (
-          <div key={t.id} role="status" className="toast-in pointer-events-auto flex w-full max-w-[420px] items-start gap-3 rounded-2xl border border-line bg-card/95 p-3 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)] backdrop-blur sm:w-[380px]">
+          <div key={t.id} role="status" className="toast-in pointer-events-auto flex w-full max-w-[420px] items-start gap-3 glass-thick rounded-[24px] p-3 sm:w-[380px]">
             <Link href={t.href} onClick={() => dismiss(t.id)} className="flex min-w-0 flex-1 items-start gap-3">
               <span className="relative flex-none">
                 <Avatar src={t.avatar} name={t.name} size={40} />

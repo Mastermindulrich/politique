@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { z } from "zod";
 import { createClient, createServiceClient, getViewer } from "@/lib/supabase/server";
+import { markRead } from "@/lib/data/messages";
 import { DM_MAX_FILES } from "@/lib/dm-media";
 import { stickerFile } from "@/lib/stickers";
 import { attachLink } from "@/lib/social-actions";
@@ -624,15 +625,7 @@ export async function setConversationFlags(
 }
 export async function markConversationRead(conversationId: string) {
   const viewer = await viewerOrFail();
-  const supabase = await createClient();
-  const now = new Date().toISOString();
-  // last_read_at is what clears the unread dot and is always written. read_receipt_at is what the
-  // other member is shown, and a member who sends no receipts writes nothing to it at all.
-  await supabase
-    .from("conversation_members")
-    .update(viewer.read_receipts === false ? { last_read_at: now, marked_unread: false } : { last_read_at: now, marked_unread: false, read_receipt_at: now })
-    .eq("conversation_id", conversationId)
-    .eq("user_id", viewer.id);
+  await markRead(await createClient(), conversationId, viewer.id, viewer.read_receipts !== false);
 }
 
 /**

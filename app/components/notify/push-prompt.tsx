@@ -70,8 +70,8 @@ export function PushPrompt({ lang }: { lang: Lang }) {
     <div
       role="dialog"
       aria-label={t.title}
-      className="sheet-up fixed inset-x-3 z-[55] rounded-2xl border border-line bg-card p-4 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.35)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[380px]"
-      style={{ bottom: "calc(env(safe-area-inset-bottom) + 74px)" }}
+      className="glass-thick sheet-up fixed inset-x-3 z-[55] rounded-[24px] p-4 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[380px]"
+      style={{ bottom: "calc(var(--tabbar-bottom) + var(--tabbar-h) + 10px)" }}
     >
       <div className="flex items-start gap-3">
         <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green/10 text-green-deep">

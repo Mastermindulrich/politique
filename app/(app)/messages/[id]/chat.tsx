@@ -14,7 +14,9 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { type VoiceNote, useVoiceRecorder, voiceSupported } from "@/lib/voice-recorder";
 import { VoicePanel } from "./voice-panel";
 import type { DmAttachment, DmGif, DmMedia, FeedPost, Message, MessageReaction } from "@/lib/types";
-import { Lightbox, MessageAttachments } from "./attachments";
+import { MessageAttachments } from "./attachments";
+import { PhotoViewer } from "@/app/components/ui/photo-viewer";
+import { prepareSave, savePhoto } from "@/lib/save-photo";
 import { TypingBubble } from "./typing";
 import { ComposerPanel, type PanelTab } from "./composer-panel";
 import { ReactionChips, ReactionDetails, ReactionMenu } from "./reactions";
@@ -121,19 +123,15 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const [menu, setMenu] = useState(false);
   const [touch, setTouch] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [viewing, setViewing] = useState<DmAttachment | null>(null);
+  // The photos of one message open together, on the one that was tapped.
+  const [viewing, setViewing] = useState<{ items: DmAttachment[]; at: DmAttachment } | null>(null);
   const [reactions, setReactions] = useState<MessageReaction[]>(initialReactions);
   const [panel, setPanel] = useState<PanelTab | null>(null);
   const [menuFor, setMenuFor] = useState<string | null>(null);
-  // The bubble under the finger, so it can sink while the long press is counted down.
-  const [pressing, setPressing] = useState<string | null>(null);
   const [detailsFor, setDetailsFor] = useState<string | null>(null);
   const [reportFor, setReportFor] = useState<string | null>(null);
   const [replyTo, setReplyTo] = useState<Message | null>(null);
   const [forwardFor, setForwardFor] = useState<string | null>(null);
-  // Which message is being dragged to the right to answer it. The bubble itself is moved straight
-  // on its own element, not through this: a hundred renders over one gesture would stutter.
-  const [swipe, setSwipe] = useState<string | null>(null);
   const [reads, setReads] = useState<Record<string, string | null>>(initialReads);
   // Sitting at the newest message, and how many have arrived since leaving it.
   const [atBottom, setAtBottom] = useState(true);
@@ -141,7 +139,9 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const atBottomRef = useRef(true);
   const router = useRouter();
   const ask = useConfirm();
-  const press = useRef<{ timer: number; x: number; y: number; fired: boolean; id: string; el: HTMLElement; swiping: boolean; dx: number; buzzed: boolean } | null>(null);
+  // The reply arrow shown beside a message being pulled to the right, and the heart of a double tap.
+  const hintRef = useRef<HTMLSpanElement>(null);
+  const burstRef = useRef<HTMLSpanElement>(null);
   const [, start] = useTransition();
   const log = useRef<HTMLDivElement>(null);
   const libraryRef = useRef<HTMLInputElement>(null);
@@ -358,7 +358,9 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       opened.current = true;
       const first = firstUnread && el ? el.querySelector<HTMLElement>(`[data-mid="${firstUnread}"]`) : null;
       if (el && first) {
-        el.scrollTop = Math.max(0, first.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 72);
+        // The header floats over the top of the list: land below it.
+        const pad = Number.parseFloat(getComputedStyle(el).paddingTop) || 0;
+        el.scrollTop = Math.max(0, first.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - pad - 16);
         atBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
         setAtBottom(atBottomRef.current);
         return;
@@ -569,10 +571,12 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   }
 
   /** The viewer's reaction: the same emoji again removes it, another one replaces it. */
-  async function react(messageId: string, emoji: string | null) {
+  async function react(messageId: string, emoji: string | null, keep = false) {
     if (messageId.startsWith("tmp-")) return;
     const before = reactions;
     const current = before.find((r) => r.message_id === messageId && r.user_id === viewerId)?.emoji ?? null;
+    // A double tap only ever likes: tapping twice on a message already liked leaves the heart.
+    if (keep && emoji === current) return;
     const next = emoji && emoji !== current ? emoji : null;
     setReactions((cur) => applyReaction(cur, messageId, viewerId, next));
     if (next) haptic("selection");
@@ -585,17 +589,24 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     void channelRef.current?.send({ type: "broadcast", event: "reaction", payload: { message_id: messageId, user_id: viewerId, emoji: next } });
   }
 
-  /** A sticker or a GIF goes at once, as its own message. */
+  /**
+   * A sticker or a GIF goes at once, as its own message. While a message is being answered it
+   * goes as that answer, quoted above it, like any other reply.
+   */
   function sendSpecial(item: DmMedia) {
     setError(null);
     signal("stop");
-    const tmp: Message = { id: `tmp-${Date.now()}`, conversation_id: conversationId, sender_id: viewerId, text: "", media: [item], created_at: new Date().toISOString(), deleted_at: null };
+    haptic("light");
+    const quoted = replyTo;
+    setReplyTo(null);
+    const tmp: Message = { id: `tmp-${Date.now()}`, conversation_id: conversationId, sender_id: viewerId, text: "", media: [item], created_at: new Date().toISOString(), deleted_at: null, reply_to: quoted?.id ?? null };
     setMessages((m) => [...m, tmp]);
     start(async () => {
-      const r = await sendMessage(conversationId, "", [item]).catch(() => ({ ok: false as const, error: "network" }));
+      const r = await sendMessage(conversationId, "", [item], quoted?.id).catch(() => ({ ok: false as const, error: "network" }));
       if (!r.ok) {
         setError(t.common.error);
         setMessages((m) => m.filter((x) => x.id !== tmp.id));
+        setReplyTo(quoted);
         return;
       }
       const id = r.data!.id;
@@ -620,76 +631,186 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     });
   }
 
-  // Long press on a phone: the reactions open where the finger is, the phone's own menu does not.
-  const pressStart = (id: string) => (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType === "mouse" || id.startsWith("tmp-")) return;
-    const timer = window.setTimeout(() => {
-      if (!press.current || press.current.swiping) return;
-      press.current.fired = true;
+  /**
+   * Gestures on a message, on a phone. Everything is painted from the touch handlers themselves,
+   * straight on the bubble, without going through React: a render per finger movement would lag
+   * behind the finger.
+   * - Rest a finger on a message: it sinks a little, then lifts out with its reactions and actions.
+   * - Pull it to the right: it follows the finger, the reply arrow grows in the space it leaves,
+   *   and letting go past the mark answers it, as on WhatsApp.
+   * - Tap it twice: a heart, as on Instagram.
+   * Touch events, not pointer events: the phone cancels a pointer gesture after a few points.
+   */
+  const actions = useRef({ startReply, react, mineOf: (id: string) => messagesRef.current.find((x) => x.id === id) });
+  actions.current = { startReply, react, mineOf: (id: string) => messagesRef.current.find((x) => x.id === id) };
+  const suppress = useRef(0);
+  useEffect(() => {
+    const list = log.current;
+    if (!list) return;
+    type G = { id: string; el: HTMLElement; x: number; y: number; t: number; lock: "x" | "y" | null; dx: number; timer: number; fired: boolean; ready: boolean; trail: { t: number; x: number }[]; mid: number; left: number };
+    let g: G | null = null;
+    let last: { id: string; t: number; x: number; y: number } | null = null;
+    const hint = hintRef.current;
+
+    const rest = (el: HTMLElement, ms = 200) => {
+      el.style.transition = `transform ${ms}ms cubic-bezier(.2,.9,.25,1)`;
+      el.style.transform = "";
+      window.setTimeout(() => { if (!g || g.el !== el) el.style.transition = ""; }, ms + 30);
+    };
+    const hideHint = () => {
+      if (!hint) return;
+      hint.style.transition = "opacity .18s ease";
+      hint.style.opacity = "0";
+      hint.classList.remove("is-ready");
+    };
+    const fire = () => {
+      const cur = g;
+      if (!cur || cur.lock) return;
+      cur.fired = true;
       haptic("medium");
       (document.activeElement as HTMLElement | null)?.blur?.();
       setPanel(null);
-      setPressing(null);
-      setMenuFor(id);
-    }, LONG_PRESS);
-    press.current = { timer, x: e.clientX, y: e.clientY, fired: false, id, el: e.currentTarget, swiping: false, dx: 0, buzzed: false };
-    setPressing(id);
-  };
-  const pressMove = (e: React.PointerEvent) => {
-    const p = press.current;
-    if (!p || p.fired) return;
-    const dx = e.clientX - p.x;
-    const dy = e.clientY - p.y;
-    if (!p.swiping) {
-      if (Math.hypot(dx, dy) <= 10) return;
-      // Clearly sideways and towards the right: the finger is pulling the message out to answer it.
-      // Anything else is the list being scrolled, and the gesture is given back to it.
-      if (dx > 0 && dx > Math.abs(dy) * 1.4) {
-        p.swiping = true;
-        window.clearTimeout(p.timer);
-        setPressing(null);
-        p.el.style.transition = "none";
-        setSwipe(p.id);
-      } else {
-        window.clearTimeout(p.timer);
-        press.current = null;
-        setPressing(null);
+      cur.el.style.transition = "none";
+      cur.el.style.transform = "";
+      setMenuFor(cur.id);
+    };
+    const onStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) {
+        if (g) { window.clearTimeout(g.timer); rest(g.el); hideHint(); g = null; }
         return;
       }
-    }
-    // It follows the finger, and gives rather than stretching past the point of no return.
-    const next = Math.min(REPLY_PULL + 16, dx <= REPLY_PULL ? dx : REPLY_PULL + (dx - REPLY_PULL) * 0.3);
-    p.dx = next;
-    p.el.style.transform = `translateX(${next}px)`;
-    if (next >= REPLY_PULL && !p.buzzed) {
-      p.buzzed = true;
-      haptic("selection");
-    }
-  };
-  const pressEnd = () => {
-    const p = press.current;
-    setPressing(null);
-    if (p?.swiping) {
-      setSwipe(null);
-      p.el.style.transition = "";
-      p.el.style.transform = "";
-      // The tap that ends the drag must not also open a photo: pressClick clears this.
-      p.fired = true;
-      const m = messagesRef.current.find((x) => x.id === p.id);
-      if (p.dx >= REPLY_PULL && m) startReply(m);
-      return;
-    }
-    if (p && !p.fired) {
-      window.clearTimeout(p.timer);
-      press.current = null;
-    }
-  };
-  // The tap that ends a long press must not also open a photo.
+      const el = (e.target as HTMLElement | null)?.closest?.<HTMLElement>("[data-mid]");
+      if (!el || !list.contains(el)) return;
+      const id = el.dataset.mid!;
+      if (id.startsWith("tmp-")) return;
+      const p = e.touches[0];
+      g = { id, el, x: p.clientX, y: p.clientY, t: e.timeStamp, lock: null, dx: 0, timer: window.setTimeout(fire, LONG_PRESS), fired: false, ready: false, trail: [{ t: e.timeStamp, x: p.clientX }], mid: 0, left: 0 };
+      // It starts to sink only once it is clear the finger is resting, not scrolling past.
+      el.style.transition = `transform ${LONG_PRESS - 120}ms cubic-bezier(.3,0,.3,1) 120ms`;
+      el.style.transform = "scale(0.96)";
+    };
+    const onMove = (e: TouchEvent) => {
+      const cur = g;
+      if (!cur || cur.fired) return;
+      const p = e.touches[0];
+      const dx = p.clientX - cur.x;
+      const dy = p.clientY - cur.y;
+      if (!cur.lock) {
+        if (Math.hypot(dx, dy) < 8) return;
+        window.clearTimeout(cur.timer);
+        if (dx > 0 && dx > Math.abs(dy) * 1.2) {
+          cur.lock = "x";
+          cur.el.style.transition = "none";
+          const lr = list.getBoundingClientRect();
+          const r = cur.el.getBoundingClientRect();
+          cur.mid = r.top - lr.top + list.scrollTop + r.height / 2;
+          cur.left = r.left - lr.left;
+          if (hint) {
+            hint.style.transition = "none";
+            hint.style.opacity = "0";
+          }
+        } else {
+          cur.lock = "y";
+          rest(cur.el, 140);
+          g = null;
+          return;
+        }
+      }
+      if (e.cancelable) e.preventDefault();
+      // Point for point up to the mark, then it gives more and more, without a hard stop.
+      const over = dx - REPLY_PULL;
+      const x = dx <= 0 ? -(-dx) / (1 + -dx / 24) : dx <= REPLY_PULL ? dx : REPLY_PULL + over / (1 + over / 90);
+      cur.dx = x;
+      cur.el.style.transform = `translate3d(${x}px,0,0)`;
+      cur.trail.push({ t: e.timeStamp, x: p.clientX });
+      if (cur.trail.length > 8) cur.trail.shift();
+      if (hint) {
+        const k = Math.max(0, Math.min(1, x / REPLY_PULL));
+        hint.style.opacity = String(k);
+        // In the middle of the space the message leaves behind it.
+        hint.style.transform = `translate3d(${cur.left + Math.max(0, x) / 2 - 16}px,${cur.mid - 16}px,0) scale(${0.4 + 0.6 * k})`;
+      }
+      const ready = x >= REPLY_PULL;
+      if (ready !== cur.ready) {
+        cur.ready = ready;
+        hint?.classList.toggle("is-ready", ready);
+        if (ready) haptic("selection");
+      }
+    };
+    const onEnd = (e: TouchEvent) => {
+      const cur = g;
+      if (!cur) return;
+      g = null;
+      window.clearTimeout(cur.timer);
+      if (cur.fired) {
+        // The finger lifting off is not a tap: without this, the click it makes lands on the veil
+        // that just opened under it and closes the menu again.
+        if (e.cancelable) e.preventDefault();
+        suppress.current = performance.now() + 600;
+        return;
+      }
+      if (cur.lock === "x") {
+        suppress.current = performance.now() + 400;
+        // Back to its place from the finger's own speed: a quick flick back is not slowed down.
+        const tail = cur.trail[cur.trail.length - 1];
+        const from = cur.trail.find((q) => tail.t - q.t <= 100) ?? tail;
+        const v = tail.t > from.t && e.timeStamp - tail.t < 90 ? (tail.x - from.x) / (tail.t - from.t) : 0;
+        const ms = 300;
+        const k = cur.dx > 0 && v < 0 ? Math.max(0.3, Math.min(3, (-v * ms) / cur.dx)) : 0.3;
+        cur.el.style.transition = `transform ${ms}ms cubic-bezier(0.25,${(0.25 * k).toFixed(3)},0.2,1)`;
+        cur.el.style.transform = "";
+        window.setTimeout(() => { if (!g || g.el !== cur.el) cur.el.style.transition = ""; }, ms + 30);
+        hideHint();
+        if (cur.ready) {
+          const m = actions.current.mineOf(cur.id);
+          if (m) actions.current.startReply(m);
+        }
+        return;
+      }
+      rest(cur.el, 160);
+      if (e.type !== "touchend" || cur.lock) return;
+      // A tap. Two in a row on the same message, not on a photo or a button: a heart.
+      const p = e.changedTouches[0];
+      if (!p || (e.target as HTMLElement | null)?.closest?.("button, a, audio, [role=slider]")) {
+        last = null;
+        return;
+      }
+      if (last && last.id === cur.id && e.timeStamp - last.t < 320 && Math.hypot(p.clientX - last.x, p.clientY - last.y) < 30) {
+        last = null;
+        if (e.cancelable) e.preventDefault();
+        haptic("light");
+        const burst = burstRef.current;
+        if (burst) {
+          const lr = list.getBoundingClientRect();
+          burst.style.left = `${p.clientX - lr.left - 22}px`;
+          burst.style.top = `${p.clientY - lr.top + list.scrollTop - 22}px`;
+          burst.classList.remove("is-on");
+          void burst.offsetWidth;
+          burst.classList.add("is-on");
+        }
+        void actions.current.react(cur.id, "❤️", true);
+        return;
+      }
+      last = { id: cur.id, t: e.timeStamp, x: p.clientX, y: p.clientY };
+    };
+    list.addEventListener("touchstart", onStart, { passive: true });
+    list.addEventListener("touchmove", onMove, { passive: false });
+    list.addEventListener("touchend", onEnd);
+    list.addEventListener("touchcancel", onEnd);
+    return () => {
+      list.removeEventListener("touchstart", onStart);
+      list.removeEventListener("touchmove", onMove);
+      list.removeEventListener("touchend", onEnd);
+      list.removeEventListener("touchcancel", onEnd);
+      if (g) window.clearTimeout(g.timer);
+    };
+  }, []);
+
+  // The tap that ends a long press or a pull must not also open a photo or follow a quote.
   const pressClick = (e: React.MouseEvent) => {
-    if (press.current?.fired) {
+    if (performance.now() < suppress.current) {
       e.preventDefault();
       e.stopPropagation();
-      press.current = null;
     }
   };
 
@@ -701,9 +822,15 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     Boolean(a && b && a.sender_id === b.sender_id && fmtDay(a.created_at) === fmtDay(b.created_at) && Math.abs(Date.parse(b.created_at) - Date.parse(a.created_at)) < 5 * 60_000);
   return (
     <>
-      <div ref={log} data-chat-log className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-3 pt-2 sm:px-4" role="log" aria-live="polite">
+      {/* The list runs the full height, under the floating header and message box (Liquid Glass):
+          its padding keeps the first and last messages clear of them. It never scrolls sideways. */}
+      <div ref={log} data-chat-log onClickCapture={pressClick} className="chat-log relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-3 sm:px-4" role="log" aria-live="polite">
+        <span ref={hintRef} aria-hidden="true" className="reply-hint pointer-events-none absolute left-0 top-0 z-10 flex h-8 w-8 items-center justify-center rounded-full glass glass-clear text-green-deep opacity-0">
+          <I.reply className="h-4 w-4" />
+        </span>
+        <span ref={burstRef} aria-hidden="true" className="heart-burst pointer-events-none absolute z-10 h-11 w-11 text-[40px] leading-[44px]">❤️</span>
         {messages.length === 0 && <p className="py-10 text-center text-[15px] text-muted">{t.messages.noMessages}</p>}
-        <ul className="flex flex-col">
+        <ul className="flex min-w-0 flex-col">
           {messages.map((m, i) => {
             const mine = m.sender_id === viewerId;
             const prev = messages[i - 1], next = messages[i + 1];
@@ -728,24 +855,15 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                 {m.id === firstUnread && (
                   <span className="my-3 self-center rounded-full bg-green-soft px-3 py-1 text-[12px] font-bold text-green-deep">{t.messages.unreadHere}</span>
                 )}
-                <div className={`group/msg relative flex max-w-[78%] flex-col gap-0.5 ${mine ? "items-end self-end" : "items-start self-start"} ${pending ? "opacity-60" : ""} ${rx.length && !last ? "mb-1.5" : ""}`}>
-                  {swipe === m.id && (
-                    <span aria-hidden="true" className="fade-in absolute left-0 top-1/2 -ml-9 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-paper text-green-deep">
-                      <I.reply className="h-4 w-4" />
-                    </span>
-                  )}
+                <div className={`group/msg relative flex min-w-0 max-w-[78%] flex-col gap-0.5 ${mine ? "items-end self-end" : "items-start self-start"} ${pending ? "opacity-60" : ""} ${rx.length && !last ? "mb-1.5" : ""}`}>
                   {isGroup && !mine && first && byId.get(m.sender_id) && <span className="mb-0.5 ml-3 inline-flex items-center gap-1 text-[12px] font-medium text-muted">{byId.get(m.sender_id)!.display_name}<NameBadge p={byId.get(m.sender_id)!} size={12} lang={lang} /></span>}
                   <div
                     data-mid={m.id}
-                    className={`relative flex flex-col gap-0.5 transition-transform ${mine ? "items-end" : "items-start"} ${touch ? "no-callout" : ""} ${menuFor === m.id ? "z-[81] scale-[1.02]" : pressing === m.id ? "scale-[0.97]" : ""}`}
-                    // Up and down still belongs to the list; sideways is handled here.
+                    className={`relative flex min-w-0 max-w-full flex-col gap-0.5 ${mine ? "items-end" : "items-start"} ${touch ? "no-callout" : ""}`}
+                    // Up and down still belongs to the list; sideways and the long press are handled
+                    // by the gestures above.
                     style={{ touchAction: "pan-y" }}
-                    onPointerDown={pressStart(m.id)}
-                    onPointerMove={pressMove}
-                    onPointerUp={pressEnd}
-                    onPointerCancel={pressEnd}
-                    onClickCapture={pressClick}
-                    onContextMenu={(e) => { if (touch) e.preventDefault(); }}
+                    onContextMenu={(e) => { if (touch) e.preventDefault(); else if (!pending) { e.preventDefault(); setMenuFor(m.id); } }}
                   >
                     {m.reply_to && (
                       <Quote
@@ -760,13 +878,15 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                     {sticker && <StickerView id={sticker.id} size={136} />}
                     {gif && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={gif.url} alt={gif.title || t.messages.gif} loading="lazy" draggable={false} onLoad={onMediaLoaded} className={`max-w-[240px] rounded-[20px] bg-paper object-cover ${corner}`} style={{ width: Math.min(240, gif.width ?? 200), aspectRatio: gif.width && gif.height ? `${gif.width} / ${gif.height}` : undefined }} />
+                      <img src={gif.url} alt={gif.title || t.messages.gif} loading="lazy" draggable={false} onLoad={onMediaLoaded} className={`max-w-full rounded-[20px] bg-paper object-cover ${corner}`} style={{ width: Math.min(240, gif.width ?? 200), aspectRatio: gif.width && gif.height ? `${gif.width} / ${gif.height}` : undefined }} />
                     )}
-                    {atts.length > 0 && <MessageAttachments items={atts} urls={urls} mine={mine} lang={lang} onOpen={setViewing} onLoaded={onMediaLoaded} />}
+                    {atts.length > 0 && <MessageAttachments items={atts} urls={urls} mine={mine} lang={lang} onOpen={(a) => setViewing({ items: atts, at: a })} onLoaded={onMediaLoaded} />}
+                    {/* On a phone the text is not selectable: holding a message opens its reactions, and
+                        the phone's own Copy / Look up menu used to open over them. Copy is in the menu. */}
                     {m.text && (jumbo ? (
-                      <p className="selectable px-1 text-[46px] leading-[1.15]">{m.text.trim()}</p>
+                      <p className={`${touch ? "" : "selectable "}max-w-full px-1 text-[46px] leading-[1.15] [overflow-wrap:anywhere]`}>{m.text.trim()}</p>
                     ) : (
-                      <p className={`selectable whitespace-pre-wrap break-words rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}>{m.text}</p>
+                      <p className={`${touch ? "" : "selectable "}max-w-full whitespace-pre-wrap [overflow-wrap:anywhere] rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}>{m.text}</p>
                     ))}
                     {/* On a computer: a smiley beside the message on hover opens the reactions. */}
                     {!touch && !pending && (
@@ -806,12 +926,12 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       </div>
       {/* Away from the newest message: one tap goes back to it, and says how many arrived meanwhile. */}
       {!atBottom && (
-        <div className="pointer-events-none relative z-20 h-0">
+        <div className="chat-jump pointer-events-none absolute right-3 z-40 h-0">
           <button
             type="button"
             aria-label={t.messages.jumpLatest}
             onClick={() => { haptic("light"); setBehind(0); toBottom(); }}
-            className="pointer-events-auto absolute -top-14 right-3 flex min-h-[38px] items-center gap-1.5 rounded-full bg-bg px-3 text-[13px] font-bold text-ink shadow-lg ring-1 ring-line/70 transition active:scale-90"
+            className="pointer-events-auto absolute bottom-0 right-0 flex min-h-[38px] items-center gap-1.5 glass-thick rounded-full px-3 text-[13px] font-bold text-ink transition active:scale-90"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
             {behind > 0 && <span className="min-w-[18px] rounded-full bg-green px-1 text-center text-[12px] text-white">{behind > 99 ? "99+" : behind}</span>}
@@ -821,8 +941,9 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       {/* On a fresh load the server's HTML is painted before React runs: put it on the latest message now. */}
       <script dangerouslySetInnerHTML={{ __html: "(function(){var l=document.querySelector('[data-chat-log]');if(l)l.scrollTop=l.scrollHeight})()" }} />
       {/* The dock: attachments tray, attach sheet and the message pill, frosted above the list. */}
-      <div className="chat-composer flex-none border-t border-line/70 bg-bg/90 px-3 pt-2 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/75">
-        {error && <p role="alert" className="mb-2 px-1 text-[13px] font-medium text-orange">{error}</p>}
+      {/* The dock floats over the end of the list: the conversation stays visible through the glass. */}
+      <div className="chat-composer pointer-events-none absolute inset-x-0 bottom-0 z-30 px-3 pt-3 [&>*]:pointer-events-auto">
+        {error && <p role="alert" className="glass-thick mb-2 w-fit max-w-full rounded-2xl px-3 py-1.5 text-[13px] font-medium text-orange">{error}</p>}
 
         {drafts.length > 0 && !recording && (
           <ul className="-mx-3 mb-2 flex gap-2 overflow-x-auto px-3 pb-1" aria-label={t.messages.attach}>
@@ -893,7 +1014,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
             <VoicePanel voice={voice} lang={lang} onCancel={() => { voice.cancel(); signal("stop"); }} onSend={async () => void sendVoice(await voice.stop())} />
           ) : (
             // One pill, like X: attach on the left, the text, then the mic, or send once there is something to send.
-            <div className="flex min-h-[46px] min-w-0 flex-1 items-end rounded-[24px] border border-line bg-paper pl-1 pr-1 transition-colors focus-within:border-green/60 focus-within:bg-bg">
+            <div className="glass glass-float flex min-h-[46px] min-w-0 flex-1 items-end rounded-[24px] pl-1 pr-1 transition-shadow focus-within:ring-2 focus-within:ring-green/35">
               <button
                 type="button"
                 aria-label={menu ? t.messages.attachClose : t.messages.attach}
@@ -1016,7 +1137,22 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
           onClose={() => setDetailsFor(null)}
         />
       )}
-      {viewing && urls[viewing.path] && <Lightbox a={viewing} url={urls[viewing.path]} lang={lang} onClose={() => setViewing(null)} />}
+      {viewing && (() => {
+        const shown = viewing.items.filter((a) => urls[a.path]);
+        const at = Math.max(0, shown.findIndex((a) => a.path === viewing.at.path));
+        if (!shown.length) return null;
+        return (
+          <PhotoViewer
+            images={shown.map((a) => ({ url: urls[a.path], alt: a.name }))}
+            index={at}
+            lang={lang}
+            onClose={() => setViewing(null)}
+            onShow={(i) => prepareSave(urls[shown[i].path], shown[i].name)}
+            onSave={(i) => void savePhoto(urls[shown[i].path], shown[i].name, lang).then((r) => { if (r === "failed") setError(t.common.error); })}
+            saveLabel={t.messages.download}
+          />
+        );
+      })()}
     </>
   );
 }

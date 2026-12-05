@@ -127,7 +127,7 @@ export function ReportIdeaForm({ communeId, lang, signedIn, initialKind, open: s
   );
 
   const [open, setOpen] = useState(startOpen && signedIn);
-  if (open) return <div className="sheet-up w-full rounded-2xl border border-line bg-card p-4">{form(() => setOpen(false))}</div>;
+  if (open) return <div className="sheet-up w-full card p-4">{form(() => setOpen(false))}</div>;
   return (
     <div className="flex flex-wrap gap-2">
       <button type="button" className="btn-primary btn-sm" onClick={() => { if (!signedIn) return router.push("/rejoindre?next=/idees"); setKind("signalement"); setOpen(true); }}><I.alert className="h-4 w-4" />{fr ? "Signaler un problème" : "Report a problem"}</button>

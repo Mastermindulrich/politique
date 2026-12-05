@@ -55,6 +55,24 @@ export async function fetchConversations(supabase: SupabaseClient, viewerId: str
   });
 }
 
+/**
+ * The viewer has read this conversation up to now.
+ *
+ * last_read_at is what clears the unread dot and badge, and is always written. read_receipt_at is
+ * what the other members are shown, and a member who sends no receipts writes nothing to it (see
+ * migration 0017). A refusal is logged: for a week it was silent, a missing column grant (0019)
+ * refused every one of these writes and the Messages badge came back on each refresh.
+ */
+export async function markRead(supabase: SupabaseClient, conversationId: string, viewerId: string, receipts: boolean) {
+  const now = new Date().toISOString();
+  const { error } = await supabase
+    .from("conversation_members")
+    .update(receipts ? { last_read_at: now, marked_unread: false, read_receipt_at: now } : { last_read_at: now, marked_unread: false })
+    .eq("conversation_id", conversationId)
+    .eq("user_id", viewerId);
+  if (error) console.error("mark-read refused", error.code, error.message);
+}
+
 export async function fetchConversation(supabase: SupabaseClient, id: string, viewerId: string) {
   const [convRes, memRes, msgRes] = await Promise.all([
     supabase.from("conversations").select("*").eq("id", id).maybeSingle(),

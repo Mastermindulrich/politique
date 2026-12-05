@@ -205,22 +205,22 @@ export default async function MyCommunePage() {
       )}
 
       <div className="grid gap-3 p-4 sm:grid-cols-2">
-        <Link href="/barometre" className="tap-row rounded-2xl border border-line p-4">
+        <Link href="/barometre" className="tap-row card p-4">
           <I.chart className="h-6 w-6 text-green-deep" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{t.myOfficials.barometer}</h2>
           <p className="mt-1 text-[14px] text-muted">{barometer ? barometer.question : t.barometer.none}</p>
         </Link>
-        <Link href="/demarches/elections" className="tap-row rounded-2xl border border-line p-4">
+        <Link href="/demarches/elections" className="tap-row card p-4">
           <I.ballot className="h-6 w-6 text-green-deep" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{fr ? "Élections" : "Elections"}</h2>
           <p className="mt-1 text-[14px] text-muted">{fr ? "Liste électorale, carte d'électeur, prochains scrutins et comment voter." : "Electoral roll, voter card, upcoming elections and how to vote."}</p>
         </Link>
-        <Link href={cid ? `/decouvertes/${communeSlug(cid)}` : "/decouvertes"} className="tap-row rounded-2xl border border-line p-4">
+        <Link href={cid ? `/decouvertes/${communeSlug(cid)}` : "/decouvertes"} className="tap-row card p-4">
           <I.pin className="h-6 w-6 text-orange" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{fr ? "Découvrir" : "Discover"} {place?.commune ?? ""}</h2>
           <p className="mt-1 text-[14px] text-muted">{fr ? "Ce que votre commune a de spécial : sites, culture, saveurs et fêtes." : "What makes your commune special: sights, culture, flavours and festivals."}</p>
         </Link>
-        <Link href="/demarches#commune" className="tap-row rounded-2xl border border-line p-4">
+        <Link href="/demarches#commune" className="tap-row card p-4">
           <I.clipboard className="h-6 w-6 text-orange" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{fr ? "Démarches à la mairie" : "At the town hall"}</h2>
           <p className="mt-1 text-[14px] text-muted">{fr ? "État civil, légalisation, certificat de résidence : où aller et quoi apporter." : "Civil status, certified copies, residence certificate: where to go and what to bring."}</p>

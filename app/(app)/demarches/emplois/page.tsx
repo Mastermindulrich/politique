@@ -105,7 +105,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
         <ul className="mt-3 space-y-2">
           {OPPORTUNITY_PORTALS.map((p) => (
             <li key={p.u}>
-              <a href={p.u} target="_blank" rel="noopener noreferrer" className="tap-row flex items-center gap-3 rounded-2xl border border-line p-3.5">
+              <a href={p.u} target="_blank" rel="noopener noreferrer" className="tap-row flex items-center gap-3 card p-3.5">
                 <I.briefcase className="h-5 w-5 flex-none text-green-deep" />
                 <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold">{p.l} ↗</span><span className="block text-[13px] leading-snug text-muted">{p.d}</span></span>
               </a>

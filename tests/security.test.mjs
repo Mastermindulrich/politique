@@ -180,5 +180,20 @@ assert((await find("Ulrich"))[0] === "ulrich", "search by name finds the owner f
 assert((await find("zzzzqq")).length === 0, "no false hits");
 assert((await find("%")).length === 0 && (await find("  ")).length === 0, "empty or wildcard searches return nothing");
 
+// --- A member's own view of a conversation (0017, then the grants of 0019) ----------------
+// 0017 added pinned_at, archived_at, marked_unread and read_receipt_at without giving members the
+// right to write them, and one refused column refuses the whole statement: opening a conversation
+// stopped saving that it had been read. This is the statement the app sends.
+await db.exec(file("migrations/0017_messaging_whatsapp.sql"));
+const ownView = `update conversation_members set last_read_at = now(), marked_unread = false, read_receipt_at = now(), pinned_at = now(), archived_at = null where conversation_id = $1 and user_id = $2`;
+await fails(() => as(amie, () => sql(ownView, [myConv.id, amie])), "0017 alone: the read mark is refused (what 0019 puts right)");
+await db.exec(file("migrations/0019_conversation_member_grants.sql"));
+await db.exec(file("migrations/0019_conversation_member_grants.sql")); // safe to run twice
+await as(amie, () => sql(ownView, [myConv.id, amie]));
+assert((await one(`select pinned_at is not null and read_receipt_at is not null as ok from conversation_members where conversation_id = $1 and user_id = $2`, [myConv.id, amie])).ok, "a member's own read mark and pin are saved");
+await as(amie, () => sql(`update conversation_members set pinned_at = now(), marked_unread = true where conversation_id = $1 and user_id = $2`, [myConv.id, third]));
+assert((await one(`select pinned_at is null and not marked_unread as ok from conversation_members where conversation_id = $1 and user_id = $2`, [myConv.id, third])).ok, "nobody writes another member's view");
+await fails(() => as(amie, () => sql(`update conversation_members set joined_at = now() where conversation_id = $1 and user_id = $2`, [myConv.id, amie])), "rewriting when you joined");
+
 console.log(`security OK: ${passed} checks passed`);
 await db.close();

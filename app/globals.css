@@ -14,6 +14,25 @@
   --orange-soft: 255 243 230;
   --green-soft: 231 243 236;
   --green-deep: 10 107 67;
+  /* Liquid Glass (iOS 26/27 style). See "Liquid Glass materials" below. */
+  --glass: 255 255 255;
+  --glass-a: 0.68;
+  --glass-thick-a: 0.8;
+  --sheet-a: 0.66;
+  --clear-a: 0.5;
+  --clear-filter: blur(12px) saturate(190%) brightness(1.12);
+  --bar-a: 0.74;
+  --glass-hi: 255 255 255;
+  --glass-hi-a: 0.9;
+  --glass-edge-a: 0.11;
+  --glass-shadow-a: 0.18;
+  --card-a: 0.72;
+  --lens: 22 24 28;
+  --lens-a: 0.07;
+  --dim-a: 0.22;
+  --ambient-1: 10 122 74;
+  --ambient-2: 240 124 0;
+  --ambient-a: 0.07;
 }
 
 [data-theme="dark"] {
@@ -27,6 +46,22 @@
   --orange-soft: 58 35 10;
   --green-soft: 12 44 30;
   --green-deep: 111 207 158;
+  --glass: 36 39 44;
+  --glass-a: 0.62;
+  --glass-thick-a: 0.76;
+  --sheet-a: 0.6;
+  --clear-a: 0.56;
+  --clear-filter: blur(12px) saturate(170%) brightness(0.62);
+  --bar-a: 0.7;
+  --glass-hi: 255 255 255;
+  --glass-hi-a: 0.17;
+  --glass-edge-a: 0.6;
+  --glass-shadow-a: 0.55;
+  --card-a: 0.62;
+  --lens: 255 255 255;
+  --lens-a: 0.12;
+  --dim-a: 0.46;
+  --ambient-a: 0.12;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -41,6 +76,83 @@
     --orange-soft: 58 35 10;
     --green-soft: 12 44 30;
     --green-deep: 111 207 158;
+    --glass: 36 39 44;
+    --glass-a: 0.62;
+    --glass-thick-a: 0.76;
+    --sheet-a: 0.6;
+    --clear-a: 0.56;
+    --clear-filter: blur(12px) saturate(170%) brightness(0.62);
+    --bar-a: 0.7;
+    --glass-hi: 255 255 255;
+    --glass-hi-a: 0.17;
+    --glass-edge-a: 0.6;
+    --glass-shadow-a: 0.55;
+    --card-a: 0.62;
+    --lens: 255 255 255;
+    --lens-a: 0.12;
+    --dim-a: 0.46;
+    --ambient-a: 0.12;
+  }
+}
+
+:root {
+  /* What glass does to whatever lies behind it. The blur is strong on purpose: Apple's iOS 27
+     tuning diffuses busy content more than iOS 26 did, so a line of text under a bar becomes a
+     soft band of colour and never competes with the icons on top. */
+  --glass-filter: blur(20px) saturate(180%);
+  --glass-thick-filter: blur(30px) saturate(180%);
+}
+
+/* Glass fallbacks. Blur is the costly part on a phone's graphics chip: low-end Android phones
+   (html.glass-lite, set before paint in app/layout.tsx), people who asked their phone for Reduce
+   Transparency, and browsers without backdrop-filter get the same shapes, almost opaque. */
+html.glass-lite {
+  --glass-filter: none;
+  --glass-thick-filter: none;
+  --glass-a: 0.96;
+  --glass-thick-a: 0.98;
+  --sheet-a: 0.98;
+  --clear-a: 0.98;
+  --clear-filter: none;
+  --bar-a: 0.97;
+  --card-a: 1;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-filter: none;
+    --glass-thick-filter: none;
+    --glass-a: 0.97;
+    --glass-thick-a: 0.99;
+    --sheet-a: 0.99;
+    --clear-a: 0.99;
+    --clear-filter: none;
+    --bar-a: 0.98;
+    --card-a: 1;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-a: 0.96;
+    --glass-thick-a: 0.98;
+    --sheet-a: 0.98;
+    --clear-a: 0.98;
+    --clear-filter: none;
+    --bar-a: 0.97;
+  }
+}
+/* Increase Contrast: solid surfaces and a visible edge on every piece of glass. */
+@media (prefers-contrast: more) {
+  :root {
+    --glass-filter: none;
+    --glass-thick-filter: none;
+    --glass-a: 1;
+    --glass-thick-a: 1;
+    --sheet-a: 1;
+    --clear-a: 1;
+    --clear-filter: none;
+    --bar-a: 1;
+    --card-a: 1;
+    --glass-edge-a: 0.45;
   }
 }
 
@@ -64,6 +176,25 @@ html.in-app body {
 body {
   @apply bg-bg text-ink font-sans antialiased;
   text-rendering: optimizeLegibility;
+}
+/* Soft ambient light behind everything (green from the top, warm orange from below), so glass has
+   colour to bend. A fixed layer painted once: scrolling never repaints it. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgb(var(--ambient-1) / var(--ambient-a)), transparent 60%),
+    radial-gradient(90% 55% at 100% 100%, rgb(var(--ambient-2) / calc(var(--ambient-a) * 0.8)), transparent 60%),
+    rgb(var(--bg));
+}
+body {
+  background-color: transparent;
+}
+html {
+  background-color: rgb(var(--bg));
 }
 
 /* No 300 ms wait and no double-tap zoom on anything you can press. */
@@ -131,7 +262,7 @@ select,
   }
   /* Quiet button for secondary actions (filters, inline tools). */
   .btn-soft {
-    @apply btn bg-paper text-ink hover:bg-line/60 active:bg-line;
+    @apply btn border border-line/50 bg-paper/80 text-ink hover:bg-line/60 active:bg-line;
   }
 
   /* Press feedback for anything that is not a .btn: rows, tabs, icons, cards. */
@@ -177,9 +308,78 @@ select,
     @apply mb-1.5 block text-[13px] font-semibold text-ink/80;
   }
 
-  /* Surfaces: one radius, one hairline, everywhere. */
+  /* ---------------------------------------------------------------- *
+   * Liquid Glass materials (Apple's iOS 26/27 design language).
+   * Glass is for the layer that floats above the content: bars, the tab bar, buttons, sheets,
+   * menus, toasts. Content itself (posts, lists) stays on plain, readable ground.
+   *   .glass        regular material: blur + saturation, specular top edge, darkened outer edge
+   *   .glass-thick  for sheets, menus and dialogs: more tint, so long text stays easy to read
+   *   .glass-float  adds the curved rim of light and the lift shadow of a floating control
+   * Low-end phones, Reduce Transparency and browsers without backdrop-filter get the same shapes
+   * almost opaque and without blur (see "Glass fallbacks" below).
+   * ---------------------------------------------------------------- */
+  .glass {
+    background-color: rgb(var(--glass) / var(--glass-a));
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    box-shadow:
+      inset 0 1px 0 rgb(var(--glass-hi) / var(--glass-hi-a)),
+      inset 0 -0.5px 0 rgb(var(--glass-hi) / calc(var(--glass-hi-a) * 0.4)),
+      0 0 0 0.5px rgb(0 0 0 / var(--glass-edge-a)),
+      0 10px 30px -10px rgb(0 0 0 / var(--glass-shadow-a));
+  }
+  .glass-thick {
+    @apply glass;
+    background-color: rgb(var(--glass) / var(--glass-thick-a));
+    -webkit-backdrop-filter: var(--glass-thick-filter);
+    backdrop-filter: var(--glass-thick-filter);
+  }
+  /* Clear glass, for the small things that float over the page (the phone tab bar, round
+     buttons): thinner and less blurred, so what scrolls behind stays recognisable, as in the
+     tab bars of iOS 27 apps. The backdrop is lightened (dark theme: darkened) to keep the icons
+     on top readable over any picture. */
+  .glass-clear {
+    background-color: rgb(var(--glass) / var(--clear-a));
+    -webkit-backdrop-filter: var(--clear-filter);
+    backdrop-filter: var(--clear-filter);
+  }
+  .glass-float {
+    position: relative;
+    isolation: isolate;
+  }
+  .glass-float::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      150deg,
+      rgb(var(--glass-hi) / var(--glass-hi-a)) 0%,
+      rgb(var(--glass-hi) / 0) 38%,
+      rgb(var(--glass-hi) / 0) 62%,
+      rgb(var(--glass-hi) / calc(var(--glass-hi-a) * 0.7)) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  /* Round glass button (back arrow, close, tools in a bar). */
+  .glass-btn {
+    @apply glass glass-clear glass-float tap inline-flex h-10 w-10 flex-none items-center justify-center rounded-full text-ink active:scale-[0.92];
+  }
+
+  /* Surfaces: one radius, one hairline, everywhere. Translucent, so the soft ambient colour of
+     the page shows through like light through frosted glass. */
   .card {
-    @apply rounded-2xl border border-line bg-card;
+    @apply rounded-[22px] border border-line/70;
+    background-color: rgb(var(--card) / var(--card-a));
+    box-shadow:
+      inset 0 1px 0 rgb(var(--glass-hi) / calc(var(--glass-hi-a) * 0.8)),
+      0 1px 2px rgb(0 0 0 / 0.03),
+      0 12px 32px -20px rgb(0 0 0 / var(--glass-shadow-a));
   }
   /* Section heading inside a page (Tendances, Élus, Interpellations en cours...). */
   .section-title {
@@ -187,8 +387,13 @@ select,
   }
 
   /* Frosted sticky bar: page headers and the bottom navigation. */
+  /* Liquid Glass since the iOS 27 redesign: content scrolls under it and stays readable through a
+     strong blur; a hairline and a soft highlight mark its lower edge. */
   .bar {
-    @apply border-line/80 bg-bg/85 backdrop-blur-xl backdrop-saturate-150;
+    @apply border-line/50;
+    background-color: rgb(var(--glass) / var(--bar-a));
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
   }
 
   .chip {
@@ -197,7 +402,7 @@ select,
 
   /* Filter pills (cities, mandates, sort order): quiet until chosen, then solid ink. */
   .pill {
-    @apply tap relative inline-flex h-9 flex-none items-center whitespace-nowrap rounded-full border border-line bg-bg px-4 text-[14px] font-semibold text-ink before:absolute before:-inset-y-1 before:inset-x-0 before:content-[''] hover:bg-paper active:bg-line/60;
+    @apply tap relative inline-flex h-9 flex-none items-center whitespace-nowrap rounded-full border border-line/80 bg-card/70 px-4 text-[14px] font-semibold text-ink before:absolute before:-inset-y-1 before:inset-x-0 before:content-[''] hover:bg-paper active:bg-line/60;
   }
   .pill-on {
     @apply pill border-ink bg-ink text-bg hover:bg-ink;
@@ -205,7 +410,13 @@ select,
 
   /* Rounded search field (explore, officials). 16px on phones so iOS doesn't zoom. */
   .search-field {
-    @apply h-11 w-full rounded-full border border-transparent bg-paper pl-11 pr-4 text-[16px] text-ink transition-[border-color,background-color,box-shadow] duration-150 placeholder:text-muted focus:border-green focus:bg-bg focus:outline-none focus:ring-4 focus:ring-green/15 sm:text-[15px];
+    @apply h-11 w-full rounded-full border border-line/60 bg-paper/70 pl-11 pr-4 text-[16px] text-ink transition-[border-color,background-color,box-shadow] duration-150 placeholder:text-muted focus:border-green focus:bg-bg focus:outline-none focus:ring-4 focus:ring-green/15 sm:text-[15px];
+  }
+  /* The field has its own clear button, the same on every phone and browser. */
+  .search-field::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
   }
 
   /* The POLITIQUE mark (Hémicycle), same file as the favicon. The three child spans are kept
@@ -244,6 +455,19 @@ select,
   from { opacity: 0; }
   to { opacity: 1; }
 }
+/* Rows that swipe sideways (app/components/ui/swipe-delete.tsx): the page keeps the up and down,
+   the row takes the left and right. On a phone a long press is not a text selection there. */
+.swipe-row {
+  touch-action: pan-y;
+}
+@media (pointer: coarse) {
+  .swipe-row {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
 @keyframes sheet-up {
   from { transform: translateY(24px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
@@ -253,9 +477,24 @@ select,
   from { transform: translate3d(0, 100%, 0); }
   to { transform: translate3d(0, 0, 0); }
 }
+/* No fill mode: a finished animation that keeps its last frame also keeps the element, and the
+   sheet could then never be moved by the finger that pulls it down. */
 .sheet-rise {
-  animation: sheet-rise 0.3s cubic-bezier(0.2, 0.9, 0.2, 1) both;
-  will-change: transform;
+  animation: sheet-rise 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+}
+/* On a wide screen the sheet is a dialog in the middle of the page: it steps forward instead. */
+@keyframes sheet-pop {
+  from { transform: translate3d(0, 14px, 0) scale(0.97); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (min-width: 640px) {
+  [role="dialog"].sheet-rise {
+    animation: sheet-pop 0.24s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+}
+/* The veil between a sheet and the page: light, so the page stays in view through the glass. */
+.sheet-dim {
+  background: rgb(0 0 0 / var(--dim-a));
 }
 @keyframes toast-pop {
   from { transform: translateY(12px) scale(0.96); opacity: 0; }
@@ -541,3 +780,245 @@ html .kb-fit > [role="dialog"]:not(.sheet-full) {
    the menu is not cut off. */
 .feed-item { content-visibility: auto; contain-intrinsic-size: auto 360px; }
 .feed-item:has([role="menu"]) { content-visibility: visible; }
+/* ------------------------------------------------------------------ *
+ * Phone tab bar (app/components/shell/nav.tsx MobileNav), iOS 26/27 style: a floating glass capsule
+ * with a lens that slides to the tab you tap, and follows your finger when you drag along the bar.
+ * --tabbar-bottom keeps it just above the iPhone home indicator; the FAB and prompts that sit
+ * above it are placed at env(safe-area-inset-bottom) + 74px, which stays clear of it.
+ * ------------------------------------------------------------------ */
+:root {
+  --tabbar-h: 60px;
+  --tabbar-bottom: calc(max(env(safe-area-inset-bottom) - 12px, 0px) + 6px);
+}
+.tabbar {
+  bottom: var(--tabbar-bottom);
+}
+.tabbar-track {
+  touch-action: none;
+  height: var(--tabbar-h);
+}
+.tab-lens {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  z-index: 0;
+  pointer-events: none;
+  transform: translate3d(calc(var(--i, 0) * 100%), 0, 0);
+  transition:
+    transform 0.46s cubic-bezier(0.32, 1.32, 0.42, 1),
+    opacity 0.2s ease;
+  will-change: transform;
+}
+.tab-lens > span {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  background: rgb(var(--lens) / var(--lens-a));
+  box-shadow:
+    inset 0 1px 0 rgb(var(--glass-hi) / calc(var(--glass-hi-a) * 0.9)),
+    inset 0 0 0 0.5px rgb(var(--glass-hi) / calc(var(--glass-hi-a) * 0.35));
+  transition:
+    transform 0.32s cubic-bezier(0.32, 1.4, 0.42, 1),
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+/* While the lens moves it stretches a little, like a drop of liquid. */
+.tab-lens.is-moving > span {
+  animation: lens-stretch 0.46s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+@keyframes lens-stretch {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(1.16, 0.9); }
+  70% { transform: scale(0.97, 1.03); }
+  100% { transform: scale(1, 1); }
+}
+/* Held under the finger, the lens lifts off the bar: larger, clearer, with its own shadow. */
+.tab-lens.is-dragging {
+  transition: opacity 0.2s ease;
+}
+.tab-lens.is-dragging > span {
+  transform: scale(1.14, 1.18);
+  background: rgb(var(--glass-hi) / calc(var(--glass-hi-a) * 0.35));
+  box-shadow:
+    inset 0 1px 0 rgb(var(--glass-hi) / var(--glass-hi-a)),
+    inset 0 0 0 1px rgb(var(--glass-hi) / calc(var(--glass-hi-a) * 0.5)),
+    0 6px 18px -6px rgb(0 0 0 / 0.3);
+}
+
+/* In-page tab strips (feed, profile, official; app/components/shell/tabs.tsx): the underline slides
+   from tab to tab, the content under the strip follows a sideways swipe, and a placeholder for the
+   next screen slides in beside it. */
+.tabs-ink {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  border-radius: 9999px;
+  background: #0a7a4a;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.38s cubic-bezier(0.32, 1.2, 0.42, 1),
+    width 0.38s cubic-bezier(0.32, 1.2, 0.42, 1);
+  will-change: transform, width;
+}
+.tabs-ink.is-dragging,
+.tabs-ink.is-placing {
+  transition: none;
+}
+/* The window the next screen's placeholder slides into: fixed under the strip, as wide as the
+   column, clipping what has not come in yet. */
+.tab-ghost {
+  position: fixed;
+  bottom: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tab-ghost > div {
+  display: flow-root;
+  will-change: transform;
+}
+/* The pictures of the tabs beside the one on screen (see `shots` in tabs.tsx). They wait here laid
+   out at the page's width, so they are measured and their images load, but nothing is painted. */
+.tab-shots {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+/* A picture does not play the page's entrance animations over again. */
+.tab-shot,
+.tab-shot * {
+  animation: none !important;
+  transition: none !important;
+}
+/* Under a tab strip a sideways slide is the page's own: the phone only takes the up and down. Lists
+   that scroll sideways inside the page keep theirs. */
+main.tabs-swipe {
+  touch-action: pan-y pinch-zoom;
+}
+@keyframes tab-in-right {
+  from { transform: translate3d(28%, 0, 0); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes tab-in-left {
+  from { transform: translate3d(-28%, 0, 0); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+/* No fill mode on these: a finished animation that kept its last frame would pin the content and
+   the next swipe could not move it. */
+.tab-in-right { animation: tab-in-right 0.34s cubic-bezier(0.2, 0.9, 0.25, 1); }
+.tab-in-left { animation: tab-in-left 0.34s cubic-bezier(0.2, 0.9, 0.25, 1); }
+.tab-in-fade { animation: fade-in 0.22s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .tab-lens,
+  .tab-lens > span,
+  .tabs-ink { transition: none; }
+  .tab-lens.is-moving > span,
+  .tab-in-right,
+  .tab-in-left,
+  .tab-in-fade { animation: none; }
+}
+
+/* The green "post" button on phones: tinted glass, the brand green with light passing through. */
+.fab-glass {
+  background-color: rgb(10 122 74 / 0.86);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 0 0 0.5px rgb(0 0 0 / 0.12),
+    0 10px 24px -8px rgb(10 122 74 / 0.55);
+}
+.fab-glass:active {
+  background-color: rgb(8 92 57 / 0.92);
+}
+html.glass-lite .fab-glass {
+  background-color: rgb(10 122 74);
+}
+
+/* Glass sheets (app/components/ui/sheet.tsx) float just above the home indicator on phones.
+   Thinner than a menu: a sheet is large, and the page it came from should stay in sight. */
+.sheet-glass {
+  background-color: rgb(var(--glass) / var(--sheet-a));
+  margin-bottom: calc(max(env(safe-area-inset-bottom) - 26px, 0px) + 8px);
+  padding-bottom: calc(max(env(safe-area-inset-bottom) - 20px, 0px) + 10px);
+}
+@media (min-width: 640px) {
+  .sheet-glass {
+    margin-bottom: 0;
+    padding-bottom: 10px;
+  }
+}
+
+/* The message raised out of the conversation while its reactions and actions are open
+   (reactions.tsx): it lifts from where it was, a touch larger, like a context menu on iOS. */
+.react-lift {
+  transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.25, 1.12);
+  filter: drop-shadow(0 12px 28px rgb(0 0 0 / 0.22));
+  animation: react-lift 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+}
+@keyframes react-lift { from { scale: 0.97; } 60% { scale: 1.03; } to { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .react-lift { transition: none; animation: none; } }
+
+/* Conversation (Liquid Glass): the list runs under the floating header and message box. Their
+   heights come from chat-viewport.tsx; the fallbacks are their usual size, for the first paint. */
+.chat-viewport {
+  --chat-head: calc(max(env(safe-area-inset-top), 8px) + 56px);
+  --chat-dock: calc(env(safe-area-inset-bottom) + 66px);
+}
+.chat-log {
+  padding-top: calc(var(--chat-head) + 8px);
+  padding-bottom: calc(var(--chat-dock) + 10px);
+  scroll-padding-top: var(--chat-head);
+  scroll-padding-bottom: var(--chat-dock);
+}
+.chat-jump {
+  bottom: calc(var(--chat-dock) + 14px);
+}
+/* Under the message box the conversation thins out, so the glass reads clearly over any message. */
+.chat-composer {
+  isolation: isolate;
+}
+.chat-composer::before {
+  content: "";
+  position: absolute;
+  inset: -18px 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(var(--bg) / 0), rgb(var(--bg) / 0.55) 38%, rgb(var(--bg) / 0.82));
+}
+/* The reply arrow beside a message pulled to the right: it pops once the pull is far enough. */
+.reply-hint {
+  will-change: transform, opacity;
+}
+.reply-hint > svg {
+  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.6);
+}
+.reply-hint.is-ready > svg {
+  transform: scale(1.25);
+}
+/* A double tap on a message: a heart where the finger was. */
+.heart-burst {
+  opacity: 0;
+  text-align: center;
+}
+.heart-burst.is-on {
+  animation: heart-burst 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes heart-burst {
+  0% { opacity: 0; transform: scale(0.3); }
+  25% { opacity: 1; transform: scale(1.15); }
+  45% { transform: scale(0.95); }
+  70% { opacity: 1; transform: scale(1) translateY(-6px); }
+  100% { opacity: 0; transform: scale(0.9) translateY(-22px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart-burst.is-on { animation: fade-in 0.3s ease-out reverse both; }
+}
