@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useConfirm } from "@/app/components/ui/sheet";
+import { SWIPE_OPEN, useSwipeDelete } from "@/app/components/ui/swipe-delete";
 import { useToast } from "@/app/components/ui/toast";
 import { I } from "@/app/components/ui/icons";
 import { haptic } from "@/lib/haptics";
@@ -13,90 +14,70 @@ import { clearNotifications, deleteNotification } from "@/lib/notify-actions";
 
 export type Row = { id: string; href: string; body: React.ReactNode; unread: boolean };
 
-/** Past this, releasing deletes the row. */
-const DELETE_AT = 96;
-
 /**
- * One notification, swipeable to the left to delete, like a mail app. A delete button is
- * always in the row as well: a swipe is invisible to anyone who does not think to try it,
- * and it is the only way at all with a mouse or a keyboard.
+ * One notification. Swipe it to the left to delete it, like a mail app: it follows the finger the
+ * whole way (app/components/ui/swipe-delete.tsx). A small delete button is always in the row as
+ * well: a swipe is invisible to anyone who does not think to try it, and it is the only way at
+ * all with a mouse or a keyboard.
  */
-function NotificationRow({ row, lang, onGone }: { row: Row; lang: Lang; onGone: (id: string) => void }) {
+function NotificationRow({ row, lang, onGone, onBack }: { row: Row; lang: Lang; onGone: (id: string) => void; onBack: (id: string) => void }) {
   const t = dict(lang);
+  const li = useRef<HTMLLIElement>(null);
   const el = useRef<HTMLDivElement>(null);
-  const start = useRef<{ x: number; y: number; sliding: boolean } | null>(null);
-  const [busy, setBusy] = useState(false);
+  const under = useRef<HTMLDivElement>(null);
+  const bin = useRef<HTMLButtonElement>(null);
   const toast = useToast();
+  const refused = useRef(false);
 
-  const remove = useCallback(async () => {
-    if (busy) return;
-    setBusy(true);
-    haptic("medium");
-    // Gone from the list at once; put back if the server refuses.
-    onGone(row.id);
-    const r = await deleteNotification(row.id).catch(() => ({ ok: false as const, error: "network" }));
-    if (!r.ok) toast({ text: t.notifications.deleteFailed, error: true });
-  }, [busy, onGone, row.id, t.notifications.deleteFailed, toast]);
-
-  const onPointerDown = (e: React.PointerEvent) => {
-    if (e.pointerType === "mouse") return;
-    start.current = { x: e.clientX, y: e.clientY, sliding: false };
-  };
-  const onPointerMove = (e: React.PointerEvent) => {
-    const s = start.current;
-    if (!s || !el.current) return;
-    const dx = e.clientX - s.x;
-    const dy = e.clientY - s.y;
-    if (!s.sliding) {
-      // Up and down is the page scrolling; only a clearly sideways move takes the gesture.
-      if (Math.abs(dy) > Math.abs(dx)) {
-        start.current = null;
-        return;
-      }
-      if (dx > -10) return;
-      s.sliding = true;
-      el.current.style.transition = "none";
-    }
-    el.current.style.transform = `translate3d(${Math.min(0, dx)}px,0,0)`;
-  };
-  const onPointerUp = (e: React.PointerEvent) => {
-    const s = start.current;
-    start.current = null;
-    if (!s?.sliding || !el.current) return;
-    const dx = e.clientX - s.x;
-    el.current.style.transition = "transform .2s ease-out";
-    if (-dx > DELETE_AT) {
-      el.current.style.transform = "translate3d(-100%,0,0)";
-      void remove();
-      return;
-    }
-    el.current.style.transform = "";
-  };
+  const swipe = useSwipeDelete({
+    li,
+    row: el,
+    under,
+    bin,
+    onDelete: async () => {
+      haptic("medium");
+      // Leaves the list at once; comes back if the server refuses.
+      const r = await deleteNotification(row.id).catch(() => ({ ok: false as const, error: "network" }));
+      if (r.ok) return;
+      refused.current = true;
+      toast({ text: t.notifications.deleteFailed, error: true });
+      onBack(row.id);
+    },
+    onGone: () => !refused.current && onGone(row.id),
+  });
 
   return (
-    <li className="relative overflow-hidden border-b border-line">
-      {/* Shows through as the row slides away. */}
-      <span aria-hidden="true" className="absolute inset-y-0 right-0 flex w-24 items-center justify-center bg-[#E5484D] text-white">
-        <I.trash className="h-5 w-5" />
-      </span>
-      <div
-        ref={el}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        className={`relative flex bg-bg ${row.unread ? "bg-green-soft/40" : ""}`}
-      >
-        <Link href={row.href} className="flex min-w-0 flex-1 gap-3 px-4 py-3 transition-colors duration-150 hover:bg-paper/60 active:bg-paper">
+    <li ref={li} className="swipe-row relative overflow-hidden border-b border-line">
+      {/* Behind the row, and only there while the row is to the left of its place. */}
+      <div ref={under} aria-hidden="true" className="invisible absolute inset-0 bg-[#E5484D]" style={{ clipPath: "inset(0 0 0 100%)" }}>
+        <button
+          ref={bin}
+          type="button"
+          tabIndex={-1}
+          onClick={swipe.confirm}
+          className="absolute inset-y-0 right-0 flex items-center justify-center text-white"
+          style={{ width: SWIPE_OPEN }}
+        >
+          <I.trash className="h-[22px] w-[22px]" />
+        </button>
+      </div>
+      {/* Solid, so nothing of the red shows through a row at rest; the unread tint lies on top. */}
+      <div ref={el} className="relative flex bg-bg">
+        {row.unread && <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-green-soft/40" />}
+        <Link
+          href={row.href}
+          onClick={swipe.guard}
+          draggable={false}
+          className="relative flex min-w-0 flex-1 gap-3 px-4 py-3 transition-colors duration-150 hover:bg-paper/60 active:bg-paper"
+        >
           {row.body}
         </Link>
         <button
           type="button"
-          onClick={remove}
-          disabled={busy}
+          onClick={swipe.dismiss}
           aria-label={t.notifications.delete}
           title={t.notifications.delete}
-          className="icon-btn my-2 mr-2 flex-none self-start"
+          className="icon-btn relative my-2 mr-2 flex-none self-start text-muted"
         >
           <I.x className="h-4 w-4" />
         </button>
@@ -111,6 +92,8 @@ export function NotificationList({ rows, lang }: { rows: Row[]; lang: Lang }) {
   const ask = useConfirm();
   const toast = useToast();
   const [gone, setGone] = useState<string[]>([]);
+  /** A row the server refused to delete is drawn afresh, back in its place. */
+  const [again, setAgain] = useState<Record<string, number>>({});
   const left = rows.filter((r) => !gone.includes(r.id));
 
   if (left.length === 0) {
@@ -142,7 +125,16 @@ export function NotificationList({ rows, lang }: { rows: Row[]; lang: Lang }) {
       </div>
       <ul>
         {left.map((r) => (
-          <NotificationRow key={r.id} row={r} lang={lang} onGone={(id) => setGone((g) => [...g, id])} />
+          <NotificationRow
+            key={`${r.id}:${again[r.id] ?? 0}`}
+            row={r}
+            lang={lang}
+            onGone={(id) => setGone((g) => (g.includes(id) ? g : [...g, id]))}
+            onBack={(id) => {
+              setGone((g) => g.filter((x) => x !== id));
+              setAgain((a) => ({ ...a, [id]: (a[id] ?? 0) + 1 }));
+            }}
+          />
         ))}
       </ul>
     </>

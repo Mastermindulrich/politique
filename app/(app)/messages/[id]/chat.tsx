@@ -763,10 +763,12 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                       <img src={gif.url} alt={gif.title || t.messages.gif} loading="lazy" draggable={false} onLoad={onMediaLoaded} className={`max-w-[240px] rounded-[20px] bg-paper object-cover ${corner}`} style={{ width: Math.min(240, gif.width ?? 200), aspectRatio: gif.width && gif.height ? `${gif.width} / ${gif.height}` : undefined }} />
                     )}
                     {atts.length > 0 && <MessageAttachments items={atts} urls={urls} mine={mine} lang={lang} onOpen={setViewing} onLoaded={onMediaLoaded} />}
+                    {/* On a phone the text is not selectable: holding a message opens its reactions, and
+                        the phone's own Copy / Look up menu used to open over them. Copy is in the menu. */}
                     {m.text && (jumbo ? (
-                      <p className="selectable px-1 text-[46px] leading-[1.15]">{m.text.trim()}</p>
+                      <p className={`${touch ? "" : "selectable "}px-1 text-[46px] leading-[1.15]`}>{m.text.trim()}</p>
                     ) : (
-                      <p className={`selectable whitespace-pre-wrap break-words rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}>{m.text}</p>
+                      <p className={`${touch ? "" : "selectable "}whitespace-pre-wrap break-words rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}>{m.text}</p>
                     ))}
                     {/* On a computer: a smiley beside the message on hover opens the reactions. */}
                     {!touch && !pending && (

@@ -19,6 +19,8 @@
   --glass-a: 0.68;
   --glass-thick-a: 0.8;
   --sheet-a: 0.66;
+  --clear-a: 0.5;
+  --clear-filter: blur(12px) saturate(190%) brightness(1.12);
   --bar-a: 0.74;
   --glass-hi: 255 255 255;
   --glass-hi-a: 0.9;
@@ -48,6 +50,8 @@
   --glass-a: 0.62;
   --glass-thick-a: 0.76;
   --sheet-a: 0.6;
+  --clear-a: 0.56;
+  --clear-filter: blur(12px) saturate(170%) brightness(0.62);
   --bar-a: 0.7;
   --glass-hi: 255 255 255;
   --glass-hi-a: 0.17;
@@ -76,6 +80,8 @@
     --glass-a: 0.62;
     --glass-thick-a: 0.76;
     --sheet-a: 0.6;
+    --clear-a: 0.56;
+    --clear-filter: blur(12px) saturate(170%) brightness(0.62);
     --bar-a: 0.7;
     --glass-hi: 255 255 255;
     --glass-hi-a: 0.17;
@@ -106,6 +112,8 @@ html.glass-lite {
   --glass-a: 0.96;
   --glass-thick-a: 0.98;
   --sheet-a: 0.98;
+  --clear-a: 0.98;
+  --clear-filter: none;
   --bar-a: 0.97;
   --card-a: 1;
 }
@@ -116,6 +124,8 @@ html.glass-lite {
     --glass-a: 0.97;
     --glass-thick-a: 0.99;
     --sheet-a: 0.99;
+    --clear-a: 0.99;
+    --clear-filter: none;
     --bar-a: 0.98;
     --card-a: 1;
   }
@@ -125,6 +135,8 @@ html.glass-lite {
     --glass-a: 0.96;
     --glass-thick-a: 0.98;
     --sheet-a: 0.98;
+    --clear-a: 0.98;
+    --clear-filter: none;
     --bar-a: 0.97;
   }
 }
@@ -136,6 +148,8 @@ html.glass-lite {
     --glass-a: 1;
     --glass-thick-a: 1;
     --sheet-a: 1;
+    --clear-a: 1;
+    --clear-filter: none;
     --bar-a: 1;
     --card-a: 1;
     --glass-edge-a: 0.45;
@@ -320,6 +334,15 @@ select,
     -webkit-backdrop-filter: var(--glass-thick-filter);
     backdrop-filter: var(--glass-thick-filter);
   }
+  /* Clear glass, for the small things that float over the page (the phone tab bar, round
+     buttons): thinner and less blurred, so what scrolls behind stays recognisable, as in the
+     tab bars of iOS 27 apps. The backdrop is lightened (dark theme: darkened) to keep the icons
+     on top readable over any picture. */
+  .glass-clear {
+    background-color: rgb(var(--glass) / var(--clear-a));
+    -webkit-backdrop-filter: var(--clear-filter);
+    backdrop-filter: var(--clear-filter);
+  }
   .glass-float {
     position: relative;
     isolation: isolate;
@@ -345,7 +368,7 @@ select,
   }
   /* Round glass button (back arrow, close, tools in a bar). */
   .glass-btn {
-    @apply glass glass-float tap inline-flex h-10 w-10 flex-none items-center justify-center rounded-full text-ink active:scale-[0.92];
+    @apply glass glass-clear glass-float tap inline-flex h-10 w-10 flex-none items-center justify-center rounded-full text-ink active:scale-[0.92];
   }
 
   /* Surfaces: one radius, one hairline, everywhere. Translucent, so the soft ambient colour of
@@ -389,6 +412,12 @@ select,
   .search-field {
     @apply h-11 w-full rounded-full border border-line/60 bg-paper/70 pl-11 pr-4 text-[16px] text-ink transition-[border-color,background-color,box-shadow] duration-150 placeholder:text-muted focus:border-green focus:bg-bg focus:outline-none focus:ring-4 focus:ring-green/15 sm:text-[15px];
   }
+  /* The field has its own clear button, the same on every phone and browser. */
+  .search-field::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
 
   /* The POLITIQUE mark (Hémicycle), same file as the favicon. The three child spans are kept
      for older markup but no longer drawn. */
@@ -426,6 +455,19 @@ select,
   from { opacity: 0; }
   to { opacity: 1; }
 }
+/* Rows that swipe sideways (app/components/ui/swipe-delete.tsx): the page keeps the up and down,
+   the row takes the left and right. On a phone a long press is not a text selection there. */
+.swipe-row {
+  touch-action: pan-y;
+}
+@media (pointer: coarse) {
+  .swipe-row {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
 @keyframes sheet-up {
   from { transform: translateY(24px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
@@ -739,8 +781,8 @@ html .kb-fit > [role="dialog"]:not(.sheet-full) {
  * above it are placed at env(safe-area-inset-bottom) + 74px, which stays clear of it.
  * ------------------------------------------------------------------ */
 :root {
-  --tabbar-h: 62px;
-  --tabbar-bottom: calc(max(env(safe-area-inset-bottom) - 14px, 0px) + 6px);
+  --tabbar-h: 60px;
+  --tabbar-bottom: calc(max(env(safe-area-inset-bottom) - 12px, 0px) + 6px);
 }
 .tabbar {
   bottom: var(--tabbar-bottom);
@@ -751,9 +793,9 @@ html .kb-fit > [role="dialog"]:not(.sheet-full) {
 }
 .tab-lens {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
   z-index: 0;
   pointer-events: none;
   transform: translate3d(calc(var(--i, 0) * 100%), 0, 0);

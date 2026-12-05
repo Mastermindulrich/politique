@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { PrefetchKind } from "next/dist/client/components/router-reducer/router-reducer-types";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { haptic } from "@/lib/haptics";
+import { warmRoute, whenAnswered } from "@/lib/nav-settle";
 
 type Item = { href: string; label: string; on: boolean; phoneOnly?: boolean };
 type Side = "left" | "right";
@@ -195,43 +195,18 @@ export function Tabs({ label, items, className = "" }: { label: string; items: I
   };
 
   /**
-   * Makes sure a tab change that has all it needs does land.
-   *
-   * The React inside Next 15.5 can lose a wake-up: when a piece of the next screen arrives at the
-   * very moment React is drawing it, the "it is here" signal is dropped (pingSuspendedRoot during
-   * the render phase), and the change then waits for ever with everything already on the phone.
-   * Seen 5 times out of 6 on a test page with a slow server, on the previous tab strip too, where
-   * it showed as a tap that did nothing.
-   *
-   * The cure is to ask the router for the same tab again. It costs no request, because the answer
-   * is kept in the router's memory (see warm), and it makes React draw what it has. It is done
-   * right after the answer has fully arrived, and at a few later moments in case that was missed.
-   * While the server is simply slow, asking again changes nothing.
+   * Makes sure a tab change that has all it needs does land: React can lose the wake-up that says
+   * the next screen has arrived (lib/nav-settle.ts). The tab is asked for again right after its
+   * answer has come in, which costs no request because the answer is in the router's memory.
    */
   const watch = (h: Handoff, href: string) => {
     h.stop?.();
-    const again = () => {
+    const stop = whenAnswered(href, () => {
       if (handoff === h) router.replace(href);
-    };
-    const timers = [1500, 3200, 6000].map((ms) => window.setTimeout(again, ms));
-    let seen: PerformanceObserver | null = null;
-    try {
-      const want = new URL(href, window.location.href);
-      want.searchParams.delete("_rsc");
-      seen = new PerformanceObserver((list) => {
-        for (const e of list.getEntries()) {
-          const got = new URL(e.name);
-          if (got.pathname !== want.pathname || !got.searchParams.has("_rsc")) continue;
-          got.searchParams.delete("_rsc");
-          if (got.search === want.search) timers.push(window.setTimeout(again, 120), window.setTimeout(again, 500));
-        }
-      });
-      seen.observe({ type: "resource" });
-    } catch {}
+    });
     h.stop = () => {
       h.stop = null;
-      timers.forEach((t) => window.clearTimeout(t));
-      seen?.disconnect();
+      stop();
     };
   };
 
@@ -290,10 +265,7 @@ export function Tabs({ label, items, className = "" }: { label: string; items: I
   /** Asks the server for a tab ahead of the tap or the swipe that is about to open it. */
   const warm = (i: number) => {
     const it = itemsRef.current[i];
-    if (!it || it.on) return;
-    try {
-      router.prefetch(it.href, { kind: PrefetchKind.FULL });
-    } catch {}
+    if (it && !it.on) warmRoute(router, it.href);
   };
 
   // A sideways swipe on the content below the strip.

@@ -225,13 +225,13 @@ async function RightRail({ viewer, lang }: { viewer: Profile | null; lang: "fr" 
 }
 
 /** Sticky page title bar for the main column. */
-export function PageHeader({ title, subtitle, back, backLabel, children }: { title: string; subtitle?: string; back?: string; backLabel?: string; children?: React.ReactNode }) {
+export function PageHeader({ title, subtitle, back, backLabel, phoneBack = false, children }: { title: string; subtitle?: string; back?: string; backLabel?: string; /** The back arrow is for phones only: on a computer the page is an entry of the side menu. */ phoneBack?: boolean; children?: React.ReactNode }) {
   return (
     <div className="bar sticky top-0 z-30 border-b">
       <div className="flex min-h-[54px] items-center gap-2 px-4 py-1.5">
         {/* A real back, not a link to a parent page: the screen behind comes back where it was. */}
         {back && (
-          <BackButton to={back} label={backLabel ?? "Retour"} className="glass-btn -ml-1 mr-1">
+          <BackButton to={back} label={backLabel ?? "Retour"} className={`glass-btn -ml-1 mr-1 ${phoneBack ? "sm:!hidden" : ""}`}>
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>
           </BackButton>
         )}

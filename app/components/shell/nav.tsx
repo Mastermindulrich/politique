@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { signOut } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
+import { warmRoute, whenAnswered } from "@/lib/nav-settle";
 import { Sheet, useConfirm, useScrollLock } from "../ui/sheet";
 import { t as dict } from "@/lib/i18n";
 import { site } from "@/lib/content";
@@ -22,7 +23,19 @@ type Unread = { notifications: number; messages: number };
  */
 const warm = (href: string) => href === "/accueil" || href === "/explorer" || href === "/decouvertes" || href === "/ma-commune" || href === "/elus" || href.startsWith("/u/");
 
-type Item = { href: string; label: string; icon: keyof typeof I; badge?: number; match?: string[] };
+type Item = {
+  href: string;
+  label: string;
+  icon: keyof typeof I;
+  badge?: number;
+  match?: string[];
+  /** Phone bar: a plain dot, for "something new behind this tab" without a count. */
+  dot?: boolean;
+  /** Phone bar: drawn a little larger than its neighbours. */
+  big?: boolean;
+  /** Phone bar: tapped while already open with a search or a filter on, it goes back to its front page. */
+  fresh?: boolean;
+};
 type Lang = "fr" | "en";
 
 const NONE: Unread = { notifications: 0, messages: 0 };
@@ -85,7 +98,8 @@ function active(pathname: string, it: Item) {
   return m.some((p) => pathname === p || pathname.startsWith(p.endsWith("/") ? p : p + "/"));
 }
 
-function Badge({ n, small = false }: { n?: number; small?: boolean }) {
+function Badge({ n, small = false, dot = false }: { n?: number; small?: boolean; dot?: boolean }) {
+  if (dot && !n) return <span className="pop absolute -right-0.5 -top-0.5 h-[9px] w-[9px] rounded-full bg-orange ring-2 ring-bg" />;
   if (!n) return null;
   return (
     <span className={`pop absolute flex items-center justify-center rounded-full bg-orange px-1 font-bold text-white ring-2 ring-bg ${small ? "-right-1.5 -top-1 h-[17px] min-w-[17px] text-[10px]" : "-right-1.5 -top-1.5 h-[18px] min-w-[18px] text-[11px]"}`}>
@@ -190,14 +204,16 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
 
   const list: Item[] = signedIn
     ? [
-        { href: "/accueil", label: t.home, icon: "home" },
-        { href: "/explorer", label: t.explore, icon: "search", match: ["/explorer", "/t/"] },
-        { href: "/ma-commune", label: lang === "fr" ? "Ma commune" : "My commune", icon: "landmark", match: ["/ma-commune", "/mes-elus", "/elus", "/interpellations", "/barometre", "/idees"] },
-        { href: "/notifications", label: t.notifications, icon: "bell", badge: unread.notifications },
+        // Four tabs and the menu, with Ma commune in the middle and a little larger: it is what this
+        // app has that no other does. Notifications are one tap from home (the bell at its top
+        // left) and in the menu; a dot on the house says there is something new there.
+        { href: "/accueil", label: t.home, icon: "home", match: ["/accueil", "/notifications"], dot: unread.notifications > 0 && pathname !== "/accueil" && pathname !== "/notifications" },
+        { href: "/explorer", label: t.explore, icon: "search", match: ["/explorer", "/t/"], fresh: true },
+        { href: "/ma-commune", label: lang === "fr" ? "Ma commune" : "My commune", icon: "landmark", match: ["/ma-commune", "/mes-elus", "/elus", "/interpellations", "/barometre", "/idees"], big: true },
         { href: "/messages", label: t.messages, icon: "mail", badge: unread.messages },
       ]
     : [
-        { href: "/explorer", label: t.explore, icon: "search" },
+        { href: "/explorer", label: t.explore, icon: "search", fresh: true },
         { href: "/decouvertes", label: lang === "fr" ? "Découvertes" : "Discoveries", icon: "pin" },
         { href: "/elus", label: t.officials, icon: "landmark" },
         { href: "/demarches", label: lang === "fr" ? "Démarches" : "Procedures", icon: "clipboard" },
@@ -212,6 +228,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
         { href: "/decouvertes", label: lang === "fr" ? "Découvertes" : "Discoveries", icon: "pin" },
         { href: "/demarches", label: lang === "fr" ? "Démarches" : "Procedures", icon: "clipboard" },
         { href: "/bibliotheque", label: lang === "fr" ? "Bibliothèque" : "Library", icon: "book" },
+        { href: "/notifications", label: t.notifications, icon: "bell", badge: unread.notifications },
         { href: "/signets", label: t.bookmarks, icon: "bookmark" },
         { href: `/u/${handle}`, label: t.profile, icon: "user" },
         { href: "/barometre", label: lang === "fr" ? "Baromètre" : "Barometer", icon: "chart" },
@@ -225,14 +242,23 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
 
   return (
     <>
-      <nav aria-label="Navigation" className="tabbar hide-with-keyboard fixed inset-x-0 z-40 px-3 sm:hidden">
-        <div className="mx-auto flex max-w-[620px] items-center gap-2">
-          <TabTrack list={list} pathname={pathname} />
-          {signedIn && (
-            <button type="button" aria-label={t.more} aria-haspopup="dialog" aria-expanded={menu} onClick={() => { haptic("selection"); setMenu(true); }} className="glass glass-float tap flex h-[var(--tabbar-h)] w-[var(--tabbar-h)] flex-none items-center justify-center rounded-full active:scale-[0.92]">
-              <Avatar src={avatar} name={name || handle || "?"} size={34} className={menuOn ? "ring-2 ring-green ring-offset-2 ring-offset-transparent" : "ring-1 ring-black/5"} />
-            </button>
-          )}
+      <nav aria-label="Navigation" className={`tabbar hide-with-keyboard fixed inset-x-0 z-40 sm:hidden ${signedIn ? "px-5" : "px-3"}`}>
+        <div className="mx-auto max-w-[460px]">
+          <TabTrack
+            list={list}
+            pathname={pathname}
+            extra={
+              signedIn
+                ? {
+                    label: t.more,
+                    on: menuOn,
+                    open: menu,
+                    pick: () => setMenu(true),
+                    node: <Avatar src={avatar} name={name || handle || "?"} size={30} className={menuOn ? "ring-2 ring-green ring-offset-2 ring-offset-transparent" : "ring-1 ring-black/5"} />,
+                  }
+                : undefined
+            }
+          />
         </div>
       </nav>
 
@@ -255,7 +281,8 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
                   <li key={it.href}>
                     <Link href={it.href} onClick={() => setMenu(false)} aria-current={on ? "page" : undefined} className={`tap-row flex h-[56px] items-center gap-4 rounded-2xl px-3 text-[16px] active:scale-100 ${on ? "font-bold" : "font-medium"}`}>
                       <Icon className="h-6 w-6" filled={on} />
-                      {it.label}
+                      <span className="min-w-0 flex-1 truncate">{it.label}</span>
+                      {Boolean(it.badge) && <span className="flex h-[22px] min-w-[22px] flex-none items-center justify-center rounded-full bg-orange px-1.5 text-[12px] font-bold text-white">{it.badge! > 99 ? "99+" : it.badge}</span>}
                     </Link>
                   </li>
                 );
@@ -282,14 +309,20 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
 }
 
 
+/** The last cell of the phone bar when signed in: the reader's picture, which opens the menu. */
+type Extra = { label: string; on: boolean; open: boolean; pick: () => void; node: React.ReactNode };
+
 /**
  * The glass capsule of the phone tab bar. A lens sits under the current tab and slides to the one
  * you tap at once, before the next screen has even arrived. Put a finger on the bar and drag: the
  * lens lifts and follows it, the phone ticks as it crosses each tab, and letting go opens the tab
  * under it (Apple's iOS 26/27 tab bar). The lens is moved straight on the DOM during a drag, so a
  * drag costs no React render per frame.
+ *
+ * The menu is the last cell of the same capsule, as the profile picture is in Instagram or
+ * Facebook: the lens rests on it while a page from the menu is open, and a drag can end on it.
  */
-function TabTrack({ list, pathname }: { list: Item[]; pathname: string }) {
+function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; extra?: Extra }) {
   const router = useRouter();
   const track = useRef<HTMLDivElement>(null);
   const lens = useRef<HTMLSpanElement>(null);
@@ -298,8 +331,10 @@ function TabTrack({ list, pathname }: { list: Item[]; pathname: string }) {
   const [dragging, setDragging] = useState(false);
   const drag = useRef<{ id: number; x0: number; left: number; w: number; on: boolean; at: number; moved: boolean } | null>(null);
   const swallowClick = useRef(false);
+  const cells = list.length + (extra ? 1 : 0);
 
-  const current = list.findIndex((it) => active(pathname, it));
+  const tab = list.findIndex((it) => active(pathname, it));
+  const current = tab >= 0 ? tab : extra?.on ? list.length : -1;
   const shown = pending ?? current;
   // The screen has caught up with the tap: forget the tap.
   useEffect(() => setPending(null), [pathname]);
@@ -313,13 +348,31 @@ function TabTrack({ list, pathname }: { list: Item[]; pathname: string }) {
     return () => window.clearTimeout(id);
   }, [shown]);
 
-  function go(i: number) {
-    const it = list[i];
-    if (!it) return;
-    if (pathname === it.href) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+  /**
+   * The tab you are on, tapped again: back to the top, like X and Facebook. With a search or a
+   * city open on it, back to its front page instead, which used to have no way back at all.
+   */
+  function again(it: Item) {
+    if (it.fresh && window.location.search) {
+      const href = it.href;
+      // The page in place is kept while its front page loads: see lib/nav-settle.ts.
+      warmRoute(router, href);
+      const stop = whenAnswered(href, () => {
+        if (window.location.pathname === href && window.location.search) router.replace(href, { scroll: false });
+      });
+      window.setTimeout(stop, 7000);
+      router.replace(href, { scroll: false });
+      window.scrollTo(0, 0);
       return;
     }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function go(i: number) {
+    if (extra && i === list.length) return extra.pick();
+    const it = list[i];
+    if (!it) return;
+    if (pathname === it.href) return again(it);
     rememberScroll(pathname);
     setPending(i);
     router.replace(it.href, { scroll: false });
@@ -329,7 +382,7 @@ function TabTrack({ list, pathname }: { list: Item[]; pathname: string }) {
     const d = drag.current;
     const el = lens.current;
     if (!d || !el) return;
-    const max = d.w * (list.length - 1);
+    const max = d.w * (cells - 1);
     const x = Math.min(Math.max(clientX - d.left - d.w / 2, 0), max);
     el.style.transform = `translate3d(${x}px,0,0)`;
     const at = Math.round(x / d.w);
@@ -342,11 +395,11 @@ function TabTrack({ list, pathname }: { list: Item[]; pathname: string }) {
   return (
     <div
       ref={track}
-      className="tabbar-track glass glass-float relative flex min-w-0 flex-1 items-stretch rounded-full p-1"
+      className="tabbar-track glass glass-clear glass-float relative flex items-stretch rounded-full p-[5px]"
       onPointerDown={(e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
         const r = track.current!.getBoundingClientRect();
-        drag.current = { id: e.pointerId, x0: e.clientX, left: r.left + 4, w: (r.width - 8) / list.length, on: false, at: shown, moved: false };
+        drag.current = { id: e.pointerId, x0: e.clientX, left: r.left + 5, w: (r.width - 10) / cells, on: false, at: shown, moved: false };
       }}
       onPointerMove={(e) => {
         const d = drag.current;
@@ -387,7 +440,7 @@ function TabTrack({ list, pathname }: { list: Item[]; pathname: string }) {
         ref={lens}
         aria-hidden="true"
         className={`tab-lens ${moving && !dragging ? "is-moving" : ""} ${dragging ? "is-dragging" : ""}`}
-        style={{ width: `calc((100% - 8px) / ${list.length})`, opacity: shown < 0 && !dragging ? 0 : 1, ["--i" as string]: Math.max(shown, 0) } as React.CSSProperties}
+        style={{ width: `calc((100% - 10px) / ${cells})`, opacity: shown < 0 && !dragging ? 0 : 1, ["--i" as string]: Math.max(shown, 0) } as React.CSSProperties}
       >
         <span />
       </span>
@@ -397,23 +450,48 @@ function TabTrack({ list, pathname }: { list: Item[]; pathname: string }) {
         return (
           <Link key={it.href} href={it.href} replace scroll={false} prefetch={warm(it.href) || undefined} aria-label={it.label} aria-current={active(pathname, it) ? "page" : undefined} draggable={false} onClick={(e) => {
             haptic("selection");
-            // Like X and Facebook: tapping the tab you are on brings you back to the top.
             if (pathname === it.href) {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              again(it);
               return;
             }
             rememberScroll(pathname);
             setPending(i);
-          }} className={`relative z-[1] flex flex-1 flex-col items-center justify-center transition-colors duration-200 ${on ? "text-green-deep" : "text-ink/75"}`}>
+          }} className={`relative z-[1] flex min-w-0 flex-1 flex-col items-center justify-center transition-colors duration-200 ${on ? "text-green-deep" : "text-ink/80"}`}>
             <span className="relative flex h-10 w-12 items-center justify-center">
-              <Icon className="h-[26px] w-[26px]" filled={on} />
-              <Badge n={it.badge} small />
+              <Icon className={it.big ? "h-[32px] w-[32px]" : "h-[25px] w-[25px]"} filled={on} />
+              <Badge n={it.badge} dot={it.dot} small />
             </span>
           </Link>
         );
       })}
+      {extra && (
+        <button
+          type="button"
+          aria-label={extra.label}
+          aria-haspopup="dialog"
+          aria-expanded={extra.open}
+          onClick={() => {
+            haptic("selection");
+            extra.pick();
+          }}
+          className="relative z-[1] flex min-w-0 flex-1 items-center justify-center active:scale-[0.92]"
+        >
+          {extra.node}
+        </button>
+      )}
     </div>
+  );
+}
+
+/** The bell at the top left of the home screen on phones: notifications, with their count. */
+export function BellLink({ label, className = "" }: { label: string; className?: string }) {
+  const unread = useUnread();
+  return (
+    <Link href="/notifications" aria-label={unread.notifications ? `${label} (${unread.notifications})` : label} title={label} onClick={() => haptic("selection")} className={`glass-btn relative ${className}`}>
+      <I.bell className="h-[22px] w-[22px]" />
+      <Badge n={unread.notifications} small />
+    </Link>
   );
 }
 
