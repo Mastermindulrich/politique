@@ -780,6 +780,9 @@ html .kb-fit > [role="dialog"]:not(.sheet-full) {
    the menu is not cut off. */
 .feed-item { content-visibility: auto; contain-intrinsic-size: auto 360px; }
 .feed-item:has([role="menu"]) { content-visibility: visible; }
+/* The pictures of the home tabs that slide in under the finger (shell/tabs.tsx) are a screen tall:
+   they paint whole, so nothing can arrive blank mid-swipe. */
+.tab-shot .feed-item { content-visibility: visible; }
 /* ------------------------------------------------------------------ *
  * Phone tab bar (app/components/shell/nav.tsx MobileNav), iOS 26/27 style: a floating glass capsule
  * with a lens that slides to the tab you tap, and follows your finger when you drag along the bar.

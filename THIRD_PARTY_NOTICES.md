@@ -8,6 +8,13 @@ projects is used in POLITIQUE.
 |---|---|---|
 | [X For You algorithm](https://github.com/xai-org/x-algorithm), X Corp. / xAI | The ranking rules of "Pour vous" (action weights, author diversity, new-author boost, seen-post and muted-word filters) and the idea of the "Sous le capot" page, re-written in SQL in `supabase/migrations/0020_feed_controls.sql` | Apache-2.0 |
 | [twitter-text](https://github.com/twitter/twitter-text), Twitter, Inc. | Finding links, #hashtags and @mentions in posts (`lib/text-entities.ts`) | Apache-2.0 |
+| [Bluesky social-app](https://github.com/bluesky-social/social-app), Bluesky Social PBC | The ideas of thread gates ("Qui peut répondre"), hidden replies and starter packs ("Listes à suivre"), re-written in `supabase/migrations/0022_conversation_controls.sql`; no code copied | MIT |
+| [ThumbHash](https://github.com/evanw/thumbhash), Evan Wallace | Blurred photo previews while photos load (`lib/thumbhash.ts`, npm package `thumbhash`) | MIT |
+
+MIT licence: Copyright (c) 2023 Evan Wallace; Copyright 2023–2026 Bluesky Social PBC. Permission is
+hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files, to deal in the Software without restriction, subject to including this
+notice; the software is provided "as is", without warranty of any kind.
 
 Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0. Copyright notices: "Copyright
 X Corp." and "Copyright 2011 Twitter, Inc." as stated in each project's repository. Changes made
