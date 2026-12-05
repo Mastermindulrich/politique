@@ -1,0 +1,46 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { getSettings } from "@/lib/settings";
+import { createServiceClient, getViewer } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
+
+/**
+ * Called by the iPhone and Android apps each time they open or come back to the front
+ * (app/components/shell/app-update.tsx). It does two things:
+ *  - remembers which build this install runs (table app_installs), for the owner's count;
+ *  - answers whether that build is below the minimum the owner set, and where to update.
+ * Works signed out too, so the update screen also stops visitors on an old build.
+ */
+export async function POST(req: NextRequest) {
+  const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+  const platform = body?.platform === "ios" || body?.platform === "android" ? body.platform : null;
+  const build = typeof body?.build === "number" && Number.isInteger(body.build) && body.build >= 0 && body.build < 1e9 ? body.build : null;
+  const install = typeof body?.install === "string" && /^[A-Za-z0-9-]{8,64}$/.test(body.install) ? body.install : null;
+  const version = typeof body?.version === "string" ? body.version.slice(0, 32) : "";
+  if (!platform || build === null) return NextResponse.json({ error: "invalid" }, { status: 400 });
+
+  const [settings, viewer] = await Promise.all([getSettings(), getViewer().catch(() => null)]);
+  const u = settings.app_update;
+  const min = platform === "ios" ? u.ios_min : u.android_min;
+
+  // Also in the server log, so builds can be counted from Vercel even before the table exists.
+  console.log(`app-open ${platform} ${version} (${build}) u=${viewer ? viewer.id.slice(0, 8) : "anon"}`);
+  if (install) {
+    const db = createServiceClient();
+    if (db) {
+      const row: Record<string, unknown> = { install_id: install, platform, version, build, last_seen: new Date().toISOString() };
+      // A signed-out open keeps the member the install was last used by.
+      if (viewer) row.user_id = viewer.id;
+      await db.from("app_installs").upsert(row, { onConflict: "install_id" }).then(
+        () => {},
+        () => {},
+      );
+    }
+  }
+
+  return NextResponse.json({
+    required: min > 0 && build < min,
+    min,
+    url: platform === "ios" ? u.ios_url : u.android_url,
+  });
+}

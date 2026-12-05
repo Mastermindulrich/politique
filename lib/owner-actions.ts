@@ -45,6 +45,23 @@ export async function setAnnouncement(input: z.infer<typeof announcementSchema>)
   return done(error);
 }
 
+const appUpdateSchema = z.object({
+  ios_min: z.number().int().min(0).max(1_000_000),
+  android_min: z.number().int().min(0).max(1_000_000),
+  ios_url: z.string().trim().max(300).regex(/^(https:\/\/|itms-beta:\/\/|itms-apps:\/\/)/),
+  android_url: z.string().trim().max(300).regex(/^(https:\/\/|market:\/\/)/),
+});
+
+/** The minimum build of the apps; a phone below it must update before it can use the app. */
+export async function setAppUpdate(input: z.infer<typeof appUpdateSchema>): Promise<Result> {
+  if (!(await staff(true))) return { ok: false, error: "forbidden" };
+  const a = appUpdateSchema.safeParse(input);
+  if (!a.success) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("owner_set_setting", { k: "app_update", v: a.data });
+  return done(error);
+}
+
 export async function setRole(userId: string, role: "member" | "moderator" | "admin"): Promise<Result> {
   if (!(await staff(true))) return { ok: false, error: "forbidden" };
   if (!z.string().uuid().safeParse(userId).success || !["member", "moderator", "admin"].includes(role)) return { ok: false, error: "invalid" };

@@ -7,6 +7,7 @@ import { FEATURES, getSettings, type Feature } from "@/lib/settings";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import { AnnouncementForm, MemberActions, MemberSearch, Switch } from "./controls";
 import { CommandCenter } from "./command-center";
+import { AppVersions } from "./app-versions";
 import { ReportActions } from "../admin/admin-forms";
 import { commandCenterSnapshot } from "@/lib/command-center";
 import { fetchAuthors } from "@/lib/data/people";
@@ -122,6 +123,7 @@ export default async function ControlCenter({ searchParams }: { searchParams: Pr
       {tab === "direct" && owner && <Live supabase={supabase} lang={lang} ownerId={viewer.id} />}
       {tab === "apercu" && <Overview supabase={supabase} lang={lang} />}
       {tab === "reglages" && <Settings lang={lang} owner={owner} />}
+      {tab === "reglages" && <AppVersions supabase={supabase} lang={lang} owner={owner} />}
       {tab === "membres" && <Members supabase={supabase} lang={lang} owner={owner} viewerId={viewer.id} q={sp.q ?? ""} filter={sp.filtre ?? "all"} />}
       {tab === "journal" && <Log supabase={supabase} lang={lang} />}
     </>
