@@ -11,6 +11,7 @@ import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, 
 import { prepare, removeUploaded, signPaths, tooBig, upload } from "@/lib/dm-upload";
 import { t as dict } from "@/lib/i18n";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { realtimeAuthReady } from "@/lib/supabase/realtime-auth";
 import { type VoiceNote, useVoiceRecorder, voiceSupported } from "@/lib/voice-recorder";
 import { VoicePanel } from "./voice-panel";
 import type { DmAttachment, DmGif, DmMedia, FeedPost, Message, MessageReaction } from "@/lib/types";
@@ -271,13 +272,20 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
             return next;
           });
         }
-      })
-      // Each (re)connection may have missed rows: fetch them.
-      .subscribe((status: string) => {
-        if (status === "SUBSCRIBED") void catchUp();
       });
     channelRef.current = channel;
+    // Join only once the member's session is on the live connection: joined too early, the
+    // server checks the filters as a visitor and refuses them, and no message arrives live.
+    let gone = false;
+    void realtimeAuthReady(supabase).then(() => {
+      if (gone) return;
+      // Each (re)connection may have missed rows: fetch them.
+      channel.subscribe((status: string) => {
+        if (status === "SUBSCRIBED") void catchUp();
+      });
+    });
     return () => {
+      gone = true;
       channelRef.current = null;
       supabase.removeChannel(channel);
     };

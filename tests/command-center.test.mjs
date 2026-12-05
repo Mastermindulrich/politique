@@ -100,4 +100,12 @@ for (const t of ["activity_days", "call_stats"]) {
 }
 await fails(() => as(amie, () => sql(`insert into call_stats (id) values (gen_random_uuid())`)), "a member writing call_stats");
 
+// The server (service role, lib/call-actions.ts) records and closes calls: 0025 grants it.
+await db.exec(`set role service_role`);
+try {
+  const id = (await sql(`insert into call_stats (id, video) values (gen_random_uuid(), false) returning id`)).rows[0].id;
+  await sql(`update call_stats set outcome = 'missed', ended_at = now() where id = $1`, [id]);
+  assert((await sql(`select outcome from call_stats where id = $1`, [id])).rows[0].outcome === "missed", "service role records a call");
+} finally { await db.exec(`reset role`); }
+
 console.log(`command center: ${passed} checks passed`);
