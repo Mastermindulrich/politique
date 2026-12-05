@@ -1,5 +1,7 @@
 import type { Db as SupabaseClient } from "@/lib/supabase/schema";
-import type { FeedPost, Poll, Post, PostLabel, Profile } from "@/lib/types";
+import type { ContextNote, FeedPost, Poll, Post, PostLabel, Profile } from "@/lib/types";
+import { entitiesOf } from "@/lib/text-entities";
+import { hasMutedWord } from "@/lib/muted-words";
 
 export const AUTHOR_COLS = "id, handle, display_name, avatar_url, verified, account_type, is_owner";
 export const PAGE = 25;
@@ -23,7 +25,9 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
   const authorIds = Array.from(new Set([...rows.map((r) => r.author_id), ...quotedRows.map((r) => r.author_id)]));
   const allIds = [...ids, ...quotedRows.map((q) => q.id)];
 
-  const [authorsRes, pollsRes, labelsRes, likesRes, repostsRes, bookmarksRes, votesRes] = await Promise.all([
+  // Posts that limit replies to "accounts the author follows": does each author follow the viewer?
+  const gated = rows.filter((r) => !r.parent_id && r.reply_policy === "following" && r.author_id !== viewerId);
+  const [authorsRes, pollsRes, labelsRes, likesRes, repostsRes, bookmarksRes, votesRes, followsMeRes, notesRes] = await Promise.all([
     supabase.from("profiles").select(AUTHOR_COLS).in("id", authorIds),
     supabase.from("polls").select("*").in("post_id", allIds),
     supabase.from("post_labels").select("*").in("post_id", ids),
@@ -31,7 +35,23 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
     viewerId ? supabase.from("reposts").select("post_id").eq("user_id", viewerId).in("post_id", allIds) : Promise.resolve({ data: [] }),
     viewerId ? supabase.from("bookmarks").select("post_id").eq("user_id", viewerId).in("post_id", allIds) : Promise.resolve({ data: [] }),
     viewerId ? supabase.from("poll_votes").select("post_id, option_idx").eq("user_id", viewerId).in("post_id", allIds) : Promise.resolve({ data: [] }),
+    viewerId && gated.length ? supabase.from("follows").select("follower_id").eq("followee_id", viewerId).in("follower_id", gated.map((r) => r.author_id)) : Promise.resolve({ data: [] }),
+    // Notes de contexte rated helpful (0023). Before that migration runs this simply errors: no notes.
+    supabase.rpc("shown_notes", { ids }),
   ]);
+  const notes = new Map<string, ContextNote>(
+    ((notesRes.error ? [] : notesRes.data ?? []) as (ContextNote & { post_id: string })[]).map((n) => [n.post_id, { id: n.id, classification: n.classification, text: n.text, source_url: n.source_url }]),
+  );
+  const followsMe = new Set(((followsMeRes.data ?? []) as { follower_id: string }[]).map((x) => x.follower_id));
+  const canReply = (r: Post) => {
+    const p = r.reply_policy ?? "everyone";
+    if (r.parent_id || p === "everyone") return undefined;
+    if (!viewerId) return false;
+    if (r.author_id === viewerId) return true;
+    if (p === "mentioned") return r.mentions.includes(viewerId);
+    if (p === "following") return followsMe.has(r.author_id);
+    return false;
+  };
 
   const authors = new Map<string, Author>(((authorsRes.data ?? []) as Author[]).map((a) => [a.id, a]));
   const polls = new Map<string, Poll>(((pollsRes.data ?? []) as Poll[]).map((p) => [p.post_id, p]));
@@ -57,13 +77,21 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
       reposted: reposted.has(r.id),
       bookmarked: bookmarked.has(r.id),
       voted: voted.get(r.id) ?? null,
+      entities: entitiesOf(r.text),
+      context_note: notes.get(r.id) ?? null,
+      can_reply: canReply(r),
     };
   });
 }
 
-/** "Pour vous": ranked by the SQL function, then hydrated. */
-export async function fetchForYou(supabase: SupabaseClient, viewerId: string | null, offset = 0) {
-  const { data, error } = await supabase.rpc("feed_for_you", { lim: PAGE, before: new Date().toISOString(), off: offset });
+/**
+ * "Pour vous": ranked by the SQL function, then hydrated. `anchor` is when the member opened the
+ * feed: every page of one visit passes the same moment, so the order holds from page to page.
+ * It rides along on each post as created_at_sort, which <Feed> hands back for the next page.
+ */
+export async function fetchForYou(supabase: SupabaseClient, viewerId: string | null, offset = 0, anchor?: string) {
+  const at = anchor && !Number.isNaN(Date.parse(anchor)) ? anchor : new Date().toISOString();
+  const { data, error } = await supabase.rpc("feed_for_you", { lim: PAGE, before: at, off: offset });
   if (error || !data?.length) return [] as FeedPost[];
   const ranked = data as { post_id: string; score: number; reason: string }[];
   const { data: rows } = await supabase.from("posts").select("*").in("id", ranked.map((r) => r.post_id));
@@ -71,7 +99,13 @@ export async function fetchForYou(supabase: SupabaseClient, viewerId: string | n
   const ordered = ranked.map((r) => byId.get(r.post_id)).filter((p): p is Post => Boolean(p));
   const hydrated = await hydratePosts(supabase, ordered, viewerId);
   const reasons = new Map(ranked.map((r) => [r.post_id, r.reason]));
-  return hydrated.map((p) => ({ ...p, reason: reasons.get(p.id) ?? null }));
+  return hydrated.map((p) => ({ ...p, reason: reasons.get(p.id) ?? null, created_at_sort: at }));
+}
+
+/** The viewer's muted words, already lower case and without accents. */
+export async function fetchMutedWords(supabase: SupabaseClient, viewerId: string) {
+  const { data } = await supabase.from("muted_words").select("word").eq("user_id", viewerId).order("created_at", { ascending: false });
+  return ((data ?? []) as { word: string }[]).map((w) => w.word);
 }
 
 /** "Abonnements": chronological posts and reposts from followed accounts. */
@@ -79,9 +113,10 @@ export async function fetchFollowing(supabase: SupabaseClient, viewerId: string,
   const { data: f } = await supabase.from("follows").select("followee_id").eq("follower_id", viewerId);
   const ids = [viewerId, ...((f ?? []) as { followee_id: string }[]).map((x) => x.followee_id)];
   const cutoff = before ?? new Date().toISOString();
-  const [postsRes, repostsRes] = await Promise.all([
+  const [postsRes, repostsRes, muted] = await Promise.all([
     supabase.from("posts").select("*").in("author_id", ids).neq("kind", "reply").is("deleted_at", null).eq("is_hidden", false).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE),
     supabase.from("reposts").select("post_id, user_id, created_at").in("user_id", ids).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE),
+    fetchMutedWords(supabase, viewerId),
   ]);
   const posts = (postsRes.data ?? []) as Post[];
   const reposts = (repostsRes.data ?? []) as { post_id: string; user_id: string; created_at: string }[];
@@ -103,9 +138,14 @@ export async function fetchFollowing(supabase: SupabaseClient, viewerId: string,
   ];
   items.sort((a, b) => (a.at < b.at ? 1 : -1));
   const seen = new Set<string>();
+  // Muted words are taken out after paging, so a page full of them still moves the cursor on.
   const page = items.filter((i) => (seen.has(i.post.id) ? false : (seen.add(i.post.id), true))).slice(0, PAGE);
-  const hydrated = await hydratePosts(supabase, page.map((i) => i.post), viewerId);
-  return hydrated.map((p, i) => ({ ...p, reposted_by: page[i].by, created_at_sort: page[i].at })) as (FeedPost & { created_at_sort: string })[];
+  const shown = page.filter((i) => i.post.author_id === viewerId || !hasMutedWord(i.post.text, muted));
+  const hydrated = await hydratePosts(supabase, shown.map((i) => i.post), viewerId);
+  const out = hydrated.map((p, i) => ({ ...p, reposted_by: shown[i].by, created_at_sort: shown[i].at })) as (FeedPost & { created_at_sort: string })[];
+  // A full page where every post was muted would look like the end of the feed: read on instead.
+  if (!out.length && page.length === PAGE) return fetchFollowing(supabase, viewerId, page[page.length - 1].at);
+  return out;
 }
 
 export async function fetchPost(supabase: SupabaseClient, id: string, viewerId: string | null) {

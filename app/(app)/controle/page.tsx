@@ -1,3 +1,4 @@
+import { DebugConsoleToggle } from "@/app/components/shell/debug-console";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -16,13 +17,13 @@ import type { Report } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Centre de contrôle", robots: { index: false } };
 
-const TABS = ["direct", "apercu", "reglages", "membres", "journal"] as const;
+const TABS = ["direct", "apercu", "vitesse", "reglages", "membres", "journal"] as const;
 type Tab = (typeof TABS)[number];
 
 const COPY = {
   fr: {
     title: "Centre de contrôle",
-    tabs: { direct: "En direct", apercu: "Vue d'ensemble", reglages: "Réglages du site", membres: "Membres et accès", journal: "Journal" },
+    tabs: { direct: "En direct", apercu: "Vue d'ensemble", vitesse: "Vitesse", reglages: "Réglages du site", membres: "Membres et accès", journal: "Journal" },
     moderation: "Modération",
     stats: {
       members: "Membres", members_7d: "Nouveaux (7 jours)", members_24h: "Nouveaux (24 h)", posts: "Publications",
@@ -56,7 +57,7 @@ const COPY = {
   },
   en: {
     title: "Control center",
-    tabs: { direct: "Live", apercu: "Overview", reglages: "Site settings", membres: "Members and access", journal: "Log" },
+    tabs: { direct: "Live", apercu: "Overview", vitesse: "Speed", reglages: "Site settings", membres: "Members and access", journal: "Log" },
     moderation: "Moderation",
     stats: {
       members: "Members", members_7d: "New (7 days)", members_24h: "New (24 h)", posts: "Posts", posts_24h: "Posts (24 h)",
@@ -122,8 +123,10 @@ export default async function ControlCenter({ searchParams }: { searchParams: Pr
       </nav>
       {tab === "direct" && owner && <Live supabase={supabase} lang={lang} ownerId={viewer.id} />}
       {tab === "apercu" && <Overview supabase={supabase} lang={lang} />}
+      {tab === "vitesse" && <Speed supabase={supabase} lang={lang} />}
       {tab === "reglages" && <Settings lang={lang} owner={owner} />}
       {tab === "reglages" && <AppVersions supabase={supabase} lang={lang} owner={owner} />}
+      {tab === "reglages" && owner && <DebugConsoleToggle lang={lang} />}
       {tab === "membres" && <Members supabase={supabase} lang={lang} owner={owner} viewerId={viewer.id} q={sp.q ?? ""} filter={sp.filtre ?? "all"} />}
       {tab === "journal" && <Log supabase={supabase} lang={lang} />}
     </>
@@ -131,6 +134,79 @@ export default async function ControlCenter({ searchParams }: { searchParams: Pr
 }
 
 type Client = Awaited<ReturnType<typeof createClient>>;
+
+/** Thresholds Google uses for each measure: good up to the first, poor from the second. */
+const VITALS: Record<string, { fr: string; en: string; good: number; poor: number; unit: "ms" | "cls" }> = {
+  LCP: { fr: "Affichage du contenu principal", en: "Main content shown", good: 2500, poor: 4000, unit: "ms" },
+  INP: { fr: "Réaction à un toucher", en: "Response to a tap", good: 200, poor: 500, unit: "ms" },
+  CLS: { fr: "Sauts de mise en page", en: "Layout jumps", good: 100, poor: 250, unit: "cls" },
+  FCP: { fr: "Premier affichage", en: "First paint", good: 1800, poor: 3000, unit: "ms" },
+  TTFB: { fr: "Réponse du serveur", en: "Server response", good: 800, poor: 1800, unit: "ms" },
+};
+
+/** Speed as members feel it, from their own phones (web-vitals, 0024_web_vitals.sql). */
+async function Speed({ supabase, lang }: { supabase: Client; lang: "fr" | "en" }) {
+  const fr = lang === "fr";
+  const { data, error } = await supabase.rpc("web_vitals_summary", { days: 7 });
+  if (error) {
+    return <p className="m-4 rounded-2xl border border-orange/40 bg-orange-soft p-5 text-[14px]">{fr ? "La mesure de vitesse attend la migration 0024." : "Speed tracking is waiting for migration 0024."}</p>;
+  }
+  const rows = (data ?? []) as { route: string; metric: string; device: string; p75: number; samples: number; good_share: number }[];
+  const fmt = (m: string, v: number) => (VITALS[m].unit === "cls" ? (v / 1000).toFixed(2) : v >= 1000 ? `${(v / 1000).toFixed(1)} s` : `${Math.round(v)} ms`);
+  const tone = (m: string, v: number) => (v <= VITALS[m].good ? "text-green-deep" : v >= VITALS[m].poor ? "text-orange" : "text-ink");
+  // Whole site, every page together, phones first.
+  const overall = Object.keys(VITALS).map((m) => {
+    const rs = rows.filter((r) => r.metric === m);
+    const n = rs.reduce((s, r) => s + Number(r.samples), 0);
+    const p = n ? rs.reduce((s, r) => s + r.p75 * Number(r.samples), 0) / n : 0;
+    const good = n ? rs.reduce((s, r) => s + r.good_share * Number(r.samples), 0) / n : 0;
+    return { m, n, p, good };
+  });
+  const pages = Array.from(new Set(rows.filter((r) => r.metric === "LCP").sort((a, b) => b.samples - a.samples).map((r) => r.route))).slice(0, 15);
+  return (
+    <div>
+      <p className="px-4 pt-4 text-[14px] text-muted">
+        {fr
+          ? "Mesuré sur les téléphones des membres (une visite sur quatre), sur 7 jours. Le chiffre est le 75e centile : 3 visites sur 4 font mieux. Vert = bon selon Google, orange = à améliorer."
+          : "Measured on members' phones (one visit in four), over 7 days. The figure is the 75th percentile: 3 visits in 4 do better. Green = good by Google's bar, orange = needs work."}
+      </p>
+      <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3">
+        {overall.map((o) => (
+          <div key={o.m} className="card p-3">
+            <p className="text-[12px] text-muted">{VITALS[o.m][lang]}</p>
+            <p className={`mt-1 font-display text-[24px] font-bold ${o.n ? tone(o.m, o.p) : "text-muted"}`}>{o.n ? fmt(o.m, o.p) : "—"}</p>
+            <p className="text-[12px] text-muted">{o.n ? `${Math.round(o.good * 100)} % ${fr ? "bonnes" : "good"} · ${o.n}` : fr ? "pas encore de mesure" : "no data yet"}</p>
+          </div>
+        ))}
+      </div>
+      {pages.length > 0 && (
+        <table className="w-full text-[13px]">
+          <thead>
+            <tr className="border-y border-line text-left text-muted">
+              <th className="px-4 py-2 font-semibold">{fr ? "Page" : "Page"}</th>
+              <th className="px-2 py-2 font-semibold">LCP</th>
+              <th className="px-2 py-2 font-semibold">INP</th>
+              <th className="px-4 py-2 font-semibold">CLS</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pages.map((route) => (
+              <tr key={route} className="border-b border-line">
+                <td className="max-w-[40vw] truncate px-4 py-2 font-mono">{route}</td>
+                {(["LCP", "INP", "CLS"] as const).map((m, i) => {
+                  const rs = rows.filter((r) => r.route === route && r.metric === m);
+                  const n = rs.reduce((s, r) => s + Number(r.samples), 0);
+                  const p = n ? rs.reduce((s, r) => s + r.p75 * Number(r.samples), 0) / n : 0;
+                  return <td key={m} className={`${i === 2 ? "px-4" : "px-2"} py-2 font-semibold ${n ? tone(m, p) : "text-muted"}`}>{n ? fmt(m, p) : "—"}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
 
 async function Live({ supabase, lang, ownerId }: { supabase: Client; lang: "fr" | "en"; ownerId: string }) {
   const snap = await commandCenterSnapshot(null);

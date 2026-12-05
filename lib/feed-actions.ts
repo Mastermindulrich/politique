@@ -5,9 +5,10 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 
 // "Load more" server actions for <Feed>. Each takes (before, count) as its last two arguments.
 
-export async function loadForYou(_before: string, count: number) {
+/** `anchor` is the moment the feed was opened, carried on each post as created_at_sort. */
+export async function loadForYou(anchor: string, count: number) {
   const viewer = await getViewer();
-  return fetchForYou(await createClient(), viewer?.id ?? null, count);
+  return fetchForYou(await createClient(), viewer?.id ?? null, count, anchor);
 }
 
 export async function loadFollowing(before: string) {

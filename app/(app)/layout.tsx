@@ -9,6 +9,8 @@ import { callsConfigured, inboxTopic } from "@/lib/calls";
 import { CallProvider } from "../components/call/call-provider";
 import { AppSetup } from "../components/shell/app-setup";
 import { ActivityPing } from "../components/shell/activity-ping";
+import { DebugConsole } from "../components/shell/debug-console";
+import { WebVitals } from "../components/shell/web-vitals";
 
 export const dynamic = "force-dynamic";
 
@@ -68,11 +70,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </p>
       )}
       {viewer && <PrefsSync theme={viewer.theme} lang={viewer.lang} />}
+      <WebVitals />
       {viewer ? (
         <CallProvider viewerId={viewer.id} inbox={inboxTopic(viewer.id)} enabled={callsConfigured() && allowed(settings, "messages", staff)} lang={lang}>
           <Shell viewer={viewer} lang={lang}>{children}</Shell>
           <AppSetup viewerId={viewer.id} lang={lang} />
           <ActivityPing />
+          <DebugConsole owner={Boolean(viewer.is_owner)} />
         </CallProvider>
       ) : (
         <Shell viewer={viewer} lang={lang}>{children}</Shell>

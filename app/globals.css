@@ -774,6 +774,15 @@ html .kb-fit > [role="dialog"]:not(.sheet-full) {
   .live-dot::after, .feed-new, .tile-bump { animation: none; }
 }
 
+/* Long feeds stay smooth: the browser skips laying out and painting posts far off screen and keeps
+   their last size, so scrolling and memory stay light after hundreds of posts (the idea behind
+   list virtualization, done by the browser). A post with its desktop menu open keeps painting so
+   the menu is not cut off. */
+.feed-item { content-visibility: auto; contain-intrinsic-size: auto 360px; }
+.feed-item:has([role="menu"]) { content-visibility: visible; }
+/* The pictures of the home tabs that slide in under the finger (shell/tabs.tsx) are a screen tall:
+   they paint whole, so nothing can arrive blank mid-swipe. */
+.tab-shot .feed-item { content-visibility: visible; }
 /* ------------------------------------------------------------------ *
  * Phone tab bar (app/components/shell/nav.tsx MobileNav), iOS 26/27 style: a floating glass capsule
  * with a lens that slides to the tab you tap, and follows your finger when you drag along the bar.
@@ -1016,3 +1025,7 @@ html.glass-lite .fab-glass {
 @media (prefers-reduced-motion: reduce) {
   .heart-burst.is-on { animation: fade-in 0.3s ease-out reverse both; }
 }
+
+/* Photo cropper (app/components/ui/image-cropper.tsx): a round frame for profile photos. */
+.image-cropper cropper-selection.round { border-radius: 9999px; box-shadow: 0 0 0 2px rgba(255,255,255,0.9); }
+.image-cropper cropper-canvas { background-color: #000; }

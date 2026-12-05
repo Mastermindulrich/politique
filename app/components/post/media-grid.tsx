@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Media } from "@/lib/types";
 import { haptic } from "@/lib/haptics";
 import { PhotoViewer } from "../ui/photo-viewer";
+import { thumbHashUrl } from "@/lib/thumbhash";
 
 type Lang = "fr" | "en";
 
@@ -59,7 +60,7 @@ export function MediaGrid({ media, lowData = false, compact = false, lang = "fr"
               <Clip media={m} lang={lang} />
             ) : (
               <button type="button" aria-label={l.photo} onClick={() => setOpen(shotIndex(i))} className="block h-full w-full active:scale-100">
-                <img src={m.url} alt={m.alt ?? ""} loading="lazy" decoding="async" width={m.width} height={m.height} className={`h-full w-full object-cover ${n === 1 ? "max-h-[520px]" : "aspect-square"}`} />
+                <Photo media={m} className={`h-full w-full object-cover ${n === 1 ? "max-h-[520px]" : "aspect-square"}`} />
               </button>
             )}
           </div>
@@ -69,6 +70,41 @@ export function MediaGrid({ media, lowData = false, compact = false, lang = "fr"
         <PhotoViewer images={shots.map((m) => ({ url: m.url, alt: m.alt }))} index={open} lang={lang} onClose={() => setOpen(null)} />
       )}
     </>
+  );
+}
+
+/**
+ * A photo that shows its blurred ThumbHash preview at once and fades in when it has loaded, like
+ * the photos in the big native apps. Photos posted before previews existed simply load as before.
+ */
+function Photo({ media, className }: { media: Media; className: string }) {
+  const preview = thumbHashUrl(media.thumbhash);
+  const img = useRef<HTMLImageElement>(null);
+  const [ready, setReady] = useState(!preview);
+  // A photo already in the cache can finish before React listens for "load".
+  useEffect(() => {
+    if (img.current?.complete && img.current.naturalWidth > 0) setReady(true);
+  }, []);
+  const photo = (
+    <img
+      ref={img}
+      src={media.url}
+      alt={media.alt ?? ""}
+      loading="lazy"
+      decoding="async"
+      width={media.width}
+      height={media.height}
+      onLoad={() => setReady(true)}
+      onError={() => setReady(true)}
+      className={`${className} ${preview ? `transition-opacity duration-300 ${ready ? "opacity-100" : "opacity-0"}` : ""}`}
+    />
+  );
+  if (!preview) return photo;
+  // The preview sits behind the photo (on the photo itself it would fade out with it).
+  return (
+    <span className="block h-full w-full bg-cover bg-center" style={{ backgroundImage: `url(${preview})` }}>
+      {photo}
+    </span>
   );
 }
 
