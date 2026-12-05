@@ -313,6 +313,32 @@ function dropGhost(ghost: HTMLElement | null, fade = 0) {
   window.setTimeout(put, fade + 20);
 }
 
+/**
+ * Resolves once the screen in these panels is on the glass: the photos in view have loaded and
+ * been decoded, and a frame has been drawn with them. Never waits more than a third of a second.
+ */
+function painted(panels: HTMLElement[]): Promise<void> {
+  const vh = window.innerHeight;
+  const imgs = panels.flatMap((p) => Array.from(p.querySelectorAll("img"))).filter((img) => {
+    const r = img.getBoundingClientRect();
+    return r.bottom > 0 && r.top < vh && r.width > 0;
+  }).slice(0, 24);
+  const ready = Promise.all(
+    imgs.map((img) => {
+      img.loading = "eager";
+      const loaded = img.complete ? Promise.resolve() : new Promise<void>((ok) => {
+        img.addEventListener("load", () => ok(), { once: true });
+        img.addEventListener("error", () => ok(), { once: true });
+      });
+      return loaded.then(() => img.decode?.().catch(() => {}));
+    }),
+  );
+  const cap = new Promise<void>((ok) => window.setTimeout(ok, 320));
+  return Promise.race([ready, cap]).then(
+    () => new Promise<void>((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok()))),
+  );
+}
+
 /** While content slides sideways it must not widen the page, nor spill over the columns beside it. */
 const clip = (main: HTMLElement | null, on: boolean) => {
   if (main) main.style.overflowX = on ? "clip" : "";
@@ -519,8 +545,23 @@ export function Tabs({ label, items, className = "", pager = false, preview = tr
         el.classList.add(cls);
         el.addEventListener("animationend", () => el.classList.remove(cls), { once: true });
       }
-      dropGhost(h.ghost, real ? 140 : 200);
       const main = h.main ?? (strip.closest("main") as HTMLElement | null);
+      if (real) {
+        // The picture is the very screen that is now under it. Fading one into the other showed
+        // both at half strength for a few frames, which reads as a blink (the text thickens, the
+        // photos ghost). So the picture stays until the screen under it is painted, photos
+        // included, and then simply goes: two identical images swapped are not seen.
+        // The screen stays hidden meanwhile: the picture has no ground of its own, and the same
+        // text drawn twice, one copy over the other, looks bold for as long as both are there.
+        for (const el of fresh) if (el.isConnected) el.style.visibility = "hidden";
+        void painted(fresh).then(() => {
+          for (const el of fresh) if (el.isConnected) el.style.visibility = "";
+          dropGhost(h.ghost);
+          clip(main, false);
+        });
+        return;
+      }
+      dropGhost(h.ghost, 200);
       if (h.ghost) clip(main, false);
       else {
         clip(main, true);
