@@ -7,6 +7,7 @@ projects is used in POLITIQUE.
 | Project | What POLITIQUE takes from it | Licence |
 |---|---|---|
 | [X For You algorithm](https://github.com/xai-org/x-algorithm), X Corp. / xAI | The ranking rules of "Pour vous" (action weights, author diversity, new-author boost, seen-post and muted-word filters) and the idea of the "Sous le capot" page, re-written in SQL in `supabase/migrations/0020_feed_controls.sql` | Apache-2.0 |
+| [Community Notes](https://github.com/twitter/communitynotes), X Corp. | The Notes de contexte model: matrix factorization with the same regularization and thresholds to show a note only when raters who usually disagree find it helpful, re-written in TypeScript in `lib/notes-scorer.ts` (no code copied) | Apache-2.0 |
 | [twitter-text](https://github.com/twitter/twitter-text), Twitter, Inc. | Finding links, #hashtags and @mentions in posts (`lib/text-entities.ts`) | Apache-2.0 |
 | [Bluesky social-app](https://github.com/bluesky-social/social-app), Bluesky Social PBC | The ideas of thread gates ("Qui peut répondre"), hidden replies and starter packs ("Listes à suivre"), re-written in `supabase/migrations/0022_conversation_controls.sql`; no code copied | MIT |
 | [ThumbHash](https://github.com/evanw/thumbhash), Evan Wallace | Blurred photo previews while photos load (`lib/thumbhash.ts`, npm package `thumbhash`) | MIT |

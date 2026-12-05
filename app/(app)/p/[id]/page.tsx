@@ -5,6 +5,7 @@ import { ReplyBox } from "./reply-box";
 import { HiddenReplies } from "./hidden-replies";
 import { replyPolicyLabel } from "@/lib/reply-policy";
 import { LabelForm } from "./label-form";
+import { PostNotes, type NoteRow } from "@/app/components/notes/note-list";
 import { PostCard } from "@/app/components/post/post-card";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
 import { fetchPost, fetchThread } from "@/lib/data/posts";
@@ -22,8 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return { title, description, openGraph: { title, description, type: "article" } };
 }
 
-export default async function PostPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function PostPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ note?: string }> }) {
   const { id } = await params;
+  const startNote = (await searchParams).note === "1";
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const viewer = await getViewer();
   const lang = viewer?.lang ?? (await getLang());
@@ -45,11 +47,14 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
 
   const { ancestors, replies } = await fetchThread(supabase, post, viewer?.id ?? null);
   const root = ancestors[0] ?? post;
-  const [, gate] = await Promise.all([
+  const [, gate, notesRes] = await Promise.all([
     supabase.rpc("record_views", { ids: [post.id] }),
     // Before 0022 runs the function does not exist: everyone may reply, as before.
     viewer ? supabase.rpc("can_reply", { parent: post.id }) : Promise.resolve({ data: false, error: null }),
+    // Notes de contexte (0023); before it runs, the section is simply left out.
+    viewer ? supabase.rpc("notes_for_post", { pid: post.id }) : Promise.resolve({ data: null, error: null }),
   ]);
+  const notes = (notesRes.error ? null : notesRes.data) as NoteRow[] | null;
   const canReply = Boolean(viewer) && (gate.error ? true : gate.data !== false);
   const rootPolicy = root.reply_policy ?? "everyone";
   const shown = replies.filter((r) => !r.hidden_by_author);
@@ -63,6 +68,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
       ))}
       <PostCard post={post} viewerId={viewer?.id ?? null} lang={lang} lowData={viewer?.low_data} variant="detail" isModerator={isMod} />
       {canLabel && <LabelForm postId={post.id} lang={lang} />}
+      {viewer && notes && <PostNotes key={startNote ? "write" : "read"} postId={post.id} lang={lang} notes={notes} canWrite={viewer.id !== post.author_id && !post.is_hidden} startWriting={startNote} />}
       {viewer && canReply && (
         <div className="border-b border-line px-4 py-3">
           <ReplyBox lang={lang} parentId={post.id} replyTo={post.author.handle} />

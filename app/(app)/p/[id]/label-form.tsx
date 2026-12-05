@@ -21,7 +21,7 @@ export function LabelForm({ postId, lang }: { postId: string; lang: "fr" | "en" 
     return (
       <div className="border-b border-line px-4 py-2">
         <button type="button" className="text-[13px] font-semibold text-green-deep" onClick={() => setOpen(true)}>
-          + {lang === "fr" ? "Ajouter un contexte ou une vérification" : "Add context or a fact-check"}
+          + {lang === "fr" ? "Ajouter une étiquette de vérification (modération)" : "Add a fact-check label (moderation)"}
         </button>
       </div>
     );

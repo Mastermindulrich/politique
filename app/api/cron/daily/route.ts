@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import { fetchPharmacyWeek } from "@/lib/pharmacy-import";
 import { createServiceClient } from "@/lib/supabase/server";
+import { runNotesScoring } from "@/lib/notes-run";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 /**
  * Once a day (vercel.json, 07:00 Abidjan): document reminders, then this week's on-duty
- * pharmacies when they are not loaded yet. Vercel sends "Authorization: Bearer CRON_SECRET".
+ * pharmacies when they are not loaded yet, then the Notes de contexte scores. Vercel sends "Authorization: Bearer CRON_SECRET".
  */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
@@ -24,5 +25,6 @@ export async function GET(req: Request) {
     const { count } = await svc.from("pharmacies_garde").select("id", { count: "exact", head: true }).lte("starts_on", today).gte("ends_on", today);
     out.pharmacies = count ? `already ${count}` : await fetchPharmacyWeek().catch((e: unknown) => ({ ok: false, error: String(e) }));
   }
+  out.notes = await runNotesScoring({ force: true }).catch((e: unknown) => String(e));
   return NextResponse.json({ ok: true, ...out });
 }

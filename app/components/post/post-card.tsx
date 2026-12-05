@@ -1,5 +1,6 @@
 "use client";
 
+import { ContextNoteBox } from "./context-note";
 import Link from "next/link";
 import { joinHref } from "@/lib/join";
 import { useRouter } from "next/navigation";
@@ -30,8 +31,8 @@ import { useToast } from "../ui/toast";
 
 /** Words this card needs that are not in the shared dictionaries yet. */
 const L = {
-  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment.", notInterested: "Pas intéressé par ce post", dismissed: "Merci. Vous verrez moins de posts comme celui-ci.", undo: "Annuler", newVoice: "Nouvelle voix sur POLITIQUE", whoReplies: "Qui peut répondre", hideReply: "Masquer cette réponse", showReply: "Réafficher cette réponse", replyHidden: "Réponse masquée. Elle reste visible sous « Réponses masquées ».", replyShown: "Réponse réaffichée", policySaved: "Réglage enregistré" },
-  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again.", notInterested: "Not interested in this post", dismissed: "Thanks. You'll see fewer posts like this.", undo: "Undo", newVoice: "New voice on POLITIQUE", whoReplies: "Who can reply", hideReply: "Hide this reply", showReply: "Unhide this reply", replyHidden: "Reply hidden. It stays under “Hidden replies”.", replyShown: "Reply shown again", policySaved: "Setting saved" },
+  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment.", notInterested: "Pas intéressé par ce post", dismissed: "Merci. Vous verrez moins de posts comme celui-ci.", undo: "Annuler", newVoice: "Nouvelle voix sur POLITIQUE", whoReplies: "Qui peut répondre", hideReply: "Masquer cette réponse", showReply: "Réafficher cette réponse", replyHidden: "Réponse masquée. Elle reste visible sous « Réponses masquées ».", replyShown: "Réponse réaffichée", policySaved: "Réglage enregistré", addNote: "Proposer une note de contexte" },
+  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again.", notInterested: "Not interested in this post", dismissed: "Thanks. You'll see fewer posts like this.", undo: "Undo", newVoice: "New voice on POLITIQUE", whoReplies: "Who can reply", hideReply: "Hide this reply", showReply: "Unhide this reply", replyHidden: "Reply hidden. It stays under “Hidden replies”.", replyShown: "Reply shown again", policySaved: "Setting saved", addNote: "Propose a context note" },
 };
 
 type Props = {
@@ -174,6 +175,8 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     });
   }
   // "Pas intéressé": only offered in "Pour vous", on other people's posts.
+  // Notes de contexte go on posts that start a conversation, by anyone but their author.
+  const canNote = canAct && !mine && post.kind !== "reply" && !post.is_hidden;
   const canDismiss = canAct && !mine && showReason && variant === "feed";
   function notInterested() {
     setMenu(false);
@@ -241,6 +244,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     ...(mine && startsConversation ? [{ label: w.whoReplies, hint: replyPolicyLabel(policy, lang, "menu"), onSelect: () => setPolicySheet(true), icon: <I.reply className="h-[18px] w-[18px]" /> }] : []),
     ...(canHideReply ? [{ label: tucked ? w.showReply : w.hideReply, onSelect: toggleTucked, icon: <I.eye className="h-[18px] w-[18px]" /> }] : []),
     ...(canDismiss ? [{ label: w.notInterested, onSelect: notInterested, icon: <I.x className="h-[18px] w-[18px]" /> }] : []),
+    ...(canNote ? [{ label: w.addNote, onSelect: () => router.push(`/p/${post.id}?note=1#notes`), icon: <I.check className="h-[18px] w-[18px]" /> }] : []),
     ...(canAct && viewerId !== post.author_id ? [{ label: t.post.report, onSelect: () => setReport(true), icon: <I.flag className="h-[18px] w-[18px]" /> }] : []),
     ...(viewerId === post.author_id || isModerator ? [{ label: t.post.delete, onSelect: remove, danger: true, icon: <I.trash className="h-[18px] w-[18px]" /> }] : []),
   ];
@@ -368,6 +372,11 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
                         <I.x className="h-[18px] w-[18px]" /> {w.notInterested}
                       </button>
                     )}
+                    {canNote && (
+                      <button role="menuitem" type="button" onClick={() => { setMenu(false); router.push(`/p/${post.id}?note=1#notes`); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                        <I.check className="h-[18px] w-[18px]" /> {w.addNote}
+                      </button>
+                    )}
                     {canAct && viewerId !== post.author_id && (
                       <button role="menuitem" type="button" onClick={() => { setMenu(false); setReport(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
                         <I.flag className="h-[18px] w-[18px]" /> {t.post.report}
@@ -431,6 +440,8 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               {post.quoted.media.length > 0 && <div className="mt-1 text-[13px] text-muted">{post.quoted.media.length} média{post.quoted.media.length > 1 ? "s" : ""}</div>}
             </Link>
           )}
+
+          {post.context_note && <ContextNoteBox note={post.context_note} postId={post.id} lang={lang} rateLink={!detail} />}
 
           {post.commune_id && <CommuneTag id={post.commune_id} />}
 

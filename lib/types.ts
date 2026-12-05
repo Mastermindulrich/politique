@@ -131,7 +131,13 @@ export type FeedPost = Post & {
   entities?: TextEntity[];
   /** Whether the viewer may reply, filled in only when the post limits replies. */
   can_reply?: boolean;
+  /** The Note de contexte shown under the post, when readers rated one helpful (0023). */
+  context_note?: ContextNote | null;
 };
+
+export type NoteKind = "trompeur" | "manque_contexte" | "pas_trompeur";
+/** A Note de contexte as shown under a post. Never says who wrote it. */
+export type ContextNote = { id: string; classification: NoteKind; text: string; source_url: string };
 
 export type TextEntity = { kind: "url" | "hashtag" | "mention"; start: number; end: number; value: string };
 

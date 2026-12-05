@@ -1,5 +1,5 @@
 import type { Db as SupabaseClient } from "@/lib/supabase/schema";
-import type { FeedPost, Poll, Post, PostLabel, Profile } from "@/lib/types";
+import type { ContextNote, FeedPost, Poll, Post, PostLabel, Profile } from "@/lib/types";
 import { entitiesOf } from "@/lib/text-entities";
 import { hasMutedWord } from "@/lib/muted-words";
 
@@ -27,7 +27,7 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
 
   // Posts that limit replies to "accounts the author follows": does each author follow the viewer?
   const gated = rows.filter((r) => !r.parent_id && r.reply_policy === "following" && r.author_id !== viewerId);
-  const [authorsRes, pollsRes, labelsRes, likesRes, repostsRes, bookmarksRes, votesRes, followsMeRes] = await Promise.all([
+  const [authorsRes, pollsRes, labelsRes, likesRes, repostsRes, bookmarksRes, votesRes, followsMeRes, notesRes] = await Promise.all([
     supabase.from("profiles").select(AUTHOR_COLS).in("id", authorIds),
     supabase.from("polls").select("*").in("post_id", allIds),
     supabase.from("post_labels").select("*").in("post_id", ids),
@@ -36,7 +36,12 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
     viewerId ? supabase.from("bookmarks").select("post_id").eq("user_id", viewerId).in("post_id", allIds) : Promise.resolve({ data: [] }),
     viewerId ? supabase.from("poll_votes").select("post_id, option_idx").eq("user_id", viewerId).in("post_id", allIds) : Promise.resolve({ data: [] }),
     viewerId && gated.length ? supabase.from("follows").select("follower_id").eq("followee_id", viewerId).in("follower_id", gated.map((r) => r.author_id)) : Promise.resolve({ data: [] }),
+    // Notes de contexte rated helpful (0023). Before that migration runs this simply errors: no notes.
+    supabase.rpc("shown_notes", { ids }),
   ]);
+  const notes = new Map<string, ContextNote>(
+    ((notesRes.error ? [] : notesRes.data ?? []) as (ContextNote & { post_id: string })[]).map((n) => [n.post_id, { id: n.id, classification: n.classification, text: n.text, source_url: n.source_url }]),
+  );
   const followsMe = new Set(((followsMeRes.data ?? []) as { follower_id: string }[]).map((x) => x.follower_id));
   const canReply = (r: Post) => {
     const p = r.reply_policy ?? "everyone";
@@ -73,6 +78,7 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
       bookmarked: bookmarked.has(r.id),
       voted: voted.get(r.id) ?? null,
       entities: entitiesOf(r.text),
+      context_note: notes.get(r.id) ?? null,
       can_reply: canReply(r),
     };
   });
