@@ -30,11 +30,19 @@ export function PhotoViewer({
   index = 0,
   lang,
   onClose,
+  onShow,
+  onSave,
+  saveLabel,
 }: {
   images: Shot[];
   index?: number;
   lang: Lang;
   onClose: () => void;
+  /** The photo now on screen, by its place in `images`. */
+  onShow?: (i: number) => void;
+  /** A save button at the top left, for the photo on screen. */
+  onSave?: (i: number) => void;
+  saveLabel?: string;
 }) {
   const l = L[lang];
   const [mounted, setMounted] = useState(false);
@@ -46,6 +54,9 @@ export function PhotoViewer({
   const opened = useRef(false);
 
   useEffect(() => setMounted(true), []);
+  const showRef = useRef(onShow);
+  showRef.current = onShow;
+  useEffect(() => showRef.current?.(cur), [cur]);
   useScrollLock(true);
   useOverlayHistory(true, onClose);
 
@@ -116,6 +127,24 @@ export function PhotoViewer({
         >
           {l.count(cur + 1, images.length)}
         </p>
+      )}
+
+      {onSave && (
+        <button
+          type="button"
+          aria-label={saveLabel}
+          title={saveLabel}
+          onClick={() => {
+            haptic("light");
+            onSave(cur);
+          }}
+          className="icon-btn absolute left-3 h-11 w-11 bg-white/15 text-white hover:bg-white/25 hover:text-white active:bg-white/30"
+          style={{ top: "calc(env(safe-area-inset-top) + 8px)" }}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 19h14" />
+          </svg>
+        </button>
       )}
 
       <button

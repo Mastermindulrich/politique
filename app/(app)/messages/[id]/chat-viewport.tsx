@@ -101,6 +101,21 @@ export function ChatViewport({ children }: { children: React.ReactNode }) {
     el?.addEventListener("pointerup", onUp);
     el?.addEventListener("pointercancel", onUp);
 
+    // The header and the message box float over the list (Liquid Glass): the list keeps their
+    // heights as padding so its first and last messages are never under them. When the box grows
+    // (a second line, a reply, the emoji panel) someone at the newest message stays there.
+    const head = el?.querySelector<HTMLElement>(".chat-head");
+    const dock = el?.querySelector<HTMLElement>(".chat-composer");
+    const ro = typeof ResizeObserver === "undefined" || !el ? null : new ResizeObserver(() => {
+      const keep = atBottom;
+      if (head) el.style.setProperty("--chat-head", `${Math.round(head.offsetHeight)}px`);
+      if (dock) el.style.setProperty("--chat-dock", `${Math.round(dock.offsetHeight)}px`);
+      const log = el.querySelector<HTMLElement>("[data-chat-log]");
+      if (log && keep) log.scrollTop = log.scrollHeight;
+    });
+    if (head) ro?.observe(head);
+    if (dock) ro?.observe(dock);
+
     fit();
     vv?.addEventListener("resize", fit);
     vv?.addEventListener("scroll", fit);
@@ -138,6 +153,7 @@ export function ChatViewport({ children }: { children: React.ReactNode }) {
 
     return () => {
       dropped = true;
+      ro?.disconnect();
       stops.forEach((s) => s.remove());
       stops = [];
       vv?.removeEventListener("resize", fit);
@@ -155,7 +171,7 @@ export function ChatViewport({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div ref={ref} data-keyboard="closed" className="chat-viewport fixed inset-x-0 top-0 z-50 flex h-[100dvh] flex-col bg-bg sm:static sm:z-auto sm:h-screen">
+    <div ref={ref} data-keyboard="closed" className="chat-viewport fixed inset-x-0 top-0 z-50 flex h-[100dvh] flex-col overflow-hidden bg-bg sm:relative sm:z-auto sm:h-screen">
       {children}
     </div>
   );

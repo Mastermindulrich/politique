@@ -42,9 +42,10 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
 
   return (
     <ChatViewport>
-      <div className="z-10 flex min-h-[56px] flex-none items-center gap-3 border-b border-line/70 bg-bg/85 px-3 py-2 backdrop-blur-xl sm:px-4" style={{ paddingTop: "max(env(safe-area-inset-top), 8px)" }}>
+      {/* Liquid Glass: the header floats over the conversation, which scrolls on underneath it. */}
+      <div className="chat-head bar absolute inset-x-0 top-0 z-30 flex min-h-[56px] items-center gap-3 border-b px-3 py-2 sm:px-4" style={{ paddingTop: "max(env(safe-area-inset-top), 8px)" }}>
         {/* A real back: the list comes back where it was, and the phone's back gesture agrees. */}
-        <BackButton to="/messages" label={viewer.lang === "fr" ? "Retour" : "Back"} className="tap relative -ml-1 flex h-9 w-9 before:absolute before:-inset-1 before:content-[''] flex-none items-center justify-center rounded-full hover:bg-paper active:bg-line/70">
+        <BackButton to="/messages" label={viewer.lang === "fr" ? "Retour" : "Back"} className="glass-btn -ml-1">
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>
         </BackButton>
         {group && (

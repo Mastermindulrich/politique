@@ -950,3 +950,69 @@ html.glass-lite .fab-glass {
     padding-bottom: 10px;
   }
 }
+
+/* The message raised out of the conversation while its reactions and actions are open
+   (reactions.tsx): it lifts from where it was, a touch larger, like a context menu on iOS. */
+.react-lift {
+  transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.25, 1.12);
+  filter: drop-shadow(0 12px 28px rgb(0 0 0 / 0.22));
+  animation: react-lift 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+}
+@keyframes react-lift { from { scale: 0.97; } 60% { scale: 1.03; } to { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .react-lift { transition: none; animation: none; } }
+
+/* Conversation (Liquid Glass): the list runs under the floating header and message box. Their
+   heights come from chat-viewport.tsx; the fallbacks are their usual size, for the first paint. */
+.chat-viewport {
+  --chat-head: calc(max(env(safe-area-inset-top), 8px) + 56px);
+  --chat-dock: calc(env(safe-area-inset-bottom) + 66px);
+}
+.chat-log {
+  padding-top: calc(var(--chat-head) + 8px);
+  padding-bottom: calc(var(--chat-dock) + 10px);
+  scroll-padding-top: var(--chat-head);
+  scroll-padding-bottom: var(--chat-dock);
+}
+.chat-jump {
+  bottom: calc(var(--chat-dock) + 14px);
+}
+/* Under the message box the conversation thins out, so the glass reads clearly over any message. */
+.chat-composer {
+  isolation: isolate;
+}
+.chat-composer::before {
+  content: "";
+  position: absolute;
+  inset: -18px 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(var(--bg) / 0), rgb(var(--bg) / 0.55) 38%, rgb(var(--bg) / 0.82));
+}
+/* The reply arrow beside a message pulled to the right: it pops once the pull is far enough. */
+.reply-hint {
+  will-change: transform, opacity;
+}
+.reply-hint > svg {
+  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.6);
+}
+.reply-hint.is-ready > svg {
+  transform: scale(1.25);
+}
+/* A double tap on a message: a heart where the finger was. */
+.heart-burst {
+  opacity: 0;
+  text-align: center;
+}
+.heart-burst.is-on {
+  animation: heart-burst 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes heart-burst {
+  0% { opacity: 0; transform: scale(0.3); }
+  25% { opacity: 1; transform: scale(1.15); }
+  45% { transform: scale(0.95); }
+  70% { opacity: 1; transform: scale(1) translateY(-6px); }
+  100% { opacity: 0; transform: scale(0.9) translateY(-22px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart-burst.is-on { animation: fade-in 0.3s ease-out reverse both; }
+}

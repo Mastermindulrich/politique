@@ -287,7 +287,7 @@ export function ComposerPanel({ lang, tab, setTab, gifs, onEmoji, onSticker, onG
     ...(gifs ? [{ key: "gifs" as const, label: t.gifs }] : []),
   ];
   return (
-    <div className="dock-sheet mb-2 rounded-3xl bg-bg p-2 ring-1 ring-line/70">
+    <div className="dock-sheet glass-thick glass-float mb-2 rounded-[28px] p-2">
       <div className="no-scrollbar snap-x mb-2 flex gap-1 overflow-x-auto rounded-full bg-paper p-1" role="tablist">
         {tabs.map((x) => (
           <button key={x.key} type="button" role="tab" aria-selected={tab === x.key} onClick={() => { haptic("selection"); setTab(x.key); }} className={`h-10 flex-1 snap-start rounded-full text-[14px] font-semibold transition ${tab === x.key ? "bg-bg text-ink shadow-sm ring-1 ring-line/60" : "text-muted hover:text-ink"}`}>
