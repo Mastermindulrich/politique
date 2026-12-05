@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
+
+const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect;
 import { recordViews } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
@@ -70,7 +72,8 @@ export function Feed({ initial, viewerId, lang, lowData, isModerator, showReason
     };
   }, [cacheKey]);
 
-  useEffect(() => {
+  // Before the first paint, so a feed that comes back is never seen at the top and then jump.
+  useIsoLayout(() => {
     const y = restored.current?.scrollY ?? 0;
     restored.current = null;
     if (y > 0) window.scrollTo(0, y);
