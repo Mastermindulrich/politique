@@ -39,7 +39,7 @@ const postSchema = z.object({
   /** The link card the composer already fetched (signed by the server), or noLink when the author removed it. */
   link: z.object({ preview: z.object({ url: z.string(), title: z.string(), description: z.string().optional(), image: z.string().optional(), site: z.string() }), sig: z.string() }).nullable().optional(),
   noLink: z.boolean().optional(),
-  /** Who may reply, on a post that starts a conversation (0021_conversation_controls.sql). */
+  /** Who may reply, on a post that starts a conversation (0022_conversation_controls.sql). */
   replyPolicy: z.enum(["everyone", "following", "mentioned", "nobody"]).optional(),
 });
 

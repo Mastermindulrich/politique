@@ -47,7 +47,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
   const root = ancestors[0] ?? post;
   const [, gate] = await Promise.all([
     supabase.rpc("record_views", { ids: [post.id] }),
-    // Before 0021 runs the function does not exist: everyone may reply, as before.
+    // Before 0022 runs the function does not exist: everyone may reply, as before.
     viewer ? supabase.rpc("can_reply", { parent: post.id }) : Promise.resolve({ data: false, error: null }),
   ]);
   const canReply = Boolean(viewer) && (gate.error ? true : gate.data !== false);

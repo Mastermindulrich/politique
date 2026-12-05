@@ -1,4 +1,4 @@
--- 0021: who can reply, hidden replies and follow packs. After Bluesky's thread gates and
+-- 0022: who can reply, hidden replies and follow packs. After Bluesky's thread gates and
 -- starter packs (github.com/bluesky-social/social-app, MIT), rebuilt for POLITIQUE.
 --
 --   * posts.reply_policy: on a post that starts a conversation, who may answer it:

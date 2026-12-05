@@ -1,4 +1,4 @@
-// Checks for 0021_conversation_controls.sql: who can reply, hidden replies, follow packs.
+// Checks for 0022_conversation_controls.sql: who can reply, hidden replies, follow packs.
 // Run: node tests/conversation-controls.test.mjs
 import { PGlite } from "@electric-sql/pglite";
 import { citext } from "@electric-sql/pglite/contrib/citext";
@@ -23,7 +23,7 @@ await db.exec(`
   create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
 `);
 for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) await db.exec(readFileSync(new URL(f, dir), "utf8"));
-await db.exec(readFileSync(new URL("0021_conversation_controls.sql", dir), "utf8")); // safe to run twice
+await db.exec(readFileSync(new URL("0022_conversation_controls.sql", dir), "utf8")); // safe to run twice
 await db.exec(readFileSync(new URL("../supabase/seed/ci_geo.sql", import.meta.url), "utf8"));
 await db.exec(`set search_path = politique, public;
   grant usage on schema auth, storage to anon, authenticated;

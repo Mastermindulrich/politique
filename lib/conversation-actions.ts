@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient, getViewer } from "@/lib/supabase/server";
 
-/** Who can reply and hidden replies (0021_conversation_controls.sql). The database checks who may. */
+/** Who can reply and hidden replies (0022_conversation_controls.sql). The database checks who may. */
 
 type Result = { ok: true } | { ok: false; error: string };
 const uuid = z.string().uuid();

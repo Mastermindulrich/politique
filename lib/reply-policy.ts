@@ -1,4 +1,4 @@
-/** Who can reply to a conversation (0021_conversation_controls.sql), after Bluesky's thread gates. */
+/** Who can reply to a conversation (0022_conversation_controls.sql), after Bluesky's thread gates. */
 export const REPLY_POLICIES = ["everyone", "following", "mentioned", "nobody"] as const;
 export type ReplyPolicy = (typeof REPLY_POLICIES)[number];
 

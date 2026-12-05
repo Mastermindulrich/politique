@@ -1,5 +1,5 @@
 /**
- * Follow packs (0021_conversation_controls.sql), after Bluesky's starter packs: ready-made lists
+ * Follow packs (0022_conversation_controls.sql), after Bluesky's starter packs: ready-made lists
  * to follow in one tap. The built-in ones are made from POLITIQUE's own data; members make theirs.
  */
 export const BUILT_IN_PACKS = ["mes-elus", "gouvernement", "assemblee", "senat", "maires-abidjan", "regions", "medias"] as const;
