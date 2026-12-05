@@ -14,6 +14,7 @@ import type { FeedPost, LinkPreview, Media } from "@/lib/types";
 import { MentionSuggest, mentionAt } from "./mention-suggest";
 import { LinkCard } from "./post/link-card";
 import { I } from "./ui/icons";
+import { REPLY_POLICIES, replyPolicyLabel, type ReplyPolicy } from "@/lib/reply-policy";
 
 const MAX = 500;
 const IMAGE_MAX = 15 * 1024 * 1024;
@@ -48,6 +49,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   const [poll, setPoll] = useState<{ options: string[]; days: number } | null>(null);
   const [communeId, setCommuneId] = useState<number | null>(defaultCommuneId);
   const [showPlace, setShowPlace] = useState(false);
+  const [replyPolicy, setReplyPolicy] = useState<ReplyPolicy>("everyone");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -156,6 +158,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         poll: poll ? { options: poll.options.map((o) => o.trim()).filter(Boolean), days: poll.days } : null,
         link: link && link.preview.url === url ? link : null,
         noLink: Boolean(url && url === noCard),
+        replyPolicy: parentId ? undefined : replyPolicy,
       });
       if (!r.ok) {
         haptic("error");
@@ -167,6 +170,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
       setText("");
       setMedia([]);
       setPoll(null);
+      setReplyPolicy("everyone");
       if (areaRef.current) areaRef.current.style.height = "auto";
       onPosted?.(r.data!.id);
     });
@@ -302,6 +306,23 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
             <option value="">{t.composer.noLocation}</option>
             {communes.map((c) => (
               <option key={c.id} value={c.id}>{c.name}</option>
+            ))}
+          </select>
+        </label>
+      )}
+
+      {!parentId && (text.length > 0 || media.length > 0 || replyPolicy !== "everyone") && (
+        // Who can reply, as on X: a quiet line above the tools, the whole line is the control.
+        <label className="mb-2 inline-flex max-w-full items-center gap-1.5 rounded-full px-1 text-[14px] font-semibold text-green-deep">
+          <I.globe className="h-4 w-4 flex-none" />
+          <span className="sr-only">{lang === "fr" ? "Qui peut répondre" : "Who can reply"}</span>
+          <select
+            value={replyPolicy}
+            onChange={(e) => { haptic("selection"); setReplyPolicy(e.target.value as ReplyPolicy); }}
+            className="min-w-0 cursor-pointer appearance-none truncate bg-transparent pr-1 text-[16px] font-semibold text-green-deep focus:outline-none sm:text-[14px]"
+          >
+            {REPLY_POLICIES.map((p) => (
+              <option key={p} value={p}>{replyPolicyLabel(p, lang, "composer")}</option>
             ))}
           </select>
         </label>

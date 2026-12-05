@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
 import { notFound } from "next/navigation";
 import { ReplyBox } from "./reply-box";
+import { HiddenReplies } from "./hidden-replies";
+import { replyPolicyLabel } from "@/lib/reply-policy";
 import { LabelForm } from "./label-form";
 import { PostCard } from "@/app/components/post/post-card";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
@@ -42,7 +44,16 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
   }
 
   const { ancestors, replies } = await fetchThread(supabase, post, viewer?.id ?? null);
-  await supabase.rpc("record_views", { ids: [post.id] });
+  const root = ancestors[0] ?? post;
+  const [, gate] = await Promise.all([
+    supabase.rpc("record_views", { ids: [post.id] }),
+    // Before 0021 runs the function does not exist: everyone may reply, as before.
+    viewer ? supabase.rpc("can_reply", { parent: post.id }) : Promise.resolve({ data: false, error: null }),
+  ]);
+  const canReply = Boolean(viewer) && (gate.error ? true : gate.data !== false);
+  const rootPolicy = root.reply_policy ?? "everyone";
+  const shown = replies.filter((r) => !r.hidden_by_author);
+  const tucked = replies.filter((r) => r.hidden_by_author);
 
   return (
     <>
@@ -52,15 +63,25 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
       ))}
       <PostCard post={post} viewerId={viewer?.id ?? null} lang={lang} lowData={viewer?.low_data} variant="detail" isModerator={isMod} />
       {canLabel && <LabelForm postId={post.id} lang={lang} />}
-      {viewer && (
+      {viewer && canReply && (
         <div className="border-b border-line px-4 py-3">
           <ReplyBox lang={lang} parentId={post.id} replyTo={post.author.handle} />
         </div>
       )}
+      {viewer && !canReply && rootPolicy !== "everyone" && (
+        <p className="border-b border-line px-4 py-3.5 text-[14px] text-muted">{replyPolicyLabel(rootPolicy, lang, "note")}.</p>
+      )}
       <h2 className="sr-only">{t.post.replies}</h2>
-      {replies.map((r) => (
-        <PostCard key={r.id} post={r} viewerId={viewer?.id ?? null} lang={lang} lowData={viewer?.low_data} isModerator={isMod} />
+      {shown.map((r) => (
+        <PostCard key={r.id} post={r} viewerId={viewer?.id ?? null} lang={lang} lowData={viewer?.low_data} isModerator={isMod} rootAuthorId={root.author_id} />
       ))}
+      {tucked.length > 0 && (
+        <HiddenReplies lang={lang} count={tucked.length}>
+          {tucked.map((r) => (
+            <PostCard key={r.id} post={r} viewerId={viewer?.id ?? null} lang={lang} lowData={viewer?.low_data} isModerator={isMod} rootAuthorId={root.author_id} />
+          ))}
+        </HiddenReplies>
+      )}
     </>
   );
 }

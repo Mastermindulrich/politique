@@ -93,6 +93,10 @@ export type Post = {
   view_count: number;
   is_pinned: boolean;
   is_hidden: boolean;
+  /** Who may reply (0021). Missing before that migration runs. */
+  reply_policy?: "everyone" | "following" | "mentioned" | "nobody";
+  /** A reply the conversation's author tucked away under "Réponses masquées" (0021). */
+  hidden_by_author?: boolean;
   created_at: string;
   edited_at: string | null;
   deleted_at: string | null;
@@ -123,6 +127,8 @@ export type FeedPost = Post & {
   created_at_sort?: string;
   /** Links, #hashtags and @mentions found by twitter-text on the server; see lib/text-entities.ts. */
   entities?: TextEntity[];
+  /** Whether the viewer may reply, filled in only when the post limits replies. */
+  can_reply?: boolean;
 };
 
 export type TextEntity = { kind: "url" | "hashtag" | "mention"; start: number; end: number; value: string };

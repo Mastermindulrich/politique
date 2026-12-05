@@ -20,6 +20,9 @@ const fr = {
   },
   errors: {
     rate_limit: "Vous allez trop vite. Patientez un instant avant de réessayer.",
+    replies_restricted: "L'auteur a limité qui peut répondre à cette conversation.",
+    pack_limit: "Vous avez déjà créé 20 listes.",
+    pack_full: "Une liste compte 150 personnes au maximum.",
     duplicate_post: "Vous venez de publier ce même texte.",
     blocked_term: "Ce texte contient un mot qui n'est pas autorisé sur POLITIQUE.",
     too_many_links: "Trop de liens dans ce texte (quatre au maximum).",
@@ -49,6 +52,9 @@ const en: typeof fr = {
   },
   errors: {
     rate_limit: "You are going too fast. Wait a moment before trying again.",
+    replies_restricted: "The author has limited who can reply to this conversation.",
+    pack_limit: "You have already made 20 packs.",
+    pack_full: "A pack holds 150 people at most.",
     duplicate_post: "You just posted this same text.",
     blocked_term: "This text contains a word that is not allowed on POLITIQUE.",
     too_many_links: "Too many links in this text (four at most).",

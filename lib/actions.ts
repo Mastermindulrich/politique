@@ -39,19 +39,21 @@ const postSchema = z.object({
   /** The link card the composer already fetched (signed by the server), or noLink when the author removed it. */
   link: z.object({ preview: z.object({ url: z.string(), title: z.string(), description: z.string().optional(), image: z.string().optional(), site: z.string() }), sig: z.string() }).nullable().optional(),
   noLink: z.boolean().optional(),
+  /** Who may reply, on a post that starts a conversation (0021_conversation_controls.sql). */
+  replyPolicy: z.enum(["everyone", "following", "mentioned", "nobody"]).optional(),
 });
 
 export async function createPost(input: z.infer<typeof postSchema>): Promise<Result<{ id: string }>> {
   const viewer = await viewerOrFail();
   const parsed = postSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid" };
-  const { text, parentId, quotedId, media, communeId, poll, visibility, link, noLink } = parsed.data;
+  const { text, parentId, quotedId, media, communeId, poll, visibility, link, noLink, replyPolicy } = parsed.data;
   if (!text.trim() && !(media && media.length)) return { ok: false, error: "empty" };
   const supabase = await createClient();
   const kind = parentId ? "reply" : quotedId ? "quote" : "post";
   const { data, error } = await supabase
     .from("posts")
-    .insert({ author_id: viewer.id, kind, text: text.trim(), parent_id: parentId ?? null, quoted_id: quotedId ?? null, media: (media ?? []) as Media[], commune_id: communeId ?? null, visibility: visibility ?? "public", lang: viewer.lang })
+    .insert({ author_id: viewer.id, kind, text: text.trim(), parent_id: parentId ?? null, quoted_id: quotedId ?? null, media: (media ?? []) as Media[], commune_id: communeId ?? null, visibility: visibility ?? "public", lang: viewer.lang, ...(replyPolicy && replyPolicy !== "everyone" && !parentId ? { reply_policy: replyPolicy } : {}) })
     .select("id")
     .single();
   if (error || !data) return { ok: false, error: error?.message ?? "insert" };
