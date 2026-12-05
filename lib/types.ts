@@ -57,6 +57,8 @@ export type Media = {
   height?: number;
   duration?: number;
   poster?: string;
+  /** ThumbHash of a photo (base64, about 25 bytes): its blurred preview while it loads. */
+  thumbhash?: string;
 };
 
 /** The card shown under a post that contains a link. Fetched and written by the server. */
@@ -93,6 +95,10 @@ export type Post = {
   view_count: number;
   is_pinned: boolean;
   is_hidden: boolean;
+  /** Who may reply (0022). Missing before that migration runs. */
+  reply_policy?: "everyone" | "following" | "mentioned" | "nobody";
+  /** A reply the conversation's author tucked away under "Réponses masquées" (0022). */
+  hidden_by_author?: boolean;
   created_at: string;
   edited_at: string | null;
   deleted_at: string | null;
@@ -119,7 +125,21 @@ export type FeedPost = Post & {
   voted: number | null;
   reposted_by?: Pick<Profile, "handle" | "display_name"> | null;
   reason?: string | null;
+  /** Where the next page of this feed starts (the ranking moment for "Pour vous"). */
+  created_at_sort?: string;
+  /** Links, #hashtags and @mentions found by twitter-text on the server; see lib/text-entities.ts. */
+  entities?: TextEntity[];
+  /** Whether the viewer may reply, filled in only when the post limits replies. */
+  can_reply?: boolean;
+  /** The Note de contexte shown under the post, when readers rated one helpful (0023). */
+  context_note?: ContextNote | null;
 };
+
+export type NoteKind = "trompeur" | "manque_contexte" | "pas_trompeur";
+/** A Note de contexte as shown under a post. Never says who wrote it. */
+export type ContextNote = { id: string; classification: NoteKind; text: string; source_url: string };
+
+export type TextEntity = { kind: "url" | "hashtag" | "mention"; start: number; end: number; value: string };
 
 export type Official = {
   id: string;

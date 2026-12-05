@@ -122,7 +122,14 @@ export default async function MyCommunePage() {
         {officials.length === 0 ? (
           <p className="px-4 py-4 text-[14px] text-muted">{placeText ? t.myOfficials.none : t.myOfficials.setLocation}</p>
         ) : (
-          <ul>{officials.map((o) => <li key={o.id}><OfficialCard o={o} lang={lang} /></li>)}</ul>
+          <>
+            <ul>{officials.map((o) => <li key={o.id}><OfficialCard o={o} lang={lang} /></li>)}</ul>
+            {officials.some((o) => o.profile_id) && (
+              <div className="px-4 pb-4 pt-1">
+                <Link href="/listes/mes-elus" className="btn-ghost btn-sm">{fr ? "Suivre tous mes élus" : "Follow all my officials"}</Link>
+              </div>
+            )}
+          </>
         )}
       </section>
 

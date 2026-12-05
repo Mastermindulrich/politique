@@ -7,6 +7,7 @@ import type { AccountType, VerificationRequest } from "@/lib/types";
 import { DEFAULT_PREFS, type Prefs } from "@/lib/notify";
 import { phoneLoginEnabled } from "@/lib/sms";
 import { SettingsView } from "./settings-view";
+import type { VisibilityReport } from "./under-the-hood";
 
 export const metadata: Metadata = { title: "Paramètres", robots: { index: false } };
 
@@ -21,7 +22,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   if (!viewer) redirect("/connexion");
   const supabase = await createClient();
 
-  const [priv, userRes, verifRes, officialsRes, blocksRes, mutesRes, notifRes] = await Promise.all([
+  const [priv, userRes, verifRes, officialsRes, blocksRes, mutesRes, notifRes, wordsRes, hoodRes] = await Promise.all([
     getMyPrivate(),
     supabase.auth.getUser(),
     supabase.from("verification_requests").select("*").eq("user_id", viewer.id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
@@ -29,6 +30,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
     supabase.from("blocks").select("blocked_id").eq("blocker_id", viewer.id).limit(200),
     supabase.from("mutes").select("muted_id").eq("muter_id", viewer.id).limit(200),
     supabase.from("notification_prefs").select("inapp, push, sound, previews, quiet_start, quiet_end").eq("user_id", viewer.id).maybeSingle(),
+    supabase.from("muted_words").select("word").eq("user_id", viewer.id).order("created_at", { ascending: false }).limit(200),
+    supabase.rpc("my_visibility_report"),
   ]);
   const notifPrefs: Prefs = { ...DEFAULT_PREFS, ...((notifRes.data as Prefs | null) ?? {}) };
   const blockedIds = ((blocksRes.data ?? []) as { blocked_id: string }[]).map((r) => r.blocked_id);
@@ -59,6 +62,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       blocked={pick(blockedIds)}
       muted={pick(mutedIds)}
       notifPrefs={notifPrefs}
+      mutedWords={((wordsRes.data ?? []) as { word: string }[]).map((w) => w.word)}
+      visibility={(hoodRes.data as VisibilityReport) ?? null}
     />
   );
 }

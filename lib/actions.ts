@@ -26,7 +26,7 @@ async function viewerOrFail() {
 // Posts
 // ---------------------------------------------------------------------------
 const mediaSchema = z.array(
-  z.object({ type: z.enum(["image", "video"]), url: z.string().url(), alt: z.string().max(400).optional(), width: z.number().optional(), height: z.number().optional(), duration: z.number().optional(), poster: z.string().optional() }),
+  z.object({ type: z.enum(["image", "video"]), url: z.string().url(), alt: z.string().max(400).optional(), width: z.number().optional(), height: z.number().optional(), duration: z.number().optional(), poster: z.string().optional(), thumbhash: z.string().max(64).regex(/^[A-Za-z0-9+/]+={0,2}$/).optional() }),
 ).max(4);
 
 const postSchema = z.object({
@@ -40,19 +40,21 @@ const postSchema = z.object({
   /** The link card the composer already fetched (signed by the server), or noLink when the author removed it. */
   link: z.object({ preview: z.object({ url: z.string(), title: z.string(), description: z.string().optional(), image: z.string().optional(), site: z.string() }), sig: z.string() }).nullable().optional(),
   noLink: z.boolean().optional(),
+  /** Who may reply, on a post that starts a conversation (0022_conversation_controls.sql). */
+  replyPolicy: z.enum(["everyone", "following", "mentioned", "nobody"]).optional(),
 });
 
 export async function createPost(input: z.infer<typeof postSchema>): Promise<Result<{ id: string }>> {
   const viewer = await viewerOrFail();
   const parsed = postSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid" };
-  const { text, parentId, quotedId, media, communeId, poll, visibility, link, noLink } = parsed.data;
+  const { text, parentId, quotedId, media, communeId, poll, visibility, link, noLink, replyPolicy } = parsed.data;
   if (!text.trim() && !(media && media.length)) return { ok: false, error: "empty" };
   const supabase = await createClient();
   const kind = parentId ? "reply" : quotedId ? "quote" : "post";
   const { data, error } = await supabase
     .from("posts")
-    .insert({ author_id: viewer.id, kind, text: text.trim(), parent_id: parentId ?? null, quoted_id: quotedId ?? null, media: (media ?? []) as Media[], commune_id: communeId ?? null, visibility: visibility ?? "public", lang: viewer.lang })
+    .insert({ author_id: viewer.id, kind, text: text.trim(), parent_id: parentId ?? null, quoted_id: quotedId ?? null, media: (media ?? []) as Media[], commune_id: communeId ?? null, visibility: visibility ?? "public", lang: viewer.lang, ...(replyPolicy && replyPolicy !== "everyone" && !parentId ? { reply_policy: replyPolicy } : {}) })
     .select("id")
     .single();
   if (error || !data) return { ok: false, error: error?.message ?? "insert" };
@@ -651,11 +653,20 @@ export async function markNotificationsRead() {
 // ---------------------------------------------------------------------------
 // Moderation (RLS enforces is_moderator / is_admin)
 // ---------------------------------------------------------------------------
-export async function moderate(input: { reportId?: string; postId?: string; userId?: string; action: "hide_post" | "unhide_post" | "suspend" | "ban" | "unban" | "dismiss"; reason?: string }): Promise<Result> {
+export async function moderate(input: { reportId?: string; reportIds?: string[]; postId?: string; userId?: string; action: "hide_post" | "unhide_post" | "suspend" | "ban" | "unban" | "dismiss" | "acknowledge"; reason?: string }): Promise<Result> {
   const viewer = await viewerOrFail();
   if (!viewer.is_moderator && !viewer.is_admin) return { ok: false, error: "forbidden" };
   const supabase = await createClient();
   const now = new Date();
+  // Every open report on the same post or account is settled together (the queue groups them).
+  const ids = Array.from(new Set([...(input.reportIds ?? []), ...(input.reportId ? [input.reportId] : [])])).filter((x) => /^[0-9a-f-]{36}$/.test(x)).slice(0, 200);
+  if (input.action === "acknowledge") {
+    // "Je m'en occupe": other moderators see who is on it, so two people don't act at once.
+    if (ids.length) await supabase.from("reports").update({ status: "reviewing", reviewed_by: viewer.id }).in("id", ids).eq("status", "open");
+    revalidatePath("/admin");
+    return { ok: true };
+  }
+  if (ids.length > 1 || (ids.length === 1 && !input.reportId)) input = { ...input, reportId: ids[0] };
   if (input.action === "hide_post" && input.postId) {
     await supabase.from("posts").update({ is_hidden: true }).eq("id", input.postId);
     await supabase.from("moderation_actions").insert({ moderator_id: viewer.id, target_user_id: input.userId ?? null, post_id: input.postId, report_id: input.reportId ?? null, action: "hide_post", reason: input.reason ?? null });
@@ -666,7 +677,7 @@ export async function moderate(input: { reportId?: string; postId?: string; user
   if (input.action === "ban" && input.userId) await supabase.rpc("mod_suspend", { uid: input.userId, until: "2999-01-01T00:00:00Z", why: input.reason ?? null });
   if (input.action === "unban" && input.userId) await supabase.rpc("mod_suspend", { uid: input.userId, until: null, why: input.reason ?? null });
   if (input.action === "dismiss") await supabase.from("moderation_actions").insert({ moderator_id: viewer.id, report_id: input.reportId ?? null, action: "dismiss", reason: input.reason ?? null });
-  if (input.reportId) await supabase.from("reports").update({ status: input.action === "dismiss" ? "dismissed" : "actioned", reviewed_by: viewer.id, reviewed_at: now.toISOString() }).eq("id", input.reportId);
+  if (ids.length) await supabase.from("reports").update({ status: input.action === "dismiss" ? "dismissed" : "actioned", reviewed_by: viewer.id, reviewed_at: now.toISOString() }).in("id", ids);
   revalidatePath("/admin");
   return { ok: true };
 }

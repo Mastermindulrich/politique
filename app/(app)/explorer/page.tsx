@@ -192,6 +192,24 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
           </span>
         </Link>
       )}
+      {!cityId && (
+        <Link href="/listes" className="tap-row flex items-center gap-3 border-b border-line px-4 py-3">
+          <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><I.people className="h-5 w-5" /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[16px] font-bold">{lang === "fr" ? "Listes à suivre" : "Follow packs"}</span>
+            <span className="block truncate text-[13px] text-muted">{lang === "fr" ? "Le Gouvernement, l'Assemblée, vos élus… en un geste" : "The Government, the Assembly, your officials… in one tap"}</span>
+          </span>
+        </Link>
+      )}
+      {!cityId && viewer && (
+        <Link href="/notes" className="tap-row flex items-center gap-3 border-b border-line px-4 py-3">
+          <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-orange-soft text-orange"><I.check className="h-5 w-5" /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[16px] font-bold">{lang === "fr" ? "Notes de contexte" : "Context notes"}</span>
+            <span className="block truncate text-[13px] text-muted">{lang === "fr" ? "Aidez à vérifier les publications, en toute neutralité" : "Help check posts, neutrally"}</span>
+          </span>
+        </Link>
+      )}
       <section className="border-b border-line">
         <h2 className="px-4 pt-3 font-display text-[19px] font-bold">{cityName ? `${t.explore.trendsIn} ${cityName}` : t.explore.trends}</h2>
         {trends.length === 0 ? (

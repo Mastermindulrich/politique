@@ -1,5 +1,6 @@
 "use client";
 
+import { ContextNoteBox } from "./context-note";
 import Link from "next/link";
 import { joinHref } from "@/lib/join";
 import { useRouter } from "next/navigation";
@@ -7,6 +8,9 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { deletePost, toggleBookmark, toggleLike, toggleRepost } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { pinPost } from "@/lib/social-actions";
+import { setNotInterested } from "@/lib/feed-control-actions";
+import { hideReply, setReplyPolicy } from "@/lib/conversation-actions";
+import { REPLY_POLICIES, replyPolicyLabel, type ReplyPolicy } from "@/lib/reply-policy";
 import { formatCount, t as dict, timeAgo } from "@/lib/i18n";
 import { social } from "@/lib/i18n-social";
 import type { FeedPost } from "@/lib/types";
@@ -27,8 +31,8 @@ import { useToast } from "../ui/toast";
 
 /** Words this card needs that are not in the shared dictionaries yet. */
 const L = {
-  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment." },
-  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again." },
+  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment.", notInterested: "Pas intéressé par ce post", dismissed: "Merci. Vous verrez moins de posts comme celui-ci.", undo: "Annuler", newVoice: "Nouvelle voix sur POLITIQUE", whoReplies: "Qui peut répondre", hideReply: "Masquer cette réponse", showReply: "Réafficher cette réponse", replyHidden: "Réponse masquée. Elle reste visible sous « Réponses masquées ».", replyShown: "Réponse réaffichée", policySaved: "Réglage enregistré", addNote: "Proposer une note de contexte" },
+  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again.", notInterested: "Not interested in this post", dismissed: "Thanks. You'll see fewer posts like this.", undo: "Undo", newVoice: "New voice on POLITIQUE", whoReplies: "Who can reply", hideReply: "Hide this reply", showReply: "Unhide this reply", replyHidden: "Reply hidden. It stays under “Hidden replies”.", replyShown: "Reply shown again", policySaved: "Setting saved", addNote: "Propose a context note" },
 };
 
 type Props = {
@@ -42,9 +46,11 @@ type Props = {
   isModerator?: boolean;
   /** On a profile: show the "pinned" marker above the pinned post. */
   showPinned?: boolean;
+  /** On a conversation page: who started it, so they can hide replies. */
+  rootAuthorId?: string;
 };
 
-export function PostCard({ post, viewerId, lang, lowData = false, variant = "feed", showReason = false, isModerator = false, showPinned = false }: Props) {
+export function PostCard({ post, viewerId, lang, lowData = false, variant = "feed", showReason = false, isModerator = false, showPinned = false, rootAuthorId }: Props) {
   const t = dict(lang);
   const s = social(lang);
   const router = useRouter();
@@ -64,6 +70,10 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   useEffect(() => setReplyDelta(0), [post.reply_count]);
   const replies = post.reply_count + replyDelta;
   const [gone, setGone] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const [policy, setPolicy] = useState<ReplyPolicy>(post.reply_policy ?? "everyone");
+  const [policySheet, setPolicySheet] = useState(false);
+  const [tucked, setTucked] = useState(Boolean(post.hidden_by_author));
   const [body, setBody] = useState({ text: post.text, edited_at: post.edited_at, link: post.link ?? null });
   const [pinned, setPinned] = useState(post.is_pinned);
   const [editing, setEditing] = useState(false);
@@ -81,6 +91,25 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
 
   if (gone) return null;
   const canAct = Boolean(viewerId);
+  if (dismissed) {
+    // In place of the post, a short line with a way back, as on X.
+    return (
+      <div role="status" className={`flex items-center justify-between gap-3 px-4 py-3.5 text-[14px] text-muted ${variant === "thread" ? "" : "border-b border-line"}`}>
+        <span>{L[lang].dismissed}</span>
+        <button
+          type="button"
+          className="btn-ghost btn-sm flex-none"
+          onClick={() => {
+            haptic();
+            setDismissed(false);
+            void setNotInterested(post.id, false);
+          }}
+        >
+          {L[lang].undo}
+        </button>
+      </div>
+    );
+  }
   const detail = variant === "detail";
   const href = `/p/${post.id}`;
   const mine = viewerId === post.author_id;
@@ -112,6 +141,55 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     setMenu(false);
     // The strip says what happened and offers the way to the list, instead of a silent change.
     toast(on ? { text: w.saved, action: { label: w.see, href: "/signets" } } : { text: w.unsaved });
+  }
+  // Who can reply: the conversation's author changes it; others see a short note and a closed reply button.
+  const startsConversation = !post.parent_id;
+  const replyAllowed = mine || post.can_reply !== false;
+  const canHideReply = Boolean(rootAuthorId && viewerId === rootAuthorId && post.parent_id && !mine);
+  function choosePolicy(p: ReplyPolicy) {
+    const was = policy;
+    setPolicy(p);
+    start(async () => {
+      const r = await setReplyPolicy(post.id, p);
+      if (!r.ok) {
+        setPolicy(was);
+        haptic("error");
+        toast({ text: w.failed, error: true });
+      } else toast({ text: w.policySaved });
+    });
+  }
+  function toggleTucked() {
+    setMenu(false);
+    const on = !tucked;
+    setTucked(on);
+    start(async () => {
+      const r = await hideReply(post.id, on, post.root_id);
+      if (!r.ok) {
+        setTucked(!on);
+        haptic("error");
+        toast({ text: w.failed, error: true });
+      } else {
+        toast({ text: on ? w.replyHidden : w.replyShown });
+        router.refresh();
+      }
+    });
+  }
+  // "Pas intéressé": only offered in "Pour vous", on other people's posts.
+  // Notes de contexte go on posts that start a conversation, by anyone but their author.
+  const canNote = canAct && !mine && post.kind !== "reply" && !post.is_hidden;
+  const canDismiss = canAct && !mine && showReason && variant === "feed";
+  function notInterested() {
+    setMenu(false);
+    haptic();
+    setDismissed(true);
+    start(async () => {
+      const r = await setNotInterested(post.id, true);
+      if (!r.ok) {
+        setDismissed(false);
+        haptic("error");
+        toast({ text: w.failed, error: true });
+      }
+    });
   }
   async function share() {
     const url = `${window.location.origin}${href}`;
@@ -163,6 +241,10 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     ...(canEdit ? [{ label: s.post.edit, onSelect: () => setEditing(true), icon: <S.pencil className="h-[18px] w-[18px]" /> }] : []),
     ...(mine && post.kind !== "reply" ? [{ label: pinned ? s.post.unpin : s.post.pin, onSelect: pin, icon: <S.pushpin className="h-[18px] w-[18px]" /> }] : []),
     ...(body.edited_at ? [{ label: s.post.history, onSelect: () => setHistory(true), icon: <S.clock className="h-[18px] w-[18px]" /> }] : []),
+    ...(mine && startsConversation ? [{ label: w.whoReplies, hint: replyPolicyLabel(policy, lang, "menu"), onSelect: () => setPolicySheet(true), icon: <I.reply className="h-[18px] w-[18px]" /> }] : []),
+    ...(canHideReply ? [{ label: tucked ? w.showReply : w.hideReply, onSelect: toggleTucked, icon: <I.eye className="h-[18px] w-[18px]" /> }] : []),
+    ...(canDismiss ? [{ label: w.notInterested, onSelect: notInterested, icon: <I.x className="h-[18px] w-[18px]" /> }] : []),
+    ...(canNote ? [{ label: w.addNote, onSelect: () => router.push(`/p/${post.id}?note=1#notes`), icon: <I.check className="h-[18px] w-[18px]" /> }] : []),
     ...(canAct && viewerId !== post.author_id ? [{ label: t.post.report, onSelect: () => setReport(true), icon: <I.flag className="h-[18px] w-[18px]" /> }] : []),
     ...(viewerId === post.author_id || isModerator ? [{ label: t.post.delete, onSelect: remove, danger: true, icon: <I.trash className="h-[18px] w-[18px]" /> }] : []),
   ];
@@ -185,6 +267,12 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
         <div className="mb-1 flex items-center gap-2 pl-8 text-[13px] font-semibold text-muted">
           <S.pushpin className="h-4 w-4" />
           {s.post.pinned}
+        </div>
+      )}
+      {showReason && post.reason === "nouvelle_voix" && !post.reposted_by && (
+        <div className="mb-1 flex items-center gap-2 pl-8 text-[13px] font-semibold text-muted">
+          <I.sparkle className="h-4 w-4" />
+          {w.newVoice}
         </div>
       )}
       {showReason && post.reason === "votre_elu" && (
@@ -269,6 +357,26 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
                         <S.clock className="h-[18px] w-[18px]" /> {s.post.history}
                       </button>
                     )}
+                    {mine && startsConversation && (
+                      <button role="menuitem" type="button" onClick={() => { setMenu(false); setPolicySheet(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                        <I.reply className="h-[18px] w-[18px]" /> {w.whoReplies}
+                      </button>
+                    )}
+                    {canHideReply && (
+                      <button role="menuitem" type="button" onClick={toggleTucked} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                        <I.eye className="h-[18px] w-[18px]" /> {tucked ? w.showReply : w.hideReply}
+                      </button>
+                    )}
+                    {canDismiss && (
+                      <button role="menuitem" type="button" onClick={notInterested} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                        <I.x className="h-[18px] w-[18px]" /> {w.notInterested}
+                      </button>
+                    )}
+                    {canNote && (
+                      <button role="menuitem" type="button" onClick={() => { setMenu(false); router.push(`/p/${post.id}?note=1#notes`); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                        <I.check className="h-[18px] w-[18px]" /> {w.addNote}
+                      </button>
+                    )}
                     {canAct && viewerId !== post.author_id && (
                       <button role="menuitem" type="button" onClick={() => { setMenu(false); setReport(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
                         <I.flag className="h-[18px] w-[18px]" /> {t.post.report}
@@ -294,7 +402,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
           {post.is_hidden ? (
             <p className="mt-2 rounded-xl border border-line bg-paper px-3 py-2 text-[14px] text-muted">{t.post.hidden}</p>
           ) : (
-            <TranslatableText key={body.edited_at ?? "0"} postId={post.id} text={body.text} lang={lang} className={detail ? "mt-3 text-[18px] leading-[1.4]" : "mt-0.5"} />
+            <TranslatableText key={body.edited_at ?? "0"} postId={post.id} text={body.text} entities={body.text === post.text ? post.entities : undefined} lang={lang} className={detail ? "mt-3 text-[18px] leading-[1.4]" : "mt-0.5"} />
           )}
 
           {post.labels.map((l) => (
@@ -309,6 +417,12 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               )}
             </div>
           ))}
+
+          {startsConversation && policy !== "everyone" && (
+            <p className="mt-2 flex items-center gap-1.5 text-[13px] font-medium text-muted">
+              <I.reply className="h-3.5 w-3.5 flex-none" /> {replyPolicyLabel(policy, lang, "note")}
+            </p>
+          )}
 
           {post.media.length > 0 && !post.is_hidden && <MediaGrid media={post.media} lowData={lowData} compact={variant === "compact"} lang={lang} />}
           {body.link && !post.is_hidden && post.media.length === 0 && !post.poll && !post.quoted && <LinkCard link={body.link} lowData={lowData} />}
@@ -326,6 +440,8 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               {post.quoted.media.length > 0 && <div className="mt-1 text-[13px] text-muted">{post.quoted.media.length} média{post.quoted.media.length > 1 ? "s" : ""}</div>}
             </Link>
           )}
+
+          {post.context_note && <ContextNoteBox note={post.context_note} postId={post.id} lang={lang} rateLink={!detail} />}
 
           {post.commune_id && <CommuneTag id={post.commune_id} />}
 
@@ -351,7 +467,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               invisible ring. Only the round icon tints on a press: the row itself holding still is
               what makes a tap on "like" feel like a tap on "like" and not on the whole post. */}
           <div className={`-ml-2 flex items-center justify-between ${detail ? "mt-1 max-w-md" : "mt-2 max-w-sm"} text-muted`}>
-            <button data-row type="button" onClick={() => (canAct ? setReplying((r) => !r) : router.push(joinHref()))} className="group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep" aria-label={`${t.post.reply} (${replies})`}>
+            <button data-row type="button" onClick={() => (!canAct ? router.push(joinHref()) : replyAllowed ? setReplying((r) => !r) : toast({ text: replyPolicyLabel(policy, lang, "note") }))} aria-disabled={canAct && !replyAllowed ? true : undefined} className={`group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep ${canAct && !replyAllowed ? "opacity-50" : ""}`} aria-label={`${t.post.reply} (${replies})`}>
               <span className="flex h-8 w-8 items-center justify-center rounded-full transition-colors group-hover:bg-green-soft group-active:bg-green-soft">
                 <I.reply className="h-[18px] w-[18px]" />
               </span>
@@ -410,6 +526,18 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
         </Sheet>
       )}
       <ActionSheet open={sheet} onClose={() => setSheet(false)} actions={menuActions} cancel={t.common.cancel} />
+      {mine && startsConversation && (
+        <ActionSheet
+          open={policySheet}
+          onClose={() => setPolicySheet(false)}
+          cancel={t.common.cancel}
+          actions={REPLY_POLICIES.map((p) => ({
+            label: replyPolicyLabel(p, lang, "menu"),
+            onSelect: () => choosePolicy(p),
+            icon: p === policy ? <I.check className="h-[18px] w-[18px]" /> : <span className="h-[18px] w-[18px]" />,
+          }))}
+        />
+      )}
     </>
   );
 
@@ -428,7 +556,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   return (
     <article
       data-pressed={pressed ? "" : undefined}
-      className={`relative cursor-pointer px-4 py-3 transition-colors duration-150 hover:bg-paper/60 data-[pressed]:bg-paper ${variant === "thread" ? "" : "border-b border-line"}`}
+      className={`relative cursor-pointer px-4 py-3 transition-colors duration-150 hover:bg-paper/60 data-[pressed]:bg-paper ${variant === "thread" ? "" : "border-b border-line"} ${variant === "feed" ? "feed-item" : ""}`}
       onPointerDown={(e) => {
         const target = e.target as HTMLElement;
         if (target.closest("a, button, video, input, textarea, label, [role=dialog]")) return;
