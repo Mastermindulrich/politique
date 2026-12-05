@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageCropper } from "@/app/components/ui/image-cropper";
 import { nameHelp } from "@/lib/names";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -88,6 +89,13 @@ export function ProfileForm({ viewer, lang }: { viewer: Profile; lang: Lang }) {
   const avatarRef = useRef<HTMLInputElement>(null);
   const bannerRef = useRef<HTMLInputElement>(null);
 
+  // A chosen photo is framed first (crop and zoom), then uploaded.
+  const [cropping, setCropping] = useState<{ file: File; kind: "avatar" | "banner" } | null>(null);
+  const choose = (file: File | undefined, kind: "avatar" | "banner") => {
+    if (!file) return;
+    if (!IMAGE_TYPES.includes(file.type)) return setState("upload");
+    setCropping({ file, kind });
+  };
   const pickFile = async (file: File | undefined, kind: "avatar" | "banner") => {
     if (!file) return;
     setUploading(true);
@@ -124,8 +132,21 @@ export function ProfileForm({ viewer, lang }: { viewer: Profile; lang: Lang }) {
           </button>
           <button type="button" onClick={() => avatarRef.current?.click()} className="mb-1 text-[13px] font-semibold text-green-deep hover:underline">{uploading ? t.common.loading : t.settings.avatar}</button>
         </div>
-        <input ref={avatarRef} type="file" accept={IMAGE_TYPES.join(",")} hidden onChange={(e) => pickFile(e.target.files?.[0], "avatar")} />
-        <input ref={bannerRef} type="file" accept={IMAGE_TYPES.join(",")} hidden onChange={(e) => pickFile(e.target.files?.[0], "banner")} />
+        <input ref={avatarRef} type="file" accept={IMAGE_TYPES.join(",")} hidden onChange={(e) => { choose(e.target.files?.[0], "avatar"); e.target.value = ""; }} />
+        <input ref={bannerRef} type="file" accept={IMAGE_TYPES.join(",")} hidden onChange={(e) => { choose(e.target.files?.[0], "banner"); e.target.value = ""; }} />
+        {cropping && (
+          <ImageCropper
+            file={cropping.file}
+            kind={cropping.kind}
+            lang={lang}
+            onCancel={() => setCropping(null)}
+            onDone={(out) => {
+              const kind = cropping.kind;
+              setCropping(null);
+              void pickFile(out, kind);
+            }}
+          />
+        )}
       </div>
       <label>
         <span className="label">{t.settings.displayName}</span>

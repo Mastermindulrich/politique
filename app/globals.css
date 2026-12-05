@@ -1025,3 +1025,7 @@ html.glass-lite .fab-glass {
 @media (prefers-reduced-motion: reduce) {
   .heart-burst.is-on { animation: fade-in 0.3s ease-out reverse both; }
 }
+
+/* Photo cropper (app/components/ui/image-cropper.tsx): a round frame for profile photos. */
+.image-cropper cropper-selection.round { border-radius: 9999px; box-shadow: 0 0 0 2px rgba(255,255,255,0.9); }
+.image-cropper cropper-canvas { background-color: #000; }

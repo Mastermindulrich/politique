@@ -25,6 +25,8 @@ export async function GET(req: Request) {
     const { count } = await svc.from("pharmacies_garde").select("id", { count: "exact", head: true }).lte("starts_on", today).gte("ends_on", today);
     out.pharmacies = count ? `already ${count}` : await fetchPharmacyWeek().catch((e: unknown) => ({ ok: false, error: String(e) }));
   }
+  const purge = await svc.rpc("purge_web_vitals");
+  out.vitals = purge.error ? purge.error.message : "purged";
   out.notes = await runNotesScoring({ force: true }).catch((e: unknown) => String(e));
   return NextResponse.json({ ok: true, ...out });
 }
