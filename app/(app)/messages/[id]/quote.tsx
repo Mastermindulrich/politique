@@ -28,15 +28,18 @@ export function Quote({ message, people, viewerId, lang, tone, onTap, onCancel }
     <>
       <span aria-hidden="true" className="w-[3px] flex-none self-stretch rounded-full bg-green" />
       <span className="min-w-0 flex-1 text-left">
-        {message && <span className="block truncate text-[12.5px] font-bold text-green-deep">{name}</span>}
-        <span className="block truncate text-[13px] text-muted">{line}</span>
+        {/* One line each, cut with "…". Not `truncate`: text that may not wrap counts at its full
+            length when the bubble works out its width, and a long quote pushed the conversation
+            wider than the screen. This wraps (anywhere, even inside a link) and shows one line. */}
+        {message && <span className="line-clamp-1 text-[12.5px] font-bold text-green-deep [overflow-wrap:anywhere]">{name}</span>}
+        <span className="line-clamp-1 text-[13px] text-muted [overflow-wrap:anywhere]">{line}</span>
       </span>
     </>
   );
 
   if (tone === "composer") {
     return (
-      <div className="mb-2 flex items-center gap-2 rounded-2xl bg-paper px-2.5 py-2">
+      <div className="glass-thick mb-2 flex items-center gap-2 rounded-2xl px-2.5 py-2">
         <span className="flex min-w-0 flex-1 items-center gap-2">{body}</span>
         <button
           type="button"
@@ -55,7 +58,7 @@ export function Quote({ message, people, viewerId, lang, tone, onTap, onCancel }
       type="button"
       onClick={onTap}
       // Not a link: it moves the conversation to the quoted message, it does not leave the page.
-      className={`mb-1 flex w-full min-w-0 items-center gap-2 rounded-[14px] px-2 py-1.5 text-left transition active:scale-[0.98] ${tone === "mine" ? "bg-green-soft" : "bg-line/45"}`}
+      className={`mb-1 flex w-full min-w-0 max-w-full items-center gap-2 rounded-[14px] px-2 py-1.5 text-left transition active:scale-[0.98] ${tone === "mine" ? "bg-green-soft" : "bg-line/45"}`}
     >
       {body}
     </button>
