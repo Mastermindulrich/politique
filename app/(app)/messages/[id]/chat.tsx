@@ -763,10 +763,12 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                       <img src={gif.url} alt={gif.title || t.messages.gif} loading="lazy" draggable={false} onLoad={onMediaLoaded} className={`max-w-[240px] rounded-[20px] bg-paper object-cover ${corner}`} style={{ width: Math.min(240, gif.width ?? 200), aspectRatio: gif.width && gif.height ? `${gif.width} / ${gif.height}` : undefined }} />
                     )}
                     {atts.length > 0 && <MessageAttachments items={atts} urls={urls} mine={mine} lang={lang} onOpen={setViewing} onLoaded={onMediaLoaded} />}
+                    {/* On a phone the text is not selectable: holding a message opens its reactions, and
+                        the phone's own Copy / Look up menu used to open over them. Copy is in the menu. */}
                     {m.text && (jumbo ? (
-                      <p className="selectable px-1 text-[46px] leading-[1.15]">{m.text.trim()}</p>
+                      <p className={`${touch ? "" : "selectable "}px-1 text-[46px] leading-[1.15]`}>{m.text.trim()}</p>
                     ) : (
-                      <p className={`selectable whitespace-pre-wrap break-words rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}>{m.text}</p>
+                      <p className={`${touch ? "" : "selectable "}whitespace-pre-wrap break-words rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}>{m.text}</p>
                     ))}
                     {/* On a computer: a smiley beside the message on hover opens the reactions. */}
                     {!touch && !pending && (
@@ -811,7 +813,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
             type="button"
             aria-label={t.messages.jumpLatest}
             onClick={() => { haptic("light"); setBehind(0); toBottom(); }}
-            className="pointer-events-auto absolute -top-14 right-3 flex min-h-[38px] items-center gap-1.5 rounded-full bg-bg px-3 text-[13px] font-bold text-ink shadow-lg ring-1 ring-line/70 transition active:scale-90"
+            className="pointer-events-auto absolute -top-14 right-3 flex min-h-[38px] items-center gap-1.5 glass-thick rounded-full px-3 text-[13px] font-bold text-ink transition active:scale-90"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
             {behind > 0 && <span className="min-w-[18px] rounded-full bg-green px-1 text-center text-[12px] text-white">{behind > 99 ? "99+" : behind}</span>}

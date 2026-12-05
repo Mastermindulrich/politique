@@ -242,7 +242,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               {menu && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setMenu(false)} />
-                  <div role="menu" className="fade-in absolute right-0 z-20 mt-1 hidden w-60 sm:block overflow-hidden rounded-2xl border border-line/70 bg-card py-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.06)]">
+                  <div role="menu" className="fade-in absolute right-0 z-20 mt-1 hidden w-60 sm:block overflow-hidden glass-thick rounded-[20px] py-1.5">
                     {canAct && (
                       <button role="menuitem" type="button" onClick={bookmark} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
                         <I.bookmark className="h-[18px] w-[18px]" filled={bookmarked} /> {bookmarked ? t.post.unbookmark : t.post.bookmark}
@@ -315,7 +315,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
           {post.poll && <PollCard poll={post.poll} voted={post.voted} canVote={canAct} t={t.post} lang={lang} />}
 
           {post.quoted && (
-            <Link href={`/p/${post.quoted.id}`} className="tap-row mt-3 block rounded-2xl border border-line p-3" onClick={(e) => e.stopPropagation()}>
+            <Link href={`/p/${post.quoted.id}`} className="tap-row mt-3 block card p-3" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-center gap-1.5 text-[14px]">
                 <Avatar src={post.quoted.author.avatar_url} name={post.quoted.author.display_name} size={20} />
                 <span className="font-bold">{post.quoted.author.display_name}</span>

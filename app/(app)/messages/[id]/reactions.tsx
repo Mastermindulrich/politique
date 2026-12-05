@@ -145,7 +145,7 @@ export function ReactionMenu({ messageId, mine, current, text, lang, onPick, onC
       )}
       {!more && (
         <div ref={bar} className="react-bar pointer-events-auto absolute flex flex-col gap-2" style={{ top: pos?.top ?? -999, left: pos?.left ?? 0, alignItems: mine ? "flex-end" : "flex-start" }}>
-          <div className="flex items-center gap-0.5 rounded-full bg-bg p-1 shadow-xl ring-1 ring-line/70">
+          <div className="glass-thick glass-float flex items-center gap-0.5 rounded-full p-1">
             {QUICK_REACTIONS.map((e, i) => (
               <button key={e} type="button" onClick={() => pick(e)} aria-label={e} aria-pressed={current === e} style={{ animationDelay: `${i * 22}ms` }} className={`react-emoji flex h-11 w-11 items-center justify-center rounded-full text-[28px] leading-none transition hover:scale-110 active:scale-90 ${current === e ? "bg-green-soft" : "hover:bg-paper"}`}>
                 {e}

@@ -126,7 +126,7 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
 function JoinCard({ lang }: { lang: "fr" | "en" }) {
   const fr = lang === "fr";
   return (
-    <section className="rounded-2xl border border-line p-4">
+    <section className="card p-4">
       <h2 className="font-display text-[19px] font-bold leading-tight">{fr ? "Nouveau sur POLITIQUE ?" : "New to POLITIQUE?"}</h2>
       <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
         {fr ? "Créez votre compte pour suivre vos élus, les interpeller et réagir aux publications." : "Create your account to follow your officials, question them and react to posts."}
@@ -141,8 +141,8 @@ function JoinCard({ lang }: { lang: "fr" | "en" }) {
 function JoinBar({ lang }: { lang: "fr" | "en" }) {
   const fr = lang === "fr";
   return (
-    <div className="fixed inset-x-0 z-40 border-t border-line bg-card/95 px-4 py-2.5 backdrop-blur-lg sm:hidden" style={{ bottom: "calc(env(safe-area-inset-bottom) + 58px)" }}>
-      <div className="mx-auto flex max-w-[620px] items-center gap-3">
+    <div className="fixed inset-x-0 z-40 px-3 sm:hidden" style={{ bottom: "calc(var(--tabbar-bottom) + var(--tabbar-h) + 8px)" }}>
+      <div className="glass-thick glass-float mx-auto flex max-w-[620px] items-center gap-3 rounded-[26px] py-2.5 pl-4 pr-2.5">
         <p className="min-w-0 flex-1 text-[13px] leading-snug text-muted">
           <span className="block font-semibold text-ink">{fr ? "Rejoignez la conversation" : "Join the conversation"}</span>
           {fr ? "Suivez et interpellez vos élus." : "Follow and question your officials."}
@@ -156,7 +156,7 @@ function JoinBar({ lang }: { lang: "fr" | "en" }) {
 
 function RailSkeleton() {
   return (
-    <div aria-hidden="true" className="rounded-2xl border border-line p-4">
+    <div aria-hidden="true" className="card p-4">
       <div className="skeleton h-5 w-28" />
       {[0, 1, 2, 3].map((i) => (
         <div key={i} className="mt-4">
@@ -180,7 +180,7 @@ async function RightRail({ viewer, lang }: { viewer: Profile | null; lang: "fr" 
   const city = viewer?.shown_commune_id ? communeById.get(viewer.shown_commune_id)?.name : null;
   return (
     <>
-      <section className="rounded-2xl border border-line">
+      <section className="card">
         <h2 className="px-4 pt-3 font-display text-[19px] font-bold">{city ? `${t.explore.trendsIn} ${city}` : t.explore.trends}</h2>
         {trends.length === 0 ? (
           <p className="px-4 py-3 text-[14px] text-muted">{lang === "fr" ? "Les tendances apparaîtront dès les premières publications." : "Trends will appear with the first posts."}</p>
@@ -196,10 +196,10 @@ async function RightRail({ viewer, lang }: { viewer: Profile | null; lang: "fr" 
             ))}
           </ul>
         )}
-        <Link href="/explorer" className="block rounded-b-2xl px-4 py-3 text-[14px] font-semibold text-green-deep transition-colors hover:bg-paper active:bg-paper">{t.common.showMore}</Link>
+        <Link href="/explorer" className="block rounded-b-[22px] px-4 py-3 text-[14px] font-semibold text-green-deep transition-colors hover:bg-paper active:bg-paper">{t.common.showMore}</Link>
       </section>
       {suggestions.length > 0 && (
-        <section className="rounded-2xl border border-line">
+        <section className="card">
           <h2 className="px-4 pt-3 font-display text-[19px] font-bold">{t.explore.whoToFollow}</h2>
           <ul className="py-1">
             {suggestions.map((p) => (
@@ -225,13 +225,13 @@ async function RightRail({ viewer, lang }: { viewer: Profile | null; lang: "fr" 
 }
 
 /** Sticky page title bar for the main column. */
-export function PageHeader({ title, subtitle, back, backLabel, children }: { title: string; subtitle?: string; back?: string; backLabel?: string; children?: React.ReactNode }) {
+export function PageHeader({ title, subtitle, back, backLabel, phoneBack = false, children }: { title: string; subtitle?: string; back?: string; backLabel?: string; /** The back arrow is for phones only: on a computer the page is an entry of the side menu. */ phoneBack?: boolean; children?: React.ReactNode }) {
   return (
     <div className="bar sticky top-0 z-30 border-b">
       <div className="flex min-h-[54px] items-center gap-2 px-4 py-1.5">
         {/* A real back, not a link to a parent page: the screen behind comes back where it was. */}
         {back && (
-          <BackButton to={back} label={backLabel ?? "Retour"} className="tap relative -ml-2 mr-1 flex h-9 w-9 before:absolute before:-inset-1 before:content-[''] flex-none items-center justify-center rounded-full text-ink hover:bg-paper active:bg-line/70">
+          <BackButton to={back} label={backLabel ?? "Retour"} className={`glass-btn -ml-1 mr-1 ${phoneBack ? "sm:!hidden" : ""}`}>
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>
           </BackButton>
         )}

@@ -162,7 +162,7 @@ function Slide({
   const pinch = useRef<{ dist: number; scale: number } | null>(null);
   const pan = useRef<{ x: number; y: number; from: Pose } | null>(null);
   /** A one-finger gesture at full size: sideways between photos, or down to put them away. */
-  const swipe = useRef<{ x: number; y: number; axis: "x" | "y" | null; scroll: number; dy: number } | null>(null);
+  const swipe = useRef<{ x: number; y: number; axis: "x" | "y" | null; scroll: number; dy: number; trail: { t: number; x: number }[] } | null>(null);
   const lastTap = useRef(0);
 
   const paint = (animate: boolean) => {
@@ -193,7 +193,7 @@ function Slide({
     }
     if (points.current.size !== 1) return;
     if (pose.current.scale > 1) pan.current = { x: e.clientX, y: e.clientY, from: { ...pose.current } };
-    else swipe.current = { x: e.clientX, y: e.clientY, axis: null, scroll: pager.current?.scrollLeft ?? 0, dy: 0 };
+    else swipe.current = { x: e.clientX, y: e.clientY, axis: null, scroll: pager.current?.scrollLeft ?? 0, dy: 0, trail: [] };
   };
 
   const move = (e: React.PointerEvent) => {
@@ -224,6 +224,8 @@ function Slide({
     }
     if (s.axis === "x") {
       if (pager.current) pager.current.scrollLeft = s.scroll - dx;
+      s.trail.push({ t: e.timeStamp, x: e.clientX });
+      if (s.trail.length > 8) s.trail.shift();
       return;
     }
     s.dy = Math.max(0, dy);
@@ -243,8 +245,14 @@ function Slide({
       if (el && el.clientWidth) {
         const dx = e.clientX - s.x;
         const page = Math.round(s.scroll / el.clientWidth);
-        // A fifth of the screen is enough to turn the page; anything less springs back.
-        const step = dx < -el.clientWidth * 0.2 ? 1 : dx > el.clientWidth * 0.2 ? -1 : 0;
+        // A fifth of the screen is enough to turn the page, and so is a flick; anything less
+        // springs back. The speed is the finger's over its last tenth of a second.
+        const last = s.trail[s.trail.length - 1];
+        const from = last ? (s.trail.find((p) => last.t - p.t <= 100) ?? last) : null;
+        const v = last && from && last.t > from.t && e.timeStamp - last.t < 90 ? (last.x - from.x) / (last.t - from.t) : 0;
+        const flick = Math.abs(v) > 0.35 && Math.sign(v) === Math.sign(dx) && Math.abs(dx) > 16;
+        const far = Math.abs(dx) > el.clientWidth * 0.2;
+        const step = far || flick ? (dx < 0 ? 1 : -1) : 0;
         el.scrollTo({ left: Math.max(0, page + step) * el.clientWidth, behavior: "smooth" });
       }
       lastTap.current = 0;

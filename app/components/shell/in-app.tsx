@@ -234,7 +234,6 @@ export function InAppShell() {
     let armed = false;
     let pulling = false;
     let dist = 0;
-    let frame = 0;
     let safety = 0;
 
     const scrollTop = () => window.scrollY || html.scrollTop || 0;
@@ -250,7 +249,6 @@ export function InAppShell() {
       return false;
     };
     const paint = () => {
-      frame = 0;
       const p = Math.min(dist / PULL_TRIGGER, 1);
       el.style.transform = `translate3d(-50%, ${dist}px, 0)`;
       el.style.opacity = String(Math.min(dist / 28, 1));
@@ -295,17 +293,15 @@ export function InAppShell() {
       const next = Math.min(PULL_MAX, (dy - 12) * 0.55);
       if (next >= PULL_TRIGGER && dist < PULL_TRIGGER) haptic();
       dist = next;
-      if (!frame) frame = requestAnimationFrame(paint);
+      // Painted from the touch itself, not a frame later: the phone already sends one movement per
+      // frame, and a frame of our own on top is what makes things trail behind the finger.
+      paint();
     };
     const onEnd = () => {
       if (!armed) return;
       armed = false;
       if (!pulling) return;
       pulling = false;
-      if (frame) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-      }
       if (dist < PULL_TRIGGER) {
         dist = 0;
         hideIndicator(el);
@@ -341,7 +337,6 @@ export function InAppShell() {
       document.removeEventListener("touchmove", onMove, opts);
       document.removeEventListener("touchend", onEnd, opts);
       document.removeEventListener("touchcancel", onEnd, opts);
-      if (frame) cancelAnimationFrame(frame);
       window.clearTimeout(safety);
     };
   }, [native, router, startRefresh]);

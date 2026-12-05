@@ -33,7 +33,7 @@ export function ShowcaseForm({ communeId, name, initial, lang }: { communeId: nu
   }
   return (
     <form
-      className="sheet-up flex w-full flex-col gap-3 rounded-2xl border border-line bg-card p-4 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.15)]"
+      className="sheet-up flex w-full flex-col gap-3 card p-4"
       onSubmit={(e) => {
         e.preventDefault();
         start(async () => {

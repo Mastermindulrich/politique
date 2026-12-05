@@ -113,7 +113,7 @@ export function ProfileActions({ userId, lang, signedIn, following, blocked: b0,
             menu && (
               <>
                 <div className="fixed inset-0 z-10" onClick={() => setMenu(false)} />
-                <div role="menu" className="fade-in absolute right-0 z-20 mt-1 w-60 overflow-hidden rounded-2xl border border-line/70 bg-card py-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.06)]">
+                <div role="menu" className="fade-in absolute right-0 z-20 mt-1 w-60 overflow-hidden glass-thick rounded-[20px] py-1.5">
                   {actions.map((a) => (
                     <button
                       key={a.label}

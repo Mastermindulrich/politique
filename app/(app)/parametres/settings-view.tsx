@@ -58,7 +58,7 @@ export function SettingsView({ viewer, email, phone, phoneOn, canDelete, votingP
     <div className="pb-10">
       <PageHeader title={t.settings.title} back="/accueil" backLabel={t.common.back} />
       <div className="px-4 pt-4">
-        <a href="#profil" className="tap-row flex items-center gap-3.5 rounded-2xl border border-line bg-card px-4 py-3.5">
+        <a href="#profil" className="card tap-row flex items-center gap-3.5 px-4 py-3.5">
           <Avatar src={viewer.avatar_url} name={viewer.display_name} size={56} />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[17px] font-bold leading-tight">{viewer.display_name}</span>

@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Avatar } from "@/app/components/ui/avatar";
 import { GroupAvatar } from "@/app/components/ui/group-avatar";
 import { NameBadge } from "@/app/components/ui/badge";
-import { fetchConversation, fetchReactions, signAttachments } from "@/lib/data/messages";
+import { fetchConversation, fetchReactions, markRead, signAttachments } from "@/lib/data/messages";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import { CallButtons } from "@/app/components/call/call-buttons";
 import { social } from "@/lib/i18n-social";
@@ -33,14 +33,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
     data.conversation.members.filter((m) => m.user_id !== viewer.id).map((m) => [m.user_id, m.read_receipt_at ?? null]),
   );
   const receipts = viewer.read_receipts !== false;
-  const now = new Date().toISOString();
-  // read_receipt_at is what the others are shown, and is only written for a member who sends
-  // receipts (see migration 0017). last_read_at is this member's own place, and always is.
-  await supabase
-    .from("conversation_members")
-    .update(receipts ? { last_read_at: now, marked_unread: false, read_receipt_at: now } : { last_read_at: now, marked_unread: false })
-    .eq("conversation_id", id)
-    .eq("user_id", viewer.id);
+  await markRead(supabase, id, viewer.id, receipts);
   const others = data.conversation.members.filter((m) => m.user_id !== viewer.id);
   const other = others[0]?.profile;
   const group = data.conversation.is_group;

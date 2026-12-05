@@ -6,6 +6,7 @@ import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
 import type { FeedPost } from "@/lib/types";
 import { PostCard } from "./post/post-card";
+import { leaving } from "./shell/tabs";
 
 type Props = {
   initial: FeedPost[];
@@ -63,7 +64,9 @@ export function Feed({ initial, viewerId, lang, lowData, isModerator, showReason
   useEffect(() => {
     if (!cacheKey) return;
     return () => {
-      kept.set(cacheKey, { posts: live.current.posts, done: live.current.done, scrollY: window.scrollY });
+      // Left by a swipe or a tap on the page's tabs, the place is the one the tabs noted: the page
+      // has already moved on to the next tab's by now.
+      kept.set(cacheKey, { posts: live.current.posts, done: live.current.done, scrollY: leaving.y ?? window.scrollY });
     };
   }, [cacheKey]);
 
