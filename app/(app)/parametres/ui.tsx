@@ -15,7 +15,7 @@ export function GroupTitle({ children }: { children: React.ReactNode }) {
 
 /** A rounded card holding rows separated by hairlines. */
 export function Group({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`mx-4 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card ${className}`}>{children}</div>;
+  return <div className={`card mx-4 divide-y divide-line/70 overflow-hidden ${className}`}>{children}</div>;
 }
 
 /** A line of small print under a group. */

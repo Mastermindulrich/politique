@@ -78,7 +78,7 @@ export default async function NotificationsPage() {
 
   return (
     <>
-      <PageHeader title={t.notifications.title}>
+      <PageHeader title={t.notifications.title} back="/accueil" backLabel={t.common.back} phoneBack>
         <Link href="/parametres#notifications" aria-label={t.notifications.settings} title={t.notifications.settings} className="icon-btn">
           <I.settings className="h-5 w-5" />
         </Link>

@@ -101,7 +101,7 @@ function Trend({ title, values, days, lang }: { title: string; values: number[];
   const i = hover ?? values.length - 1;
   const day = days[i] ? new Date(days[i]).toLocaleDateString(locale(lang), { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }) : "";
   return (
-    <div className="rounded-2xl border border-line bg-card p-4">
+    <div className="card p-4">
       <div className="flex items-baseline justify-between gap-2">
         <h3 className="text-[13px] font-semibold">{title}</h3>
         <span className="text-[12px] text-muted">{fmt(total, lang)} · 14 {tr(lang, "j", "d")}</span>
@@ -228,7 +228,7 @@ function FeedItem({ a, lang, fresh, ownerId, now }: { a: Activity; lang: Lang; f
             <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
           </button>
           {open && (
-            <div className="absolute right-0 top-9 z-20 w-56 overflow-hidden rounded-xl border border-line bg-card py-1 shadow-lg">
+            <div className="absolute right-0 top-9 z-20 w-56 glass-thick overflow-hidden rounded-2xl py-1">
               {isPost && <button type="button" className="block w-full px-3 py-2.5 text-left text-[14px] hover:bg-paper" onClick={() => void act("hide_post")}>{tr(lang, "Masquer la publication", "Hide the post")}</button>}
               {canSanction && <button type="button" className="block w-full px-3 py-2.5 text-left text-[14px] text-orange hover:bg-paper" onClick={() => void act("suspend")}>{tr(lang, "Suspendre 7 jours", "Suspend for 7 days")}</button>}
               {a.actor_handle && <Link href={`/controle?onglet=membres&q=${encodeURIComponent(a.actor_handle)}`} className="block px-3 py-2.5 text-[14px] hover:bg-paper">{tr(lang, "Gérer le compte", "Manage account")}</Link>}

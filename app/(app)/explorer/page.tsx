@@ -62,7 +62,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
     <div className="bar sticky top-0 z-30 border-b">
       <div className="px-4 py-2">
       <h1 className="sr-only">{t.explore.title}</h1>
-      <SearchBox placeholder={t.explore.search} initial={q} />
+      <SearchBox placeholder={t.explore.search} initial={q} cancelLabel={t.common.cancel} clearLabel={lang === "fr" ? "Effacer" : "Clear"} />
       <Pills
         label={t.explore.byCity}
         className="-mx-4 mt-2.5 px-4 pb-0.5"

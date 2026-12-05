@@ -45,7 +45,7 @@ export function MentionSuggest({ q, lang, onPick }: { q: string | null; lang: "f
 
   if (q === null || !list.length) return null;
   return (
-    <ul role="listbox" aria-label={lang === "fr" ? "Mentionner" : "Mention"} className="mb-2 overflow-hidden rounded-2xl border border-line bg-card shadow-lg">
+    <ul role="listbox" aria-label={lang === "fr" ? "Mentionner" : "Mention"} className="mb-2 overflow-hidden glass-thick rounded-[20px]">
       {list.map((p, i) => (
         <li key={p.id} role="option" aria-selected={i === active}>
           <button

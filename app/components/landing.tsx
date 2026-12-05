@@ -28,7 +28,7 @@ export default function Landing({ lang }: { lang: Lang }) {
         {lang === "fr" ? "Aller au contenu" : "Skip to content"}
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-line/80 bg-white/85 backdrop-blur-lg" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+      <header className="bar sticky top-0 z-40 border-b" style={{ paddingTop: "env(safe-area-inset-top)" }}>
         <div className="container-x flex h-14 items-center justify-between gap-2 sm:h-16 sm:gap-3">
           <Link href={home} className="tap rounded-lg" aria-label={`${site.name} — ${lang === "fr" ? "accueil" : "home"}`}>
             <Wordmark compact />

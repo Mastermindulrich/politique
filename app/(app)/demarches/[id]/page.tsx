@@ -95,7 +95,7 @@ export default async function DemarchePage({ params }: { params: Promise<{ id: s
             <ul className="mt-2 grid gap-2">
               {d.links.map((l) => (
                 <li key={l.u}>
-                  <a href={l.u} target="_blank" rel="noopener noreferrer" className="tap-row flex items-center justify-between gap-3 rounded-2xl border border-line px-3.5 py-3 text-[15px] font-semibold">
+                  <a href={l.u} target="_blank" rel="noopener noreferrer" className="tap-row flex items-center justify-between gap-3 card px-3.5 py-3 text-[15px] font-semibold">
                     {l.l}
                     <I.share className="h-4 w-4 flex-none text-muted" />
                   </a>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Feed } from "@/app/components/feed";
+import { BellLink } from "@/app/components/shell/nav";
 import { Tabs } from "@/app/components/shell/shell";
 import { Avatar } from "@/app/components/ui/avatar";
 import { fetchFollowing, fetchForYou } from "@/lib/data/posts";
@@ -30,11 +31,17 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       <div className="bar sticky top-0 z-30 border-b">
         <h1 className="sr-only">{t.nav.home}</h1>
         {/* Phones: the flag sits above the tabs, like the app icon. Tapping it scrolls back to the top. */}
-        <a href="#top" aria-hidden="true" tabIndex={-1} className="flex h-12 items-center justify-center sm:hidden">
-          <span className="flag !h-7 !w-7 !rounded-lg"><span /><span /><span /></span>
-        </a>
+        <div className="relative sm:hidden">
+          <a href="#top" aria-hidden="true" tabIndex={-1} className="flex h-12 items-center justify-center">
+            <span className="flag !h-7 !w-7 !rounded-lg"><span /><span /><span /></span>
+          </a>
+          {/* Notifications live here on phones, not in the bottom bar: one tap from home. */}
+          <BellLink label={t.nav.notifications} className="!absolute left-3 top-1" />
+        </div>
         <Tabs
           label="Fils"
+          pager
+          preview={!viewer.low_data}
           items={[
             { href: "/accueil", label: t.feed.forYou, on: !following && !discover },
             { href: "/accueil?fil=abonnements", label: t.feed.following, on: following },
