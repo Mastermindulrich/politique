@@ -1,4 +1,5 @@
 import { unstable_cache } from "next/cache";
+import { HideOnWide, MainColumn } from "./wide-route";
 import Link from "next/link";
 import { Suspense } from "react";
 import { t as dict } from "@/lib/i18n";
@@ -95,10 +96,11 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
       </header>
 
       {/* Main column */}
-      <main className={`min-h-[100dvh] w-full min-w-0 max-w-[620px] border-line sm:border-r sm:pb-0 ${viewer ? "pb-[calc(4.5rem+env(safe-area-inset-bottom))]" : "pb-[calc(8.5rem+env(safe-area-inset-bottom))]"}`}>{children}</main>
+      <MainColumn className={`min-h-[100dvh] w-full min-w-0 border-line sm:border-r sm:pb-0 ${viewer ? "pb-[calc(4.5rem+env(safe-area-inset-bottom))]" : "pb-[calc(8.5rem+env(safe-area-inset-bottom))]"}`}>{children}</MainColumn>
 
       {/* Right rail: streamed in after the page, so a slow list never holds the page back. */}
       {!hideRight && (
+        <HideOnWide>
         <aside className="sticky top-0 hidden h-[100dvh] w-[340px] flex-none flex-col gap-4 overflow-y-auto px-5 py-3 lg:flex">
           <SearchBox placeholder={t.explore.search} hideOn="/explorer" />
           {!viewer && <JoinCard lang={lang} />}
@@ -110,6 +112,7 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
             © {new Date().getFullYear()} POLITIQUE · <Link href="/regles" className="hover:underline">{lang === "fr" ? "Règles" : "Rules"}</Link> · <Link href="/confidentialite" className="hover:underline">{lang === "fr" ? "Confidentialité" : "Privacy"}</Link> · <a href={`mailto:${site.contact}`} className="hover:underline">Contact</a>
           </p>
         </aside>
+        </HideOnWide>
       )}
 
       <MobileNav lang={lang} handle={viewer?.handle ?? null} name={viewer?.display_name} avatar={viewer?.avatar_url} unread={unread} signedIn={Boolean(viewer)} isModerator={Boolean(viewer?.is_moderator || staff)} isStaff={staff} />

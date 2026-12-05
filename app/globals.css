@@ -517,3 +517,20 @@ html .kb-fit > [role="dialog"]:not(.sheet-full) {
     height: 100%;
   }
 }
+
+/* Command center (/controle): rolling counters and the live feed. */
+.odo { display: inline-flex; align-items: flex-start; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+.odo-digit { display: inline-block; height: 1em; overflow: hidden; }
+.odo-strip { display: flex; flex-direction: column; transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
+.odo-strip > span { display: block; height: 1em; line-height: 1; }
+.live-dot { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: rgb(22 163 74); }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: inherit; animation: live-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes live-ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
+.feed-new { animation: feed-in 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes feed-in { from { opacity: 0; transform: translateY(-8px); background: rgb(var(--green-soft)); } to { opacity: 1; transform: none; } }
+.tile-bump { animation: tile-bump 1200ms ease-out; }
+@keyframes tile-bump { 0% { box-shadow: 0 0 0 0 rgb(22 163 74 / 0.45); } 100% { box-shadow: 0 0 0 10px rgb(22 163 74 / 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .odo-strip { transition: none; }
+  .live-dot::after, .feed-new, .tile-bump { animation: none; }
+}
