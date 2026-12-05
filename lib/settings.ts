@@ -7,13 +7,30 @@ export const FEATURES = ["signups_open", "posting", "interactions", "messages", 
 export type Feature = (typeof FEATURES)[number];
 
 export type Announcement = { fr: string; en: string; tone: "info" | "warning" };
-export type SiteSettings = Record<Feature, boolean> & { maintenance: boolean; announcement: Announcement };
+/**
+ * The minimum build of the iPhone and Android apps (0 = no minimum) and where to update. A phone
+ * below its minimum shows a screen it cannot close (app/components/shell/app-update.tsx).
+ */
+export type AppUpdate = { ios_min: number; android_min: number; ios_url: string; android_url: string };
+export type SiteSettings = Record<Feature, boolean> & { maintenance: boolean; announcement: Announcement; app_update: AppUpdate };
+
+/** TestFlight's own app (the update button is there) and the Play Store page. */
+export const DEFAULT_UPDATE_URLS = {
+  // Opens the TestFlight app on POLITIQUE (App Store Connect app id 6842193181). After the App
+  // Store launch: https://apps.apple.com/app/id6842193181
+  ios: "itms-beta://beta.itunes.apple.com/v1/app/6842193181",
+  android: "https://play.google.com/store/apps/details?id=com.politiqueci.app",
+} as const;
 
 const DEFAULTS: SiteSettings = {
   signups_open: true, posting: true, interactions: true, messages: true, interpellations: true, promises: true,
   ideas: true, barometer: true, media_uploads: true, verification_requests: true, maintenance: false,
   announcement: { fr: "", en: "", tone: "info" },
+  app_update: { ios_min: 0, android_min: 0, ios_url: DEFAULT_UPDATE_URLS.ios, android_url: DEFAULT_UPDATE_URLS.android },
 };
+
+const wholeNumber = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
+const link = (v: unknown, fallback: string) => (typeof v === "string" && /^(https:\/\/|itms-beta:\/\/|itms-apps:\/\/|market:\/\/)/.test(v.trim()) ? v.trim() : fallback);
 
 export const SETTINGS_TAG = "site-settings";
 
@@ -26,11 +43,19 @@ export const SETTINGS_TAG = "site-settings";
 const readSettings = unstable_cache(
   async (): Promise<SiteSettings> => {
     const { data } = await createPublicClient().from("site_settings").select("key, value");
-    const out: SiteSettings = { ...DEFAULTS, announcement: { ...DEFAULTS.announcement } };
+    const out: SiteSettings = { ...DEFAULTS, announcement: { ...DEFAULTS.announcement }, app_update: { ...DEFAULTS.app_update } };
     for (const row of (data ?? []) as { key: string; value: unknown }[]) {
       if (row.key === "announcement" && row.value && typeof row.value === "object") {
         const a = row.value as Partial<Announcement>;
         out.announcement = { fr: a.fr ?? "", en: a.en ?? "", tone: a.tone === "warning" ? "warning" : "info" };
+      } else if (row.key === "app_update" && row.value && typeof row.value === "object") {
+        const u = row.value as Record<string, unknown>;
+        out.app_update = {
+          ios_min: wholeNumber(u.ios_min),
+          android_min: wholeNumber(u.android_min),
+          ios_url: link(u.ios_url, DEFAULT_UPDATE_URLS.ios),
+          android_url: link(u.android_url, DEFAULT_UPDATE_URLS.android),
+        };
       } else if (row.key in out && typeof row.value === "boolean") {
         (out as Record<string, unknown>)[row.key] = row.value;
       }

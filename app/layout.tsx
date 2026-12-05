@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { NavProgress } from "./components/shell/nav-progress";
 import { site } from "@/lib/content";
 import { InAppShell } from "./components/shell/in-app";
+import { AppUpdateGate } from "./components/shell/app-update";
 import { KeyboardAware } from "./components/shell/keyboard-aware";
 import { NavDepth } from "./components/shell/back-button";
 import { ConfirmProvider } from "./components/ui/sheet";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <NavProgress />
         </Suspense>
         <InAppShell />
+        <AppUpdateGate />
         <KeyboardAware />
         <Suspense fallback={null}>
           <NavDepth />
