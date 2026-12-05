@@ -168,7 +168,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
           <h2 className="section-title flex items-center gap-2"><I.landmark className="h-5 w-5 text-green-deep" /> {fr ? "Le mot de la mairie" : "A word from the town hall"}</h2>
           {hall?.message && <p className="mt-2 whitespace-pre-wrap text-[15px] leading-relaxed">{hall.message}</p>}
           {hall?.event_title && (
-            <div className="mt-3 flex items-start gap-3 rounded-2xl border border-line bg-card p-3.5">
+            <div className="mt-3 flex items-start gap-3 card p-3.5">
               <I.calendar className="mt-0.5 h-5 w-5 flex-none text-orange" />
               <div className="min-w-0">
                 <p className="text-[15px] font-bold leading-snug">{hall.event_title}</p>

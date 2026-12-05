@@ -101,7 +101,7 @@ export default async function DemarchesPage() {
             ? fr ? `Ces démarches se font à la mairie de ${place.commune} (${place.region}).` : `These are done at the ${place.commune} town hall (${place.region}).`
             : fr ? "Ces démarches se font à la mairie. Indiquez votre commune pour voir la vôtre." : "These are done at the town hall. Set your commune to see yours."}
         </p>
-        <ul className="mt-3 divide-y divide-line rounded-2xl border border-line">
+        <ul className="mt-3 divide-y divide-line card">
           {AT_THE_MAIRIE.map((id) => demarcheById.get(id)!).map((d) => (
             <li key={d.id}>
               <Link href={`/demarches/${d.id}`} className="tap-row flex items-center justify-between gap-3 px-3.5 py-3 text-[15px]">
@@ -162,7 +162,7 @@ export default async function DemarchesPage() {
         <ul className="mt-3 space-y-2">
           {PORTALS.map((p) => (
             <li key={p.u}>
-              <a href={p.u} target="_blank" rel="noopener noreferrer" className="tap-row flex items-center gap-3 rounded-2xl border border-line p-3.5">
+              <a href={p.u} target="_blank" rel="noopener noreferrer" className="tap-row flex items-center gap-3 card p-3.5">
                 <I.globe className="h-5 w-5 flex-none text-green-deep" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-bold">{p.l} ↗</span>

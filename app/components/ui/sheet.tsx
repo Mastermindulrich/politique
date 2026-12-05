@@ -126,89 +126,164 @@ export function useOverlayHistory(open: boolean, close: () => void) {
   }, [open]);
 }
 
-/** How far down the sheet must be pulled, or how fast it must be flicked, to let it go. */
-const CLOSE_DISTANCE = 96;
-const CLOSE_SPEED = 0.5; // px per ms
+/** Let go past this share of the sheet's own height, or throw it faster than this, and it leaves. */
+const CLOSE_FRACTION = 0.3;
+const CLOSE_SPEED = 0.5; // px per ms, downward
 
-type DragState = { id: number; y: number; t: number; dy: number; dragging: boolean; from: number };
+type Gesture = {
+  id: number;
+  x: number;
+  y: number;
+  /** wait: not moved yet. drag: the sheet is under the finger. native: the phone is scrolling, hands off. */
+  mode: "wait" | "drag" | "native";
+  scroller: HTMLElement | null;
+  dy: number;
+  /** How far the sheet has to travel to be off the screen. */
+  h: number;
+  trail: { t: number; y: number }[];
+};
 
 /**
- * Pull the sheet down with your finger. It follows, the backdrop fades with it, and it either
- * flies away or springs back when you let go. Dragging only starts when the content is at its
- * top, so scrolling inside the sheet keeps working.
+ * Pull the sheet down with your finger. It stays under the finger for as long as the finger is
+ * down, the page behind it brightens as it goes, and when you let go it either carries on off the
+ * screen at the speed you left it, or springs back. Pulling only starts when the content is at
+ * its top, so scrolling inside the sheet keeps working.
+ *
+ * Touch events, not pointer events, and that is the whole point. With pointer events the phone
+ * decides after a few points of movement that the gesture is a scroll, takes it away and sends
+ * `pointercancel`; the old code treated that as "finger lifted, moving fast" and closed the sheet
+ * under a finger that was still on it. A touchmove we answer with preventDefault stays ours to the
+ * end. The listeners are attached by hand because React registers touchmove as passive, where
+ * preventDefault is ignored.
  */
-export function useSheetDrag(panel: React.RefObject<HTMLElement | null>, backdrop: React.RefObject<HTMLElement | null>, close: () => void) {
-  const drag = useRef<DragState | null>(null);
+export function useSheetDrag(
+  panel: React.RefObject<HTMLElement | null>,
+  dim: React.RefObject<HTMLElement | null>,
+  close: (velocity?: number) => void,
+  active = true,
+) {
+  const closeRef = useRef(close);
+  closeRef.current = close;
 
-  const onPointerDown = useCallback((e: React.PointerEvent) => {
-    if (e.pointerType === "mouse" || !panel.current) return;
-    const target = e.target as HTMLElement | null;
-    // Inside a field, a slider or a sideways list the gesture belongs to that control.
-    if (target?.closest("input,textarea,select,[contenteditable=true],[data-no-sheet-drag]")) return;
-    drag.current = { id: e.pointerId, y: e.clientY, t: e.timeStamp, dy: 0, dragging: false, from: scrollTopOf(target, panel.current) };
-  }, [panel]);
+  useEffect(() => {
+    const el = panel.current;
+    if (!active || !el) return;
+    let g: Gesture | null = null;
+    let frame = 0;
 
-  const onPointerMove = useCallback(
-    (e: React.PointerEvent) => {
-      const d = drag.current;
-      if (!d || d.id !== e.pointerId || !panel.current) return;
-      const dy = e.clientY - d.y;
-      if (!d.dragging) {
-        if (dy < 10) return;
-        // Only from the very top of the content, so a scroll is never stolen.
-        if (d.from > 0) {
-          drag.current = null;
+    const paint = () => {
+      frame = 0;
+      if (!g || g.mode !== "drag") return;
+      // Down: exactly under the finger. Up past its resting place: it gives a little, like a rubber band.
+      const y = g.dy >= 0 ? g.dy : -Math.pow(-g.dy, 0.72);
+      el.style.transform = `translate3d(0,${y}px,0)`;
+      if (dim.current) dim.current.style.opacity = String(1 - Math.min(Math.max(g.dy / g.h, 0), 1));
+    };
+
+    const onStart = (e: TouchEvent) => {
+      // A second finger does not take the sheet away from the first.
+      if (g?.mode === "drag") return;
+      g = null;
+      if (e.touches.length !== 1) return;
+      const target = e.target instanceof Element ? e.target : null;
+      // Inside a field, a slider or a sideways list the gesture belongs to that control.
+      if (target?.closest("input,textarea,select,[contenteditable=true],[data-no-sheet-drag]")) return;
+      const t = e.touches[0];
+      g = { id: t.identifier, x: t.clientX, y: t.clientY, mode: "wait", scroller: scrollerOf(target, el), dy: 0, h: 1, trail: [] };
+    };
+
+    const onMove = (e: TouchEvent) => {
+      if (!g || g.mode === "native") return;
+      const id = g.id;
+      const t = Array.from(e.touches).find((x) => x.identifier === id);
+      if (!t) return;
+      if (g.mode === "wait") {
+        const dx = t.clientX - g.x;
+        const dy = t.clientY - g.y;
+        if (dx === 0 && dy === 0) return;
+        // Decided on the first movement: once the phone has begun to scroll, the gesture is no
+        // longer ours to take. A pull starts downward, from the very top of the content.
+        const pull = dy > 0 && dy >= Math.abs(dx);
+        if (!pull || !e.cancelable || (g.scroller && g.scroller.scrollTop > 0)) {
+          g.mode = "native";
           return;
         }
-        d.dragging = true;
-        panel.current.style.transition = "none";
-        try {
-          (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-        } catch {}
+        g.mode = "drag";
+        // Counted from here, so the sheet does not jump by the few points already travelled.
+        g.y = t.clientY;
+        g.h = Math.max(window.innerHeight - el.getBoundingClientRect().top, 1);
+        // The opening animation would otherwise keep holding the sheet in place: a CSS animation
+        // that has finished still wins over anything set on the element.
+        el.style.animation = "none";
+        el.style.transition = "none";
+        el.style.willChange = "transform";
+        if (dim.current) {
+          dim.current.style.animation = "none";
+          dim.current.style.transition = "none";
+        }
       }
-      // Pulling up past the top gives, it does not stretch.
-      const next = Math.max(0, dy);
-      d.dy = next;
-      d.t = e.timeStamp;
-      panel.current.style.transform = `translate3d(0,${next}px,0)`;
-      if (backdrop.current) backdrop.current.style.opacity = String(Math.max(0, 1 - next / 420));
-    },
-    [panel, backdrop],
-  );
+      if (e.cancelable) e.preventDefault();
+      g.dy = t.clientY - g.y;
+      g.trail.push({ t: e.timeStamp, y: t.clientY });
+      if (g.trail.length > 8) g.trail.shift();
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
 
-  const onPointerUp = useCallback(
-    (e: React.PointerEvent) => {
-      const d = drag.current;
-      drag.current = null;
-      if (!d || !d.dragging || !panel.current) return;
-      const speed = d.dy / Math.max(1, e.timeStamp - d.t + 16);
-      if (d.dy > CLOSE_DISTANCE || speed > CLOSE_SPEED) {
-        close();
+    const onEnd = (e: TouchEvent) => {
+      const s = g;
+      if (!s) return;
+      // Another finger lifted; ours is still down.
+      if (Array.from(e.touches).some((x) => x.identifier === s.id)) return;
+      g = null;
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      if (s.mode !== "drag") return;
+      el.style.willChange = "";
+      // Speed over the finger's last tenth of a second, not over the whole gesture: a long pull
+      // that ends in a pause is not a throw.
+      const last = s.trail[s.trail.length - 1];
+      const from = last ? (s.trail.find((p) => last.t - p.t <= 100) ?? last) : null;
+      const paused = !last || e.timeStamp - last.t > 90;
+      const v = !paused && from && last.t > from.t ? (last.y - from.y) / (last.t - from.t) : 0;
+      const far = s.dy > s.h * CLOSE_FRACTION;
+      if (e.type !== "touchcancel" && s.dy > 0 && ((far && v > -0.15) || v > CLOSE_SPEED)) {
+        closeRef.current(v);
         return;
       }
-      const el = panel.current;
-      el.style.transition = "transform .28s cubic-bezier(.2,.8,.2,1)";
+      // Back to its place, with a soft spring.
+      el.style.transition = "transform .44s cubic-bezier(.3,1.28,.45,1)";
       el.style.transform = "";
-      if (backdrop.current) {
-        backdrop.current.style.transition = "opacity .28s ease";
-        backdrop.current.style.opacity = "";
+      if (dim.current) {
+        dim.current.style.transition = "opacity .3s ease";
+        dim.current.style.opacity = "";
       }
-    },
-    [panel, backdrop, close],
-  );
+    };
 
-  return { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp };
+    el.addEventListener("touchstart", onStart, { passive: true });
+    el.addEventListener("touchmove", onMove, { passive: false });
+    el.addEventListener("touchend", onEnd, { passive: true });
+    el.addEventListener("touchcancel", onEnd, { passive: true });
+    return () => {
+      el.removeEventListener("touchstart", onStart);
+      el.removeEventListener("touchmove", onMove);
+      el.removeEventListener("touchend", onEnd);
+      el.removeEventListener("touchcancel", onEnd);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [panel, dim, active]);
 }
 
-/** How far the scrollable part of the sheet under the finger has been scrolled. */
-function scrollTopOf(target: HTMLElement | null, panel: HTMLElement) {
-  for (let n: HTMLElement | null = target; n && n !== panel.parentElement; n = n.parentElement) {
-    if (n.scrollHeight > n.clientHeight + 1) {
+/** The part of the sheet under the finger that scrolls by itself, if there is one. */
+function scrollerOf(target: Element | null, panel: HTMLElement): HTMLElement | null {
+  for (let n: Element | null = target; n && n !== panel.parentElement; n = n.parentElement) {
+    if (n instanceof HTMLElement && n.scrollHeight > n.clientHeight + 1) {
       const o = getComputedStyle(n).overflowY;
-      if (o === "auto" || o === "scroll") return n.scrollTop;
+      if (o === "auto" || o === "scroll") return n;
     }
   }
-  return panel.scrollTop;
+  return null;
 }
 
 /* ------------------------------------------------------------------ *
@@ -236,36 +311,59 @@ export function Sheet({ open, onClose, children, label, bare, full, className = 
   const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(open);
   const [closing, setClosing] = useState(false);
+  const leaving = useRef(false);
   const panel = useRef<HTMLDivElement>(null);
-  const backdrop = useRef<HTMLDivElement>(null);
+  const dim = useRef<HTMLDivElement>(null);
   const labelId = useId();
 
   useEffect(() => setMounted(true), []);
 
   const finish = useCallback(() => {
+    leaving.current = false;
     setShown(false);
     setClosing(false);
     onClose();
   }, [onClose]);
 
-  // Closing plays out, like a native sheet, instead of blinking away.
-  const start = useCallback(() => {
-    if (closing) return;
-    const el = panel.current;
-    if (!el) return finish();
-    setClosing(true);
-    const dy = el.getBoundingClientRect().height + 40;
-    el.style.transition = "transform .22s cubic-bezier(.4,0,1,1)";
-    el.style.transform = `translate3d(0,${dy}px,0)`;
-    if (backdrop.current) {
-      backdrop.current.style.transition = "opacity .22s ease";
-      backdrop.current.style.opacity = "0";
-    }
-    window.setTimeout(finish, 210);
-  }, [closing, finish]);
+  // Closing plays out, like a native sheet, instead of blinking away. After a pull it carries on
+  // from where the finger left it, at the speed the finger left it.
+  const start = useCallback(
+    (velocity?: number) => {
+      if (leaving.current) return;
+      const el = panel.current;
+      if (!el) return finish();
+      leaving.current = true;
+      setClosing(true);
+      const v = typeof velocity === "number" && velocity > 0 ? velocity : 0;
+      // A finished CSS animation still wins over anything set on the element: let go of it first.
+      el.style.animation = "none";
+      let ms: number;
+      if (window.matchMedia("(min-width: 640px)").matches) {
+        // On a wide screen the sheet is a dialog in the middle: it steps back and fades.
+        ms = 170;
+        el.style.transition = `transform ${ms}ms ease, opacity ${ms}ms ease`;
+        el.style.transform = "translate3d(0,10px,0) scale(.98)";
+        el.style.opacity = "0";
+      } else {
+        const now = new DOMMatrixReadOnly(getComputedStyle(el).transform).m42;
+        const left = Math.max(window.innerHeight - el.getBoundingClientRect().top + 24, 0);
+        ms = v > 0 ? Math.round(Math.min(Math.max(left / Math.max(v, 1.4), 160), 340)) : 260;
+        el.style.transition = `transform ${ms}ms ${v > 0 ? "cubic-bezier(.22,.68,.36,1)" : "cubic-bezier(.4,0,.85,.55)"}`;
+        el.style.transform = `translate3d(0,${now + left}px,0)`;
+      }
+      if (dim.current) {
+        dim.current.style.animation = "none";
+        dim.current.style.transition = `opacity ${ms}ms ease-out`;
+        dim.current.style.opacity = "0";
+      }
+      window.setTimeout(finish, ms);
+    },
+    [finish],
+  );
 
   useEffect(() => {
     if (open) {
+      leaving.current = false;
       setShown(true);
       setClosing(false);
       haptic("light");
@@ -274,7 +372,7 @@ export function Sheet({ open, onClose, children, label, bare, full, className = 
 
   useScrollLock(shown);
   useOverlayHistory(shown && !closing, start);
-  const drag = useSheetDrag(panel, backdrop, start);
+  useSheetDrag(panel, dim, start, mounted && shown);
 
   useEffect(() => {
     if (!shown) return;
@@ -286,33 +384,27 @@ export function Sheet({ open, onClose, children, label, bare, full, className = 
   if (!mounted || !shown) return null;
 
   return createPortal(
-    <div
-      ref={backdrop}
-      className="kb-fit fade-in fixed inset-0 z-[70] flex items-end justify-center bg-black/50 sm:items-center"
-      onPointerDown={(e) => {
-        if (e.target === e.currentTarget) start();
-      }}
-    >
+    <div className="kb-fit fixed inset-0 z-[70] flex items-end justify-center sm:items-center">
+      {/* The veil over the page is a layer of its own, beside the sheet and not around it: glass
+          can only blur what is painted outside its own wrapper, and a wrapper that fades would
+          leave the sheet nothing but its own veil to look through. */}
+      <div ref={dim} aria-hidden="true" className="sheet-dim fade-in absolute inset-0" onPointerDown={() => start()} />
       <div
         ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label={label}
         aria-labelledby={label ? undefined : labelId}
-        onPointerDown={drag.onPointerDown}
-        onPointerMove={drag.onPointerMove}
-        onPointerUp={drag.onPointerUp}
-        onPointerCancel={drag.onPointerCancel}
-        className={`sheet-rise w-full overscroll-contain bg-card shadow-[0_-8px_40px_-12px_rgba(0,0,0,0.45)] ${
+        className={`sheet-rise relative overscroll-contain ${
           full
-            ? "h-[100dvh] sheet-full sm:h-auto sm:max-h-[88dvh] sm:max-w-lg sm:rounded-3xl"
-            : "max-h-[88dvh] overflow-y-auto rounded-t-[28px] sm:max-w-lg sm:rounded-3xl"
+            ? "h-[100dvh] w-full sheet-full bg-card shadow-[0_-8px_40px_-12px_rgba(0,0,0,0.45)] sm:h-auto sm:max-h-[88dvh] sm:max-w-lg sm:rounded-3xl"
+            : // Liquid Glass sheet: floats a few points off the screen's edges with deep rounded corners, as on iOS 26/27.
+              "glass-thick sheet-glass max-h-[88dvh] w-[calc(100%-16px)] overflow-y-auto rounded-[34px] sm:w-full sm:max-w-lg sm:rounded-[30px]"
         } ${className}`}
-        style={full ? undefined : { paddingBottom: "calc(env(safe-area-inset-bottom) + 10px)" }}
       >
         {!bare && (
-          <div className="sticky top-0 z-[1] flex justify-center bg-card pb-1 pt-2.5">
-            <span aria-hidden="true" className="h-1 w-10 rounded-full bg-line" />
+          <div className={`sticky top-0 z-[1] flex justify-center pb-1 pt-2.5 ${full ? "bg-card" : ""}`}>
+            <span aria-hidden="true" className="h-[5px] w-10 rounded-full bg-ink/20" />
           </div>
         )}
         {children}

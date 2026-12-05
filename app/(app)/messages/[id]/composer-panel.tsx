@@ -118,7 +118,7 @@ export function EmojiGrid({ lang, onPick, height = PANEL_HEIGHT }: { lang: Lang;
             {TONES[tone]}
           </button>
           {tones && (
-            <div role="menu" className="dock-sheet absolute right-0 top-12 z-10 flex gap-1 rounded-full bg-bg p-1 shadow-lg ring-1 ring-line">
+            <div role="menu" className="dock-sheet absolute right-0 top-12 z-10 glass-thick flex gap-1 rounded-full p-1">
               {TONES.map((x, i) => (
                 <button key={x} type="button" role="menuitemradio" aria-checked={tone === i} onClick={() => { setTone(i); store.set(TONE_KEY, i); setTones(false); }} className={`flex h-9 w-9 items-center justify-center rounded-full text-[22px] ${tone === i ? "bg-green-soft" : "hover:bg-paper"}`}>
                   {x}

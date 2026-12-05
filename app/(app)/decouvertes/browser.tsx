@@ -101,7 +101,7 @@ export async function DiscoveriesBrowser({ viewer, lang, path, fil, district: ra
       {browsing && mine && (
         <section className="border-b border-line px-4 py-4">
           <h2 className="section-title">{fr ? "Votre commune" : "Your commune"}</h2>
-          <Link href={`/decouvertes/${mine.slug}`} className="tap-row mt-3 flex items-center gap-3 rounded-2xl border border-line p-2.5">
+          <Link href={`/decouvertes/${mine.slug}`} className="tap-row mt-3 flex items-center gap-3 card p-2.5">
             <Cover s={mine} lowData={lowData} className="h-[72px] w-[96px] flex-none rounded-xl" />
             <span className="min-w-0">
               <span className="block font-display text-[17px] font-bold">{mine.name}</span>

@@ -26,7 +26,7 @@ export function Reveal({ label, children, signedIn, icon }: { label: string; chi
       </button>
     );
   }
-  return <div className="sheet-up w-full rounded-2xl border border-line bg-card p-4 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.15)]">{children(() => setOpen(false))}</div>;
+  return <div className="sheet-up w-full card p-4">{children(() => setOpen(false))}</div>;
 }
 
 export function useSubmit() {

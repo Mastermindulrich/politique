@@ -811,7 +811,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
             type="button"
             aria-label={t.messages.jumpLatest}
             onClick={() => { haptic("light"); setBehind(0); toBottom(); }}
-            className="pointer-events-auto absolute -top-14 right-3 flex min-h-[38px] items-center gap-1.5 rounded-full bg-bg px-3 text-[13px] font-bold text-ink shadow-lg ring-1 ring-line/70 transition active:scale-90"
+            className="pointer-events-auto absolute -top-14 right-3 flex min-h-[38px] items-center gap-1.5 glass-thick rounded-full px-3 text-[13px] font-bold text-ink transition active:scale-90"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
             {behind > 0 && <span className="min-w-[18px] rounded-full bg-green px-1 text-center text-[12px] text-white">{behind > 99 ? "99+" : behind}</span>}

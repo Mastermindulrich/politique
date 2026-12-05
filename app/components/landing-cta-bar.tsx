@@ -30,7 +30,7 @@ export function LandingCtaBar({ label, login, loginLabel }: { label: string; log
   return (
     <div
       aria-hidden={!show}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/90 px-4 pt-3 backdrop-blur-lg transition-transform duration-300 ease-out md:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
+      className={`fixed inset-x-0 bottom-0 z-40 bar border-t px-4 pt-3 transition-transform duration-300 ease-out md:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
       style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 12px)" }}
     >
       <div className="flex gap-2">

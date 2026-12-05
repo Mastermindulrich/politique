@@ -128,7 +128,7 @@ export function NavLinks({ lang, handle, unread: initial, isModerator, isStaff =
           const Icon = I[it.icon];
           const on = active(pathname, it);
           return (
-            <Link key={it.href + it.label} href={it.href} prefetch={warm(it.href) || undefined} aria-current={on ? "page" : undefined} className={`tap flex h-12 items-center gap-4 rounded-full px-3 text-[18px] hover:bg-paper active:bg-line/60 ${on ? "font-bold" : "font-medium"}`}>
+            <Link key={it.href + it.label} href={it.href} prefetch={warm(it.href) || undefined} aria-current={on ? "page" : undefined} className={`tap flex h-12 items-center gap-4 rounded-full px-3 text-[18px] hover:bg-paper/70 active:bg-line/60 ${on ? "glass font-bold" : "font-medium"}`}>
               <span className="relative">
                 <Icon className="h-[26px] w-[26px]" filled={on} />
                 <Badge n={it.badge} />
@@ -145,8 +145,8 @@ export function NavLinks({ lang, handle, unread: initial, isModerator, isStaff =
         </button>
       )}
       {open && (
-        <div role="dialog" aria-modal="true" aria-label={t.nav.post} className="fade-in fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-0 sm:p-4 sm:pt-[10vh]" onClick={() => setOpen(false)}>
-          <div className="sheet-up w-full max-w-xl rounded-b-3xl bg-card p-4 shadow-2xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+        <div role="dialog" aria-modal="true" aria-label={t.nav.post} className="fade-in fixed inset-0 z-50 flex items-start justify-center bg-black/35 p-0 sm:p-4 sm:pt-[10vh]" onClick={() => setOpen(false)}>
+          <div className="glass-thick sheet-up w-full max-w-xl rounded-b-[28px] p-4 sm:rounded-[28px]" onClick={(e) => e.stopPropagation()}>
             <div className="mb-2 flex justify-end">
               <button type="button" aria-label={t.common.close} onClick={() => setOpen(false)} className="icon-btn"><I.x className="h-5 w-5" /></button>
             </div>
@@ -225,35 +225,12 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
 
   return (
     <>
-      <nav aria-label="Navigation" className="bar hide-with-keyboard fixed inset-x-0 bottom-0 z-40 border-t sm:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-        <div className="mx-auto flex h-[58px] max-w-[620px] items-stretch px-1">
-          {list.map((it) => {
-            const Icon = I[it.icon];
-            const on = active(pathname, it);
-            return (
-              <Link key={it.href} href={it.href} replace scroll={false} prefetch={warm(it.href) || undefined} aria-label={it.label} aria-current={on ? "page" : undefined} onClick={(e) => {
-                haptic("selection");
-                // Like X and Facebook: tapping the tab you are on brings you back to the top.
-                if (pathname === it.href) {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                  return;
-                }
-                rememberScroll(pathname);
-              }} className={`group relative flex flex-1 flex-col items-center justify-center ${on ? "text-ink" : "text-muted"}`}>
-                {/* Like X: the current tab is the filled, darker icon; no pill behind it. */}
-                <span className="relative flex h-10 w-12 items-center justify-center rounded-full transition-colors duration-150 group-active:bg-line/60">
-                  <Icon className="h-[26px] w-[26px]" filled={on} />
-                  <Badge n={it.badge} small />
-                </span>
-              </Link>
-            );
-          })}
+      <nav aria-label="Navigation" className="tabbar hide-with-keyboard fixed inset-x-0 z-40 px-3 sm:hidden">
+        <div className="mx-auto flex max-w-[620px] items-center gap-2">
+          <TabTrack list={list} pathname={pathname} />
           {signedIn && (
-            <button type="button" aria-label={t.more} aria-haspopup="dialog" aria-expanded={menu} onClick={() => setMenu(true)} className="group flex flex-1 items-center justify-center">
-              <span className="flex h-10 w-12 items-center justify-center rounded-full transition-colors duration-150 group-active:bg-line/60">
-                <Avatar src={avatar} name={name || handle || "?"} size={28} className={menuOn ? "ring-2 ring-ink ring-offset-2 ring-offset-bg" : "ring-1 ring-line"} />
-              </span>
+            <button type="button" aria-label={t.more} aria-haspopup="dialog" aria-expanded={menu} onClick={() => { haptic("selection"); setMenu(true); }} className="glass glass-float tap flex h-[var(--tabbar-h)] w-[var(--tabbar-h)] flex-none items-center justify-center rounded-full active:scale-[0.92]">
+              <Avatar src={avatar} name={name || handle || "?"} size={34} className={menuOn ? "ring-2 ring-green ring-offset-2 ring-offset-transparent" : "ring-1 ring-black/5"} />
             </button>
           )}
         </div>
@@ -304,6 +281,142 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
   );
 }
 
+
+/**
+ * The glass capsule of the phone tab bar. A lens sits under the current tab and slides to the one
+ * you tap at once, before the next screen has even arrived. Put a finger on the bar and drag: the
+ * lens lifts and follows it, the phone ticks as it crosses each tab, and letting go opens the tab
+ * under it (Apple's iOS 26/27 tab bar). The lens is moved straight on the DOM during a drag, so a
+ * drag costs no React render per frame.
+ */
+function TabTrack({ list, pathname }: { list: Item[]; pathname: string }) {
+  const router = useRouter();
+  const track = useRef<HTMLDivElement>(null);
+  const lens = useRef<HTMLSpanElement>(null);
+  const [pending, setPending] = useState<number | null>(null);
+  const [moving, setMoving] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const drag = useRef<{ id: number; x0: number; left: number; w: number; on: boolean; at: number; moved: boolean } | null>(null);
+  const swallowClick = useRef(false);
+
+  const current = list.findIndex((it) => active(pathname, it));
+  const shown = pending ?? current;
+  // The screen has caught up with the tap: forget the tap.
+  useEffect(() => setPending(null), [pathname]);
+
+  const prev = useRef(shown);
+  useEffect(() => {
+    if (prev.current === shown) return;
+    prev.current = shown;
+    setMoving(true);
+    const id = window.setTimeout(() => setMoving(false), 470);
+    return () => window.clearTimeout(id);
+  }, [shown]);
+
+  function go(i: number) {
+    const it = list[i];
+    if (!it) return;
+    if (pathname === it.href) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    rememberScroll(pathname);
+    setPending(i);
+    router.replace(it.href, { scroll: false });
+  }
+
+  function place(clientX: number) {
+    const d = drag.current;
+    const el = lens.current;
+    if (!d || !el) return;
+    const max = d.w * (list.length - 1);
+    const x = Math.min(Math.max(clientX - d.left - d.w / 2, 0), max);
+    el.style.transform = `translate3d(${x}px,0,0)`;
+    const at = Math.round(x / d.w);
+    if (at !== d.at) {
+      d.at = at;
+      haptic("selection");
+    }
+  }
+
+  return (
+    <div
+      ref={track}
+      className="tabbar-track glass glass-float relative flex min-w-0 flex-1 items-stretch rounded-full p-1"
+      onPointerDown={(e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        const r = track.current!.getBoundingClientRect();
+        drag.current = { id: e.pointerId, x0: e.clientX, left: r.left + 4, w: (r.width - 8) / list.length, on: false, at: shown, moved: false };
+      }}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        if (!d || d.id !== e.pointerId) return;
+        if (!d.on) {
+          if (Math.abs(e.clientX - d.x0) < 8) return;
+          d.on = true;
+          d.moved = true;
+          try { track.current?.setPointerCapture(e.pointerId); } catch {}
+          setDragging(true);
+        }
+        place(e.clientX);
+      }}
+      onPointerUp={(e) => {
+        const d = drag.current;
+        drag.current = null;
+        if (!d || !d.on) return;
+        swallowClick.current = true;
+        window.setTimeout(() => (swallowClick.current = false), 50);
+        setDragging(false);
+        if (lens.current) lens.current.style.transform = "";
+        haptic("light");
+        go(d.at);
+      }}
+      onPointerCancel={() => {
+        drag.current = null;
+        setDragging(false);
+        if (lens.current) lens.current.style.transform = "";
+      }}
+      onClickCapture={(e) => {
+        if (swallowClick.current) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+    >
+      <span
+        ref={lens}
+        aria-hidden="true"
+        className={`tab-lens ${moving && !dragging ? "is-moving" : ""} ${dragging ? "is-dragging" : ""}`}
+        style={{ width: `calc((100% - 8px) / ${list.length})`, opacity: shown < 0 && !dragging ? 0 : 1, ["--i" as string]: Math.max(shown, 0) } as React.CSSProperties}
+      >
+        <span />
+      </span>
+      {list.map((it, i) => {
+        const Icon = I[it.icon];
+        const on = i === shown;
+        return (
+          <Link key={it.href} href={it.href} replace scroll={false} prefetch={warm(it.href) || undefined} aria-label={it.label} aria-current={active(pathname, it) ? "page" : undefined} draggable={false} onClick={(e) => {
+            haptic("selection");
+            // Like X and Facebook: tapping the tab you are on brings you back to the top.
+            if (pathname === it.href) {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              return;
+            }
+            rememberScroll(pathname);
+            setPending(i);
+          }} className={`relative z-[1] flex flex-1 flex-col items-center justify-center transition-colors duration-200 ${on ? "text-green-deep" : "text-ink/75"}`}>
+            <span className="relative flex h-10 w-12 items-center justify-center">
+              <Icon className="h-[26px] w-[26px]" filled={on} />
+              <Badge n={it.badge} small />
+            </span>
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
 /** Signing out is not something to do by mistake, so the app asks first, in its own sheet. */
 function SignOutRow({ lang, label }: { lang: Lang; label: string }) {
   const ask = useConfirm();
@@ -346,8 +459,8 @@ export function ComposeFab({ lang }: { lang: Lang }) {
         type="button"
         aria-label={t.nav.post}
         onClick={() => setOpen(true)}
-        className="tap hide-with-keyboard fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-green text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_12px_rgba(10,122,74,0.28),0_1px_3px_rgba(0,0,0,0.12)] active:scale-90 active:bg-[#085C39] sm:hidden"
-        style={{ bottom: "calc(env(safe-area-inset-bottom) + 74px)" }}
+        className="fab-glass glass-float tap hide-with-keyboard fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full text-white active:scale-90 sm:hidden"
+        style={{ bottom: "calc(var(--tabbar-bottom) + var(--tabbar-h) + 14px)" }}
       >
         <I.plus className="h-7 w-7" />
       </button>
