@@ -358,7 +358,9 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
       // The page in place is kept while its front page loads: see lib/nav-settle.ts.
       warmRoute(router, href);
       const stop = whenAnswered(href, () => {
-        if (window.location.pathname === href && window.location.search) router.replace(href, { scroll: false });
+        if (window.location.pathname !== href || !window.location.search) return;
+        warmRoute(router, href);
+        router.replace(href, { scroll: false });
       });
       window.setTimeout(stop, 7000);
       router.replace(href, { scroll: false });
@@ -410,6 +412,14 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
           d.moved = true;
           try { track.current?.setPointerCapture(e.pointerId); } catch {}
           setDragging(true);
+          // The lens does not jump to the finger: it glides over to it, then stays under it.
+          const el = lens.current;
+          if (el) {
+            el.style.transition = "transform .14s cubic-bezier(.2,.8,.2,1), opacity .2s ease";
+            window.setTimeout(() => {
+              if (drag.current === d) el.style.transition = "";
+            }, 150);
+          }
         }
         place(e.clientX);
       }}
@@ -420,14 +430,20 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
         swallowClick.current = true;
         window.setTimeout(() => (swallowClick.current = false), 50);
         setDragging(false);
-        if (lens.current) lens.current.style.transform = "";
+        if (lens.current) {
+          lens.current.style.transition = "";
+          lens.current.style.transform = "";
+        }
         haptic("light");
         go(d.at);
       }}
       onPointerCancel={() => {
         drag.current = null;
         setDragging(false);
-        if (lens.current) lens.current.style.transform = "";
+        if (lens.current) {
+          lens.current.style.transition = "";
+          lens.current.style.transform = "";
+        }
       }}
       onClickCapture={(e) => {
         if (swallowClick.current) {

@@ -40,6 +40,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         </div>
         <Tabs
           label="Fils"
+          pager
+          preview={!viewer.low_data}
           items={[
             { href: "/accueil", label: t.feed.forYou, on: !following && !discover },
             { href: "/accueil?fil=abonnements", label: t.feed.following, on: following },

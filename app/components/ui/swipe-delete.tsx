@@ -79,7 +79,6 @@ export function useSwipeDelete({
     if (!item || !el || !red || !btn) return;
     const st = state.current;
     let s: Slide | null = null;
-    let frame = 0;
     let binTimer = 0;
     let hideTimer = 0;
     const timers: number[] = [];
@@ -100,7 +99,6 @@ export function useSwipeDelete({
     };
 
     const paint = () => {
-      frame = 0;
       if (s?.mode === "slide") place(s.x, s.armed, s.w);
     };
 
@@ -221,7 +219,9 @@ export function useSwipeDelete({
       }
       s.trail.push({ t: e.timeStamp, x: t.clientX });
       if (s.trail.length > 8) s.trail.shift();
-      if (!frame) frame = requestAnimationFrame(paint);
+      // Painted from the touch itself, not a frame later: the phone already sends one movement per
+      // frame, and a frame of our own on top is what makes things trail behind the finger.
+      paint();
     };
 
     const onEnd = (e: TouchEvent) => {
@@ -230,10 +230,6 @@ export function useSwipeDelete({
       // Another finger lifted; ours is still down.
       if (Array.from(e.touches).some((x) => x.identifier === g.id)) return;
       s = null;
-      if (frame) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-      }
       if (g.mode !== "slide") return;
       window.clearTimeout(binTimer);
       el.style.willChange = "";
@@ -269,7 +265,6 @@ export function useSwipeDelete({
       item.removeEventListener("touchend", onEnd);
       item.removeEventListener("touchcancel", onEnd);
       document.removeEventListener("touchstart", onOutside, { capture: true });
-      if (frame) cancelAnimationFrame(frame);
       window.clearTimeout(binTimer);
       window.clearTimeout(hideTimer);
       timers.forEach((t) => window.clearTimeout(t));

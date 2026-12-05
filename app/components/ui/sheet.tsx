@@ -169,10 +169,8 @@ export function useSheetDrag(
     const el = panel.current;
     if (!active || !el) return;
     let g: Gesture | null = null;
-    let frame = 0;
 
     const paint = () => {
-      frame = 0;
       if (!g || g.mode !== "drag") return;
       // Down: exactly under the finger. Up past its resting place: it gives a little, like a rubber band.
       const y = g.dy >= 0 ? g.dy : -Math.pow(-g.dy, 0.72);
@@ -226,7 +224,9 @@ export function useSheetDrag(
       g.dy = t.clientY - g.y;
       g.trail.push({ t: e.timeStamp, y: t.clientY });
       if (g.trail.length > 8) g.trail.shift();
-      if (!frame) frame = requestAnimationFrame(paint);
+      // Painted from the touch itself, not a frame later: the phone already sends one movement per
+      // frame, and a frame of our own on top is what makes things trail behind the finger.
+      paint();
     };
 
     const onEnd = (e: TouchEvent) => {
@@ -235,10 +235,6 @@ export function useSheetDrag(
       // Another finger lifted; ours is still down.
       if (Array.from(e.touches).some((x) => x.identifier === s.id)) return;
       g = null;
-      if (frame) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-      }
       if (s.mode !== "drag") return;
       el.style.willChange = "";
       // Speed over the finger's last tenth of a second, not over the whole gesture: a long pull
@@ -270,7 +266,6 @@ export function useSheetDrag(
       el.removeEventListener("touchmove", onMove);
       el.removeEventListener("touchend", onEnd);
       el.removeEventListener("touchcancel", onEnd);
-      if (frame) cancelAnimationFrame(frame);
     };
   }, [panel, dim, active]);
 }

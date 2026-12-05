@@ -871,7 +871,31 @@ html .kb-fit > [role="dialog"]:not(.sheet-full) {
   pointer-events: none;
 }
 .tab-ghost > div {
+  display: flow-root;
   will-change: transform;
+}
+/* The pictures of the tabs beside the one on screen (see `shots` in tabs.tsx). They wait here laid
+   out at the page's width, so they are measured and their images load, but nothing is painted. */
+.tab-shots {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+/* A picture does not play the page's entrance animations over again. */
+.tab-shot,
+.tab-shot * {
+  animation: none !important;
+  transition: none !important;
+}
+/* Under a tab strip a sideways slide is the page's own: the phone only takes the up and down. Lists
+   that scroll sideways inside the page keep theirs. */
+main.tabs-swipe {
+  touch-action: pan-y pinch-zoom;
 }
 @keyframes tab-in-right {
   from { transform: translate3d(28%, 0, 0); opacity: 0; }
