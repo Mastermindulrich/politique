@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { answerIce, endRing, ringAgain, startCall, type Peer } from "@/lib/call-actions";
+import { answerIce, endRing, reportCallEnd, ringAgain, startCall, type Peer } from "@/lib/call-actions";
 import { callText } from "@/lib/call-i18n";
 import { AUDIO_CONSTRAINTS, CallSession, VIDEO_CONSTRAINTS, callsSupported, newDeviceId, type Sig } from "@/lib/call-session";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -137,6 +137,9 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
     trace(cid, "finish", { reason, site, phase: viewRef.current.phase });
     if (cid) endNativeCall(cid);
     flushTrace(cid);
+    // Usage counters only (how long, how it ended); never who was on the call.
+    const began = viewRef.current.startedAt;
+    if (cid && reason && viewRef.current.phase !== "idle") void reportCallEnd(cid, reason, began ? (Date.now() - began) / 1000 : 0).catch(() => {});
     silence();
     clearTimers();
     session.current?.close(sendHangup);

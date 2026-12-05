@@ -8,6 +8,7 @@ import { allowed, getSettings } from "@/lib/settings";
 import { callsConfigured, inboxTopic } from "@/lib/calls";
 import { CallProvider } from "../components/call/call-provider";
 import { AppSetup } from "../components/shell/app-setup";
+import { ActivityPing } from "../components/shell/activity-ping";
 
 export const dynamic = "force-dynamic";
 
@@ -71,6 +72,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <CallProvider viewerId={viewer.id} inbox={inboxTopic(viewer.id)} enabled={callsConfigured() && allowed(settings, "messages", staff)} lang={lang}>
           <Shell viewer={viewer} lang={lang}>{children}</Shell>
           <AppSetup viewerId={viewer.id} lang={lang} />
+          <ActivityPing />
         </CallProvider>
       ) : (
         <Shell viewer={viewer} lang={lang}>{children}</Shell>

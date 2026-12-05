@@ -80,6 +80,9 @@ export async function startCall(conversationId: string, video: boolean): Promise
     call: { id: callId, caller: c.viewer.display_name, video: Boolean(video), first: true },
   }).catch((e) => console.error("call push failed", (e as Error).message));
   after(first);
+  // Usage counters for the owner's command center: a random id, voice or video, and the time.
+  // Nobody's id is stored, so who called whom can never come out of it.
+  after(() => recordCallStart(callId, Boolean(video)));
   return { ok: true, callId, ice, peer: { id: c.other.id, display_name: c.other.display_name, handle: c.other.handle, avatar_url: c.other.avatar_url } };
 }
 
@@ -137,4 +140,45 @@ export async function answerIce(conversationId: string): Promise<{ ok: true; ice
   const ice = await iceServers();
   if (!ice) return { ok: false, error: "unavailable" };
   return { ok: true, ice };
+}
+
+async function recordCallStart(callId: string, video: boolean) {
+  const svc = createServiceClient();
+  if (!svc) return;
+  const { error } = await svc.from("call_stats").insert({ id: callId, video });
+  if (error && !/call_stats/.test(error.message)) console.error("call stats", error.message);
+}
+
+const OUTCOMES = {
+  ended: "cancelled", declined: "declined", busy: "busy", noAnswer: "missed", failed: "failed", unavailable: "failed",
+  blocked: "failed", notFollowed: "failed", micDenied: "failed", noDevice: "failed", unsupported: "failed", answeredElsewhere: null,
+} as const;
+
+/**
+ * How a call ended, for the usage counters: either side reports, the row only ever moves forward
+ * (an answered call stays answered, the longest duration wins). Only calls started through
+ * startCall have a row, and their ids are random, so nobody can add or rename calls.
+ */
+export async function reportCallEnd(callId: string, reason: string, seconds: number) {
+  if (!UUID.test(callId)) return;
+  const viewer = await getViewer();
+  const svc = createServiceClient();
+  if (!viewer || !svc) return;
+  const s = Number.isFinite(seconds) ? Math.max(0, Math.min(86_400, Math.round(seconds))) : 0;
+  const { data } = await svc.from("call_stats").select("outcome, answered_at, duration_s, started_at").eq("id", callId).maybeSingle();
+  const row = data as { outcome: string; answered_at: string | null; duration_s: number | null; started_at: string } | null;
+  if (!row || Date.now() - new Date(row.started_at).getTime() > 6 * 3_600_000) return;
+  const now = new Date().toISOString();
+  if (s > 0) {
+    await svc.from("call_stats").update({
+      outcome: "answered",
+      answered_at: row.answered_at ?? new Date(Date.now() - s * 1000).toISOString(),
+      ended_at: now,
+      duration_s: Math.max(s, row.duration_s ?? 0),
+    }).eq("id", callId);
+    return;
+  }
+  const outcome = OUTCOMES[reason as keyof typeof OUTCOMES];
+  if (!outcome || row.outcome !== "ringing") return;
+  await svc.from("call_stats").update({ outcome, ended_at: now }).eq("id", callId);
 }

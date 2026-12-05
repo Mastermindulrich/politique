@@ -6,16 +6,22 @@ import { formatDate, timeAgo } from "@/lib/i18n";
 import { FEATURES, getSettings, type Feature } from "@/lib/settings";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import { AnnouncementForm, MemberActions, MemberSearch, Switch } from "./controls";
+import { CommandCenter } from "./command-center";
+import { ReportActions } from "../admin/admin-forms";
+import { commandCenterSnapshot } from "@/lib/command-center";
+import { fetchAuthors } from "@/lib/data/people";
+import { t as dict } from "@/lib/i18n";
+import type { Report } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Centre de contrôle", robots: { index: false } };
 
-const TABS = ["apercu", "reglages", "membres", "journal"] as const;
+const TABS = ["direct", "apercu", "reglages", "membres", "journal"] as const;
 type Tab = (typeof TABS)[number];
 
 const COPY = {
   fr: {
     title: "Centre de contrôle",
-    tabs: { apercu: "Vue d'ensemble", reglages: "Réglages du site", membres: "Membres et accès", journal: "Journal" },
+    tabs: { direct: "En direct", apercu: "Vue d'ensemble", reglages: "Réglages du site", membres: "Membres et accès", journal: "Journal" },
     moderation: "Modération",
     stats: {
       members: "Membres", members_7d: "Nouveaux (7 jours)", members_24h: "Nouveaux (24 h)", posts: "Publications",
@@ -49,7 +55,7 @@ const COPY = {
   },
   en: {
     title: "Control center",
-    tabs: { apercu: "Overview", reglages: "Site settings", membres: "Members and access", journal: "Log" },
+    tabs: { direct: "Live", apercu: "Overview", reglages: "Site settings", membres: "Members and access", journal: "Log" },
     moderation: "Moderation",
     stats: {
       members: "Members", members_7d: "New (7 days)", members_24h: "New (24 h)", posts: "Posts", posts_24h: "Posts (24 h)",
@@ -97,20 +103,23 @@ export default async function ControlCenter({ searchParams }: { searchParams: Pr
   const lang = viewer.lang;
   const c = COPY[lang];
   const owner = Boolean(viewer.is_owner);
-  const tab: Tab = TABS.includes(sp.onglet as Tab) ? (sp.onglet as Tab) : "apercu";
+  // The live command center is the owner's alone; admins keep the plain overview.
+  const tabs = TABS.filter((k) => (owner ? k !== "apercu" : k !== "direct"));
+  const tab: Tab = tabs.includes(sp.onglet as Tab) ? (sp.onglet as Tab) : tabs[0];
   const supabase = await createClient();
 
   return (
     <>
       <PageHeader title={c.title} back="/accueil" />
       <nav className="flex overflow-x-auto border-b border-line" aria-label={c.title}>
-        {TABS.map((k) => (
+        {tabs.map((k) => (
           <Link key={k} href={`/controle?onglet=${k}`} aria-current={tab === k ? "page" : undefined} className={`flex-none px-4 py-3 text-[14px] font-semibold ${tab === k ? "border-b-2 border-green text-ink" : "text-muted hover:bg-paper"}`}>
             {c.tabs[k]}
           </Link>
         ))}
         <Link href="/admin" className="flex-none px-4 py-3 text-[14px] font-semibold text-muted hover:bg-paper active:bg-line/50">{c.moderation} →</Link>
       </nav>
+      {tab === "direct" && owner && <Live supabase={supabase} lang={lang} ownerId={viewer.id} />}
       {tab === "apercu" && <Overview supabase={supabase} lang={lang} />}
       {tab === "reglages" && <Settings lang={lang} owner={owner} />}
       {tab === "membres" && <Members supabase={supabase} lang={lang} owner={owner} viewerId={viewer.id} q={sp.q ?? ""} filter={sp.filtre ?? "all"} />}
@@ -120,6 +129,61 @@ export default async function ControlCenter({ searchParams }: { searchParams: Pr
 }
 
 type Client = Awaited<ReturnType<typeof createClient>>;
+
+async function Live({ supabase, lang, ownerId }: { supabase: Client; lang: "fr" | "en"; ownerId: string }) {
+  const snap = await commandCenterSnapshot(null);
+  if (!snap.ok) {
+    return (
+      <div className="m-4 rounded-2xl border border-orange/40 bg-orange-soft p-5 text-[14px] leading-relaxed">
+        <p className="font-semibold">{lang === "fr" ? "Le centre de commande attend une mise à jour de la base de données." : "The command center is waiting for a database update."}</p>
+        <p className="mt-1 text-muted">{lang === "fr" ? "La migration 0018 (compteurs et activité en direct) n'est pas encore appliquée. En attendant, l'ancienne vue reste disponible ci-dessous." : "Migration 0018 (counters and live activity) is not applied yet. Meanwhile the previous overview is below."}</p>
+        <div className="-mx-4 mt-3"><Overview supabase={supabase} lang={lang} /></div>
+      </div>
+    );
+  }
+  return <CommandCenter initial={snap.dashboard} activity={snap.activity} lang={lang} ownerId={ownerId} queue={<Queue supabase={supabase} lang={lang} />} />;
+}
+
+/** The oldest open reports, handled right here; the full queue stays at /admin. */
+async function Queue({ supabase, lang }: { supabase: Client; lang: "fr" | "en" }) {
+  const t = dict(lang);
+  const { data } = await supabase.from("reports").select("*").in("status", ["open", "reviewing"]).is("message_id", null).order("created_at", { ascending: true }).limit(5);
+  const reports = (data ?? []) as Report[];
+  const postIds = reports.map((r) => r.post_id).filter((x): x is string => Boolean(x));
+  const { data: postRows } = postIds.length ? await supabase.from("posts").select("id, text, author_id").in("id", postIds) : { data: [] };
+  const posts = new Map(((postRows ?? []) as { id: string; text: string; author_id: string }[]).map((p) => [p.id, p]));
+  const people = await fetchAuthors(supabase, [...reports.map((r) => r.profile_id), ...[...posts.values()].map((p) => p.author_id)]);
+  return (
+    <section className="px-4 pt-6">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="font-display text-[17px] font-bold">{lang === "fr" ? "À traiter maintenant" : "To handle now"}</h2>
+        <Link href="/admin" className="text-[13px] font-semibold text-green-deep hover:underline">{lang === "fr" ? "Toute la modération" : "All moderation"} →</Link>
+      </div>
+      {reports.length === 0 ? (
+        <p className="mt-3 rounded-2xl border border-line bg-card p-4 text-[14px] text-muted">{lang === "fr" ? "Aucun signalement en attente." : "No report waiting."}</p>
+      ) : (
+        <ul className="mt-3 flex flex-col gap-2.5">
+          {reports.map((r) => {
+            const post = r.post_id ? posts.get(r.post_id) : null;
+            const target = people.get(post?.author_id ?? r.profile_id ?? "");
+            return (
+              <li key={r.id} className="rounded-2xl border border-line bg-card p-4">
+                <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
+                  <span className="chip bg-orange-soft text-orange">{t.report.reasons[r.reason as keyof typeof t.report.reasons] ?? r.reason}</span>
+                  <span>{timeAgo(r.created_at, lang)}</span>
+                  {target && <Link href={`/u/${target.handle}`} className="font-medium text-ink hover:underline">@{target.handle}</Link>}
+                </p>
+                {post && <p className="mt-2 line-clamp-3 text-[14px]">{post.text}</p>}
+                {r.details && <p className="mt-1 text-[13px] text-muted">« {r.details} »</p>}
+                <div className="mt-3"><ReportActions reportId={r.id} postId={r.post_id} userId={post?.author_id ?? r.profile_id} lang={lang} /></div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}
 
 async function Overview({ supabase, lang }: { supabase: Client; lang: "fr" | "en" }) {
   const c = COPY[lang];
