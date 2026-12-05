@@ -653,11 +653,20 @@ export async function markNotificationsRead() {
 // ---------------------------------------------------------------------------
 // Moderation (RLS enforces is_moderator / is_admin)
 // ---------------------------------------------------------------------------
-export async function moderate(input: { reportId?: string; postId?: string; userId?: string; action: "hide_post" | "unhide_post" | "suspend" | "ban" | "unban" | "dismiss"; reason?: string }): Promise<Result> {
+export async function moderate(input: { reportId?: string; reportIds?: string[]; postId?: string; userId?: string; action: "hide_post" | "unhide_post" | "suspend" | "ban" | "unban" | "dismiss" | "acknowledge"; reason?: string }): Promise<Result> {
   const viewer = await viewerOrFail();
   if (!viewer.is_moderator && !viewer.is_admin) return { ok: false, error: "forbidden" };
   const supabase = await createClient();
   const now = new Date();
+  // Every open report on the same post or account is settled together (the queue groups them).
+  const ids = Array.from(new Set([...(input.reportIds ?? []), ...(input.reportId ? [input.reportId] : [])])).filter((x) => /^[0-9a-f-]{36}$/.test(x)).slice(0, 200);
+  if (input.action === "acknowledge") {
+    // "Je m'en occupe": other moderators see who is on it, so two people don't act at once.
+    if (ids.length) await supabase.from("reports").update({ status: "reviewing", reviewed_by: viewer.id }).in("id", ids).eq("status", "open");
+    revalidatePath("/admin");
+    return { ok: true };
+  }
+  if (ids.length > 1 || (ids.length === 1 && !input.reportId)) input = { ...input, reportId: ids[0] };
   if (input.action === "hide_post" && input.postId) {
     await supabase.from("posts").update({ is_hidden: true }).eq("id", input.postId);
     await supabase.from("moderation_actions").insert({ moderator_id: viewer.id, target_user_id: input.userId ?? null, post_id: input.postId, report_id: input.reportId ?? null, action: "hide_post", reason: input.reason ?? null });
@@ -668,7 +677,7 @@ export async function moderate(input: { reportId?: string; postId?: string; user
   if (input.action === "ban" && input.userId) await supabase.rpc("mod_suspend", { uid: input.userId, until: "2999-01-01T00:00:00Z", why: input.reason ?? null });
   if (input.action === "unban" && input.userId) await supabase.rpc("mod_suspend", { uid: input.userId, until: null, why: input.reason ?? null });
   if (input.action === "dismiss") await supabase.from("moderation_actions").insert({ moderator_id: viewer.id, report_id: input.reportId ?? null, action: "dismiss", reason: input.reason ?? null });
-  if (input.reportId) await supabase.from("reports").update({ status: input.action === "dismiss" ? "dismissed" : "actioned", reviewed_by: viewer.id, reviewed_at: now.toISOString() }).eq("id", input.reportId);
+  if (ids.length) await supabase.from("reports").update({ status: input.action === "dismiss" ? "dismissed" : "actioned", reviewed_by: viewer.id, reviewed_at: now.toISOString() }).in("id", ids);
   revalidatePath("/admin");
   return { ok: true };
 }

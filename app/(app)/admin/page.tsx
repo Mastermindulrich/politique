@@ -4,12 +4,13 @@ import { notFound } from "next/navigation";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
 import { communeById, departmentById, regionById } from "@/lib/ci-geo";
 import { attachProfiles, fetchAuthors } from "@/lib/data/people";
-import { formatDate, t as dict, timeAgo } from "@/lib/i18n";
+import { formatDate, t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
-import type { Barometer, Official, Post, Report, VerificationRequest } from "@/lib/types";
+import type { Barometer, Official, VerificationRequest } from "@/lib/types";
 import { social } from "@/lib/i18n-social";
-import { BarometerForm, OfficialForm, ReportActions, VerificationActions } from "./admin-forms";
+import { BarometerForm, OfficialForm, VerificationActions } from "./admin-forms";
 import { BlockedTerms } from "./blocked-terms";
+import { ReportQueue } from "./report-queue";
 
 export const metadata: Metadata = { title: "Modération", robots: { index: false } };
 
@@ -18,8 +19,8 @@ const TABS = ["signalements", "verifications", "elus", "mots", "barometres"] as 
 const ADMIN_ONLY: readonly string[] = ["verifications", "elus", "barometres"];
 type Tab = (typeof TABS)[number];
 
-export default async function AdminPage({ searchParams }: { searchParams: Promise<{ onglet?: string }> }) {
-  const { onglet } = await searchParams;
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ onglet?: string; type?: string; motif?: string }> }) {
+  const { onglet, type, motif } = await searchParams;
   const viewer = await getViewer();
   // Citizens get a plain 404: the dashboard's existence is not advertised.
   if (!viewer || (!viewer.is_moderator && !viewer.is_admin)) notFound();
@@ -39,7 +40,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           </Link>
         ))}
       </nav>
-      {tab === "signalements" && <Reports supabase={supabase} lang={lang} />}
+      {tab === "signalements" && <ReportQueue supabase={supabase} lang={lang} kind={["post", "compte", "message"].includes(type ?? "") ? type : undefined} reason={motif && motif in t.report.reasons ? motif : undefined} />}
       {tab === "verifications" && viewer.is_admin && <Verifications supabase={supabase} lang={lang} />}
       {tab === "elus" && viewer.is_admin && <Officials supabase={supabase} lang={lang} />}
       {tab === "mots" && <Words supabase={supabase} lang={lang} />}
@@ -53,49 +54,6 @@ type Client = Awaited<ReturnType<typeof createClient>>;
 async function Words({ supabase, lang }: { supabase: Client; lang: "fr" | "en" }) {
   const { data } = await supabase.from("blocked_terms").select("term").order("term").limit(500);
   return <BlockedTerms terms={((data ?? []) as { term: string }[]).map((r) => r.term)} lang={lang} />;
-}
-
-async function Reports({ supabase, lang }: { supabase: Client; lang: "fr" | "en" }) {
-  const t = dict(lang);
-  const { data } = await supabase.from("reports").select("*").in("status", ["open", "reviewing"]).order("created_at", { ascending: true }).limit(50);
-  const reports = (data ?? []) as Report[];
-  if (!reports.length) return <Empty>{t.admin.noReports}</Empty>;
-  const postIds = reports.map((r) => r.post_id).filter((x): x is string => Boolean(x));
-  const { data: postRows } = postIds.length ? await supabase.from("posts").select("id, text, author_id, is_hidden").in("id", postIds) : { data: [] };
-  const posts = new Map(((postRows ?? []) as Pick<Post, "id" | "text" | "author_id" | "is_hidden">[]).map((p) => [p.id, p]));
-  const people = await fetchAuthors(supabase, [...reports.map((r) => r.reporter_id), ...reports.map((r) => r.profile_id), ...[...posts.values()].map((p) => p.author_id)]);
-  return (
-    <ul>
-      {reports.map((r) => {
-        const post = r.post_id ? posts.get(r.post_id) : null;
-        const target = people.get(post?.author_id ?? r.profile_id ?? "");
-        const reporter = people.get(r.reporter_id);
-        return (
-          <li key={r.id} className="border-b border-line px-4 py-4">
-            <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
-              <span className="chip bg-orange-soft text-orange">{t.report.reasons[r.reason as keyof typeof t.report.reasons] ?? r.reason}</span>
-              <span>{timeAgo(r.created_at, lang)}</span>
-              {reporter && <span>· {t.common.by} <Link href={`/u/${reporter.handle}`} className="hover:underline">@{reporter.handle}</Link></span>}
-            </p>
-            {target && (
-              <p className="mt-2 text-[14px]">
-                <Link href={`/u/${target.handle}`} className="font-semibold hover:underline">{target.display_name}</Link> <span className="text-muted">@{target.handle}</span>
-              </p>
-            )}
-            {post && (
-              <Link href={`/p/${post.id}`} className="mt-1 block rounded-2xl border border-line bg-paper px-3 py-2 text-[14px] hover:bg-card">
-                <span className="line-clamp-4 whitespace-pre-wrap">{post.text || "…"}</span>
-                {post.is_hidden && <span className="mt-1 block text-[12px] font-semibold text-orange">{lang === "fr" ? "Déjà masqué" : "Already hidden"}</span>}
-              </Link>
-            )}
-            {r.message_id && <p className="mt-1 text-[13px] text-muted">{lang === "fr" ? "Message privé signalé" : "Reported direct message"}</p>}
-            {r.details && <p className="mt-2 whitespace-pre-wrap text-[14px] text-muted">« {r.details} »</p>}
-            <div className="mt-3"><ReportActions reportId={r.id} postId={post?.id ?? null} userId={target?.id ?? null} lang={lang} /></div>
-          </li>
-        );
-      })}
-    </ul>
-  );
 }
 
 async function Verifications({ supabase, lang }: { supabase: Client; lang: "fr" | "en" }) {

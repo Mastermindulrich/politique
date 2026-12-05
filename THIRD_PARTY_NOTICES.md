@@ -10,6 +10,7 @@ projects is used in POLITIQUE.
 | [Community Notes](https://github.com/twitter/communitynotes), X Corp. | The Notes de contexte model: matrix factorization with the same regularization and thresholds to show a note only when raters who usually disagree find it helpful, re-written in TypeScript in `lib/notes-scorer.ts` (no code copied) | Apache-2.0 |
 | [twitter-text](https://github.com/twitter/twitter-text), Twitter, Inc. | Finding links, #hashtags and @mentions in posts (`lib/text-entities.ts`) | Apache-2.0 |
 | [Bluesky social-app](https://github.com/bluesky-social/social-app), Bluesky Social PBC | The ideas of thread gates ("Qui peut répondre"), hidden replies and starter packs ("Listes à suivre"), re-written in `supabase/migrations/0022_conversation_controls.sql`; no code copied | MIT |
+| [Ozone](https://github.com/bluesky-social/ozone), Bluesky Social PBC | The ideas of its moderation queue: reports grouped by subject, priority order, "take it" so two moderators do not act at once, account history beside each case (`app/(app)/admin/report-queue.tsx`); no code copied | MIT |
 | [ThumbHash](https://github.com/evanw/thumbhash), Evan Wallace | Blurred photo previews while photos load (`lib/thumbhash.ts`, npm package `thumbhash`) | MIT |
 
 MIT licence: Copyright (c) 2023 Evan Wallace; Copyright 2023–2026 Bluesky Social PBC. Permission is

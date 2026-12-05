@@ -59,6 +59,51 @@ export function ReportActions({ reportId, postId, userId, lang }: { reportId: st
   );
 }
 
+/** Actions on one group of reports in the queue: everything settles every report in the group. */
+export function QueueActions({ reportIds, postId, userId, taken, lang }: { reportIds: string[]; postId: string | null; userId: string | null; taken: boolean; lang: Lang }) {
+  const t = dict(lang);
+  const { pending, error, done, run } = useAct();
+  const ask = useConfirm();
+  const [mine, setMine] = useState(false);
+  const act = async (action: "hide_post" | "suspend" | "ban" | "dismiss" | "acknowledge") => {
+    if (
+      action === "ban" &&
+      !(await ask({
+        title: lang === "fr" ? "Bannir ce compte ?" : "Ban this account?",
+        body: lang === "fr" ? "Le bannissement est définitif." : "A ban is permanent.",
+        confirm: t.admin.ban,
+        cancel: lang === "fr" ? "Annuler" : "Cancel",
+        danger: true,
+      }))
+    )
+      return;
+    if (action === "acknowledge") {
+      setMine(true);
+      const r = await moderate({ reportIds, action });
+      if (!r.ok) setMine(false);
+      return;
+    }
+    run(() => moderate({ reportIds, postId: postId ?? undefined, userId: userId ?? undefined, action }));
+  };
+  if (done) return <p className="text-[14px] font-semibold text-green-deep">{t.admin.actioned}</p>;
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {!taken && !mine && (
+        <button type="button" className="btn-soft btn-sm" disabled={pending} onClick={() => void act("acknowledge")}>{lang === "fr" ? "Je m'en occupe" : "I'll take it"}</button>
+      )}
+      {mine && <span className="text-[13px] font-semibold text-green-deep">{lang === "fr" ? "Pris en charge par vous" : "Taken by you"}</span>}
+      {postId && <button type="button" className="btn-dark btn-sm" disabled={pending} onClick={() => void act("hide_post")}>{t.admin.hidePost}</button>}
+      {userId && <button type="button" className="btn-ghost btn-sm" disabled={pending} onClick={() => void act("suspend")}>{t.admin.suspend7}</button>}
+      {userId && <button type="button" className="btn-ghost btn-sm text-orange" disabled={pending} onClick={() => void act("ban")}>{t.admin.ban}</button>}
+      <button type="button" className="btn-ghost btn-sm" disabled={pending} onClick={() => void act("dismiss")}>
+        {t.admin.dismiss}
+        {reportIds.length > 1 && ` (${reportIds.length})`}
+      </button>
+      {error && <span role="alert" className="text-[13px] font-medium text-orange">{t.common.error}</span>}
+    </div>
+  );
+}
+
 export function VerificationActions({ id, lang }: { id: string; lang: Lang }) {
   const t = dict(lang);
   const { pending, error, done, run } = useAct();
