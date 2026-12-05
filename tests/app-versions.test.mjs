@@ -1,4 +1,4 @@
-// Checks for 0020_app_versions.sql: app builds are counted for the owner only, and the
+// Checks for 0021_app_versions.sql: app builds are counted for the owner only, and the
 // minimum build is a site setting only the owner can change.
 //
 // Run: node tests/app-versions.test.mjs
