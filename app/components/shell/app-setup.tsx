@@ -17,6 +17,12 @@ import { browserClient } from "@/lib/supabase/lazy";
  * it once too; bump it if the screen gains a step everyone must go through.
  */
 const DONE_KEY = "app-setup-v1";
+const OPEN_EVENT = "politique:app-setup";
+
+/** Opens the setup screen again, from Paramètres > Notifications. */
+export function openAppSetup() {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+}
 
 type Step = "idle" | "busy" | "ok" | "denied";
 
@@ -120,26 +126,31 @@ export function AppSetup({ viewerId, lang }: { viewerId: string; lang: "fr" | "e
 
   useEffect(() => {
     if (!isNativeApp()) return;
+    const show = () => {
+      setOpen(true);
+      setRegistered(null);
+      reportNative("setup-shown");
+      void nativePushState().then((s) => setNotif(s === "on" ? "ok" : s === "denied" ? "denied" : "idle"));
+      void mediaState("microphone").then(setMic);
+      void mediaState("camera").then(setCam);
+      void browserClient()
+        .then((supabase) => supabase.from("notification_prefs").select("inapp, push, sound, previews, quiet_start, quiet_end").eq("user_id", viewerId).maybeSingle())
+        .then(({ data }: { data: Prefs | null }) => data && setPrefs({ ...DEFAULT_PREFS, ...data }));
+    };
+    window.addEventListener(OPEN_EVENT, show);
+    let done = true;
     try {
-      if (localStorage.getItem(DONE_KEY)) return;
-    } catch {
-      return;
-    }
-    setOpen(true);
-    reportNative("setup-shown");
-    void nativePushState().then((s) => setNotif(s === "on" ? "ok" : s === "denied" ? "denied" : "idle"));
-    void mediaState("microphone").then(setMic);
-    void mediaState("camera").then(setCam);
-    void browserClient()
-      .then((supabase) => supabase.from("notification_prefs").select("inapp, push, sound, previews, quiet_start, quiet_end").eq("user_id", viewerId).maybeSingle())
-      .then(({ data }: { data: Prefs | null }) => data && setPrefs({ ...DEFAULT_PREFS, ...data }));
+      done = Boolean(localStorage.getItem(DONE_KEY));
+    } catch {}
+    if (!done) show();
+    return () => window.removeEventListener(OPEN_EVENT, show);
   }, [viewerId]);
 
   if (!open) return null;
 
   const savePrefs = (next: Prefs) => {
     setPrefs(next);
-    void updateNotificationPrefs(next).then(() => window.dispatchEvent(new CustomEvent("politique:prefs", { detail: { sound: next.sound } })));
+    void updateNotificationPrefs(next).then(() => window.dispatchEvent(new CustomEvent("politique:prefs", { detail: { sound: next.sound, prefs: next, from: "setup" } })));
   };
 
   const allowNotif = async () => {

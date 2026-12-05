@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
+import { openAppSetup } from "@/app/components/shell/app-setup";
+import { useToast } from "@/app/components/ui/toast";
+import { Chevron, Group, GroupNote, GroupTitle, PanelIntro, Switch, SwitchRow } from "./ui";
 import { chime } from "@/app/components/notify/notification-center";
 import { haptic } from "@/lib/haptics";
 import { CATEGORIES, CATEGORY_LABELS, defaultPref, type Category, type Lang, type Prefs } from "@/lib/notify";
@@ -11,6 +14,14 @@ import { disablePush, enablePush, pushState, type PushState } from "@/lib/push-c
 const copy = {
   fr: {
     device: "Cet appareil",
+    intro: "Choisissez ce qui vous est signalé, dans l'app et sur vos appareils. Tout reste toujours visible dans l'onglet Notifications.",
+    stateOn: "Activées sur cet appareil",
+    stateOff: "Désactivées sur cet appareil",
+    general: "Général",
+    rerun: "Revoir la configuration des appels",
+    rerunHelp: "Notifications, micro, caméra : l'écran du premier lancement.",
+    messagesHelp: "Quand quelqu'un vous écrit ou vous appelle. Coupé en Push, vos téléphones ne sonnent plus pour les appels.",
+    typesNote: "«\u00a0Dans l'app\u00a0» : la pastille et la liste des notifications. «\u00a0Push\u00a0» : sur l'écran de votre téléphone ou de votre ordinateur.",
     on: "Les notifications push sont activées sur cet appareil.",
     off: "Recevez les notifications sur cet appareil, même quand POLITIQUE est fermé.",
     deniedApp: "Les notifications de POLITIQUE sont désactivées sur ce téléphone. Activez-les dans Réglages > Notifications > POLITIQUE, puis revenez ici.",
@@ -47,6 +58,14 @@ const copy = {
   },
   en: {
     device: "This device",
+    intro: "Choose what you hear about, in the app and on your devices. Everything always stays in the Notifications tab.",
+    stateOn: "On for this device",
+    stateOff: "Off for this device",
+    general: "General",
+    rerun: "Run the call setup again",
+    rerunHelp: "Notifications, microphone, camera: the first-launch screen.",
+    messagesHelp: "When someone writes to you or calls you. Turned off for Push, your phones no longer ring for calls.",
+    typesNote: "“In app”: the badge and the notifications list. “Push”: on your phone's or computer's screen.",
     on: "Push notifications are on for this device.",
     off: "Get notifications on this device, even when POLITIQUE is closed.",
     deniedApp: "POLITIQUE notifications are turned off on this phone. Turn them on in Settings > Notifications > POLITIQUE, then come back here.",
@@ -83,33 +102,6 @@ const copy = {
   },
 };
 
-/**
- * A real checkbox under the paint, so the whole row can be a label: anywhere on the row turns the
- * setting on or off, which is how a phone's own settings behave.
- */
-function Switch({ checked, onChange, label, disabled = false }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
-  return (
-    <span className="relative inline-flex h-7 w-12 flex-none items-center">
-      <input
-        type="checkbox"
-        role="switch"
-        aria-label={label}
-        checked={checked}
-        disabled={disabled}
-        onChange={(e) => {
-          haptic("selection");
-          onChange(e.target.checked);
-        }}
-        className="peer absolute inset-0 m-0 h-full w-full cursor-pointer appearance-none rounded-full bg-line transition-colors duration-150 checked:bg-green disabled:cursor-default disabled:opacity-40"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0.5 h-6 w-6 translate-x-0.5 rounded-full bg-white shadow transition-transform duration-150 peer-checked:translate-x-[22px] peer-disabled:opacity-40"
-      />
-    </span>
-  );
-}
-
 const hours = Array.from({ length: 24 }, (_, h) => h);
 
 export function NotificationSettings({ lang, initial }: { lang: Lang; initial: Prefs }) {
@@ -118,12 +110,26 @@ export function NotificationSettings({ lang, initial }: { lang: Lang; initial: P
   const [prefs, setPrefs] = useState<Prefs>(initial);
   const [device, setDevice] = useState<PushState | null>(null);
   const [busy, setBusy] = useState(false);
-  const [status, setStatus] = useState<string>("");
+  const toast = useToast();
   const [, start] = useTransition();
   const first = useRef(true);
 
   useEffect(() => {
     void pushState().then(setDevice);
+  }, []);
+
+  // The setup screen, opened again from here, saves the same preferences: follow what it saved so
+  // this screen never writes back an older copy over it.
+  useEffect(() => {
+    const onPrefs = (e: Event) => {
+      const d = (e as CustomEvent<{ prefs?: Prefs; from?: string }>).detail;
+      if (d?.from !== "setup" || !d.prefs) return;
+      first.current = true;
+      setPrefs(d.prefs);
+      void pushState().then(setDevice);
+    };
+    window.addEventListener("politique:prefs", onPrefs);
+    return () => window.removeEventListener("politique:prefs", onPrefs);
   }, []);
 
   // Saves shortly after each change.
@@ -135,147 +141,148 @@ export function NotificationSettings({ lang, initial }: { lang: Lang; initial: P
     const id = window.setTimeout(() => {
       start(async () => {
         const r = await updateNotificationPrefs(prefs);
-        setStatus(r.ok ? t.saved : t.error);
+        // A switch shows its own new state; only a failure needs saying.
+        if (!r.ok) toast({ text: t.error, error: true });
         window.dispatchEvent(new CustomEvent("politique:prefs", { detail: { sound: prefs.sound } }));
       });
     }, 400);
     return () => window.clearTimeout(id);
-  }, [prefs, t.saved, t.error]);
+  }, [prefs, t.error, toast]);
 
   const on = (c: Category, push: boolean) => (push ? prefs.push[c] ?? defaultPref(c, true) : prefs.inapp[c] ?? defaultPref(c, false));
   const set = (c: Category, push: boolean, v: boolean) =>
     setPrefs((p) => (push ? { ...p, push: { ...p.push, [c]: v } } : { ...p, inapp: { ...p.inapp, [c]: v } }));
   const quietOn = prefs.quiet_start !== null && prefs.quiet_end !== null;
 
+  const statusText = device === "on" ? t.on : device === "denied" ? (isNativeApp() ? t.deniedApp : t.denied) : device === "unsupported" ? t.unsupported : device === "unconfigured" ? t.unconfigured : device === "ios-needs-install" ? t.ios : t.off;
+  const dot = device === "on" ? "bg-green" : device === "denied" || device === "unsupported" ? "bg-orange" : "bg-muted/60";
+
   return (
-    <div className="flex flex-col gap-6">
+    <div>
+      <PanelIntro>{t.intro}</PanelIntro>
+
       {/* This device */}
-      <div className="rounded-2xl border border-line p-4">
-        <p className="text-[15px] font-bold">{t.device}</p>
-        <p className="mt-1 text-[14px] leading-relaxed text-muted">
-          {device === "on" ? t.on : device === "denied" ? (isNativeApp() ? t.deniedApp : t.denied) : device === "unsupported" ? t.unsupported : device === "unconfigured" ? t.unconfigured : device === "ios-needs-install" ? t.ios : t.off}
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {(device === "default" || device === "off") && (
-            <button
-              type="button"
-              className="btn-primary btn-sm"
-              disabled={busy}
-              onClick={async () => {
-                setBusy(true);
-                setDevice(await enablePush().catch(() => "off" as PushState));
-                setBusy(false);
-              }}
-            >
-              {t.enable}
-            </button>
-          )}
-          {device === "on" && (
-            <>
+      <GroupTitle>{t.device}</GroupTitle>
+      <Group>
+        <div className="px-4 py-4">
+          <p className="flex items-center gap-2 text-[15px] font-semibold">
+            <span aria-hidden="true" className={`h-2.5 w-2.5 flex-none rounded-full ${device === null ? "bg-line" : dot}`} />
+            {device === null ? "…" : device === "on" ? t.stateOn : t.stateOff}
+          </p>
+          <p className="mt-1 text-[14px] leading-relaxed text-muted">{device === null ? "" : statusText}</p>
+          <div className="mt-3 flex flex-wrap gap-2 empty:hidden">
+            {(device === "default" || device === "off") && (
               <button
                 type="button"
                 className="btn-primary btn-sm"
                 disabled={busy}
                 onClick={async () => {
                   setBusy(true);
-                  const r = await sendTestNotification().catch(() => ({ ok: false, sent: 0, configured: true }));
-                  setStatus(r.ok ? t.testSent : r.configured ? t.testNone : t.unconfigured);
+                  setDevice(await enablePush().catch(() => "off" as PushState));
                   setBusy(false);
                 }}
               >
-                {t.test}
+                {t.enable}
               </button>
-              <button
-                type="button"
-                className="btn-ghost btn-sm"
-                disabled={busy}
-                onClick={async () => {
-                  setBusy(true);
-                  setDevice(await disablePush());
-                  setBusy(false);
-                }}
-              >
-                {t.disable}
-              </button>
-            </>
-          )}
+            )}
+            {device === "on" && (
+              <>
+                <button
+                  type="button"
+                  className="btn-primary btn-sm"
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    const r = await sendTestNotification().catch(() => ({ ok: false, sent: 0, configured: true }));
+                    toast({ text: r.ok ? t.testSent : r.configured ? t.testNone : t.unconfigured, error: !r.ok });
+                    setBusy(false);
+                  }}
+                >
+                  {t.test}
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost btn-sm"
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    setDevice(await disablePush());
+                    setBusy(false);
+                  }}
+                >
+                  {t.disable}
+                </button>
+              </>
+            )}
+          </div>
+          {/* Inside the app: why this phone does or does not receive anything. Without it, a phone
+              that never registered looked exactly like one that did. */}
+          {isNativeApp() && <DeviceCheck t={t} />}
         </div>
-        {/* Inside the app: why this phone does or does not receive anything. Without it, a phone
-            that never registered looked exactly like one that did. */}
-        {isNativeApp() && <DeviceCheck t={t} />}
-      </div>
+        {isNativeApp() && (
+          <button type="button" onClick={() => { haptic("light"); openAppSetup(); }} className="tap-row flex min-h-[56px] w-full items-center gap-3 px-4 py-3 text-left active:scale-100">
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] font-semibold">{t.rerun}</span>
+              <span className="mt-0.5 block text-[13px] text-muted">{t.rerunHelp}</span>
+            </span>
+            <Chevron />
+          </button>
+        )}
+      </Group>
 
       {/* General */}
-      <div className="flex flex-col gap-4">
-        <label className="tap-row -mx-4 flex min-h-[52px] items-center justify-between gap-4 px-4">
-          <span className="text-[14px]">
-            <span className="font-semibold">{t.sound}</span>
-            <span className="block text-muted">{t.soundHelp}</span>
-          </span>
-          <Switch
-            checked={prefs.sound}
-            label={t.sound}
-            onChange={(v) => {
-              setPrefs((p) => ({ ...p, sound: v }));
-              if (v) chime("message");
-            }}
-          />
-        </label>
-        <label className="tap-row -mx-4 flex min-h-[52px] items-center justify-between gap-4 px-4">
-          <span className="text-[14px]">
-            <span className="font-semibold">{t.previews}</span>
-            <span className="block text-muted">{t.previewsHelp}</span>
-          </span>
-          <Switch checked={prefs.previews} label={t.previews} onChange={(v) => setPrefs((p) => ({ ...p, previews: v }))} />
-        </label>
+      <GroupTitle>{t.general}</GroupTitle>
+      <Group>
+        <SwitchRow
+          title={t.sound}
+          help={t.soundHelp}
+          checked={prefs.sound}
+          onChange={(v) => {
+            setPrefs((p) => ({ ...p, sound: v }));
+            if (v) chime("message");
+          }}
+        />
+        <SwitchRow title={t.previews} help={t.previewsHelp} checked={prefs.previews} onChange={(v) => setPrefs((p) => ({ ...p, previews: v }))} />
         <div>
-          <label className="tap-row -mx-4 flex min-h-[52px] items-center justify-between gap-4 px-4">
-            <span className="text-[14px]">
-              <span className="font-semibold">{t.quiet}</span>
-              <span className="block text-muted">{t.quietHelp}</span>
-            </span>
-            <Switch checked={quietOn} label={t.quiet} onChange={(v) => setPrefs((p) => ({ ...p, quiet_start: v ? 22 : null, quiet_end: v ? 7 : null }))} />
-          </label>
+          <SwitchRow title={t.quiet} help={t.quietHelp} checked={quietOn} onChange={(v) => setPrefs((p) => ({ ...p, quiet_start: v ? 22 : null, quiet_end: v ? 7 : null }))} />
           {quietOn && (
-            <div className="mt-2 flex items-center gap-2 text-[14px]">
-              <span>{t.from}</span>
-              <select className="select !w-auto" value={prefs.quiet_start ?? 22} onChange={(e) => setPrefs((p) => ({ ...p, quiet_start: Number(e.target.value) }))}>
+            <div className="flex items-center gap-2 px-4 pb-4 text-[14px]">
+              <span className="text-muted">{t.from}</span>
+              <select aria-label={t.from} className="select !h-10 !w-auto" value={prefs.quiet_start ?? 22} onChange={(e) => setPrefs((p) => ({ ...p, quiet_start: Number(e.target.value) }))}>
                 {hours.map((h) => <option key={h} value={h}>{String(h).padStart(2, "0")}:00</option>)}
               </select>
-              <span>{t.to}</span>
-              <select className="select !w-auto" value={prefs.quiet_end ?? 7} onChange={(e) => setPrefs((p) => ({ ...p, quiet_end: Number(e.target.value) }))}>
+              <span className="text-muted">{t.to}</span>
+              <select aria-label={t.to} className="select !h-10 !w-auto" value={prefs.quiet_end ?? 7} onChange={(e) => setPrefs((p) => ({ ...p, quiet_end: Number(e.target.value) }))}>
                 {hours.map((h) => <option key={h} value={h}>{String(h).padStart(2, "0")}:00</option>)}
               </select>
             </div>
           )}
         </div>
-      </div>
+      </Group>
 
       {/* Per category */}
-      <div>
-        <div className="flex items-end justify-between gap-4 border-b border-line pb-2">
-          <p className="text-[15px] font-bold">{t.types}</p>
-          <div className="flex gap-3 text-[12px] font-semibold uppercase tracking-wide text-muted">
-            <span className="w-12 text-center">{t.app}</span>
-            <span className="w-12 text-center">{t.push}</span>
-          </div>
+      <div className="flex items-end justify-between gap-4 pr-5">
+        <GroupTitle>{t.types}</GroupTitle>
+        <div aria-hidden="true" className="flex gap-3 pb-2 text-[11px] font-semibold uppercase tracking-wide text-muted">
+          <span className="w-12 text-center">{t.app}</span>
+          <span className="w-12 text-center">{t.push}</span>
         </div>
-        <ul>
-          {CATEGORIES.map((c) => (
-            <li key={c} className="-mx-4 flex min-h-[52px] items-center justify-between gap-4 border-b border-line px-4 py-3 last:border-b-0">
-              <span className="min-w-0 text-[14px]">
-                <span className="font-semibold">{labels[c].label}</span>
-                <span className="block text-muted">{labels[c].help}</span>
-              </span>
-              <div className="flex flex-none gap-3">
-                <Switch checked={on(c, false)} label={`${labels[c].label} · ${t.app}`} onChange={(v) => set(c, false, v)} />
-                <Switch checked={on(c, false) && on(c, true)} disabled={!on(c, false)} label={`${labels[c].label} · ${t.push}`} onChange={(v) => set(c, true, v)} />
-              </div>
-            </li>
-          ))}
-        </ul>
       </div>
-      <p role="status" className="min-h-[20px] text-[14px] font-medium text-green-deep">{status}</p>
+      <Group>
+        {CATEGORIES.map((c) => (
+          <div key={c} className="flex min-h-[60px] items-center justify-between gap-4 px-4 py-3">
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] font-semibold leading-snug">{labels[c].label}</span>
+              <span className="mt-0.5 block text-[13px] leading-snug text-muted">{c === "messages" ? t.messagesHelp : labels[c].help}</span>
+            </span>
+            <div className="flex flex-none gap-3">
+              <Switch checked={on(c, false)} label={`${labels[c].label} · ${t.app}`} onChange={(v) => set(c, false, v)} />
+              <Switch checked={on(c, false) && on(c, true)} disabled={!on(c, false)} label={`${labels[c].label} · ${t.push}`} onChange={(v) => set(c, true, v)} />
+            </div>
+          </div>
+        ))}
+      </Group>
+      <GroupNote>{t.typesNote}</GroupNote>
     </div>
   );
 }
@@ -298,7 +305,7 @@ function DeviceCheck({ t }: { t: (typeof copy)[Lang] }) {
     [t.checkSaved, last ? (last.saved ? t.checkYes : t.checkNo) : t.checkNever],
   ];
   return (
-    <div className="mt-4 rounded-xl bg-bg p-3">
+    <div className="mt-4 rounded-xl bg-paper p-3">
       <p className="text-[13px] font-semibold">{t.checkTitle}</p>
       <dl className="mt-2 flex flex-col gap-1">
         {rows.map(([k, v]) => (
