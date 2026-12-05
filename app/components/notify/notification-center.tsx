@@ -8,6 +8,7 @@ import { describe, hrefFor, type Lang, type NotifType } from "@/lib/notify";
 import { type ForegroundPush, clearDelivered, initNative, isNativeApp, setNativeBadge } from "@/lib/native";
 import { forgetDevice, registerWorker, syncPush } from "@/lib/push-client";
 import { browserClient } from "@/lib/supabase/lazy";
+import { realtimeAuthReady } from "@/lib/supabase/realtime-auth";
 import { unreadStore, useUnread } from "@/lib/unread-store";
 import { Avatar } from "../ui/avatar";
 import { I } from "../ui/icons";
@@ -165,7 +166,10 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
   useEffect(() => {
     let gone = false;
     let stop: (() => void) | null = null;
-    void browserClient().then((supabase) => {
+    void browserClient().then(async (supabase) => {
+      // Joined before the session reaches the live connection, the server checks the filter
+      // as a visitor and refuses it: no live notification until the page is reloaded.
+      await realtimeAuthReady(supabase);
       if (gone) return;
       const channel = supabase
         .channel(`notify-${viewerId}`)
