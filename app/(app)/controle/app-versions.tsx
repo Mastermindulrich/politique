@@ -7,7 +7,7 @@ type BuildRow = { platform: "ios" | "android"; build: number; version: string; i
 
 /**
  * "Version des applications" in the control center's settings tab: how many phones run each build
- * of the apps (seen in the last 30 days, from app_installs, migration 0022) and the minimum build
+ * of the apps (seen in the last 30 days, from app_installs, migration 0021) and the minimum build
  * that forces an update (app/components/shell/app-update.tsx).
  */
 export async function AppVersions({ supabase, lang, owner }: { supabase: Client; lang: "fr" | "en"; owner: boolean }) {
