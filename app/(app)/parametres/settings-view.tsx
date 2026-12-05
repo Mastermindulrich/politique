@@ -1,0 +1,248 @@
+import type { OfficeOption } from "./settings-forms";
+import { t as dict } from "@/lib/i18n";
+import type { AccountType, Profile, VerificationRequest } from "@/lib/types";
+import type { Prefs } from "@/lib/notify";
+import { communeLabel } from "@/lib/ci-geo";
+import { Avatar } from "@/app/components/ui/avatar";
+import { I } from "@/app/components/ui/icons";
+import type { VotingPlace } from "@/app/components/voting-place";
+import { NotificationSettings } from "./notification-settings";
+import { PhoneLink } from "./phone-link";
+import { DeleteAccount, DisplayForm, PeopleList, ProfileForm, ReadReceiptsRow, SignOutButton, VerificationForm, VoteForm } from "./settings-forms";
+import { PageHeader } from "@/app/components/shell/shell";
+import { SettingsApp, type Panel } from "./settings-app";
+import { Chevron, Group, GroupNote, GroupTitle, InfoRow, LinkRow, PanelIntro, StatusChip } from "./ui";
+
+const ic = "h-[20px] w-[20px]";
+
+type Person = { id: string; handle: string; display_name: string; avatar_url: string | null };
+
+export type SettingsData = {
+  viewer: Profile;
+  email: string;
+  phone: string | null;
+  phoneOn: boolean;
+  canDelete: boolean;
+  votingPlace: VotingPlace;
+  request: VerificationRequest | null;
+  officials: OfficeOption[];
+  wanted: AccountType;
+  fonction?: string;
+  lien?: string;
+  blocked: Person[];
+  muted: Person[];
+  notifPrefs: Prefs;
+};
+
+/** The settings list and its screens, from data already fetched (page.tsx). */
+export function SettingsView({ viewer, email, phone, phoneOn, canDelete, votingPlace, request, officials, wanted, fonction, lien, blocked, muted, notifPrefs }: SettingsData) {
+  const lang = viewer.lang;
+  const fr = lang === "fr";
+  const t = dict(lang);
+  const place = communeLabel(votingPlace.vote_commune_id ?? null);
+
+  const verifChip = viewer.verified ? (
+    <StatusChip tone="green">{fr ? "Vérifié" : "Verified"}</StatusChip>
+  ) : request?.status === "pending" ? (
+    <StatusChip tone="orange">{fr ? "En cours" : "In review"}</StatusChip>
+  ) : request?.status === "rejected" ? (
+    <StatusChip tone="muted">{fr ? "Refusée" : "Declined"}</StatusChip>
+  ) : undefined;
+  const hiddenCount = blocked.length + muted.length;
+  const themeName = t.settings.themes[viewer.theme] ?? t.settings.themes.system;
+
+  // ---------------------------------------------------------------------------------------------
+  // The list
+  // ---------------------------------------------------------------------------------------------
+  const index = (
+    <div className="pb-10">
+      <PageHeader title={t.settings.title} back="/accueil" backLabel={t.common.back} />
+      <div className="px-4 pt-4">
+        <a href="#profil" className="tap-row flex items-center gap-3.5 rounded-2xl border border-line bg-card px-4 py-3.5">
+          <Avatar src={viewer.avatar_url} name={viewer.display_name} size={56} />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[17px] font-bold leading-tight">{viewer.display_name}</span>
+            <span className="block truncate text-[14px] text-muted">@{viewer.handle}</span>
+            <span className="mt-1 block text-[13px] font-semibold text-green-deep">{t.profile.edit}</span>
+          </span>
+          <Chevron />
+        </a>
+      </div>
+
+      <GroupTitle>{fr ? "Votre compte" : "Your account"}</GroupTitle>
+      <Group>
+        <LinkRow href="#compte" icon={I.shield({ className: ic })} title={fr ? "Compte et connexion" : "Account and sign-in"} help={email || (phone ? `+${phone.replace(/^\+/, "")}` : undefined)} />
+        <LinkRow href="#vote" icon={I.ballot({ className: ic })} title={fr ? "Lieu de vote" : "Voting place"} help={place ? `${place.commune} · ${fr ? "visible par vous seul" : "only you can see it"}` : fr ? "À renseigner pour retrouver vos élus" : "Set it to find your officials"} />
+        <LinkRow href="#verification" icon={I.check({ className: ic })} title={fr ? "Badge vérifié" : "Verified badge"} help={verifChip ? undefined : fr ? "Pour les élus, institutions et médias" : "For officials, institutions and media"} value={verifChip} />
+      </Group>
+
+      <GroupTitle>{fr ? "Confidentialité et sécurité" : "Privacy and safety"}</GroupTitle>
+      <Group>
+        <LinkRow href="#confidentialite" icon={I.eye({ className: ic })} title={fr ? "Confidentialité" : "Privacy"} help={fr ? "Confirmations de lecture, appels, messages" : "Read receipts, calls, messages"} />
+        <LinkRow href="#bloques" icon={I.people({ className: ic })} title={fr ? "Comptes bloqués et masqués" : "Blocked and muted accounts"} value={hiddenCount > 0 ? String(hiddenCount) : undefined} />
+      </Group>
+
+      <GroupTitle>{fr ? "Préférences" : "Preferences"}</GroupTitle>
+      <Group>
+        <LinkRow href="#notifications" icon={I.bell({ className: ic })} title="Notifications" help={fr ? "Push, sons, ne pas déranger" : "Push, sounds, do not disturb"} />
+        <LinkRow href="#affichage" icon={I.sliders({ className: ic })} title={fr ? "Affichage et langue" : "Display and language"} help={`${fr ? "Français" : "English"} · ${fr ? "thème" : "theme"} ${themeName.toLowerCase()}`} />
+      </Group>
+
+      <GroupTitle>{fr ? "Aide et informations" : "Help and information"}</GroupTitle>
+      <Group>
+        <LinkRow href="/regles" icon={I.book({ className: ic })} title={fr ? "Règles de la communauté" : "Community rules"} />
+        <LinkRow href="/confidentialite" icon={I.clipboard({ className: ic })} title={fr ? "Politique de confidentialité" : "Privacy policy"} />
+      </Group>
+
+      <Group className="mt-6">
+        <SignOutButton lang={lang} />
+      </Group>
+      <p className="px-5 pt-4 text-center text-[12px] text-muted">POLITIQUE · @{viewer.handle}</p>
+    </div>
+  );
+
+  // ---------------------------------------------------------------------------------------------
+  // The screens
+  // ---------------------------------------------------------------------------------------------
+  const panels: Panel[] = [
+    {
+      id: "profil",
+      title: t.settings.profile,
+      content: (
+        <>
+          <PanelIntro>{fr ? "Ce que tout le monde voit sur votre page." : "What everyone sees on your page."}</PanelIntro>
+          <div className="px-4 py-3">
+            <ProfileForm viewer={viewer} lang={lang} />
+          </div>
+        </>
+      ),
+    },
+    {
+      id: "compte",
+      title: fr ? "Compte et connexion" : "Account and sign-in",
+      content: (
+        <>
+          <GroupTitle>{fr ? "Connexion" : "Sign-in"}</GroupTitle>
+          <Group>
+            <InfoRow icon={I.mail({ className: ic })} title={t.settings.email} help={<span className="break-all">{email || (fr ? "Aucune" : "None")}</span>} />
+            {phoneOn && (
+              <div className="px-4 py-3.5">
+                <PhoneLink lang={lang} current={phone} />
+              </div>
+            )}
+          </Group>
+          <GroupNote>
+            {fr
+              ? `Pas de mot de passe : vous recevez un code à chaque connexion, par e-mail${phoneOn ? " ou sur votre téléphone" : ""}.`
+              : `No password: you get a code each time you sign in, by e-mail${phoneOn ? " or on your phone" : ""}.`}
+          </GroupNote>
+
+          <Group className="mt-6">
+            <SignOutButton lang={lang} />
+          </Group>
+
+          {canDelete && (
+            <>
+              <GroupTitle>{fr ? "Zone sensible" : "Danger zone"}</GroupTitle>
+              <Group>
+                <DeleteAccount lang={lang} handle={viewer.handle} />
+              </Group>
+            </>
+          )}
+        </>
+      ),
+    },
+    {
+      id: "vote",
+      title: fr ? "Lieu de vote" : "Voting place",
+      content: (
+        <>
+          <PanelIntro>
+            <span className="mb-2 flex w-fit items-center gap-1.5 rounded-full bg-green-soft px-2.5 py-1 text-[12px] font-semibold text-green-deep">
+              {I.eye({ className: "h-3.5 w-3.5" })} {fr ? "Visible par vous seul" : "Only you can see it"}
+            </span>
+            {t.settings.votingHelp}
+          </PanelIntro>
+          <div className="px-4 py-3">
+            <VoteForm
+              lang={lang}
+              initial={votingPlace}
+            />
+          </div>
+        </>
+      ),
+    },
+    {
+      id: "verification",
+      title: fr ? "Badge vérifié" : "Verified badge",
+      content: (
+        <>
+          {!(viewer.verified && !fonction) && request?.status !== "pending" && <PanelIntro>{t.settings.verificationIntro}</PanelIntro>}
+          <div className="px-4 py-3">
+            {viewer.verified && !fonction ? (
+              <p className="flex items-center gap-2 rounded-2xl bg-green-soft px-4 py-3.5 text-[14px] font-semibold text-green-deep">{I.check({ className: "h-5 w-5" })} {t.settings.approved}</p>
+            ) : request?.status === "pending" ? (
+              <div className="rounded-2xl bg-orange-soft px-4 py-3.5 text-[14px] text-orange">
+                <p className="font-semibold">{t.settings.pending}</p>
+                <p className="mt-1">{fr ? "Vous recevrez une notification dès qu'elle aura été examinée." : "You'll get a notification as soon as it has been reviewed."}</p>
+              </div>
+            ) : (
+              <>
+                {request?.status === "rejected" && (
+                  <p className="mb-4 rounded-2xl bg-paper px-4 py-3 text-[14px] text-muted">
+                    <b className="text-ink">{t.settings.rejected}.</b> {request.notes}
+                  </p>
+                )}
+                <VerificationForm lang={lang} userId={viewer.id} defaultType={wanted} defaultName={viewer.display_name} officials={officials} defaultOfficial={fonction && /^[0-9a-f-]{36}$/.test(fonction) ? fonction : ""} defaultKind={lien === "personnel" ? "personal" : "office"} />
+              </>
+            )}
+          </div>
+        </>
+      ),
+    },
+    {
+      id: "confidentialite",
+      title: fr ? "Confidentialité" : "Privacy",
+      content: (
+        <>
+          <GroupTitle>{fr ? "Messages et appels" : "Messages and calls"}</GroupTitle>
+          <Group>
+            <ReadReceiptsRow lang={lang} on={viewer.read_receipts !== false} />
+            <InfoRow title={fr ? "Qui peut vous écrire" : "Who can message you"} value={fr ? "Tout le monde" : "Everyone"} />
+            <InfoRow title={fr ? "Qui peut vous appeler" : "Who can call you"} help={fr ? "Seuls les comptes que vous suivez. Un inconnu ne peut pas faire sonner votre téléphone." : "Only accounts you follow. A stranger can't ring your phone."} value={fr ? "Abonnements" : "Following"} />
+          </Group>
+          <GroupNote>{fr ? "Pour qu'une personne puisse vous appeler, abonnez-vous à elle. Pour ne plus recevoir ses messages, bloquez-la." : "To let someone call you, follow them. To stop their messages, block them."}</GroupNote>
+
+          <GroupTitle>{fr ? "Vos informations" : "Your information"}</GroupTitle>
+          <Group>
+            <LinkRow href="#vote" title={fr ? "Lieu de vote" : "Voting place"} help={fr ? "Privé : sert à vous relier à vos élus, jamais affiché." : "Private: links you to your officials, never shown."} />
+            <LinkRow href="#profil" title={fr ? "Commune affichée sur le profil" : "Commune shown on your profile"} help={`${fr ? "Public" : "Public"} · ${communeLabel(viewer.shown_commune_id)?.commune ?? t.settings.none}`} />
+          </Group>
+
+          <GroupTitle>{fr ? "Sécurité" : "Safety"}</GroupTitle>
+          <Group>
+            <LinkRow href="#bloques" title={fr ? "Comptes bloqués et masqués" : "Blocked and muted accounts"} value={hiddenCount > 0 ? String(hiddenCount) : undefined} />
+            <LinkRow href="/confidentialite" title={fr ? "Politique de confidentialité" : "Privacy policy"} />
+          </Group>
+        </>
+      ),
+    },
+    {
+      id: "bloques",
+      title: fr ? "Comptes bloqués et masqués" : "Blocked and muted",
+      content: <PeopleList lang={lang} blocked={blocked} muted={muted} />,
+    },
+    {
+      id: "notifications",
+      title: "Notifications",
+      content: <NotificationSettings lang={lang} initial={notifPrefs} />,
+    },
+    {
+      id: "affichage",
+      title: fr ? "Affichage et langue" : "Display and language",
+      content: <DisplayForm lang={lang} theme={viewer.theme} lowData={viewer.low_data} />,
+    },
+  ];
+
+  return <SettingsApp title={t.settings.title} index={index} panels={panels} />;
+}

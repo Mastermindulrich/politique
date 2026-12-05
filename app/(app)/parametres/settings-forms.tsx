@@ -6,6 +6,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Avatar } from "@/app/components/ui/avatar";
 import { useConfirm } from "@/app/components/ui/sheet";
+import { useToast } from "@/app/components/ui/toast";
+import { LangSwitch } from "@/app/components/lang-switch";
+import { Group, GroupNote, GroupTitle, SwitchRow } from "./ui";
 import { haptic, hapticsAvailable } from "@/lib/haptics";
 import { VotingPlaceFields, votingPlaceComplete, type VotingPlace } from "@/app/components/voting-place";
 import { deleteAccount, requestVerification, setReadReceipts, signOut, toggleBlock, toggleMute, updatePrefs, updatePrivateProfile, updateProfile, updateProfileImage } from "@/lib/actions";
@@ -34,11 +37,16 @@ function useSave() {
 
 function SaveRow({ pending, state, label, lang, errors = {} }: { pending: boolean; state: string; label: string; lang: Lang; errors?: Record<string, string> }) {
   const t = dict(lang);
+  const toast = useToast();
+  // A saved form says so in the strip at the bottom of the screen, where it is seen even when the
+  // button has scrolled away; a refusal stays next to the button, with what to fix.
+  useEffect(() => {
+    if (state === "saved") toast({ text: t.settings.saved });
+  }, [state, toast, t.settings.saved]);
   return (
-    <div className="flex items-center gap-3">
-      <button type="submit" className="btn-primary btn-sm" disabled={pending}>{label}</button>
+    <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:items-center sm:gap-3">
+      <button type="submit" className="btn-primary w-full sm:w-auto" disabled={pending}>{pending ? t.common.loading : label}</button>
       <span role="status" className="text-[14px] font-medium">
-        {state === "saved" && <span className="text-green-deep">{t.settings.saved}</span>}
         {state !== "saved" && state !== "idle" && <span className="text-orange">{errors[state] ?? t.common.error}</span>}
       </span>
     </div>
@@ -177,97 +185,74 @@ export function VoteForm({ initial, lang }: { initial: VotingPlace; lang: Lang }
     </form>
   );
 }
+// ---------------------------------------------------------------------------
+// Display and language
+// ---------------------------------------------------------------------------
+const THEME_SWATCH: Record<Profile["theme"], string> = {
+  system: "bg-[linear-gradient(135deg,#ffffff_0%,#ffffff_50%,#0f1419_50%,#0f1419_100%)]",
+  light: "bg-white",
+  dark: "bg-[#0f1419]",
+};
 
-// ---------------------------------------------------------------------------
-// Preferences
-// ---------------------------------------------------------------------------
-export function PrefsForm({ lang, theme, lowData }: { lang: Lang; theme: Profile["theme"]; lowData: boolean }) {
+export function DisplayForm({ lang, theme, lowData }: { lang: Lang; theme: Profile["theme"]; lowData: boolean }) {
   const t = dict(lang);
-  const { state, run } = useSave();
+  const fr = lang === "fr";
+  const toast = useToast();
+  const { run, state } = useSave();
   const [th, setTh] = useState(theme);
   const [low, setLow] = useState(lowData);
 
-  // A preference takes effect the moment it is touched, the way a phone's own settings do. Nothing
-  // here is worth a Save button, and the notification settings next door already work this way.
+  useEffect(() => {
+    if (state !== "idle" && state !== "saved") toast({ text: t.common.error, error: true });
+  }, [state, toast, t.common.error]);
+
+  // A preference takes effect the moment it is touched, the way a phone's own settings do.
   const save = (next: { theme?: Profile["theme"]; low_data?: boolean }) =>
     run(() => updatePrefs({ lang, theme: next.theme ?? th, low_data: next.low_data ?? low }));
 
   return (
-    <div className="flex flex-col gap-2">
-      <label className="mb-2 block">
-        <span className="label">{t.settings.theme}</span>
-        <select
-          className="select"
-          value={th}
-          onChange={(e) => {
-            const v = e.target.value as Profile["theme"];
-            setTh(v);
-            haptic("selection");
-            save({ theme: v });
-          }}
-        >
-          <option value="system">{t.settings.themes.system}</option>
-          <option value="light">{t.settings.themes.light}</option>
-          <option value="dark">{t.settings.themes.dark}</option>
-        </select>
-      </label>
-      <label className="tap-row -mx-4 flex min-h-[52px] items-center justify-between gap-4 px-4">
-        <span className="text-[14px]">
-          <span className="font-semibold">{t.settings.lowData}</span>
-          <span className="block text-muted">{t.settings.lowDataHelp}</span>
-        </span>
-        <input
-          type="checkbox"
-          className="h-5 w-5 flex-none accent-[#0A7A4A]"
-          checked={low}
-          onChange={(e) => {
-            setLow(e.target.checked);
-            haptic("selection");
-            save({ low_data: e.target.checked });
-          }}
-        />
-      </label>
-      <VibrationRow lang={lang} />
-      <p role="status" className="min-h-[20px] px-0 text-[14px] font-medium">
-        {state === "saved" && <span className="text-green-deep">{t.settings.saved}</span>}
-        {state !== "saved" && state !== "idle" && <span className="text-orange">{t.common.error}</span>}
-      </p>
-    </div>
-  );
-}
+    <div>
+      <GroupTitle>{t.settings.language}</GroupTitle>
+      <div className="px-4">
+        <LangSwitch lang={lang} size="md" className="w-full [&>button]:flex-1 [&>button]:justify-center" />
+      </div>
+      <GroupNote>{fr ? "S'applique tout de suite, sur tous vos appareils." : "Applies at once, on all your devices."}</GroupNote>
 
-/**
- * Read receipts, as on WhatsApp: one switch for both directions. Turned off, nothing is recorded
- * when this member reads a message, so there is nothing for anyone to be shown, and the ticks of
- * the other members stop being shown here in exchange.
- */
-export function ReadReceiptsForm({ lang, on }: { lang: Lang; on: boolean }) {
-  const t = dict(lang);
-  const { state, run } = useSave();
-  const [value, setValue] = useState(on);
-  return (
-    <div className="flex flex-col gap-2">
-      <label className="tap-row -mx-4 flex min-h-[52px] items-center justify-between gap-4 px-4">
-        <span className="text-[14px]">
-          <span className="font-semibold">{t.settings.readReceipts}</span>
-          <span className="block text-muted">{t.settings.readReceiptsHelp}</span>
-        </span>
-        <input
-          type="checkbox"
-          className="h-5 w-5 flex-none accent-[#0A7A4A]"
-          checked={value}
-          onChange={(e) => {
-            const next = e.target.checked;
-            setValue(next);
-            haptic("selection");
-            run(() => setReadReceipts(next));
+      <GroupTitle>{t.settings.theme}</GroupTitle>
+      <div role="radiogroup" aria-label={t.settings.theme} className="mx-4 grid grid-cols-3 gap-2.5">
+        {(["system", "light", "dark"] as const).map((k) => (
+          <label key={k} className={`tap flex cursor-pointer flex-col items-center gap-2 rounded-2xl border p-3 text-[14px] font-semibold ${th === k ? "border-green bg-green-soft/60 text-green-deep ring-2 ring-green/20" : "border-line bg-card text-ink hover:bg-paper"}`}>
+            <input
+              type="radio"
+              name="theme"
+              className="sr-only"
+              checked={th === k}
+              onChange={() => {
+                setTh(k);
+                haptic("selection");
+                save({ theme: k });
+              }}
+            />
+            <span aria-hidden="true" className={`h-10 w-10 rounded-full border border-line shadow-inner ${THEME_SWATCH[k]}`} />
+            {t.settings.themes[k]}
+          </label>
+        ))}
+      </div>
+      <GroupNote>{fr ? "« Automatique » suit le réglage clair ou sombre de votre téléphone." : "“Automatic” follows your phone's light or dark setting."}</GroupNote>
+
+      <GroupTitle>{fr ? "Données et toucher" : "Data and touch"}</GroupTitle>
+      <Group>
+        <SwitchRow
+          title={t.settings.lowData}
+          help={t.settings.lowDataHelp}
+          checked={low}
+          onChange={(v) => {
+            setLow(v);
+            save({ low_data: v });
           }}
         />
-      </label>
-      <p role="status" className="min-h-[20px] text-[14px] font-medium">
-        {state === "saved" && <span className="text-green-deep">{t.settings.saved}</span>}
-        {state !== "saved" && state !== "idle" && <span className="text-orange">{t.common.error}</span>}
-      </p>
+        <VibrationRow lang={lang} />
+      </Group>
     </div>
   );
 }
@@ -287,17 +272,49 @@ function VibrationRow({ lang }: { lang: Lang }) {
       type="button"
       disabled={available === false}
       onClick={() => haptic("medium")}
-      className="tap-row -mx-4 flex min-h-[52px] w-full items-center justify-between gap-4 px-4 text-left active:scale-100 disabled:opacity-60"
+      className="tap-row flex min-h-[56px] w-full items-center justify-between gap-4 px-4 py-3 text-left active:scale-100 disabled:opacity-60"
     >
-      <span className="text-[14px]">
-        <span className="font-semibold">{fr ? "Vibration au toucher" : "Touch vibration"}</span>
-        <span className="block text-muted">
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] font-semibold leading-snug">{fr ? "Vibration au toucher" : "Touch vibration"}</span>
+        <span className="mt-0.5 block text-[13px] leading-snug text-muted">
           {available === false
             ? fr ? "Non disponible sur cet appareil" : "Not available on this device"
-            : fr ? "Touchez cette ligne pour sentir la vibration. Elle ne fonctionne que dans l'application." : "Tap this row to feel the vibration. It only works in the app."}
+            : fr ? "Touchez cette ligne pour la sentir. Elle ne fonctionne que dans l'application." : "Tap this row to feel it. It only works in the app."}
         </span>
       </span>
     </button>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Privacy
+// ---------------------------------------------------------------------------
+/**
+ * Read receipts, as on WhatsApp: one switch for both directions. Turned off, nothing is recorded
+ * when this member reads a message, so there is nothing for anyone to be shown, and the ticks of
+ * the other members stop being shown here in exchange.
+ */
+export function ReadReceiptsRow({ lang, on }: { lang: Lang; on: boolean }) {
+  const t = dict(lang);
+  const toast = useToast();
+  const { state, run } = useSave();
+  const [value, setValue] = useState(on);
+  useEffect(() => {
+    if (state !== "idle" && state !== "saved") {
+      toast({ text: t.common.error, error: true });
+      setValue(on);
+    }
+  }, [state, toast, t.common.error, on]);
+  return (
+    <SwitchRow
+      title={t.settings.readReceipts}
+      help={lang === "fr" ? "Désactivées, personne ne voit quand vous lisez ses messages, et vous ne voyez plus quand les vôtres sont lus." : "Off: nobody sees when you read their messages, and you no longer see when yours are read."}
+      checked={value}
+      onChange={(next) => {
+        setValue(next);
+        run(() => setReadReceipts(next));
+      }}
+    />
   );
 }
 
@@ -455,7 +472,6 @@ export function VerificationForm({ lang, userId, defaultType, defaultName, offic
     </form>
   );
 }
-
 // ---------------------------------------------------------------------------
 // Blocked and muted accounts
 // ---------------------------------------------------------------------------
@@ -463,41 +479,53 @@ type Person = { id: string; handle: string; display_name: string; avatar_url: st
 
 function PersonRow({ p, label, onRemove }: { p: Person; label: string; onRemove: () => void }) {
   return (
-    <li className="flex items-center gap-3 py-2">
-      <Avatar src={p.avatar_url} name={p.display_name} size={36} />
-      <Link href={`/u/${p.handle}`} className="min-w-0 flex-1 truncate text-[14px]">
-        <b>{p.display_name}</b> <span className="text-muted">@{p.handle}</span>
+    <li className="flex min-h-[60px] items-center gap-3 px-4 py-2.5">
+      <Avatar src={p.avatar_url} name={p.display_name} size={40} />
+      <Link href={`/u/${p.handle}`} className="min-w-0 flex-1 text-[14px] leading-snug">
+        <b className="block truncate">{p.display_name}</b>
+        <span className="block truncate text-muted">@{p.handle}</span>
       </Link>
-      <button type="button" className="btn-ghost btn-sm" onClick={onRemove}>{label}</button>
+      <button type="button" className="btn-ghost btn-sm flex-none" onClick={onRemove}>{label}</button>
     </li>
   );
 }
 
 export function PeopleList({ lang, blocked, muted }: { lang: Lang; blocked: Person[]; muted: Person[] }) {
   const t = dict(lang);
+  const fr = lang === "fr";
   const router = useRouter();
+  const toast = useToast();
   const [, start] = useTransition();
   const [gone, setGone] = useState<string[]>([]);
-  const remove = (key: string, fn: () => Promise<unknown>) => {
+  const remove = (key: string, fn: () => Promise<unknown>, done: string) => {
     setGone((g) => [...g, key]);
-    start(async () => { await fn(); router.refresh(); });
+    start(async () => {
+      await fn();
+      toast({ text: done });
+      router.refresh();
+    });
   };
   const b = blocked.filter((p) => !gone.includes(`b${p.id}`));
   const m = muted.filter((p) => !gone.includes(`m${p.id}`));
+  const empty = (text: string) => <p className="px-4 py-5 text-center text-[14px] text-muted">{text}</p>;
   return (
-    <div className="flex flex-col gap-4">
-      {b.length > 0 && (
-        <div>
-          <h3 className="text-[13px] font-semibold text-muted">{t.settings.blocked}</h3>
-          <ul>{b.map((p) => <PersonRow key={p.id} p={p} label={lang === "fr" ? "Débloquer" : "Unblock"} onRemove={() => remove(`b${p.id}`, () => toggleBlock(p.id, false))} />)}</ul>
-        </div>
-      )}
-      {m.length > 0 && (
-        <div>
-          <h3 className="text-[13px] font-semibold text-muted">{t.settings.muted}</h3>
-          <ul>{m.map((p) => <PersonRow key={p.id} p={p} label={lang === "fr" ? "Réafficher" : "Unmute"} onRemove={() => remove(`m${p.id}`, () => toggleMute(p.id, false))} />)}</ul>
-        </div>
-      )}
+    <div>
+      <GroupTitle>{t.settings.blocked} {b.length > 0 && <span className="font-normal">· {b.length}</span>}</GroupTitle>
+      <Group>
+        {b.length ? (
+          <ul className="divide-y divide-line">{b.map((p) => <PersonRow key={p.id} p={p} label={fr ? "Débloquer" : "Unblock"} onRemove={() => remove(`b${p.id}`, () => toggleBlock(p.id, false), fr ? `@${p.handle} est débloqué` : `@${p.handle} unblocked`)} />)}</ul>
+        ) : empty(fr ? "Vous n'avez bloqué personne." : "You haven't blocked anyone.")}
+      </Group>
+      <GroupNote>{fr ? "Un compte bloqué ne peut plus vous suivre, vous écrire, vous appeler ni répondre à vos publications. Vous ne voyez plus les siennes." : "A blocked account can no longer follow, message or call you, or reply to your posts. You no longer see theirs."}</GroupNote>
+
+      <GroupTitle>{t.settings.muted} {m.length > 0 && <span className="font-normal">· {m.length}</span>}</GroupTitle>
+      <Group>
+        {m.length ? (
+          <ul className="divide-y divide-line">{m.map((p) => <PersonRow key={p.id} p={p} label={fr ? "Réafficher" : "Unmute"} onRemove={() => remove(`m${p.id}`, () => toggleMute(p.id, false), fr ? `@${p.handle} est réaffiché` : `@${p.handle} unmuted`)} />)}</ul>
+        ) : empty(fr ? "Vous n'avez masqué personne." : "You haven't muted anyone.")}
+      </Group>
+      <GroupNote>{fr ? "Les publications d'un compte masqué n'apparaissent plus dans votre fil. Il n'en sait rien." : "A muted account's posts no longer show in your feed. They are not told."}</GroupNote>
+      <GroupNote>{fr ? "Pour bloquer ou masquer quelqu'un, ouvrez son profil et touchez « ⋯ »." : "To block or mute someone, open their profile and tap “⋯”."}</GroupNote>
     </div>
   );
 }
@@ -505,7 +533,39 @@ export function PeopleList({ lang, blocked, muted }: { lang: Lang; blocked: Pers
 // ---------------------------------------------------------------------------
 // Account
 // ---------------------------------------------------------------------------
-export function AccountSection({ lang, email, handle, canDelete }: { lang: Lang; email: string; handle: string; canDelete: boolean }) {
+/**
+ * Sign out. The form stays: signing out also unsubscribes this phone from the account's
+ * notifications, which the app watches for by its submit ([data-signout]). The button only asks first.
+ */
+export function SignOutButton({ lang }: { lang: Lang }) {
+  const t = dict(lang);
+  const fr = lang === "fr";
+  const ask = useConfirm();
+  const form = useRef<HTMLFormElement>(null);
+  return (
+    <form ref={form} action={signOut} data-signout>
+      <button
+        type="button"
+        className="tap-row flex min-h-[56px] w-full items-center justify-center gap-2 px-4 text-[15px] font-semibold text-orange active:scale-100"
+        onClick={async () => {
+          haptic("medium");
+          const ok = await ask({
+            title: fr ? "Se déconnecter ?" : "Sign out?",
+            body: fr ? "Vous devrez entrer un nouveau code pour revenir. Ce téléphone ne recevra plus vos notifications." : "You will need a new code to come back. This phone will stop getting your notifications.",
+            confirm: t.settings.logout,
+            cancel: t.common.cancel,
+            danger: true,
+          });
+          if (ok) form.current?.requestSubmit();
+        }}
+      >
+        {t.settings.logout}
+      </button>
+    </form>
+  );
+}
+
+export function DeleteAccount({ lang, handle }: { lang: Lang; handle: string }) {
   const t = dict(lang);
   const fr = lang === "fr";
   const ask = useConfirm();
@@ -513,74 +573,47 @@ export function AccountSection({ lang, email, handle, canDelete }: { lang: Lang;
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState(false);
   const [pending, start] = useTransition();
-  const signOutForm = useRef<HTMLFormElement>(null);
   const matches = confirm.replace(/^@/, "").toLowerCase() === handle.toLowerCase();
 
   return (
-    <div className="flex flex-col gap-4">
-      <p className="text-[14px]"><span className="text-muted">{t.settings.email} : </span><b className="break-all">{email}</b></p>
-      {/* The form stays: signing out also unsubscribes this phone from the account's notifications,
-          which the app watches for by its submit. The button only asks first. */}
-      <form ref={signOutForm} action={signOut} data-signout>
-        <button
-          type="button"
-          className="btn-ghost btn-sm"
-          onClick={async () => {
-            haptic("medium");
+    <div className="px-4 py-4">
+      <p className="text-[15px] font-semibold">{t.settings.delete}</p>
+      <p className="mt-0.5 text-[13px] leading-snug text-muted">{t.settings.deleteHelp}</p>
+      {!open ? (
+        <button type="button" className="btn-ghost btn-sm mt-3 !border-orange/40 !text-orange" onClick={() => setOpen(true)}>{fr ? "Supprimer…" : "Delete…"}</button>
+      ) : (
+        <form
+          className="mt-3 flex flex-col gap-3"
+          noValidate
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (!matches) return setError(true);
+            haptic("warning");
             const ok = await ask({
-              title: fr ? "Se déconnecter ?" : "Sign out?",
-              body: fr ? "Vous devrez entrer un nouveau code pour revenir." : "You will need a new code to come back.",
-              confirm: t.settings.logout,
+              title: fr ? "Supprimer votre compte ?" : "Delete your account?",
+              body: t.settings.deleteHelp,
+              confirm: t.settings.delete,
               cancel: t.common.cancel,
               danger: true,
             });
-            if (ok) signOutForm.current?.requestSubmit();
+            if (!ok) return;
+            start(async () => {
+              setError(false);
+              const r = await deleteAccount(confirm);
+              if (r && !r.ok) setError(true);
+            });
           }}
         >
-          {t.settings.logout}
-        </button>
-      </form>
-      {canDelete && (
-        <div className="rounded-2xl border border-line p-4">
-          <h3 className="text-[15px] font-bold">{t.settings.delete}</h3>
-          <p className="mt-1 text-[14px] text-muted">{t.settings.deleteHelp}</p>
-          {!open ? (
-            <button type="button" className="text-action mt-3 !text-orange" onClick={() => setOpen(true)}>{t.settings.delete}</button>
-          ) : (
-            <form
-              className="mt-3 flex flex-col gap-3"
-              noValidate
-              onSubmit={async (e) => {
-                e.preventDefault();
-                if (!matches) return setError(true);
-                haptic("warning");
-                const ok = await ask({
-                  title: fr ? "Supprimer votre compte ?" : "Delete your account?",
-                  body: t.settings.deleteHelp,
-                  confirm: t.settings.delete,
-                  cancel: t.common.cancel,
-                  danger: true,
-                });
-                if (!ok) return;
-                start(async () => {
-                  setError(false);
-                  const r = await deleteAccount(confirm);
-                  if (r && !r.ok) setError(true);
-                });
-              }}
-            >
-              <label>
-                <span className="label">{fr ? `Tapez @${handle} pour confirmer` : `Type @${handle} to confirm`}</span>
-                <input className="input" value={confirm} autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="done" onChange={(e) => { setConfirm(e.target.value); setError(false); }} />
-              </label>
-              {error && <p role="alert" className="text-[13px] font-medium text-orange">{matches ? t.common.error : fr ? `Tapez @${handle} exactement.` : `Type @${handle} exactly.`}</p>}
-              <div className="flex gap-2">
-                <button type="button" className="btn-ghost btn-sm" onClick={() => setOpen(false)}>{t.common.cancel}</button>
-                <button type="submit" className="btn-sm btn bg-orange text-white" disabled={pending || !matches}>{t.settings.delete}</button>
-              </div>
-            </form>
-          )}
-        </div>
+          <label>
+            <span className="label">{fr ? `Tapez @${handle} pour confirmer` : `Type @${handle} to confirm`}</span>
+            <input className="input" value={confirm} autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="done" onChange={(e) => { setConfirm(e.target.value); setError(false); }} />
+          </label>
+          {error && <p role="alert" className="text-[13px] font-medium text-orange">{matches ? t.common.error : fr ? `Tapez @${handle} exactement.` : `Type @${handle} exactly.`}</p>}
+          <div className="flex gap-2">
+            <button type="button" className="btn-ghost btn-sm" onClick={() => { setOpen(false); setConfirm(""); setError(false); }}>{t.common.cancel}</button>
+            <button type="submit" className="btn-sm btn bg-orange text-white" disabled={pending || !matches}>{t.settings.delete}</button>
+          </div>
+        </form>
       )}
     </div>
   );
