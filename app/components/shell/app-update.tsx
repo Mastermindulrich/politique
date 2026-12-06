@@ -17,7 +17,7 @@ import { nativePlatform } from "@/lib/native";
  */
 
 type AppInfo = { version: string; build: string };
-type ShellPlugin = { setDeviceToken: (o: { token: string }) => Promise<void> };
+type ShellPlugin = { setDeviceToken: (o: { token: string; lang?: string }) => Promise<void> };
 type AppPlugin = {
   getInfo: () => Promise<AppInfo>;
   addListener: (e: "appStateChange", cb: (s: { isActive: boolean }) => void) => Promise<{ remove: () => void }>;
@@ -94,11 +94,11 @@ export function AppUpdateGate() {
           body: JSON.stringify({ platform, build, version: info.version, install: installId() }),
         });
         if (!r.ok || stopped) return;
-        const a = (await r.json()) as { required?: boolean; url?: string; min?: number; deviceToken?: string | null };
+        const a = (await r.json()) as { required?: boolean; url?: string; min?: number; deviceToken?: string | null; lang?: string | null };
         // The widgets and the share sheet act with this token (lib/app-token.ts); null = signed out,
         // and the phone forgets it. Builds before the widgets answer "not implemented": ignored.
         if (platform === "ios" && a.deviceToken !== undefined) {
-          void p.shell.setDeviceToken({ token: a.deviceToken ?? "" }).catch(() => {});
+          void p.shell.setDeviceToken({ token: a.deviceToken ?? "", lang: a.lang ?? undefined }).catch(() => {});
         }
         setGate(a.required && a.url ? { url: a.url, min: a.min ?? 0, version: info.version, build, platform } : null);
       } catch {

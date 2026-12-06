@@ -35,7 +35,7 @@ struct PolitiqueEntry: TimelineEntry {
     let data: WidgetData?
     let photos: [String: UIImage]
 
-    var fr: Bool { data?.fr ?? !(Locale.preferredLanguages.first ?? "fr").lowercased().hasPrefix("en") }
+    var fr: Bool { data?.fr ?? PolitiqueShared.french }
 }
 
 enum WidgetStore {

@@ -131,6 +131,7 @@ public class PolitiqueShellPlugin: CAPPlugin, CAPBridgedPlugin {
         let token = call.getString("token") ?? ""
         let changed = PolitiqueShared.token() != (token.isEmpty ? nil : token)
         PolitiqueShared.saveToken(token)
+        if let lang = call.getString("lang"), !lang.isEmpty { PolitiqueShared.saveLang(lang) }
         WidgetCenter.shared.reloadAllTimelines()
         call.resolve(["changed": changed])
     }
