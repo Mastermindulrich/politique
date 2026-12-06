@@ -86,7 +86,10 @@ export async function startOAuth(provider: Provider, next: string, mode: Mode = 
   const box = { P: registerPlugin<AuthPlugin>("PolitiqueAuth") };
   let back: string;
   try {
-    back = (await box.P.start({ url: data.url, scheme: APP_SCHEME })).url;
+    // Through our own address first: iOS names the first page's domain in its "wants to use … to
+    // sign in" question, and www.politique-ci.com reads better than the database's address.
+    const first = `${window.location.origin}/auth/start?to=${encodeURIComponent(data.url)}`;
+    back = (await box.P.start({ url: first, scheme: APP_SCHEME })).url;
   } catch (e) {
     return /cancel/i.test(String((e as { message?: string })?.message ?? e)) ? "cancelled" : "failed";
   }
