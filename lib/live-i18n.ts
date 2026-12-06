@@ -14,6 +14,7 @@ const fr = {
   starting: "Connexion…",
   hint: "Vos abonnés reçoivent une notification. Le direct apparaît dans le fil, la recherche et l'onglet En direct.",
   keepOpen: "Gardez POLITIQUE ouvert à l'écran pendant le direct.",
+  hideHint: "Ne plus afficher",
   camera: "POLITIQUE n'a pas accès à la caméra ou au micro. Autorisez-les dans les réglages de votre téléphone, puis réessayez.",
   unsupported: "Ce navigateur ne permet pas de passer en direct. Utilisez l'application POLITIQUE ou un navigateur récent.",
   // On screen
@@ -115,6 +116,7 @@ const en: typeof fr = {
   starting: "Connecting…",
   hint: "Your followers get a notification. The live shows in the feed, in search and in the Live tab.",
   keepOpen: "Keep POLITIQUE open on screen during the live.",
+  hideHint: "Don't show again",
   camera: "POLITIQUE cannot use the camera or microphone. Allow them in your phone's settings, then try again.",
   unsupported: "This browser cannot go live. Use the POLITIQUE app or a recent browser.",
   flip: "Switch camera",

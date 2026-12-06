@@ -13,6 +13,8 @@ import { livesSupported, openCamera, Publisher, switchCamera, type Facing, type 
 import { liveText } from "@/lib/live-i18n";
 import type { LiveError, LivePerson, LiveState } from "@/lib/live-server";
 
+const HINT_KEY = "pq-live-hint-v1";
+
 type Lang = "fr" | "en";
 type OnAir = { liveId: string; postId: string; kit: HostKit; initial: LiveState; title: string };
 /** The member's own live still on air (their app closed or the page reloaded a moment ago). */
@@ -29,6 +31,24 @@ const failed = { ok: false as const, error: "failed" as LiveError };
  */
 export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHeight: 720 | 1080; me: { person: LivePerson; staff: boolean }; jwk: Jwk | null; resume?: Resumable | null }) {
   const t = liveText(lang);
+  // The "followers are notified / keep the app open" note: only the first 3 times this screen opens,
+  // and never again after "Ne plus afficher". Counted once per opening of the screen.
+  const [showHint, setShowHint] = useState(false);
+  useEffect(() => {
+    try {
+      const seen = JSON.parse(localStorage.getItem(HINT_KEY) ?? "null") as { n?: number; off?: boolean } | null;
+      const n = seen?.n ?? 0;
+      if (seen?.off || n >= 3) return;
+      localStorage.setItem(HINT_KEY, JSON.stringify({ n: n + 1 }));
+      setShowHint(true);
+    } catch {}
+  }, []);
+  const hideHint = () => {
+    setShowHint(false);
+    try {
+      localStorage.setItem(HINT_KEY, JSON.stringify({ n: 3, off: true }));
+    } catch {}
+  };
   const router = useRouter();
   const video = useRef<HTMLVideoElement>(null);
   const cam = useRef<MediaStream | null>(null);
@@ -219,7 +239,12 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
               <button type="button" onClick={() => void start(null)} disabled={!ready || starting} className="tap mt-3 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[#e0245e] text-[17px] font-bold disabled:opacity-50">
                 {starting ? <><Spinner /> {t.starting}</> : <><span className="h-2.5 w-2.5 rounded-full bg-white" /> {t.go}</>}
               </button>
-              <p className="mt-3 text-center text-[13px] leading-snug text-white/80">{t.hint} {t.keepOpen}</p>
+              {showHint && (
+                <p className="mt-3 text-center text-[13px] leading-snug text-white/80">
+                  {t.hint} {t.keepOpen}{" "}
+                  <button type="button" onClick={hideHint} className="tap font-semibold text-white underline underline-offset-2">{t.hideHint}</button>
+                </p>
+              )}
             </>
           )}
         </div>
