@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { haptic } from "@/lib/haptics";
+import { settle } from "@/lib/html-settle";
 import { backTarget, goBack } from "./back-button";
 
 /**
@@ -25,10 +26,14 @@ import { backTarget, goBack } from "./back-button";
  * native gesture never gets two. The way back is the back arrow's own (`goBack`): one screen, or
  * the page the arrow names when the screen was opened first (a notification, a shared link).
  *
- * The screen behind is a picture taken here as it was left (`remember`, on every tap of a link):
- * a copy of what was on screen, which nothing in can be pressed. The real screen takes its place as
- * soon as it is drawn. With no picture (the screen was opened by a notification) grey rows in the
- * shape of a list stand in, on the page's own colour, never white.
+ * The screen behind is the real one as it was left: a picture of each screen is kept up to date
+ * while it is on screen (`remember`: when it settles, after a scroll, after it changes, and at the
+ * tap that leaves it), so whichever way it was left, the swipe shows it exactly as it was. Nothing
+ * in a picture can be pressed; the real screen takes its place as soon as it is drawn. A screen
+ * opened first (a notification, a shared link) has nothing behind it in this visit: the page its
+ * back arrow names (the conversations list for a conversation) is fetched while it is open and its
+ * first screen kept as the picture. Grey rows only stand in if that page could not be fetched
+ * (no network).
  */
 
 /** How far in from the left edge a touch has to start to be a swipe back. */
@@ -41,7 +46,7 @@ const PARALLAX = 0.3;
 type Picture = { box: HTMLElement; at: number };
 /** The screens left, by address, newest last. */
 const pictures = new Map<string, Picture>();
-/** For each address, the address it was opened from (by a tap on a link). */
+/** For each address, the address it was opened from (any way forward, not a move back). */
 const cameFrom = new Map<string, string>();
 const KEEP = 8;
 
@@ -117,6 +122,8 @@ function picture(): HTMLElement | null {
 /** Keeps a picture of the screen being left, under its address. */
 export function remember(href = here()) {
   if (!edgeBackOn()) return;
+  // Not while a swipe's own pictures are on screen, or of a page under a sheet.
+  if (document.querySelector(".edge-layer:not(.edge-shelf)") || document.documentElement.classList.contains("overlay-open")) return;
   const box = picture();
   if (!box) return;
   // Scrolled lists inside the page come back where they were (a conversation is one).
@@ -140,6 +147,80 @@ function restoreScrolls(box: HTMLElement) {
   box.querySelectorAll<HTMLElement>("[data-edge-scroll]").forEach((el) => {
     el.scrollTop = Number(el.dataset.edgeScroll) || 0;
   });
+}
+
+/** Removes from a fetched page what lies below its first screen: it would never be seen. */
+function trim(node: Element, limit: number) {
+  let cut = false;
+  for (const child of Array.from(node.children)) {
+    // Bars fixed to the screen (the bottom bar comes last in the page) are always kept.
+    if (getComputedStyle(child).position === "fixed") continue;
+    if (cut) {
+      child.remove();
+      continue;
+    }
+    const r = child.getBoundingClientRect();
+    if (!r.width && !r.height) continue;
+    if (r.top > limit) {
+      cut = true;
+      child.remove();
+    } else if (r.bottom > limit && child.childElementCount) trim(child, limit);
+  }
+}
+
+const fetching = new Set<string>();
+
+/**
+ * The first screen of a page not seen in this visit, as the server draws it, kept as its picture.
+ * Only used where there is no real picture: one taken on screen always wins.
+ */
+async function fetchPicture(href: string) {
+  if (pictures.has(href) || fetching.has(href)) return;
+  const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
+  if (conn?.saveData) return;
+  fetching.add(href);
+  try {
+    const res = await fetch(href, { credentials: "same-origin", headers: { accept: "text/html" } });
+    if (!res.ok || !(res.headers.get("content-type") ?? "").includes("text/html")) return;
+    const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+    settle(doc);
+    if (pictures.has(href)) return;
+    const page = document.createElement("div");
+    page.className = "edge-page";
+    page.style.top = "0px";
+    for (const child of Array.from(doc.body.children)) {
+      if (/^(SCRIPT|STYLE|TEMPLATE|LINK|NEXT-ROUTE-ANNOUNCER|NOSCRIPT)$/.test(child.tagName)) continue;
+      if ((child as HTMLElement).hidden) continue;
+      page.appendChild(document.importNode(child, true));
+    }
+    const box = document.createElement("div");
+    box.className = "tab-shot edge-shot";
+    box.setAttribute("inert", "");
+    box.setAttribute("aria-hidden", "true");
+    box.appendChild(page);
+    box.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+    box.querySelectorAll("iframe, video, audio, script, template, link, style, canvas, noscript").forEach((e) => e.remove());
+    box.querySelectorAll("img").forEach((img, i) => i < 16 && img.setAttribute("loading", "eager"));
+    // Laid out once, out of sight, to cut what is below the first screen.
+    const shelf = document.createElement("div");
+    shelf.className = "edge-layer edge-shelf";
+    shelf.appendChild(box);
+    document.body.appendChild(shelf);
+    trim(page, window.innerHeight);
+    shelf.remove();
+    if (pictures.has(href)) return;
+    pictures.set(href, { box, at: Date.now() });
+    while (pictures.size > KEEP) pictures.delete(pictures.keys().next().value as string);
+  } catch {
+    // Offline: the grey rows stand in.
+  } finally {
+    fetching.delete(href);
+  }
+}
+
+/** Where a swipe back from this screen lands, the same place `goBack` takes it. */
+function behindHere(): string {
+  return cameFrom.get(here()) ?? (canGoBack() ? "" : (backTarget() ?? "/accueil"));
 }
 
 function stand_in(): HTMLElement {
@@ -178,14 +259,37 @@ export function EdgeBack() {
   const pathname = usePathname();
   const landed = useRef<(() => void) | null>(null);
 
-  // A screen opened by a tap on a link remembers the one it was opened from.
-  const leaving = useRef<string | null>(null);
+  // Each screen remembers the one it was opened from, whichever way it was opened (a link, a
+  // notification, a button that navigates), unless it was reached by going back.
+  const last = useRef<string | null>(null);
+  const wentBack = useRef(false);
   useEffect(() => {
     const now = here();
-    if (leaving.current && leaving.current !== now) cameFrom.set(now, leaving.current);
-    leaving.current = null;
+    if (last.current && last.current !== now && !wentBack.current) cameFrom.set(now, last.current);
+    wentBack.current = false;
+    last.current = now;
     landed.current?.();
+    if (!edgeBackOn()) return;
+    // The screen's picture is taken once it has settled, and the page behind it is fetched if
+    // this visit has never shown it.
+    const t1 = window.setTimeout(() => remember(), 700);
+    const t2 = window.setTimeout(() => {
+      const behind = behindHere();
+      if (behind && !pictures.has(behind)) void fetchPicture(behind);
+    }, 1200);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
   }, [pathname]);
+
+  useEffect(() => {
+    const onPop = () => {
+      wentBack.current = true;
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   useEffect(() => {
     if (!edgeBackOn()) return;
@@ -201,14 +305,37 @@ export function EdgeBack() {
       const from = here();
       if (url.pathname + url.search === from) return;
       remember(from);
-      leaving.current = from;
     };
     document.addEventListener("click", onClick, true);
 
     let s: Swipe | null = null;
 
+    // The picture follows the screen: after a scroll stops and after the page changes (new
+    // messages, a list that loaded), never while a finger is on the glass or a swipe is running.
+    let refresh = 0;
+    let lastShot = 0;
+    const soon = (ms: number) => {
+      window.clearTimeout(refresh);
+      refresh = window.setTimeout(() => {
+        if (s || document.querySelector(".edge-layer:not(.edge-shelf)") || document.documentElement.classList.contains("overlay-open")) return soon(600);
+        // At most every second and a half: a busy page (a call, a typing indicator) costs little.
+        const wait = lastShot + 1500 - Date.now();
+        if (wait > 0) return soon(wait);
+        lastShot = Date.now();
+        remember();
+      }, ms);
+    };
+    const onScroll = () => soon(250);
+    window.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    const watch = new MutationObserver((list) => {
+      if (list.every((m) => (m.target as Element).closest?.(".edge-layer, .tab-shots, .tab-ghost"))) return;
+      soon(800);
+    });
+    watch.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+
     const clean = () => {
-      for (const el of document.querySelectorAll(".edge-layer")) el.remove();
+      for (const el of document.querySelectorAll(".edge-layer:not(.edge-shelf)")) el.remove();
     };
 
     const paint = (dx: number) => {
@@ -224,7 +351,7 @@ export function EdgeBack() {
       const front = picture();
       if (!front) return false;
       keepScrolls(front);
-      const prev = cameFrom.get(here());
+      const prev = behindHere();
       const pic = prev ? pictures.get(prev) : undefined;
       const behind = pic ? (pic.box.cloneNode(true) as HTMLElement) : stand_in();
       sw.back = layer(2147483600, behind);
@@ -253,7 +380,7 @@ export function EdgeBack() {
       if (p.clientX > EDGE) return;
       const html = document.documentElement;
       // Sheets, menus and the photo viewer have their own ways out.
-      if (html.classList.contains("overlay-open") || document.querySelector(".edge-layer")) return;
+      if (html.classList.contains("overlay-open") || document.querySelector(".edge-layer:not(.edge-shelf)")) return;
       if (!backTarget() && !canGoBack()) return;
       s = { x: p.clientX, y: p.clientY, lock: null, dx: 0, width: window.innerWidth, trail: [], front: null, back: null, shade: null };
       // The edge is ours: a swipe here is not a swipe to reply or a press on what is under it.
@@ -341,6 +468,9 @@ export function EdgeBack() {
     window.addEventListener("touchcancel", onEnd, { capture: true, passive: true });
     return () => {
       document.removeEventListener("click", onClick, true);
+      window.removeEventListener("scroll", onScroll, { capture: true });
+      watch.disconnect();
+      window.clearTimeout(refresh);
       window.removeEventListener("touchstart", onStart, { capture: true });
       window.removeEventListener("touchmove", onMove, { capture: true });
       window.removeEventListener("touchend", onEnd, { capture: true });

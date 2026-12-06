@@ -1157,6 +1157,10 @@ html.glass-lite .fab-glass {
   will-change: transform;
   contain: strict;
 }
+.edge-layer.edge-shelf {
+  visibility: hidden;
+  z-index: -1;
+}
 .edge-layer .edge-page {
   position: absolute;
   left: 0;
