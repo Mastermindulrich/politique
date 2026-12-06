@@ -116,18 +116,18 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
     const publisher = new Publisher(stream, { role: "host", maxHeight: prep.maxHeight, ice: prep.ice });
     // The live exists on the server from the moment it answers, even if this phone then fails to
     // finish the connection: remember it, to close it rather than leave an empty live behind.
-    let made: { liveId: string; postId: string; hostTopic: string } | null = null;
+    let made: { liveId: string; postId: string; hostTopic: string; key: string } | null = null;
     const res = await publisher.start(async (offer, tracks) => {
       if (carryOn) {
         const r = (await liveApi.republishLive(carryOn.liveId, offer, tracks)) ?? failed;
-        if (r.ok) made = { liveId: carryOn.liveId, postId: carryOn.postId, hostTopic: r.hostTopic };
+        if (r.ok) made = { liveId: carryOn.liveId, postId: carryOn.postId, hostTopic: r.hostTopic, key: r.key };
         return r;
       }
       const r = (await liveApi.goLive({ offer, tracks, text: title, communeId: null })) ?? failed;
-      if (r.ok) made = { liveId: r.liveId, postId: r.postId, hostTopic: r.hostTopic };
+      if (r.ok) made = { liveId: r.liveId, postId: r.postId, hostTopic: r.hostTopic, key: r.key };
       return r;
     });
-    const live = made as { liveId: string; postId: string; hostTopic: string } | null;
+    const live = made as { liveId: string; postId: string; hostTopic: string; key: string } | null;
     if (!res.ok || !live) {
       if (live && !carryOn) void liveApi.endLive(live.liveId);
       if (carryOn && !res.ok && res.error === "ended") setAgain(null);
@@ -139,7 +139,7 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
       liveId: live.liveId,
       postId: live.postId,
       title,
-      kit: { publisher, topic: live.hostTopic, facing, maxHeight: prep.maxHeight },
+      kit: { publisher, topic: live.hostTopic, facing, maxHeight: prep.maxHeight, key: live.key },
       initial: carryOn?.state ?? { status: "live", viewers: 0, version: 1, stage: [{ uid: me.person.id, role: "host", person: me.person }], me: "host", startedAt: new Date().toISOString() },
     });
   };

@@ -155,14 +155,14 @@ async function publishCamera(offer: Sdp, tracks: z.infer<typeof tracksSchema>) {
 const goSchema = z.object({ offer: sdpSchema, tracks: tracksSchema, text: z.string().max(280), communeId: z.number().int().nullable().optional() });
 
 /** Step 2: publishes the camera and microphone, then creates the live and its post (followers are told). */
-export async function goLive(input: z.infer<typeof goSchema>): Promise<{ ok: true; liveId: string; postId: string; answer: Sdp; hostTopic: string } | Fail> {
+export async function goLive(input: z.infer<typeof goSchema>): Promise<{ ok: true; liveId: string; postId: string; answer: Sdp; hostTopic: string; key: string } | Fail> {
   const viewer = await getViewer();
   if (!viewer) return { ok: false, error: "unauthenticated" };
   const p = goSchema.safeParse(input);
   if (!p.success) return { ok: false, error: "invalid" };
   const can = await liveAvailability();
   if (!can.ok) return can;
-  if (!(await withinLimits(["live-start", viewer.id, 10, 86_400]))) return { ok: false, error: "limit" };
+  if (!(await withinLimits(["live-start", viewer.id, 20, 86_400]))) return { ok: false, error: "limit" };
   const svc = createServiceClient();
   if (!svc) return { ok: false, error: "unavailable" };
 
@@ -204,7 +204,7 @@ export async function goLive(input: z.infer<typeof goSchema>): Promise<{ ok: tru
   const { data: u } = await svc.from("live_usage").select("lives").eq("month", monthKey()).maybeSingle();
   await svc.from("live_usage").upsert({ month: monthKey(), lives: Number((u as { lives?: number } | null)?.lives ?? 0) + 1 }, { onConflict: "month" });
   revalidatePath("/accueil");
-  return { ok: true, liveId, postId: (post as { id: string }).id, answer: cam.answer, hostTopic: hostTopic(liveId) };
+  return { ok: true, liveId, postId: (post as { id: string }).id, answer: cam.answer, hostTopic: hostTopic(liveId), key: ticketFor(cam.sessionId, liveId, viewer.id, "send") };
 }
 
 /**
@@ -212,7 +212,7 @@ export async function goLive(input: z.infer<typeof goSchema>): Promise<{ ok: tru
  * they came back within the minute: their phone publishes again on a fresh connection, and
  * every phone in the room is told to fetch the new picture. Same live, same post, same viewers.
  */
-export async function republishLive(liveId: string, offer: Sdp, tracks: z.infer<typeof tracksSchema>): Promise<{ ok: true; answer: Sdp; hostTopic: string } | Fail> {
+export async function republishLive(liveId: string, offer: Sdp, tracks: z.infer<typeof tracksSchema>): Promise<{ ok: true; answer: Sdp; hostTopic: string; key: string } | Fail> {
   const viewer = await getViewer();
   if (!viewer) return { ok: false, error: "unauthenticated" };
   const o = sdpSchema.safeParse(offer);
@@ -235,7 +235,7 @@ export async function republishLive(liveId: string, offer: Sdp, tracks: z.infer<
   }
   await svc.rpc("live_bump", { p_live: liveId });
   await announce(svc, liveId);
-  return { ok: true, answer: cam.answer, hostTopic: hostTopic(liveId) };
+  return { ok: true, answer: cam.answer, hostTopic: hostTopic(liveId), key: ticketFor(cam.sessionId, liveId, viewer.id, "send") };
 }
 
 /**
@@ -275,8 +275,12 @@ async function finish(svc: Svc, live: LiveRow, by: "author" | "owner" | "timeout
  * the room (a guest whose phone went quiet, an invitation nobody answered) and answers whether
  * to keep going: "ended" when the live is over (the owner stopped it, it reached its longest),
  * "unsure" when the server could not tell this time, in which case the phone simply asks again.
+ *
+ * `key` names the connection this phone is sending on (goLive and republishLive hand it out).
+ * When the member carried the live on from another phone, the camera on air is no longer this
+ * one: the answer is "moved", and this phone stops instead of filming for nobody.
  */
-export async function liveBeat(liveId: string): Promise<{ status: "live"; viewers: number; version: number } | { status: "ended"; by?: "owner" | "timeout" } | Unsure> {
+export async function liveBeat(liveId: string, key?: string): Promise<{ status: "live"; viewers: number; version: number } | { status: "ended"; by?: "owner" | "timeout" } | { status: "moved" } | Unsure> {
   if (!UUID.test(liveId)) return { status: "ended" };
   const viewer = await getViewer();
   const svc = createServiceClient();
@@ -286,6 +290,7 @@ export async function liveBeat(liveId: string): Promise<{ status: "live"; viewer
   const live = found as (LiveRow & { ended_by: string | null }) | null;
   if (!live || live.author_id !== viewer.id) return { status: "ended" };
   if (live.status !== "live") return { status: "ended", by: live.ended_by === "owner" ? "owner" : live.ended_by === "timeout" ? "timeout" : undefined };
+  if (typeof key === "string" && key && key !== ticketFor(live.sfu_session, liveId, viewer.id, "send")) return { status: "moved" };
   if (Date.now() - Date.parse(live.started_at) > LIVE_MAX_SECONDS * 1000) {
     await finish(svc, live, "timeout");
     return { status: "ended", by: "timeout" };

@@ -20,7 +20,7 @@ import { addComments, CommentStream, REACTIONS, Tile, useClock, useFloaters, use
 
 type Lang = "fr" | "en";
 /** What the streamer's phone brings into the room: its camera, already on its way to Cloudflare. */
-export type HostKit = { publisher: Publisher; topic: string; facing: Facing; maxHeight: 720 | 1080 };
+export type HostKit = { publisher: Publisher; topic: string; facing: Facing; maxHeight: 720 | 1080; /** Names the connection this phone sends on (see liveBeat). */ key: string };
 
 type Props = {
   liveId: string;
@@ -204,6 +204,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
 
   // ----- The streamer: "still here" every 15 s, and the requests to come on screen -----
   const loadRequests = () => void liveApi.stageRequests(liveId).then((r) => r && setRequests(r));
+  const sendKey = useRef(kit?.key ?? "");
   useEffect(() => {
     if (!kit || ended) return;
     let busy = false;
@@ -211,7 +212,8 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     const beat = async () => {
       if (busy) return;
       busy = true;
-      const r = await liveApi.liveBeat(liveId);
+      const sent = sendKey.current;
+      const r = await liveApi.liveBeat(liveId, sent);
       busy = false;
       if (endedRef.current) return;
       if (!r || r.status === "unsure") {
@@ -222,6 +224,9 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
       missed = 0;
       setWeak(false);
       if (r.status === "ended") return finish(r.by === "timeout" ? t.endedNetwork : t.endedOwner);
+      // The member carried the live on from another phone: this camera is no longer the one on air.
+      // (Unless this phone itself just reconnected and the question was asked with its old name.)
+      if (r.status === "moved") return healing.current || sent !== sendKey.current ? undefined : finish(t.moved);
       setState((s) => (s.viewers === r.viewers ? s : { ...s, viewers: r.viewers }));
       if (r.version !== stateRef.current.version) void receiver.current?.sync();
       loadRequests();
@@ -276,7 +281,12 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     let ok = false;
     let over = false;
     for (let i = 0; pub.current === p && !endedRef.current && Date.now() - since < HEAL_FOR; i++) {
-      const r = await p.restart(async (offer, tracks) => (await (kit ? liveApi.republishLive(liveId, offer, tracks) : liveApi.joinStage(liveId, offer, tracks))) ?? failed);
+      const r = await p.restart(async (offer, tracks) => {
+        if (!kit) return (await liveApi.joinStage(liveId, offer, tracks)) ?? failed;
+        const again = (await liveApi.republishLive(liveId, offer, tracks)) ?? failed;
+        if (again.ok) sendKey.current = again.key;
+        return again;
+      });
       if (r.ok) {
         ok = true;
         break;
