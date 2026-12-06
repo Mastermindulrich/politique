@@ -16,7 +16,8 @@ import { NextResponse, type NextRequest } from "next/server";
  * falls back to it when the POST fails.
  *
  * Both accept nothing but our Supabase project's sign-in address and the Google / Apple sign-in
- * pages, so they can never be used to send someone elsewhere.
+ * pages, and those only for a sign-in that comes back to our own Supabase project (redirect_uri),
+ * so they can never be used to send someone elsewhere, nor to another app's Google / Apple sign-in.
  */
 const PROVIDER_HOSTS = ["accounts.google.com", "appleid.apple.com"];
 
@@ -30,12 +31,26 @@ function parse(raw: unknown): URL | null {
   }
 }
 
-const isProvider = (to: URL) => PROVIDER_HOSTS.includes(to.host);
+/** Host of our Supabase project, "" when it is not configured. */
+function ourHost() {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").host;
+  } catch {
+    return "";
+  }
+}
+
+/** Google's or Apple's sign-in page, for a sign-in that returns to our Supabase project only. */
+function isProvider(to: URL) {
+  if (!PROVIDER_HOSTS.includes(to.host)) return false;
+  const back = parse(to.searchParams.get("redirect_uri"));
+  const host = ourHost();
+  return Boolean(host && back && back.host === host && back.pathname === "/auth/v1/callback");
+}
 
 function isOurs(to: URL) {
-  const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (!supabase) return false;
-  return to.host === new URL(supabase).host && to.pathname === "/auth/v1/authorize";
+  const host = ourHost();
+  return Boolean(host) && to.host === host && to.pathname === "/auth/v1/authorize";
 }
 
 export function GET(req: NextRequest) {
