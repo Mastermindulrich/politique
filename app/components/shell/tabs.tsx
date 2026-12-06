@@ -876,7 +876,7 @@ export function Tabs({ label, items, className = "", pager = false, preview = tr
             className={
               pills
                 ? `flex-none ${i === shown ? "pill-on" : "pill"} ${x.phoneOnly ? "sm:hidden" : ""}`
-                : `tap-row flex min-w-fit flex-1 items-stretch justify-center whitespace-nowrap text-[15px] active:scale-100 ${dense ? "h-[46px] px-2.5 sm:h-[52px] sm:px-4" : "h-[52px] px-4"} ${x.phoneOnly ? "sm:hidden" : ""}`
+                : `tap-row flex min-w-fit flex-1 items-stretch justify-center whitespace-nowrap text-[15px] active:scale-100 ${dense ? "h-[44px] px-4 sm:h-[52px]" : "h-[52px] px-4"} ${x.phoneOnly ? "sm:hidden" : ""}`
             }
           >
             <span ref={(el) => { labels.current[i] = el; }} className={pills ? "" : `relative flex items-center transition-colors duration-200 ${i === shown ? "font-bold text-ink" : "font-medium text-muted"}`}>

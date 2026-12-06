@@ -34,30 +34,26 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   return (
     <>
       <span id="top" />
-      {/* Phones: one slim row, the logo then the feeds. Notifications are in the menu (the picture at
-          the bottom right, with their count on it), so the row needs no bell. */}
+      {/* Phones: the logo centred above the feeds, in a slim row of its own. Notifications are in the
+          menu (the picture at the bottom right, with their count on it), so the top needs no bell. */}
       <HomeBar feed={fil ?? ""} data-tour="feed-tabs" className="bar sticky top-0 z-30 border-b">
         <h1 className="sr-only">{t.nav.home}</h1>
-        <div className="flex items-stretch">
-          {/* Tapping the logo brings the feed back to its top. It is drawn live, not an image, so its
-              seats wave while the page refreshes (pull to refresh in the apps). */}
-          <a href="#top" aria-label={viewer.lang === "fr" ? "Revenir en haut" : "Back to top"} className="press flex w-12 flex-none items-center justify-center pl-2 sm:hidden">
-            <span className="home-logo"><PullLogo /></span>
-          </a>
-          <div className="min-w-0 flex-1 pr-1 sm:pr-0">
-            <Tabs
-              label={viewer.lang === "fr" ? "Fils" : "Feeds"}
-              pager
-              dense
-              preview={!viewer.low_data}
-              items={[
-                { href: "/accueil", label: t.feed.forYou, on: !following && !discover },
-                { href: "/accueil?fil=abonnements", label: t.feed.following, on: following },
-                { href: "/accueil?fil=decouvertes", label: viewer.lang === "fr" ? "Découvertes" : "Discoveries", on: discover, phoneOnly: true },
-              ]}
-            />
-          </div>
-        </div>
+        {/* Tapping the logo brings the feed back to its top. It is drawn live, not an image, so its
+            seats wave while the page refreshes (pull to refresh in the apps). */}
+        <a href="#top" aria-label={viewer.lang === "fr" ? "Revenir en haut" : "Back to top"} className="flex h-9 items-end justify-center sm:hidden">
+          <span className="home-logo press"><PullLogo /></span>
+        </a>
+        <Tabs
+          label={viewer.lang === "fr" ? "Fils" : "Feeds"}
+          pager
+          dense
+          preview={!viewer.low_data}
+          items={[
+            { href: "/accueil", label: t.feed.forYou, on: !following && !discover },
+            { href: "/accueil?fil=abonnements", label: t.feed.following, on: following },
+            { href: "/accueil?fil=decouvertes", label: viewer.lang === "fr" ? "Découvertes" : "Discoveries", on: discover, phoneOnly: true },
+          ]}
+        />
       </HomeBar>
 
       {discover ? (
