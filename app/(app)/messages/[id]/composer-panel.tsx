@@ -114,7 +114,7 @@ export function EmojiGrid({ lang, onPick, height = PANEL_HEIGHT }: { lang: Lang;
           className="search-field h-10 min-w-0 flex-1 rounded-full bg-paper px-4 text-[16px] ring-1 ring-line/70 focus:outline-none focus:ring-green/60"
         />
         <div className="relative">
-          <button type="button" aria-label={t.skinTone} aria-expanded={tones} onClick={() => setTones((x) => !x)} className="flex h-10 w-10 items-center justify-center rounded-full text-[22px] ring-1 ring-line/70 hover:bg-paper active:bg-line/50">
+          <button type="button" aria-label={t.skinTone} aria-expanded={tones} onClick={() => setTones((x) => !x)} className="flex h-10 w-10 items-center justify-center rounded-full text-[22px] press ring-1 ring-line/70">
             {TONES[tone]}
           </button>
           {tones && (

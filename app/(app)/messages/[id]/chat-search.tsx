@@ -102,7 +102,7 @@ export function ChatSearch({ conversationId, viewerId, lang, people }: {
               type="button"
               aria-label={t.common.back}
               onClick={() => setOpen(false)}
-              className="tap flex h-9 w-9 flex-none items-center justify-center rounded-full hover:bg-paper active:bg-line/70"
+              className="tap flex h-9 w-9 flex-none items-center justify-center press rounded-full"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>
             </button>

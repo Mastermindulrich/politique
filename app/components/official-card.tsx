@@ -9,7 +9,7 @@ import { NameBadge } from "./ui/badge";
 export function OfficialCard({ o, lang, highlight = false }: { o: Official; lang: "fr" | "en"; highlight?: boolean }) {
   const t = dict(lang);
   return (
-    <Link href={`/elus/${o.id}`} className={`flex items-center gap-3 border-b border-line px-4 py-3.5 transition-colors duration-150 hover:bg-paper/60 active:bg-paper ${highlight ? "bg-green-soft/40" : ""}`}>
+    <Link href={`/elus/${o.id}`} className={`flex items-center gap-3 border-b border-line px-4 py-3.5 tap-row ${highlight ? "bg-green-soft/40" : ""}`}>
       <Avatar src={o.profile?.avatar_url ?? o.photo_url} name={o.full_name} size={48} />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1 text-[16px] font-bold">

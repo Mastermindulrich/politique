@@ -70,7 +70,7 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
           <LangSwitch lang={lang} className="mt-3 self-center lg:hidden xl:self-start" />
         </div>
         {viewer ? (
-          <Link href={`/u/${viewer.handle}`} className="tap flex items-center gap-3 rounded-full p-2 hover:bg-paper active:bg-line/50">
+          <Link href={`/u/${viewer.handle}`} className="tap flex items-center gap-3 press rounded-full p-2">
             <Avatar src={viewer.avatar_url} name={viewer.display_name} size={40} />
             <span className="hidden min-w-0 xl:block">
               <span className="flex items-center gap-1 truncate text-[15px] font-bold">
@@ -188,7 +188,7 @@ async function RightRail({ viewer, lang }: { viewer: Profile | null; lang: "fr" 
           <ul className="py-1">
             {trends.map((tr) => (
               <li key={tr.tag}>
-                <Link href={`/t/${encodeURIComponent(tr.tag)}`} prefetch={false} className="block px-4 py-2 transition-colors hover:bg-paper active:bg-paper">
+                <Link href={`/t/${encodeURIComponent(tr.tag)}`} prefetch={false} className="tap-row block px-4 py-2">
                   <span className="block text-[15px] font-bold">#{tr.tag}</span>
                   <span className="block text-[13px] text-muted">{tr.posts_total} {t.explore.posts}</span>
                 </Link>
@@ -196,7 +196,7 @@ async function RightRail({ viewer, lang }: { viewer: Profile | null; lang: "fr" 
             ))}
           </ul>
         )}
-        <Link href="/explorer" className="block rounded-b-[22px] px-4 py-3 text-[14px] font-semibold text-green-deep transition-colors hover:bg-paper active:bg-paper">{t.common.showMore}</Link>
+        <Link href="/explorer" className="block rounded-b-[22px] px-4 py-3 text-[14px] font-semibold tap-row text-green-deep">{t.common.showMore}</Link>
       </section>
       {suggestions.length > 0 && (
         <section className="card">

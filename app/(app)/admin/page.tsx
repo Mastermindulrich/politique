@@ -35,7 +35,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <PageHeader title={t.admin.title} back="/accueil" />
       <nav className="flex overflow-x-auto border-b border-line" aria-label={t.admin.title}>
         {TABS.filter((k) => viewer.is_admin || !ADMIN_ONLY.includes(k)).map((k) => (
-          <Link key={k} href={`/admin?onglet=${k}`} aria-current={tab === k ? "page" : undefined} className={`flex-none px-4 py-3 text-[14px] font-semibold ${tab === k ? "border-b-2 border-green text-ink" : "text-muted hover:bg-paper"}`}>
+          <Link key={k} href={`/admin?onglet=${k}`} aria-current={tab === k ? "page" : undefined} className={`flex-none px-4 py-3 text-[14px] font-semibold ${tab === k ? "border-b-2 border-green text-ink" : "text-muted"} tap-row`}>
             {labels[k]}
           </Link>
         ))}

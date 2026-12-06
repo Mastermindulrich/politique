@@ -63,7 +63,7 @@ export default async function DemarchesPage() {
           ].map((x) => {
             const Icon = I[x.icon];
             return (
-              <Link key={x.href} href={x.href} className="card tap flex flex-col gap-2 p-3 hover:bg-paper/60 active:bg-line/50">
+              <Link key={x.href} href={x.href} className="card tap press flex flex-col gap-2 p-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-green/10 text-green-deep"><Icon className="h-[18px] w-[18px]" /></span>
                 <span className="text-[14px] font-bold leading-tight">{fr ? x.fr : x.en}</span>
                 <span className="text-[12px] leading-snug text-muted">{fr ? x.hint.fr : x.hint.en}</span>

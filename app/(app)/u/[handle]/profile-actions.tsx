@@ -92,7 +92,7 @@ export function ProfileActions({ userId, lang, signedIn, following, blocked: b0,
       : []),
   ];
 
-  const item = "flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60";
+  const item = "flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row";
   return (
     <div className="flex items-center gap-2">
       {signedIn && (

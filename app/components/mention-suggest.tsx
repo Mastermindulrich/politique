@@ -52,7 +52,8 @@ export function MentionSuggest({ q, lang, onPick }: { q: string | null; lang: "f
             type="button"
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => onPick(p.handle)}
-            className={`flex w-full items-center gap-3 px-3 py-2 text-left ${i === active ? "bg-paper" : "hover:bg-paper/60"}`}
+            data-pressed={i === active ? "" : undefined}
+            className="tap-row flex w-full items-center gap-3 px-3 py-2 text-left"
           >
             {p.avatar_url ? <img src={p.avatar_url} alt="" className="h-8 w-8 flex-none rounded-full object-cover" /> : <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-green-soft text-[13px] font-bold text-green-deep">{p.display_name.slice(0, 1).toUpperCase()}</span>}
             <span className="min-w-0">

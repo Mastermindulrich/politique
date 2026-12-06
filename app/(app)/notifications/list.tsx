@@ -68,7 +68,7 @@ function NotificationRow({ row, lang, onGone, onBack }: { row: Row; lang: Lang; 
           href={row.href}
           onClick={swipe.guard}
           draggable={false}
-          className="relative flex min-w-0 flex-1 gap-3 px-4 py-3 transition-colors duration-150 hover:bg-paper/60 active:bg-paper"
+          className="relative flex min-w-0 flex-1 gap-3 px-4 py-3 tap-row"
         >
           {row.body}
         </Link>

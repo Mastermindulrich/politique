@@ -115,11 +115,11 @@ export default async function ControlCenter({ searchParams }: { searchParams: Pr
       <PageHeader title={c.title} back="/accueil" />
       <nav className="flex overflow-x-auto border-b border-line" aria-label={c.title}>
         {tabs.map((k) => (
-          <Link key={k} href={`/controle?onglet=${k}`} aria-current={tab === k ? "page" : undefined} className={`flex-none px-4 py-3 text-[14px] font-semibold ${tab === k ? "border-b-2 border-green text-ink" : "text-muted hover:bg-paper"}`}>
+          <Link key={k} href={`/controle?onglet=${k}`} aria-current={tab === k ? "page" : undefined} className={`flex-none px-4 py-3 text-[14px] font-semibold ${tab === k ? "border-b-2 border-green text-ink" : "text-muted"} tap-row`}>
             {c.tabs[k]}
           </Link>
         ))}
-        <Link href="/admin" className="flex-none px-4 py-3 text-[14px] font-semibold text-muted hover:bg-paper active:bg-line/50">{c.moderation} →</Link>
+        <Link href="/admin" className="flex-none px-4 py-3 text-[14px] font-semibold tap-row text-muted">{c.moderation} →</Link>
       </nav>
       {tab === "direct" && owner && <Live supabase={supabase} lang={lang} ownerId={viewer.id} />}
       {tab === "apercu" && <Overview supabase={supabase} lang={lang} />}
@@ -279,7 +279,7 @@ async function Overview({ supabase, lang }: { supabase: Client; lang: "fr" | "en
         );
         const cls = `rounded-2xl border border-line p-4 ${(k === "open_reports" || k === "pending_verifs") && Number(s[k]) > 0 ? "border-orange/40 bg-orange-soft" : "bg-card"}`;
         const href = links[k];
-        return href ? <Link key={k} href={href} className={`${cls} hover:bg-paper`}>{body}</Link> : <div key={k} className={cls}>{body}</div>;
+        return href ? <Link key={k} href={href} className={`${cls} press`}>{body}</Link> : <div key={k} className={cls}>{body}</div>;
       })}
     </div>
   );

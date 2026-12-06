@@ -45,7 +45,7 @@ export function Tile({ href, icon, title, value, hint, tone = "green" }: { href:
   const Icon = I[icon];
   const c = tone === "orange" ? "bg-orange/10 text-orange" : tone === "ink" ? "bg-paper text-ink" : "bg-green/10 text-green-deep";
   return (
-    <Link href={href} className="card tap flex min-h-[112px] flex-col justify-between gap-2 p-3.5 hover:bg-paper/60 active:bg-line/50">
+    <Link href={href} className="card tap press flex min-h-[112px] flex-col justify-between gap-2 p-3.5">
       <span className={`flex h-9 w-9 items-center justify-center rounded-full ${c}`}><Icon className="h-[18px] w-[18px]" /></span>
       <span className="min-w-0">
         <span className="block text-[14px] font-bold leading-tight">{title}</span>
