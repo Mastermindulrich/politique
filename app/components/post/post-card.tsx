@@ -26,13 +26,15 @@ import { PollCard } from "./poll-card";
 import { TranslatableText } from "./translatable-text";
 import { ReportDialog } from "./report-dialog";
 import { Composer } from "../composer";
+import { NoteForm } from "../notes/note-list";
+import { LabelForm } from "./label-form";
 import { ActionSheet, Sheet, useConfirm, type SheetAction } from "../ui/sheet";
 import { useToast } from "../ui/toast";
 
 /** Words this card needs that are not in the shared dictionaries yet. */
 const L = {
-  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment.", notInterested: "Pas intéressé par ce post", dismissed: "Merci. Vous verrez moins de posts comme celui-ci.", undo: "Annuler", newVoice: "Nouvelle voix sur POLITIQUE", whoReplies: "Qui peut répondre", hideReply: "Masquer cette réponse", showReply: "Réafficher cette réponse", replyHidden: "Réponse masquée. Elle reste visible sous « Réponses masquées ».", replyShown: "Réponse réaffichée", policySaved: "Réglage enregistré", addNote: "Proposer une note de contexte" },
-  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again.", notInterested: "Not interested in this post", dismissed: "Thanks. You'll see fewer posts like this.", undo: "Undo", newVoice: "New voice on POLITIQUE", whoReplies: "Who can reply", hideReply: "Hide this reply", showReply: "Unhide this reply", replyHidden: "Reply hidden. It stays under “Hidden replies”.", replyShown: "Reply shown again", policySaved: "Setting saved", addNote: "Propose a context note" },
+  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment.", notInterested: "Pas intéressé par ce post", dismissed: "Merci. Vous verrez moins de posts comme celui-ci.", undo: "Annuler", newVoice: "Nouvelle voix sur POLITIQUE", whoReplies: "Qui peut répondre", hideReply: "Masquer cette réponse", showReply: "Réafficher cette réponse", replyHidden: "Réponse masquée. Elle reste visible sous « Réponses masquées ».", replyShown: "Réponse réaffichée", policySaved: "Réglage enregistré", addNote: "Proposer une note de contexte", addLabel: "Ajouter une étiquette de vérification" },
+  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again.", notInterested: "Not interested in this post", dismissed: "Thanks. You'll see fewer posts like this.", undo: "Undo", newVoice: "New voice on POLITIQUE", whoReplies: "Who can reply", hideReply: "Hide this reply", showReply: "Unhide this reply", replyHidden: "Reply hidden. It stays under “Hidden replies”.", replyShown: "Reply shown again", policySaved: "Setting saved", addNote: "Propose a context note", addLabel: "Add a fact-check label" },
 };
 
 type Props = {
@@ -48,9 +50,15 @@ type Props = {
   showPinned?: boolean;
   /** On a conversation page: who started it, so they can hide replies. */
   rootAuthorId?: string;
+  /** On a post's own page: moderators and verified media get "Étiquette de vérification" in ⋯. */
+  canLabel?: boolean;
+  /** On a post's own page: the viewer already proposed a note here, so ⋯ stops offering it. */
+  noteDone?: boolean;
+  /** Arrived from "Proposer une note" in a feed (?note=1): open the note sheet at once. */
+  startNote?: boolean;
 };
 
-export function PostCard({ post, viewerId, lang, lowData = false, variant = "feed", showReason = false, isModerator = false, showPinned = false, rootAuthorId }: Props) {
+export function PostCard({ post, viewerId, lang, lowData = false, variant = "feed", showReason = false, isModerator = false, showPinned = false, rootAuthorId, canLabel = false, noteDone = false, startNote = false }: Props) {
   const t = dict(lang);
   const s = social(lang);
   const router = useRouter();
@@ -78,6 +86,12 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   const [pinned, setPinned] = useState(post.is_pinned);
   const [editing, setEditing] = useState(false);
   const [history, setHistory] = useState(false);
+  // On the post's own page, notes and labels open in a sheet from ⋯ instead of sitting on the page.
+  const [noteSheet, setNoteSheet] = useState(false);
+  const [labelSheet, setLabelSheet] = useState(false);
+  useEffect(() => {
+    if (startNote && variant === "detail") setNoteSheet(true);
+  }, [startNote, variant]);
   const [, start] = useTransition();
   const w = L[lang];
   const toast = useToast();
@@ -176,7 +190,10 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   }
   // "Pas intéressé": only offered in "Pour vous", on other people's posts.
   // Notes de contexte go on posts that start a conversation, by anyone but their author.
-  const canNote = canAct && !mine && post.kind !== "reply" && !post.is_hidden;
+  const canNote = canAct && !mine && post.kind !== "reply" && !post.is_hidden && !noteDone;
+  const canLabelHere = canAct && canLabel && variant === "detail";
+  // From a feed, "Proposer une note" opens the post's page with the sheet; on that page, the sheet.
+  const openNote = () => (variant === "detail" ? setNoteSheet(true) : router.push(`/p/${post.id}?note=1`));
   const canDismiss = canAct && !mine && showReason && variant === "feed";
   function notInterested() {
     setMenu(false);
@@ -244,7 +261,8 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     ...(mine && startsConversation ? [{ label: w.whoReplies, hint: replyPolicyLabel(policy, lang, "menu"), onSelect: () => setPolicySheet(true), icon: <I.reply className="h-[18px] w-[18px]" /> }] : []),
     ...(canHideReply ? [{ label: tucked ? w.showReply : w.hideReply, onSelect: toggleTucked, icon: <I.eye className="h-[18px] w-[18px]" /> }] : []),
     ...(canDismiss ? [{ label: w.notInterested, onSelect: notInterested, icon: <I.x className="h-[18px] w-[18px]" /> }] : []),
-    ...(canNote ? [{ label: w.addNote, onSelect: () => router.push(`/p/${post.id}?note=1#notes`), icon: <I.check className="h-[18px] w-[18px]" /> }] : []),
+    ...(canNote ? [{ label: w.addNote, onSelect: openNote, icon: <I.people className="h-[18px] w-[18px]" /> }] : []),
+    ...(canLabelHere ? [{ label: w.addLabel, onSelect: () => setLabelSheet(true), icon: <I.shield className="h-[18px] w-[18px]" /> }] : []),
     ...(canAct && viewerId !== post.author_id ? [{ label: t.post.report, onSelect: () => setReport(true), icon: <I.flag className="h-[18px] w-[18px]" /> }] : []),
     ...(viewerId === post.author_id || isModerator ? [{ label: t.post.delete, onSelect: remove, danger: true, icon: <I.trash className="h-[18px] w-[18px]" /> }] : []),
   ];
@@ -373,8 +391,13 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
                       </button>
                     )}
                     {canNote && (
-                      <button role="menuitem" type="button" onClick={() => { setMenu(false); router.push(`/p/${post.id}?note=1#notes`); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
-                        <I.check className="h-[18px] w-[18px]" /> {w.addNote}
+                      <button role="menuitem" type="button" onClick={() => { setMenu(false); openNote(); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
+                        <I.people className="h-[18px] w-[18px]" /> {w.addNote}
+                      </button>
+                    )}
+                    {canLabelHere && (
+                      <button role="menuitem" type="button" onClick={() => { setMenu(false); setLabelSheet(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
+                        <I.shield className="h-[18px] w-[18px]" /> {w.addLabel}
                       </button>
                     )}
                     {canAct && viewerId !== post.author_id && (
@@ -526,6 +549,16 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
         </Sheet>
       )}
       <ActionSheet open={sheet} onClose={() => setSheet(false)} actions={menuActions} cancel={t.common.cancel} />
+      {canNote && variant === "detail" && (
+        <Sheet open={noteSheet} onClose={() => setNoteSheet(false)} label={w.addNote}>
+          <NoteForm postId={post.id} lang={lang} inSheet onDone={() => setNoteSheet(false)} />
+        </Sheet>
+      )}
+      {canLabelHere && (
+        <Sheet open={labelSheet} onClose={() => setLabelSheet(false)} label={w.addLabel}>
+          <LabelForm postId={post.id} lang={lang} onDone={() => setLabelSheet(false)} />
+        </Sheet>
+      )}
       {mine && startsConversation && (
         <ActionSheet
           open={policySheet}

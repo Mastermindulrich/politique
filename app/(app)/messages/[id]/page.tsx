@@ -6,7 +6,7 @@ import { GroupAvatar } from "@/app/components/ui/group-avatar";
 import { NameBadge } from "@/app/components/ui/badge";
 import { fetchConversation, fetchReactions, markRead, signAttachments } from "@/lib/data/messages";
 import { createClient, getViewer } from "@/lib/supabase/server";
-import { CallButtons } from "@/app/components/call/call-buttons";
+import { CallButtons, GroupCallButtons } from "@/app/components/call/call-buttons";
 import { social } from "@/lib/i18n-social";
 import { Chat } from "./chat";
 import { LeaveGroup } from "./leave-group";
@@ -69,6 +69,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
         <div className="ml-auto flex flex-none items-center gap-1">
           <ChatSearch conversationId={id} viewerId={viewer.id} lang={viewer.lang} people={data.conversation.members.map((m) => m.profile)} />
           {!group && others.length === 1 && other && <CallButtons conversationId={id} peer={{ id: other.id, display_name: other.display_name, handle: other.handle, avatar_url: other.avatar_url }} lang={viewer.lang} />}
+          {group && others.length > 0 && <GroupCallButtons conversationId={id} title={data.conversation.title ?? null} lang={viewer.lang} />}
           {group && <LeaveGroup conversationId={id} lang={viewer.lang} />}
         </div>
       </div>

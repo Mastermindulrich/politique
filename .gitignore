@@ -7,3 +7,6 @@ out
 *.tsbuildinfo
 next-env.d.ts
 tests/fixtures/out/
+
+# call effects engine, put there by scripts/mediapipe.mjs
+public/mediapipe/

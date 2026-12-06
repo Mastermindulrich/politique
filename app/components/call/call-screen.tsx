@@ -1,29 +1,23 @@
 "use client";
 
 import { SmartImg } from "@/app/components/ui/smart-img";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Avatar } from "@/app/components/ui/avatar";
 import { useScrollLock } from "@/app/components/ui/sheet";
+import type { CallAudioState } from "./call-provider";
 import type { CallDict } from "@/lib/call-i18n";
+import type { CallStats } from "@/lib/call-session";
+import type { EffectsState, EffectsStatus } from "@/lib/call-effects";
+import { hasEffects } from "@/lib/call-effects";
+import { haptic } from "@/lib/haptics";
 import type { CallView } from "./call-provider";
+import { Bars, CallIcons, MORE_REACTIONS, MoreIcons, QUICK_REACTIONS, ReactionsLayer, useCallQuality, useDragToCorner, type Corner, type FloatingReaction } from "./call-parts";
+import { EffectsPanel } from "./effects-panel";
+import { AddPersonSheet, GroupGrid } from "./group-parts";
+import type { Peer } from "@/lib/call-actions";
 
-type P = { className?: string };
-const svg = (p: P, children: React.ReactNode) => (
-  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" className={p.className ?? "h-6 w-6"}>
-    {children}
-  </svg>
-);
-const phonePath = "M6.6 3.5h2.3l1.4 4-1.9 1.3a12 12 0 0 0 6.8 6.8l1.3-1.9 4 1.4v2.3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z";
-export const CallIcons = {
-  phone: (p: P) => svg(p, <path d={phonePath} fill="currentColor" stroke="none" />),
-  phoneOutline: (p: P) => svg(p, <path d={phonePath} />),
-  hangup: (p: P) => svg(p, <path d={phonePath} fill="currentColor" stroke="none" transform="rotate(135 12 12)" />),
-  video: (p: P) => svg(p, <><rect x="2.5" y="6" width="13" height="12" rx="2.5" /><path d="m15.5 10.5 6-3.5v10l-6-3.5z" /></>),
-  videoOff: (p: P) => svg(p, <><path d="M10 6h3a2.5 2.5 0 0 1 2.5 2.5v1.5l6-3.5v10l-2-1.2" /><path d="M15.5 15.5A2.5 2.5 0 0 1 13 18H5a2.5 2.5 0 0 1-2.5-2.5v-7A2.5 2.5 0 0 1 5 6" /><path d="m3 3 18 18" /></>),
-  mic: (p: P) => svg(p, <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0" /><path d="M12 17.5V21" /></>),
-  micOff: (p: P) => svg(p, <><path d="M15 10V6a3 3 0 0 0-5.7-1.3" /><path d="M9 9v2a3 3 0 0 0 4.6 2.5" /><path d="M18.5 11a6.5 6.5 0 0 1-.9 3.3M5.5 11a6.5 6.5 0 0 0 10.4 5.2" /><path d="M12 17.5V21" /><path d="m3 3 18 18" /></>),
-  flip: (p: P) => svg(p, <><path d="M4 8.5V7a2 2 0 0 1 2-2h2l1.5-2h5L16 5h2a2 2 0 0 1 2 2v1.5" /><path d="M20 15.5V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1.5" /><path d="m7 12-3-3.5L1 12" /><path d="m17 12 3 3.5 3-3.5" /></>),
-};
+export { CallIcons };
 
 function useTimer(start: number | null) {
   const [now, setNow] = useState(() => Date.now());
@@ -35,7 +29,7 @@ function useTimer(start: number | null) {
   if (!start) return null;
   const s = Math.max(0, Math.floor((now - start) / 1000));
   const h = Math.floor(s / 3600);
-  const mm = String(Math.floor((s % 3600) / 60)).padStart(h ? 2 : 1, "0");
+  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
   const ss = String(s % 60).padStart(2, "0");
   return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
@@ -52,132 +46,499 @@ function useStream<T extends HTMLMediaElement>(stream: MediaStream | null, tick:
   return ref;
 }
 
-function Round({ label, onClick, tone = "glass", children, big = false }: { label: string; onClick: () => void; tone?: "glass" | "on" | "red" | "green"; children: React.ReactNode; big?: boolean }) {
-  const colors = {
-    glass: "bg-white/15 text-white hover:bg-white/25",
-    on: "bg-white text-[#16181C]",
-    red: "bg-[#E5484D] text-white hover:bg-[#d63c41]",
-    green: "bg-green text-white hover:brightness-110",
-  }[tone];
+/** A round button of the incoming-call screen (Decline / Answer), with its label below. */
+function Big({ label, onClick, tone, children }: { label: string; onClick: () => void; tone: "red" | "green"; children: React.ReactNode }) {
   return (
-    <span className="flex flex-col items-center gap-1.5">
-      <button type="button" aria-label={label} title={label} onClick={onClick} className={`flex items-center justify-center rounded-full backdrop-blur-md transition active:scale-95 ${big ? "h-[68px] w-[68px]" : "h-14 w-14"} ${colors}`}>
+    <span className="flex flex-col items-center gap-2">
+      <button type="button" aria-label={label} title={label} onClick={onClick} className={`press flex h-[72px] w-[72px] items-center justify-center rounded-full text-white shadow-xl transition active:scale-95 ${tone === "red" ? "bg-[#E5484D]" : "bg-[#22C55E]"}`}>
         {children}
       </button>
-      <span className="max-w-[84px] text-center text-[12px] leading-tight text-white/80">{label}</span>
+      <span className="text-[13px] text-white/85">{label}</span>
     </span>
   );
 }
 
+/** A button of the floating control bar: glass when off, white when on, red to hang up. */
+function Ctl({ label, onClick, on = false, red = false, children, pressed }: { label: string; onClick: () => void; on?: boolean; red?: boolean; children: React.ReactNode; pressed?: boolean }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      aria-pressed={pressed}
+      onClick={onClick}
+      className={`press flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full transition active:scale-95 ${red ? "bg-[#E5484D] text-white" : on ? "bg-white text-[#16181C]" : "bg-white/15 text-white"}`}
+    >
+      {children}
+    </button>
+  );
+}
+
+const CORNER_TILE: Record<Corner, string> = {
+  tl: "left-3 top-[calc(max(env(safe-area-inset-top),12px)+64px)]",
+  tr: "right-3 top-[calc(max(env(safe-area-inset-top),12px)+64px)]",
+  bl: "left-3 bottom-[calc(max(env(safe-area-inset-bottom),16px)+104px)]",
+  br: "right-3 bottom-[calc(max(env(safe-area-inset-bottom),16px)+104px)]",
+};
+// The minimized call stays clear of the status bar and of the app's bottom bar.
+const CORNER_MINI: Record<Corner, string> = {
+  tl: "left-3 top-[calc(max(env(safe-area-inset-top),10px)+8px)]",
+  tr: "right-3 top-[calc(max(env(safe-area-inset-top),10px)+8px)]",
+  bl: "left-3 bottom-[calc(max(env(safe-area-inset-bottom),10px)+84px)] lg:bottom-6",
+  br: "right-3 bottom-[calc(max(env(safe-area-inset-bottom),10px)+84px)] lg:bottom-6 lg:right-6",
+};
+
+export type CallScreenProps = {
+  view: CallView;
+  local: MediaStream | null;
+  remote: MediaStream | null;
+  t: CallDict;
+  lang: "fr" | "en";
+  onAccept: () => void;
+  onDecline: () => void;
+  onHangup: () => void;
+  onMic: () => void;
+  onCam: () => void;
+  onFlip: () => void;
+  reactions: FloatingReaction[];
+  onReact: (e: string) => void;
+  effects: EffectsState;
+  effectsStatus: EffectsStatus;
+  onEffects: (s: EffectsState) => void;
+  onPhoto: (f: File) => void;
+  canShare: boolean;
+  onShare: () => void;
+  audio: CallAudioState | null;
+  onSpeaker: () => void;
+  onAudioOut: () => void;
+  onMicModes: () => void;
+  readStats: () => Promise<CallStats | null>;
+  onAddPerson: (p: Peer) => Promise<string | null>;
+  me: Peer;
+};
+
 /**
- * The call screen: full screen on phones, a large dark panel on computers.
- * Incoming: who is calling, Decline / Answer. Outgoing and live: the other person's video (or their
- * photo for a voice call), my own preview in a corner, and the controls.
+ * The call screen, built like the best messaging apps:
+ * - the other person's video fills the screen; a tap hides every control so only the images remain;
+ * - my own video sits in a corner, can be dragged to any corner, tapped to swap with theirs, and
+ *   carries the camera switch and the effects button;
+ * - a floating glass bar: More (reactions, screen sharing, mic mode, call quality), speaker, camera,
+ *   microphone, hang up;
+ * - the minimize button shrinks the call to a small window that can be dragged around while the
+ *   member keeps using POLITIQUE (the call itself never stops: it lives in the app layout).
  */
-export function CallScreen({ view, local, remote, t, onAccept, onDecline, onHangup, onMic, onCam, onFlip }: {
-  view: CallView; local: MediaStream | null; remote: MediaStream | null; t: CallDict; lang: "fr" | "en";
-  onAccept: () => void; onDecline: () => void; onHangup: () => void; onMic: () => void; onCam: () => void; onFlip: () => void;
-}) {
+export function CallScreen(p: CallScreenProps) {
+  const { view, local, remote, t } = p;
+  const router = useRouter();
   const timer = useTimer(view.phase === "active" ? view.startedAt : null);
   const remoteTick = remote?.getTracks().map((x) => x.id).join() ?? "";
-  const remoteVideo = useStream<HTMLVideoElement>(remote, remoteTick);
   const remoteAudio = useStream<HTMLAudioElement>(remote, remoteTick);
-  const localVideo = useStream<HTMLVideoElement>(local, local?.getVideoTracks()[0]?.id);
+  const localTick = local?.getVideoTracks()[0]?.id;
   const [touch, setTouch] = useState(false);
   useEffect(() => setTouch(window.matchMedia("(pointer: coarse)").matches), []);
 
-  // Lock the page behind the call (phones scroll otherwise), through the one counted lock: a sheet
-  // opened over a call and closed again must not decide on its own that the page is free.
-  useScrollLock(true);
+  const [mini, setMini] = useState(false);
+  const [chrome, setChrome] = useState(true);
+  const [sheet, setSheet] = useState<null | "more" | "effects" | "quality" | "lock" | "add">(null);
+  const [allEmoji, setAllEmoji] = useState(false);
+  const [swapped, setSwapped] = useState(false);
+  const [tileCorner, setTileCorner] = useState<Corner>("tr");
+  const [miniCorner, setMiniCorner] = useState<Corner>("tr");
+  const [poke, setPoke] = useState(0);
 
+  const live = view.phase === "active" || view.phase === "connecting" || view.phase === "outgoing";
   const peer = view.peer;
-  const showRemoteVideo = view.remoteCam && Boolean(remote?.getVideoTracks().length) && (view.phase === "active" || view.phase === "connecting");
-  const showLocalVideo = view.camOn && Boolean(local?.getVideoTracks().length);
+  const group = view.group;
+  const gridMode = Boolean(group) && view.phase !== "incoming" && view.phase !== "ended";
+  const groupName = group ? group.title || [...group.members.map((m) => m.peer.display_name), ...group.invited.filter((p) => !group.members.some((m) => m.peer.id === p.id)).map((p) => p.display_name)].slice(0, 3).join(", ") || t.groupCall : "";
+  const title = group ? (view.phase === "incoming" ? group.title || peer?.display_name || t.groupCall : groupName) : peer?.display_name ?? "";
+  const showRemoteVideo = !group && view.remoteCam && Boolean(remote?.getVideoTracks().length) && (view.phase === "active" || view.phase === "connecting");
+  const showLocalVideo = !gridMode && view.camOn && Boolean(local?.getVideoTracks().length) && view.phase !== "ended";
+  // Swapping only makes sense with two videos; before they answer, my own camera fills the screen.
+  const bigLocal = showLocalVideo && (!showRemoteVideo ? view.video && view.phase !== "incoming" : swapped);
+  const bigRemote = showRemoteVideo && !bigLocal;
+  const smallLocal = showLocalVideo && !bigLocal;
+  const smallRemote = showRemoteVideo && bigLocal;
+  const videoMode = bigLocal || bigRemote || gridMode;
+
+  // Ended: come back full size so "Call ended" is seen; no call: reset for the next one.
+  useEffect(() => {
+    if (view.phase === "ended" || view.phase === "incoming") {
+      setMini(false);
+      setSheet(null);
+      setChrome(true);
+    }
+  }, [view.phase]);
+
+  // Lock the page behind the full call screen only; a minimized call leaves the app usable.
+  useScrollLock(!mini);
+
+  // Controls hide themselves after a few quiet seconds of video, like every video call app.
+  useEffect(() => {
+    if (!chrome || !videoMode || view.phase !== "active" || sheet || mini) return;
+    const id = window.setTimeout(() => setChrome(false), 6000);
+    return () => window.clearTimeout(id);
+  }, [chrome, videoMode, view.phase, sheet, mini, poke]);
+
+  const quality = useCallQuality(p.readStats, view.phase === "active" && (chrome || sheet === "quality") && !mini);
+
+  const onStage = (e: React.MouseEvent) => {
+    if ((e.target as Element).closest("button,[data-keep]")) return;
+    if (sheet) {
+      setSheet(null);
+      setAllEmoji(false);
+      return;
+    }
+    if (videoMode && view.phase === "active") setChrome((c) => !c);
+    setPoke((n) => n + 1);
+  };
+
+  const react = (e: string) => {
+    haptic("light");
+    p.onReact(e);
+    setPoke((n) => n + 1);
+  };
+
+  const tileRef = useDragToCorner(setTileCorner, () => {
+    if (showRemoteVideo && showLocalVideo) setSwapped((s) => !s);
+  }, !mini && (smallLocal || smallRemote));
+  const miniRef = useDragToCorner(setMiniCorner, () => setMini(false), mini);
+  const setPanelRef = useCallback((el: HTMLDivElement | null) => {
+    (miniRef as React.MutableRefObject<HTMLDivElement | null>).current = el;
+  }, [miniRef]);
+
   const status =
     view.phase === "ended" ? (view.reason ? t[view.reason === "ended" ? "ended" : view.reason] : t.ended)
-    : view.phase === "incoming" ? (view.video ? t.incomingVideo : t.incomingVoice)
-    : view.phase === "outgoing" ? t.ringing
+    : view.phase === "incoming" ? (group ? (group.title && peer ? `${t.groupIncoming} · ${peer.display_name}` : t.groupIncoming) : view.video ? t.incomingVideo : t.incomingVoice)
+    : view.phase === "outgoing" ? (group ? t.waitingOthers : t.ringing)
     : view.phase === "connecting" ? t.connecting
     : view.reconnecting ? t.reconnecting
     : timer ?? "";
 
+  const openChat = () => {
+    setSheet(null);
+    setMini(true);
+    if (view.conversationId) router.push(`/messages/${view.conversationId}`);
+  };
+
+  const mirrorLocal = view.facing === "user" && !view.sharing;
+  const fxOn = hasEffects(p.effects);
+  const shown = chrome || !videoMode || view.phase !== "active";
+
+  // ---------- layout classes (the same elements move between layouts, so streams never restart) ----------
+  const wrap = mini
+    ? "pointer-events-none fixed inset-0 z-[90]"
+    : "fixed inset-0 z-[80] flex items-center justify-center bg-black/60 sm:p-6";
+  const panel = mini
+    ? `pointer-events-auto absolute ${CORNER_MINI[miniCorner]} cursor-pointer overflow-hidden rounded-[22px] bg-[#0E1012] text-white shadow-[0_12px_40px_rgba(0,0,0,.45)] ring-1 ring-white/15 ${videoMode && !gridMode ? "h-[168px] w-[112px] lg:h-[200px] lg:w-[150px]" : "h-[64px] w-[214px]"}`
+    : "relative flex h-full w-full flex-col overflow-hidden bg-[#0E1012] text-white sm:h-[min(820px,92vh)] sm:max-w-[480px] sm:rounded-[28px] sm:shadow-2xl";
+  const bigVideo = "absolute inset-0 h-full w-full bg-black";
+  const tileVideo = mini ? "hidden" : "h-full w-full bg-black object-cover";
+
   return (
-    <div role="dialog" aria-modal="true" aria-label={view.video ? t.videoCall : t.voiceCall} className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 sm:p-6">
-      <div className="relative flex h-full w-full flex-col overflow-hidden bg-[#0E1012] text-white sm:h-[min(820px,92vh)] sm:max-w-[480px] sm:rounded-[28px] sm:shadow-2xl">
-        {/* Background: their video, or a soft blurred version of their photo. */}
-        {/* Always mounted (hidden when unused) so the stream is attached the moment their camera comes on. */}
-        <video ref={remoteVideo} autoPlay playsInline muted className={`absolute inset-0 h-full w-full bg-black object-cover ${showRemoteVideo ? "" : "hidden"}`} />
-        {!showRemoteVideo && (
-          <>
-            {peer?.avatar_url && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <SmartImg src={peer.avatar_url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-35 blur-3xl" />
-            )}
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#0A7A4A]/35 via-transparent to-black/70" />
-          </>
-        )}
-        {/* Sound always goes through its own element so it plays even with video hidden. */}
-        <audio ref={remoteAudio} autoPlay playsInline className="hidden" />
-
-        {/* Who and status */}
-        <div className={`relative z-10 flex flex-col items-center px-6 text-center ${showRemoteVideo ? "bg-gradient-to-b from-black/60 to-transparent pb-8 pt-[max(env(safe-area-inset-top),16px)]" : "flex-1 justify-center pt-[max(env(safe-area-inset-top),24px)]"}`}>
-          {!showRemoteVideo && peer && (
-            <span className="relative mb-5 rounded-full">
-              {(view.phase === "incoming" || view.phase === "outgoing") && <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-white/15 [animation-duration:1.8s]" />}
-              <Avatar src={peer.avatar_url} name={peer.display_name} size={112} className="ring-4 ring-white/10" />
-            </span>
-          )}
-          <p className={`font-display font-bold leading-tight ${showRemoteVideo ? "text-[20px]" : "text-[28px]"}`}>{peer?.display_name ?? ""}</p>
-          <p className="mt-1.5 text-[15px] tabular-nums text-white/75" aria-live="polite">{status}</p>
-          {view.phase === "active" && (!view.remoteMic || (view.video && !view.remoteCam)) && (
-            <p className="mt-2 flex items-center gap-2 rounded-full bg-black/35 px-3 py-1 text-[13px] text-white/85">
-              {!view.remoteMic && <><CallIcons.micOff className="h-4 w-4" />{t.mutedRemote}</>}
-              {view.video && !view.remoteCam && view.remoteMic && <><CallIcons.videoOff className="h-4 w-4" />{t.camOffRemote}</>}
-            </p>
-          )}
-        </div>
-        {showRemoteVideo && <div className="flex-1" />}
-
-        {/* My own camera, mirrored like a mirror for the front camera. */}
-        {(
-          <video
-            ref={localVideo}
-            autoPlay
-            playsInline
-            muted
-            aria-label={t.you}
-            className={`absolute right-4 z-20 w-[104px] ${showLocalVideo && view.phase !== "ended" ? "" : "hidden"} rounded-2xl border border-white/20 bg-black object-cover shadow-xl sm:w-[132px] ${showRemoteVideo ? "top-[max(env(safe-area-inset-top),16px)]" : "bottom-[calc(env(safe-area-inset-bottom)+150px)]"} ${view.facing === "user" ? "-scale-x-100" : ""}`}
-            style={{ aspectRatio: "3 / 4" }}
-          />
-        )}
-
-        {/* Controls */}
-        <div className="relative z-10 bg-gradient-to-t from-black/70 to-transparent px-6 pb-[max(env(safe-area-inset-bottom),24px)] pt-10">
-          {view.phase === "incoming" ? (
-            <div className="flex items-start justify-around">
-              <Round label={t.decline} onClick={onDecline} tone="red" big><CallIcons.hangup className="h-8 w-8" /></Round>
-              <Round label={t.accept} onClick={onAccept} tone="green" big>
-                {view.video ? <CallIcons.video className="h-8 w-8" /> : <CallIcons.phone className="h-8 w-8" />}
-              </Round>
+    <>
+      <div role="dialog" aria-modal={!mini} aria-label={view.video ? t.videoCall : t.voiceCall} className={wrap}>
+        <div ref={setPanelRef} className={panel} onClick={mini ? undefined : onStage} title={mini ? t.expand : undefined}>
+          {/* Their video fills the screen; mine does before they answer, or after a swap. */}
+          {bigRemote && <StreamVideo stream={remote} tick={remoteTick} className={`${bigVideo} ${view.remoteScreen ? "object-contain" : "object-cover"}`} />}
+          {bigLocal && <StreamVideo stream={local} tick={localTick} label={t.you} className={`${bigVideo} object-cover ${mirrorLocal ? "-scale-x-100" : ""}`} />}
+          {/* Group call: everyone in a grid. Mounted while minimized too: each member's sound plays from it. */}
+          {gridMode && group && (
+            <div className={mini ? "hidden" : ""}>
+              <GroupGrid members={group.members} invited={group.invited} me={p.me} local={local} camOn={view.camOn} micOn={view.micOn} mirrored={mirrorLocal} t={t} />
             </div>
-          ) : view.phase === "ended" ? (
-            <div className="h-[92px]" />
-          ) : (
-            <div className="flex items-start justify-center gap-5">
-              <Round label={view.micOn ? t.mute : t.unmute} onClick={onMic} tone={view.micOn ? "glass" : "on"}>
-                {view.micOn ? <CallIcons.mic /> : <CallIcons.micOff />}
-              </Round>
-              <Round label={view.camOn ? t.camOff : t.camOn} onClick={onCam} tone={view.camOn ? "glass" : "on"}>
-                {view.camOn ? <CallIcons.video /> : <CallIcons.videoOff />}
-              </Round>
-              {touch && view.camOn && (
-                <Round label={t.flip} onClick={onFlip}><CallIcons.flip /></Round>
+          )}
+
+          {/* Voice call (or their camera off): a soft blur of their photo. */}
+          {!videoMode && (
+            <>
+              {peer?.avatar_url && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <SmartImg src={peer.avatar_url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-35 blur-3xl" />
               )}
-              <Round label={t.hangup} onClick={onHangup} tone="red"><CallIcons.hangup className="h-7 w-7" /></Round>
-            </div>
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#0A7A4A]/35 via-transparent to-black/70" />
+            </>
+          )}
+          {/* Sound always goes through its own element so it plays even with video hidden. */}
+          <audio ref={remoteAudio} autoPlay playsInline className="hidden" />
+
+          {mini ? (
+            // ---------- minimized ----------
+            videoMode && !gridMode ? (
+              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/75 to-transparent px-2 pb-1.5 pt-5 text-[11px] font-semibold tabular-nums">
+                <span>{status}</span>
+                {!view.micOn && <CallIcons.micOff className="h-3.5 w-3.5" />}
+              </div>
+            ) : (
+              <div className="relative flex h-full items-center gap-2.5 px-2.5">
+                <Avatar src={(group ? group.members[0]?.peer.avatar_url : peer?.avatar_url) ?? null} name={group ? groupName : peer?.display_name ?? ""} size={42} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[14px] font-semibold leading-tight">{title}</span>
+                  <span className="block text-[12px] tabular-nums text-[#3DD68C]">{status}</span>
+                </span>
+                <button
+                  type="button"
+                  aria-label={t.hangup}
+                  title={t.hangup}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    p.onHangup();
+                  }}
+                  className="press flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E5484D]"
+                >
+                  <CallIcons.hangup className="h-5 w-5" />
+                </button>
+              </div>
+            )
+          ) : (
+            <>
+              {/* ---------- top: minimize, who, status, chat ---------- */}
+              <div
+                className={`relative z-10 transition-opacity duration-300 ${shown ? "opacity-100" : "pointer-events-none opacity-0"} ${videoMode ? "bg-gradient-to-b from-black/55 to-transparent pb-10" : "flex flex-1 flex-col"}`}
+              >
+                <div className="flex items-start justify-between px-4 pt-[max(env(safe-area-inset-top),14px)]">
+                  {live ? (
+                    <button type="button" onClick={() => setMini(true)} aria-label={t.minimize} title={t.minimize} className="press flex h-11 w-11 items-center justify-center rounded-full bg-white/15 backdrop-blur-xl">
+                      <MoreIcons.minimize className="h-5 w-5" />
+                    </button>
+                  ) : <span className="h-11 w-11" />}
+                  {videoMode && (
+                    <div className="min-w-0 flex-1 px-2 text-center">
+                      <p className="truncate font-display text-[19px] font-bold leading-tight drop-shadow">{title}</p>
+                      {statusLine(false)}
+                    </div>
+                  )}
+                  <div className={gridMode ? "flex gap-2" : "flex flex-col gap-2.5"}>
+                    {live && (group || view.phase === "active") ? (
+                      <button type="button" onClick={() => setSheet("add")} aria-label={t.addPerson} title={t.addPerson} className="press flex h-11 w-11 items-center justify-center rounded-full bg-white/15 backdrop-blur-xl">
+                        <MoreIcons.addPerson className="h-5 w-5" />
+                      </button>
+                    ) : <span className="h-11 w-11" />}
+                    {live && view.conversationId && (
+                      <button type="button" onClick={openChat} aria-label={t.chat} title={t.chat} className="press flex h-11 w-11 items-center justify-center rounded-full bg-white/15 backdrop-blur-xl">
+                        <MoreIcons.chat className="h-5 w-5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {!videoMode && (
+                  <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+                    {peer && (
+                      <span className="relative mb-5 rounded-full">
+                        {(view.phase === "incoming" || view.phase === "outgoing") && <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-white/15 [animation-duration:1.8s]" />}
+                        <Avatar src={peer.avatar_url} name={peer.display_name} size={112} className="ring-4 ring-white/10" />
+                      </span>
+                    )}
+                    <p className="font-display text-[28px] font-bold leading-tight">{title}</p>
+                    {statusLine(true)}
+                  </div>
+                )}
+              </div>
+              {videoMode && <div className="flex-1" />}
+
+              {/* ---------- my video (or theirs, swapped) in a corner ---------- */}
+              {(smallLocal || smallRemote) && (
+                <div
+                  ref={tileRef}
+                  data-keep
+                  className={`absolute z-20 ${CORNER_TILE[tileCorner]} aspect-[3/4] w-[108px] touch-none select-none overflow-hidden rounded-[20px] bg-black shadow-[0_10px_30px_rgba(0,0,0,.45)] ring-1 ring-white/20 sm:w-[136px]`}
+                >
+                  {smallLocal && <StreamVideo stream={local} tick={localTick} label={t.you} className={`${tileVideo} ${mirrorLocal ? "-scale-x-100" : ""}`} />}
+                  {smallRemote && <StreamVideo stream={remote} tick={remoteTick} className={tileVideo} />}
+                  {smallLocal && shown && touch && view.phase !== "incoming" && (
+                    <div className="absolute right-1.5 top-1.5 flex flex-col gap-1.5">
+                      {!view.sharing && (
+                        <button type="button" onClick={p.onFlip} aria-label={t.flip} title={t.flip} className="press flex h-9 w-9 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
+                          <CallIcons.flip className="h-[18px] w-[18px]" />
+                        </button>
+                      )}
+                      <button type="button" onClick={() => setSheet("effects")} aria-label={t.effects} title={t.effects} className={`press flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md ${fxOn ? "bg-white text-[#16181C]" : "bg-black/45"}`}>
+                        <MoreIcons.sparkles className="h-[18px] w-[18px]" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* ---------- the "More" panel: reactions + extra actions ---------- */}
+              {sheet === "more" && (
+                <div data-keep className="absolute inset-x-3 bottom-[calc(max(env(safe-area-inset-bottom),16px)+86px)] z-30 mx-auto max-w-[440px] space-y-2.5">
+                  <div className="call-glass rounded-full p-1.5 shadow-xl">
+                    <div className="flex items-center gap-1">
+                      <div className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto [scrollbar-width:none]" role="group" aria-label={t.react}>
+                        {QUICK_REACTIONS.map((e) => (
+                          <button key={e} type="button" onClick={() => react(e)} aria-label={e} className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[28px] transition active:scale-125">
+                            {e}
+                          </button>
+                        ))}
+                      </div>
+                      <button type="button" onClick={() => setAllEmoji((v) => !v)} aria-label={t.moreReactions} title={t.moreReactions} aria-expanded={allEmoji} className="press ml-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-white">
+                        <MoreIcons.plus className="h-5 w-5" />
+                      </button>
+                    </div>
+                  </div>
+                  {allEmoji ? (
+                    <div className="call-glass grid max-h-[40vh] grid-cols-8 gap-1 overflow-y-auto rounded-[26px] p-2 shadow-xl">
+                      {MORE_REACTIONS.map((e) => (
+                        <button key={e} type="button" onClick={() => react(e)} aria-label={e} className="press flex aspect-square items-center justify-center rounded-xl text-[26px] active:scale-125">
+                          {e}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="call-glass overflow-hidden rounded-[26px] py-1.5 text-white shadow-xl">
+                      {view.camOn && (
+                        <MenuRow icon={<MoreIcons.sparkles className="h-5 w-5" />} label={t.effects} onClick={() => setSheet("effects")} />
+                      )}
+                      {p.canShare && (
+                        <MenuRow icon={<MoreIcons.screen className="h-5 w-5" />} label={view.sharing ? t.stopShare : t.shareScreen} onClick={() => { setSheet(null); p.onShare(); }} />
+                      )}
+                      {p.audio && (
+                        <MenuRow icon={<MoreIcons.micMode className="h-5 w-5" />} label={t.micMode} sub={t.micModes[p.audio.micMode]} onClick={() => { setSheet(null); p.onMicModes(); }} />
+                      )}
+                      {p.audio?.external && (
+                        <MenuRow icon={<MoreIcons.output className="h-5 w-5" />} label={t.audioOut} sub={p.audio.output} onClick={() => { setSheet(null); p.onAudioOut(); }} />
+                      )}
+                      {view.phase === "active" && (
+                        <MenuRow icon={<Bars level={quality.level} />} label={t.quality} sub={quality.level === 1 ? t.qPoor : quality.level === 2 ? t.qFair : quality.level === 3 ? t.qGood : undefined} onClick={() => setSheet("quality")} />
+                      )}
+                      <MenuRow icon={<MoreIcons.lock className="h-5 w-5" />} label={t.encrypted} onClick={() => setSheet("lock")} />
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {(sheet === "quality" || sheet === "lock") && (
+                <div data-keep className="call-glass absolute inset-x-3 bottom-[calc(max(env(safe-area-inset-bottom),16px)+86px)] z-30 mx-auto max-w-[440px] rounded-[26px] p-5 text-white shadow-xl">
+                  {sheet === "lock" ? (
+                    <>
+                      <p className="flex items-center gap-2 text-[16px] font-semibold"><MoreIcons.lock className="h-5 w-5" />{t.encrypted}</p>
+                      <p className="mt-2 text-[14px] leading-relaxed text-white/85">{t.encryptedBody}</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="flex items-center gap-2.5 text-[16px] font-semibold"><Bars level={quality.level} />{quality.level === 1 ? t.qPoor : quality.level === 2 ? t.qFair : t.qGood}</p>
+                      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[14px]">
+                        <dt className="text-white/70">{t.qDelay}</dt><dd className="text-right tabular-nums">{quality.stats?.rtt != null ? `${quality.stats.rtt} ms` : "–"}</dd>
+                        <dt className="text-white/70">{t.qLoss}</dt><dd className="text-right tabular-nums">{`${quality.loss.toFixed(1)} %`}</dd>
+                        {quality.stats?.width ? <><dt className="text-white/70">{t.qVideo}</dt><dd className="text-right tabular-nums">{`${quality.stats.width}×${quality.stats.height}${quality.stats.fps ? ` · ${quality.stats.fps} i/s` : ""}`}</dd></> : null}
+                        {quality.stats?.outKbps ? <><dt className="text-white/70">{t.qSpeed}</dt><dd className="text-right tabular-nums">{quality.stats.outKbps >= 1000 ? `${(quality.stats.outKbps / 1000).toFixed(1)} Mb/s` : `${quality.stats.outKbps} kb/s`}</dd></> : null}
+                      </dl>
+                    </>
+                  )}
+                </div>
+              )}
+
+              {sheet === "add" && (
+                <AddPersonSheet
+                  t={t}
+                  exclude={[...(group?.members.map((m) => m.peer.id) ?? []), ...(group?.invited.map((x) => x.id) ?? []), ...(peer && !group ? [peer.id] : [])]}
+                  onAdd={p.onAddPerson}
+                  onClose={() => setSheet(null)}
+                />
+              )}
+
+              {view.sharing && (
+                <p className="absolute left-1/2 top-[calc(max(env(safe-area-inset-top),14px)+70px)] z-10 -translate-x-1/2 rounded-full bg-[#E5484D] px-3 py-1 text-[13px] font-semibold">{t.sharing}</p>
+              )}
+
+              {/* ---------- bottom controls ---------- */}
+              <div className={`relative z-20 px-4 pb-[max(env(safe-area-inset-bottom),20px)] pt-6 transition-opacity duration-300 ${shown || sheet ? "opacity-100" : "pointer-events-none opacity-0"} ${videoMode ? "" : "bg-gradient-to-t from-black/50 to-transparent"}`}>
+                {view.phase === "incoming" ? (
+                  <div className="flex items-start justify-around pb-4">
+                    <Big label={t.decline} onClick={p.onDecline} tone="red"><CallIcons.hangup className="h-8 w-8" /></Big>
+                    <Big label={t.accept} onClick={p.onAccept} tone="green">
+                      {view.video ? <CallIcons.video className="h-8 w-8" /> : <CallIcons.phone className="h-8 w-8" />}
+                    </Big>
+                  </div>
+                ) : view.phase === "ended" ? (
+                  <div className="h-[78px]" />
+                ) : (
+                  <div className="call-glass mx-auto flex max-w-[420px] items-center justify-between gap-1.5 rounded-full p-2 shadow-2xl">
+                    <Ctl label={t.more} onClick={() => { setAllEmoji(false); setSheet((s) => (s === "more" ? null : "more")); }} on={sheet === "more"} pressed={sheet === "more"}>
+                      <MoreIcons.dots className="h-6 w-6" />
+                    </Ctl>
+                    {p.audio && (
+                      <Ctl label={t.speaker} onClick={p.onSpeaker} on={p.audio.speaker} pressed={p.audio.speaker}>
+                        <MoreIcons.speaker className="h-6 w-6" />
+                      </Ctl>
+                    )}
+                    <Ctl label={view.camOn ? t.camOff : t.camOn} onClick={p.onCam} on={view.camOn} pressed={view.camOn}>
+                      {view.camOn ? <CallIcons.video /> : <CallIcons.videoOff />}
+                    </Ctl>
+                    <Ctl label={view.micOn ? t.mute : t.unmute} onClick={p.onMic} on={!view.micOn} pressed={!view.micOn}>
+                      {view.micOn ? <CallIcons.mic /> : <CallIcons.micOff />}
+                    </Ctl>
+                    <Ctl label={t.hangup} onClick={p.onHangup} red>
+                      <CallIcons.hangup className="h-7 w-7" />
+                    </Ctl>
+                  </div>
+                )}
+              </div>
+
+              {sheet === "effects" && (
+                <div data-keep>
+                  <EffectsPanel
+                    t={t}
+                    stream={local}
+                    mirrored={mirrorLocal}
+                    state={p.effects}
+                    status={p.effectsStatus}
+                    onChange={p.onEffects}
+                    onPhoto={p.onPhoto}
+                    onFlip={p.onFlip}
+                    canFlip={touch && !view.sharing}
+                    onClose={() => setSheet(null)}
+                  />
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
-    </div>
+      <ReactionsLayer items={p.reactions} label={peer?.display_name ?? ""} />
+    </>
   );
+
+  function statusLine(big: boolean) {
+    return (
+      <p className={`mt-1 flex items-center justify-center gap-1.5 tabular-nums text-white/80 ${big ? "text-[15px]" : "text-[14px] drop-shadow"}`} aria-live="polite">
+        {view.phase === "active" && !view.reconnecting && (
+          <button type="button" onClick={() => setSheet("lock")} aria-label={t.encrypted} title={t.encrypted} className="inline-flex">
+            <MoreIcons.lock className="h-3.5 w-3.5 text-white/70" />
+          </button>
+        )}
+        <span>{status}</span>
+        {view.phase === "active" && (
+          <button type="button" onClick={() => setSheet("quality")} aria-label={t.quality} title={t.quality} className="inline-flex pl-0.5">
+            <Bars level={quality.level} />
+          </button>
+        )}
+        {view.phase === "active" && (!view.remoteMic || (view.video && !view.remoteCam)) && (
+          <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 text-[12px]">
+            {!view.remoteMic ? <><CallIcons.micOff className="h-3.5 w-3.5" />{t.mutedRemote}</> : <><CallIcons.videoOff className="h-3.5 w-3.5" />{t.camOffRemote}</>}
+          </span>
+        )}
+      </p>
+    );
+  }
+}
+
+function MenuRow({ icon, label, sub, onClick }: { icon: React.ReactNode; label: string; sub?: string; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="tap-row flex w-full items-center gap-3.5 px-4 py-2.5 text-left">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15">{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[16px] leading-tight">{label}</span>
+        {sub && <span className="block truncate text-[13px] text-white/60">{sub}</span>}
+      </span>
+    </button>
+  );
+}
+
+/** One video element playing a stream (each place a video can appear has its own). */
+function StreamVideo({ stream, tick, className, label }: { stream: MediaStream | null; tick: unknown; className: string; label?: string }) {
+  const ref = useStream<HTMLVideoElement>(stream, tick);
+  return <video ref={ref} autoPlay playsInline muted aria-label={label} className={className} />;
 }

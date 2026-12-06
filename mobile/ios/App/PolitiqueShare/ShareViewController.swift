@@ -36,7 +36,7 @@ final class ShareModel: ObservableObject {
     @Published var busy = false
     @Published var error: String?
     let signedIn = PolitiqueShared.token() != nil
-    let fr = !(Locale.preferredLanguages.first ?? "fr").lowercased().hasPrefix("en")
+    let fr = PolitiqueShared.french
     var close: (Bool) -> Void = { _ in }
 
     func load(_ items: [NSExtensionItem]) async {
@@ -120,74 +120,118 @@ final class ShareModel: ObservableObject {
 struct ShareSheet: View {
     @ObservedObject var model: ShareModel
     @FocusState private var focused: Bool
-    private let orange = Color(red: 240 / 255, green: 124 / 255, blue: 0)
+    // The app's colours (lib/brand.ts): POLITIQUE green on its dark ink, like the app's sheets.
+    private let green = Color(red: 10 / 255, green: 122 / 255, blue: 74 / 255)
+    private let greenLight = Color(red: 60 / 255, green: 207 / 255, blue: 142 / 255)
+    private let ink = Color(red: 22 / 255, green: 24 / 255, blue: 28 / 255)
+    private let inkDeep = Color(red: 15 / 255, green: 17 / 255, blue: 19 / 255)
+
+    private var canPost: Bool {
+        !(model.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && model.photos.isEmpty) && model.text.count <= 1000
+    }
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if model.signedIn {
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 12) {
-                            TextField(model.fr ? "Quoi de neuf ?" : "What's happening?", text: $model.text, axis: .vertical)
-                                .font(.system(size: 17))
-                                .lineLimit(4...14)
-                                .focused($focused)
-                            if !model.photos.isEmpty {
-                                ScrollView(.horizontal, showsIndicators: false) {
-                                    HStack(spacing: 8) {
-                                        ForEach(Array(model.photos.enumerated()), id: \.offset) { i, p in
-                                            Image(uiImage: p).resizable().scaledToFill()
-                                                .frame(width: 110, height: 110)
-                                                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                                                .overlay(alignment: .topTrailing) {
-                                                    Button { model.photos.remove(at: i) } label: {
-                                                        Image(systemName: "xmark.circle.fill").font(.system(size: 20)).symbolRenderingMode(.palette)
-                                                            .foregroundStyle(.white, .black.opacity(0.6))
-                                                    }
-                                                    .padding(4)
-                                                    .accessibilityLabel(model.fr ? "Retirer la photo" : "Remove photo")
-                                                }
-                                        }
-                                    }
-                                }
-                            }
-                            if let e = model.error {
-                                Text(e).font(.footnote).foregroundStyle(.red)
-                            }
-                            Text("\(model.text.count)/1000").font(.caption).foregroundStyle(model.text.count > 1000 ? .red : .secondary)
-                        }
-                        .padding()
-                    }
-                } else {
-                    VStack(spacing: 10) {
-                        Image(systemName: "person.crop.circle.badge.exclamationmark").font(.system(size: 44)).foregroundStyle(orange)
-                        Text(model.fr ? "Connectez-vous d'abord dans l'app POLITIQUE." : "Sign in to the POLITIQUE app first.")
-                            .font(.headline).multilineTextAlignment(.center)
-                    }
-                    .padding(32)
-                }
-            }
-            .navigationTitle("POLITIQUE")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(model.fr ? "Annuler" : "Cancel") { model.close(false) }
-                }
-                if model.signedIn {
-                    ToolbarItem(placement: .confirmationAction) {
-                        if model.busy {
-                            ProgressView()
-                        } else {
-                            Button(model.fr ? "Publier" : "Post") { Task { await model.publish() } }
-                                .bold()
-                                .tint(orange)
-                                .disabled(model.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && model.photos.isEmpty || model.text.count > 1000)
-                        }
-                    }
-                }
+        ZStack {
+            // The app's sheet background: dark ink with a soft green glow at the top.
+            LinearGradient(colors: [inkDeep, ink], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
+            RadialGradient(colors: [green.opacity(0.45), .clear], center: .top, startRadius: 0, endRadius: 420).ignoresSafeArea()
+            VStack(spacing: 0) {
+                header
+                if model.signedIn { composer } else { signedOut }
             }
         }
-        .tint(orange)
+        .preferredColorScheme(.dark)
+        .tint(greenLight)
         .onAppear { focused = true }
+    }
+
+    /// Glass capsule buttons around the logo, as at the top of the app's screens.
+    private var header: some View {
+        HStack {
+            Button(model.fr ? "Annuler" : "Cancel") { model.close(false) }
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 16).frame(height: 40)
+                .background(.ultraThinMaterial, in: Capsule())
+                .overlay(Capsule().strokeBorder(.white.opacity(0.12)))
+            Spacer()
+            Text("POLITIQUE").font(.system(size: 16, weight: .heavy)).tracking(1.5).foregroundStyle(.white)
+            Spacer()
+            if model.signedIn {
+                Group {
+                    if model.busy {
+                        ProgressView().tint(.white).frame(width: 92, height: 40)
+                    } else {
+                        Button(model.fr ? "Publier" : "Post") { Task { await model.publish() } }
+                            .font(.system(size: 16, weight: .bold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 18).frame(height: 40)
+                            .background(canPost ? green : green.opacity(0.4), in: Capsule())
+                            .overlay(Capsule().strokeBorder(.white.opacity(0.18)))
+                            .disabled(!canPost)
+                    }
+                }
+            } else {
+                Color.clear.frame(width: 92, height: 40)
+            }
+        }
+        .padding(.horizontal, 16).padding(.top, 16).padding(.bottom, 8)
+    }
+
+    private var composer: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                TextField(model.fr ? "Quoi de neuf dans votre commune ?" : "What's happening in your commune?", text: $model.text, axis: .vertical)
+                    .font(.system(size: 18))
+                    .foregroundStyle(.white)
+                    .lineLimit(4...14)
+                    .focused($focused)
+                    .padding(14)
+                    .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(.white.opacity(0.10)))
+                if !model.photos.isEmpty {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 10) {
+                            ForEach(Array(model.photos.enumerated()), id: \.offset) { i, p in
+                                Image(uiImage: p).resizable().scaledToFill()
+                                    .frame(width: 120, height: 120)
+                                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(.white.opacity(0.12)))
+                                    .overlay(alignment: .topTrailing) {
+                                        Button { model.photos.remove(at: i) } label: {
+                                            Image(systemName: "xmark").font(.system(size: 12, weight: .bold)).foregroundStyle(.white)
+                                                .frame(width: 28, height: 28)
+                                                .background(.ultraThinMaterial, in: Circle())
+                                        }
+                                        .padding(6)
+                                        .accessibilityLabel(model.fr ? "Retirer la photo" : "Remove photo")
+                                    }
+                            }
+                        }
+                    }
+                }
+                if let e = model.error {
+                    Label(e, systemImage: "exclamationmark.circle").font(.footnote.weight(.medium)).foregroundStyle(Color(red: 1, green: 0.45, blue: 0.45))
+                }
+                HStack {
+                    Label(model.fr ? "Public" : "Public", systemImage: "globe.europe.africa").font(.footnote.weight(.semibold)).foregroundStyle(greenLight)
+                    Spacer()
+                    Text("\(model.text.count)/1000").font(.caption.monospacedDigit()).foregroundStyle(model.text.count > 1000 ? .red : .white.opacity(0.5))
+                }
+            }
+            .padding(16)
+        }
+        .scrollDismissesKeyboard(.interactively)
+    }
+
+    private var signedOut: some View {
+        VStack(spacing: 12) {
+            Spacer()
+            Image(systemName: "person.crop.circle.badge.exclamationmark").font(.system(size: 46)).foregroundStyle(greenLight)
+            Text(model.fr ? "Connectez-vous d'abord dans l'app POLITIQUE." : "Sign in to the POLITIQUE app first.")
+                .font(.headline).foregroundStyle(.white).multilineTextAlignment(.center)
+            Spacer()
+        }
+        .padding(32)
     }
 }
