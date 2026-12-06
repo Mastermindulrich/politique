@@ -77,20 +77,15 @@ function Lens() {
 }
 
 /**
- * Someone's video from a photo. The person, cut out, sways and leans a little in front of their
- * room while the whole frame drifts like a hand-held phone and the exposure breathes, as a real
- * front camera does. `seed` keeps two feeds from moving in step.
+ * Someone's video: their photo, still, with a front camera's grain and darker corners. (A moving
+ * version read as a dragged image rather than video, Ulrich 2026-12-06.) `seed` is kept for callers.
  */
 function Feed({ who, pos, seed = 0 }: { who: string; pos?: string; seed?: number }) {
   const pic = castPhoto(who);
   if (!pic) return null;
   return (
     <div className="absolute inset-0 overflow-hidden">
-      <div className="gx-live absolute inset-0" style={{ animationDelay: `${-seed * 1.7}s` }}>
-        <Snap src={pic[0]} pos={pos} />
-        {pic[2] && <Snap src={pic[2]} pos={pos} className="gx-head" style={{ animationDelay: `${-seed * 2.3}s`, animationDuration: `${5.2 + (seed % 3) * 0.9}s` }} />}
-      </div>
-      <span aria-hidden="true" className="gx-expo" style={{ animationDelay: `${-seed * 3.1}s` }} />
+      <Snap src={pic[0]} pos={pos} />
       <Lens />
     </div>
   );
