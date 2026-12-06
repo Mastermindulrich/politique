@@ -335,7 +335,7 @@ const clip = (main: HTMLElement | null, on: boolean) => {
  * the directory, kinds of offer on the jobs board): no green bar, the pill lights up instead, and
  * the content swipes from one filter to the next the same way.
  */
-export function Tabs({ label, items, className = "", pager = false, preview = true, look = "line" }: { label: string; items: Item[]; className?: string; pager?: boolean; preview?: boolean; look?: "line" | "pills" }) {
+export function Tabs({ label, items, className = "", pager = false, preview = true, look = "line", dense = false }: { label: string; items: Item[]; className?: string; pager?: boolean; preview?: boolean; look?: "line" | "pills"; dense?: boolean }) {
   const router = useRouter();
   const nav = useRef<HTMLElement>(null);
   const ink = useRef<HTMLSpanElement>(null);
@@ -876,7 +876,7 @@ export function Tabs({ label, items, className = "", pager = false, preview = tr
             className={
               pills
                 ? `flex-none ${i === shown ? "pill-on" : "pill"} ${x.phoneOnly ? "sm:hidden" : ""}`
-                : `tap-row flex h-[52px] min-w-fit flex-1 items-stretch justify-center whitespace-nowrap px-4 text-[15px] active:scale-100 ${x.phoneOnly ? "sm:hidden" : ""}`
+                : `tap-row flex min-w-fit flex-1 items-stretch justify-center whitespace-nowrap text-[15px] active:scale-100 ${dense ? "h-[44px] px-4 sm:h-[52px]" : "h-[52px] px-4"} ${x.phoneOnly ? "sm:hidden" : ""}`
             }
           >
             <span ref={(el) => { labels.current[i] = el; }} className={pills ? "" : `relative flex items-center transition-colors duration-200 ${i === shown ? "font-bold text-ink" : "font-medium text-muted"}`}>

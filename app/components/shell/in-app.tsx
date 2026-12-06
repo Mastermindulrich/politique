@@ -49,18 +49,14 @@ function capacitor() {
 /** Pull-to-refresh: how far the indicator travels before a release reloads, and its furthest point. */
 const PULL_TRIGGER = 64;
 const PULL_MAX = 92;
-/** Length of the indicator's circle (r = 9): the arc fills as the page is pulled. */
-const ARC = 2 * Math.PI * 9;
 
 /** Back under the top bar (the CSS transition does the sliding). */
 function hideIndicator(el: HTMLElement) {
   el.classList.remove("is-pulling", "is-refreshing");
+  document.documentElement.classList.remove("pull-refreshing");
   el.style.transform = "";
   el.style.opacity = "";
-  const dial = el.querySelector<SVGSVGElement>("svg");
-  if (dial) dial.style.transform = "";
-  const arc = el.querySelector<SVGCircleElement>("circle");
-  if (arc) arc.style.strokeDashoffset = "";
+  el.style.setProperty("--p", "0");
 }
 
 /**
@@ -251,8 +247,6 @@ export function InAppShell() {
     const el = indicator.current;
     if (!el) return;
     const html = document.documentElement;
-    const arc = el.querySelector<SVGCircleElement>("circle");
-    const dial = el.querySelector<SVGSVGElement>("svg");
     const state = pull.current;
     let startX = 0;
     let startY = 0;
@@ -277,8 +271,8 @@ export function InAppShell() {
       const p = Math.min(dist / PULL_TRIGGER, 1);
       el.style.transform = `translate3d(-50%, ${dist}px, 0)`;
       el.style.opacity = String(Math.min(dist / 28, 1));
-      if (dial) dial.style.transform = `rotate(${dist * 2.5}deg)`;
-      if (arc) arc.style.strokeDashoffset = String(ARC * (1 - 0.8 * p));
+      // The logo's seats light up one after another, left to right, as the page is pulled.
+      el.style.setProperty("--p", p.toFixed(3));
     };
 
     const onStart = (e: TouchEvent) => {
@@ -339,6 +333,8 @@ export function InAppShell() {
       dist = 0;
       el.classList.remove("is-pulling");
       el.classList.add("is-refreshing");
+      // The logo at the top of home waves along with it.
+      html.classList.add("pull-refreshing");
       el.style.transform = `translate3d(-50%, ${PULL_TRIGGER}px, 0)`;
       el.style.opacity = "1";
       startRefresh(() => router.refresh());
@@ -381,9 +377,34 @@ export function InAppShell() {
   if (!native) return null;
   return (
     <div ref={indicator} className="pull-indicator" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" />
-      </svg>
+      <PullLogo />
     </div>
+  );
+}
+
+/**
+ * The POLITIQUE logo (the Hémicycle: seats around a lectern) as the pull-to-refresh animation.
+ * Seats are grouped by where they sit around the arc, left to right (--i, 0 to 4): pulling lights
+ * them in that order (--p on the indicator), and while the page refreshes a wave runs through them.
+ */
+const SEATS: [number, number, string, number][] = [
+  [157, 700, "#F07C00", 0],
+  [307, 700, "#F07C00", 0],
+  [261, 449, "#F07C00", 1],
+  [512, 345, "#FFFFFF", 2],
+  [512, 495, "#FFFFFF", 2],
+  [763, 449, "#0A7A4A", 3],
+  [867, 700, "#0A7A4A", 4],
+  [717, 700, "#0A7A4A", 4],
+];
+
+export function PullLogo() {
+  return (
+    <svg viewBox="100 290 824 530">
+      {SEATS.map(([cx, cy, fill, i]) => (
+        <circle key={`${cx}-${cy}`} className="seat" cx={cx} cy={cy} r={66} fill={fill} style={{ "--i": i } as React.CSSProperties} />
+      ))}
+      <rect className="lectern" x={402} y={626} width={220} height={140} rx={40} fill="#FFFFFF" />
+    </svg>
   );
 }
