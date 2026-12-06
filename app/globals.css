@@ -1342,10 +1342,17 @@ html.glass-lite .fab-glass {
 .gx-trip { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 14px); z-index: 93; padding: 9px 16px 9px 10px; border-radius: 9999px; background: rgba(12,16,14,.88); color: #fff; font-size: 14px; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.35); backdrop-filter: blur(10px); opacity: 0; transform: translate3d(-50%,-14px,0); transition: opacity .3s ease, transform .4s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
 .gx-trip.is-on { opacity: 1; transform: translate3d(-50%,0,0); }
 
+.gx-logo { display: grid; place-items: center; background: #16181c; flex: none; }
+.gx-logo svg { overflow: visible; }
+.gx-logo .seat, .gx-logo .lectern { transform-box: fill-box; transform-origin: center; }
+.gx-logo .lectern { transform-origin: center bottom; }
+.gx-logo.is-waving .seat { animation: seat-wave 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite; animation-delay: calc(var(--i) * 0.11s); }
+.gx-logo.is-waving .lectern { animation: lectern-beat 1.05s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   .gx-blob, .gx-phone, .gx-note, .gx-signin::after, .gx-go::after, .gx-ring, .gx-orbit, .gx-hole::after, .gx-shine, .gx-ringing { animation: none !important; }
   .gx-in, .gx-pop, .gx-note, .gx-card-in { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
-  .gx-scene-in, .gx-scene-back, .gx-turn-in, .gx-turn-back, .gx-live, .gx-dolly, .gx-glare, .gx-grain, .gx-head, .gx-expo { animation: none; }
+  .gx-logo .seat, .gx-logo .lectern, .gx-scene-in, .gx-scene-back, .gx-turn-in, .gx-turn-back, .gx-live, .gx-dolly, .gx-glare, .gx-grain, .gx-head, .gx-expo { animation: none; }
   .gx-word { animation: none; opacity: 1; }
   .gx-cam, .gx-tilt { transition: none; transform: none !important; }
   .gx-hole, .gx-hole.is-tracking { transition: none; }

@@ -70,7 +70,7 @@ export function castPhoto(name: string): [string, string, string | null] | null 
     const me = guidePhoto(ME_PHOTO);
     return me ? [me, "50% 36%", guideCut(ME_PHOTO)] : null;
   }
-  const key = Object.keys(CAST_PHOTO).find((k) => k === name || k.split(" ")[0] === name);
+  const key = Object.keys(CAST_PHOTO).find((k) => k === name || k.split(" ")[0] === name || name.split(" ")[0] === k);
   if (!key) return null;
   const [id, pos] = CAST_PHOTO[key];
   const src = guidePhoto(id);

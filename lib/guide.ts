@@ -27,7 +27,11 @@ export const WHATS_NEW = {
 };
 
 export const WHATS_NEW_KEY = `guide-whats-new:${WHATS_NEW.id}`;
-export const TOUR_KEY = "guide-tour-v1";
+/**
+ * v2 (2026-12-06, Ulrich): the tour gained lives, tab swipes and the new home bar, so it is offered
+ * again to every account, with the same rules (three openings, "Ne plus afficher" stops it).
+ */
+export const TOUR_KEY = "guide-tour-v2";
 /** How many openings of the app offer a guide by itself before it stops asking. */
 export const AUTO_OPENINGS = 3;
 /** Back in the app after this long counts as a new opening, even if iOS kept the app alive. */
@@ -39,6 +43,20 @@ export const OPEN_TOUR = "politique:tour";
 export const SETUP_DONE = "politique:setup-done";
 /** The setup screen's own key (app-setup.tsx): absent on an install that has not been set up yet. */
 export const SETUP_KEY = "app-setup-v1";
+
+/**
+ * The guides start in the phone's own language (Ulrich, 2026-12-06), not the account's: French
+ * unless the phone prefers English. The tour's first card can switch it.
+ */
+export function deviceLang(): "fr" | "en" {
+  try {
+    for (const l of navigator.languages?.length ? navigator.languages : [navigator.language]) {
+      const k = l.slice(0, 2).toLowerCase();
+      if (k === "fr" || k === "en") return k;
+    }
+  } catch {}
+  return "fr";
+}
 
 export function openWhatsNew() {
   window.dispatchEvent(new Event(OPEN_WHATS_NEW));

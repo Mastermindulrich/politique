@@ -16,7 +16,7 @@ export default async function LivePage({ searchParams }: { searchParams: Promise
   const fr = lang === "fr";
   return (
     <>
-      <div className="bar sticky top-0 z-30 border-b">
+      <div data-tour="live-tabs" className="bar sticky top-0 z-30 border-b">
         <h1 className="px-4 pb-1 pt-3 font-display text-[22px] font-bold">{fr ? "En direct" : "Live"}</h1>
         <Tabs
           label={fr ? "Directs" : "Lives"}
