@@ -2,7 +2,8 @@ import { unstable_cache } from "next/cache";
 import { HideOnWide, MainColumn } from "./wide-route";
 import Link from "next/link";
 import { Suspense } from "react";
-import { t as dict } from "@/lib/i18n";
+import { plural, t as dict } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 import { site } from "@/lib/content";
 import { createClient, createPublicClient, supabaseConfigured } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
@@ -192,7 +193,7 @@ async function RightRail({ viewer, lang }: { viewer: Profile | null; lang: "fr" 
               <li key={tr.tag}>
                 <Link href={`/t/${encodeURIComponent(tr.tag)}`} prefetch={false} className="tap-row block px-4 py-2">
                   <span className="block text-[15px] font-bold">#{tr.tag}</span>
-                  <span className="block text-[13px] text-muted">{tr.posts_total} {t.explore.posts}</span>
+                  <span className="block text-[13px] text-muted">{tr.posts_total} {plural(tr.posts_total, lang, lang === "fr" ? "publication" : "post", t.explore.posts)}</span>
                 </Link>
               </li>
             ))}
@@ -227,13 +228,15 @@ async function RightRail({ viewer, lang }: { viewer: Profile | null; lang: "fr" 
 }
 
 /** Sticky page title bar for the main column. */
-export function PageHeader({ title, subtitle, back, backLabel, phoneBack = false, children }: { title: string; subtitle?: string; back?: string; backLabel?: string; /** The back arrow is for phones only: on a computer the page is an entry of the side menu. */ phoneBack?: boolean; children?: React.ReactNode }) {
+export async function PageHeader({ title, subtitle, back, backLabel, phoneBack = false, children }: { title: string; subtitle?: string; back?: string; backLabel?: string; /** The back arrow is for phones only: on a computer the page is an entry of the side menu. */ phoneBack?: boolean; children?: React.ReactNode }) {
+  // Read aloud by VoiceOver and TalkBack, so it follows the member's language like the rest.
+  const backText = back ? backLabel ?? ((await getLang()) === "fr" ? "Retour" : "Back") : "";
   return (
     <div className="bar sticky top-0 z-30 border-b">
       <div className="flex min-h-[54px] items-center gap-2 px-4 py-1.5">
         {/* A real back, not a link to a parent page: the screen behind comes back where it was. */}
         {back && (
-          <BackButton to={back} label={backLabel ?? "Retour"} className={`glass-btn -ml-1 mr-1 ${phoneBack ? "sm:!hidden" : ""}`}>
+          <BackButton to={back} label={backText} className={`glass-btn -ml-1 mr-1 ${phoneBack ? "sm:!hidden" : ""}`}>
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>
           </BackButton>
         )}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getLang } from "@/lib/lang";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
@@ -12,7 +13,11 @@ import { BarometerForm, OfficialForm, VerificationActions } from "./admin-forms"
 import { BlockedTerms } from "./blocked-terms";
 import { ReportQueue } from "./report-queue";
 
-export const metadata: Metadata = { title: "Modération", robots: { index: false } };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Modération" : "Moderation", robots: { index: false } };
+}
 
 const TABS = ["signalements", "verifications", "elus", "mots", "barometres"] as const;
 // Badges, office accounts and the directory: the owner and the admins the owner names.

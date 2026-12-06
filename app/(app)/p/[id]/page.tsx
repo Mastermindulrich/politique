@@ -16,8 +16,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!/^[0-9a-f-]{36}$/.test(id)) return {};
   const supabase = await createClient();
   const post = await fetchPost(supabase, id, null);
-  if (!post || post.deleted_at) return { title: "Post" };
-  const title = `${post.author.display_name} sur POLITIQUE`;
+  // Link previews are fetched without a language cookie, so they stay in French; the tab follows the reader.
+  const fr = (await getLang()) === "fr";
+  if (!post || post.deleted_at) return { title: fr ? "Publication" : "Post" };
+  const title = `${post.author.display_name} ${fr ? "sur" : "on"} POLITIQUE`;
   const description = post.text.slice(0, 200);
   return { title, description, openGraph: { title, description, type: "article" } };
 }

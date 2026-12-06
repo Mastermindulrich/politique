@@ -18,9 +18,11 @@ export function PollCard({ poll, voted, canVote, t, lang }: { poll: Poll; voted:
     const ms = new Date(poll.ends_at).getTime() - Date.now();
     if (ms <= 0) return t.pollEnded;
     const h = Math.floor(ms / 3600_000);
-    if (h < 1) return `${Math.max(1, Math.floor(ms / 60_000))} min ${t.pollLeft}`;
-    if (h < 48) return `${h} h ${t.pollLeft}`;
-    return `${Math.floor(h / 24)} ${lang === "fr" ? "j" : "d"} ${t.pollLeft}`;
+    // "encore 38 h" in French: "38 h restant" would need to agree with hours, minutes or days.
+    const span = (v: string) => (lang === "fr" ? `encore ${v}` : `${v} ${t.pollLeft}`);
+    if (h < 1) return span(`${Math.max(1, Math.floor(ms / 60_000))} min`);
+    if (h < 48) return span(`${h} h`);
+    return span(`${Math.floor(h / 24)} ${lang === "fr" ? "j" : "d"}`);
   };
 
   function vote(i: number) {
@@ -54,7 +56,7 @@ export function PollCard({ poll, voted, canVote, t, lang }: { poll: Poll; voted:
                       {label}
                       {choice === i && <svg viewBox="0 0 24 24" className="h-4 w-4 text-green-deep" fill="none" stroke="currentColor" strokeWidth={2.4}><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>}
                     </span>
-                    <span className="font-semibold text-muted">{pct} %</span>
+                    <span className="font-semibold text-muted">{lang === "fr" ? `${pct} %` : `${pct}%`}</span>
                   </span>
                 </div>
               ) : (
@@ -67,7 +69,7 @@ export function PollCard({ poll, voted, canVote, t, lang }: { poll: Poll; voted:
         })}
       </ul>
       <div className="mt-2 text-[13px] text-muted">
-        {total} {t.votes} · {left()}
+        {total} {total === 1 || (lang === "fr" && total === 0) ? "vote" : t.votes} · {left()}
       </div>
     </div>
   );

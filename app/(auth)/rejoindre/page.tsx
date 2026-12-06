@@ -3,7 +3,11 @@ import Link from "next/link";
 import { getLang } from "@/lib/lang";
 import { safePath } from "@/lib/join";
 
-export const metadata: Metadata = { title: "Rejoindre POLITIQUE", robots: { index: false } };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Rejoindre POLITIQUE" : "Join POLITIQUE", robots: { index: false } };
+}
 
 type Lang = "fr" | "en";
 // What the visitor was trying to reach, said in their words.

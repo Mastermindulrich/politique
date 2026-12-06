@@ -55,7 +55,7 @@ const COPY = {
     reply: "a répondu à votre publication",
     repost: "a republié votre publication",
     quote: "a cité votre publication",
-    follow: "s'est abonné à vous",
+    follow: "vous suit désormais",
     mention: "vous a mentionné",
     following_post: "a publié",
     official_post: "Votre élu a publié",

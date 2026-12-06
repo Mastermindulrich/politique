@@ -1,0 +1,7 @@
+/* Les raisons qu'iOS affiche quand POLITIQUE demande une autorisation, pour les iPhone en français.
+   Mêmes phrases que dans Info.plist ; gardez les deux fichiers identiques. */
+"NSCameraUsageDescription" = "POLITIQUE utilise l'appareil photo pour les appels vidéo, votre photo de profil et les photos et vidéos que vous publiez.";
+"NSMicrophoneUsageDescription" = "POLITIQUE utilise le micro pour les appels vocaux et vidéo et pour les vidéos que vous publiez.";
+"NSLocationWhenInUseUsageDescription" = "POLITIQUE utilise votre position, seulement quand vous le demandez, pour vous montrer ce qui est près de vous : pharmacies de garde, services et élus de votre commune.";
+"NSPhotoLibraryAddUsageDescription" = "POLITIQUE enregistre dans vos photos les images que vous choisissez de garder.";
+"NSPhotoLibraryUsageDescription" = "POLITIQUE accède à vos photos pour que vous puissiez choisir une image à publier ou une photo de profil.";

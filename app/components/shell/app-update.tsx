@@ -11,7 +11,8 @@ import { nativePlatform } from "@/lib/native";
  * app opens or comes back to the front, the page sends them to /api/app/open, which records the
  * build for the owner's count and answers whether it is below the minimum set in the control center
  * (Réglages du site > Version des applications). Below it, this screen covers everything and cannot
- * be closed; its button opens TestFlight (later the App Store) or the Play Store.
+ * be closed; its button opens the App Store (TestFlight while the address set in the control center
+ * is a TestFlight one, and the text follows) or the Play Store.
  *
  * Does nothing on the website. If the check cannot reach the server, the app keeps working.
  */
@@ -44,7 +45,8 @@ const copy = {
   fr: {
     title: "Mettez POLITIQUE à jour",
     body: "Une nouvelle version de l'application est disponible. Installez-la pour continuer : elle corrige des problèmes et apporte les dernières nouveautés.",
-    ios: "Touchez le bouton, puis « Mettre à jour » à côté de POLITIQUE dans TestFlight.",
+    ios: "Touchez le bouton, puis « Mettre à jour » sur la page de POLITIQUE dans l'App Store.",
+    iosBeta: "Touchez le bouton, puis « Mettre à jour » à côté de POLITIQUE dans TestFlight.",
     android: "Touchez le bouton, puis « Mettre à jour » sur la page de POLITIQUE.",
     button: "Mettre à jour",
     yours: "Votre version",
@@ -53,7 +55,8 @@ const copy = {
   en: {
     title: "Update POLITIQUE",
     body: "A new version of the app is available. Install it to keep going: it fixes problems and brings the latest features.",
-    ios: "Tap the button, then “Update” next to POLITIQUE in TestFlight.",
+    ios: "Tap the button, then “Update” on POLITIQUE's page in the App Store.",
+    iosBeta: "Tap the button, then “Update” next to POLITIQUE in TestFlight.",
     android: "Tap the button, then “Update” on POLITIQUE's page.",
     button: "Update",
     yours: "Your version",
@@ -146,7 +149,7 @@ export function AppUpdateGate() {
       <img src="/brand/politique-icon-1024.png" alt="" width={88} height={88} className="mb-6 rounded-[22px] shadow-lg" />
       <h1 id="app-update-title" className="font-display text-[26px] font-bold leading-tight">{c.title}</h1>
       <p className="mt-3 max-w-[340px] text-[15px] text-muted">{c.body}</p>
-      <p className="mt-2 max-w-[340px] text-[14px] text-muted">{gate.platform === "ios" ? c.ios : c.android}</p>
+      <p className="mt-2 max-w-[340px] text-[14px] text-muted">{gate.platform === "ios" ? (/testflight/i.test(gate.url) ? c.iosBeta : c.ios) : c.android}</p>
       {/* data-native-link: the phone itself opens TestFlight or the store, not the in-app browser sheet. */}
       <a href={gate.url} data-native-link className="btn-primary mt-8 w-full max-w-[320px] justify-center text-[16px]">
         {c.button}

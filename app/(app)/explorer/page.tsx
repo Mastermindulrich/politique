@@ -12,7 +12,7 @@ import { communeById, communes } from "@/lib/ci-geo";
 import { coverTone, photoUrl, showcaseById, showcases } from "@/lib/communes";
 import { fetchByCommune, searchPosts } from "@/lib/data/posts";
 import { loadCommune } from "@/lib/feed-actions";
-import { t as dict } from "@/lib/i18n";
+import { plural, t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Official, Profile } from "@/lib/types";
 import { OPPORTUNITY_LABEL, type OpportunityKind } from "@/lib/everyday";
@@ -44,7 +44,11 @@ function HitSection({ title, hits, icon }: { title: string; hits: Hit[]; icon: k
   );
 }
 
-export const metadata: Metadata = { title: "Explorer" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Explorer" : "Explore" };
+}
 
 // The cities shown as quick filters; every commune stays reachable from the selector.
 const CITIES = ["Cocody", "Yopougon", "Abobo", "Plateau", "Bouaké", "Yamoussoukro", "Korhogo", "San-Pédro", "Daloa", "Man", "Gagnoa", "Abengourou"];
@@ -222,7 +226,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
                   <span className="w-5 text-[13px] tabular-nums text-muted">{i + 1}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[16px] font-bold">#{tr.tag}</span>
-                    <span className="block text-[13px] text-muted">{tr.posts_24h} {t.explore.posts} · 24 h</span>
+                    <span className="block text-[13px] text-muted">{tr.posts_24h} {plural(tr.posts_24h, lang, lang === "fr" ? "publication" : "post", t.explore.posts)} · 24 h</span>
                   </span>
                 </Link>
               </li>

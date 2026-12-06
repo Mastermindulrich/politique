@@ -1,5 +1,6 @@
 import { DebugConsoleToggle } from "@/app/components/shell/debug-console";
 import type { Metadata } from "next";
+import { getLang } from "@/lib/lang";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
@@ -15,7 +16,11 @@ import { fetchAuthors } from "@/lib/data/people";
 import { t as dict } from "@/lib/i18n";
 import type { Report } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Centre de contrôle", robots: { index: false } };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Centre de contrôle" : "Control center", robots: { index: false } };
+}
 
 const TABS = ["direct", "apercu", "vitesse", "reglages", "membres", "journal"] as const;
 type Tab = (typeof TABS)[number];

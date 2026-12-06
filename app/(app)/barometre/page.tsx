@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
+import { getLang } from "@/lib/lang";
 import { redirect } from "next/navigation";
 import { BarometerVote } from "@/app/components/civic";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
-import { formatDate, t as dict } from "@/lib/i18n";
+import { colon, formatDate, percent, plural, t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Barometer } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Baromètre" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Baromètre" : "Barometer" };
+}
 
 type Row = { commune_id: number | null; commune_name: string; votes: number; counts: number[] };
 
-function Bars({ options, counts, total }: { options: string[]; counts: number[]; total: number }) {
+function Bars({ options, counts, total, lang }: { options: string[]; counts: number[]; total: number; lang: "fr" | "en" }) {
   const max = Math.max(...counts.slice(0, options.length), 1);
   return (
     <ul className="flex flex-col gap-1.5">
@@ -21,7 +26,7 @@ function Bars({ options, counts, total }: { options: string[]; counts: number[];
             <span className={`absolute inset-y-0 left-0 ${counts[i] === max && total > 0 ? "bg-green-soft" : "bg-paper"}`} style={{ width: `${pct}%` }} />
             <span className="relative flex h-full items-center justify-between gap-2 px-3">
               <span className="truncate font-medium">{o}</span>
-              <span className="flex-none font-semibold text-muted">{pct} %</span>
+              <span className="flex-none font-semibold text-muted">{percent(pct, lang)}</span>
             </span>
           </li>
         );
@@ -68,15 +73,15 @@ export default async function BarometerPage() {
       <p className="border-b border-line px-4 py-3.5 text-[14px] leading-relaxed text-muted">{t.barometer.intro}</p>
       <section className="border-b border-line px-4 py-5">
         <h2 className="font-display text-[22px] font-bold leading-tight">{b.question}</h2>
-        <p className="mt-1 text-[13px] text-muted">{t.barometer.closes} : {formatDate(b.closes_at, lang)}</p>
+        <p className="mt-1 text-[13px] text-muted">{t.barometer.closes}{colon(lang)}{formatDate(b.closes_at, lang)}</p>
         <div className="mt-4">
           {showResults ? (
             <>
               {myVote && <p className="mb-3 rounded-xl bg-green-soft px-3 py-2 text-[14px] font-medium text-green-deep">{t.barometer.voted}</p>}
               {national && (
                 <>
-                  <h3 className="mb-2 text-[14px] font-bold">{t.barometer.national} · {national.votes} {t.post.votes}</h3>
-                  <Bars options={b.options} counts={national.counts} total={national.votes} />
+                  <h3 className="mb-2 text-[14px] font-bold">{t.barometer.national} · {national.votes} {plural(national.votes, lang, "vote", t.post.votes)}</h3>
+                  <Bars options={b.options} counts={national.counts} total={national.votes} lang={lang} />
                 </>
               )}
             </>
@@ -94,8 +99,8 @@ export default async function BarometerPage() {
             <ul className="mt-3 flex flex-col gap-5">
               {byCommune.map((r) => (
                 <li key={r.commune_id}>
-                  <h3 className="mb-2 text-[14px] font-bold">{r.commune_name} · {r.votes} {t.post.votes}</h3>
-                  <Bars options={b.options} counts={r.counts} total={r.votes} />
+                  <h3 className="mb-2 text-[14px] font-bold">{r.commune_name} · {r.votes} {plural(r.votes, lang, "vote", t.post.votes)}</h3>
+                  <Bars options={b.options} counts={r.counts} total={r.votes} lang={lang} />
                 </li>
               ))}
             </ul>

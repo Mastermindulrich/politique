@@ -7,13 +7,17 @@ import { Empty, PageHeader } from "@/app/components/shell/shell";
 import { I } from "@/app/components/ui/icons";
 import { communes, departments, regions } from "@/lib/ci-geo";
 import { attachProfiles } from "@/lib/data/people";
-import { t as dict } from "@/lib/i18n";
+import { plural, t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Institution, Official } from "@/lib/types";
 // The pill row is shared with the other browse pages, where it lives.
 import { Pills } from "@/app/(app)/explorer/pills";
 
-export const metadata: Metadata = { title: "Les élus", description: "L'annuaire des institutions et des élus de Côte d'Ivoire sur POLITIQUE : Présidence, Gouvernement, Assemblée nationale, Sénat, conseils régionaux, mairies et corps préfectoral." };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Les élus" : "Officials", description: fr ? "L'annuaire des institutions et des élus de Côte d'Ivoire sur POLITIQUE : Présidence, Gouvernement, Assemblée nationale, Sénat, conseils régionaux, mairies et corps préfectoral." : "The directory of Côte d'Ivoire's institutions and officials on POLITIQUE: Presidency, Government, National Assembly, Senate, regional councils, town halls and prefects." };
+}
 
 const PAGE = 50;
 
@@ -133,7 +137,7 @@ export default async function OfficialsPage({ searchParams }: { searchParams: Pr
                 <Link href={href({ inst: s.key })} className="tap-row card flex items-center justify-between gap-3 px-4 py-3.5">
                   <span className="min-w-0">
                     <span className="block text-[15px] font-bold">{fr ? s.frLong : s.enLong}</span>
-                    <span className="block text-[13px] text-muted">{counts[s.key] ?? 0} {fr ? "comptes officiels" : "official accounts"}</span>
+                    <span className="block text-[13px] text-muted">{counts[s.key] ?? 0} {fr ? plural(counts[s.key] ?? 0, "fr", "compte officiel", "comptes officiels") : plural(counts[s.key] ?? 0, "en", "official account", "official accounts")}</span>
                   </span>
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px] flex-none text-muted/70" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="m9 5 7 7-7 7" /></svg>
                 </Link>

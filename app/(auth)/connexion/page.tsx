@@ -9,7 +9,11 @@ import { LoginForm } from "./login-form";
 import { OAuthButtons } from "../oauth-buttons";
 import { enabledProviders } from "@/lib/oauth-config";
 
-export const metadata: Metadata = { title: "Se connecter", robots: { index: false } };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Se connecter" : "Log in", robots: { index: false } };
+}
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; erreur?: string }> }) {
   const { next, erreur } = await searchParams;

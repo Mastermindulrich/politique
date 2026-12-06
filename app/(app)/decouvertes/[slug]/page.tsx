@@ -26,10 +26,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 /** Author and licence of a photo, as Wikimedia Commons and the free licences require. */
-function Credit({ p, className = "" }: { p: Photo; className?: string }) {
+function Credit({ p, className = "", lang = "fr" }: { p: Photo; className?: string; lang?: "fr" | "en" }) {
   return (
     <span className={`text-[11.5px] leading-snug text-muted ${className}`}>
-      {"Photo : "}
+      {lang === "fr" ? "Photo : " : "Photo: "}
       <a href={p.page} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-2 hover:text-ink">{p.artist || "Wikimedia Commons"}</a>
       {p.license ? ` · ${p.license}` : ""}
     </span>
@@ -88,7 +88,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
           </div>
         </div>
       </div>
-      {cover && !lowData && <p className="px-4 pt-1.5"><Credit p={cover} /></p>}
+      {cover && !lowData && <p className="px-4 pt-1.5"><Credit p={cover} lang={lang} /></p>}
       {s.photos.length > 2 && !lowData && (
         <ul className="no-scrollbar mt-2 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain scroll-px-4 px-4">
           {s.photos.slice(1, 9).map((p) => (
@@ -214,7 +214,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
                     <span className={`chip ${KINDS[h.k].tone}`}>{KINDS[h.k][lang]}</span>
                     <h3 className="mt-1.5 font-display text-[17px] font-bold leading-snug">{h.t}</h3>
                     <p className="mt-1 text-[14.5px] leading-relaxed text-muted">{h.d}</p>
-                    {p && !lowData && <Credit p={p} className="mt-2 block" />}
+                    {p && !lowData && <Credit p={p} lang={lang} className="mt-2 block" />}
                   </div>
                 </li>
               );
@@ -282,7 +282,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
                   <img src={photoUrl(p, 500)} alt={p.caption ?? s.name} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover transition-transform duration-300 hover:scale-[1.03]" />
                 </a>
                 {p.caption && <p className="mt-1.5 text-[13px] font-medium leading-snug">{p.caption}</p>}
-                <Credit p={p} className="block" />
+                <Credit p={p} lang={lang} className="block" />
               </li>
             ))}
           </ul>

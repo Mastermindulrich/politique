@@ -2,7 +2,7 @@
 import type { LinkPreview } from "@/lib/types";
 
 /** The card under a post that contains a link: picture, site, title, short description. */
-export function LinkCard({ link, lowData = false, onRemove }: { link: LinkPreview; lowData?: boolean; onRemove?: () => void }) {
+export function LinkCard({ link, lowData = false, onRemove, lang = "fr" }: { link: LinkPreview; lowData?: boolean; onRemove?: () => void; lang?: "fr" | "en" }) {
   const picture = link.image && !lowData;
   return (
     <div className="relative mt-3">
@@ -15,7 +15,7 @@ export function LinkCard({ link, lowData = false, onRemove }: { link: LinkPrevie
         </span>
       </a>
       {onRemove && (
-        <button type="button" onClick={onRemove} aria-label="Retirer" className="absolute right-2 top-2 rounded-full bg-black/70 p-1.5 text-white">
+        <button type="button" onClick={onRemove} aria-label={lang === "fr" ? "Retirer" : "Remove"} className="absolute right-2 top-2 rounded-full bg-black/70 p-1.5 text-white">
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
       )}

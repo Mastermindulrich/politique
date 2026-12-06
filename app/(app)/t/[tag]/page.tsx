@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
+import { plural } from "@/lib/i18n";
 import { Feed } from "@/app/components/feed";
 import { PageHeader } from "@/app/components/shell/shell";
 import { fetchHashtag } from "@/lib/data/posts";
@@ -23,7 +24,7 @@ export default async function HashtagPage({ params }: { params: Promise<{ tag: s
   ]);
   return (
     <>
-      <PageHeader title={`#${tag}`} subtitle={meta.data ? `${meta.data.posts_count} posts` : undefined} back="/explorer" />
+      <PageHeader title={`#${tag}`} subtitle={meta.data ? `${meta.data.posts_count} ${plural(meta.data.posts_count, lang, lang === "fr" ? "publication" : "post", lang === "fr" ? "publications" : "posts")}` : undefined} back="/explorer" />
       <Feed initial={posts} viewerId={viewer?.id ?? null} lang={lang} lowData={viewer?.low_data} loadMore={loadHashtag.bind(null, tag)} empty={lang === "fr" ? "Aucune publication avec ce mot-clé." : "No posts with this hashtag."} />
     </>
   );

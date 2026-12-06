@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getLang } from "@/lib/lang";
 import { redirect } from "next/navigation";
 import { Feed } from "@/app/components/feed";
 import { BellLink } from "@/app/components/shell/nav";
@@ -11,7 +12,11 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 import { DiscoveriesBrowser } from "../decouvertes/browser";
 import { HomeComposer } from "./home-composer";
 
-export const metadata: Metadata = { title: "Accueil" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Accueil" : "Home" };
+}
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ fil?: string; district?: string; q?: string }> }) {
   const viewer = await getViewer();
@@ -39,7 +44,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <BellLink label={t.nav.notifications} className="!absolute left-3 top-1" />
         </div>
         <Tabs
-          label="Fils"
+          label={viewer.lang === "fr" ? "Fils" : "Feeds"}
           pager
           preview={!viewer.low_data}
           items={[

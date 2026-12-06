@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getLang } from "@/lib/lang";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { NoteItem, type NoteRow } from "@/app/components/notes/note-list";
@@ -10,7 +11,11 @@ import { hydratePosts } from "@/lib/data/posts";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Post } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Notes de contexte" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Notes de contexte" : "Context notes" };
+}
 
 /**
  * Notes de contexte (after X's Community Notes): notes waiting for ratings, each under its post,

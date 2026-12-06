@@ -317,7 +317,7 @@ export function PropositionStatus({ id, status, lang }: { id: string; status: (t
   const t = dict(lang);
   const { pending, run } = useSubmit();
   return (
-    <select className="select h-10 w-auto text-[16px] sm:text-[14px]" aria-label="Statut" disabled={pending} value={status} onChange={(e) => { haptic("selection"); const v = e.target.value as (typeof PROP_STATUSES)[number]; run(() => setPropositionStatus(id, v)); }}>
+    <select className="select h-10 w-auto text-[16px] sm:text-[14px]" aria-label={lang === "fr" ? "Statut" : "Status"} disabled={pending} value={status} onChange={(e) => { haptic("selection"); const v = e.target.value as (typeof PROP_STATUSES)[number]; run(() => setPropositionStatus(id, v)); }}>
       {PROP_STATUSES.map((s) => <option key={s} value={s}>{t.ideas.status[s]}</option>)}
     </select>
   );

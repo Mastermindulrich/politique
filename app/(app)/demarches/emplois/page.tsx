@@ -15,7 +15,11 @@ import { createClient, getViewer, getViewerPrivate } from "@/lib/supabase/server
 // The pill row is shared with the other browse pages, where it lives.
 import { Pills } from "@/app/(app)/explorer/pills";
 
-export const metadata: Metadata = { title: "Emplois et concours" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Emplois et concours" : "Jobs and exams" };
+}
 
 /** Jobs, public exams, internships and training near the member, posted by verified employers and services. */
 export default async function JobsPage({ searchParams }: { searchParams: Promise<{ commune?: string; type?: string; q?: string }> }) {

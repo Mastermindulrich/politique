@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { fileSize } from "@/lib/i18n";
 import { haptic } from "@/lib/haptics";
 import { I } from "@/app/components/ui/icons";
 import { zipStore } from "@/lib/zip-store";
 
 export type PickerItem = { id: string; title: string; short: string; bytes: number; pages: number };
 
-const size = (b: number) => (b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1).replace(".", ",")} Mo` : `${Math.max(1, Math.round(b / 1024))} Ko`);
 
 /** Lets the reader tick the texts they want and download them as one PDF or one ZIP. */
 export function LibraryPicker({ items, lang }: { items: PickerItem[]; lang: "fr" | "en" }) {
@@ -83,7 +83,7 @@ export function LibraryPicker({ items, lang }: { items: PickerItem[]; lang: "fr"
               <input type="checkbox" checked={chosen.has(i.id)} onChange={() => toggle(i.id)} className="h-5 w-5 flex-none accent-green" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15px] font-semibold">{i.title}</span>
-                <span className="block text-[12px] text-muted">PDF · {size(i.bytes)} · {i.pages} pages</span>
+                <span className="block text-[12px] text-muted">PDF · {fileSize(i.bytes, lang)} · {i.pages} pages</span>
               </span>
             </label>
           </li>
@@ -96,8 +96,8 @@ export function LibraryPicker({ items, lang }: { items: PickerItem[]; lang: "fr"
           : !picked.length
             ? fr ? "Cochez au moins un texte" : "Tick at least one text"
             : picked.length === 1
-              ? `${fr ? "Télécharger" : "Download"} · PDF, ${size(total)}`
-              : `${fr ? "Télécharger" : "Download"} ${picked.length} ${fr ? "textes" : "texts"} · ZIP, ${size(total)}`}
+              ? `${fr ? "Télécharger" : "Download"} · PDF, ${fileSize(total, lang)}`
+              : `${fr ? "Télécharger" : "Download"} ${picked.length} ${fr ? "textes" : "texts"} · ZIP, ${fileSize(total, lang)}`}
       </button>
       {error && <p role="alert" className="mt-2 text-[13px] text-orange">{fr ? "Le téléchargement a échoué. Réessayez." : "The download failed. Please try again."}</p>}
     </section>

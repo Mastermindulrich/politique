@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fileSize } from "@/lib/i18n";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/app/components/shell/shell";
@@ -22,7 +23,6 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return { title: `${e.title} · Bibliothèque`, description: `${e.reference}. ${e.summary}` };
 }
 
-const ko = (b: number) => (b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1).replace(".", ",")} Mo` : `${Math.max(1, Math.round(b / 1024))} Ko`);
 const cap = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
 
 export default async function LibraryBook({ params }: { params: Promise<{ id: string }> }) {
@@ -51,7 +51,7 @@ export default async function LibraryBook({ params }: { params: Promise<{ id: st
           {built ? (
             <a href={`/bibliotheque/${id}.pdf`} download className="btn-primary inline-flex items-center gap-2">
               <I.download className="h-[18px] w-[18px]" />
-              {fr ? "Télécharger le PDF" : "Download the PDF"} <span className="font-normal opacity-80">· {ko(built.bytes)}</span>
+              {fr ? "Télécharger le PDF" : "Download the PDF"} <span className="font-normal opacity-80">· {fileSize(built.bytes, lang)}</span>
             </a>
           ) : (
             <span className="chip bg-paper text-muted">{fr ? "Édition POLITIQUE en préparation" : "POLITIQUE edition in preparation"}</span>

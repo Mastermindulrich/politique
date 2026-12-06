@@ -51,9 +51,24 @@ public final class CallNotifier {
     static void ensureChannel(Context ctx) {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager nm = ctx.getSystemService(NotificationManager.class);
-        if (nm == null || nm.getNotificationChannel(CHANNEL) != null) return;
-        NotificationChannel ch = new NotificationChannel(CHANNEL, "Appels", NotificationManager.IMPORTANCE_HIGH);
-        ch.setDescription("Appels audio et vidéo entrants");
+        if (nm == null) return;
+        // The channel shows in the phone's notification settings, so it is named in the phone's
+        // language: English when the phone is in English, French for everything else.
+        boolean en = "en".equals(java.util.Locale.getDefault().getLanguage());
+        String name = en ? "Calls" : "Appels";
+        String about = en ? "Incoming voice and video calls" : "Appels audio et vidéo entrants";
+        NotificationChannel existing = nm.getNotificationChannel(CHANNEL);
+        if (existing != null) {
+            // A channel that exists keeps its sound and importance; its name and description may follow the language.
+            if (!name.contentEquals(existing.getName())) {
+                existing.setName(name);
+                existing.setDescription(about);
+                nm.createNotificationChannel(existing);
+            }
+            return;
+        }
+        NotificationChannel ch = new NotificationChannel(CHANNEL, name, NotificationManager.IMPORTANCE_HIGH);
+        ch.setDescription(about);
         Uri ring = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
         AudioAttributes attrs = new AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)

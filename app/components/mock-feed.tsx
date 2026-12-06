@@ -46,7 +46,7 @@ function Actions({ replies, reposts, likes }: { replies: string; reposts: string
   );
 }
 
-export default function MockFeed({ m }: { m: Mock }) {
+export default function MockFeed({ m, lang = "fr" }: { m: Mock; lang?: "fr" | "en" }) {
   return (
     <div aria-hidden="true" className="select-none overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_60px_-30px_rgba(22,24,28,0.35)]">
       <div className="flex border-b border-line">
@@ -78,7 +78,7 @@ export default function MockFeed({ m }: { m: Mock }) {
                 <span className={`absolute inset-y-0 left-0 ${i === 0 ? "bg-green-soft" : "bg-paper"}`} style={{ width: `${o.pct}%` }} />
                 <span className="relative flex h-full items-center justify-between px-3">
                   <span className={i === 0 ? "font-bold text-ink" : "font-medium text-ink"}>{o.label}</span>
-                  <span className="font-semibold text-muted">{o.pct} %</span>
+                  <span className="font-semibold text-muted">{lang === "fr" ? `${o.pct} %` : `${o.pct}%`}</span>
                 </span>
               </li>
             ))}

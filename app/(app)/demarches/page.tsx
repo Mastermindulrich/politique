@@ -11,10 +11,11 @@ import { getViewer } from "@/lib/supabase/server";
 import { AnchorPills } from "./anchors";
 import { ModeBadge, ThemeIcon } from "./ui";
 
-export const metadata: Metadata = {
-  title: "Démarches",
-  description: "Les démarches officielles en Côte d'Ivoire, ce qui se fait en ligne, où aller et quoi apporter : certificat de nationalité, casier judiciaire, carte d'identité, passeport, état civil, CMU, CNPS, permis, entreprise, impôts.",
-};
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Démarches" : "Procedures", description: fr ? "Les démarches officielles en Côte d'Ivoire, ce qui se fait en ligne, où aller et quoi apporter : certificat de nationalité, casier judiciaire, carte d'identité, passeport, état civil, CMU, CNPS, permis, entreprise, impôts." : "Official procedures in Côte d'Ivoire, what can be done online, where to go and what to bring: nationality certificate, criminal record, ID card, passport, civil status, CMU, CNPS, driving licence, business, taxes." };
+}
 
 /** The procedures people ask for most, shown first. */
 const FEATURED = ["certificat-nationalite", "casier-judiciaire", "carte-identite", "passeport"];
@@ -40,7 +41,7 @@ export default async function DemarchesPage() {
         <p className="mt-2 text-[15px] leading-relaxed text-muted">
           {fr
             ? `${online} démarches sur ${demarches.length} se font déjà en ligne, au moins en partie. Chaque fiche renvoie au site officiel et dit quoi apporter.`
-            : `${online} of ${demarches.length} procedures can already be done online, at least in part. Each page links to the official site and says what to bring.`}
+            : `${online} of ${demarches.length} procedures can already be done online, at least in part. Each page links to the official site and says what to bring. They are given in French, the language of the administration.`}
         </p>
       </section>
 

@@ -1,0 +1,7 @@
+/* The reasons iOS shows when POLITIQUE asks for a permission, for iPhones set to English.
+   Info.plist carries the French ones; keep the two in step. */
+"NSCameraUsageDescription" = "POLITIQUE uses the camera for video calls, your profile photo, and the photos and videos you post.";
+"NSMicrophoneUsageDescription" = "POLITIQUE uses the microphone for voice and video calls and for the videos you post.";
+"NSLocationWhenInUseUsageDescription" = "POLITIQUE uses your location, only when you ask, to show what is near you: on-duty pharmacies, services and the officials for your commune.";
+"NSPhotoLibraryAddUsageDescription" = "POLITIQUE saves to your photos the images you choose to keep.";
+"NSPhotoLibraryUsageDescription" = "POLITIQUE accesses your photos so you can choose an image to post or a profile photo.";
