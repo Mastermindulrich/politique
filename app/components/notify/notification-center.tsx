@@ -8,7 +8,7 @@ import { describe, hrefFor, type Lang, type NotifType } from "@/lib/notify";
 import { type ForegroundPush, clearDelivered, initNative, isNativeApp, setNativeBadge } from "@/lib/native";
 import { forgetDevice, registerWorker, syncPush } from "@/lib/push-client";
 import { browserClient } from "@/lib/supabase/lazy";
-import { realtimeAuthReady } from "@/lib/supabase/realtime-auth";
+import { onSignedOut, realtimeAuthReady } from "@/lib/supabase/realtime-auth";
 import { unreadStore, useUnread } from "@/lib/unread-store";
 import { Avatar } from "../ui/avatar";
 import { I } from "../ui/icons";
@@ -218,7 +218,11 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
           if (joinedOnce) void refreshRef.current();
           joinedOnce = true;
         });
-      stop = () => void supabase.removeChannel(channel);
+      const unwatch = onSignedOut(supabase, () => void supabase.removeChannel(channel));
+      stop = () => {
+        unwatch();
+        void supabase.removeChannel(channel);
+      };
     });
     return () => {
       gone = true;
