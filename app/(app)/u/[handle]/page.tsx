@@ -12,7 +12,7 @@ import { I } from "@/app/components/ui/icons";
 import { communeById } from "@/lib/ci-geo";
 import { fetchProfilePosts } from "@/lib/data/posts";
 import { loadProfile } from "@/lib/feed-actions";
-import { formatCount, t as dict } from "@/lib/i18n";
+import { formatCount, plural, t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Official, Profile } from "@/lib/types";
 import { ProfileActions } from "./profile-actions";
@@ -28,7 +28,7 @@ async function getProfile(handle: string) {
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle } = await params;
   const p = await getProfile(decodeURIComponent(handle));
-  if (!p) return { title: "Profil" };
+  if (!p) return { title: (await getLang()) === "fr" ? "Profil" : "Profile" };
   return { title: `${p.display_name} (@${p.handle})`, description: p.bio ?? undefined };
 }
 
@@ -76,7 +76,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
 
   return (
     <>
-      <PageHeader title={profile.display_name} subtitle={`${formatCount(profile.posts_count, lang)} ${t.profile.posts.toLowerCase()}`} back={viewer ? "/accueil" : "/explorer"} />
+      <PageHeader title={profile.display_name} subtitle={`${formatCount(profile.posts_count, lang)} ${plural(profile.posts_count, lang, lang === "fr" ? "publication" : "post", t.profile.posts.toLowerCase())}`} back={viewer ? "/accueil" : "/explorer"} />
       <div className="relative">
         <div className="h-32 bg-[linear-gradient(135deg,rgb(var(--green-soft))_0%,rgb(var(--paper))_55%,rgb(var(--orange-soft))_100%)] sm:h-44">
           {profile.banner_url && <SmartImg src={profile.banner_url} alt="" className="h-full w-full object-cover" />}
@@ -137,12 +137,12 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
             <span className="inline-flex items-center gap-1"><I.calendar className="h-4 w-4" />{t.profile.joined} {new Date(profile.created_at).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { month: "long", year: "numeric" })}</span>
           </div>
           <div className="mb-3 mt-3 flex gap-5 text-[14px]">
-            <span><b>{formatCount(profile.following_count, lang)}</b> <span className="text-muted">{t.profile.followingCount}</span></span>
-            <span><b>{formatCount(profile.followers_count, lang)}</b> <span className="text-muted">{t.profile.followers}</span></span>
+            <span><b>{formatCount(profile.following_count, lang)}</b> <span className="text-muted">{plural(profile.following_count, lang, lang === "fr" ? "abonnement" : "following", t.profile.followingCount)}</span></span>
+            <span><b>{formatCount(profile.followers_count, lang)}</b> <span className="text-muted">{plural(profile.followers_count, lang, lang === "fr" ? "abonné" : "follower", t.profile.followers)}</span></span>
           </div>
         </div>
       </div>
-      <Tabs label="Profil" className="sub-bar bar border-b border-line" items={tabs.map((x) => ({ href: x.key === "posts" ? `/u/${profile.handle}` : `/u/${profile.handle}?tab=${x.key}`, label: x.label, on: tab === x.key }))} />
+      <Tabs label={lang === "fr" ? "Profil" : "Profile"} className="sub-bar bar border-b border-line" items={tabs.map((x) => ({ href: x.key === "posts" ? `/u/${profile.handle}` : `/u/${profile.handle}?tab=${x.key}`, label: x.label, on: tab === x.key }))} />
 
       {blockedMe ? (
         <div className="px-4 py-10 text-center">

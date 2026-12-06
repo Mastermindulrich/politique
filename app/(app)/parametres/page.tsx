@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getLang } from "@/lib/lang";
 import type { OfficeOption } from "./settings-forms";
 import { redirect } from "next/navigation";
 import { fetchAuthors, getMyPrivate } from "@/lib/data/people";
@@ -10,7 +11,11 @@ import { enabledProviders } from "@/lib/oauth-config";
 import { SettingsView } from "./settings-view";
 import type { VisibilityReport } from "./under-the-hood";
 
-export const metadata: Metadata = { title: "Paramètres", robots: { index: false } };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Paramètres" : "Settings", robots: { index: false } };
+}
 
 /**
  * Members' settings, laid out the way people know from their phone and from X: a short list of

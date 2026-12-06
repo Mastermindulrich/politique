@@ -6,7 +6,11 @@ import { BUILT_IN_PACKS, packText } from "@/lib/follow-packs";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Listes à suivre" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Listes à suivre" : "Follow packs" };
+}
 
 type Person = { id: string; display_name: string; avatar_url: string | null };
 

@@ -86,7 +86,7 @@ export async function startOAuth(provider: Provider, next: string, mode: Mode = 
   const box = { P: registerPlugin<AuthPlugin>("PolitiqueAuth") };
   let back: string;
   try {
-    back = (await box.P.start({ url: data.url, scheme: APP_SCHEME })).url;
+    back = (await box.P.start({ url: await sheetAddress(data.url), scheme: APP_SCHEME })).url;
   } catch (e) {
     return /cancel/i.test(String((e as { message?: string })?.message ?? e)) ? "cancelled" : "failed";
   }
@@ -102,6 +102,28 @@ export async function startOAuth(provider: Provider, next: string, mode: Mode = 
   }
   window.location.assign(`${confirmPath(next, mode, provider)}&code=${encodeURIComponent(code)}`);
   return "redirecting";
+}
+
+/**
+ * Where the app's sign-in sheet opens. iOS names that page's domain in its "POLITIQUE wants to
+ * use … to sign in" question, so it should be Google's or Apple's own page (google.com,
+ * apple.com), not the database's address that only redirects there. The site follows that
+ * redirect for us (app/auth/start); if it cannot, the sheet starts on www.politique-ci.com.
+ */
+async function sheetAddress(url: string): Promise<string> {
+  try {
+    const res = await fetch("/auth/start", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ to: url }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const direct = res.ok ? ((await res.json()) as { url?: string | null }).url : null;
+    if (direct) return direct;
+  } catch {
+    // Offline or slow: fall through.
+  }
+  return `${window.location.origin}/auth/start?to=${encodeURIComponent(url)}`;
 }
 
 /** Query and fragment parameters of the URL the sign-in sheet came back with. */

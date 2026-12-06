@@ -54,14 +54,14 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private static let site = "https://www.politique-ci.com"
 
     /// Long press on the app icon: the four things people open the app for. Set from code so the
-    /// titles follow the phone's language (French unless the phone is in another language).
+    /// titles follow the member's language on POLITIQUE, or the phone's before anyone signs in.
     static func installShortcuts() {
-        let french = (Locale.preferredLanguages.first ?? "fr").lowercased().hasPrefix("fr")
+        let french = PolitiqueShared.french
         let items: [(type: String, path: String, fr: String, en: String, symbol: String)] = [
             ("publier", "/accueil?publier=1", "Publier", "New post", "square.and.pencil"),
             ("messages", "/messages", "Messages", "Messages", "bubble.left.and.bubble.right"),
             ("rechercher", "/explorer", "Rechercher", "Search", "magnifyingglass"),
-            ("commune", "/ma-commune", "Ma commune", "My town", "building.columns"),
+            ("commune", "/ma-commune", "Ma commune", "My commune", "building.columns"),
         ]
         UIApplication.shared.shortcutItems = items.map { item in
             UIApplicationShortcutItem(

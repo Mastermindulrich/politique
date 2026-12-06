@@ -14,7 +14,11 @@ import { createClient, getViewer, getViewerPrivate } from "@/lib/supabase/server
 import type { Proposition } from "@/lib/types";
 import { CommuneFilter, FilterTabs } from "./controls";
 
-export const metadata: Metadata = { title: "Signalements et idées" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Signalements et idées" : "Reports and ideas" };
+}
 
 type Tab = "tout" | "signalement" | "idee";
 

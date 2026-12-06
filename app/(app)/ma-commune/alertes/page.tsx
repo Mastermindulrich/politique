@@ -8,7 +8,11 @@ import { activeAlerts } from "@/lib/data/everyday";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer, getViewerPrivate } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Alertes" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Alertes" : "Alerts" };
+}
 
 /** Current alerts for a commune and the whole country: water and power cuts, floods, roads. */
 export default async function AlertsPage({ searchParams }: { searchParams: Promise<{ commune?: string }> }) {

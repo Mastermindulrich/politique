@@ -10,11 +10,15 @@ import { Avatar } from "@/app/components/ui/avatar";
 import { I } from "@/app/components/ui/icons";
 import { attachProfiles, fetchAuthors } from "@/lib/data/people";
 import { fetchPost, fetchThread } from "@/lib/data/posts";
-import { formatDate, t as dict } from "@/lib/i18n";
+import { formatDate, percent, t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Interpellation, Official } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Interpellation" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Interpellation" : "Public question" };
+}
 
 export default async function InterpellationPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -68,7 +72,7 @@ export default async function InterpellationPage({ params }: { params: Promise<{
         {(isOfficial || isMod) && (
           <p className="mt-4 flex items-start gap-2 rounded-2xl border border-line bg-paper px-4 py-3 text-[14px]">
             <I.chart className="mt-0.5 h-5 w-5 flex-none text-green-deep" />
-            {share === null ? <span className="text-muted">{t.interpellation.constituentShareHidden}</span> : <span><b>{share} %</b> {t.interpellation.constituentShare}</span>}
+            {share === null ? <span className="text-muted">{t.interpellation.constituentShareHidden}</span> : <span><b>{percent(share, lang)}</b> {t.interpellation.constituentShare}</span>}
           </p>
         )}
       </article>

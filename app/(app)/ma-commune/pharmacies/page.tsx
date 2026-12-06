@@ -10,7 +10,11 @@ import { formatDate } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer, getViewerPrivate } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Pharmacies de garde" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Pharmacies de garde" : "On-duty pharmacies" };
+}
 
 /** This week's on-duty pharmacies, by commune, with a call button on each. Public page. */
 export default async function PharmaciesPage({ searchParams }: { searchParams: Promise<{ commune?: string }> }) {

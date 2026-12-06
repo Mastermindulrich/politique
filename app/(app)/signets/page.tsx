@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getLang } from "@/lib/lang";
 import { redirect } from "next/navigation";
 import { Feed } from "@/app/components/feed";
 import { PageHeader } from "@/app/components/shell/shell";
@@ -7,7 +8,11 @@ import { loadBookmarks } from "@/lib/feed-actions";
 import { t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Signets" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Signets" : "Saved" };
+}
 
 export default async function BookmarksPage() {
   const viewer = await getViewer();

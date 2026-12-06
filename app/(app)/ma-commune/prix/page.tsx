@@ -7,7 +7,15 @@ import { formatDate } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Prix officiels" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Prix officiels" : "Official prices" };
+}
+
+// The notices are published in French; English readers get the usual names for the regulated products.
+const EN_PRODUCT: Record<string, string> = { super: "Unleaded petrol (super)", gasoil: "Diesel", petrole: "Kerosene", butane_6: "Butane gas, 6 kg", butane_12: "Butane gas, 12.5 kg" };
+const EN_UNIT: Record<string, string> = { litre: "litre", bouteille: "bottle", kg: "kg" };
 
 /** The official fuel and gas prices of the month, with the change from the previous notice. */
 export default async function PricesPage() {
@@ -35,8 +43,8 @@ export default async function PricesPage() {
             return (
               <li key={p.id} className="flex items-center gap-3 px-4 py-3.5">
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] font-bold">{p.label}</span>
-                  <span className="block text-[13px] text-muted">{p.unit} · {fr ? "depuis le" : "since"} {formatDate(p.valid_from, lang)}</span>
+                  <span className="block text-[15px] font-bold">{fr ? p.label : EN_PRODUCT[p.product] ?? p.label}</span>
+                  <span className="block text-[13px] text-muted">{fr ? p.unit : EN_UNIT[p.unit] ?? p.unit} · {fr ? "depuis le" : "since"} {formatDate(p.valid_from, lang)}</span>
                 </span>
                 <span className="text-right">
                   <span className="block font-display text-[19px] font-bold tabular-nums">{fcfa(p.price_fcfa, lang)}</span>

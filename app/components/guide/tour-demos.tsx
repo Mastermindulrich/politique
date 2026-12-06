@@ -173,7 +173,7 @@ export function BaroDemo({ fr, paused }: SceneProps) {
       {opts.map(([l, p], i) => (
         <div key={l} className={`absolute inset-x-3 flex h-[26px] items-center overflow-hidden rounded-lg border px-2.5 text-[11px] font-semibold transition-colors ${i === pick ? "border-green" : "border-line"}`} style={{ top: 36 + i * 31 }}>
           <span className="absolute inset-y-0 left-0 bg-green-soft transition-all duration-700" style={{ width: show ? `${p}%` : 0 }} />
-          <span className="relative flex w-full justify-between"><span>{l}</span>{show && <b className="tabular-nums">{p} %</b>}</span>
+          <span className="relative flex w-full justify-between"><span>{l}</span>{show && <b className="tabular-nums">{fr ? `${p} %` : `${p}%`}</b>}</span>
         </div>
       ))}
       <At x={256} y={146} w={64} h={26}><Btn on={pick >= 0}>{show ? (fr ? "Merci !" : "Thanks!") : fr ? "Voter" : "Vote"}</Btn></At>

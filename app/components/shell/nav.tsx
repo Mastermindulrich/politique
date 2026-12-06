@@ -137,7 +137,7 @@ export function NavLinks({ lang, handle, unread: initial, isModerator, isStaff =
   useDialog(open, () => setOpen(false));
   return (
     <>
-      <nav aria-label="Navigation principale" className="flex flex-col gap-0.5">
+      <nav aria-label={lang === "fr" ? "Navigation principale" : "Main navigation"} className="flex flex-col gap-0.5">
         {items(lang, handle, unread, isModerator, signedIn, isStaff).map((it) => {
           const Icon = I[it.icon];
           const on = active(pathname, it);

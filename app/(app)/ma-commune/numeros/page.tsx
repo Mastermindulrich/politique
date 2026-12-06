@@ -6,7 +6,11 @@ import { USEFUL_NUMBERS, telHref } from "@/lib/everyday";
 import { getLang } from "@/lib/lang";
 import { getViewer } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Numéros utiles" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Numéros utiles" : "Useful numbers" };
+}
 
 const GROUPS = [
   { id: "urgence", fr: "Urgences (appel gratuit)", en: "Emergencies (free call)" },

@@ -38,6 +38,7 @@
 		AD2CC179FC39298C1F7E5D31 /* PolitiqueWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F4C6E2E88BBB150CCF0ED5C0 /* PolitiqueWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B8F94DFA030388F87614240A /* PolitiqueShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1C4CF60953DA74267C817D80 /* PolitiqueShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D51819982D4E206D94772186 /* PolitiqueShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ABAFA7084FA796BA5D3E72C /* PolitiqueShared.swift */; };
+		DDAC86C3B836FED361358CF6 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 4F5152ED0AEAA39E096B5247 /* InfoPlist.strings */; };
 		E9BCC01BCE8871710A2268BC /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CDDC93DBBF20398AA3C161C /* NotificationService.swift */; };
 /* End PBXBuildFile section */
 
@@ -113,6 +114,8 @@
 		A1C0DE0000000000000000A4 /* PolitiqueShellPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueShellPlugin.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A5 /* PolitiqueAuthPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueAuthPlugin.swift; sourceTree = "<group>"; };
 		A882014DCB4318BE5F9BF800 /* ShareViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		ADE54BC9D8247BCA80F5C7B5 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		AECA227D0B8CDB5B56CE028D /* fr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AFD78E1F3024CE1DEA4580FA /* PolitiqueNotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PolitiqueNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C51955DE4EA7F599CD3AA968 /* PolitiqueShare.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = PolitiqueShare.entitlements; sourceTree = "<group>"; };
 		CE767AF32680FB1DA2D405AE /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -210,6 +213,7 @@
 				50B271D01FEDC1A000F3C39B /* public */,
 				059886A3D09F3A13B95C61D6 /* AppShortcuts.swift */,
 				15C29539B0BB70E9C51A524C /* PrivacyInfo.xcprivacy */,
+				4F5152ED0AEAA39E096B5247 /* InfoPlist.strings */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -365,6 +369,7 @@
 			knownRegions = (
 				en,
 				Base,
+				fr,
 			);
 			mainGroup = 504EC2FB1FED79650016851F;
 			packageReferences = (
@@ -393,6 +398,7 @@
 				50379B232058CBB4000EE86E /* capacitor.config.json in Resources */,
 				2FAD9763203C412B000D30F8 /* config.xml in Resources */,
 				4F4A65334D5F9286629DCF48 /* PrivacyInfo.xcprivacy in Resources */,
+				DDAC86C3B836FED361358CF6 /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -491,6 +497,15 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
+		4F5152ED0AEAA39E096B5247 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				ADE54BC9D8247BCA80F5C7B5 /* en */,
+				AECA227D0B8CDB5B56CE028D /* fr */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
 		504EC3101FED79650016851F /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (

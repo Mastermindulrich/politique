@@ -11,7 +11,11 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
 import { FollowAll, DeletePack } from "./pack-actions";
 
-export const metadata: Metadata = { title: "Liste à suivre" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Liste à suivre" : "Follow pack" };
+}
 
 export default async function PackPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

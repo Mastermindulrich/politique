@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getLang } from "@/lib/lang";
 import { redirect } from "next/navigation";
 import { Wordmark } from "../components/wordmark";
 import { getMyPrivate } from "@/lib/data/people";
@@ -6,7 +7,11 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 import { signOut } from "@/lib/actions";
 import { WelcomeForm } from "./welcome-form";
 
-export const metadata: Metadata = { title: "Où votez-vous ?", robots: { index: false } };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Où votez-vous ?" : "Where do you vote?", robots: { index: false } };
+}
 export const dynamic = "force-dynamic";
 
 /**

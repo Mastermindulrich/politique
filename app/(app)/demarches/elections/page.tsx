@@ -7,7 +7,11 @@ import { getMyPrivate } from "@/lib/data/people";
 import { getLang } from "@/lib/lang";
 import { getViewer } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Élections" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Élections" : "Elections" };
+}
 
 /**
  * Where elections stand and what a voter can do now. Checked 2 December 2026: the CEI was

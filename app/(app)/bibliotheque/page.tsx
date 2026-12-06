@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fileSize } from "@/lib/i18n";
 import Link from "next/link";
 import { PageHeader } from "@/app/components/shell/shell";
 import { I } from "@/app/components/ui/icons";
@@ -7,13 +8,13 @@ import { CATEGORY_LABEL, EDITION_NOTICE, builtEditions, library, libraryById, up
 import { getViewer } from "@/lib/supabase/server";
 import { LibraryPicker } from "./picker";
 
-export const metadata: Metadata = {
-  title: "Bibliothèque de l'État",
-  description: "La Constitution, les lois et les codes de la Côte d'Ivoire, à lire en ligne et à télécharger, avec le lien vers chaque texte officiel.",
-};
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Bibliothèque de l'État" : "State library", description: fr ? "La Constitution, les lois et les codes de la Côte d'Ivoire, à lire en ligne et à télécharger, avec le lien vers chaque texte officiel." : "The Constitution, laws and codes of Côte d'Ivoire, to read online and download, with a link to each official text." };
+}
 
 const ORDER: LibraryCategory[] = ["institutions", "collectivites", "elections", "codes", "famille"];
-const ko = (b: number) => (b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1).replace(".", ",")} Mo` : `${Math.max(1, Math.round(b / 1024))} Ko`);
 
 export default async function LibraryPage() {
   const viewer = await getViewer();
@@ -49,7 +50,7 @@ export default async function LibraryPage() {
             <Link href="/bibliotheque/constitution" className="inline-flex items-center rounded-full bg-bg px-4 py-2 text-[14px] font-bold text-ink">{fr ? "Lire la Constitution" : "Read the Constitution"}</Link>
             {cBuilt && (
               <a href="/bibliotheque/constitution.pdf" download className="inline-flex items-center gap-1.5 rounded-full border border-white/30 px-4 py-2 text-[14px] font-semibold">
-                <I.download className="h-4 w-4" />PDF · {ko(cBuilt.bytes)}
+                <I.download className="h-4 w-4" />PDF · {fileSize(cBuilt.bytes, lang)}
               </a>
             )}
           </div>
@@ -63,7 +64,7 @@ export default async function LibraryPage() {
         {editions.length > 0 && (
           <a href="/bibliotheque/politique-bibliotheque.zip" download className="btn-primary mt-3 inline-flex items-center gap-2">
             <I.download className="h-[18px] w-[18px]" />
-            {fr ? "Tout télécharger" : "Download everything"} <span className="font-normal opacity-80">· ZIP, {ko(builtEditions.archive.bytes)}</span>
+            {fr ? "Tout télécharger" : "Download everything"} <span className="font-normal opacity-80">· ZIP, {fileSize(builtEditions.archive.bytes, lang)}</span>
           </a>
         )}
       </section>
@@ -97,7 +98,7 @@ export default async function LibraryPage() {
                           {b ? (
                             <>
                               <Link href={`/bibliotheque/${e.id}`} className="btn-dark btn-sm">{fr ? "Lire" : "Read"}</Link>
-                              <a href={`/bibliotheque/${e.id}.pdf`} download className="btn-ghost btn-sm inline-flex items-center gap-1.5"><I.download className="h-4 w-4" />PDF · {ko(b.bytes)}</a>
+                              <a href={`/bibliotheque/${e.id}.pdf`} download className="btn-ghost btn-sm inline-flex items-center gap-1.5"><I.download className="h-4 w-4" />PDF · {fileSize(b.bytes, lang)}</a>
                             </>
                           ) : (
                             <span className="chip bg-paper text-muted">{fr ? "Édition POLITIQUE en préparation" : "POLITIQUE edition in preparation"}</span>

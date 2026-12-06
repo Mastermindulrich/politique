@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getLang } from "@/lib/lang";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AlertCard, Tile, fcfa } from "@/app/components/everyday";
@@ -14,7 +15,11 @@ import { t as dict, formatDate } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Barometer, Interpellation, Official, Permanence, Proposition } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Ma commune" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Ma commune" : "My commune" };
+}
 
 /**
  * "Ma commune": everything about where the member votes, in one place. Their elected
@@ -97,11 +102,11 @@ export default async function MyCommunePage() {
           <p className="mt-2 text-[14px] text-muted">{fr ? "Aucune alerte en cours pour votre commune." : "No current alert for your commune."}</p>
         )}
         <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-          <Tile href={`/ma-commune/pharmacies${q}`} icon="cross" title={fr ? "Pharmacies de garde" : "On-duty pharmacies"} value={cid ? String(pharmacies.length) : undefined} hint={cid ? (pharmacies.length ? (fr ? "cette semaine" : "this week") : fr ? "Liste de la semaine" : "This week's list") : fr ? "Par commune" : "By commune"} />
+          <Tile href={`/ma-commune/pharmacies${q}`} icon="cross" title={fr ? "Pharmacies de garde" : "On-duty pharmacies"} value={cid && pharmacies.length ? String(pharmacies.length) : undefined} hint={cid ? (pharmacies.length ? (fr ? "cette semaine" : "this week") : fr ? "Liste de la semaine" : "This week's list") : fr ? "Par commune" : "By commune"} />
           <Tile href="/ma-commune/prix" icon="fuel" title={fr ? "Prix du mois" : "Prices this month"} value={superPrice ? fcfa(superPrice.price_fcfa, lang) : undefined} hint={superPrice ? (fr ? "le litre de super" : "per litre of super") : undefined} tone="orange" />
           <Tile href="/ma-commune/numeros" icon="phone" title={fr ? "Numéros utiles" : "Useful numbers"} value="185 · 180 · 170" hint={fr ? "SAMU, pompiers, police" : "Ambulance, fire, police"} tone="ink" />
           <Tile href={`/idees${q}${q ? "&" : "?"}type=signalement`} icon="alert" title={fr ? "Signaler un problème" : "Report a problem"} hint={fr ? "Route, ordures, éclairage…" : "Road, rubbish, lights…"} tone="orange" />
-          <Tile href="/demarches/emplois" icon="briefcase" title={fr ? "Emplois et concours" : "Jobs and exams"} value={jobs.length ? String(jobs.length) : undefined} hint={fr ? "offres ouvertes" : "open offers"} />
+          <Tile href="/demarches/emplois" icon="briefcase" title={fr ? "Emplois et concours" : "Jobs and exams"} value={jobs.length ? String(jobs.length) : undefined} hint={jobs.length === 0 ? (fr ? "Offres et concours" : "Offers and exams") : jobs.length === 1 ? (fr ? "offre ouverte" : "open offer") : fr ? "offres ouvertes" : "open offers"} />
           <Tile href="/demarches/rappels" icon="clock" title={fr ? "Mes rappels" : "My reminders"} hint={fr ? "CNI, passeport, permis…" : "ID, passport, licence…"} tone="ink" />
         </div>
         <ul className="mt-3 flex flex-wrap gap-2">

@@ -21,7 +21,8 @@ enum PolitiqueShared {
     }
 
     /// The member's language on POLITIQUE ("fr" or "en"), sent with the token: the share sheet and
-    /// the widgets speak it, not the phone's language. French until the app has said otherwise.
+    /// the widgets speak it. Until the app has sent it (nobody signed in yet), they follow the phone
+    /// as the app's first screen does: English when it is the phone's first language, else French.
     static func saveLang(_ lang: String) {
         SecItemDelete(query("lang") as CFDictionary)
         guard let data = lang.data(using: .utf8) else { return }
@@ -36,8 +37,12 @@ enum PolitiqueShared {
         q[kSecReturnData as String] = true
         q[kSecMatchLimit as String] = kSecMatchLimitOne
         var out: AnyObject?
-        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let data = out as? Data else { return true }
+        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let data = out as? Data else { return !phoneInEnglish }
         return String(data: data, encoding: .utf8) != "en"
+    }
+
+    static var phoneInEnglish: Bool {
+        (Locale.preferredLanguages.first ?? "fr").lowercased().hasPrefix("en")
     }
 
     /// nil or empty erases it.

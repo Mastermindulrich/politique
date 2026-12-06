@@ -66,7 +66,7 @@ export async function DiscoveriesBrowser({ viewer, lang, path, fil, district: ra
         <p className="text-[14px] leading-relaxed text-muted">
           {fr
             ? "Ce que chaque commune a de spécial à offrir : ses sites, sa culture, ses saveurs, ses fêtes et ses produits. Les mairies présentes sur POLITIQUE y ajoutent leur touche personnelle."
-            : "What makes each commune special: its sights, culture, flavours, festivals and products. Town halls on POLITIQUE add their personal touch."}
+            : "What makes each commune special: its sights, culture, flavours, festivals and products. Town halls on POLITIQUE add their personal touch. Commune pages are written in French."}
         </p>
         {/* A search that fetches the matching communes instead of reloading the document. */}
         <Form action={path} role="search" className="mt-3 flex gap-2">

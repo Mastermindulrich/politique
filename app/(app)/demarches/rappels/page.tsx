@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getLang } from "@/lib/lang";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ReminderDelete, ReminderForm } from "@/app/components/everyday-forms";
@@ -7,7 +8,11 @@ import { DOC_LABEL, daysUntil, type DocumentReminder } from "@/lib/everyday";
 import { formatDate } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Mes rappels" };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Mes rappels" : "My reminders" };
+}
 
 /** Expiry dates of the member's documents; a notification comes 90, 30 and 7 days before, and on the day. */
 export default async function RemindersPage() {

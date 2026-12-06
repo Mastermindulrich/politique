@@ -19,6 +19,10 @@ private extension View {
     func pqGreen() -> some View { modifier(Green()) }
 }
 
+/// A text of the widget gallery or of Control Center, in the member's language (the phone's before
+/// anyone signs in): what the widgets themselves speak.
+private func pq(_ fr: String, _ en: String) -> String { PolitiqueShared.french ? fr : en }
+
 private struct PQLabel: View {
     let text: String
     var green = false
@@ -205,8 +209,8 @@ struct PharmacyWidget: Widget {
         StaticConfiguration(kind: "pharmacie", provider: Provider()) { entry in
             PharmacyView(entry: entry).containerBackground(.fill.tertiary, for: .widget)
         }
-        .configurationDisplayName("Pharmacie de garde")
-        .description("La pharmacie de garde de votre commune cette semaine, à appeler d'un geste.")
+        .configurationDisplayName(pq("Pharmacie de garde", "On-duty pharmacy"))
+        .description(pq("La pharmacie de garde de votre commune cette semaine, à appeler d'un geste.", "This week's on-duty pharmacy in your commune, one tap to call."))
         .supportedFamilies([.systemSmall, .accessoryRectangular, .accessoryInline])
     }
 }
@@ -267,8 +271,8 @@ struct MessagesWidget: Widget {
         StaticConfiguration(kind: "messages", provider: Provider()) { entry in
             MessagesView(entry: entry).containerBackground(.fill.tertiary, for: .widget)
         }
-        .configurationDisplayName("Messages")
-        .description("Vos messages non lus et qui vous a écrit.")
+        .configurationDisplayName(pq("Messages", "Messages"))
+        .description(pq("Vos messages non lus et qui vous a écrit.", "Your unread messages and who wrote to you."))
         .supportedFamilies([.systemSmall, .accessoryCircular])
     }
 }
@@ -582,8 +586,8 @@ struct CommuneWidget: Widget {
         StaticConfiguration(kind: "commune", provider: Provider()) { entry in
             CommuneView(entry: entry).containerBackground(.fill.tertiary, for: .widget)
         }
-        .configurationDisplayName("Ma commune")
-        .description("Alertes, pharmacies de garde, prix officiels, vos élus et vos échéances : les flèches passent de l'un à l'autre.")
+        .configurationDisplayName(pq("Ma commune", "My commune"))
+        .description(pq("Alertes, pharmacies de garde, prix officiels, vos élus et vos échéances : les flèches passent de l'un à l'autre.", "Alerts, on-duty pharmacies, official prices, your officials and your deadlines: the arrows move from one to the next."))
         .supportedFamilies([.systemMedium, .systemLarge])
     }
 }
@@ -608,8 +612,8 @@ struct AlertWidget: Widget {
         StaticConfiguration(kind: "alerte", provider: Provider()) { entry in
             AlertInlineView(entry: entry).containerBackground(.clear, for: .widget)
         }
-        .configurationDisplayName("Alerte de ma commune")
-        .description("L'alerte en cours dans votre commune, au-dessus de l'heure.")
+        .configurationDisplayName(pq("Alerte de ma commune", "My commune's alert"))
+        .description(pq("L'alerte en cours dans votre commune, au-dessus de l'heure.", "The current alert in your commune, above the clock."))
         .supportedFamilies([.accessoryInline])
     }
 }
@@ -637,8 +641,8 @@ struct DeadlineWidget: Widget {
         StaticConfiguration(kind: "echeance", provider: Provider()) { entry in
             DeadlineView(entry: entry).containerBackground(.clear, for: .widget)
         }
-        .configurationDisplayName("Mes papiers")
-        .description("Les jours avant l'expiration de votre prochain document.")
+        .configurationDisplayName(pq("Mes papiers", "My documents"))
+        .description(pq("Les jours avant l'expiration de votre prochain document.", "The days left before your next document expires."))
         .supportedFamilies([.accessoryCircular])
     }
 }
@@ -679,10 +683,10 @@ struct PublierControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "com.politiqueci.app.control.publier") {
             ControlWidgetButton(action: OpenPublier()) {
-                SwiftUI.Label("Publier", systemImage: "square.and.pencil")
+                SwiftUI.Label(pq("Publier", "Post"), systemImage: "square.and.pencil")
             }
         }
-        .displayName("Publier sur POLITIQUE")
+        .displayName("\(pq("Publier sur POLITIQUE", "Post on POLITIQUE"))")
     }
 }
 
@@ -693,7 +697,7 @@ struct MessagesControl: ControlWidget {
                 SwiftUI.Label("Messages", systemImage: "bubble.left.and.bubble.right.fill")
             }
         }
-        .displayName("Messages POLITIQUE")
+        .displayName("\(pq("Messages POLITIQUE", "POLITIQUE messages"))")
     }
 }
 

@@ -1,8 +1,8 @@
 import type { EmailOtpType, User } from "@supabase/supabase-js";
-import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import { slugify } from "@/lib/ci-geo";
 import { safePath } from "@/lib/join";
+import { visitorLang } from "@/lib/lang";
 import { cleanName, nameOk } from "@/lib/names";
 import { keepAppleToken } from "@/lib/apple-revoke";
 import { createClient, createServiceClient, supabaseConfigured } from "@/lib/supabase/server";
@@ -80,7 +80,7 @@ async function joinIfNew(supabase: Db, user: User): Promise<boolean> {
     return Boolean(data);
   };
   if (await has()) return true;
-  const meta: Record<string, string> = { lang: (await cookies()).get("lang")?.value === "en" ? "en" : "fr" };
+  const meta: Record<string, string> = { lang: await visitorLang() };
   // Google gives the account's name; Apple only on the very first sign-in, sometimes never.
   const raw = String(user.user_metadata?.full_name || user.user_metadata?.name || "").trim();
   const name = cleanName(raw);

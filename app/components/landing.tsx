@@ -91,7 +91,7 @@ export default function Landing({ lang }: { lang: Lang }) {
             <div className="rise relative md:pl-4" style={{ animationDelay: "120ms" }}>
               {/* The sample feed is a teaser that fades out at the bottom, so it never towers over the headline. */}
               <div className="max-h-[430px] overflow-hidden [mask-image:linear-gradient(to_bottom,black_72%,transparent)] md:max-h-[560px] md:[mask-image:linear-gradient(to_bottom,black_80%,transparent)]">
-                <MockFeed m={t.mock} />
+                <MockFeed m={t.mock} lang={lang} />
               </div>
             </div>
           </div>

@@ -14,7 +14,7 @@ import { I } from "@/app/components/ui/icons";
 import * as geo from "@/lib/ci-geo";
 import { attachProfiles, fetchAuthors, officialPlace } from "@/lib/data/people";
 import { fetchProfilePosts } from "@/lib/data/posts";
-import { formatDate, t as dict, timeAgo } from "@/lib/i18n";
+import { colon, formatDate, percent, t as dict, timeAgo } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Interpellation, Official, Permanence, Promise_ } from "@/lib/types";
 // The pill row is shared with the other browse pages, where it lives.
@@ -148,8 +148,8 @@ export default async function OfficialPage({ params, searchParams }: { params: P
                 <h3 className="mt-2 text-[16px] font-semibold leading-snug">{p.title}</h3>
                 {p.description && <p className="mt-1 whitespace-pre-wrap text-[14px] text-muted">{p.description}</p>}
                 <p className="mt-2 flex flex-wrap gap-x-3 text-[13px] text-muted">
-                  {p.made_at && <span>{t.promises.madeAt} : {formatDate(p.made_at, lang)}</span>}
-                  {p.due_at && <span>{t.promises.dueAt} : {formatDate(p.due_at, lang)}</span>}
+                  {p.made_at && <span>{t.promises.madeAt}{colon(lang)}{formatDate(p.made_at, lang)}</span>}
+                  {p.due_at && <span>{t.promises.dueAt}{colon(lang)}{formatDate(p.due_at, lang)}</span>}
                   {p.source_url && <a href={p.source_url} target="_blank" rel="noopener noreferrer nofollow" className="text-green-deep hover:underline">source</a>}
                 </p>
                 {updates.filter((u) => u.promise_id === p.id).length > 0 && (
@@ -263,7 +263,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
           </div>
           <div className="flex min-h-[78px] flex-col-reverse items-center justify-center rounded-2xl bg-paper px-2 py-3">
             <dt className="mt-1 text-[12px] leading-tight text-muted">{lang === "fr" ? "Taux de réponse" : "Answer rate"}</dt>
-            <dd className="font-display text-[22px] font-bold leading-none tabular-nums">{rate === null ? "—" : `${rate} %`}</dd>
+            <dd className="font-display text-[22px] font-bold leading-none tabular-nums">{rate === null ? "—" : percent(rate, lang)}</dd>
           </div>
           <div className="flex min-h-[78px] flex-col-reverse items-center justify-center rounded-2xl bg-paper px-2 py-3">
             <dt className="mt-1 text-[12px] leading-tight text-muted">{lang === "fr" ? "Électeurs inscrits ici" : "Voters registered here"}</dt>
@@ -291,7 +291,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
         </div>
         {o.source_url && (
           <p className="mt-4 text-[12px] leading-relaxed text-muted">
-            {lang === "fr" ? "Source" : "Source"} : <a href={o.source_url} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-2 hover:text-ink">{o.source_label ?? o.source_url}</a>
+            Source{colon(lang)}<a href={o.source_url} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-2 hover:text-ink">{o.source_label ?? o.source_url}</a>
             {o.source_checked ? ` · ${lang === "fr" ? "vérifié le" : "checked"} ${formatDate(o.source_checked, lang)}` : ""}.
           </p>
         )}

@@ -113,7 +113,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         // Photos go up in their original quality, without their hidden metadata (GPS position).
         const small = isVideo ? null : await prepareImage(original, "post");
         if (!isVideo && !small) {
-          setError(t.common.error);
+          setError(lang === "fr" ? "Cette image n'a pas pu être lue. Essayez-en une autre." : "This image could not be read. Try another one.");
           continue;
         }
         const file: Blob = small?.blob ?? original;
@@ -126,7 +126,9 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         const path = `${uid}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
         const { error: upErr } = await supabase.storage.from("politique-media").upload(path, file, { contentType: type, cacheControl: "31536000" });
         if (upErr) {
-          setError(upErr.message);
+          // The storage service answers in technical English: say it in the member's words.
+          console.warn("post-media-upload", upErr.message);
+          setError(lang === "fr" ? "L'envoi du fichier a échoué. Vérifiez votre connexion, puis réessayez." : "The upload failed. Check your connection and try again.");
           continue;
         }
         // The light copy the feed shows (the original stays for the photo viewer).
@@ -261,7 +263,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
 
       {link && url && (
         <div className="mb-2">
-          <LinkCard link={link.preview} onRemove={() => { setNoCard(url); setLink(null); }} />
+          <LinkCard link={link.preview} lang={lang} onRemove={() => { setNoCard(url); setLink(null); }} />
         </div>
       )}
 

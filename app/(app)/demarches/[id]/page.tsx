@@ -12,6 +12,10 @@ export function generateStaticParams() {
   return demarches.map((d) => ({ id: d.id }));
 }
 
+// Each entry notes the day it was checked in French ("17 novembre 2026"); English readers get it in English.
+const EN_MONTH: Record<string, string> = { janvier: "January", "février": "February", mars: "March", avril: "April", mai: "May", juin: "June", juillet: "July", "août": "August", septembre: "September", octobre: "October", novembre: "November", "décembre": "December" };
+const checkedEn = (d: string) => d.replace(/^(\d{1,2})(?:er)? (\S+) (\d{4})$/, (all, day: string, month: string, year: string) => (EN_MONTH[month.toLowerCase()] ? `${day} ${EN_MONTH[month.toLowerCase()]} ${year}` : all));
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const d = demarcheById.get(id);
@@ -44,6 +48,8 @@ export default async function DemarchePage({ params }: { params: Promise<{ id: s
         <h1 className="mt-1.5 font-display text-[26px] font-bold leading-tight">{d.title}</h1>
         <div className="mt-2"><ModeBadge mode={d.mode} lang={lang} /></div>
         <p className="mt-3 text-[15px] leading-relaxed">{d.summary}</p>
+        {/* The interface is in English but the procedure is not: say why, so it does not look like an oversight. */}
+        {!fr && <p className="mt-2 text-[13px] leading-relaxed text-muted">Procedures are given in French, the language of the administration and of the official sites they link to.</p>}
 
         <a href={d.url} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 flex w-full items-center justify-center gap-2">
           <I.globe className="h-5 w-5" />
@@ -108,8 +114,8 @@ export default async function DemarchePage({ params }: { params: Promise<{ id: s
         {d.note && <p className="mt-6 rounded-2xl bg-paper px-4 py-3 text-[14px] leading-relaxed">{d.note}</p>}
 
         <footer className="mt-6 border-t border-line pt-4 text-[12px] leading-relaxed text-muted">
-          <p>{fr ? "Source" : "Source"} : <a href={d.source} target="_blank" rel="noopener noreferrer" className="break-all underline">{d.source.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a></p>
-          <p className="mt-1">{fr ? `Vérifié le ${d.checked}.` : `Checked on ${d.checked}.`} {fr ? "Les montants, délais et pièces peuvent changer : confirmez auprès du service avant de vous déplacer. POLITIQUE n'est pas un service de l'État et ne collecte aucun paiement." : "Fees, delays and documents can change: confirm with the office before going. POLITIQUE is not a government service and collects no payment."}</p>
+          <p>{fr ? "Source : " : "Source: "}<a href={d.source} target="_blank" rel="noopener noreferrer" className="break-all underline">{d.source.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a></p>
+          <p className="mt-1">{fr ? `Vérifié le ${d.checked}.` : `Checked on ${checkedEn(d.checked)}.`} {fr ? "Les montants, délais et pièces peuvent changer : confirmez auprès du service avant de vous déplacer. POLITIQUE n'est pas un service de l'État et ne collecte aucun paiement." : "Fees, delays and documents can change: confirm with the office before going. POLITIQUE is not a government service and collects no payment."}</p>
           <Link href="/demarches" className="text-action mt-3">{fr ? "← Toutes les démarches" : "← All procedures"}</Link>
         </footer>
       </article>

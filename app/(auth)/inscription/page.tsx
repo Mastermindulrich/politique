@@ -9,7 +9,11 @@ import { SignupForm } from "./signup-form";
 import { OAuthButtons } from "../oauth-buttons";
 import { enabledProviders } from "@/lib/oauth-config";
 
-export const metadata: Metadata = { title: "Créer un compte", robots: { index: false } };
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Créer un compte" : "Create an account", robots: { index: false } };
+}
 
 export default async function SignupPage() {
   const lang = await getLang();

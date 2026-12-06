@@ -6,10 +6,11 @@ import { getLang } from "@/lib/lang";
 import { getViewer } from "@/lib/supabase/server";
 import { DiscoveriesBrowser } from "./browser";
 
-export const metadata: Metadata = {
-  title: "Découvertes",
-  description: "La vitrine de chaque commune de Côte d'Ivoire : sites à visiter, culture, saveurs, fêtes et produits du terroir.",
-};
+// The browser tab says the page's name in the reader's language.
+export async function generateMetadata(): Promise<Metadata> {
+  const fr = (await getLang()) === "fr";
+  return { title: fr ? "Découvertes" : "Discoveries", description: fr ? "La vitrine de chaque commune de Côte d'Ivoire : sites à visiter, culture, saveurs, fêtes et produits du terroir." : "The showcase of every commune in Côte d'Ivoire: sights, culture, flavours, festivals and local products." };
+}
 
 export default async function DiscoveriesPage({ searchParams }: { searchParams: Promise<{ commune?: string; district?: string; q?: string }> }) {
   const { commune, district, q } = await searchParams;
