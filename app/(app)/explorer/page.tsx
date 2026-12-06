@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
 import Link from "next/link";
 import { Feed } from "@/app/components/feed";
+import { LiveRail } from "@/app/components/live/lives-list";
 import { FollowButton } from "@/app/components/follow-button";
 import { SearchBox } from "@/app/components/shell/search-box";
 import { Empty } from "@/app/components/shell/shell";
@@ -110,6 +111,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
     return (
       <>
         {header}
+        <LiveRail viewer={viewer} lang={lang} q={q} />
         <HitSection title={fr ? "Services" : "Services"} hits={found.services} icon="sparkle" />
         {offs.length > 0 && (
           <section className="border-b border-line">
@@ -180,6 +182,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
   return (
     <>
       {header}
+      {!cityId && <LiveRail viewer={viewer} lang={lang} />}
       {disc && (
         <Link href={`/decouvertes/${disc.slug}`} className="tap block border-b border-line px-4 py-3">
           <span className="relative flex h-[120px] items-end overflow-hidden rounded-2xl" style={{ background: coverTone(disc.district) }}>

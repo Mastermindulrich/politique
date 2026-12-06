@@ -12,6 +12,7 @@ import { markRead } from "@/lib/data/messages";
 import { DM_MAX_FILES } from "@/lib/dm-media";
 import { stickerFile } from "@/lib/stickers";
 import { attachLink } from "@/lib/social-actions";
+import { endLiveOfPost } from "@/lib/live-actions";
 import { cleanName, nameOk } from "@/lib/names";
 import { cleanWebsite, isSiteMedia } from "@/lib/site-media";
 import type { DmMedia, Media } from "@/lib/types";
@@ -80,6 +81,8 @@ export async function deletePost(id: string): Promise<Result> {
   const supabase = await createClient();
   const { error } = await supabase.from("posts").update({ deleted_at: new Date().toISOString() }).eq("id", id).eq("author_id", viewer.id);
   if (error) return { ok: false, error: error.message };
+  // A post that announced a live still on air takes the live with it.
+  await endLiveOfPost(id).catch(() => undefined);
   revalidatePath("/accueil");
   return { ok: true };
 }
@@ -685,6 +688,7 @@ export async function moderate(input: { reportId?: string; reportIds?: string[];
   if (ids.length > 1 || (ids.length === 1 && !input.reportId)) input = { ...input, reportId: ids[0] };
   if (input.action === "hide_post" && input.postId) {
     await supabase.from("posts").update({ is_hidden: true }).eq("id", input.postId);
+    await endLiveOfPost(input.postId).catch(() => undefined);
     await supabase.from("moderation_actions").insert({ moderator_id: viewer.id, target_user_id: input.userId ?? null, post_id: input.postId, report_id: input.reportId ?? null, action: "hide_post", reason: input.reason ?? null });
     if (input.userId) await supabase.rpc("mod_notify", { uid: input.userId, ntype: "moderation", pid: input.postId });
   }

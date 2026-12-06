@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
 import { createPost } from "@/lib/actions";
@@ -16,6 +17,7 @@ import type { FeedPost, LinkPreview, Media } from "@/lib/types";
 import { MentionSuggest, mentionAt } from "./mention-suggest";
 import { LinkCard } from "./post/link-card";
 import { I } from "./ui/icons";
+import { useLivesOn } from "./live/lives-flag";
 import { REPLY_POLICIES, replyPolicyLabel, type ReplyPolicy } from "@/lib/reply-policy";
 
 const MAX = 500;
@@ -39,10 +41,13 @@ type Props = {
    * at the bottom of the composer, as before.
    */
   actionsSlot?: string;
+  /** Called when the member leaves the composer for another screen (the "go live" button). */
+  onLeave?: () => void;
 };
 
-export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, autoFocus, compact, defaultCommuneId = null, onPosted, actionsSlot }: Props) {
+export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, autoFocus, compact, defaultCommuneId = null, onPosted, actionsSlot, onLeave }: Props) {
   const t = dict(lang);
+  const livesOn = useLivesOn();
   const [text, setText] = useState("");
   const [media, setMedia] = useState<Media[]>([]);
   const [uploading, setUploading] = useState(false);
@@ -353,6 +358,11 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
             <button type="button" aria-label={t.composer.location} aria-pressed={showPlace} onClick={() => { haptic("selection"); setShowPlace((s) => !s); }} className={`icon-btn text-green-deep hover:bg-green-soft hover:text-green-deep ${communeId ? "bg-green-soft" : ""}`}>
               <I.pin className="h-5 w-5" />
             </button>
+          )}
+          {!parentId && !quotedId && livesOn && (
+            <Link href="/direct/nouveau" onClick={onLeave} aria-label={lang === "fr" ? "Passer en direct" : "Go live"} title={lang === "fr" ? "Passer en direct" : "Go live"} className="icon-btn text-[#e0245e] hover:bg-orange-soft">
+              <I.video className="h-5 w-5" />
+            </Link>
           )}
           {uploading && <span className="ml-2 text-[13px] text-muted">{t.composer.uploading}</span>}
         </div>

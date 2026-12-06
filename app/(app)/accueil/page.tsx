@@ -11,6 +11,7 @@ import { t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import { DiscoveriesBrowser } from "../decouvertes/browser";
 import { HomeComposer } from "./home-composer";
+import { LivesList } from "@/app/components/live/lives-list";
 
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,9 +27,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   // Third tab on phones: the commune showcases, a key feature, one tap from home. Wider screens
   // already have Découvertes in the sidebar, so the tab is hidden there.
   const discover = fil === "decouvertes";
+  // "En direct": who is live right now, like the Live tab of the big apps (lib/data/lives.ts).
+  const live = fil === "direct";
   const t = dict(viewer.lang);
   const supabase = await createClient();
-  const posts = discover ? [] : following ? await fetchFollowing(supabase, viewer.id) : await fetchForYou(supabase, viewer.id);
+  const posts = discover || live ? [] : following ? await fetchFollowing(supabase, viewer.id) : await fetchForYou(supabase, viewer.id);
 
   return (
     <>
@@ -48,14 +51,17 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           pager
           preview={!viewer.low_data}
           items={[
-            { href: "/accueil", label: t.feed.forYou, on: !following && !discover },
+            { href: "/accueil", label: t.feed.forYou, on: !following && !discover && !live },
             { href: "/accueil?fil=abonnements", label: t.feed.following, on: following },
+            { href: "/accueil?fil=direct", label: viewer.lang === "fr" ? "En direct" : "Live", on: live },
             { href: "/accueil?fil=decouvertes", label: viewer.lang === "fr" ? "Découvertes" : "Discoveries", on: discover, phoneOnly: true },
           ]}
         />
       </div>
 
-      {discover ? (
+      {live ? (
+        <LivesList viewer={viewer} lang={viewer.lang} which="now" />
+      ) : discover ? (
         <DiscoveriesBrowser viewer={viewer} lang={viewer.lang} path="/accueil" fil="decouvertes" district={district} q={q} />
       ) : (
         <>

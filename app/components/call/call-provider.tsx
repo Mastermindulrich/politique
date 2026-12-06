@@ -1,5 +1,6 @@
 "use client";
 
+import { onAir } from "@/lib/live-busy";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { answerIce, endGroupRing, endRing, groupIce, inviteToCall, reportCallEnd, ringAgain, ringGroupAgain, startCall, startGroupCall, type GroupRing, type Peer } from "@/lib/call-actions";
 import { GroupSession, GROUP_MAX, type Member } from "@/lib/group-call";
@@ -443,13 +444,13 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
         if (seen.current.has(payload.call_id)) return;
         seen.current.add(payload.call_id);
         // Already on a call: say so, without disturbing the current one.
-        if ((viewRef.current.phase !== "idle" || !callsSupported()) && !payload.group) {
+        if ((viewRef.current.phase !== "idle" || onAir.value || !callsSupported()) && !payload.group) {
           const busy = new CallSession(payload.call_id, viewerId, deviceId.current, { onSignal: () => {}, onRemoteTrack: () => {}, onConnection: () => {} });
           void busy.join().then(() => busy.send("busy")).catch(() => {}).finally(() => window.setTimeout(() => busy.close(false), 600));
           return;
         }
         if (payload.group) {
-          if (viewRef.current.phase !== "idle" || !callsSupported()) return; // busy: they simply keep ringing elsewhere
+          if (viewRef.current.phase !== "idle" || onAir.value || !callsSupported()) return; // busy: they simply keep ringing elsewhere
           groupInfo.current = { id: payload.call_id, conversationId: payload.conversation_id, title: payload.group.title, invited: [], video: Boolean(payload.video), caller: false };
           apply({ ...IDLE, phase: "incoming", peer: payload.from, video: Boolean(payload.video), role: "callee", camOn: Boolean(payload.video), remoteCam: Boolean(payload.video), conversationId: payload.conversation_id, group: { title: payload.group.title, members: [], invited: [] } });
           // Listen on the call's channel now: if I answer on my other phone, this one stops ringing.

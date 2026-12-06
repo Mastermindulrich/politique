@@ -24,6 +24,7 @@ import { S } from "../ui/icons-social";
 import { EditDialog, HistoryDialog } from "./edit-dialog";
 import { LinkCard } from "./link-card";
 import { MediaGrid } from "./media-grid";
+import { LiveCard } from "../live/live-card";
 import { PollCard } from "./poll-card";
 import { TranslatableText } from "./translatable-text";
 import { ReportDialog } from "./report-dialog";
@@ -461,7 +462,8 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
           )}
 
           {post.media.length > 0 && !post.is_hidden && <MediaGrid media={post.media} lowData={lowData} compact={variant === "compact"} lang={lang} />}
-          {body.link && !post.is_hidden && post.media.length === 0 && !post.poll && !post.quoted && <LinkCard link={body.link} lowData={lowData} />}
+          {body.link && !post.is_hidden && post.media.length === 0 && !post.poll && !post.quoted && !post.live && <LinkCard link={body.link} lowData={lowData} />}
+          {post.live && !post.is_hidden && <LiveCard post={{ id: post.id, author: post.author, live: post.live }} lang={lang} />}
           {post.poll && <PollCard poll={post.poll} voted={post.voted} canVote={canAct} t={t.post} lang={lang} />}
 
           {post.quoted && (

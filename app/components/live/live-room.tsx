@@ -1,0 +1,704 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { haptic } from "@/lib/haptics";
+import {
+  endLive,
+  inviteToStage,
+  joinStage,
+  leaveStage,
+  liveBeat,
+  liveComments,
+  liveState,
+  prepareLive,
+  removeLiveComment,
+  republishLive,
+  requestStage,
+  sendLiveComment,
+  staffEndLive,
+  stageRequests,
+  type LiveComment,
+  type LivePerson,
+  type LiveState,
+} from "@/lib/live-actions";
+import { listenRequests, openCamera, Publisher, Receiver, Signals, watchingSupported, type Facing, type Jwk, type Reception } from "@/lib/live-client";
+import { onAir } from "@/lib/live-busy";
+import { liveText } from "@/lib/live-i18n";
+import { Avatar } from "../ui/avatar";
+import { NameBadge } from "../ui/badge";
+import { I } from "../ui/icons";
+import { ActionSheet, Sheet, useConfirm, useScrollLock, type SheetAction } from "../ui/sheet";
+import { Spinner } from "../ui/spinner";
+import { useToast } from "../ui/toast";
+import { LivePill } from "./live-card";
+import { addComments, CommentStream, REACTIONS, Tile, useClock, useFloaters, useInstance, useWakeLock } from "./room-parts";
+
+type Lang = "fr" | "en";
+/** What the streamer's phone brings into the room: its camera, already on its way to Cloudflare. */
+export type HostKit = { publisher: Publisher; topic: string; facing: Facing; maxHeight: 720 | 1080 };
+
+type Props = {
+  liveId: string;
+  postId: string;
+  lang: Lang;
+  /** The signed-in member, or null for a visitor (who can watch, not write). */
+  me: { person: LivePerson; staff: boolean } | null;
+  initial: LiveState;
+  initialComments: LiveComment[];
+  /** The key room events are checked against (lib/live.ts). */
+  jwk: Jwk | null;
+  title: string;
+  kit?: HostKit;
+  /** The streamer switched their microphone off before starting. */
+  startMuted?: boolean;
+};
+
+const sleep = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
+
+/**
+ * The live room, the same screen for everyone: the streamer, the guests on screen with them and
+ * the viewers. Faces on top, comments running below (over the picture when one person is on
+ * screen, as in the big apps), reactions floating up the side. On a computer the comments get
+ * their own column.
+ */
+export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, jwk, title, kit, startMuted = false }: Props) {
+  const t = liveText(lang);
+  const router = useRouter();
+  const toast = useToast();
+  const confirm = useConfirm();
+  const myId = me?.person.id ?? null;
+
+  const [state, setState] = useState<LiveState>(initial);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const [streams, setStreams] = useState<Map<string, MediaStream>>(new Map());
+  const [reception, setReception] = useState<Reception>(kit ? "playing" : "connecting");
+  const [comments, setComments] = useState<LiveComment[]>(initialComments);
+  const lastComment = useRef(0);
+  lastComment.current = comments.length ? comments[comments.length - 1].id : lastComment.current;
+
+  // This phone's own camera, when it is on screen.
+  const pub = useRef<Publisher | null>(kit?.publisher ?? null);
+  const [local, setLocal] = useState<MediaStream | null>(kit?.publisher.stream ?? null);
+  const [facing, setFacing] = useState<Facing>(kit?.facing ?? "user");
+  const [muted, setMuted] = useState(startMuted);
+  const [joining, setJoining] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [endNote, setEndNote] = useState<string | null>(null);
+  const [endedAt, setEndedAt] = useState<number | null>(initial.status === "ended" ? Date.now() : null);
+  const [peak, setPeak] = useState(initial.viewers);
+
+  const [silent, setSilent] = useState(false);
+  const [say, setSay] = useState("");
+  const [sending, setSending] = useState(false);
+  // While writing, the comment field takes the whole row (the round buttons come back after).
+  const [typing, setTyping] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [picker, setPicker] = useState(false);
+  const [picked, setPicked] = useState<LiveComment | null>(null);
+  const [requests, setRequests] = useState<{ person: LivePerson; status: "requested" | "invited" }[]>([]);
+  const [reqOpen, setReqOpen] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const floaters = useFloaters();
+  const pushFloat = useRef(floaters.push);
+  pushFloat.current = floaters.push;
+
+  const ended = state.status === "ended" || reception === "ended";
+  const endedRef = useRef(ended);
+  endedRef.current = ended;
+  const onScreen = Boolean(local);
+  const isHost = Boolean(kit);
+  const clock = useClock(Date.parse(state.startedAt) || null, endedAt);
+  useWakeLock(!ended);
+  useScrollLock(true);
+
+  // ----- Connections: one receiver, one room channel, for the life of the screen -----
+  const receiver = useInstance(
+    () =>
+      new Receiver(liveId, {
+        onStreams: setStreams,
+        onState: (s) => {
+          stateRef.current = s;
+          setState(s);
+        },
+        onReception: setReception,
+        onScreen: () => Boolean(pub.current),
+      }),
+    (r) => r.stop(),
+  );
+  const signals = useInstance(
+    () =>
+      new Signals(liveId, jwk, {
+        onComment: (c) => setComments((x) => addComments(x, [c])),
+        onUncomment: (id) => setComments((x) => x.filter((c) => c.id !== id)),
+        onReact: (e) => pushFloat.current(e),
+        onNews: (n) => {
+          if (n.s === "ended") {
+            if (n.by === "owner") setEndNote(liveText(lang).endedOwner);
+            return setState((s) => ({ ...s, status: "ended", viewers: 0 }));
+          }
+          setState((s) => (s.viewers === n.n ? s : { ...s, viewers: n.n }));
+          // Someone came on or left the screen, or this is about me (an invitation, being taken off).
+          if (n.v !== stateRef.current.version || (myId && (n.i === myId || n.x === myId))) void receiver.current?.sync();
+        },
+      }),
+    (s) => s.leave(),
+  );
+
+  useEffect(() => {
+    if (!watchingSupported()) return setReception("failed");
+    if (initial.status === "live") void receiver.current?.sync();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    setPeak((p) => Math.max(p, state.viewers));
+  }, [state.viewers]);
+
+  // Without the room channel (a weak network, or too many people connected at once), ask the
+  // server from time to time instead; and once each time the phone comes back to this screen.
+  useEffect(() => {
+    if (ended) return;
+    const catchUp = async () => {
+      const [s, more] = await Promise.all([liveState(liveId).catch(() => null), liveComments(liveId, lastComment.current).catch(() => [])]);
+      if (more.length) setComments((x) => addComments(x, more));
+      if (!s) return;
+      if (s.status === "ended") return setState((x) => ({ ...x, status: "ended", viewers: 0 }));
+      if (s.version !== stateRef.current.version || s.me !== stateRef.current.me) void receiver.current?.sync();
+      else setState((x) => (x.viewers === s.viewers ? x : { ...x, viewers: s.viewers }));
+    };
+    const timer = window.setInterval(() => !signals.current?.joined && void catchUp(), 8000);
+    const back = () => document.visibilityState === "visible" && void catchUp();
+    document.addEventListener("visibilitychange", back);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", back);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ended, liveId]);
+
+  // ----- The streamer: "still here" every 15 s, and the requests to come on screen -----
+  const loadRequests = () => void stageRequests(liveId).then(setRequests, () => undefined);
+  useEffect(() => {
+    if (!kit || ended) return;
+    const beat = window.setInterval(async () => {
+      const r = await liveBeat(liveId).catch(() => null);
+      if (!r) return;
+      if (!r.live) {
+        if (!endedRef.current) setEndNote(t.endedOwner);
+        return setState((s) => ({ ...s, status: "ended", viewers: 0 }));
+      }
+      setState((s) => (s.viewers === r.viewers ? s : { ...s, viewers: r.viewers }));
+      if (r.version !== stateRef.current.version) void receiver.current?.sync();
+      loadRequests();
+    }, 15_000);
+    const stop = listenRequests(kit.topic, loadRequests);
+    return () => {
+      window.clearInterval(beat);
+      stop();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kit, ended, liveId]);
+
+  // ----- This phone's camera lost its way to Cloudflare (Wi-Fi to mobile data): publish again -----
+  const healing = useRef(false);
+  const heal = async () => {
+    const p = pub.current;
+    if (!p || healing.current || endedRef.current) return;
+    healing.current = true;
+    setNotice(t.lostNetwork);
+    let ok = false;
+    for (let i = 0; i < 4 && pub.current === p && !endedRef.current; i++) {
+      const r = await p.restart((offer, tracks) => (kit ? republishLive(liveId, offer, tracks) : joinStage(liveId, offer, tracks)));
+      if (r.ok) {
+        ok = true;
+        break;
+      }
+      if (r.error === "ended" || r.error === "forbidden") break;
+      await sleep(1500 * (i + 1));
+    }
+    healing.current = false;
+    setNotice(null);
+    if (ok || endedRef.current) return;
+    if (kit) {
+      setEndNote(t.endedNetwork);
+      void endLive(liveId);
+      setState((s) => ({ ...s, status: "ended", viewers: 0 }));
+    } else offStage(true);
+  };
+  useEffect(() => {
+    if (pub.current) pub.current.onLost = () => void heal();
+  });
+
+  /** This phone leaves the screen (a guest), and says so unless the server already knows. */
+  const offStage = (tell: boolean) => {
+    pub.current?.stop();
+    pub.current = null;
+    setLocal(null);
+    setMuted(false);
+    if (tell) void leaveStage(liveId).then(() => receiver.current?.sync());
+    // Our own picture was left out while we were on screen: nothing to change for the others.
+  };
+
+  // Taken off the screen by the streamer, or the live ended: the camera stops.
+  useEffect(() => {
+    if (!pub.current) return;
+    if (ended) {
+      pub.current.stop();
+      pub.current = null;
+      setLocal(null);
+    } else if (!kit && state.me !== "guest" && !joining) offStage(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ended, state.me, joining]);
+
+  useEffect(() => {
+    if (ended && !endedAt) {
+      setEndedAt(Date.now());
+      receiver.current?.stop();
+      haptic("medium");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ended]);
+
+  // While this phone is on screen, someone who calls hears "busy" (call-provider reads this).
+  useEffect(() => {
+    onAir.value = onScreen && !ended;
+    return () => {
+      onAir.value = false;
+    };
+  }, [onScreen, ended]);
+
+  // Leaving the screen for good: the streamer's live ends, a guest leaves the screen.
+  const leaveTimer = useRef(0);
+  useEffect(() => {
+    window.clearTimeout(leaveTimer.current);
+    const bye = () => {
+      if (!pub.current) return;
+      if (!endedRef.current) void (kit ? endLive(liveId) : leaveStage(liveId)).catch(() => undefined);
+      pub.current.stop();
+      pub.current = null;
+    };
+    window.addEventListener("pagehide", bye);
+    return () => {
+      window.removeEventListener("pagehide", bye);
+      leaveTimer.current = window.setTimeout(bye, 150);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // ----- Actions -----
+  const fail = (error: keyof typeof t.errors) => toast({ text: t.errors[error] ?? t.errors.failed, error: true });
+
+  const send = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const body = say.trim();
+    if (!body || sending) return;
+    setSending(true);
+    setSay("");
+    const r = await sendLiveComment(liveId, body).catch(() => null);
+    setSending(false);
+    if (r?.ok) setComments((x) => addComments(x, [r.comment]));
+    else {
+      setSay(body);
+      fail(r?.error ?? "failed");
+    }
+  };
+
+  const reactWith = (emoji: string) => {
+    haptic("light");
+    floaters.push(emoji);
+    signals.current?.react(emoji);
+  };
+
+  const unmuteAll = () => {
+    // Inside the tap itself, so the browser accepts to play sound.
+    stage.current?.querySelectorAll<HTMLVideoElement>("video[data-live-remote]").forEach((v) => {
+      v.muted = false;
+      void v.play().catch(() => undefined);
+    });
+    setSilent(false);
+  };
+
+  const toggleMute = () => {
+    const m = !muted;
+    haptic("selection");
+    setMuted(m);
+    pub.current?.mute(m);
+  };
+
+  const flip = async () => {
+    const p = pub.current;
+    if (!p) return;
+    const next: Facing = facing === "user" ? "environment" : "user";
+    haptic("selection");
+    try {
+      const s = await openCamera(next, kit?.maxHeight ?? 720, false);
+      await p.swap(s.getVideoTracks()[0]);
+      setFacing(next);
+    } catch {
+      toast({ text: t.camera, error: true });
+    }
+  };
+
+  const end = async () => {
+    if (!(await confirm({ title: t.endAsk, body: t.endHint, confirm: t.end, cancel: t.keep, danger: true }))) return;
+    setState((s) => ({ ...s, status: "ended", viewers: 0 }));
+    void endLive(liveId);
+  };
+
+  const ask = async () => {
+    if (!me) return router.push("/connexion");
+    haptic("light");
+    if (state.me === "requested") {
+      setState((s) => ({ ...s, me: "viewer" }));
+      return void leaveStage(liveId);
+    }
+    const r = await requestStage(liveId).catch(() => null);
+    if (!r?.ok) return fail(r?.error ?? "failed");
+    setState((s) => ({ ...s, me: "requested" }));
+    toast({ text: t.askSent });
+  };
+
+  const acceptInvite = async () => {
+    setJoining(true);
+    let cam: MediaStream | null = null;
+    try {
+      const prep = await prepareLive();
+      if (!prep.ok) throw new Error(prep.error);
+      cam = await openCamera("user", 720).catch(() => null);
+      if (!cam) throw new Error("camera");
+      const p = new Publisher(cam, { role: "guest", maxHeight: 720, ice: prep.ice });
+      pub.current = p;
+      const r = await p.start((offer, tracks) => joinStage(liveId, offer, tracks));
+      if (!r.ok) throw new Error(r.error);
+      setFacing("user");
+      setLocal(cam);
+      await receiver.current?.sync();
+    } catch (e) {
+      const code = (e as Error).message;
+      pub.current?.stop();
+      pub.current = null;
+      cam?.getTracks().forEach((x) => x.stop());
+      if (code === "camera") toast({ text: t.camera, error: true });
+      else fail(code in t.errors ? (code as keyof typeof t.errors) : "failed");
+      void leaveStage(liveId).then(() => receiver.current?.sync());
+    }
+    setJoining(false);
+  };
+
+  const declineInvite = () => {
+    setState((s) => ({ ...s, me: "viewer" }));
+    void leaveStage(liveId);
+  };
+
+  const invite = async (p: LivePerson) => {
+    const r = await inviteToStage(liveId, p.id).catch(() => null);
+    if (!r?.ok) return fail(r?.error ?? "failed");
+    toast({ text: t.invited });
+    loadRequests();
+  };
+
+  const takeOff = async (uid: string) => {
+    await leaveStage(liveId, uid).catch(() => undefined);
+    loadRequests();
+    void receiver.current?.sync();
+  };
+
+  const share = async () => {
+    const url = `${location.origin}/direct/${postId}`;
+    try {
+      if (navigator.share) await navigator.share({ url, title: title || "POLITIQUE" });
+      else {
+        await navigator.clipboard.writeText(url);
+        toast({ text: t.copied });
+      }
+    } catch {
+      /* the share sheet was closed */
+    }
+  };
+
+  const staffStop = async () => {
+    if (!(await confirm({ title: t.stopAsk, confirm: t.stopYes, danger: true }))) return;
+    await staffEndLive(liveId);
+    setEndNote(t.endedOwner);
+    setState((s) => ({ ...s, status: "ended", viewers: 0 }));
+  };
+
+  // ----- What is on screen -----
+  const host = state.stage[0]?.person ?? null;
+  const faces = state.stage;
+  const many = faces.length > 1;
+  const grid = faces.length === 2 ? "grid-cols-2" : faces.length === 3 ? "grid-cols-2 grid-rows-2" : faces.length >= 4 ? "grid-cols-2 grid-rows-2" : "";
+  const waiting = requests.filter((r) => r.status === "requested").length;
+  const canModerate = isHost || Boolean(me?.staff);
+
+  const menuActions: SheetAction[] = [
+    { label: t.share, onSelect: () => void share(), icon: <I.share className="h-5 w-5" /> },
+    ...(!isHost ? [{ label: t.report, onSelect: () => router.push(`/p/${postId}`), icon: <I.flag className="h-5 w-5" /> }] : []),
+    ...(onScreen && !isHost ? [{ label: t.leaveStage, onSelect: () => offStage(true), danger: true }] : []),
+    ...(me?.staff && !isHost ? [{ label: t.stop, onSelect: () => void staffStop(), danger: true }] : []),
+  ];
+  const pickedActions: SheetAction[] = picked
+    ? [
+        ...(isHost && picked.user.id !== myId && !faces.some((f) => f.uid === picked.user.id) ? [{ label: t.invite, onSelect: () => void invite(picked.user), icon: <I.video className="h-5 w-5" /> }] : []),
+        { label: t.removeComment, danger: true, onSelect: () => { setComments((x) => x.filter((c) => c.id !== picked.id)); void removeLiveComment(liveId, picked.id); } },
+      ]
+    : [];
+
+  const composer = (wide: boolean) =>
+    me ? (
+      <form onSubmit={send} className={`flex min-w-0 flex-1 items-center gap-2 ${wide ? "" : "lg:hidden"}`}>
+        <input
+          value={say}
+          onChange={(e) => setSay(e.target.value)}
+          onFocus={() => setTyping(true)}
+          onBlur={() => setTyping(false)}
+          maxLength={200}
+          enterKeyHint="send"
+          autoComplete="off"
+          placeholder={t.say}
+          aria-label={t.say}
+          className="h-11 min-w-0 flex-1 rounded-full border border-white/20 bg-black/45 px-4 text-[16px] text-white placeholder:text-white/60 focus:border-white/50 focus:outline-none"
+        />
+        {say.trim() && (
+          <button type="submit" disabled={sending} aria-label={t.send} className="tap flex h-11 w-11 flex-none items-center justify-center rounded-full bg-green text-white disabled:opacity-60">
+            <I.send className="h-5 w-5" />
+          </button>
+        )}
+      </form>
+    ) : (
+      <Link href="/connexion" className={`flex h-11 min-w-0 flex-1 items-center rounded-full border border-white/20 bg-black/45 px-4 text-[15px] text-white/80 ${wide ? "" : "lg:hidden"}`}>
+        <span className="truncate">{t.loginToComment}</span>
+      </Link>
+    );
+
+  const round = "tap flex h-11 w-11 flex-none items-center justify-center rounded-full";
+
+  return (
+    <div className="kb-fit fixed inset-0 z-[60] flex bg-black text-white" role="region" aria-label={t.live}>
+      <div className="relative min-w-0 flex-1">
+        {/* Faces */}
+        <div ref={stage} className={`absolute inset-x-0 top-0 ${many ? "bottom-[40%] lg:bottom-0" : "bottom-0"}`}>
+          <div className={`grid h-full w-full gap-0.5 ${grid}`}>
+            {faces.map((f, i) => {
+              const mine = f.uid === myId && onScreen;
+              return (
+                <div key={f.uid} className={`relative min-h-0 min-w-0 ${faces.length === 3 && i === 0 ? "row-span-2" : ""}`}>
+                  <Tile
+                    stream={mine ? local : streams.get(f.uid) ?? null}
+                    person={f.person}
+                    local={mine}
+                    mirrored={mine && facing === "user"}
+                    silent={silent}
+                    lang={lang}
+                    label={many ? (mine ? t.you : f.person.display_name) : null}
+                    badge={mine && muted ? <span aria-label={t.micOff} className="text-[#ff6b6b]">●</span> : undefined}
+                    onBlocked={() => setSilent(true)}
+                  >
+                    {isHost && f.role === "guest" && !ended && (
+                      <button type="button" onClick={() => void takeOff(f.uid)} aria-label={`${t.removeFromStage} : ${f.person.display_name}`} className="tap absolute bottom-1.5 right-1.5 flex h-10 w-10 items-center justify-center rounded-full bg-black/60">
+                        <I.x className="h-5 w-5" />
+                      </button>
+                    )}
+                  </Tile>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Top bar */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-2 bg-gradient-to-b from-black/65 to-transparent px-3 pb-10" style={{ paddingTop: "calc(env(safe-area-inset-top) + 10px)" }}>
+          <div className="pointer-events-auto flex min-w-0 items-center gap-2">
+            {!isHost && (
+              <button type="button" onClick={() => (history.length > 1 ? router.back() : router.push("/direct"))} aria-label={t.close} className={`${round} bg-black/40`}>
+                <I.x className="h-6 w-6" />
+              </button>
+            )}
+            {host && (
+              <Link href={isHost ? "#" : `/u/${host.handle}`} onClick={(e) => isHost && e.preventDefault()} className="flex min-w-0 items-center gap-2 rounded-full bg-black/40 py-1 pl-1 pr-3">
+                <Avatar src={host.avatar_url} name={host.display_name} size={36} />
+                <span className="min-w-0">
+                  <span className="flex items-center gap-1 text-[14px] font-bold leading-tight">
+                    <span className="truncate">{host.display_name}</span>
+                    <NameBadge p={host} size={14} lang={lang} />
+                  </span>
+                  <span className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-[12px] leading-tight text-white/90">
+                    {!ended && <LivePill lang={lang} className="!px-1.5 !py-0 !text-[10px]" />}
+                    <span className="flex items-center gap-1" aria-label={t.viewers(state.viewers)}>
+                      <I.eye className="h-3.5 w-3.5" /> <span className="tabular-nums">{state.viewers.toLocaleString(lang === "fr" ? "fr-FR" : "en-US")}</span>
+                    </span>
+                    {isHost && <span className="tabular-nums">· {clock}</span>}
+                  </span>
+                </span>
+              </Link>
+            )}
+          </div>
+          <div className="pointer-events-auto flex flex-none items-center gap-2">
+            {!ended && (
+              <button type="button" onClick={() => setMenu(true)} aria-label={t.more} aria-haspopup="dialog" className={`${round} bg-black/40`}>
+                <I.more className="h-6 w-6" />
+              </button>
+            )}
+            {isHost && !ended && (
+              <button type="button" onClick={() => void end()} className="tap h-11 rounded-full bg-white px-4 text-[15px] font-bold text-black">{t.end}</button>
+            )}
+          </div>
+        </div>
+
+        {title && !ended && (
+          <p className="pointer-events-none absolute inset-x-3 z-10 line-clamp-1 text-[14px] font-semibold [text-shadow:0_1px_2px_rgba(0,0,0,0.7)]" style={{ top: "calc(env(safe-area-inset-top) + 64px)" }}>{title}</p>
+        )}
+
+        {/* Notices over the picture */}
+        {!ended && (
+          <div className="pointer-events-none absolute inset-x-0 top-[38%] z-10 flex flex-col items-center gap-3 px-6 text-center">
+            {reception === "connecting" && !isHost && <p className="flex items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-[14px]"><Spinner /> {t.connecting}</p>}
+            {notice && <p className="flex items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-[14px]"><Spinner /> {notice}</p>}
+            {silent && reception === "playing" && (
+              <button type="button" onClick={unmuteAll} className="tap pointer-events-auto flex h-12 items-center gap-2 rounded-full bg-white px-5 text-[15px] font-bold text-black">
+                <I.mic className="h-5 w-5" /> {t.soundOn}
+              </button>
+            )}
+            {(reception === "failed" || reception === "blocked") && (
+              <div className="pointer-events-auto rounded-3xl bg-black/75 p-5">
+                <p className="text-[15px]">{reception === "blocked" ? t.blocked : watchingSupported() ? t.failed : t.watchUnsupported}</p>
+                {reception === "failed" && watchingSupported() && (
+                  <button type="button" onClick={() => receiver.current?.restart()} className="tap mt-3 h-11 rounded-full bg-white px-5 text-[15px] font-bold text-black">{t.retry}</button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {!ended && floaters.layer}
+
+        {/* Comments and controls */}
+        {!ended && (
+          <div
+            className={`absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end px-3 ${many ? "top-[60%] bg-black pt-2 lg:top-auto lg:bg-transparent lg:bg-gradient-to-t lg:from-black/70 lg:to-transparent lg:pt-16" : "bg-gradient-to-t from-black/75 via-black/35 to-transparent pt-16"}`}
+            style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 10px)" }}
+          >
+            <div className="min-h-0 lg:hidden">
+              <CommentStream comments={comments} variant="overlay" lang={lang} onPick={canModerate ? setPicked : undefined} />
+            </div>
+            {picker && (
+              <div className="mt-2 flex justify-end gap-1.5" role="group" aria-label={t.react}>
+                {REACTIONS.map((e) => (
+                  <button key={e} type="button" onClick={() => reactWith(e)} className="tap flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-[22px]">{e}</button>
+                ))}
+              </div>
+            )}
+            <div className="mt-2.5 flex items-center gap-2">
+              {composer(false)}
+              <div className="hidden flex-1 lg:block" />
+              <div className={`flex-none items-center gap-2 ${typing || say.trim() ? "hidden lg:flex" : "flex"}`}>
+              {onScreen ? (
+                <>
+                  <button type="button" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? t.unmute : t.mute} className={`${round} ${muted ? "bg-white text-black" : "bg-black/50"}`}>
+                    <I.mic className="h-5 w-5" />
+                  </button>
+                  <button type="button" onClick={() => void flip()} aria-label={t.flip} className={`${round} bg-black/50`}>
+                    <I.repost className="h-5 w-5" />
+                  </button>
+                  {isHost && (
+                    <button type="button" onClick={() => { loadRequests(); setReqOpen(true); }} aria-label={`${t.requests}${waiting ? ` (${waiting})` : ""}`} aria-haspopup="dialog" className={`${round} relative bg-black/50`}>
+                      <I.people className="h-5 w-5" />
+                      {waiting > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#e0245e] px-1 text-[11px] font-bold">{waiting}</span>}
+                    </button>
+                  )}
+                </>
+              ) : (
+                me && (state.me === "viewer" || state.me === "requested") && (
+                  <button type="button" onClick={() => void ask()} aria-pressed={state.me === "requested"} aria-label={state.me === "requested" ? t.cancelAsk : t.ask} title={state.me === "requested" ? t.asked : t.ask} className={`${round} ${state.me === "requested" ? "bg-white text-black" : "bg-black/50"}`}>
+                    <I.video className="h-5 w-5" />
+                  </button>
+                )
+              )}
+              <button type="button" onClick={() => setPicker((p) => !p)} aria-pressed={picker} aria-label={t.react} className={`${round} bg-black/50`}>
+                <I.smile className="h-5 w-5" />
+              </button>
+              <button type="button" onClick={() => reactWith("❤️")} aria-label="❤️" className={`${round} bg-[#e0245e]`}>
+                <I.heart className="h-5 w-5" />
+              </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* The end */}
+        {ended && (
+          <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/80 px-6 backdrop-blur-md">
+            <div className="w-full max-w-sm text-center">
+              {host && <Avatar src={host.avatar_url} name={host.display_name} size={72} className="mx-auto" />}
+              <p className="mt-4 font-display text-[26px] font-bold">{t.ended}</p>
+              {endNote && <p className="mt-2 text-[14px] text-white/80">{endNote}</p>}
+              {isHost && (
+                <dl className="mt-5 grid grid-cols-2 gap-3 text-left">
+                  <div className="rounded-2xl bg-white/10 p-3"><dt className="text-[12px] text-white/70">{t.lasted}</dt><dd className="text-[20px] font-bold tabular-nums">{clock}</dd></div>
+                  <div className="rounded-2xl bg-white/10 p-3"><dt className="text-[12px] text-white/70">{t.peak}</dt><dd className="text-[20px] font-bold tabular-nums">{peak}</dd></div>
+                </dl>
+              )}
+              <Link href={`/p/${postId}`} className="tap mt-5 flex h-12 items-center justify-center rounded-full bg-white text-[16px] font-bold text-black">{t.seePost}</Link>
+              <Link href="/direct" className="tap mt-2 flex h-12 items-center justify-center rounded-full border border-white/30 text-[16px] font-bold">{t.seeLives}</Link>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* A computer: the comments in their own column */}
+      <aside className="hidden w-[360px] flex-none flex-col border-l border-white/10 bg-[#0d1110] lg:flex">
+        <h2 className="border-b border-white/10 px-4 py-3 text-[15px] font-bold">{t.comments}</h2>
+        <CommentStream comments={comments} variant="panel" lang={lang} empty={t.noComments} onPick={canModerate ? setPicked : undefined} />
+        {!ended && <div className="flex gap-2 border-t border-white/10 p-3">{composer(true)}</div>}
+      </aside>
+
+      <ActionSheet open={menu} onClose={() => setMenu(false)} actions={menuActions} cancel={t.close} />
+      <ActionSheet open={Boolean(picked)} onClose={() => setPicked(null)} actions={pickedActions} title={picked ? `${picked.user.display_name} : ${picked.text}` : undefined} cancel={t.close} />
+
+      {/* The streamer's list of people who want to come on screen */}
+      <Sheet open={reqOpen} onClose={() => setReqOpen(false)} label={t.requests}>
+        <div className="px-4 pb-6 pt-1 text-ink">
+          <h2 className="text-[18px] font-bold">{t.requests}</h2>
+          {requests.length === 0 ? (
+            <p className="mt-3 text-[15px] text-muted">{t.noRequests}</p>
+          ) : (
+            <ul className="mt-3 space-y-3">
+              {requests.map((r) => (
+                <li key={r.person.id} className="flex items-center gap-3">
+                  <Avatar src={r.person.avatar_url} name={r.person.display_name} size={44} />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-1 text-[15px] font-bold"><span className="truncate">{r.person.display_name}</span><NameBadge p={r.person} size={15} lang={lang} /></span>
+                    <span className="block truncate text-[13px] text-muted">{r.status === "invited" ? t.invited : `@${r.person.handle}`}</span>
+                  </span>
+                  {r.status === "requested" && (
+                    <button type="button" onClick={() => void invite(r.person)} disabled={faces.length > 3} className="btn-primary btn-sm flex-none">{t.accept}</button>
+                  )}
+                  <button type="button" onClick={() => void takeOff(r.person.id)} aria-label={`${t.refuse} : ${r.person.display_name}`} className="icon-btn flex-none border border-line">
+                    <I.x className="h-5 w-5" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {faces.length > 3 && <p className="mt-3 text-[13px] text-muted">{t.full}</p>}
+        </div>
+      </Sheet>
+
+      {/* Invited on screen */}
+      <Sheet open={state.me === "invited" && !ended && !onScreen} onClose={() => !joining && declineInvite()} label={host ? t.inviteTitle(host.display_name) : t.join}>
+        <div className="px-5 pb-6 pt-2 text-center text-ink">
+          {host && <Avatar src={host.avatar_url} name={host.display_name} size={64} className="mx-auto" />}
+          <p className="mt-3 text-[18px] font-bold">{host ? t.inviteTitle(host.display_name) : t.join}</p>
+          <p className="mt-1.5 text-[14px] text-muted">{t.inviteHint}</p>
+          <button type="button" onClick={() => void acceptInvite()} disabled={joining} className="btn-primary mt-4 h-12 w-full gap-2">
+            {joining ? <><Spinner /> {t.joining}</> : <><I.video className="h-5 w-5" /> {t.join}</>}
+          </button>
+          <button type="button" onClick={declineInvite} disabled={joining} className="btn-ghost mt-2 h-12 w-full">{t.decline}</button>
+        </div>
+      </Sheet>
+    </div>
+  );
+}

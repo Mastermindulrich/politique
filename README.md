@@ -19,6 +19,7 @@ Built for Ivorian politics:
 - **Boîte à idées.** Proposals per commune that neighbours back and the town hall can mark as studied, adopted or declined.
 - **Découvertes.** A showcase page for each of the 199 communes (sights, culture, flavours, festivals, products, free-licence photos with their credits, sources). The mayor or a moderator adds the town hall's own welcome word, next event and website.
 - **Badges and labels.** Green for elected officials, grey for institutions, orange for media, granted after a document check. Moderators and verified media can attach context or fact-check labels to a post.
+- **Directs.** Any member can go live from the phone or the computer, invite up to three people on screen, and read the comments running under the picture. Followers are notified, and lives show in the Live tab, Pour vous, Explorer, search and on profiles (see "Lives" below).
 - **Low-data mode, WhatsApp sharing, light and dark themes.**
 
 ## Privacy of the voting place
@@ -64,6 +65,19 @@ Without Supabase variables the landing page, rules and privacy pages work and th
 Setup: environment variables `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `PUSH_DISPATCH_SECRET` (generate keys with `npx web-push generate-vapid-keys`). In Supabase: enable the `pg_net` extension, run `supabase/migrations/0004_notifications.sql`, then store two Vault secrets:
 `select vault.create_secret('https://<site>/api/push/dispatch', 'politique_push_url');`
 `select vault.create_secret('<same value as PUSH_DISPATCH_SECRET>', 'politique_push_secret');`
+
+## Lives
+
+A live is a normal post with a room attached (`posts.live_id`), so feeds, search, profiles, moderation and deletion already know it. Picture and sound go through Cloudflare Realtime (an SFU): the streamer's browser publishes the camera in three qualities, each viewer pulls the one that fits, and nothing is recorded.
+
+- **Who is on screen:** the streamer plus up to three guests (`LIVE_MAX_GUESTS`). A viewer asks, the streamer accepts, the guest's camera joins; either side can end it.
+- **The room:** comments, reactions and the viewer count travel over Supabase Realtime. Everything that matters (comments, who is on screen, the end) is written by the server and signed, and each browser checks the signature, so nobody can speak for somebody else. If the channel is down the room falls back to asking the server every 8 seconds.
+- **Counts and limits:** viewers are counted by the server from a heartbeat every 15 seconds. A live ends by itself after 45 seconds without news from the streamer, or after 4 hours. `live_usage` keeps an estimate of the data sent; `/controle` shows it against the monthly cap (`live_limits`: 900 GB and 1080p by default), lists the lives on air and can stop one. When the cap is reached, lives on air drop to the lighter quality and new ones wait for the next month. The `lives` switch turns the feature off.
+- **Notifications:** followers get "X est en direct" (category "Directs" in Settings → Notifications), at most one per streamer every 30 minutes.
+
+Setup: in the Cloudflare dashboard create a Realtime SFU app, then set `CLOUDFLARE_REALTIME_APP_ID` and `CLOUDFLARE_REALTIME_APP_TOKEN` (server only) on the host. Run `supabase/migrations/0028_lives.sql` first: the Live entry points appear as soon as the two keys are set. Cost: Cloudflare gives 1,000 GB a month free, shared with the call relay, then bills $0.05 per GB; one viewer watching one hour in 1080p is about 1.3 GB.
+
+Code: `lib/live.ts` (Cloudflare calls, signing), `lib/live-actions.ts` (server actions), `lib/live-client.ts` (camera, receiving, reconnecting), `app/components/live`, `app/(app)/direct`. `node tests/lives.test.mjs` checks the migration as real database roles (notifications, private columns, viewer counting, the cap).
 
 ## Where things are
 
