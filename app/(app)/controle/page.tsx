@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Empty, PageHeader } from "@/app/components/shell/shell";
+import { Empty, PageHeader, Tabs } from "@/app/components/shell/shell";
 import { formatDate, timeAgo } from "@/lib/i18n";
 import { FEATURES, getSettings, type Feature } from "@/lib/settings";
 import { createClient, getViewer } from "@/lib/supabase/server";
@@ -117,15 +117,12 @@ export default async function ControlCenter({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <PageHeader title={c.title} back="/accueil" />
-      <nav className="flex overflow-x-auto border-b border-line" aria-label={c.title}>
-        {tabs.map((k) => (
-          <Link key={k} href={`/controle?onglet=${k}`} aria-current={tab === k ? "page" : undefined} className={`flex-none px-4 py-3 text-[14px] font-semibold ${tab === k ? "border-b-2 border-green text-ink" : "text-muted"} tap-row`}>
-            {c.tabs[k]}
-          </Link>
-        ))}
-        <Link href="/admin" className="flex-none px-4 py-3 text-[14px] font-semibold tap-row text-muted">{c.moderation} →</Link>
-      </nav>
+      {/* Moderation is a page of its own: a button in the header, so the strip keeps its room for the tabs. */}
+      <PageHeader title={c.title} back="/accueil">
+        <Link href="/admin" className="btn-soft btn-sm flex-none">{c.moderation}</Link>
+      </PageHeader>
+      {/* The same strip as home: the green bar slides, and the content swipes from one tab to the next. */}
+      <Tabs label={c.title} pager className="sub-bar bar border-b border-line" items={tabs.map((k) => ({ href: `/controle?onglet=${k}`, label: c.tabs[k], on: tab === k }))} />
       {tab === "direct" && owner && <Live supabase={supabase} lang={lang} ownerId={viewer.id} />}
       {tab === "apercu" && <Overview supabase={supabase} lang={lang} />}
       {tab === "vitesse" && <Speed supabase={supabase} lang={lang} />}

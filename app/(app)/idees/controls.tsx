@@ -1,7 +1,6 @@
 "use client";
 
 import Form from "next/form";
-import Link from "next/link";
 import { haptic } from "@/lib/haptics";
 
 export type Commune = { id: number; name: string };
@@ -33,24 +32,5 @@ export function CommuneFilter({ communes, communeId, label, kind }: { communes: 
         </select>
       </label>
     </Form>
-  );
-}
-
-/** Everything, problems or ideas: the three tabs of the page, each change felt in the hand. */
-export function FilterTabs({ label, items }: { label: string; items: { href: string; label: string; on: boolean }[] }) {
-  return (
-    <nav className="flex border-b border-line" aria-label={label}>
-      {items.map((x) => (
-        <Link
-          key={x.href}
-          href={x.href}
-          aria-current={x.on ? "page" : undefined}
-          onClick={() => haptic("selection")}
-          className={`tap-row flex flex-1 items-center justify-center py-3 text-center text-[14px] font-semibold ${x.on ? "border-b-2 border-green text-ink" : "text-muted"}`}
-        >
-          {x.label}
-        </Link>
-      ))}
-    </nav>
   );
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Empty, PageHeader } from "@/app/components/shell/shell";
+import { Empty, PageHeader, Tabs } from "@/app/components/shell/shell";
 import { communeById, departmentById, regionById } from "@/lib/ci-geo";
 import { attachProfiles, fetchAuthors } from "@/lib/data/people";
 import { formatDate, t as dict } from "@/lib/i18n";
@@ -38,13 +38,13 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <PageHeader title={t.admin.title} back="/accueil" />
-      <nav className="flex overflow-x-auto border-b border-line" aria-label={t.admin.title}>
-        {TABS.filter((k) => viewer.is_admin || !ADMIN_ONLY.includes(k)).map((k) => (
-          <Link key={k} href={`/admin?onglet=${k}`} aria-current={tab === k ? "page" : undefined} className={`flex-none px-4 py-3 text-[14px] font-semibold ${tab === k ? "border-b-2 border-green text-ink" : "text-muted"} tap-row`}>
-            {labels[k]}
-          </Link>
-        ))}
-      </nav>
+      {/* The same strip as home: the green bar slides, and the content swipes from one tab to the next. */}
+      <Tabs
+        label={t.admin.title}
+        pager
+        className="sub-bar bar border-b border-line"
+        items={TABS.filter((k) => viewer.is_admin || !ADMIN_ONLY.includes(k)).map((k) => ({ href: `/admin?onglet=${k}`, label: labels[k], on: tab === k }))}
+      />
       {tab === "signalements" && <ReportQueue supabase={supabase} lang={lang} kind={["post", "compte", "message"].includes(type ?? "") ? type : undefined} reason={motif && motif in t.report.reasons ? motif : undefined} />}
       {tab === "verifications" && viewer.is_admin && <Verifications supabase={supabase} lang={lang} />}
       {tab === "elus" && viewer.is_admin && <Officials supabase={supabase} lang={lang} />}
