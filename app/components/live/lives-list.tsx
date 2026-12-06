@@ -5,6 +5,7 @@ import { allowed, getSettings } from "@/lib/settings";
 import { createClient } from "@/lib/supabase/server";
 import type { FeedPost, LiveInfo, Profile } from "@/lib/types";
 import { Avatar } from "../ui/avatar";
+import { AutoRefresh } from "./auto-refresh";
 import { I } from "../ui/icons";
 import { LivePill, liveLength } from "./live-card";
 
@@ -57,9 +58,11 @@ export async function GoLiveButton({ viewer, lang, className = "" }: { viewer: P
 export async function LivesList({ viewer, lang, which }: { viewer: Profile | null; lang: Lang; which: "now" | "recent" }) {
   const fr = lang === "fr";
   const supabase = await createClient();
-  const list = (which === "now" ? await fetchLivesNow(supabase, viewer?.id ?? null) : await fetchRecentLives(supabase, viewer?.id ?? null)).filter((p): p is FeedPost & { live: LiveInfo } => Boolean(p.live));
+  // Every live on air (up to 100), not only a first screenful.
+  const list = (which === "now" ? await fetchLivesNow(supabase, viewer?.id ?? null, 100) : await fetchRecentLives(supabase, viewer?.id ?? null)).filter((p): p is FeedPost & { live: LiveInfo } => Boolean(p.live));
   return (
     <section className="px-3 pb-28 pt-3">
+      {which === "now" && <AutoRefresh />}
       <div className="mb-3 flex items-center justify-between gap-3 px-1">
         <p className="text-[14px] text-muted">
           {which === "now"

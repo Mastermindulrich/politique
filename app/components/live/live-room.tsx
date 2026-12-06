@@ -484,15 +484,37 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     return () => window.removeEventListener("beforeunload", ask);
   }, [isHost, ended]);
 
+  // "I asked to come on screen", remembered for this live in this tab (a reload keeps it). Not taken
+  // from the previous state: a late answer from the server can show "viewer" in between.
+  const askKey = `pq-live-asked-${liveId}`;
+  const asked = useRef(false);
+  useEffect(() => {
+    try {
+      asked.current = sessionStorage.getItem(askKey) === "1";
+    } catch {}
+  }, [askKey]);
+  const setAsked = (v: boolean) => {
+    asked.current = v;
+    try {
+      if (v) sessionStorage.setItem(askKey, "1");
+      else sessionStorage.removeItem(askKey);
+    } catch {}
+  };
+
   const ask = async () => {
     if (!me) return router.push("/connexion");
     haptic("light");
     if (state.me === "requested") {
+      setAsked(false);
       setState((s) => ({ ...s, me: "viewer" }));
       return void liveApi.leaveStage(liveId);
     }
+    setAsked(true);
     const r = await liveApi.requestStage(liveId);
-    if (!r?.ok) return fail(r?.error);
+    if (!r?.ok) {
+      setAsked(false);
+      return fail(r?.error);
+    }
     setState((s) => ({ ...s, me: "requested" }));
     toast({ text: t.askSent });
   };
@@ -533,7 +555,96 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     setJoining(false);
   };
 
+  // A viewer who asked to come on screen and is accepted goes on at once: the host's yes is the
+  // answer to their own request, so asking them to confirm again was one tap too many. An
+  // invitation the viewer did not ask for still asks first (the sheet below).
+  const [autoJoin, setAutoJoin] = useState(false);
+  const acceptRef = useRef(acceptInvite);
+  acceptRef.current = acceptInvite;
+  useEffect(() => {
+    if (state.me !== "invited" || ended || !asked.current) return;
+    asked.current = false;
+    try {
+      sessionStorage.removeItem(askKey);
+    } catch {}
+    setAutoJoin(true);
+    toast({ text: t.accepted });
+    void acceptRef.current().finally(() => setAutoJoin(false));
+  }, [state.me, ended, toast, t.accepted, askKey]);
+
+  // Swipe up for the next live, down for the previous one (the Live tab's order), like the short
+  // video apps. Only for someone watching: the streamer and the guests on screen stay put.
+  const [queue, setQueue] = useState<string[] | null>(null);
+  const [leaving, setLeaving] = useState(false);
+  const slide = useRef<HTMLDivElement>(null);
+  const canSwipe = !isHost && !ended && (state.me === "viewer" || state.me === "requested");
+  useEffect(() => {
+    if (!canSwipe) return;
+    let gone = false;
+    const load = () => void liveApi.liveQueue().then((q) => !gone && q && setQueue(q));
+    load();
+    const id = window.setInterval(load, 30_000);
+    return () => {
+      gone = true;
+      window.clearInterval(id);
+    };
+  }, [canSwipe]);
+  const neighbour = (dir: 1 | -1): string | null => {
+    if (!queue) return null;
+    const list = queue.includes(postId) ? queue : [postId, ...queue];
+    return list[list.indexOf(postId) + dir] ?? null;
+  };
+  const drag = useRef<{ x: number; y: number; t: number; dy: number; on: boolean } | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => {
+    if (!canSwipe || leaving || e.touches.length !== 1) return;
+    // The room locks page scroll itself (so "overlay-open" is always on here). Sheets are portalled:
+    // React still bubbles their touches to us, so keep only touches on the room's own DOM.
+    const el = e.target as HTMLElement;
+    if (!slide.current?.contains(el) || document.querySelector('[role="dialog"]')) return;
+    if (el.closest("button, a, input, textarea, form, [data-no-swipe]")) return;
+    drag.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), dy: 0, on: false };
+  };
+  const onTouchMove = (e: React.TouchEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.touches[0].clientX - d.x;
+    const dy = e.touches[0].clientY - d.y;
+    if (!d.on) {
+      // A clear vertical move decides; a sideways one belongs to the edge swipe back.
+      if (Math.abs(dy) < 12 || Math.abs(dy) < Math.abs(dx) * 1.3) {
+        if (Math.abs(dx) > 12) drag.current = null;
+        return;
+      }
+      d.on = true;
+    }
+    // Up = next (finger goes up, dy < 0). With nowhere to go, the room only gives a little.
+    d.dy = neighbour(dy < 0 ? 1 : -1) ? dy : dy * 0.25;
+    if (slide.current) {
+      slide.current.style.transition = "none";
+      slide.current.style.transform = `translate3d(0, ${d.dy}px, 0)`;
+    }
+  };
+  const onTouchEnd = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d?.on || !slide.current) return;
+    const el = slide.current;
+    const fast = Math.abs(d.dy) / Math.max(1, Date.now() - d.t) > 0.5;
+    const dir: 1 | -1 = d.dy < 0 ? 1 : -1;
+    const to = neighbour(dir);
+    el.style.transition = "transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1)";
+    if (to && (Math.abs(d.dy) > window.innerHeight * 0.18 || (fast && Math.abs(d.dy) > 40))) {
+      haptic("light");
+      setLeaving(true);
+      el.style.transform = `translate3d(0, ${dir === 1 ? "-100%" : "100%"}, 0)`;
+      router.replace(`/direct/${to}`);
+    } else {
+      el.style.transform = "translate3d(0, 0, 0)";
+    }
+  };
+
   const declineInvite = () => {
+    setAsked(false);
     setState((s) => ({ ...s, me: "viewer" }));
     void liveApi.leaveStage(liveId).then(() => receiver.current?.sync());
   };
@@ -624,7 +735,10 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
 
   return (
     <div className="kb-fit fixed inset-0 z-[60] flex bg-black text-white" role="region" aria-label={t.live}>
-      <div className="relative min-w-0 flex-1">
+      {leaving && (
+        <p className="absolute inset-0 flex items-center justify-center" aria-live="polite"><Spinner /></p>
+      )}
+      <div ref={slide} className="relative min-w-0 flex-1 will-change-transform" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd} onTouchCancel={onTouchEnd}>
         {/* Faces */}
         <div ref={stage} className={`absolute inset-x-0 top-0 ${many ? "bottom-[40%] lg:bottom-0" : "bottom-0"}`}>
           <div className={`grid h-full w-full gap-0.5 ${grid}`}>
@@ -723,6 +837,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
         {/* Comments and controls */}
         {!ended && (
           <div
+            data-no-swipe
             className={`absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end px-3 ${many ? "top-[60%] bg-black pt-2 lg:top-auto lg:bg-transparent lg:bg-gradient-to-t lg:from-black/70 lg:to-transparent lg:pt-16" : "bg-gradient-to-t from-black/75 via-black/35 to-transparent pt-16"}`}
             style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 10px)" }}
           >
@@ -833,7 +948,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
       </Sheet>
 
       {/* Invited on screen */}
-      <Sheet open={(state.me === "invited" || state.me === "guest") && !ended && !onScreen} onClose={() => !joining && declineInvite()} label={host ? t.inviteTitle(host.display_name) : t.join}>
+      <Sheet open={(state.me === "invited" || state.me === "guest") && !ended && !onScreen && !autoJoin} onClose={() => !joining && declineInvite()} label={host ? t.inviteTitle(host.display_name) : t.join}>
         <div className="px-5 pb-6 pt-2 text-center text-ink">
           {host && <Avatar src={host.avatar_url} name={host.display_name} size={64} className="mx-auto" />}
           <p className="mt-3 text-[18px] font-bold">{host ? t.inviteTitle(host.display_name) : t.join}</p>
