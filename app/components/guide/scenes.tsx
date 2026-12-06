@@ -165,11 +165,10 @@ function CallControls({ show = true, more = false }: { show?: boolean; more?: bo
 
 const glass: React.CSSProperties = { background: "rgba(20,22,26,.62)", backdropFilter: "blur(16px) saturate(1.6)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,.14), 0 12px 30px rgba(0,0,0,.4)" };
 
-/** The ⋯ panel: reactions on top, then Effets, Fenêtre flottante, Mode micro, Qualité, Chiffré. */
+/** The ⋯ panel as on a phone: reactions on top, then Effets, Mode micro, Qualité, Chiffré (the floating window is for computers only). */
 function MorePanel({ open, fr, hot = -1, picked = -1 }: { open: boolean; fr: boolean; hot?: number; picked?: number }) {
   const rows: [React.ReactNode, string, string?][] = [
     [<MoreIcons.sparkles key="i" className="h-[11px] w-[11px]" />, fr ? "Effets" : "Effects"],
-    [<MoreIcons.minimize key="i" className="h-[11px] w-[11px]" />, fr ? "Fenêtre flottante" : "Floating window"],
     [<MoreIcons.micMode key="i" className="h-[11px] w-[11px]" />, fr ? "Mode micro" : "Mic mode", fr ? "Isolation de la voix" : "Voice isolation"],
     [<MoreIcons.chart key="i" className="h-[11px] w-[11px]" />, fr ? "Qualité de l'appel" : "Call quality", fr ? "Bonne connexion" : "Good connection"],
     [<MoreIcons.lock key="i" className="h-[11px] w-[11px]" />, fr ? "Chiffré de bout en bout" : "End-to-end encrypted"],
@@ -181,7 +180,7 @@ function MorePanel({ open, fr, hot = -1, picked = -1 }: { open: boolean; fr: boo
         <At key={e} x={EMO_X[i]} y={EMO_Y} w={24} className="text-[15px] leading-none transition-transform duration-200" style={{ transform: picked === i ? "scale(1.45)" : "none" }}>{e}</At>
       ))}
       <At x={EMO_X[6]} y={EMO_Y} w={20} className="rounded-full bg-white/15"><MoreIcons.plus className="h-[10px] w-[10px]" /></At>
-      <span className="absolute rounded-[14px]" style={{ left: 9, top: ROW_Y[0] - 16, width: 184, height: 128, ...glass }} />
+      <span className="absolute rounded-[14px]" style={{ left: 9, top: ROW_Y[0] - 16, width: 184, height: 104, ...glass }} />
       {rows.map(([icon, label, sub], i) => (
         <At key={label} x={101} y={ROW_Y[i]} w={176} h={22} className={`!justify-start gap-2 rounded-[9px] px-2 transition-colors duration-200 ${hot === i ? "bg-white/20" : ""}`}>
           {icon}
@@ -797,29 +796,24 @@ export function GroupScene({ fr, paused, onLength }: SceneProps) {
 }
 
 // ------------------------------------------------------------------------------------------------
-// 6. Floating window
+// 6. Minimize: the call becomes a small window over POLITIQUE
 // ------------------------------------------------------------------------------------------------
 
 export function PipScene({ fr, paused, onLength }: SceneProps) {
   const [f, setF] = useFinger();
-  const [more, setMore] = useState(false);
-  const [hot, setHot] = useState(-1);
   const [box, setBox] = useState<"full" | "tr" | "bl">("full");
   usePlay(
     () =>
       timeline()
-        .wait(800)
-        .tap(setF, CTL_X[0], CTL_Y, () => setMore(true))
-        .wait(450)
-        .tap(setF, 70, ROW_Y[1], () => setHot(1), { glide: 420 })
-        .do(() => { setMore(false); setBox("tr"); })
+        .wait(900)
+        .tap(setF, MINI.x, MINI.y, () => setBox("tr"))
         .wait(1300)
         .tap(setF, 152, 92, undefined, { hold: 120 })
         .drag(setF, 50, 300, () => setBox("bl"))
         .wait(500)
         .hide(setF)
         .end(2300),
-    () => { setMore(false); setHot(-1); setBox("full"); setF(FINGER); },
+    () => { setBox("full"); setF(FINGER); },
     paused,
     onLength,
   );
@@ -827,24 +821,13 @@ export function PipScene({ fr, paused, onLength }: SceneProps) {
   const pos = full ? { left: 0, top: 0, width: 202, height: 432, r: 0 } : box === "tr" ? { left: 114, top: 38, width: 76, height: 108, r: 14 } : { left: 12, top: 246, width: 76, height: 108, r: 14 };
   return (
     <Phone>
-      <HomeScreen>
-        <div className="absolute inset-x-[12px] top-[40px] rounded-[18px] bg-white/15 p-3 text-white">
-          <p className="text-[9.5px] font-bold uppercase tracking-wide text-white/80">{fr ? "Plans" : "Maps"}</p>
-          <div className="relative mt-2 h-[64px] overflow-hidden rounded-xl bg-[linear-gradient(135deg,#bfe3ff,#e9f5d9)]">
-            <span className="absolute left-[10%] top-[60%] h-[3px] w-[80%] -rotate-12 rounded bg-white" />
-            <span className="absolute left-[40%] top-[10%] h-[80%] w-[3px] rotate-12 rounded bg-white" />
-            <span className="absolute left-[56%] top-[34%] h-2.5 w-2.5 rounded-full bg-[#E5484D] ring-2 ring-white" />
-          </div>
-        </div>
-      </HomeScreen>
-      <StatusBar />
+      <ChatScreen fr={fr} />
       <div className="absolute z-10 overflow-hidden" style={{ left: pos.left, top: pos.top, width: pos.width, height: pos.height, borderRadius: pos.r, boxShadow: full ? "none" : "0 14px 34px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,255,255,.35)", transition: "all .75s cubic-bezier(.45,0,.2,1)" }}>
         <div className="absolute left-1/2 top-1/2 h-[432px] w-[202px] origin-center" style={{ transform: `translate(-50%,-50%) scale(${full ? 1 : 0.42})`, transition: "transform .75s cubic-bezier(.45,0,.2,1)" }}>
           <Stage />
           {full && <SelfTile />}
           {full && <CallTop title="Awa Traoré" status={`5:07 · ${fr ? "chiffré" : "encrypted"}`} />}
-          {full && <CallControls more={more} />}
-          {full && <MorePanel open={more} fr={fr} hot={hot} />}
+          {full && <CallControls />}
         </div>
       </div>
       <FingerDot f={f} />

@@ -312,6 +312,10 @@ export class GroupSession {
     void this.tuneAll();
   }
 
+  setAudioTrack(track: MediaStreamTrack | null) {
+    for (const l of this.links.values()) void l.audioTx?.sender.replaceTrack(track);
+  }
+
   setMedia(m: MemberMedia) {
     this.media = m;
     this.send("media", m);

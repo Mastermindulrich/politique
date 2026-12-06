@@ -244,6 +244,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     // The camera goes through the effects the member picked last time (if any) before it is sent.
     const cam = s.getVideoTracks()[0] ?? null;
     rawCam.current = cam;
+    s.getTracks().forEach(watchTrack);
     if (cam) {
       const out = await route(cam);
       if (out !== cam) {
@@ -256,6 +257,21 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     return s;
   }
 
+  /** The effects engine, made on first use. If the phone takes its graphics memory back mid-call, the plain camera is sent again. */
+  function engine(): EffectsEngine {
+    if (!fx.current || fx.current.failed) {
+      const e = new EffectsEngine();
+      e.onStatus = setFxStatus;
+      e.onFail = () => {
+        if (fx.current === e) fx.current = null;
+        const cam = rawCam.current;
+        if (cam && cam.readyState === "live" && !viewRef.current.sharing) void sendVideo(cam);
+      };
+      fx.current = e;
+    }
+    return fx.current;
+  }
+
   /** The track to send for this camera track: itself, or the effects canvas when an effect is on. */
   async function route(cam: MediaStreamTrack): Promise<MediaStreamTrack> {
     if (!hasEffects(effectsRef.current)) {
@@ -263,16 +279,64 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       return cam;
     }
     try {
-      if (!fx.current) {
-        fx.current = new EffectsEngine();
-        fx.current.onStatus = setFxStatus;
-      }
-      return await fx.current.start(cam, effectsRef.current);
+      const out = await engine().start(cam, effectsRef.current);
+      setFxStatus((x) => (x === "error" ? "idle" : x));
+      return out;
     } catch (e) {
       console.warn("effects off", e);
+      fx.current?.stop();
       setFxStatus("error");
       return cam;
     }
+  }
+
+  /**
+   * The system can take the microphone or camera away mid-call (a phone call, another app using the
+   * camera, the app sent to the background). When a track has ended, open a new one and put it in the
+   * call, without renegotiating: the other person just hears and sees us again.
+   */
+  const healing = useRef(false);
+  async function healMedia() {
+    const v = viewRef.current;
+    const stream = local.current;
+    if (!stream || healing.current || v.phase === "idle" || v.phase === "ended" || v.phase === "incoming") return;
+    healing.current = true;
+    try {
+      const mic = stream.getAudioTracks()[0];
+      if (!mic || mic.readyState === "ended") {
+        try {
+          const s = await navigator.mediaDevices.getUserMedia({ audio: AUDIO_CONSTRAINTS });
+          const t = s.getAudioTracks()[0];
+          if (t && local.current === stream) {
+            trace(callRef.current?.id ?? groupInfo.current?.id, "mic-reopened");
+            if (mic) stream.removeTrack(mic);
+            t.enabled = viewRef.current.micOn;
+            stream.addTrack(t);
+            watchTrack(t);
+            await session.current?.setAudioTrack(t);
+            group.current?.setAudioTrack(t);
+            setStreams((x) => ({ ...x, local: new MediaStream(stream.getTracks()) }));
+          } else t?.stop();
+        } catch {
+          // refused or busy (a phone call is still on): tried again on the next return to the app
+        }
+      }
+      const now = viewRef.current;
+      if (now.camOn && !now.sharing && (!rawCam.current || rawCam.current.readyState === "ended")) {
+        trace(callRef.current?.id ?? groupInfo.current?.id, "camera-reopened");
+        await setCamera(true, now.facing);
+      }
+    } finally {
+      healing.current = false;
+    }
+  }
+  const healRef = useRef(healMedia);
+  healRef.current = healMedia;
+  /** Heal at once when a track ends while the member is looking; otherwise on the way back to the app. */
+  function watchTrack(t: MediaStreamTrack) {
+    t.addEventListener("ended", () => {
+      if (document.visibilityState === "visible") window.setTimeout(() => void healRef.current(), 300);
+    });
   }
 
   /** Puts a new outgoing video track in the call and in my preview. */
@@ -610,6 +674,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       try {
         const v = await navigator.mediaDevices.getUserMedia({ video: { ...VIDEO_CONSTRAINTS, facingMode: facing } });
         rawCam.current = v.getVideoTracks()[0] ?? null;
+        if (rawCam.current) watchTrack(rawCam.current);
       } catch {
         rawCam.current = null;
       }
@@ -639,6 +704,24 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
 
   const toggleCam = useCallback(() => void setCamera(!viewRef.current.camOn), [setCamera]);
   const flip = useCallback(() => void setCamera(true, viewRef.current.facing === "user" ? "environment" : "user"), [setCamera]);
+
+  // Back in the app (from another app, the lock screen or a phone call): wake the effects player and
+  // reopen a microphone or camera the system took away.
+  useEffect(() => {
+    const back = () => {
+      if (document.visibilityState !== "visible") return;
+      const p = viewRef.current.phase;
+      if (p === "idle" || p === "ended" || p === "incoming") return;
+      fx.current?.resume();
+      window.setTimeout(() => void healRef.current(), 400);
+    };
+    document.addEventListener("visibilitychange", back);
+    window.addEventListener("pageshow", back);
+    return () => {
+      document.removeEventListener("visibilitychange", back);
+      window.removeEventListener("pageshow", back);
+    };
+  }, []);
 
   // Leaving or reloading the page ends the call properly for the other person.
   useEffect(() => {
@@ -852,12 +935,8 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     if (local.current?.getVideoTracks()[0] !== out) await sendVideo(out);
   }
   async function pickPhoto(f: File) {
-    if (!fx.current) {
-      fx.current = new EffectsEngine();
-      fx.current.onStatus = setFxStatus;
-    }
     try {
-      await fx.current.setPhoto(f);
+      await engine().setPhoto(f);
       await applyEffects({ ...effectsRef.current, bg: "photo" });
     } catch {
       setFxStatus("error");

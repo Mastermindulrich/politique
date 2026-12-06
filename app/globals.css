@@ -413,6 +413,18 @@ select,
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+  /* A rounded frame that holds a call video (my corner tile, the minimized call). Safari draws a
+     video in its own layer, and inside a rounded "overflow: hidden" box that layer could end up
+     unclipped, black or as a small rectangle. Its own compositing layer, plus the radius on the
+     video itself, keeps the picture filling the frame. */
+  .call-vclip {
+    isolation: isolate;
+    transform: translateZ(0);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+  }
+  .call-vclip > video {
+    border-radius: inherit;
+  }
   /* Clear glass, for the small things that float over the page (the phone tab bar, round
      buttons): thinner and less blurred, so what scrolls behind stays recognisable, as in the
      tab bars of iOS 27 apps. The backdrop is lightened (dark theme: darkened) to keep the icons

@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { CallDict } from "@/lib/call-i18n";
 import { BACKGROUNDS, BG_SWATCH, FACES, FILTERS, FILTER_CSS, type BgId, type EffectsState, type EffectsStatus, type FaceId, type FilterId } from "@/lib/call-effects";
 import { MoreIcons } from "./call-parts";
 import { CallIcons } from "./call-parts";
+import { useMediaEl } from "./use-media-el";
 
 const FACE_ICON: Record<FaceId, string> = {
   none: "", puppy: "🐶", hearts: "😍", shades: "🕶️", crown: "👑", civ: "🇨🇮", tears: "😢", party: "🥳", moustache: "🥸", blush: "☺️", tongue: "😛",
@@ -23,15 +24,9 @@ export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onP
   onChange: (s: EffectsState) => void; onPhoto: (f: File) => void; onFlip: () => void; canFlip: boolean; onClose: () => void;
 }) {
   const [tab, setTab] = useState<Tab>(state.face !== "none" ? "faces" : state.bg !== "none" ? "bg" : "filters");
-  const video = useRef<HTMLVideoElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const trackId = stream?.getVideoTracks()[0]?.id;
-  useEffect(() => {
-    const el = video.current;
-    if (!el) return;
-    if (el.srcObject !== stream) el.srcObject = stream;
-    if (stream) void el.play().catch(() => {});
-  }, [stream, trackId]);
+  const video = useMediaEl<HTMLVideoElement>(stream, trackId);
 
   const set = (p: Partial<EffectsState>) => onChange({ ...state, ...p });
   const Toggle = ({ on, label, onClick, children }: { on: boolean; label: string; onClick: () => void; children: React.ReactNode }) => (
@@ -75,7 +70,10 @@ export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onP
       </div>
 
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-8 py-5">
-        <video ref={video} autoPlay playsInline muted aria-label={t.you} className={`max-h-full w-auto max-w-full rounded-[26px] bg-black object-cover shadow-2xl ${mirrored ? "-scale-x-100" : ""}`} style={{ aspectRatio: "3 / 4" }} />
+        {/* The frame has the size; the video only fills it (Safari can mis-size a video sized by its own aspect ratio). */}
+        <div className="call-vclip relative aspect-[3/4] h-full max-h-full max-w-full overflow-hidden rounded-[26px] bg-black shadow-2xl">
+          <video ref={video} autoPlay playsInline muted disablePictureInPicture disableRemotePlayback aria-label={t.you} className={`absolute inset-0 h-full w-full object-cover ${mirrored ? "-scale-x-100" : ""}`} />
+        </div>
         {status === "loading" && (
           <p className="absolute bottom-8 flex items-center gap-2 rounded-full bg-black/60 px-3.5 py-1.5 text-[13px]">
             <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />

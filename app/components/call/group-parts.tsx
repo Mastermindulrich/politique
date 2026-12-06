@@ -1,23 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Avatar } from "@/app/components/ui/avatar";
 import { SmartImg } from "@/app/components/ui/smart-img";
 import { callableContacts, type Peer } from "@/lib/call-actions";
 import type { CallDict } from "@/lib/call-i18n";
 import type { Member } from "@/lib/group-call";
 import { CallIcons, MoreIcons } from "./call-parts";
+import { useMediaEl } from "./use-media-el";
 
 function Media({ stream, kind, className, mirrored }: { stream: MediaStream | null; kind: "video" | "audio"; className?: string; mirrored?: boolean }) {
-  const ref = useRef<HTMLVideoElement & HTMLAudioElement>(null);
   const tick = stream?.getTracks().map((x) => x.id).join();
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (el.srcObject !== stream) el.srcObject = stream;
-    if (stream) void el.play().catch(() => {});
-  }, [stream, tick]);
-  return kind === "audio" ? <audio ref={ref} autoPlay playsInline className="hidden" /> : <video ref={ref} autoPlay playsInline muted className={`${className ?? ""} ${mirrored ? "-scale-x-100" : ""}`} />;
+  const ref = useMediaEl<HTMLVideoElement & HTMLAudioElement>(stream, tick);
+  return kind === "audio" ? (
+    <audio ref={ref} autoPlay playsInline className="hidden" />
+  ) : (
+    <video ref={ref} autoPlay playsInline muted disablePictureInPicture disableRemotePlayback x-webkit-airplay="deny" className={`${className ?? ""} ${mirrored ? "-scale-x-100" : ""}`} />
+  );
 }
 
 type Tile = { key: string; peer: Peer; stream: MediaStream | null; cam: boolean; mic: boolean; speaking: boolean; me?: boolean; waiting?: boolean; connecting?: boolean };
