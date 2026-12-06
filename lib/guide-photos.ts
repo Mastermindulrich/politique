@@ -29,7 +29,7 @@ export type GuidePhotoId =
   | "photo-alloco"
   | "photo-plage";
 
-const READY = new Set<GuidePhotoId>([]);
+const READY = new Set<GuidePhotoId>(["ciel-abidjan", "appel-awa", "appel-moi"]);
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -43,7 +43,7 @@ export function guidePhoto(id: GuidePhotoId): string | null {
 export const ME_PHOTO: GuidePhotoId = "appel-moi";
 
 export const CAST_PHOTO: Record<string, [GuidePhotoId, string]> = {
-  "Awa Traoré": ["appel-awa", "50% 34%"],
+  "Awa Traoré": ["appel-awa", "52% 36%"],
   "Yao Kouassi": ["groupe-yao", "50% 34%"],
   "Aya Koné": ["groupe-aya", "50% 34%"],
   "Moussa Diabaté": ["groupe-moussa", "50% 34%"],
@@ -56,7 +56,7 @@ export const CAST_PHOTO: Record<string, [GuidePhotoId, string]> = {
 export function castPhoto(name: string): [string, string] | null {
   if (!name) {
     const me = guidePhoto(ME_PHOTO);
-    return me ? [me, "50% 34%"] : null;
+    return me ? [me, "50% 30%"] : null;
   }
   const key = Object.keys(CAST_PHOTO).find((k) => k === name || k.split(" ")[0] === name);
   if (!key) return null;

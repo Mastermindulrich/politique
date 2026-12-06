@@ -575,6 +575,17 @@ const BG_ID: Bg[] = ["room", "blurLight", "blur", "studio", "flag"];
 function MePreview({ bg, face }: { bg: Bg; face: "none" | "crown" | "shades" }) {
   const cut = guidePhoto("appel-moi-detouree");
   const room = guidePhoto("bureau-vide");
+  const me = guidePhoto("appel-moi");
+  // My photo without its cut-out yet: the photo and the face effects, the background left as it is.
+  if (me && (!cut || !room))
+    return (
+      <div className="gx-live absolute inset-0">
+        <Snap src={me} pos="50% 30%" />
+        {face === "crown" && <span key="crown" className="absolute left-1/2 top-[-2%] -ml-[22px] text-[44px] leading-none" style={{ animation: "gx-pop .5s cubic-bezier(.34,1.56,.64,1) both" }}>👑</span>}
+        {face === "shades" && <span key="shades" className="absolute left-1/2 top-[18%] -ml-[25px] text-[50px] leading-none" style={{ animation: "gx-pop .5s cubic-bezier(.34,1.56,.64,1) both" }}>🕶️</span>}
+        <Lens />
+      </div>
+    );
   if (!cut || !room)
     return (
       <>
