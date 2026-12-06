@@ -35,6 +35,10 @@
 	<string>POLITIQUE utilise l'appareil photo pour les appels vidéo, votre photo de profil et les photos et vidéos que vous publiez.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>POLITIQUE utilise le micro pour les appels vocaux et vidéo et pour les vidéos que vous publiez.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>POLITIQUE utilise votre position, seulement quand vous le demandez, pour vous montrer ce qui est près de vous : pharmacies de garde, services et élus de votre commune.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>POLITIQUE enregistre dans vos photos les images que vous choisissez de garder.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>POLITIQUE accède à vos photos pour que vous puissiez choisir une image à publier ou une photo de profil.</string>
 	<key>UIApplicationSceneManifest</key>

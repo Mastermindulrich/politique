@@ -545,6 +545,22 @@ export function ComposeFab({ lang }: { lang: Lang }) {
   const pathname = usePathname();
   const t = dict(lang);
   useDialog(open, () => setOpen(false));
+  // "Publier" from the app icon's quick actions (long press on the icon, mobile/ios SceneDelegate)
+  // arrives as ?publier=1: open the composer and take the flag off the address.
+  useEffect(() => {
+    const take = () => {
+      const q = new URLSearchParams(location.search);
+      if (!q.has("publier")) return;
+      q.delete("publier");
+      const rest = q.toString();
+      window.history.replaceState(window.history.state, "", `${location.pathname}${rest ? `?${rest}` : ""}${location.hash}`);
+      setOpen(true);
+    };
+    take();
+    const ask = () => setOpen(true);
+    window.addEventListener("politique:compose", ask);
+    return () => window.removeEventListener("politique:compose", ask);
+  }, [pathname]);
   // A post page has its own reply box at the bottom; the button would cover it and invite a new post instead of a reply.
   if (pathname.startsWith("/p/") || pathname.startsWith("/messages/") || pathname.startsWith("/parametres") || pathname.startsWith("/controle") || pathname.startsWith("/admin")) return null;
   return (

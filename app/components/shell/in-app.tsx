@@ -181,7 +181,16 @@ export function InAppShell() {
     };
     document.addEventListener("click", onClick, true);
 
-    const links = listenAppLinks((path) => router.push(path));
+    const links = listenAppLinks((path) => {
+      // "Publier" from the app icon's quick actions while that page is already open: no
+      // navigation (only ?publier=1 would change, which nothing watches), the composer is told.
+      const to = new URL(path, location.origin);
+      if (to.searchParams.has("publier") && to.pathname === location.pathname) {
+        window.dispatchEvent(new Event("politique:compose"));
+        return;
+      }
+      router.push(path);
+    });
 
     // While the keyboard is up, the tab bar and the compose button step out of the way instead of
     // floating over the keyboard, the way they do in every chat app.

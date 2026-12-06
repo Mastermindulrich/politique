@@ -13,6 +13,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Opened by a politique-ci.com link or a notification tap: the web view starts on that page
         // instead of loading the feed first and jumping to it.
         main.launchLink = Self.launchLink(connectionOptions)
+        // Opened from a quick action (long press on the app icon): straight to that page.
+        if let item = connectionOptions.shortcutItem, let link = Self.shortcutLink(item) {
+            main.launchLink = link
+        }
+        Self.installShortcuts()
         window?.rootViewController = main
         window?.makeKeyAndVisible()
 
@@ -34,6 +39,49 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             return c
         }
         return nil
+    }
+
+    // MARK: - Quick actions on the app icon
+
+    private static let site = "https://www.politique-ci.com"
+
+    /// Long press on the app icon: the four things people open the app for. Set from code so the
+    /// titles follow the phone's language (French unless the phone is in another language).
+    static func installShortcuts() {
+        let french = (Locale.preferredLanguages.first ?? "fr").lowercased().hasPrefix("fr")
+        let items: [(type: String, path: String, fr: String, en: String, symbol: String)] = [
+            ("publier", "/accueil?publier=1", "Publier", "New post", "square.and.pencil"),
+            ("messages", "/messages", "Messages", "Messages", "bubble.left.and.bubble.right"),
+            ("rechercher", "/explorer", "Rechercher", "Search", "magnifyingglass"),
+            ("commune", "/ma-commune", "Ma commune", "My town", "building.columns"),
+        ]
+        UIApplication.shared.shortcutItems = items.map { item in
+            UIApplicationShortcutItem(
+                type: "com.politiqueci.app.\(item.type)",
+                localizedTitle: french ? item.fr : item.en,
+                localizedSubtitle: nil,
+                icon: UIApplicationShortcutIcon(systemImageName: item.symbol),
+                userInfo: ["path": item.path as NSString]
+            )
+        }
+    }
+
+    static func shortcutLink(_ item: UIApplicationShortcutItem) -> URLComponents? {
+        guard let path = item.userInfo?["path"] as? String, path.hasPrefix("/"), !path.hasPrefix("//") else { return nil }
+        return URLComponents(string: site + path)
+    }
+
+    /// A quick action while the app is already running: handed to the page like a tapped
+    /// politique-ci.com link (Capacitor's App plugin, "appUrlOpen" in lib/native.ts on the site).
+    func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
+        guard let url = Self.shortcutLink(shortcutItem)?.url else {
+            completionHandler(false)
+            return
+        }
+        let activity = NSUserActivity(activityType: NSUserActivityTypeBrowsingWeb)
+        activity.webpageURL = url
+        SceneDelegateProxy.shared.scene(windowScene, continue: activity)
+        completionHandler(true)
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {

@@ -31,7 +31,17 @@
     document.getElementById("b").textContent = "POLITIQUE needs the internet. Check your connection and try again.";
     document.getElementById("r").textContent = "Try again";
   }
-  function retry() { location.href = "https://www.politique-ci.com/accueil"; }
+  // The app passes the page that could not be reached (?to=/messages/...): trying again goes back
+  // there, not to the feed. Only a path on the site is accepted.
+  var to = new URLSearchParams(location.search).get("to") || "";
+  if (to.charAt(0) !== "/" || to.charAt(1) === "/" || to.charAt(1) === "\\") to = "/accueil";
+  var busy = false;
+  function retry() {
+    if (busy) return;
+    busy = true;
+    document.getElementById("r").textContent = en ? "Connecting…" : "Connexion…";
+    location.href = "https://www.politique-ci.com" + to;
+  }
   document.getElementById("r").addEventListener("click", retry);
   window.addEventListener("online", retry);
 </script>
