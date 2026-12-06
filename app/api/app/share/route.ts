@@ -1,0 +1,74 @@
+import { after, NextResponse, type NextRequest } from "next/server";
+import { appTokenUser } from "@/lib/app-token";
+import { fetchPreview, firstUrl } from "@/lib/link-preview";
+import { createServiceClient } from "@/lib/supabase/server";
+import type { Media } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
+export const maxDuration = 30;
+
+const MAX_PHOTOS = 4;
+const MAX_BYTES = 15 * 1024 * 1024;
+const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/heic": "heic", "image/webp": "webp" };
+
+/**
+ * "Partager sur POLITIQUE" from another app's share sheet (mobile/ios/App/PolitiqueShare): text, a
+ * link and up to four photos become a post of the member signed in to the app.
+ *
+ * Called by the share extension with the app's device token (lib/app-token.ts). The service role
+ * writes the post, so the rules the database applies to a member's own insert (posts_insert and
+ * switch_posts policies) are checked here first: not suspended, posting switched on. The extension
+ * re-encodes photos as JPEG, which drops their location and other hidden data.
+ */
+export async function POST(req: NextRequest) {
+  const uid = appTokenUser(req);
+  if (!uid) return NextResponse.json({ error: "signed_out" }, { status: 401 });
+  const db = createServiceClient();
+  if (!db) return NextResponse.json({ error: "unavailable" }, { status: 503 });
+
+  const form = await req.formData().catch(() => null);
+  if (!form) return NextResponse.json({ error: "invalid" }, { status: 400 });
+  const text = String(form.get("text") ?? "").trim().slice(0, 1000);
+  const photos = form.getAll("photo").filter((f): f is File => typeof f !== "string").slice(0, MAX_PHOTOS);
+  if (!text && !photos.length) return NextResponse.json({ error: "empty" }, { status: 400 });
+
+  const [{ data: profile }, suspended, allowed] = await Promise.all([
+    db.from("profiles").select("id, lang").eq("id", uid).maybeSingle(),
+    db.rpc("is_suspended", { uid }),
+    db.rpc("feature_allowed", { k: "posting" }),
+  ]);
+  if (!profile) return NextResponse.json({ error: "signed_out" }, { status: 401 });
+  if (suspended.data === true) return NextResponse.json({ error: "suspended" }, { status: 403 });
+  if (allowed.data === false) return NextResponse.json({ error: "posting_off" }, { status: 403 });
+
+  const media: Media[] = [];
+  for (const f of photos) {
+    const ext = TYPES[f.type];
+    if (!ext || f.size > MAX_BYTES) continue;
+    const path = `${uid}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const { error } = await db.storage.from("politique-media").upload(path, f, { contentType: f.type, cacheControl: "31536000" });
+    if (error) continue;
+    const w = Number(form.get(`w${media.length}`)) || undefined;
+    const h = Number(form.get(`h${media.length}`)) || undefined;
+    media.push({ type: "image", url: db.storage.from("politique-media").getPublicUrl(path).data.publicUrl, ...(w && h ? { width: w, height: h } : {}) });
+  }
+  if (!text && !media.length) return NextResponse.json({ error: "upload" }, { status: 400 });
+
+  const { data, error } = await db
+    .from("posts")
+    .insert({ author_id: uid, kind: "post", text, media, visibility: "public", lang: (profile as { lang?: string }).lang === "en" ? "en" : "fr" })
+    .select("id")
+    .single();
+  if (error || !data) return NextResponse.json({ error: "insert" }, { status: 500 });
+  const id = (data as { id: string }).id;
+  console.log(`app-share u=${uid.slice(0, 8)} post=${id.slice(0, 8)} photos=${media.length}`);
+
+  const url = !media.length ? firstUrl(text) : null;
+  if (url) {
+    after(async () => {
+      const preview = await fetchPreview(url, 3000);
+      if (preview) await db.from("posts").update({ link: preview }).eq("id", id);
+    });
+  }
+  return NextResponse.json({ id, url: `/p/${id}` });
+}

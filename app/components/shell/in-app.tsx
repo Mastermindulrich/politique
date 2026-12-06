@@ -191,6 +191,8 @@ export function InAppShell() {
       if (!(e.target as HTMLElement | null)?.closest?.("form[data-signout]")) return;
       navigator.serviceWorker?.controller?.postMessage({ kind: "forget" });
       void caches?.delete("pq-pages-v1").catch(() => {});
+      // …and the widgets and share sheet stop acting for this account.
+      void (shell as unknown as { setDeviceToken?: (o: { token: string }) => Promise<void> } | null)?.setDeviceToken?.({ token: "" }).catch(() => {});
     };
     document.addEventListener("submit", onSubmit, true);
 
