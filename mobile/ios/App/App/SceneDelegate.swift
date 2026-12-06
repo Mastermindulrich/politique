@@ -13,6 +13,14 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Opened by a politique-ci.com link or a notification tap: the web view starts on that page
         // instead of loading the feed first and jumping to it.
         main.launchLink = Self.launchLink(connectionOptions)
+        // Opened by a widget tap: straight to that page (an "Appeler" tap still dials once running).
+        if let url = connectionOptions.urlContexts.first?.url {
+            if url.scheme == "https", let host = url.host?.lowercased(), Self.linkHosts.contains(host) {
+                main.launchLink = URLComponents(url: url, resolvingAgainstBaseURL: false)
+            } else if url.scheme == "tel" {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { UIApplication.shared.open(url) }
+            }
+        }
         // Opened from a quick action (long press on the app icon): straight to that page.
         if let item = connectionOptions.shortcutItem, let link = Self.shortcutLink(item) {
             main.launchLink = link
@@ -85,7 +93,25 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-        SceneDelegateProxy.shared.scene(scene, openURLContexts: URLContexts)
+        var rest = Set<UIOpenURLContext>()
+        for context in URLContexts {
+            if !Self.openFromWidget(context.url, scene: scene) { rest.insert(context) }
+        }
+        if !rest.isEmpty { SceneDelegateProxy.shared.scene(scene, openURLContexts: rest) }
+    }
+
+    /// A tap in a widget: a page of the site (shown like a tapped link) or "Appeler" (tel:).
+    @discardableResult
+    static func openFromWidget(_ url: URL, scene: UIScene) -> Bool {
+        if url.scheme == "tel" {
+            UIApplication.shared.open(url)
+            return true
+        }
+        guard url.scheme == "https", let host = url.host?.lowercased(), linkHosts.contains(host) else { return false }
+        let activity = NSUserActivity(activityType: NSUserActivityTypeBrowsingWeb)
+        activity.webpageURL = url
+        SceneDelegateProxy.shared.scene(scene, continue: activity)
+        return true
     }
 
     func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {

@@ -47,6 +47,10 @@
 	<string>POLITIQUE enregistre dans vos photos les images que vous choisissez de garder.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>POLITIQUE accède à vos photos pour que vous puissiez choisir une image à publier ou une photo de profil.</string>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>INSendMessageIntent</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

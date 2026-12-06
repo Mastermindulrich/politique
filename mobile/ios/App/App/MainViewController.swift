@@ -53,6 +53,16 @@ class MainViewController: CAPBridgeViewController {
         // could never fire here: pull-to-refresh is drawn by the page (app/components/shell/in-app.tsx).
     }
 
+    override open func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        // A Siri shortcut that opened the app from cold waited for the page (AppShortcuts.swift).
+        PolitiqueRouterState.webViewReady = true
+        if let url = PolitiqueRouterState.pending, let scene = view.window?.windowScene {
+            PolitiqueRouterState.pending = nil
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { SceneDelegate.openFromWidget(url, scene: scene) }
+        }
+    }
+
     /// The site's own background (white, or near-black in dark mode) behind the web view before the
     /// first paint. The page sends its resolved theme, which can differ from the phone's setting.
     private func paint(dark: Bool) {

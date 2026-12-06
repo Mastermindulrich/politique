@@ -1,0 +1,56 @@
+import Foundation
+import Security
+
+/// Shared by the app and its extensions (widgets, share sheet): where the site is, and the device
+/// token that lets native code act for the member signed in to the app (lib/app-token.ts on the
+/// site). The token lives in a keychain group the app and its extensions share; the app writes it
+/// after every launch (PolitiqueShell.setDeviceToken) and erases it on sign-out.
+enum PolitiqueShared {
+    static let site = URL(string: "https://www.politique-ci.com")!
+    static let keychainGroup = "8MAGM65JVY.com.politiqueci.app.shared"
+    private static let service = "com.politiqueci.app.device-token"
+    private static let account = "member"
+
+    private static func query() -> [String: Any] {
+        [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account,
+            kSecAttrAccessGroup as String: keychainGroup,
+        ]
+    }
+
+    /// nil or empty erases it.
+    static func saveToken(_ token: String?) {
+        SecItemDelete(query() as CFDictionary)
+        guard let token = token, !token.isEmpty, let data = token.data(using: .utf8) else { return }
+        var add = query()
+        add[kSecValueData as String] = data
+        // Widgets refresh while the phone is locked.
+        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
+        SecItemAdd(add as CFDictionary, nil)
+    }
+
+    static func token() -> String? {
+        var q = query()
+        q[kSecReturnData as String] = true
+        q[kSecMatchLimit as String] = kSecMatchLimitOne
+        var out: AnyObject?
+        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let data = out as? Data else { return nil }
+        return String(data: data, encoding: .utf8)
+    }
+
+    /// A page of the site, for a widget tap or a link.
+    static func page(_ path: String) -> URL {
+        URL(string: path, relativeTo: site)?.absoluteURL ?? site
+    }
+
+    static func request(_ path: String, method: String = "GET") -> URLRequest? {
+        guard let token = token() else { return nil }
+        var r = URLRequest(url: page(path), timeoutInterval: 15)
+        r.httpMethod = method
+        r.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        r.setValue("PolitiqueApp/1.0", forHTTPHeaderField: "User-Agent")
+        return r
+    }
+}

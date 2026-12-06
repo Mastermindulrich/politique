@@ -3,6 +3,7 @@ import Foundation
 import StoreKit
 import UIKit
 import UserNotifications
+import WidgetKit
 
 /// Small native touches driven by the page (window.Capacitor plugin "PolitiqueShell", see
 /// app/components/shell/in-app.tsx and lib/native.ts on the site): the page's resolved theme, and
@@ -18,6 +19,7 @@ public class PolitiqueShellPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "primeHaptics", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "requestReview", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "openSettings", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setDeviceToken", returnType: CAPPluginReturnPromise),
     ]
 
     /// Set by MainViewController.
@@ -118,6 +120,16 @@ public class PolitiqueShellPlugin: CAPPlugin, CAPBridgedPlugin {
             }
             UIApplication.shared.open(url) { opened in call.resolve(["opened": opened]) }
         }
+    }
+
+    /// The token the widgets and the share sheet act with (sent by the site after each launch, empty
+    /// on sign-out). The widgets are refreshed at once, so they follow a sign-in or sign-out.
+    @objc func setDeviceToken(_ call: CAPPluginCall) {
+        let token = call.getString("token") ?? ""
+        let changed = PolitiqueShared.token() != (token.isEmpty ? nil : token)
+        PolitiqueShared.saveToken(token)
+        WidgetCenter.shared.reloadAllTimelines()
+        call.resolve(["changed": changed])
     }
 
     @objc func setTheme(_ call: CAPPluginCall) {
