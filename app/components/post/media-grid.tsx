@@ -5,6 +5,7 @@ import type { Media } from "@/lib/types";
 import { haptic } from "@/lib/haptics";
 import { PhotoViewer } from "../ui/photo-viewer";
 import { thumbHashUrl } from "@/lib/thumbhash";
+import { SmartImg } from "../ui/smart-img";
 
 type Lang = "fr" | "en";
 
@@ -86,7 +87,7 @@ function Photo({ media, className }: { media: Media; className: string }) {
     if (img.current?.complete && img.current.naturalWidth > 0) setReady(true);
   }, []);
   const photo = (
-    <img
+    <SmartImg
       ref={img}
       src={media.url}
       alt={media.alt ?? ""}

@@ -2,6 +2,7 @@
 // Safe to import from server and client code.
 import type { DmAttachment, DmGif, DmSticker } from "./types";
 import { stickerEmoji } from "./stickers";
+import { copyPath } from "./display-copy";
 
 export const DM_BUCKET = "politique-dm";
 export const DM_MAX_FILES = 10;
@@ -41,6 +42,16 @@ export function isDmAttachment(x: unknown): x is DmAttachment {
 
 export function attachmentsOf(media: unknown): DmAttachment[] {
   return Array.isArray(media) ? media.filter(isDmAttachment) : [];
+}
+
+/** Storage paths to sign for these messages' attachments: each file and, for photos, its light copy. */
+export function pathsToSign(media: unknown): string[] {
+  return attachmentsOf(media).flatMap((a) => (a.preview ? [a.path, copyPath(a.path)] : [a.path]));
+}
+
+/** The link to show in the bubble: the light copy when there is one, else the file itself. */
+export function bubbleUrl(a: DmAttachment, urls: Record<string, string>): string | undefined {
+  return (a.preview ? urls[copyPath(a.path)] : undefined) ?? urls[a.path];
 }
 
 /** The sticker a message carries, if it is a sticker message. */

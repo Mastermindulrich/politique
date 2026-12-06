@@ -1,6 +1,6 @@
 import type { Db as SupabaseClient } from "@/lib/supabase/schema";
 import type { Conversation, Message, MessageReaction } from "@/lib/types";
-import { DM_BUCKET, DM_URL_TTL, attachmentsOf } from "@/lib/dm-media";
+import { DM_BUCKET, DM_URL_TTL, pathsToSign } from "@/lib/dm-media";
 import { fetchAuthors } from "./people";
 
 /** One row of conversation_members: the shared read marks and the member's own view. */
@@ -94,7 +94,7 @@ export async function fetchConversation(supabase: SupabaseClient, id: string, vi
 
 /** Short-lived links to the photos, videos and files of these messages (RLS: members only). */
 export async function signAttachments(supabase: SupabaseClient, messages: Message[]): Promise<Record<string, string>> {
-  const paths = Array.from(new Set(messages.flatMap((m) => attachmentsOf(m.media).map((a) => a.path))));
+  const paths = Array.from(new Set(messages.flatMap((m) => pathsToSign(m.media))));
   if (!paths.length) return {};
   const { data } = await supabase.storage.from(DM_BUCKET).createSignedUrls(paths, DM_URL_TTL);
   const out: Record<string, string> = {};

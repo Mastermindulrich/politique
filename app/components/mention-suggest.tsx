@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { SmartImg } from "@/app/components/ui/smart-img";
 import { useEffect, useState } from "react";
 import { browserClient } from "@/lib/supabase/lazy";
 import type { Profile } from "@/lib/types";
@@ -55,7 +56,7 @@ export function MentionSuggest({ q, lang, onPick }: { q: string | null; lang: "f
             data-pressed={i === active ? "" : undefined}
             className="tap-row flex w-full items-center gap-3 px-3 py-2 text-left"
           >
-            {p.avatar_url ? <img src={p.avatar_url} alt="" className="h-8 w-8 flex-none rounded-full object-cover" /> : <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-green-soft text-[13px] font-bold text-green-deep">{p.display_name.slice(0, 1).toUpperCase()}</span>}
+            {p.avatar_url ? <SmartImg src={p.avatar_url} alt="" className="h-8 w-8 flex-none rounded-full object-cover" /> : <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-green-soft text-[13px] font-bold text-green-deep">{p.display_name.slice(0, 1).toUpperCase()}</span>}
             <span className="min-w-0">
               <span className="flex items-center gap-1 text-[14px] font-bold"><span className="truncate">{p.display_name}</span><NameBadge p={p} size={14} lang={lang} /></span>
               <span className="block truncate text-[13px] text-muted">@{p.handle}</span>

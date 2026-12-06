@@ -1,5 +1,6 @@
 "use client";
 
+import { SmartImg } from "@/app/components/ui/smart-img";
 import { useEffect, useRef, useState } from "react";
 import { Avatar } from "@/app/components/ui/avatar";
 import { useScrollLock } from "@/app/components/ui/sheet";
@@ -110,7 +111,7 @@ export function CallScreen({ view, local, remote, t, onAccept, onDecline, onHang
           <>
             {peer?.avatar_url && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={peer.avatar_url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-35 blur-3xl" />
+              <SmartImg src={peer.avatar_url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-35 blur-3xl" />
             )}
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#0A7A4A]/35 via-transparent to-black/70" />
           </>

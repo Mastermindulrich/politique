@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { I } from "@/app/components/ui/icons";
-import { formatDuration, formatSize, withDownload } from "@/lib/dm-media";
+import { bubbleUrl, formatDuration, formatSize, withDownload } from "@/lib/dm-media";
 import { t as dict } from "@/lib/i18n";
 import type { DmAttachment } from "@/lib/types";
 
@@ -24,7 +24,7 @@ export function MessageAttachments({ items, urls, mine, lang, onOpen, onLoaded }
       {visual.length > 0 && (
         <div className={`grid w-[264px] max-w-full gap-1 overflow-hidden rounded-3xl ${one ? "grid-cols-1" : "grid-cols-2"} ${mine ? "rounded-br-md" : "rounded-bl-md"}`}>
           {visual.map((a, i) => {
-            const url = urls[a.path];
+            const url = bubbleUrl(a, urls);
             // Three items: the first spans the full width so the grid has no hole.
             const wide = visual.length === 3 && i === 0;
             const ratio = one && a.width && a.height ? `${a.width} / ${a.height}` : "1 / 1";

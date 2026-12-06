@@ -1,0 +1,81 @@
+name: Nightly backup
+# The Supabase free plan keeps no backups. Every night this saves the database (POLITIQUE's
+# `politique` schema, Prototype X's `public` schema, and the logins in `auth`) and, on Sundays,
+# every stored file. Each backup is encrypted with the age PUBLIC key below before it leaves the
+# runner: only the matching private key, kept by the owner outside GitHub, can open it. This
+# repository is public, so the logs print counts only and the artifacts are unreadable without it.
+# How to restore: docs/BACKUP.md.
+#
+# Repository secrets: SUPABASE_DB_URL (Supabase > Connect > Session pooler, port 5432, with the
+# database password), SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
+on:
+  schedule:
+    - cron: "23 2 * * *" # 02:23 UTC every night (02:23 in Abidjan)
+  workflow_dispatch:
+    inputs:
+      files:
+        description: "Also back up the stored files (photos, voice notes, documents)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: backup
+  cancel-in-progress: false
+env:
+  AGE_RECIPIENT: age1tz8pxmzg54vt7t4vp9k0v2am72hmc4ae3dm76ehjcxc3j598x50qqv8mlp
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$DB" ]; then echo "::error::SUPABASE_DB_URL is not set (see docs/BACKUP.md)"; exit 1; fi
+      - name: Install pg_dump 17 and age
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common age > /dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y > /dev/null
+          sudo apt-get install -y -qq postgresql-client-17 > /dev/null
+          /usr/lib/postgresql/17/bin/pg_dump --version
+      - name: Dump the database
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          PGDUMP=/usr/lib/postgresql/17/bin/pg_dump
+          # Tables, data, functions and policies of both sites.
+          $PGDUMP "$DB" --format=custom --no-owner --no-privileges --schema=politique --schema=public --file=out/sites.dump
+          # Who can log in (accounts and their Google/Apple/e-mail identities): data only.
+          $PGDUMP "$DB" --format=custom --data-only --table=auth.users --table=auth.identities --file=out/auth.dump
+          # Which file belongs where (storage metadata), data only.
+          $PGDUMP "$DB" --format=custom --data-only --table=storage.buckets --table=storage.objects --file=out/storage-meta.dump
+          ls -la out | awk 'NR>1 {print $5, $9}'
+      - name: Download stored files (Sundays, or when asked)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          OUT_DIR: out/files
+          WANT_FILES: ${{ inputs.files }}
+        run: |
+          if [ "$WANT_FILES" != "true" ] && [ "$(date -u +%u)" != "7" ]; then echo "Not Sunday: database only."; exit 0; fi
+          python3 scripts/backup/storage_dump.py
+      - name: Encrypt
+        run: |
+          set -euo pipefail
+          STAMP=$(date -u +%Y-%m-%d)
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          tar -C out -czf - . | age -r "$AGE_RECIPIENT" -o "politique-backup-$STAMP.tar.gz.age"
+          rm -rf out
+          ls -la politique-backup-*.age | awk '{print $5, $9}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: politique-backup-${{ env.STAMP }}
+          path: politique-backup-*.tar.gz.age
+          retention-days: 14
+          compression-level: 0

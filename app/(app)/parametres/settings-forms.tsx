@@ -1,5 +1,6 @@
 "use client";
 
+import { SmartImg } from "@/app/components/ui/smart-img";
 import { ImageCropper } from "@/app/components/ui/image-cropper";
 import { nameHelp } from "@/lib/names";
 import Link from "next/link";
@@ -16,6 +17,7 @@ import { deleteAccount, requestVerification, setReadReceipts, signOut, toggleBlo
 import { communes } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
 import { prepareImage } from "@/lib/image-shrink";
+import { uploadDisplayCopy } from "@/lib/display-copy";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import type { AccountType, Official, Profile } from "@/lib/types";
 
@@ -69,6 +71,8 @@ async function uploadImage(userId: string, original: File, kind: "avatar" | "ban
   const path = `${userId}/${kind}-${Date.now()}.${ext}`;
   const { error } = await supabase.storage.from("politique-media").upload(path, file, { contentType: type, cacheControl: "31536000" });
   if (error) return null;
+  // The light copy shown next to every post and on the profile (the original stays for viewing).
+  await uploadDisplayCopy(supabase.storage.from("politique-media"), path, file, kind);
   return supabase.storage.from("politique-media").getPublicUrl(path).data.publicUrl as string;
 }
 
@@ -123,7 +127,7 @@ export function ProfileForm({ viewer, lang }: { viewer: Profile; lang: Lang }) {
       <div>
         <button type="button" onClick={() => bannerRef.current?.click()} aria-label={t.settings.banner} className="relative block h-28 w-full overflow-hidden active:scale-100 active:opacity-90 rounded-2xl border border-line bg-[linear-gradient(135deg,rgb(var(--green-soft))_0%,rgb(var(--paper))_55%,rgb(var(--orange-soft))_100%)] sm:h-36">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {banner && <img src={banner} alt="" className="h-full w-full object-cover" />}
+          {banner && <SmartImg src={banner} alt="" className="h-full w-full object-cover" />}
           <span className="absolute bottom-2 right-2 rounded-full bg-ink/80 px-3 py-1 text-[12px] font-semibold text-bg">{t.settings.banner}</span>
         </button>
         <div className="-mt-9 ml-4 flex items-end gap-3">

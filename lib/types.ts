@@ -259,6 +259,8 @@ export type DmAttachment = {
   height?: number;
   /** Voice note recorded in the app (type "file", audio mime). */
   voice?: boolean;
+  /** A photo with a light display copy next to it (path + ".d.webp"), shown in the bubble. */
+  preview?: boolean;
   /** Seconds, for voice notes. */
   duration?: number;
   /** 0-100 loudness samples drawn as the voice note's waveform. */

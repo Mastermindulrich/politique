@@ -26,6 +26,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="www.politique-ci.com" />
             </intent-filter>
+            <!-- Back from "Continue with Google / Apple" (PolitiqueAuthPlugin). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.politiqueci.app" android:host="auth" />
+            </intent-filter>
         </activity>
 
         <!-- Incoming calls ring natively: our Firebase service replaces the push plugin's one. -->

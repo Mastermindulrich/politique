@@ -9,6 +9,7 @@ import { communes } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
 import { errorText } from "@/lib/i18n-social";
 import { prepareImage } from "@/lib/image-shrink";
+import { uploadDisplayCopy } from "@/lib/display-copy";
 import { thumbHashOf } from "@/lib/thumbhash";
 import { browserClient } from "@/lib/supabase/lazy";
 import type { FeedPost, LinkPreview, Media } from "@/lib/types";
@@ -128,6 +129,8 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
           setError(upErr.message);
           continue;
         }
+        // The light copy the feed shows (the original stays for the photo viewer).
+        if (!isVideo) await uploadDisplayCopy(supabase.storage.from("politique-media"), path, file, "post");
         const { data } = supabase.storage.from("politique-media").getPublicUrl(path);
         // The photo's size travels with the post so the feed can hold its space before it loads.
         const size = isVideo ? null : small?.width && small.height ? { width: small.width, height: small.height } : await measure(file);

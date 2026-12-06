@@ -10,6 +10,8 @@ import { NotificationSettings } from "./notification-settings";
 import { MutedWords } from "./feed-controls";
 import { UnderTheHood, type VisibilityReport } from "./under-the-hood";
 import { PhoneLink } from "./phone-link";
+import { LinkedAccounts } from "./linked-accounts";
+import type { Provider } from "@/lib/oauth";
 import { DeleteAccount, DisplayForm, PeopleList, ProfileForm, ReadReceiptsRow, SignOutButton, VerificationForm, VoteForm } from "./settings-forms";
 import { PageHeader } from "@/app/components/shell/shell";
 import { SettingsApp, type Panel } from "./settings-app";
@@ -24,6 +26,10 @@ export type SettingsData = {
   email: string;
   phone: string | null;
   phoneOn: boolean;
+  /** "Continue with" providers switched on (OAUTH_GOOGLE / OAUTH_APPLE). */
+  oauth: Provider[];
+  /** Every way into this account (email, phone, google, apple), with the address each carries. */
+  identities: { provider: string; email: string | null }[];
   canDelete: boolean;
   votingPlace: VotingPlace;
   request: VerificationRequest | null;
@@ -39,7 +45,7 @@ export type SettingsData = {
 };
 
 /** The settings list and its screens, from data already fetched (page.tsx). */
-export function SettingsView({ viewer, email, phone, phoneOn, canDelete, votingPlace, request, officials, wanted, fonction, lien, blocked, muted, notifPrefs, mutedWords, visibility }: SettingsData) {
+export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities, canDelete, votingPlace, request, officials, wanted, fonction, lien, blocked, muted, notifPrefs, mutedWords, visibility }: SettingsData) {
   const lang = viewer.lang;
   const fr = lang === "fr";
   const t = dict(lang);
@@ -136,11 +142,16 @@ export function SettingsView({ viewer, email, phone, phoneOn, canDelete, votingP
                 <PhoneLink lang={lang} current={phone} />
               </div>
             )}
+            {oauth.length > 0 && (
+              <div className="px-4 py-3.5">
+                <LinkedAccounts lang={lang} enabled={oauth} linked={identities.filter((i) => i.provider === "google" || i.provider === "apple")} total={identities.length} />
+              </div>
+            )}
           </Group>
           <GroupNote>
             {fr
-              ? `Pas de mot de passe : vous recevez un code à chaque connexion, par e-mail${phoneOn ? " ou sur votre téléphone" : ""}.`
-              : `No password: you get a code each time you sign in, by e-mail${phoneOn ? " or on your phone" : ""}.`}
+              ? `Pas de mot de passe : vous recevez un code à chaque connexion, par e-mail${phoneOn ? " ou sur votre téléphone" : ""}${oauth.length ? `, ou vous passez par ${oauth.map((p) => (p === "google" ? "Google" : "Apple")).join(" ou ")}. Un compte Google ou Apple à la même adresse e-mail ouvre ce compte tout seul ; à une autre adresse, liez-le ici d'abord` : ""}.`
+              : `No password: you get a code each time you sign in, by e-mail${phoneOn ? " or on your phone" : ""}${oauth.length ? `, or you go through ${oauth.map((p) => (p === "google" ? "Google" : "Apple")).join(" or ")}. A Google or Apple account with the same e-mail address opens this account by itself; with another address, link it here first` : ""}.`}
           </GroupNote>
 
           <Group className="mt-6">

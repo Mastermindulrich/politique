@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Wordmark } from "../components/wordmark";
 import { getMyPrivate } from "@/lib/data/people";
-import { getViewer } from "@/lib/supabase/server";
+import { createClient, getViewer } from "@/lib/supabase/server";
+import { signOut } from "@/lib/actions";
 import { WelcomeForm } from "./welcome-form";
 
 export const metadata: Metadata = { title: "Où votez-vous ?", robots: { index: false } };
@@ -20,6 +21,10 @@ export default async function WelcomePage() {
   const askName = Boolean(viewer.needs_name);
   if (!askPlace && !askName) redirect("/ma-commune");
   const lang = viewer.lang;
+  // A brand-new account opened with Google or Apple: maybe the person already had one under
+  // another e-mail address. Tell them how to reach it before they set this one up.
+  const { data: auth } = await (await createClient()).auth.getUser();
+  const viaProvider = askPlace && ["google", "apple"].includes(String(auth.user?.app_metadata?.provider)) && (auth.user?.identities?.length ?? 0) === 1;
   return (
     <div className="flex min-h-[100dvh] flex-col bg-paper">
       {/* The safe area sits above the bar, never inside it: a fixed height with the inset as
@@ -39,6 +44,17 @@ export default async function WelcomePage() {
           </p>}
           {!askPlace && <p className="mt-2 text-[15px] leading-relaxed text-muted">{lang === "fr" ? "Votre nom s'affiche sur votre profil et vos publications, pour que vos proches et vos élus vous reconnaissent." : "Your name shows on your profile and posts, so people and officials can recognise you."}</p>}
           <div className="mt-5"><WelcomeForm lang={lang} askName={askName} askPlace={askPlace} /></div>
+          {viaProvider && (
+            <form action={signOut} className="mt-5 rounded-2xl bg-paper px-4 py-3 text-[14px] leading-relaxed text-muted">
+              {lang === "fr"
+                ? "Vous aviez déjà un compte POLITIQUE avec une autre adresse e-mail ? "
+                : "Already had a POLITIQUE account under another e-mail address? "}
+              <button type="submit" className="font-semibold text-green-deep underline-offset-2 hover:underline">
+                {lang === "fr" ? "Connectez-vous avec cette adresse" : "Log in with that address"}
+              </button>
+              {lang === "fr" ? ", puis liez Google ou Apple dans Paramètres > Compte et connexion." : ", then link Google or Apple in Settings > Account and sign-in."}
+            </form>
+          )}
         </div>
       </main>
     </div>

@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { SmartImg } from "@/app/components/ui/smart-img";
 import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
 import Link from "next/link";
@@ -78,7 +79,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
       <PageHeader title={profile.display_name} subtitle={`${formatCount(profile.posts_count, lang)} ${t.profile.posts.toLowerCase()}`} back={viewer ? "/accueil" : "/explorer"} />
       <div className="relative">
         <div className="h-32 bg-[linear-gradient(135deg,rgb(var(--green-soft))_0%,rgb(var(--paper))_55%,rgb(var(--orange-soft))_100%)] sm:h-44">
-          {profile.banner_url && <img src={profile.banner_url} alt="" className="h-full w-full object-cover" />}
+          {profile.banner_url && <SmartImg src={profile.banner_url} alt="" className="h-full w-full object-cover" />}
         </div>
         <div className="px-4">
           <div className="-mt-10 flex items-end justify-between sm:-mt-14">
