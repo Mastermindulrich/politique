@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { NavProgress } from "./components/shell/nav-progress";
 import { site } from "@/lib/content";
 import { InAppShell } from "./components/shell/in-app";
+import { OfflineStrip } from "./components/shell/offline-strip";
 import { AppUpdateGate } from "./components/shell/app-update";
 import { KeyboardAware } from "./components/shell/keyboard-aware";
 import { PressGlow } from "./components/shell/press-glow";
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <NavProgress />
         </Suspense>
         <InAppShell />
+        <OfflineStrip />
         <AppUpdateGate />
         <KeyboardAware />
         <PressGlow />

@@ -1,10 +1,20 @@
-/* POLITIQUE service worker: Web Push and notification clicks. No offline caching. */
+/* POLITIQUE service worker: Web Push and notification clicks, plus, inside the iPhone and Android
+ * apps only, an offline copy of what the member has already seen (see "Offline" at the end). */
 const ICON = "/icons/icon-192.png";
 const BADGE = "/icons/badge-96.png";
 const isApple = /Safari/.test(self.navigator.userAgent) && !/Chrome|Chromium|Android/.test(self.navigator.userAgent);
 
 self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener("activate", (event) =>
+  event.waitUntil(
+    (async () => {
+      // Caches of an older version of this file go.
+      const keep = new Set(Object.values(CACHES));
+      for (const k of await caches.keys()) if (k.startsWith("pq-") && !keep.has(k)) await caches.delete(k);
+      await self.clients.claim();
+    })(),
+  ),
+);
 
 self.addEventListener("push", (event) => {
   let data = {};
@@ -74,4 +84,101 @@ self.addEventListener("pushsubscriptionchange", (event) => {
       await fetch("/api/push/subscribe", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sub.toJSON()) });
     })(),
   );
+});
+
+
+/* ---------------------------------------------------------------------------------------------
+ * Offline (apps only: the user agent carries "PolitiqueApp"; the website keeps plain browser
+ * caching). Networks in Côte d'Ivoire drop and crawl, so:
+ *  - build files (/_next/static, fonts, icons, stickers) never change under a name: cache first;
+ *  - photos from Supabase storage: cache first, at most ~250 kept;
+ *  - opening a page: network first, but after 4 s without an answer (or with none at all) the copy
+ *    saved the last time that page was opened is shown, and replaced as soon as the network answers
+ *    (the page shows a "hors ligne" strip meanwhile, app/components/shell/offline-strip.tsx);
+ *  - everything else (data, server actions, auth, realtime) goes to the network untouched.
+ * Signing out empties the page copies (the page asks with {kind:"forget"}).
+ * ------------------------------------------------------------------------------------------- */
+var CACHES = { static: "pq-static-v1", pages: "pq-pages-v1", media: "pq-media-v1" };
+const IN_APP = /PolitiqueApp\//.test(self.navigator.userAgent);
+const PAGE_WAIT = 4000;
+const MAX_PAGES = 60;
+const MAX_MEDIA = 250;
+
+async function trim(name, max) {
+  const c = await caches.open(name);
+  const keys = await c.keys();
+  for (let i = 0; i < keys.length - max; i++) await c.delete(keys[i]);
+}
+
+async function cacheFirst(req, name, max, cors) {
+  const c = await caches.open(name);
+  const hit = await c.match(req.url, { ignoreVary: true });
+  if (hit) return hit;
+  // A photo shown by an <img> is fetched "no-cors" (an opaque answer, which cannot be checked and
+  // weighs megabytes in the cache's books). Supabase answers CORS, so it is fetched as such.
+  const res = await fetch(cors ? new Request(req.url, { mode: "cors", credentials: "omit" }) : req);
+  if (res.ok && (res.type === "basic" || res.type === "cors")) {
+    c.put(req.url, res.clone()).then(() => (max ? trim(name, max) : null)).catch(() => {});
+  }
+  return res;
+}
+
+/** The address a page copy is kept under: path and query, no fragment. */
+function pageKey(url) {
+  const u = new URL(url);
+  u.hash = "";
+  return u.href;
+}
+
+async function page(event) {
+  const req = event.request;
+  const key = pageKey(req.url);
+  const c = await caches.open(CACHES.pages);
+  const network = fetch(req).then((res) => {
+    // Only a real page of the site is kept: not a redirect to the login, not an error page.
+    if (res.ok && res.type === "basic" && !res.redirected && (res.headers.get("content-type") || "").includes("text/html")) {
+      const copy = res.clone();
+      event.waitUntil(c.put(key, copy).then(() => trim(CACHES.pages, MAX_PAGES)).catch(() => {}));
+    }
+    return res;
+  });
+  const saved = await c.match(key);
+  if (!saved) return network;
+  // A saved copy exists: the network has PAGE_WAIT ms, then the copy is shown.
+  const late = new Promise((resolve) => setTimeout(() => resolve("late"), PAGE_WAIT));
+  try {
+    const first = await Promise.race([network, late]);
+    if (first !== "late") return first;
+  } catch {
+    return saved;
+  }
+  return saved;
+}
+
+self.addEventListener("fetch", (event) => {
+  if (!IN_APP) return;
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin === self.location.origin) {
+    if (/^\/(api|auth|controle|admin)(\/|$)/.test(url.pathname)) return;
+    if (url.pathname.startsWith("/_next/static/") || /^\/(fonts|icons|stickers|emoji|brand)\//.test(url.pathname)) {
+      event.respondWith(cacheFirst(req, CACHES.static, 0));
+      return;
+    }
+    // A page opened (not the data of an in-app move, which carries the RSC header).
+    if (req.mode === "navigate" && !req.headers.get("RSC")) {
+      event.respondWith(page(event));
+    }
+    return;
+  }
+  // Photos and videos posters kept in Supabase storage (public buckets; signed links change each time).
+  if (url.hostname.endsWith(".supabase.co") && url.pathname.startsWith("/storage/v1/object/public/") && req.destination === "image") {
+    event.respondWith(cacheFirst(req, CACHES.media, MAX_MEDIA, true).catch(() => fetch(req)));
+  }
+});
+
+self.addEventListener("message", (event) => {
+  const kind = event.data && event.data.kind;
+  if (kind === "forget") event.waitUntil(caches.delete(CACHES.pages));
 });

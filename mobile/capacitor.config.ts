@@ -33,7 +33,10 @@ const config: CapacitorConfig = {
   ios: {
     contentInset: "never",
     scrollEnabled: true,
-    limitsNavigationsToAppBoundDomains: false,
+    // The site's own domains (WKAppBoundDomains in ios/App/App/Info.plist) are "app-bound": that is
+    // what lets the web view run the site's service worker, which keeps pages and photos for offline
+    // use (public/sw.js). Other sites already open in the in-app browser sheet (in-app.tsx).
+    limitsNavigationsToAppBoundDomains: true,
   },
   plugins: {
     SystemBars: { insetsHandling: "native", initialViewportFitValueHint: "cover" },
