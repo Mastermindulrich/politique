@@ -13,7 +13,6 @@ import {
   TOUR_KEY,
   WHATS_NEW,
   WHATS_NEW_KEY,
-  deviceLang,
   guideDone,
   guideDue,
   guideShown,
@@ -56,9 +55,9 @@ function covered(): boolean {
  * Decides when a guide opens by itself, and shows it (see lib/guide.ts for the rules). Mounted
  * once for signed-in members, next to the first-launch setup screen.
  */
-export function Guides({ name }: { lang: "fr" | "en"; name: string }) {
-  // The phone's language, not the account's (lib/guide.ts).
-  const [lang] = useState(deviceLang);
+export function Guides({ lang, name }: { lang: "fr" | "en"; name: string }) {
+  // The member's own language, like every other screen (Ulrich, 2026-12-07: once chosen, a
+  // language stays everywhere until the member changes it).
   const pathname = usePathname();
   const calls = useCalls();
   const [open, setOpen] = useState<Open | null>(null);

@@ -7,6 +7,7 @@ import { DEFAULT_PREFS, type Prefs } from "@/lib/notify";
 import { updateNotificationPrefs } from "@/lib/notify-actions";
 import { browserClient } from "@/lib/supabase/lazy";
 import { SETUP_DONE } from "@/lib/guide";
+import { LangSwitch } from "../lang-switch";
 
 /**
  * First launch of the iPhone and Android apps: one screen that walks the member through
@@ -51,6 +52,8 @@ const copy = {
     saved: "Ce téléphone est enregistré : vos appels sonneront même app fermée.",
     notSaved: "Ce téléphone n'a pas encore pu s'enregistrer. Vérifiez la connexion, puis réessayez.",
     done: "Terminer",
+    lang: "Langue de l'application",
+    langHelp: "Tout POLITIQUE reste dans cette langue jusqu'à ce que vous la changiez dans Paramètres.",
   },
   en: {
     title: "Set up calls and notifications",
@@ -75,6 +78,8 @@ const copy = {
     saved: "This phone is registered: your calls will ring even with the app closed.",
     notSaved: "This phone could not register yet. Check the connection, then try again.",
     done: "Done",
+    lang: "App language",
+    langHelp: "All of POLITIQUE stays in this language until you change it in Settings.",
   },
 };
 
@@ -206,7 +211,17 @@ export function AppSetup({ viewerId, lang }: { viewerId: string; lang: "fr" | "e
         <h1 id="app-setup-title" className="mt-4 font-display text-[26px] font-bold leading-tight">{t.title}</h1>
         <p className="mt-2 text-[15px] text-muted">{t.lead}</p>
 
-        <ul className="mt-5 divide-y divide-line">
+        {/* Asked once, up front: the account may have been made on the website in another language
+            than this phone's, and from here on every screen and notification follows it. */}
+        <div className="mt-5 flex items-center justify-between gap-3 rounded-xl bg-bg p-3">
+          <div className="min-w-0">
+            <p className="text-[15px] font-semibold">{t.lang}</p>
+            <p className="text-[13px] text-muted">{t.langHelp}</p>
+          </div>
+          <LangSwitch lang={lang} className="flex-none" />
+        </div>
+
+        <ul className="mt-3 divide-y divide-line">
           {row(t.notif, t.notifHelp, notif, () => void allowNotif())}
           {row(t.mic, t.micHelp, mic, () => {
             setMic("busy");

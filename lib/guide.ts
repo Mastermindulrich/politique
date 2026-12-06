@@ -44,20 +44,6 @@ export const SETUP_DONE = "politique:setup-done";
 /** The setup screen's own key (app-setup.tsx): absent on an install that has not been set up yet. */
 export const SETUP_KEY = "app-setup-v1";
 
-/**
- * The guides start in the phone's own language (Ulrich, 2026-12-06), not the account's: French
- * unless the phone prefers English. The tour's first card can switch it.
- */
-export function deviceLang(): "fr" | "en" {
-  try {
-    for (const l of navigator.languages?.length ? navigator.languages : [navigator.language]) {
-      const k = l.slice(0, 2).toLowerCase();
-      if (k === "fr" || k === "en") return k;
-    }
-  } catch {}
-  return "fr";
-}
-
 export function openWhatsNew() {
   window.dispatchEvent(new Event(OPEN_WHATS_NEW));
 }
