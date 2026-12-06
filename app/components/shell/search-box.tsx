@@ -46,7 +46,9 @@ export function SearchBox({ placeholder, initial = "", autoFocus = false, hideOn
     const run = () => {
       if (v === sent.current) return;
       sent.current = v;
-      replace(v ? `/explorer?q=${encodeURIComponent(v)}` : "/explorer");
+      // A new word keeps the results tab that is open (People, Posts...).
+      const f = live ? new URLSearchParams(window.location.search).get("f") : null;
+      replace(v ? `/explorer?q=${encodeURIComponent(v)}${f && /^[a-z]+$/.test(f) ? `&f=${f}` : ""}` : "/explorer");
     };
     if (now) run();
     else timer.current = window.setTimeout(run, TYPING_PAUSE);

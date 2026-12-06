@@ -5,7 +5,7 @@ import { Feed } from "@/app/components/feed";
 import { LiveRail } from "@/app/components/live/lives-list";
 import { FollowButton } from "@/app/components/follow-button";
 import { SearchBox } from "@/app/components/shell/search-box";
-import { Empty } from "@/app/components/shell/shell";
+import { Empty, Tabs } from "@/app/components/shell/shell";
 import { Avatar } from "@/app/components/ui/avatar";
 import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
@@ -54,31 +54,55 @@ export async function generateMetadata(): Promise<Metadata> {
 // The cities shown as quick filters; every commune stays reachable from the selector.
 const CITIES = ["Cocody", "Yopougon", "Abobo", "Plateau", "Bouaké", "Yamoussoukro", "Korhogo", "San-Pédro", "Daloa", "Man", "Gagnoa", "Abengourou"];
 
-export default async function ExplorePage({ searchParams }: { searchParams: Promise<{ q?: string; ville?: string }> }) {
-  const { q: rawQ, ville } = await searchParams;
+// What a search can be narrowed to, as tabs under the search field (X's Top, People, ...).
+const FOCUS = ["personnes", "elus", "posts"] as const;
+type Focus = (typeof FOCUS)[number];
+
+export default async function ExplorePage({ searchParams }: { searchParams: Promise<{ q?: string; ville?: string; f?: string }> }) {
+  const { q: rawQ, ville, f: rawF } = await searchParams;
   const q = (rawQ ?? "").trim().slice(0, 100);
   const cityId = ville && communeById.has(Number(ville)) ? Number(ville) : null;
   const viewer = await getViewer();
   const lang = viewer?.lang ?? (await getLang());
   const t = dict(lang);
   const supabase = await createClient();
+  const focus: Focus | null = FOCUS.includes(rawF as Focus) ? (rawF as Focus) : null;
+  const fr0 = lang === "fr";
+  const searchHref = (f: Focus | null) => `/explorer?q=${encodeURIComponent(q)}${f ? `&f=${f}` : ""}`;
 
   const header = (
     <div className="bar sticky top-0 z-30 border-b">
       <div className="px-4 py-2">
       <h1 className="sr-only">{t.explore.title}</h1>
       <SearchBox placeholder={t.explore.search} initial={q} cancelLabel={t.common.cancel} clearLabel={lang === "fr" ? "Effacer" : "Clear"} />
+      {q ? (
+        // A search: the results swipe from one kind to the next, like the home feeds.
+        <Tabs
+          label={fr0 ? "Résultats" : "Results"}
+          pager
+          preview={!viewer?.low_data}
+          className="-mx-4 mt-1"
+          items={[
+            { href: searchHref(null), label: fr0 ? "Tout" : "All", on: !focus },
+            { href: searchHref("posts"), label: fr0 ? "Publications" : "Posts", on: focus === "posts" },
+            { href: searchHref("personnes"), label: fr0 ? "Personnes" : "People", on: focus === "personnes" },
+            { href: searchHref("elus"), label: fr0 ? "Élus" : "Officials", on: focus === "elus" },
+          ]}
+        />
+      ) : (
       <Pills
         label={t.explore.byCity}
         className="-mx-4 mt-2.5 px-4 pb-0.5"
+        swipe
         items={[
-          { href: "/explorer", label: t.explore.everywhere, on: !cityId && !q },
+          { href: "/explorer", label: t.explore.everywhere, on: !cityId },
           ...CITIES.flatMap((name) => {
             const c = communes.find((x) => x.name === name);
             return c ? [{ href: `/explorer?ville=${c.id}`, label: name, on: cityId === c.id }] : [];
           }),
         ]}
       />
+      )}
       </div>
     </div>
   );
@@ -87,15 +111,18 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
   if (q) {
     const like = q.replace(/[%,()\\*]/g, "");
     const today = new Date().toISOString().slice(0, 10);
+    // A tab asks only for its own kind of result, and more of it; "All" asks for a little of each.
+    const all = !focus;
+    const none = Promise.resolve({ data: [] });
     const [people, posts, officials, pharmRes, jobsRes] = await Promise.all([
-      supabase.rpc("search_profiles", { q, lim: 10 }),
-      searchPosts(supabase, q, viewer?.id ?? null),
-      supabase.from("officials").select("*").or(`full_name.ilike.%${like}%,title.ilike.%${like}%,party.ilike.%${like}%`).limit(5),
+      all || focus === "personnes" ? supabase.rpc("search_profiles", { q, lim: all ? 10 : 30 }) : none,
+      all || focus === "posts" ? searchPosts(supabase, q, viewer?.id ?? null) : Promise.resolve([]),
+      all || focus === "elus" ? supabase.from("officials").select("*").or(`full_name.ilike.%${like}%,title.ilike.%${like}%,party.ilike.%${like}%`).limit(all ? 5 : 30) : none,
       // One search bar for everything: this week's pharmacies and open offers too.
-      like.length >= 3 ? supabase.from("pharmacies_garde").select("id, name, zone, phone, commune_id").lte("starts_on", today).gte("ends_on", today).or(`name.ilike.%${like}%,zone.ilike.%${like}%`).limit(6) : Promise.resolve({ data: [] }),
-      like.length >= 3 ? supabase.from("opportunities").select("id, title, organisation, kind").or(`deadline.is.null,deadline.gte.${today}`).or(`title.ilike.%${like}%,organisation.ilike.%${like}%`).limit(5) : Promise.resolve({ data: [] }),
+      all && like.length >= 3 ? supabase.from("pharmacies_garde").select("id, name, zone, phone, commune_id").lte("starts_on", today).gte("ends_on", today).or(`name.ilike.%${like}%,zone.ilike.%${like}%`).limit(6) : Promise.resolve({ data: [] }),
+      all && like.length >= 3 ? supabase.from("opportunities").select("id, title, organisation, kind").or(`deadline.is.null,deadline.gte.${today}`).or(`title.ilike.%${like}%,organisation.ilike.%${like}%`).limit(5) : Promise.resolve({ data: [] }),
     ]);
-    const found = searchStatic(q, lang);
+    const found = all ? searchStatic(q, lang) : { services: [], demarches: [], library: [], communes: [], numbers: [] };
     const pharm = ((pharmRes.data ?? []) as { id: string; name: string; zone: string; phone: string | null; commune_id: number | null }[]).map((p) => ({ href: `/ma-commune/pharmacies?commune=${p.commune_id ?? ""}`, title: p.name, hint: `${p.zone}${p.phone ? ` · ${p.phone}` : ""}` }));
     const jobs = ((jobsRes.data ?? []) as { id: string; title: string; organisation: string; kind: OpportunityKind }[]).map((o) => ({ href: `/demarches/emplois?q=${encodeURIComponent(o.title.slice(0, 60))}`, title: o.title, hint: `${OPPORTUNITY_LABEL[o.kind]?.[lang] ?? ""} · ${o.organisation}` }));
     const anyStatic = Object.values(found).some((l) => l.length) || pharm.length > 0 || jobs.length > 0;

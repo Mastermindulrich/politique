@@ -73,6 +73,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
       </div>
       <Pills
         label={fr ? "Type d'offre" : "Offer type"}
+        swipe
         className="border-b border-line px-4 py-3"
         items={[
           { href: base(null), label: fr ? "Tout" : "All", on: !kind },

@@ -118,6 +118,7 @@ export default async function OfficialsPage({ searchParams }: { searchParams: Pr
         </Form>
         <Pills
           label={fr ? "Institutions" : "Institutions"}
+          swipe
           className="-mx-4 mt-3 px-4"
           items={[
             { href: href({ q }), label: t.officials.all, on: !section },
