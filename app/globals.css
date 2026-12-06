@@ -530,6 +530,42 @@ select,
 .pop {
   animation: pop 0.34s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
+
+/* Post actions (app/components/post/action-icons.tsx): each button answers the finger with its
+   own small move. The class sits on a span that is remounted on every tap, so it plays again. */
+.fx-like > svg { animation: fx-like 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes fx-like { 0% { transform: scale(0.3); } 45% { transform: scale(1.32); } 70% { transform: scale(0.92); } 100% { transform: scale(1); } }
+.fx-shrink > svg { animation: fx-shrink 0.25s ease-out; }
+@keyframes fx-shrink { 50% { transform: scale(0.78); } }
+.fx-repost > svg { animation: fx-repost 0.6s cubic-bezier(0.3, 1.35, 0.45, 1); }
+@keyframes fx-repost { from { transform: rotate(0) scale(0.9); } to { transform: rotate(180deg) scale(1); } }
+.fx-reply > svg { animation: fx-reply 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes fx-reply { 30% { transform: scale(1.18, 0.82); } 60% { transform: scale(0.92, 1.08); } }
+.fx-quote > svg { animation: fx-quote 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes fx-quote { 35% { transform: translateX(-3px) scale(1.1); } }
+.fx-share > svg { animation: fx-share 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes fx-share { 35% { transform: translateY(-4px); } }
+.like-burst { position: absolute; inset: 0; pointer-events: none; }
+.like-ring { position: absolute; inset: 2px; border-radius: 9999px; border: 2px solid #F07C00; opacity: 0; animation: like-ring 0.5s ease-out; }
+@keyframes like-ring { 0% { transform: scale(0.2); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; border-width: 0; } }
+.like-spark { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 9999px; opacity: 0; animation: like-spark 0.62s cubic-bezier(0.15, 0.7, 0.3, 1); }
+@keyframes like-spark { 0% { transform: rotate(var(--a)) translateY(-6px) scale(1); opacity: 1; } 100% { transform: rotate(var(--a)) translateY(-21px) scale(0.2); opacity: 0; } }
+.roll-count { display: inline-grid; overflow: hidden; line-height: 18px; font-variant-numeric: tabular-nums; }
+.roll-count > i { grid-area: 1 / 1; font-style: normal; white-space: nowrap; }
+.roll-in-up { animation: roll-in-up 0.32s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.roll-in-down { animation: roll-in-down 0.32s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.roll-out-up { animation: roll-out-up 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) forwards; }
+.roll-out-down { animation: roll-out-down 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) forwards; }
+@keyframes roll-in-up { from { transform: translateY(100%); opacity: 0; } }
+@keyframes roll-in-down { from { transform: translateY(-100%); opacity: 0; } }
+@keyframes roll-out-up { to { transform: translateY(-100%); opacity: 0; } }
+@keyframes roll-out-down { to { transform: translateY(100%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fx-like > svg, .fx-shrink > svg, .fx-repost > svg, .fx-reply > svg, .fx-quote > svg, .fx-share > svg { animation: none; }
+  .like-burst { display: none; }
+  .roll-in-up, .roll-in-down { animation: none; }
+  .roll-out-up, .roll-out-down { animation-duration: 0.01s; }
+}
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -1200,4 +1236,34 @@ html.glass-lite .fab-glass {
   .gx-in, .gx-pop, .gx-note, .gx-card-in { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
   .gx-scene-in, .gx-scene-back { animation: none; }
   .gx-hole, .gx-hole.is-tracking { transition: none; }
+/* Swipe from the left edge to go back, in the iPhone app (app/components/shell/edge-back.tsx):
+   pictures of the screen leaving and of the one behind it, each in a layer fixed to the screen.
+   The layer moves by transform, which also makes it what the picture's fixed bars sit against. */
+.edge-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: rgb(var(--bg));
+  will-change: transform;
+  contain: strict;
+}
+.edge-layer .edge-page {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.edge-front {
+  box-shadow: -10px 0 28px rgb(0 0 0 / 0.18);
+}
+.edge-shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0.22;
+}
+.edge-shot,
+.edge-shot * {
+  animation: none !important;
+  transition: none !important;
 }

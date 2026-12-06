@@ -39,7 +39,7 @@ export function PhotoViewer({
   lang: Lang;
   onClose: () => void;
   /** The photo now on screen, by its place in `images`. */
-  onShow?: (i: number) => void;
+  onShow?: (i: number) => unknown;
   /** A save button at the top left, for the photo on screen. */
   onSave?: (i: number) => void;
   saveLabel?: string;
@@ -56,7 +56,15 @@ export function PhotoViewer({
   useEffect(() => setMounted(true), []);
   const showRef = useRef(onShow);
   showRef.current = onShow;
-  useEffect(() => showRef.current?.(cur), [cur]);
+  // Braces matter: whatever onShow returns must not become this effect's cleanup. The DM viewer's
+  // onShow returns a Promise (the photo being fetched for Save), and React then called that
+  // Promise as a cleanup when the viewer closed or the photo changed, which threw and took down
+  // the whole page ("u is not a function", the error page after swiping a photo away).
+  useEffect(() => {
+    try {
+      void showRef.current?.(cur);
+    } catch {}
+  }, [cur]);
   useScrollLock(true);
   useOverlayHistory(true, onClose);
 

@@ -38,7 +38,7 @@ const looks: Record<PolitiqueSticker["look"], { bg: string; fg: string; accent: 
   light: { bg: "#FAF8F4", fg: "#16181C", accent: "#F07C00" },
   dark: { bg: "#16181C", fg: "#FFFFFF", accent: "#F5A623" },
 };
-const icons: Record<PolitiqueSticker["icon"], string> = {
+const icons: Record<NonNullable<PolitiqueSticker["icon"]>, string> = {
   check: `<circle cx="32" cy="32" r="28" fill="#0A7A4A"/><path d="M18 33l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
   heart: `<path d="M32 56S6 41 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 19-26 34-26 34z" fill="#E8344E" stroke="#fff" stroke-width="3"/>`,
   star: `<path d="M32 4l8.5 17.6 19.3 2.6-14 13.5 3.4 19.2L32 47.7 14.8 56.9l3.4-19.2-14-13.5 19.3-2.6z" fill="#FFC531" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`,
@@ -56,6 +56,11 @@ const icons: Record<PolitiqueSticker["icon"], string> = {
   megaphone: `<path d="M8 26h10l26-14v40L18 38H8z" fill="#fff" stroke="#16181C" stroke-width="3" stroke-linejoin="round"/><path d="M14 38l4 16h8l-3-16" fill="#F07C00" stroke="#16181C" stroke-width="3" stroke-linejoin="round"/><path d="M51 24a10 10 0 0 1 0 16M56 18a18 18 0 0 1 0 28" fill="none" stroke="#FFC531" stroke-width="4" stroke-linecap="round"/>`,
   question: `<circle cx="32" cy="32" r="28" fill="#F07C00" stroke="#fff" stroke-width="3"/><path d="M23 24a9 9 0 1 1 13 8c-3 2-4 3-4 7" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="48" r="4" fill="#fff"/>`,
   tree: `<path d="M32 4l14 18h-7l12 15h-8l12 15H9l12-15h-8l12-15h-7z" fill="#0A7A4A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect x="28" y="52" width="8" height="9" fill="#8B5A2B"/><circle cx="32" cy="5" r="4" fill="#FFC531"/><circle cx="26" cy="30" r="2.5" fill="#E8344E"/><circle cx="39" cy="42" r="2.5" fill="#FFC531"/><circle cx="24" cy="46" r="2.5" fill="#F07C00"/>`,
+  laugh: `<circle cx="32" cy="32" r="28" fill="#FFC531" stroke="#fff" stroke-width="3"/><path d="M16 24l8 4-8 4M48 24l-8 4 8 4" fill="none" stroke="#16181C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 38h34a17 17 0 0 1-34 0z" fill="#16181C"/><path d="M22 47a14 10 0 0 0 20 0" fill="#E8344E"/><path d="M8 30c-4 4-4 9 0 12M56 30c4 4 4 9 0 12" fill="none" stroke="#5BC0F8" stroke-width="4" stroke-linecap="round"/>`,
+  trophy: `<path d="M14 4h36v18a18 18 0 0 1-36 0z" fill="#FFC531" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M14 9H5c0 11 5 17 11 17M50 9h9c0 11-5 17-11 17" fill="none" stroke="#FFC531" stroke-width="4"/><rect x="28" y="39" width="8" height="9" fill="#E0A200"/><rect x="16" y="47" width="32" height="13" rx="3" fill="#16181C" stroke="#fff" stroke-width="3"/><path d="M32 10l3 6.2 6.8.9-5 4.8 1.2 6.7-6-3.2-6 3.2 1.2-6.7-5-4.8 6.8-.9z" fill="#fff"/>`,
+  repost: `<circle cx="32" cy="32" r="28" fill="#fff" stroke="#16181C" stroke-width="3"/><path d="M18 36V24h22M34 17l7 7-7 7M46 28v12H24M30 47l-7-7 7-7" fill="none" stroke="#0A7A4A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  letter: `<rect x="5" y="14" width="54" height="38" rx="5" fill="#fff" stroke="#16181C" stroke-width="3"/><path d="M7 17l25 19 25-19" fill="none" stroke="#16181C" stroke-width="3" stroke-linejoin="round"/><circle cx="48" cy="44" r="9" fill="#E8344E" stroke="#fff" stroke-width="2.5"/><path d="M48 49s-5-3-5-6a2.6 2.6 0 0 1 5-1 2.6 2.6 0 0 1 5 1c0 3-5 6-5 6z" fill="#fff"/>`,
+  glasses: `<path d="M2 26h60" stroke="#16181C" stroke-width="4" stroke-linecap="round"/><path d="M4 26h25v8a12 12 0 0 1-12 12h-1A12 12 0 0 1 4 34zM35 26h25v8a12 12 0 0 1-12 12h-1a12 12 0 0 1-12-12z" fill="#16181C" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M10 31l6 0M41 31l6 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`,
   bolt: `<path d="M36 4L10 36h18l-4 24 26-34H32z" fill="#FFC531" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`,
 };
 const card = (s: PolitiqueSticker, i: number) => {
@@ -66,7 +71,7 @@ const card = (s: PolitiqueSticker, i: number) => {
   return `<div class="st" id="${s.name}"><div class="card" style="--bg:${l.bg};--fg:${l.fg};--ac:${l.accent};transform:rotate(${tilt}deg)">
     <span class="txt" style="font-size:${size}px">${s.fr.replace(/ ([!?])/g, "&nbsp;$1")}</span>
     <span class="flag"><i style="background:#F07C00"></i><i style="background:#fff"></i><i style="background:#0A7A4A"></i></span>
-    <svg class="ic" viewBox="0 0 64 64">${icons[s.icon]}</svg>
+    ${s.icon ? `<svg class="ic" viewBox="0 0 64 64">${icons[s.icon]}</svg>` : ""}
   </div></div>`;
 };
 const html = `<!doctype html><html><head><style>
