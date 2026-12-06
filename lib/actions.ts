@@ -1,5 +1,6 @@
 "use server";
 
+import { revokeApple } from "@/lib/apple-revoke";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { answerSummons, summons } from "@/lib/assistant";
@@ -329,6 +330,9 @@ export async function deleteAccount(confirmHandle: string): Promise<Result> {
   const { data: owner } = await admin.from("profiles").select("id").eq("is_owner", true).limit(1).maybeSingle();
   if (owner) await admin.rpc("detach_member", { uid: viewer.id, heir: owner.id });
   const { data: joined } = await admin.from("profiles").select("created_at").eq("id", viewer.id).maybeSingle();
+  // Sign in with Apple: Apple requires the app to revoke its tokens when the account goes.
+  const apple = await revokeApple(admin, viewer.id);
+  if (apple !== "none") console.log(`account-delete apple=${apple}`);
   const { error } = await admin.from("profiles").delete().eq("id", viewer.id);
   if (error) return { ok: false, error: error.message };
   await deleteLoginIfOnlyPolitique(admin, viewer.id, (joined as { created_at: string } | null)?.created_at ?? null);
