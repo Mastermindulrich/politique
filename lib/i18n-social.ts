@@ -6,7 +6,7 @@
 
 const fr = {
   post: {
-    edit: "Modifier", editTitle: "Modifier la publication", editHint: "Vous pouvez modifier une publication pendant une heure. Les versions précédentes restent visibles.",
+    edit: "Modifier", editTitle: "Modifier la publication", editHint: "Vous pouvez modifier une publication pendant les 5 minutes qui suivent. Elle porte ensuite la mention « Modifié », et les versions précédentes restent visibles.",
     save: "Enregistrer", edited: "Modifié", history: "Historique des modifications", current: "Version actuelle", original: "Version précédente",
     pin: "Épingler sur mon profil", unpin: "Retirer du haut du profil", pinned: "Épinglé",
   },
@@ -32,7 +32,7 @@ const fr = {
     blocked_term: "Ce texte contient un mot qui n'est pas autorisé sur POLITIQUE.",
     too_many_links: "Trop de liens dans ce texte (quatre au maximum).",
     too_many_mentions: "Trop de personnes mentionnées (dix au maximum).",
-    edit_window: "Une publication ne peut être modifiée que pendant l'heure qui suit.",
+    edit_window: "Une publication ne peut être modifiée que pendant les 5 minutes qui suivent.",
     edit_limit: "Cette publication a déjà été modifiée cinq fois.",
     poll_has_votes: "Ce sondage a déjà reçu des votes : il ne peut plus être modifié.",
     blocked: "Vous ne pouvez pas écrire à cette personne.",
@@ -43,7 +43,7 @@ const fr = {
 
 const en: typeof fr = {
   post: {
-    edit: "Edit", editTitle: "Edit post", editHint: "You can edit a post for one hour. Earlier versions stay visible.",
+    edit: "Edit", editTitle: "Edit post", editHint: "You can edit a post for 5 minutes after publishing. It is then marked “Edited”, and earlier versions stay visible.",
     save: "Save", edited: "Edited", history: "Edit history", current: "Current version", original: "Earlier version",
     pin: "Pin to my profile", unpin: "Unpin from profile", pinned: "Pinned",
   },
@@ -69,7 +69,7 @@ const en: typeof fr = {
     blocked_term: "This text contains a word that is not allowed on POLITIQUE.",
     too_many_links: "Too many links in this text (four at most).",
     too_many_mentions: "Too many people mentioned (ten at most).",
-    edit_window: "A post can only be edited during the hour after it was published.",
+    edit_window: "A post can only be edited during the 5 minutes after it was published.",
     edit_limit: "This post has already been edited five times.",
     poll_has_votes: "This poll already has votes and can no longer be edited.",
     blocked: "You cannot write to this person.",

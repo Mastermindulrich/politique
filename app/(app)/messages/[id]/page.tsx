@@ -32,6 +32,10 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
   const reads = Object.fromEntries(
     data.conversation.members.filter((m) => m.user_id !== viewer.id).map((m) => [m.user_id, m.read_receipt_at ?? null]),
   );
+  // How far each other member's phone or browser has received it (the second tick).
+  const delivered = Object.fromEntries(
+    data.conversation.members.filter((m) => m.user_id !== viewer.id).map((m) => [m.user_id, m.delivered_at ?? null]),
+  );
   const receipts = viewer.read_receipts !== false;
   await markRead(supabase, id, viewer.id, receipts);
   const others = data.conversation.members.filter((m) => m.user_id !== viewer.id);
@@ -85,6 +89,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
         lastReadAt={lastReadAt}
         initialReads={reads}
         receipts={receipts}
+        initialDelivered={delivered}
       />
     </ChatViewport>
   );

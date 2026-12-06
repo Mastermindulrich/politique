@@ -18,6 +18,22 @@ type Row = { id: string; user_id: string; actor_id: string | null; type: NotifTy
 type Toast = { id: string; title: string; body: string; href: string; avatar: string | null; name: string; type: NotifType };
 
 const TOAST_MS = 6000;
+
+/**
+ * Messages have reached this phone or browser: the senders' second tick (migration 0026). Once
+ * when the app or site opens or comes back, and for each message that arrives live. The database
+ * only writes where something new arrived, so calling it often costs nothing.
+ */
+let lastDelivered = 0;
+function delivered(conversationId?: string | null) {
+  if (!conversationId) {
+    if (Date.now() - lastDelivered < 15_000) return;
+    lastDelivered = Date.now();
+  }
+  void browserClient()
+    .then((supabase) => supabase.rpc("mark_delivered", conversationId ? { cid: conversationId } : {}))
+    .catch(() => {});
+}
 const MAX_TOASTS = 3;
 
 // ---------------------------------------------------------------------------
@@ -177,6 +193,7 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
           const row = payload.new;
           const openChat = row.type === "message" && path.current === `/messages/${row.ref_id}`;
           if (row.type === "message") {
+            delivered(row.ref_id);
             // The conversation on screen is read as it arrives: no badge, no banner.
             if (!openChat && !path.current.startsWith("/messages")) unreadStore.set((u) => ({ ...u, messages: u.messages + 1 }));
             if (openChat) return;
@@ -199,9 +216,15 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
     };
   }, [viewerId, show, router]);
 
-  // Phones pause the live connection in the background: recount when the page comes back.
+  // Phones pause the live connection in the background: recount when the page comes back, and
+  // whatever arrived meanwhile has now reached this device.
   useEffect(() => {
-    const onVisible = () => document.visibilityState === "visible" && void refresh();
+    delivered();
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      void refresh();
+      delivered();
+    };
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, [refresh]);

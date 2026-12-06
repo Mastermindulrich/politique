@@ -1,0 +1,166 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { isNativeApp, reportNative } from "@/lib/native";
+import {
+  NEW_OPENING_AFTER,
+  OPEN_TOUR,
+  OPEN_WHATS_NEW,
+  SETUP_DONE,
+  SETUP_KEY,
+  TOUR_KEY,
+  WHATS_NEW,
+  WHATS_NEW_KEY,
+  guideDone,
+  guideDue,
+  guideShown,
+  guideUntouched,
+  newOpening,
+  openingUsed,
+  takeOpening,
+} from "@/lib/guide";
+import { useCalls } from "../call/call-provider";
+
+// Neither guide weighs anything until it opens: their films stay out of every page's first load.
+const WhatsNew = dynamic(() => import("./whats-new"), { ssr: false });
+const Tour = dynamic(() => import("./tour"), { ssr: false });
+
+type Which = "news" | "tour";
+type Open = { which: Which; auto: boolean };
+
+/** The app's own build number, from the native shell. Boxed: a Capacitor plugin is a thenable. */
+async function appBuild(): Promise<number> {
+  try {
+    const { registerPlugin } = await import("@capacitor/core");
+    const box = { app: registerPlugin<{ getInfo: () => Promise<{ build: string }> }>("App") };
+    const info = await box.app.getInfo();
+    const n = Number.parseInt(info.build, 10);
+    return Number.isFinite(n) ? n : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** Something already covers the screen (a sheet, a photo, a conversation, the setup screen). */
+function covered(): boolean {
+  const html = document.documentElement;
+  if (html.classList.contains("overlay-open") || html.classList.contains("chat-open")) return true;
+  return Boolean(document.querySelector('[role="dialog"][aria-modal="true"]'));
+}
+
+/**
+ * Decides when a guide opens by itself, and shows it (see lib/guide.ts for the rules). Mounted
+ * once for signed-in members, next to the first-launch setup screen.
+ */
+export function Guides({ lang, name }: { lang: "fr" | "en"; name: string }) {
+  const pathname = usePathname();
+  const calls = useCalls();
+  const [open, setOpen] = useState<Open | null>(null);
+  const state = useRef({ open: false, path: pathname, busy: false });
+  state.current.open = Boolean(open);
+  state.current.path = pathname;
+  state.current.busy = calls.busy;
+
+  // Asked for by hand: Paramètres > Aide, and the last story ("Faire la visite guidée").
+  useEffect(() => {
+    const news = () => setOpen({ which: "news", auto: false });
+    const tour = () => setOpen({ which: "tour", auto: false });
+    window.addEventListener(OPEN_WHATS_NEW, news);
+    window.addEventListener(OPEN_TOUR, tour);
+    return () => {
+      window.removeEventListener(OPEN_WHATS_NEW, news);
+      window.removeEventListener(OPEN_TOUR, tour);
+    };
+  }, []);
+
+  // By itself: once per opening of the app, on the home screen, when nothing else is in the way.
+  const consider = useCallback(async () => {
+    const s = state.current;
+    const clear = () => !s.open && !s.busy && s.path === "/accueil" && !document.hidden && !covered();
+    if (!clear() || openingUsed()) return;
+    const native = isNativeApp();
+    // The setup screen comes first on a new install, and tells us when it is done.
+    if (native) {
+      try {
+        if (!localStorage.getItem(SETUP_KEY)) return;
+      } catch {
+        return;
+      }
+    }
+    let which: Which | null = null;
+    if (native && guideDue(WHATS_NEW_KEY) && (await appBuild()) >= WHATS_NEW.minBuild) which = "news";
+    if (!which && guideDue(TOUR_KEY)) which = "tour";
+    if (!which || !clear() || openingUsed()) return;
+    takeOpening();
+    const key = which === "news" ? WHATS_NEW_KEY : TOUR_KEY;
+    reportNative("guide", { guide: which, event: "auto", opening: guideShown(key) });
+    setOpen({ which, auto: true });
+  }, []);
+
+  useEffect(() => {
+    // A phone that has never been set up is a new install: nothing is "new" for it, so the
+    // stories are put away and the tour does the welcoming.
+    try {
+      if (isNativeApp() && !localStorage.getItem(SETUP_KEY) && guideUntouched(WHATS_NEW_KEY)) guideDone(WHATS_NEW_KEY, "fresh");
+    } catch {}
+    let timer = 0;
+    const soon = (ms: number) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => void consider(), ms);
+    };
+    const onSetup = () => soon(700);
+    let hiddenAt = 0;
+    const onVis = () => {
+      if (document.hidden) return void (hiddenAt = Date.now());
+      // Back after a long while counts as a new opening, even if the phone kept the app alive.
+      if (hiddenAt && Date.now() - hiddenAt > NEW_OPENING_AFTER) {
+        newOpening();
+        soon(900);
+      }
+    };
+    window.addEventListener(SETUP_DONE, onSetup);
+    document.addEventListener("visibilitychange", onVis);
+    // The home screen paints and settles first; the guide is not what the app opens on.
+    if (pathname === "/accueil") soon(1500);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener(SETUP_DONE, onSetup);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [consider, pathname]);
+
+  // A call wins over a guide: the guide steps aside and stays available.
+  useEffect(() => {
+    if (calls.busy) setOpen(null);
+  }, [calls.busy]);
+
+  if (!open) return null;
+
+  const finish = (which: Which, auto: boolean) => (why: "done" | "skip" | "never", at: number, of?: number) => {
+    const key = which === "news" ? WHATS_NEW_KEY : TOUR_KEY;
+    // Reaching the end, or "Ne plus afficher", settles it. "Passer" leaves it for the next opening.
+    if (why === "done") guideDone(key, "end");
+    else if (why === "never") guideDone(key, "never");
+    reportNative("guide", { guide: which, event: why, at, of, auto });
+    setOpen(null);
+  };
+
+  if (open.which === "news") {
+    return (
+      <WhatsNew
+        lang={lang}
+        name={name}
+        auto={open.auto}
+        onClose={finish("news", open.auto)}
+        onTour={() => {
+          guideDone(WHATS_NEW_KEY, "end");
+          reportNative("guide", { guide: "news", event: "to-tour", auto: open.auto });
+          setOpen({ which: "tour", auto: false });
+        }}
+      />
+    );
+  }
+  return <Tour lang={lang} name={name} auto={open.auto} onClose={finish("tour", open.auto)} />;
+}

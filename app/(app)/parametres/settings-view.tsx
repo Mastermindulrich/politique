@@ -16,6 +16,7 @@ import { DeleteAccount, DisplayForm, PeopleList, ProfileForm, ReadReceiptsRow, S
 import { PageHeader } from "@/app/components/shell/shell";
 import { SettingsApp, type Panel } from "./settings-app";
 import { Chevron, Group, GroupNote, GroupTitle, InfoRow, LinkRow, PanelIntro, StatusChip } from "./ui";
+import { GuideRows } from "./guide-rows";
 
 const ic = "h-[20px] w-[20px]";
 
@@ -102,6 +103,7 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
 
       <GroupTitle>{fr ? "Aide et informations" : "Help and information"}</GroupTitle>
       <Group>
+        <GuideRows lang={lang} />
         <LinkRow href="/regles" icon={I.book({ className: ic })} title={fr ? "Règles de la communauté" : "Community rules"} />
         <LinkRow href="/confidentialite" icon={I.clipboard({ className: ic })} title={fr ? "Politique de confidentialité" : "Privacy policy"} />
       </Group>

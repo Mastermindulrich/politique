@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ReportDialog } from "@/app/components/post/report-dialog";
 import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
-import { Sheet, useConfirm } from "@/app/components/ui/sheet";
+import { ActionSheet, Sheet, useConfirm } from "@/app/components/ui/sheet";
 import { markConversationRead, sendMessage, toggleBlock } from "@/lib/actions";
 import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, pathsToSign, stickerOf } from "@/lib/dm-media";
 import { prepare, removeUploaded, signPaths, tooBig, upload } from "@/lib/dm-upload";
@@ -42,8 +42,10 @@ type Props = {
   lastReadAt: string | null;
   /** How far each other member has read, as far as they allow it to be shown. */
   initialReads: Record<string, string | null>;
-  /** The viewer sends read receipts, and therefore sees the other members' ticks. */
+  /** The viewer sends read receipts, and therefore sees when the others have read. */
   receipts: boolean;
+  /** How far each other member's phone or browser has received the conversation (migration 0026). */
+  initialDelivered: Record<string, string | null>;
 };
 
 /** An attachment waiting in the tray above the message box. */
@@ -62,6 +64,12 @@ const LONG_PRESS = 420;
 /** How far a message is dragged to the right before letting go answers it, as on WhatsApp. */
 const REPLY_PULL = 56;
 
+/** How long after sending a message can still be edited, as on WhatsApp (edit_message, migration 0026). */
+const EDIT_WINDOW = 15 * 60_000;
+
+/** `at` is a mark (delivered, read) that has reached the moment `iso`. */
+const reached = (at: string | null | undefined, iso: string) => Boolean(at && Date.parse(at) >= Date.parse(iso));
+
 /** A "sending…" copy that this stored row replaces. */
 const isEcho = (tmp: Message, row: Message) => tmp.id.startsWith("tmp-") && tmp.sender_id === row.sender_id && tmp.text === row.text && samePaths(tmp.media, row.media);
 
@@ -77,6 +85,24 @@ function mergeMessages(current: Message[], rows: Message[]): Message[] {
   return all.sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
 }
 
+/**
+ * The conversation as stored now: rows replace what is on screen (an edited text comes in), and a
+ * message on screen inside the span the rows cover that is not among them has been deleted for
+ * everyone, or for this member on another device. `gone` are messages known to be deleted.
+ */
+function syncMessages(current: Message[], rows: Message[], gone: Set<string>): Message[] {
+  const ids = new Set(rows.map((r) => r.id));
+  const from = rows.length ? Date.parse(rows[0].created_at) : Infinity;
+  const to = rows.length ? Date.parse(rows[rows.length - 1].created_at) : -Infinity;
+  const kept = current.filter((m) => {
+    if (gone.has(m.id)) return false;
+    if (m.id.startsWith("tmp-") || ids.has(m.id)) return true;
+    const at = Date.parse(m.created_at);
+    return at < from || at > to;
+  });
+  return mergeMessages(kept, rows);
+}
+
 /** One member's reaction to one message set to an emoji, or removed (null). */
 function applyReaction(list: MessageReaction[], messageId: string, userId: string, emoji: string | null): MessageReaction[] {
   const rest = list.filter((r) => !(r.message_id === messageId && r.user_id === userId));
@@ -84,16 +110,15 @@ function applyReaction(list: MessageReaction[], messageId: string, userId: strin
 }
 
 /**
- * One tick: sent and stored. Two: every other member has read it.
- *
- * There is no third state. WhatsApp's middle tick means "it reached their phone", which only its
- * own servers can know; here nothing tells us that, and a tick that means nothing is worse than
- * one tick fewer.
+ * Like WhatsApp: one tick, the message is stored; two, it has reached every other member's phone or
+ * browser (delivered_at, migration 0026); two in green, every other member has read it. Green only
+ * between members who both send read receipts (Paramètres → Messages).
  */
-function Ticks({ read, label }: { read: boolean; label: string }) {
+type TickState = "sent" | "delivered" | "read";
+function Ticks({ state, label }: { state: TickState; label: string }) {
   return (
-    <span role="img" aria-label={label} title={label} className={`ml-1 inline-flex translate-y-[2px] ${read ? "text-green-deep" : "text-muted"}`}>
-      {read ? (
+    <span role="img" aria-label={label} title={label} className={`ml-1 inline-flex translate-y-[2px] ${state === "read" ? "text-green-deep" : "text-muted"}`}>
+      {state !== "sent" ? (
         <svg aria-hidden="true" viewBox="0 0 18 14" className="h-[13px] w-[17px]" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round">
           <path d="m1 8 3.2 3.4L10 3.4" /><path d="m6.6 8 3.2 3.4L16.6 3.4" />
         </svg>
@@ -114,7 +139,7 @@ function KeyboardIcon() {
   );
 }
 
-export function Chat({ conversationId, viewerId, lang, initial, initialUrls, initialReactions, gifs, members, lastReadAt, initialReads, receipts }: Props) {
+export function Chat({ conversationId, viewerId, lang, initial, initialUrls, initialReactions, gifs, members, lastReadAt, initialReads, receipts, initialDelivered }: Props) {
   const t = dict(lang);
   const [messages, setMessages] = useState(initial);
   const [urls, setUrls] = useState<Record<string, string>>(initialUrls);
@@ -135,6 +160,14 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const [replyTo, setReplyTo] = useState<Message | null>(null);
   const [forwardFor, setForwardFor] = useState<string | null>(null);
   const [reads, setReads] = useState<Record<string, string | null>>(initialReads);
+  const [delivered, setDelivered] = useState<Record<string, string | null>>(initialDelivered);
+  // A message of the viewer's being edited in the message box, and what the box held before.
+  const [editing, setEditing] = useState<Message | null>(null);
+  const beforeEdit = useRef("");
+  const editingRef = useRef(false);
+  editingRef.current = Boolean(editing);
+  // The message whose "delete for everyone / for me" choice is open.
+  const [deleting, setDeleting] = useState<Message | null>(null);
   // Sitting at the newest message, and how many have arrived since leaving it.
   const [atBottom, setAtBottom] = useState(true);
   const [behind, setBehind] = useState(0);
@@ -181,10 +214,38 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     });
   }, [conversationId]);
   useEffect(() => {
-    if (!restored.current) return;
+    // The text of a message being edited is not a draft of a new one.
+    if (!restored.current || editingRef.current) return;
     const id = window.setTimeout(() => setDraft(conversationId, text), 200);
     return () => window.clearTimeout(id);
   }, [conversationId, text]);
+
+  const messagesRef = useRef(messages);
+  messagesRef.current = messages;
+
+  /** A stored row of a message on screen, as it is now: deleted (emptied) or with its edited text. */
+  const applyRow = useCallback((row: Message) => {
+    if (!row?.id) return;
+    if (row.deleted_at) {
+      setMessages((m) => (m.some((x) => x.id === row.id) ? m.filter((x) => x.id !== row.id) : m));
+      setReactions((cur) => cur.filter((r) => r.message_id !== row.id));
+      setReplyTo((q) => (q?.id === row.id ? null : q));
+      return;
+    }
+    setMessages((m) => (m.some((x) => x.id === row.id) ? m.map((x) => (x.id === row.id ? { ...x, text: row.text, edited_at: row.edited_at ?? null } : x)) : m));
+  }, []);
+
+  /** Read one message again: changed, deleted, or no longer the viewer's to see. */
+  const refetchOne = useCallback(async (id: string) => {
+    const { data, error } = await supabaseBrowser().from("messages").select("*").eq("id", id).maybeSingle();
+    if (error) return;
+    if (!data) {
+      setMessages((m) => m.filter((x) => x.id !== id));
+      setReactions((cur) => cur.filter((r) => r.message_id !== id));
+      return;
+    }
+    applyRow(data as Message);
+  }, [applyRow]);
 
   /** Read the latest stored messages and add any that are not on screen yet. */
   const catchUp = useCallback(async () => {
@@ -197,7 +258,13 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       .limit(100);
     if (error || !data) return;
     const rows = (data as Message[]).reverse();
-    setMessages((m) => mergeMessages(m, rows));
+    // Messages deleted for everyone since this screen was built (their rows stay, emptied).
+    const oldest = messagesRef.current.find((x) => !x.id.startsWith("tmp-"))?.created_at;
+    const { data: del } = oldest
+      ? await supabaseBrowser().from("messages").select("id").eq("conversation_id", conversationId).not("deleted_at", "is", null).gte("created_at", oldest).limit(200)
+      : { data: [] as { id: string }[] };
+    const gone = new Set(((del ?? []) as { id: string }[]).map((d) => d.id));
+    setMessages((m) => syncMessages(m, rows, gone));
     // The reactions of those messages, as stored now (a removal may have been missed).
     const ids = rows.filter((r) => !r.id.startsWith("tmp-")).map((r) => r.id);
     if (ids.length) {
@@ -209,9 +276,11 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     }
     // How far the others have read. Read here rather than only over Realtime: whether this table
     // is published is not something the chat should depend on for a tick.
-    void supabaseBrowser().from("conversation_members").select("user_id, read_receipt_at").eq("conversation_id", conversationId).then(({ data: mem }: { data: { user_id: string; read_receipt_at: string | null }[] | null }) => {
+    void supabaseBrowser().from("conversation_members").select("user_id, read_receipt_at, delivered_at").eq("conversation_id", conversationId).then(({ data: mem }: { data: { user_id: string; read_receipt_at: string | null; delivered_at: string | null }[] | null }) => {
       if (!mem) return;
-      setReads(Object.fromEntries(mem.filter((m) => m.user_id !== viewerId).map((m) => [m.user_id, m.read_receipt_at])));
+      const others = mem.filter((m) => m.user_id !== viewerId);
+      setReads(Object.fromEntries(others.map((m) => [m.user_id, m.read_receipt_at])));
+      setDelivered(Object.fromEntries(others.map((m) => [m.user_id, m.delivered_at ?? null])));
     });
     const paths = rows.flatMap((r) => pathsToSign(r.media));
     if (paths.length) {
@@ -250,14 +319,24 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       .on("postgres_changes", { event: "INSERT", schema: "politique", table: "message_reactions", filter: `conversation_id=eq.${conversationId}` }, onReactionRow)
       .on("postgres_changes", { event: "UPDATE", schema: "politique", table: "message_reactions", filter: `conversation_id=eq.${conversationId}` }, onReactionRow)
       // How far another member has read, when they let it be shown.
-      .on("postgres_changes", { event: "UPDATE", schema: "politique", table: "conversation_members", filter: `conversation_id=eq.${conversationId}` }, (payload: { new: { user_id?: string; read_receipt_at?: string | null } }) => {
+      .on("postgres_changes", { event: "UPDATE", schema: "politique", table: "conversation_members", filter: `conversation_id=eq.${conversationId}` }, (payload: { new: { user_id?: string; read_receipt_at?: string | null; delivered_at?: string | null } }) => {
         const r = payload.new;
         if (!r?.user_id || r.user_id === viewerId) return;
         setReads((cur) => ({ ...cur, [r.user_id!]: r.read_receipt_at ?? null }));
+        if ("delivered_at" in r) setDelivered((cur) => ({ ...cur, [r.user_id!]: r.delivered_at ?? null }));
+      })
+      // A message edited or deleted by its sender. The row arrives as stored: emptied and dated
+      // when deleted, with its new text when edited.
+      .on("postgres_changes", { event: "UPDATE", schema: "politique", table: "messages", filter: `conversation_id=eq.${conversationId}` }, (payload: { new: Message }) => applyRow(payload.new))
+      // The same news by the shortest road, in case the database's own stream is slow: only the
+      // message's id travels, and its stored row is read back under the members-only rules.
+      .on("broadcast", { event: "changed" }, ({ payload }: { payload: { id?: string } }) => {
+        if (payload?.id) void refetchOne(payload.id);
       })
       .on("postgres_changes", { event: "INSERT", schema: "politique", table: "messages", filter: `conversation_id=eq.${conversationId}` }, (payload: { new: Message }) => {
         const row = payload.new;
-        setMessages((m) => (m.some((x) => x.id === row.id) ? m : mergeMessages(m, [row])));
+        // The viewer's own message is already on screen: the stored row brings the server's time.
+        setMessages((m) => (m.some((x) => x.id === row.id) ? m.map((x) => (x.id === row.id ? { ...x, ...row } : x)) : mergeMessages(m, [row])));
         const missing = pathsToSign(row.media);
         if (missing.length) {
           void signPaths(missing, DM_URL_TTL).then((signed) => setUrls((u) => ({ ...signed, ...u })));
@@ -290,7 +369,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       channelRef.current = null;
       supabase.removeChannel(channel);
     };
-  }, [conversationId, viewerId, catchUp]);
+  }, [conversationId, viewerId, catchUp, applyRow, refetchOne]);
 
   // Coming back to the conversation (the browser keeps pages for 30 s, see next.config.js) or
   // back to the app after the phone was locked: the page on screen can be older than the
@@ -350,9 +429,6 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     firstUnreadRef.current = at >= 0 && initial.length - at > 2 ? initial[at].id : null;
   }
   const firstUnread = firstUnreadRef.current;
-
-  const messagesRef = useRef(messages);
-  messagesRef.current = messages;
 
   /**
    * Where the conversation opens, and where it goes afterwards. It opens on the first message not
@@ -427,8 +503,16 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   }, []);
 
   const others = members.filter((m) => m.id !== viewerId).map((m) => m.id);
-  /** Read by everyone else: every other member's own read mark has passed this message. */
-  const readByAll = (iso: string) => others.length > 0 && others.every((id) => { const at = reads[id]; return Boolean(at && at >= iso); });
+  /**
+   * Where a message of the viewer's stands for everyone else. Reading counts as receiving. Read
+   * shows only to a member who sends receipts of their own, as on WhatsApp.
+   */
+  const tickOf = (iso: string): TickState => {
+    if (!others.length) return "sent";
+    if (receipts && others.every((id) => reached(reads[id], iso))) return "read";
+    if (others.every((id) => reached(delivered[id], iso) || reached(reads[id], iso))) return "delivered";
+    return "sent";
+  };
 
   async function addFiles(list: FileList | null) {
     setMenu(false);
@@ -479,7 +563,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
 
   const uploading = drafts.some((d) => d.status === "uploading");
   const ready = drafts.filter((d) => d.status === "done" && d.att);
-  const canSend = !uploading && (text.trim().length > 0 || ready.length > 0);
+  const canSend = editing ? text.trim().length > 0 : !uploading && (text.trim().length > 0 || ready.length > 0);
 
   async function sendVoice(note: VoiceNote | null) {
     signal("stop");
@@ -539,6 +623,10 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
 
   function send() {
     if (!canSend) return;
+    if (editing) {
+      void saveEdit();
+      return;
+    }
     haptic("light");
     const body = text.trim();
     const media = ready.map((d) => d.att!);
@@ -600,6 +688,87 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       return;
     }
     void channelRef.current?.send({ type: "broadcast", event: "reaction", payload: { message_id: messageId, user_id: viewerId, emoji: next } });
+  }
+
+  /** Tells the other members' open screens that a message changed; only its id travels. */
+  const announce = (id: string) => void channelRef.current?.send({ type: "broadcast", event: "changed", payload: { id } });
+
+  /** Your own message, back in the message box to be corrected. What was being written waits. */
+  function startEdit(m: Message) {
+    if (m.id.startsWith("tmp-") || !m.text) return;
+    haptic("light");
+    setMenuFor(null);
+    setPanel(null);
+    setMenu(false);
+    setReplyTo(null);
+    if (!editing) beforeEdit.current = text;
+    setEditing(m);
+    setText(m.text);
+    requestAnimationFrame(() => {
+      const el = areaRef.current;
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 148) + "px";
+      el.focus();
+      el.setSelectionRange(el.value.length, el.value.length);
+    });
+  }
+
+  function stopEdit() {
+    setEditing(null);
+    setText(beforeEdit.current);
+    beforeEdit.current = "";
+    requestAnimationFrame(() => {
+      const el = areaRef.current;
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = el.value ? Math.min(el.scrollHeight, 148) + "px" : "";
+    });
+  }
+
+  async function saveEdit() {
+    const m = editing;
+    if (!m) return;
+    const body = text.trim();
+    stopEdit();
+    if (!body || body === m.text) return;
+    haptic("light");
+    setError(null);
+    const was = { text: m.text, edited_at: m.edited_at ?? null };
+    setMessages((list) => list.map((x) => (x.id === m.id ? { ...x, text: body, edited_at: new Date().toISOString() } : x)));
+    const { data, error: err } = await supabaseBrowser().rpc("edit_message", { mid: m.id, new_text: body });
+    if (err || !data) {
+      haptic("error");
+      setMessages((list) => list.map((x) => (x.id === m.id ? { ...x, ...was } : x)));
+      setError(err?.message?.includes("edit_window") ? t.messages.editWindow : t.common.error);
+      return;
+    }
+    applyRow(data as Message);
+    announce(m.id);
+  }
+
+  /** Delete for everyone (the sender's own) or only from the viewer's screens. */
+  async function removeMessage(m: Message, all: boolean) {
+    if (m.id.startsWith("tmp-")) return;
+    setError(null);
+    const before = { list: messagesRef.current, rx: reactions };
+    setMessages((list) => list.filter((x) => x.id !== m.id));
+    setReactions((cur) => cur.filter((r) => r.message_id !== m.id));
+    if (replyTo?.id === m.id) setReplyTo(null);
+    if (editing?.id === m.id) stopEdit();
+    const { data, error: err } = await supabaseBrowser().rpc("delete_message", { mid: m.id, for_all: all });
+    if (err) {
+      haptic("error");
+      setMessages((list) => (list.some((x) => x.id === m.id) ? list : mergeMessages(list, before.list.filter((x) => x.id === m.id))));
+      setReactions(before.rx);
+      setError(t.common.error);
+      return;
+    }
+    if (all) {
+      // The photos, files and voice notes go too, not only the row that pointed to them.
+      for (const a of attachmentsOf(data)) void removeUploaded(a.path);
+      announce(m.id);
+    }
   }
 
   /**
@@ -915,14 +1084,17 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                     )}
                   </div>
                   {rx.length > 0 && <ReactionChips items={rx} viewerId={viewerId} mine={mine} lang={lang} onOpen={() => setDetailsFor(m.id)} />}
-                  {last && (
+                  {last ? (
                     <span className={`mt-0.5 px-1 text-[11px] text-muted ${mine ? "text-right" : ""}`}>
                       {pending ? t.messages.sending : fmtTime(m.created_at)}
-                      {/* Ticks only for a member who sends receipts of their own: see Paramètres → Messages. */}
-                      {mine && !pending && receipts && (
-                        <Ticks read={readByAll(m.created_at)} label={readByAll(m.created_at) ? t.messages.readByAll : t.messages.sent} />
-                      )}
+                      {m.edited_at && !pending && <> · {t.messages.edited}</>}
+                      {mine && !pending && (() => {
+                        const st = tickOf(m.created_at);
+                        return <Ticks state={st} label={st === "read" ? t.messages.readByAll : st === "delivered" ? t.messages.delivered : t.messages.sent} />;
+                      })()}
                     </span>
+                  ) : (
+                    m.edited_at && <span className="mt-0.5 px-1 text-[11px] text-muted">{t.messages.edited}</span>
                   )}
                 </div>
               </li>
@@ -958,7 +1130,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       <div className="chat-composer pointer-events-none absolute inset-x-0 bottom-0 z-30 px-3 pt-3 [&>*]:pointer-events-auto">
         {error && <p role="alert" className="glass-thick mb-2 w-fit max-w-full rounded-2xl px-3 py-1.5 text-[13px] font-medium text-orange">{error}</p>}
 
-        {drafts.length > 0 && !recording && (
+        {drafts.length > 0 && !recording && !editing && (
           <ul className="-mx-3 mb-2 flex gap-2 overflow-x-auto px-3 pb-1" aria-label={t.messages.attach}>
             {drafts.map((d) => (
               <li key={d.key} className="relative h-[72px] w-[72px] flex-none overflow-hidden rounded-2xl bg-paper ring-1 ring-line">
@@ -1004,8 +1176,30 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
           </div>
         </Sheet>
 
-        {replyTo && !recording && (
+        {replyTo && !recording && !editing && (
           <Quote message={replyTo} people={byId} viewerId={viewerId} lang={lang} tone="composer" onCancel={() => setReplyTo(null)} />
+        )}
+
+        {/* Correcting a message already sent: what it said, and a cross to leave it as it was. */}
+        {editing && !recording && (
+          <div className="glass-thick mb-2 flex items-center gap-2 rounded-2xl px-2.5 py-2">
+            <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z" /><path d="m13.5 6.5 4 4" /></svg>
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="line-clamp-1 text-[12.5px] font-bold text-green-deep">{t.messages.editing}</span>
+              <span className="line-clamp-1 text-[13px] text-muted [overflow-wrap:anywhere]">{editing.text}</span>
+            </span>
+            <button
+              type="button"
+              aria-label={t.messages.cancelEdit}
+              onPointerDown={(e) => e.preventDefault()}
+              onClick={stopEdit}
+              className="relative flex h-8 w-8 flex-none items-center justify-center rounded-full text-muted before:absolute before:-inset-1 before:content-[''] hover:bg-line/60 active:scale-90"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
+          </div>
         )}
 
         {panel && !recording && (
@@ -1032,7 +1226,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                 type="button"
                 aria-label={menu ? t.messages.attachClose : t.messages.attach}
                 aria-expanded={menu}
-                disabled={drafts.length >= DM_MAX_FILES}
+                disabled={drafts.length >= DM_MAX_FILES || Boolean(editing)}
                 onPointerDown={(e) => e.preventDefault()}
                 onClick={() => { setPanel(null); setMenu((x) => !x); }}
                 className={`relative mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full transition before:absolute before:-inset-1 before:content-[''] ${menu ? "bg-green text-white" : "text-green-deep hover:bg-green-soft"} disabled:opacity-40`}
@@ -1057,6 +1251,11 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                 onFocus={() => { setMenu(false); if (touch) setPanel(null); }}
                 onBlur={() => !text.trim() && signal("stop")}
                 onKeyDown={(e) => {
+                  if (e.key === "Escape" && editing) {
+                    e.preventDefault();
+                    stopEdit();
+                    return;
+                  }
                   if (e.key === "Enter" && !e.shiftKey && !window.matchMedia("(pointer: coarse)").matches) {
                     e.preventDefault();
                     send();
@@ -1085,13 +1284,15 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
               >
                 {panel && touch ? <KeyboardIcon /> : <I.smile className="h-[22px] w-[22px]" />}
               </button>
-              {canVoice && !text.trim() && !drafts.length ? (
+              {canVoice && !editing && !text.trim() && !drafts.length ? (
                 <button type="button" aria-label={t.messages.record} onPointerDown={(e) => e.preventDefault()} onClick={startVoice} disabled={sendingVoice} className="relative mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full text-green-deep transition before:absolute before:-inset-1 before:content-[''] hover:bg-green-soft active:scale-90">
                   {sendingVoice ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-green/30 border-t-green" /> : <I.mic className="h-[22px] w-[22px]" />}
                 </button>
               ) : (
-                <button type="submit" aria-label={t.messages.send} onPointerDown={(e) => e.preventDefault()} disabled={!canSend} className="send-pop relative mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full bg-green text-white shadow-sm transition before:absolute before:-inset-1 before:content-[''] active:scale-90 disabled:bg-green/40">
-                  {uploading ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : <I.send className="h-[18px] w-[18px] -translate-x-px translate-y-px" />}
+                <button type="submit" aria-label={editing ? t.messages.saveEdit : t.messages.send} onPointerDown={(e) => e.preventDefault()} disabled={!canSend} className="send-pop relative mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full bg-green text-white shadow-sm transition before:absolute before:-inset-1 before:content-[''] active:scale-90 disabled:bg-green/40">
+                  {editing ? (
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[19px] w-[19px]" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                  ) : uploading ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : <I.send className="h-[18px] w-[18px] -translate-x-px translate-y-px" />}
                 </button>
               )}
             </div>
@@ -1102,6 +1303,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       {menuFor && (() => {
         const msg = messages.find((x) => x.id === menuFor);
         const theirs = Boolean(msg && msg.sender_id !== viewerId && !msg.id.startsWith("tmp-"));
+        const mineMsg = Boolean(msg && msg.sender_id === viewerId && !msg.id.startsWith("tmp-"));
         const sender = msg ? byId.get(msg.sender_id) : undefined;
         return (
           <ReactionMenu
@@ -1114,6 +1316,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
             onClose={() => setMenuFor(null)}
             onReply={msg && !msg.id.startsWith("tmp-") ? () => startReply(msg) : undefined}
             onForward={msg && !msg.id.startsWith("tmp-") ? () => setForwardFor(msg.id) : undefined}
+            onEdit={msg && mineMsg && msg.text && Date.now() - Date.parse(msg.created_at) < EDIT_WINDOW ? () => startEdit(msg) : undefined}
+            onDelete={msg && !msg.id.startsWith("tmp-") ? () => setDeleting(msg) : undefined}
             onReport={theirs ? () => setReportFor(menuFor) : undefined}
             onBlock={
               theirs && !isGroup && sender
@@ -1138,6 +1342,23 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
           />
         );
       })()}
+      {/* Your own message: gone for everyone, or only from your screens. Someone else's: only yours. */}
+      <ActionSheet
+        open={Boolean(deleting)}
+        onClose={() => setDeleting(null)}
+        title={t.messages.deleteTitle}
+        cancel={t.common.cancel}
+        actions={
+          !deleting
+            ? []
+            : deleting.sender_id === viewerId
+              ? [
+                  { label: t.messages.deleteAll, hint: t.messages.deleteAllHint, danger: true, onSelect: () => void removeMessage(deleting, true) },
+                  { label: t.messages.deleteMine, hint: t.messages.deleteMineHint, onSelect: () => void removeMessage(deleting, false) },
+                ]
+              : [{ label: t.messages.deleteMine, hint: t.messages.deleteMineHint, danger: true, onSelect: () => void removeMessage(deleting, false) }]
+        }
+      />
       {forwardFor && <ForwardSheet messageId={forwardFor} conversationId={conversationId} lang={lang} onClose={() => setForwardFor(null)} />}
       {reportFor && <ReportDialog messageId={reportFor} t={t} onClose={() => setReportFor(null)} />}
       {detailsFor && (

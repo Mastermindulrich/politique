@@ -44,6 +44,12 @@ const ReplyIcon = () => (
 const ForwardIcon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="m15 7 5 5-5 5" /><path d="M20 12h-9a7 7 0 0 0-7 7v1" /></svg>
 );
+const EditIcon = () => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z" /><path d="m13.5 6.5 4 4" /></svg>
+);
+const TrashIcon = () => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16" /><path d="M10 11v6M14 11v6" /><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" /><path d="M9 7V4h6v3" /></svg>
+);
 const BlockIcon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round"><circle cx="12" cy="12" r="8.5" /><path d="m6 6 12 12" /></svg>
 );
@@ -61,7 +67,7 @@ const BlockIcon = () => (
  * The message is named by its id, not by a rectangle measured once: the keyboard closing or the
  * list growing moves the bubble, and a remembered rectangle would leave the bar behind.
  */
-export function ReactionMenu({ messageId, mine, current, text, lang, onPick, onClose, onReply, onForward, onReport, onBlock }: {
+export function ReactionMenu({ messageId, mine, current, text, lang, onPick, onClose, onReply, onForward, onEdit, onDelete, onReport, onBlock }: {
   messageId: string;
   mine: boolean;
   current: string | null;
@@ -73,6 +79,10 @@ export function ReactionMenu({ messageId, mine, current, text, lang, onPick, onC
   onReply?: () => void;
   /** Send it on to another conversation. */
   onForward?: () => void;
+  /** Your own message, in its first 15 minutes: change its text. */
+  onEdit?: () => void;
+  /** Delete it: for everyone (yours) or for you. */
+  onDelete?: () => void;
   /** Someone else's message: report it to the moderators. */
   onReport?: () => void;
   /** Someone else's message in a one-to-one chat: block the sender. */
@@ -210,8 +220,10 @@ export function ReactionMenu({ messageId, mine, current, text, lang, onPick, onC
       },
     });
   }
+  if (onEdit) actions.push({ label: t.edit, icon: <EditIcon />, onSelect: onEdit });
   if (onReport) actions.push({ label: p.report, icon: <ReportIcon />, onSelect: onReport });
   if (onBlock) actions.push({ label: p.block, icon: <BlockIcon />, danger: true, onSelect: onBlock });
+  if (onDelete) actions.push({ label: t.delete, icon: <TrashIcon />, danger: true, onSelect: onDelete });
 
   if (!mounted) return null;
   return (

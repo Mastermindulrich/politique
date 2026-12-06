@@ -23,7 +23,7 @@ function Panel({ title, onClose, children }: { title: string; onClose: () => voi
   );
 }
 
-/** Edit your own post during the hour after publishing. */
+/** Edit your own post during the 5 minutes after publishing. */
 export function EditDialog({ postId, text, lang, onClose, onSaved }: { postId: string; text: string; lang: Lang; onClose: () => void; onSaved: (p: { text: string; edited_at: string | null; link: LinkPreview | null }) => void }) {
   const t = dict(lang);
   const s = social(lang);

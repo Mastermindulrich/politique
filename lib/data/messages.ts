@@ -71,16 +71,34 @@ export async function markRead(supabase: SupabaseClient, conversationId: string,
     .eq("conversation_id", conversationId)
     .eq("user_id", viewerId);
   if (error) console.error("mark-read refused", error.code, error.message);
+  // What is read has reached this member: the sender's second tick (migration 0026).
+  await markDelivered(supabase, conversationId);
+}
+
+/**
+ * Everything in this conversation (or, without one, in all of the member's conversations) has
+ * reached the member's phone or browser. Best effort: a refusal only costs a tick.
+ */
+export async function markDelivered(supabase: SupabaseClient, conversationId?: string | null) {
+  const { error } = await supabase.rpc("mark_delivered", conversationId ? { cid: conversationId } : {});
+  if (error && error.code !== "PGRST202") console.error("mark-delivered refused", error.code, error.message);
+}
+
+/** The members of one conversation and their marks. delivered_at arrived with 0026: without it, the rest. */
+async function conversationMembers(supabase: SupabaseClient, id: string) {
+  const full = await supabase.from("conversation_members").select("conversation_id, user_id, last_read_at, read_receipt_at, delivered_at").eq("conversation_id", id);
+  if (!full.error) return full;
+  return supabase.from("conversation_members").select("conversation_id, user_id, last_read_at, read_receipt_at").eq("conversation_id", id);
 }
 
 export async function fetchConversation(supabase: SupabaseClient, id: string, viewerId: string) {
   const [convRes, memRes, msgRes] = await Promise.all([
     supabase.from("conversations").select("*").eq("id", id).maybeSingle(),
-    supabase.from("conversation_members").select("conversation_id, user_id, last_read_at, read_receipt_at").eq("conversation_id", id),
+    conversationMembers(supabase, id),
     supabase.from("messages").select("*").eq("conversation_id", id).is("deleted_at", null).order("created_at", { ascending: false }).limit(100),
   ]);
   if (!convRes.data) return null;
-  const members = (memRes.data ?? []) as { user_id: string; last_read_at: string | null; read_receipt_at: string | null }[];
+  const members = (memRes.data ?? []) as { user_id: string; last_read_at: string | null; read_receipt_at: string | null; delivered_at?: string | null }[];
   if (!members.some((m) => m.user_id === viewerId)) return null;
   const authors = await fetchAuthors(supabase, members.map((m) => m.user_id));
   return {

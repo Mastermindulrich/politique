@@ -247,7 +247,8 @@ export async function sendApns(token: string, m: NativeMessage): Promise<NativeR
         ...(typeof m.badge === "number" ? { badge: m.badge } : {}),
         // Lets the app's notification extension add the sender's photo (or the post's photo)
         // before iOS shows it. Without a photo nothing is changed, so nothing is asked.
-        ...(m.sender?.avatar || m.image ? { "mutable-content": 1 } : {}),
+        // Messages always pass through it: it also tells the site the message arrived (second tick).
+        ...(m.sender?.avatar || m.image || m.type === "message" ? { "mutable-content": 1 } : {}),
       },
       url: m.url,
       type: m.type,

@@ -54,7 +54,7 @@ export default async function DemarchesPage() {
       />
 
       {/* Everyday tools that sit with the procedures. */}
-      <section className="border-b border-line px-4 py-4">
+      <section data-tour="demarches-tools" className="border-b border-line px-4 py-4">
         <div className="grid grid-cols-3 gap-2">
           {[
             { href: "/demarches/rappels", icon: "clock" as const, fr: "Mes rappels", en: "Reminders", hint: { fr: "Expiration de vos papiers", en: "When papers expire" } },
@@ -74,7 +74,7 @@ export default async function DemarchesPage() {
       </section>
 
       {/* The most requested ones. */}
-      <section className="border-b border-line px-4 py-5">
+      <section data-tour="demarches-top" className="border-b border-line px-4 py-5">
         <h2 className="section-title">{fr ? "Les plus demandées" : "Most requested"}</h2>
         <ul className="mt-3 space-y-2">
           {FEATURED.map((id) => demarcheById.get(id)!).map((d) => (
