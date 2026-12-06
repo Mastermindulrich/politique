@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { withinLimits } from "@/lib/rate-limit";
 import { getViewer } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +17,8 @@ export async function GET(req: NextRequest) {
   if (!key) return NextResponse.json({ error: "disabled" }, { status: 404 });
   const viewer = await getViewer();
   if (!viewer) return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
+  // The search box asks at each pause in typing; a script emptying our GIPHY quota does not get far.
+  if (!(await withinLimits(["gifs", viewer.id, 150, 600]))) return NextResponse.json({ error: "rate" }, { status: 429 });
   const q = (req.nextUrl.searchParams.get("q") ?? "").trim().slice(0, 50);
   const offset = Math.min(Math.max(Number(req.nextUrl.searchParams.get("offset")) || 0, 0), 400);
   const params = new URLSearchParams({ api_key: key, limit: "24", offset: String(offset), rating: "pg-13", bundle: "messaging_non_clips" });

@@ -28,7 +28,7 @@ enum PolitiqueShared {
         guard let data = lang.data(using: .utf8) else { return }
         var add = query("lang")
         add[kSecValueData as String] = data
-        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
+        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
         SecItemAdd(add as CFDictionary, nil)
     }
 
@@ -51,8 +51,9 @@ enum PolitiqueShared {
         guard let token = token, !token.isEmpty, let data = token.data(using: .utf8) else { return }
         var add = query()
         add[kSecValueData as String] = data
-        // Widgets refresh while the phone is locked.
-        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
+        // Widgets refresh while the phone is locked. "This device only": the token never leaves
+        // this iPhone in a backup or a transfer to another phone, which asks for its own.
+        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
         SecItemAdd(add as CFDictionary, nil)
     }
 

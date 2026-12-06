@@ -5,6 +5,7 @@ import { after } from "next/server";
 import { broadcast, callsConfigured, iceServers, inboxTopic } from "@/lib/calls";
 import { callText } from "@/lib/call-i18n";
 import { pushCall } from "@/lib/push";
+import { withinLimits } from "@/lib/rate-limit";
 import { allowed, getSettings } from "@/lib/settings";
 import { createClient, createServiceClient, getViewer } from "@/lib/supabase/server";
 
@@ -117,9 +118,19 @@ export async function endRing(callId: string, conversationId: string, missed: bo
   if (!UUID.test(callId)) return { ok: false };
   const c = await check(conversationId);
   if (!c.ok) return { ok: false };
+  if (!(await withinLimits(["end-ring", c.viewer.id, 30, 600]))) return { ok: false };
   await broadcast(inboxTopic(c.other.id), "cancel", { call_id: callId });
   // Missed: a "missed call" notification (and the apps stop ringing). Declined or busy: the apps
-  // only stop ringing.
+  // only stop ringing. A missed call is only announced for someone who could ring in the first
+  // place (the member follows them, as in startRing): calling this action directly must not be a
+  // way around that rule to send notifications to a stranger.
+  if (missed) {
+    const svc = createServiceClient();
+    const { data: follows } = svc
+      ? await svc.from("follows").select("follower_id").eq("follower_id", c.other.id).eq("followee_id", c.viewer.id).maybeSingle()
+      : { data: null };
+    if (!follows) missed = false;
+  }
   const t = callText(c.other.lang);
   await pushCall(c.other.id, {
     title: t.missedFrom(c.viewer.display_name),

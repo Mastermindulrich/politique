@@ -1,0 +1,7 @@
+# POLITIQUE: how to report a security issue.
+# Signaler une faille de sécurité.
+Contact: mailto:support@politique-ci.com
+Expires: 2027-11-30T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://www.politique-ci.com/.well-known/security.txt
+Policy: https://www.politique-ci.com/confidentialite
