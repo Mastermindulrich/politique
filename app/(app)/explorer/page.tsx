@@ -138,7 +138,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
     return (
       <>
         {header}
-        <LiveRail viewer={viewer} lang={lang} q={q} />
+        {all && <LiveRail viewer={viewer} lang={lang} q={q} />}
         <HitSection title={fr ? "Services" : "Services"} hits={found.services} icon="sparkle" />
         {offs.length > 0 && (
           <section className="border-b border-line">

@@ -4,32 +4,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { haptic } from "@/lib/haptics";
-import {
-  endLive,
-  inviteToStage,
-  joinStage,
-  leaveStage,
-  liveBeat,
-  liveComments,
-  liveState,
-  prepareLive,
-  removeLiveComment,
-  republishLive,
-  requestStage,
-  sendLiveComment,
-  staffEndLive,
-  stageRequests,
-  type LiveComment,
-  type LivePerson,
-  type LiveState,
-} from "@/lib/live-actions";
-import { listenRequests, openCamera, Publisher, Receiver, Signals, watchingSupported, type Facing, type Jwk, type Reception } from "@/lib/live-client";
+import { liveApi } from "@/lib/live-api";
+import { listenRequests, Publisher, Receiver, reopenMicrophone, Signals, switchCamera, openCamera, watchingSupported, type Facing, type Jwk, type Reception } from "@/lib/live-client";
 import { onAir } from "@/lib/live-busy";
 import { liveText } from "@/lib/live-i18n";
+import type { LiveComment, LiveError, LivePerson, LiveState } from "@/lib/live-server";
 import { Avatar } from "../ui/avatar";
 import { NameBadge } from "../ui/badge";
 import { I } from "../ui/icons";
-import { ActionSheet, Sheet, useConfirm, useScrollLock, type SheetAction } from "../ui/sheet";
+import { ActionSheet, Sheet, useConfirm, useOverlayHistory, useScrollLock, type SheetAction } from "../ui/sheet";
 import { Spinner } from "../ui/spinner";
 import { useToast } from "../ui/toast";
 import { LivePill } from "./live-card";
@@ -56,12 +39,18 @@ type Props = {
 };
 
 const sleep = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
+const failed = { ok: false as const, error: "failed" as LiveError };
+/** How long this phone keeps trying to get its camera back on air after the network dropped (the server waits a minute). */
+const HEAL_FOR = 55_000;
 
 /**
  * The live room, the same screen for everyone: the streamer, the guests on screen with them and
  * the viewers. Faces on top, comments running below (over the picture when one person is on
  * screen, as in the big apps), reactions floating up the side. On a computer the comments get
  * their own column.
+ *
+ * Nothing here trusts one request to arrive. Every question to the server may come back empty
+ * (`null`: no network just then) and is simply asked again; only a clear "ended" ends the room.
  */
 export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, jwk, title, kit, startMuted = false }: Props) {
   const t = liveText(lang);
@@ -75,6 +64,8 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   stateRef.current = state;
   const [streams, setStreams] = useState<Map<string, MediaStream>>(new Map());
   const [reception, setReception] = useState<Reception>(kit ? "playing" : "connecting");
+  const receptionRef = useRef(reception);
+  receptionRef.current = reception;
   const [comments, setComments] = useState<LiveComment[]>(initialComments);
   const lastComment = useRef(0);
   lastComment.current = comments.length ? comments[comments.length - 1].id : lastComment.current;
@@ -83,15 +74,20 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   const pub = useRef<Publisher | null>(kit?.publisher ?? null);
   const [local, setLocal] = useState<MediaStream | null>(kit?.publisher.stream ?? null);
   const [facing, setFacing] = useState<Facing>(kit?.facing ?? "user");
+  const facingRef = useRef(facing);
+  facingRef.current = facing;
   const [muted, setMuted] = useState(startMuted);
   const [joining, setJoining] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [weak, setWeak] = useState(false);
   const [endNote, setEndNote] = useState<string | null>(null);
   const [endedAt, setEndedAt] = useState<number | null>(initial.status === "ended" ? Date.now() : null);
   const [peak, setPeak] = useState(initial.viewers);
 
   const [silent, setSilent] = useState(false);
   const [say, setSay] = useState("");
+  const sayRef = useRef(say);
+  sayRef.current = say;
   const [sending, setSending] = useState(false);
   // While writing, the comment field takes the whole row (the round buttons come back after).
   const [typing, setTyping] = useState(false);
@@ -114,6 +110,11 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   useWakeLock(!ended);
   useScrollLock(true);
 
+  const finish = (note?: string | null) => {
+    if (note && !endedRef.current) setEndNote(note);
+    setState((s) => (s.status === "ended" ? s : { ...s, status: "ended", viewers: 0 }));
+  };
+
   // ----- Connections: one receiver, one room channel, for the life of the screen -----
   const receiver = useInstance(
     () =>
@@ -128,20 +129,39 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
       }),
     (r) => r.stop(),
   );
+
+  /** What was missed while the room's channel was away (or said nothing): one trip to the server. */
+  const catching = useRef(false);
+  const catchUp = async () => {
+    if (catching.current || endedRef.current) return;
+    catching.current = true;
+    const r = await liveApi.catchUp(liveId, lastComment.current);
+    catching.current = false;
+    if (!r) return;
+    if (r.comments.length) setComments((x) => addComments(x, r.comments));
+    const s = r.state;
+    if (!s) return;
+    if (s.status === "ended") return finish();
+    if (s.version !== stateRef.current.version || s.me !== stateRef.current.me) void receiver.current?.sync();
+    else setState((x) => (x.viewers === s.viewers ? x : { ...x, viewers: s.viewers }));
+  };
+  const catchUpRef = useRef(catchUp);
+  catchUpRef.current = catchUp;
+
   const signals = useInstance(
     () =>
       new Signals(liveId, jwk, {
         onComment: (c) => setComments((x) => addComments(x, [c])),
         onUncomment: (id) => setComments((x) => x.filter((c) => c.id !== id)),
         onReact: (e) => pushFloat.current(e),
+        onBack: () => void catchUpRef.current(),
         onNews: (n) => {
-          if (n.s === "ended") {
-            if (n.by === "owner") setEndNote(liveText(lang).endedOwner);
-            return setState((s) => ({ ...s, status: "ended", viewers: 0 }));
-          }
+          if (n.s === "ended") return finish(n.by === "owner" ? liveText(lang).endedOwner : null);
           setState((s) => (s.viewers === n.n ? s : { ...s, viewers: n.n }));
-          // Someone came on or left the screen, or this is about me (an invitation, being taken off).
-          if (n.v !== stateRef.current.version || (myId && (n.i === myId || n.x === myId))) void receiver.current?.sync();
+          // This is about me (an invitation, being taken off), or I am on screen: at once.
+          if (myId && (n.i === myId || n.x === myId)) void receiver.current?.sync();
+          // Someone came on or left the screen: every phone asks, each at its own moment.
+          else if (n.v !== stateRef.current.version) pub.current ? void receiver.current?.sync() : receiver.current?.nudge(1500);
         },
       }),
     (s) => s.leave(),
@@ -157,50 +177,93 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     setPeak((p) => Math.max(p, state.viewers));
   }, [state.viewers]);
 
-  // Without the room channel (a weak network, or too many people connected at once), ask the
-  // server from time to time instead; and once each time the phone comes back to this screen.
+  // The server speaks in the room at least every 15 s while the live is on. If the channel is
+  // away (a weak network, or too many people connected at once) or has said nothing for a while
+  // (the live may have ended without us hearing it), ask the server instead; and once each time
+  // the phone comes back to this screen or to the network.
   useEffect(() => {
     if (ended) return;
-    const catchUp = async () => {
-      const [s, more] = await Promise.all([liveState(liveId).catch(() => null), liveComments(liveId, lastComment.current).catch(() => [])]);
-      if (more.length) setComments((x) => addComments(x, more));
-      if (!s) return;
-      if (s.status === "ended") return setState((x) => ({ ...x, status: "ended", viewers: 0 }));
-      if (s.version !== stateRef.current.version || s.me !== stateRef.current.me) void receiver.current?.sync();
-      else setState((x) => (x.viewers === s.viewers ? x : { ...x, viewers: s.viewers }));
+    const timer = window.setInterval(() => {
+      const sig = signals.current;
+      if (!sig || !sig.joined || Date.now() - sig.heardAt > 40_000) void catchUpRef.current();
+    }, 10_000);
+    const back = () => {
+      if (document.visibilityState !== "visible") return;
+      void catchUpRef.current();
+      if (receptionRef.current === "failed") receiver.current?.restart();
     };
-    const timer = window.setInterval(() => !signals.current?.joined && void catchUp(), 8000);
-    const back = () => document.visibilityState === "visible" && void catchUp();
     document.addEventListener("visibilitychange", back);
+    window.addEventListener("online", back);
     return () => {
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", back);
+      window.removeEventListener("online", back);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ended, liveId]);
 
   // ----- The streamer: "still here" every 15 s, and the requests to come on screen -----
-  const loadRequests = () => void stageRequests(liveId).then(setRequests, () => undefined);
+  const loadRequests = () => void liveApi.stageRequests(liveId).then((r) => r && setRequests(r));
   useEffect(() => {
     if (!kit || ended) return;
-    const beat = window.setInterval(async () => {
-      const r = await liveBeat(liveId).catch(() => null);
-      if (!r) return;
-      if (!r.live) {
-        if (!endedRef.current) setEndNote(t.endedOwner);
-        return setState((s) => ({ ...s, status: "ended", viewers: 0 }));
+    let busy = false;
+    let missed = 0;
+    const beat = async () => {
+      if (busy) return;
+      busy = true;
+      const r = await liveApi.liveBeat(liveId);
+      busy = false;
+      if (endedRef.current) return;
+      if (!r || r.status === "unsure") {
+        // No answer this time. The live goes on; say so only if it lasts.
+        if (++missed >= 2) setWeak(true);
+        return;
       }
+      missed = 0;
+      setWeak(false);
+      if (r.status === "ended") return finish(r.by === "timeout" ? t.endedNetwork : t.endedOwner);
       setState((s) => (s.viewers === r.viewers ? s : { ...s, viewers: r.viewers }));
       if (r.version !== stateRef.current.version) void receiver.current?.sync();
       loadRequests();
-    }, 15_000);
+    };
+    const timer = window.setInterval(() => void beat(), 15_000);
+    // Back on this screen or on the network: say "still here" at once rather than up to 15 s later.
+    const now = () => document.visibilityState === "visible" && void beat();
+    document.addEventListener("visibilitychange", now);
+    window.addEventListener("online", now);
     const stop = listenRequests(kit.topic, loadRequests);
     return () => {
-      window.clearInterval(beat);
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", now);
+      window.removeEventListener("online", now);
       stop();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kit, ended, liveId]);
+
+  /** This phone leaves the screen (a guest), and says so unless the server already knows. */
+  const offStage = (tell: boolean) => {
+    pub.current?.stop();
+    pub.current = null;
+    setLocal(null);
+    setMuted(false);
+    if (tell) void liveApi.leaveStage(liveId).then(() => receiver.current?.sync());
+    // Our own picture was left out while we were on screen: nothing to change for the others.
+  };
+
+  // ----- A guest on screen: "still on screen" every 15 s; the answer says if the server agrees -----
+  useEffect(() => {
+    if (kit || !onScreen || ended) return;
+    const timer = window.setInterval(async () => {
+      const r = await liveApi.stageBeat(liveId);
+      if (r && !r.on && pub.current && !endedRef.current) {
+        offStage(false);
+        void receiver.current?.sync();
+      }
+    }, 15_000);
+    return () => window.clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kit, onScreen, ended, liveId]);
 
   // ----- This phone's camera lost its way to Cloudflare (Wi-Fi to mobile data): publish again -----
   const healing = useRef(false);
@@ -209,38 +272,75 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     if (!p || healing.current || endedRef.current) return;
     healing.current = true;
     setNotice(t.lostNetwork);
+    const since = Date.now();
     let ok = false;
-    for (let i = 0; i < 4 && pub.current === p && !endedRef.current; i++) {
-      const r = await p.restart((offer, tracks) => (kit ? republishLive(liveId, offer, tracks) : joinStage(liveId, offer, tracks)));
+    let over = false;
+    for (let i = 0; pub.current === p && !endedRef.current && Date.now() - since < HEAL_FOR; i++) {
+      const r = await p.restart(async (offer, tracks) => (await (kit ? liveApi.republishLive(liveId, offer, tracks) : liveApi.joinStage(liveId, offer, tracks))) ?? failed);
       if (r.ok) {
         ok = true;
         break;
       }
-      if (r.error === "ended" || r.error === "forbidden") break;
-      await sleep(1500 * (i + 1));
+      if (r.error === "ended" || r.error === "forbidden") {
+        over = true;
+        break;
+      }
+      await sleep(Math.min(1500 * (i + 1), 5000));
     }
     healing.current = false;
     setNotice(null);
-    if (ok || endedRef.current) return;
+    if (ok) return void receiver.current?.sync();
+    if (endedRef.current || pub.current !== p) return;
     if (kit) {
-      setEndNote(t.endedNetwork);
-      void endLive(liveId);
-      setState((s) => ({ ...s, status: "ended", viewers: 0 }));
-    } else offStage(true);
+      // A minute without a way out: the server has closed the live by now.
+      void liveApi.endLive(liveId);
+      finish(t.endedNetwork);
+    } else {
+      offStage(!over);
+      toast({ text: t.errors.failed, error: true });
+    }
   };
   useEffect(() => {
     if (pub.current) pub.current.onLost = () => void heal();
   });
 
-  /** This phone leaves the screen (a guest), and says so unless the server already knows. */
-  const offStage = (tell: boolean) => {
-    pub.current?.stop();
-    pub.current = null;
-    setLocal(null);
-    setMuted(false);
-    if (tell) void leaveStage(liveId).then(() => receiver.current?.sync());
-    // Our own picture was left out while we were on screen: nothing to change for the others.
-  };
+  // The phone took the camera or the microphone away (a phone call, another app, a cable pulled
+  // out): open it again. A track we stop ourselves does not come through here.
+  useEffect(() => {
+    if (!local || ended) return;
+    const height = kit?.maxHeight ?? 720;
+    let busy = false;
+    const again = async (e: Event) => {
+      const track = e.target as MediaStreamTrack;
+      if (busy || !pub.current || pub.current.stream !== local || !local.getTracks().includes(track)) return;
+      busy = true;
+      await sleep(600);
+      const p = pub.current;
+      if (p && p.stream === local && local.getTracks().includes(track)) {
+        if (track.kind === "video") {
+          const got = await switchCamera(local, facingRef.current, height, p.putVideo);
+          if (got) setFacing(got);
+          else toast({ text: t.camera, error: true });
+        } else if (!(await reopenMicrophone(local, p.putAudio))) toast({ text: t.camera, error: true });
+        watchTracks();
+      }
+      busy = false;
+    };
+    const watched = new Set<MediaStreamTrack>();
+    const watchTracks = () =>
+      local.getTracks().forEach((x) => {
+        if (watched.has(x)) return;
+        watched.add(x);
+        x.addEventListener("ended", again);
+      });
+    watchTracks();
+    local.addEventListener("addtrack", watchTracks);
+    return () => {
+      local.removeEventListener("addtrack", watchTracks);
+      watched.forEach((x) => x.removeEventListener("ended", again));
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [local, ended]);
 
   // Taken off the screen by the streamer, or the live ended: the camera stops.
   useEffect(() => {
@@ -270,13 +370,14 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     };
   }, [onScreen, ended]);
 
-  // Leaving the screen for good: the streamer's live ends, a guest leaves the screen.
+  // Leaving the screen for good: the streamer's live ends, a guest leaves the screen. The request
+  // is sent so that it outlives the page.
   const leaveTimer = useRef(0);
   useEffect(() => {
     window.clearTimeout(leaveTimer.current);
     const bye = () => {
       if (!pub.current) return;
-      if (!endedRef.current) void (kit ? endLive(liveId) : leaveStage(liveId)).catch(() => undefined);
+      if (!endedRef.current) void (kit ? liveApi.endLive(liveId) : liveApi.leaveStage(liveId));
       pub.current.stop();
       pub.current = null;
     };
@@ -289,7 +390,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   }, []);
 
   // ----- Actions -----
-  const fail = (error: keyof typeof t.errors) => toast({ text: t.errors[error] ?? t.errors.failed, error: true });
+  const fail = (error?: keyof typeof t.errors | null) => toast({ text: (error && t.errors[error]) || t.errors.failed, error: true });
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -297,12 +398,13 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     if (!body || sending) return;
     setSending(true);
     setSay("");
-    const r = await sendLiveComment(liveId, body).catch(() => null);
+    const r = await liveApi.sendLiveComment(liveId, body);
     setSending(false);
     if (r?.ok) setComments((x) => addComments(x, [r.comment]));
     else {
-      setSay(body);
-      fail(r?.error ?? "failed");
+      // Give the words back, unless something new was typed meanwhile.
+      if (!sayRef.current.trim()) setSay(body);
+      fail(r?.error);
     }
   };
 
@@ -328,80 +430,114 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     pub.current?.mute(m);
   };
 
+  const flipping = useRef(false);
   const flip = async () => {
     const p = pub.current;
-    if (!p) return;
-    const next: Facing = facing === "user" ? "environment" : "user";
+    if (!p || flipping.current) return;
+    flipping.current = true;
     haptic("selection");
-    try {
-      const s = await openCamera(next, kit?.maxHeight ?? 720, false);
-      await p.swap(s.getVideoTracks()[0]);
-      setFacing(next);
-    } catch {
-      toast({ text: t.camera, error: true });
+    const want: Facing = facing === "user" ? "environment" : "user";
+    const got = await switchCamera(p.stream, want, kit?.maxHeight ?? 720, p.putVideo);
+    flipping.current = false;
+    if (got) setFacing(got);
+    if (got !== want) toast({ text: t.camera, error: true });
+  };
+
+  /** Tells the server the live is over, again a little later if the first try did not get through. */
+  const tellEnd = async () => {
+    for (let i = 0; i < 3; i++) {
+      if ((await liveApi.endLive(liveId))?.ok) return;
+      await sleep(2000 * (i + 1));
     }
   };
 
+  // The streamer on air: the back button (or the back gesture) asks before ending, it does not
+  // just leave; and closing the tab on a computer asks too.
+  const [guard, setGuard] = useState(true);
   const end = async () => {
-    if (!(await confirm({ title: t.endAsk, body: t.endHint, confirm: t.end, cancel: t.keep, danger: true }))) return;
-    setState((s) => ({ ...s, status: "ended", viewers: 0 }));
-    void endLive(liveId);
+    const yes = await confirm({ title: t.endAsk, body: t.endHint, confirm: t.end, cancel: t.keep, danger: true });
+    if (!yes) return setGuard(true);
+    finish();
+    void tellEnd();
   };
+  useOverlayHistory(isHost && !ended && guard, () => {
+    setGuard(false);
+    void end();
+  });
+  useEffect(() => {
+    if (!isHost || ended) return;
+    const ask = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", ask);
+    return () => window.removeEventListener("beforeunload", ask);
+  }, [isHost, ended]);
 
   const ask = async () => {
     if (!me) return router.push("/connexion");
     haptic("light");
     if (state.me === "requested") {
       setState((s) => ({ ...s, me: "viewer" }));
-      return void leaveStage(liveId);
+      return void liveApi.leaveStage(liveId);
     }
-    const r = await requestStage(liveId).catch(() => null);
-    if (!r?.ok) return fail(r?.error ?? "failed");
+    const r = await liveApi.requestStage(liveId);
+    if (!r?.ok) return fail(r?.error);
     setState((s) => ({ ...s, me: "requested" }));
     toast({ text: t.askSent });
   };
 
+  const joiningRef = useRef(false);
   const acceptInvite = async () => {
+    if (joiningRef.current) return;
+    joiningRef.current = true;
     setJoining(true);
     let cam: MediaStream | null = null;
     try {
-      const prep = await prepareLive();
-      if (!prep.ok) throw new Error(prep.error);
+      const prep = await liveApi.prepareLive();
+      if (!prep?.ok) throw new Error(prep?.error ?? "failed");
       cam = await openCamera("user", 720).catch(() => null);
       if (!cam) throw new Error("camera");
       const p = new Publisher(cam, { role: "guest", maxHeight: 720, ice: prep.ice });
       pub.current = p;
-      const r = await p.start((offer, tracks) => joinStage(liveId, offer, tracks));
+      const r = await p.start(async (offer, tracks) => (await liveApi.joinStage(liveId, offer, tracks)) ?? failed);
       if (!r.ok) throw new Error(r.error);
       setFacing("user");
       setLocal(cam);
       await receiver.current?.sync();
+      // On screen for the server. If the room's answer was late or lost, do not take that for
+      // "taken off": the "still on screen" signal says so within 15 s if it is the case.
+      setState((s) => (s.me === "guest" ? s : { ...s, me: "guest", stage: s.stage.some((x) => x.uid === me!.person.id) ? s.stage : [...s.stage, { uid: me!.person.id, role: "guest", person: me!.person }] }));
     } catch (e) {
       const code = (e as Error).message;
       pub.current?.stop();
       pub.current = null;
+      setLocal(null);
       cam?.getTracks().forEach((x) => x.stop());
       if (code === "camera") toast({ text: t.camera, error: true });
       else fail(code in t.errors ? (code as keyof typeof t.errors) : "failed");
-      void leaveStage(liveId).then(() => receiver.current?.sync());
+      setState((s) => (s.me === "guest" || s.me === "invited" ? { ...s, me: "viewer" } : s));
+      void liveApi.leaveStage(liveId).then(() => receiver.current?.sync());
     }
+    joiningRef.current = false;
     setJoining(false);
   };
 
   const declineInvite = () => {
     setState((s) => ({ ...s, me: "viewer" }));
-    void leaveStage(liveId);
+    void liveApi.leaveStage(liveId).then(() => receiver.current?.sync());
   };
 
   const invite = async (p: LivePerson) => {
-    const r = await inviteToStage(liveId, p.id).catch(() => null);
-    if (!r?.ok) return fail(r?.error ?? "failed");
+    const r = await liveApi.inviteToStage(liveId, p.id);
+    if (!r?.ok) return fail(r?.error);
     toast({ text: t.invited });
     loadRequests();
   };
 
   const takeOff = async (uid: string) => {
-    await leaveStage(liveId, uid).catch(() => undefined);
+    const r = await liveApi.leaveStage(liveId, uid);
+    if (!r?.ok) fail();
     loadRequests();
     void receiver.current?.sync();
   };
@@ -421,9 +557,9 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
 
   const staffStop = async () => {
     if (!(await confirm({ title: t.stopAsk, confirm: t.stopYes, danger: true }))) return;
-    await staffEndLive(liveId);
-    setEndNote(t.endedOwner);
-    setState((s) => ({ ...s, status: "ended", viewers: 0 }));
+    const r = await liveApi.staffEndLive(liveId);
+    if (!r?.ok) return fail();
+    finish(t.endedOwner);
   };
 
   // ----- What is on screen -----
@@ -443,7 +579,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   const pickedActions: SheetAction[] = picked
     ? [
         ...(isHost && picked.user.id !== myId && !faces.some((f) => f.uid === picked.user.id) ? [{ label: t.invite, onSelect: () => void invite(picked.user), icon: <I.video className="h-5 w-5" /> }] : []),
-        { label: t.removeComment, danger: true, onSelect: () => { setComments((x) => x.filter((c) => c.id !== picked.id)); void removeLiveComment(liveId, picked.id); } },
+        { label: t.removeComment, danger: true, onSelect: () => { setComments((x) => x.filter((c) => c.id !== picked.id)); void liveApi.removeLiveComment(liveId, picked.id).then((r) => !r?.ok && fail()); } },
       ]
     : [];
 
@@ -491,7 +627,6 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
                     person={f.person}
                     local={mine}
                     mirrored={mine && facing === "user"}
-                    silent={silent}
                     lang={lang}
                     label={many ? (mine ? t.you : f.person.display_name) : null}
                     badge={mine && muted ? <span aria-label={t.micOff} className="text-[#ff6b6b]">●</span> : undefined}
@@ -556,7 +691,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
         {!ended && (
           <div className="pointer-events-none absolute inset-x-0 top-[38%] z-10 flex flex-col items-center gap-3 px-6 text-center">
             {reception === "connecting" && !isHost && <p className="flex items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-[14px]"><Spinner /> {t.connecting}</p>}
-            {notice && <p className="flex items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-[14px]"><Spinner /> {notice}</p>}
+            {(notice || weak) && <p role="status" className="flex items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-[14px]"><Spinner /> {notice ?? t.weak}</p>}
             {silent && reception === "playing" && (
               <button type="button" onClick={unmuteAll} className="tap pointer-events-auto flex h-12 items-center gap-2 rounded-full bg-white px-5 text-[15px] font-bold text-black">
                 <I.mic className="h-5 w-5" /> {t.soundOn}
@@ -688,7 +823,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
       </Sheet>
 
       {/* Invited on screen */}
-      <Sheet open={state.me === "invited" && !ended && !onScreen} onClose={() => !joining && declineInvite()} label={host ? t.inviteTitle(host.display_name) : t.join}>
+      <Sheet open={(state.me === "invited" || state.me === "guest") && !ended && !onScreen} onClose={() => !joining && declineInvite()} label={host ? t.inviteTitle(host.display_name) : t.join}>
         <div className="px-5 pb-6 pt-2 text-center text-ink">
           {host && <Avatar src={host.avatar_url} name={host.display_name} size={64} className="mx-auto" />}
           <p className="mt-3 text-[18px] font-bold">{host ? t.inviteTitle(host.display_name) : t.join}</p>

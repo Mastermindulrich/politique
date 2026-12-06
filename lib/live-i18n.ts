@@ -1,4 +1,4 @@
-import type { LiveError } from "@/lib/live-actions";
+import type { LiveError } from "@/lib/live-server";
 
 /** Every sentence of the live screens, in French and English. No server or browser imports here. */
 const fr = {
@@ -29,6 +29,12 @@ const fr = {
   host: "Hôte",
   reconnecting: "Reconnexion…",
   lostNetwork: "Connexion perdue. Nouvelle tentative…",
+  weak: "Connexion faible…",
+  // Coming back to a live that is still on air
+  resumeTitle: "Votre direct est toujours en cours",
+  resumeHint: "Votre caméra s'est arrêtée, mais vos spectateurs sont encore là. Reprenez dans la minute.",
+  resume: "Reprendre le direct",
+  resumeEnd: "Terminer le direct",
   // Guests
   ask: "Demander à participer",
   asked: "Demande envoyée",
@@ -121,6 +127,11 @@ const en: typeof fr = {
   host: "Host",
   reconnecting: "Reconnecting…",
   lostNetwork: "Connection lost. Trying again…",
+  weak: "Weak connection…",
+  resumeTitle: "Your live is still on air",
+  resumeHint: "Your camera stopped, but your viewers are still there. Carry on within the minute.",
+  resume: "Resume the live",
+  resumeEnd: "End the live",
   ask: "Ask to join",
   asked: "Request sent",
   askSent: "Request sent to the host.",

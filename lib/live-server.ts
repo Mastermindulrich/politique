@@ -1,10 +1,8 @@
-"use server";
-
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { broadcast } from "@/lib/calls";
-import { closeTracks, hostTopic, KBPS, liveIce, livesConfigured, LIVE_MAX_GUESTS, LIVE_MAX_SECONDS, newSession, prefer, publish, renegotiate, subscribe, tellRoom, ticketFor, ticketOk, viewerKey, type Pull, type Sdp } from "@/lib/live";
+import { closeTracks, hostTopic, KBPS, liveIce, livesConfigured, LIVE_MAX_GUESTS, LIVE_MAX_SECONDS, LIVE_SILENCE_MS, newSession, prefer, publish, renegotiate, subscribe, tellRoom, ticketFor, ticketOk, viewerKey, type Pull, type Sdp } from "@/lib/live";
 import { clientNetwork, withinLimits } from "@/lib/rate-limit";
 import { allowed, getSettings } from "@/lib/settings";
 import { createClient, createServiceClient, getViewer } from "@/lib/supabase/server";
@@ -12,6 +10,14 @@ import type { Profile } from "@/lib/types";
 
 /**
  * Live video: what the phones ask the server. See lib/live.ts for how the picture travels.
+ *
+ * Phones reach these through one address, POST /api/live (app/api/live/route.ts, called from
+ * lib/live-api.ts), not through Next.js server actions, for two reasons. A server action only
+ * exists in the build that made the page: each time the site is updated, phones that opened the
+ * room before would get "action not found", and a live running at that moment would be cut for
+ * everyone. And a page sends its server actions one after the other: one slow request would
+ * hold back the streamer's "still here" behind it. An address stays the same across updates and
+ * requests to it travel side by side.
  *
  * Going live is two steps, so the post (and the "X est en direct" push to followers) only
  * exists once the camera is really on its way to Cloudflare:
@@ -38,6 +44,8 @@ export type LivePerson = Pick<Profile, "id" | "handle" | "display_name" | "avata
 export type Stage = { uid: string; role: "host" | "guest"; person: LivePerson }[];
 export type LiveRole = "host" | "guest" | "invited" | "requested" | "viewer";
 export type LiveState = { status: "live" | "ended"; viewers: number; version: number; stage: Stage; me: LiveRole; startedAt: string };
+/** The server did not answer in a way that says anything about the live (not signed in for a moment, database slow): ask again. */
+type Unsure = { status: "unsure" };
 /** What the room needs to show a comment: the words and who wrote them. */
 export type LiveComment = { id: number; text: string; at: string; user: LivePerson };
 /** A track a phone receives: the mid it arrives on, whose it is, and which version was asked for. */
@@ -51,9 +59,15 @@ const monthKey = () => new Date().toISOString().slice(0, 7) + "-01";
 type Tracks = { video?: string; audio?: string; mids?: Record<string, string> };
 type LiveRow = { id: string; author_id: string; post_id: string | null; status: "live" | "ended"; started_at: string; last_beat: string; viewers_now: number; lineup_version: number; sfu_session: string; sfu_tracks: Tracks };
 type GuestRow = { user_id: string; status: "requested" | "invited" | "live" | "left"; joined_at: string | null; sfu_session: string | null; sfu_tracks: Tracks };
+const quiet = (live: Pick<LiveRow, "last_beat">) => Date.now() - Date.parse(live.last_beat) > LIVE_SILENCE_MS;
 
+/**
+ * One live, or null when there is none. Throws when the database could not be asked: "we do not
+ * know" must never be taken for "this live is over" (the phone gets no answer and asks again).
+ */
 async function liveRow(svc: Svc, liveId: string) {
-  const { data } = await svc.from("lives").select("id, author_id, post_id, status, started_at, last_beat, viewers_now, lineup_version, sfu_session, sfu_tracks").eq("id", liveId).maybeSingle();
+  const { data, error } = await svc.from("lives").select("id, author_id, post_id, status, started_at, last_beat, viewers_now, lineup_version, sfu_session, sfu_tracks").eq("id", liveId).maybeSingle();
+  if (error) throw new Error(`live read: ${error.message}`);
   return data as LiveRow | null;
 }
 
@@ -163,6 +177,7 @@ export async function goLive(input: z.infer<typeof goSchema>): Promise<{ ok: tru
   if (!cam) return { ok: false, error: "failed" };
   const { data: live, error } = await svc.from("lives").insert({ author_id: viewer.id, sfu_session: cam.sessionId, sfu_tracks: cam.stored }).select("id").single();
   if (error || !live) {
+    // Also where two phones of the same member start at the same instant: one live per member.
     await closeTracks(cam.sessionId, Object.values(cam.stored.mids ?? {}));
     return { ok: false, error: "failed" };
   }
@@ -183,7 +198,8 @@ export async function goLive(input: z.infer<typeof goSchema>): Promise<{ ok: tru
     if (postErr && !/blocked_term|too_many_links/.test(postErr.message)) console.error("live post", postErr.message);
     await svc.from("lives").delete().eq("id", liveId);
     await closeTracks(cam.sessionId, Object.values(cam.stored.mids ?? {}));
-    return { ok: false, error: postErr && /blocked_term|too_many_links/.test(postErr.message) ? "words" : "failed" };
+    const why = postErr?.message ?? "";
+    return { ok: false, error: /blocked_term|too_many_links/.test(why) ? "words" : /rate_limit/.test(why) ? "limit" : "failed" };
   }
   const { data: u } = await svc.from("live_usage").select("lives").eq("month", monthKey()).maybeSingle();
   await svc.from("live_usage").upsert({ month: monthKey(), lives: Number((u as { lives?: number } | null)?.lives ?? 0) + 1 }, { onConflict: "month" });
@@ -192,28 +208,51 @@ export async function goLive(input: z.infer<typeof goSchema>): Promise<{ ok: tru
 }
 
 /**
- * The streamer's network changed under them (Wi-Fi to mobile data): their phone publishes again
- * on a fresh connection, and every phone in the room is told to fetch the new picture.
+ * The streamer's network changed under them (Wi-Fi to mobile data), or their app closed and
+ * they came back within the minute: their phone publishes again on a fresh connection, and
+ * every phone in the room is told to fetch the new picture. Same live, same post, same viewers.
  */
-export async function republishLive(liveId: string, offer: Sdp, tracks: z.infer<typeof tracksSchema>): Promise<{ ok: true; answer: Sdp } | Fail> {
+export async function republishLive(liveId: string, offer: Sdp, tracks: z.infer<typeof tracksSchema>): Promise<{ ok: true; answer: Sdp; hostTopic: string } | Fail> {
   const viewer = await getViewer();
   if (!viewer) return { ok: false, error: "unauthenticated" };
   const o = sdpSchema.safeParse(offer);
   const t = tracksSchema.safeParse(tracks);
   if (!UUID.test(liveId) || !o.success || !t.success) return { ok: false, error: "invalid" };
-  if (!(await withinLimits(["live-republish", viewer.id, 30, 3600]))) return { ok: false, error: "limit" };
+  if (!(await withinLimits(["live-republish", viewer.id, 40, 3600]))) return { ok: false, error: "limit" };
   const svc = createServiceClient();
   if (!svc) return { ok: false, error: "unavailable" };
   const live = await liveRow(svc, liveId);
   if (!live || live.author_id !== viewer.id) return { ok: false, error: "forbidden" };
-  if (live.status !== "live") return { ok: false, error: "ended" };
+  if (live.status !== "live" || quiet(live)) return { ok: false, error: "ended" };
   const cam = await publishCamera(o.data, t.data);
   if (!cam) return { ok: false, error: "failed" };
   await closeTracks(live.sfu_session, Object.values(live.sfu_tracks.mids ?? {}));
-  await svc.from("lives").update({ sfu_session: cam.sessionId, sfu_tracks: cam.stored, last_beat: new Date().toISOString() }).eq("id", liveId);
+  const { data: kept } = await svc.from("lives").update({ sfu_session: cam.sessionId, sfu_tracks: cam.stored, last_beat: new Date().toISOString() }).eq("id", liveId).eq("status", "live").select("id");
+  if (!kept?.length) {
+    // Ended in the meantime (the owner, the time limit): nothing to publish to.
+    await closeTracks(cam.sessionId, Object.values(cam.stored.mids ?? {}));
+    return { ok: false, error: "ended" };
+  }
   await svc.rpc("live_bump", { p_live: liveId });
   await announce(svc, liveId);
-  return { ok: true, answer: cam.answer };
+  return { ok: true, answer: cam.answer, hostTopic: hostTopic(liveId) };
+}
+
+/**
+ * The member's own live, if one is still on air (their app closed or the page reloaded less
+ * than a minute ago): the "go live" screen offers to carry on with it instead of starting another.
+ */
+export async function myLiveOnAir(): Promise<{ liveId: string; postId: string; title: string; state: LiveState } | null> {
+  const viewer = await getViewer();
+  const svc = createServiceClient();
+  if (!viewer || !svc) return null;
+  const { data } = await svc.from("lives").select("id").eq("author_id", viewer.id).eq("status", "live").not("post_id", "is", null).order("started_at", { ascending: false }).limit(1).maybeSingle();
+  const live = data ? await liveRow(svc, (data as { id: string }).id) : null;
+  if (!live?.post_id || quiet(live)) return null;
+  const { data: post } = await svc.from("posts").select("text, deleted_at, is_hidden").eq("id", live.post_id).maybeSingle();
+  const p = post as { text: string; deleted_at: string | null; is_hidden: boolean } | null;
+  if (!p || p.deleted_at || p.is_hidden) return null;
+  return { liveId: live.id, postId: live.post_id, title: p.text, state: await stateOf(svc, live, viewer.id) };
 }
 
 /** Ends a live for everyone: the database first, then Cloudflare cuts every picture, then the room is told. */
@@ -232,31 +271,47 @@ async function finish(svc: Svc, live: LiveRow, by: "author" | "owner" | "timeout
 }
 
 /**
- * The streamer's phone, every 15 seconds: still live. The server counts who is watching and
- * answers whether to keep going (the owner may have stopped the live, or it reached its longest).
+ * The streamer's phone, every 15 seconds: still live. The server counts who is watching, tidies
+ * the room (a guest whose phone went quiet, an invitation nobody answered) and answers whether
+ * to keep going: "ended" when the live is over (the owner stopped it, it reached its longest),
+ * "unsure" when the server could not tell this time, in which case the phone simply asks again.
  */
-export async function liveBeat(liveId: string): Promise<{ live: boolean; viewers: number; version: number }> {
-  const off = { live: false, viewers: 0, version: 0 };
+export async function liveBeat(liveId: string): Promise<{ status: "live"; viewers: number; version: number } | { status: "ended"; by?: "owner" | "timeout" } | Unsure> {
+  if (!UUID.test(liveId)) return { status: "ended" };
   const viewer = await getViewer();
   const svc = createServiceClient();
-  if (!viewer || !svc || !UUID.test(liveId)) return off;
-  const live = await liveRow(svc, liveId);
-  if (!live || live.author_id !== viewer.id || live.status !== "live") return off;
+  if (!viewer || !svc) return { status: "unsure" };
+  const { data: found, error: readErr } = await svc.from("lives").select("id, author_id, post_id, status, started_at, last_beat, viewers_now, lineup_version, sfu_session, sfu_tracks, ended_by").eq("id", liveId).maybeSingle();
+  if (readErr) return { status: "unsure" };
+  const live = found as (LiveRow & { ended_by: string | null }) | null;
+  if (!live || live.author_id !== viewer.id) return { status: "ended" };
+  if (live.status !== "live") return { status: "ended", by: live.ended_by === "owner" ? "owner" : live.ended_by === "timeout" ? "timeout" : undefined };
   if (Date.now() - Date.parse(live.started_at) > LIVE_MAX_SECONDS * 1000) {
     await finish(svc, live, "timeout");
-    return off;
+    return { status: "ended", by: "timeout" };
   }
-  // Suspended while on air: the live stops at the next "still here".
-  if (suspended(viewer)) {
+  // Suspended while on air, or lives switched off in the control center: the live stops at the next "still here".
+  const settings = await getSettings();
+  if (suspended(viewer) || !allowed(settings, "lives", Boolean(viewer.is_admin || viewer.is_owner))) {
     await finish(svc, live, "owner");
-    return off;
+    return { status: "ended", by: "owner" };
   }
-  const { data } = await svc.rpc("live_host_beat", { p_live: liveId });
-  const r = (data ?? {}) as { viewers?: number; version?: number };
+  const { data, error } = await svc.rpc("live_host_beat", { p_live: liveId });
+  if (error) return { status: "unsure" };
+  const r = (data ?? {}) as { viewers?: number; version?: number | null; gone?: string[]; expired?: string[] };
+  // Ended between the two steps (stopped from the control center): the update found no live row.
+  if (r.version == null) return { status: "ended", by: "owner" };
   const viewers = Number(r.viewers ?? 0);
-  const version = Number(r.version ?? live.lineup_version);
+  const version = Number(r.version);
+  if (r.gone?.length) {
+    // A guest whose phone went quiet: their picture is cut at Cloudflare too.
+    const { data: rows } = await svc.from("live_guests").select("user_id, sfu_session, sfu_tracks").eq("live_id", liveId).in("user_id", r.gone);
+    await Promise.all(((rows ?? []) as Pick<GuestRow, "user_id" | "sfu_session" | "sfu_tracks">[]).map((g) => closeTracks(g.sfu_session, Object.values(g.sfu_tracks?.mids ?? {}))));
+  }
   await tellRoom(liveId, "state", { s: "live", n: viewers, v: version });
-  return { live: true, viewers, version };
+  // Someone whose invitation ran out is told, so the invitation leaves their screen.
+  for (const x of (r.expired ?? []).slice(0, 5)) await tellRoom(liveId, "state", { s: "live", n: viewers, v: version, x });
+  return { status: "live", viewers, version };
 }
 
 /** The streamer ends the live. The post stays, marked as ended. */
@@ -309,15 +364,19 @@ async function watcher(vid?: string) {
   return { viewer, who: viewer?.id ?? `anon:${anon}` };
 }
 
-/** The room's state: on air or not, who is on screen, how many are watching, what the asker is. */
+/**
+ * The room's state: on air or not, who is on screen, how many are watching, what the asker is.
+ * A live that no longer exists (its author's account was removed) is "ended". Throws when the
+ * database could not be asked.
+ */
 export async function liveState(liveId: string): Promise<LiveState | null> {
   if (!UUID.test(liveId)) return null;
   const svc = createServiceClient();
   if (!svc) return null;
   const [viewer, live] = await Promise.all([getViewer(), liveRow(svc, liveId)]);
-  if (!live) return null;
+  if (!live) return { status: "ended", viewers: 0, version: 0, stage: [], me: "viewer", startedAt: new Date(0).toISOString() };
   // Nobody is there to say "still here": the live is over even if nobody has closed it yet.
-  if (live.status === "live" && Date.now() - Date.parse(live.last_beat) > 45_000) {
+  if (live.status === "live" && quiet(live)) {
     await svc.rpc("lives_sweep");
     return stateOf(svc, { ...live, status: "ended" }, viewer?.id ?? null);
   }
@@ -339,7 +398,7 @@ export async function syncLive(
   vid?: string,
   /** True when this same phone is on screen (it must not receive itself back). */
   onScreen = false,
-): Promise<{ ok: true; sessionId: string; ticket: string; ice: RTCIceServer[] | null; offer: Sdp | null; tracks: Incoming[]; prefer: { mid: string; rid: "a" | "b" }[]; state: LiveState } | Fail> {
+): Promise<{ ok: true; sessionId: string; ticket: string; ice: RTCIceServer[] | null; offer: Sdp | null; tracks: Incoming[]; prefer: { mid: string; rid: "a" | "b" }[]; /** Tracks Cloudflare could not hand over this time (their phone was just connecting): ask again shortly. */ owed: number; state: LiveState } | Fail> {
   if (!UUID.test(liveId) || !haveSchema.safeParse(have).success) return { ok: false, error: "invalid" };
   if (!livesConfigured()) return { ok: false, error: "unavailable" };
   const { viewer, who } = await watcher(vid);
@@ -350,7 +409,8 @@ export async function syncLive(
   const svc = createServiceClient();
   if (!svc) return { ok: false, error: "unavailable" };
   const live = await liveRow(svc, liveId);
-  if (!live || live.status !== "live" || Date.now() - Date.parse(live.last_beat) > 45_000) return { ok: false, error: "ended" };
+  if (!live) return { ok: false, error: "ended" };
+  if (live.status !== "live" || quiet(live)) return { ok: false, error: "ended" };
   if (viewer && (await blockedBetween(svc, live.author_id, viewer.id))) return { ok: false, error: "blocked" };
 
   const guests = await guestRows(svc, liveId, ["live"]);
@@ -373,7 +433,7 @@ export async function syncLive(
   const state = await stateOf(svc, live, viewer?.id ?? null);
   if (!sessionId) {
     // Nothing to receive (the streamer alone on screen asks for nobody): no session needed yet.
-    return missing.length ? { ok: false, error: "failed" } : { ok: true, sessionId: "", ticket: "", ice: null, offer: null, tracks: [], prefer: [], state };
+    return missing.length ? { ok: false, error: "failed" } : { ok: true, sessionId: "", ticket: "", ice: null, offer: null, tracks: [], prefer: [], owed: 0, state };
   }
   let offer: Sdp | null = null;
   let tracks: Incoming[] = [];
@@ -387,7 +447,7 @@ export async function syncLive(
     });
   }
   const switched = change.length && (await prefer(sessionId, change)) ? change.map((c) => ({ mid: c.mid, rid })) : [];
-  return { ok: true, sessionId, ticket: ticketFor(sessionId, liveId, who, "recv"), ice: session ? null : await liveIce(), offer, tracks, prefer: switched, state };
+  return { ok: true, sessionId, ticket: ticketFor(sessionId, liveId, who, "recv"), ice: session ? null : await liveIce(), offer, tracks, prefer: switched, owed: missing.length - tracks.length, state };
 }
 
 /** The phone's answer to Cloudflare's offer. */
@@ -399,7 +459,7 @@ export async function answerLive(liveId: string, sessionId: string, ticket: stri
 }
 
 /**
- * A phone, every 20 seconds while the picture plays: still watching. Feeds the viewer count and
+ * A phone, every 30 seconds while the picture plays: still watching. Feeds the viewer count and
  * the month's usage. Only a phone that really received a session from us is counted.
  */
 export async function watchBeat(liveId: string, sessionId: string, ticket: string, vid?: string): Promise<void> {
@@ -407,6 +467,26 @@ export async function watchBeat(liveId: string, sessionId: string, ticket: strin
   if (!UUID.test(liveId) || !ticketOk(ticket, sessionId, liveId, who, "recv")) return;
   const svc = createServiceClient();
   await svc?.rpc("live_watch", { p_live: liveId, p_viewer: viewerKey(who), p_user: viewer?.id ?? null, p_solo_kbps: KBPS.full + KBPS.audio, p_each_kbps: KBPS.half + KBPS.audio });
+}
+
+/**
+ * A guest's phone, every 15 seconds while its camera is on screen: still here. Answers false when
+ * the server no longer has them on screen (taken off, or the live ended): the phone stops its camera.
+ */
+export async function stageBeat(liveId: string): Promise<{ on: boolean }> {
+  const viewer = await getViewer();
+  const svc = createServiceClient();
+  if (!UUID.test(liveId)) return { on: false };
+  if (!viewer || !svc) throw new Error("stage beat: no session");
+  const { data, error } = await svc.from("live_guests").update({ seen_at: new Date().toISOString() }).eq("live_id", liveId).eq("user_id", viewer.id).eq("status", "live").select("user_id");
+  if (error) throw new Error(`stage beat: ${error.message}`);
+  return { on: Boolean(data?.length) };
+}
+
+/** What a phone missed while the room's channel was away: the state and the comments after `after`, in one trip. */
+export async function catchUp(liveId: string, after = 0): Promise<{ state: LiveState | null; comments: LiveComment[] }> {
+  const [state, comments] = await Promise.all([liveState(liveId), liveComments(liveId, after)]);
+  return { state, comments };
 }
 
 // ---------------------------------------------------------------------------
@@ -528,10 +608,11 @@ export async function joinStage(liveId: string, offer: Sdp, tracks: z.infer<type
   if (!UUID.test(liveId) || !o.success || !t.success) return { ok: false, error: "invalid" };
   if (suspended(viewer)) return { ok: false, error: "suspended" };
   if (!livesConfigured()) return { ok: false, error: "unavailable" };
+  if (!(await withinLimits(["live-join", viewer.id, 40, 3600]))) return { ok: false, error: "limit" };
   const svc = createServiceClient();
   if (!svc) return { ok: false, error: "unavailable" };
   const live = await liveRow(svc, liveId);
-  if (!live || live.status !== "live") return { ok: false, error: "ended" };
+  if (!live || live.status !== "live" || quiet(live)) return { ok: false, error: "ended" };
   const rows = await guestRows(svc, liveId, ["live", "invited"]);
   const mine = rows.find((g) => g.user_id === viewer.id);
   // Only someone the streamer invited comes on screen.
@@ -540,7 +621,12 @@ export async function joinStage(liveId: string, offer: Sdp, tracks: z.infer<type
   if (mine.status === "live") await closeTracks(mine.sfu_session, Object.values(mine.sfu_tracks.mids ?? {}));
   const cam = await publishCamera(o.data, t.data);
   if (!cam) return { ok: false, error: "failed" };
-  await setGuest(svc, liveId, viewer.id, { status: "live", joined_at: new Date().toISOString(), sfu_session: cam.sessionId, sfu_tracks: cam.stored });
+  const now = new Date().toISOString();
+  const { error: saveErr } = await setGuest(svc, liveId, viewer.id, { status: "live", joined_at: mine.status === "live" ? mine.joined_at ?? now : now, seen_at: now, sfu_session: cam.sessionId, sfu_tracks: cam.stored });
+  if (saveErr) {
+    await closeTracks(cam.sessionId, Object.values(cam.stored.mids ?? {}));
+    return { ok: false, error: "failed" };
+  }
   await svc.rpc("live_bump", { p_live: liveId });
   await announce(svc, liveId);
   return { ok: true, answer: cam.answer };

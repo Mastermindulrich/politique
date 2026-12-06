@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useConfirm } from "@/app/components/ui/sheet";
-import { staffEndLive } from "@/lib/live-actions";
+import { useToast } from "@/app/components/ui/toast";
+import { liveApi } from "@/lib/live-api";
 import { setLiveLimits } from "@/lib/owner-actions";
 import type { LiveLimits } from "@/lib/settings";
 
@@ -67,6 +68,7 @@ export function LiveLimitsForm({ initial, disabled, lang }: { initial: LiveLimit
 export function StopLive({ liveId, name, lang }: { liveId: string; name: string; lang: Lang }) {
   const router = useRouter();
   const confirm = useConfirm();
+  const toast = useToast();
   const [pending, start] = useTransition();
   return (
     <button
@@ -76,7 +78,8 @@ export function StopLive({ liveId, name, lang }: { liveId: string; name: string;
       onClick={async () => {
         if (!(await confirm({ title: tr(lang, `Arrêter le direct de ${name} ?`, `Stop ${name}'s live?`), body: tr(lang, "Le direct s'arrête pour tout le monde. L'action est inscrite au journal.", "The live stops for everyone. The action is written to the log."), confirm: tr(lang, "Arrêter", "Stop"), danger: true }))) return;
         start(async () => {
-          await staffEndLive(liveId);
+          const r = await liveApi.staffEndLive(liveId);
+          if (!r?.ok) toast({ text: tr(lang, "Le direct n'a pas pu être arrêté. Réessayez.", "The live could not be stopped. Try again."), error: true });
           router.refresh();
         });
       }}

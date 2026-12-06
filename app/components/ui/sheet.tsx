@@ -107,6 +107,10 @@ export function useOverlayHistory(open: boolean, close: () => void) {
     const onPop = () => {
       // Only the layer on top answers; the ones underneath wait for their own gesture.
       if (stack[stack.length - 1] !== me) return;
+      // The history arrived AT our own step: a layer that was above us closed by a tap and took
+      // its step out. That is not someone going back from us (which lands below our step), and
+      // taking it for one closed the layer underneath along with the one on top.
+      if (ours && (history.state as { overlay?: number } | null)?.overlay === stamp) return;
       ours = false;
       closeRef.current();
     };

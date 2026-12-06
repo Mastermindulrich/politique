@@ -5,7 +5,7 @@ import { PageHeader } from "@/app/components/shell/shell";
 import { I } from "@/app/components/ui/icons";
 import { getLang } from "@/lib/lang";
 import { roomPublicKey } from "@/lib/live";
-import { liveAvailability } from "@/lib/live-actions";
+import { liveAvailability, myLiveOnAir } from "@/lib/live-server";
 import { liveText } from "@/lib/live-i18n";
 import { getViewer } from "@/lib/supabase/server";
 import { GoLive } from "./go-live";
@@ -34,5 +34,7 @@ export default async function GoLivePage() {
     );
   }
   const person = { id: viewer.id, handle: viewer.handle, display_name: viewer.display_name, avatar_url: viewer.avatar_url, verified: viewer.verified, account_type: viewer.account_type, is_owner: viewer.is_owner };
-  return <GoLive lang={lang} maxHeight={can.maxHeight} me={{ person, staff: Boolean(viewer.is_admin || viewer.is_owner || viewer.is_moderator) }} jwk={roomPublicKey()} />;
+  // Was on air a moment ago (the phone closed the app, the page reloaded): offer to carry on.
+  const resume = await myLiveOnAir().catch(() => null);
+  return <GoLive lang={lang} maxHeight={can.maxHeight} me={{ person, staff: Boolean(viewer.is_admin || viewer.is_owner || viewer.is_moderator) }} jwk={roomPublicKey()} resume={resume} />;
 }

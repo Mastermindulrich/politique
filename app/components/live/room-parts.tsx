@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { LiveComment, LivePerson } from "@/lib/live-actions";
+import type { LiveComment, LivePerson } from "@/lib/live-server";
 import { Avatar } from "../ui/avatar";
 import { NameBadge } from "../ui/badge";
 import { Spinner } from "../ui/spinner";
@@ -174,7 +174,6 @@ export function Tile({
   person,
   local = false,
   mirrored = false,
-  silent = false,
   label,
   badge,
   lang,
@@ -186,8 +185,6 @@ export function Tile({
   /** This phone's own camera: never played back to its owner with sound. */
   local?: boolean;
   mirrored?: boolean;
-  /** Sound off for now (the browser refused to start with sound until the viewer taps). */
-  silent?: boolean;
   /** Name shown at the bottom of the tile (when several people are on screen). */
   label?: string | null;
   badge?: React.ReactNode;
@@ -205,16 +202,17 @@ export function Tile({
     if (!el) return;
     if (el.srcObject !== stream) el.srcObject = stream;
     if (!stream) return setShowing(false);
-    el.muted = local || silent;
+    if (local) el.muted = true;
     el.play().catch((e: unknown) => {
-      // The browser wants a tap before playing sound: play silently and ask for that tap.
+      // The browser wants a tap before playing sound: this face plays silently and the room asks
+      // for that tap ("Activer le son"). The faces already playing keep their sound.
       if ((e as { name?: string })?.name !== "NotAllowedError" || local) return;
       el.muted = true;
       void el.play().catch(() => undefined);
       onBlocked?.();
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stream, local, silent]);
+  }, [stream, local]);
 
   // A person's tracks arrive one after the other on the same stream: play again when the picture joins the sound.
   useEffect(() => {
@@ -261,7 +259,7 @@ export function Tile({
         data-live-remote={local ? undefined : ""}
         autoPlay
         playsInline
-        muted={local || silent}
+        muted={local}
         onLoadedMetadata={measure}
         onResize={measure}
         className={`absolute inset-0 h-full w-full ${fit === "cover" ? "object-cover object-[50%_35%]" : "object-contain"} ${mirrored ? "-scale-x-100" : ""} ${showing ? "" : "opacity-0"}`}

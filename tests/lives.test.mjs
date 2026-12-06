@@ -116,23 +116,48 @@ const before = Number((await one(`select coalesce(sum(megabytes), 0) m from live
 await sql(`select live_watch($1, 'visitor-1', null, 3140, 1090)`, [b.live]);
 const used = Number((await one(`select sum(megabytes) m from live_usage`)).m) - before;
 assert(used >= 5 && used <= 6, "about 5.5 MB for 20 s of two faces, got " + used);
-// A phone cannot inflate the bill by claiming hours: at most 60 s per report.
+// A phone cannot inflate the bill by claiming hours: at most 90 s per report.
 await sql(`update live_viewers set last_seen = now() - interval '3 hours' where live_id = $1 and viewer = 'visitor-1'`, [b.live]);
 await sql(`select live_watch($1, 'visitor-1', null, 3140, 1090)`, [b.live]);
-assert(Number((await one(`select viewer_seconds s from lives where id = $1`, [b.live])).s) <= 80, "one report counts 60 s at most");
+assert(Number((await one(`select viewer_seconds s from lives where id = $1`, [b.live])).s) <= 110, "one report counts 90 s at most");
+
+// A guest stays on screen as long as their phone says "still on screen", whatever the watch counter says.
+await sql(`update live_guests set joined_at = now() - interval '5 minutes', seen_at = now() - interval '10 seconds' where live_id = $1 and user_id = $2`, [b.live, yao]);
+await sql(`delete from live_viewers where live_id = $1 and user_id = $2`, [b.live, yao]);
+beat = (await one(`select live_host_beat($1) r`, [b.live])).r;
+assert(beat.gone.length === 0, "a guest whose phone still answers stays on screen: " + JSON.stringify(beat));
+
+// An invitation nobody answered is withdrawn after 2 minutes; a request from someone who stopped watching is dropped.
+await sql(`insert into live_guests (live_id, user_id, status, updated_at) values ($1, $2, 'invited', now() - interval '3 minutes')`, [b.live, awa]);
+await sql(`insert into live_guests (live_id, user_id, status, updated_at) values ($1, $2, 'requested', now() - interval '3 minutes')`, [b.live, owner]);
+beat = (await one(`select live_host_beat($1) r`, [b.live])).r;
+assert(beat.expired.length === 1 && beat.expired[0] === awa, "the stale invitation is withdrawn and its member named: " + JSON.stringify(beat));
+assert((await one(`select status from live_guests where live_id = $1 and user_id = $2`, [b.live, owner])).status === "left", "a request from someone no longer watching is dropped");
+await sql(`insert into live_guests (live_id, user_id, status, updated_at) values ($1, $2, 'requested', now() - interval '3 minutes') on conflict (live_id, user_id) do update set status = 'requested', updated_at = excluded.updated_at`, [b.live, awa]);
+await sql(`select live_watch($1, 'awa', $2, 3140, 1090)`, [b.live, awa]);
+await sql(`select live_host_beat($1)`, [b.live]);
+assert((await one(`select status from live_guests where live_id = $1 and user_id = $2`, [b.live, awa])).status === "requested", "a request from someone still watching stays");
 
 // A viewer who stopped reporting is no longer counted; a guest whose phone went quiet leaves the screen.
 await sql(`update live_viewers set last_seen = now() - interval '2 minutes' where live_id = $1`, [b.live]);
-await sql(`update live_guests set joined_at = now() - interval '2 minutes' where live_id = $1`, [b.live]);
+await sql(`update live_guests set seen_at = now() - interval '2 minutes' where live_id = $1 and status = 'live'`, [b.live]);
 const v0 = (await one(`select lineup_version v from lives where id = $1`, [b.live])).v;
 beat = (await one(`select live_host_beat($1) r`, [b.live])).r;
-assert(beat.viewers === 0 && beat.dropped === 1 && beat.version === v0 + 1, "stale viewers gone, quiet guest dropped, room told: " + JSON.stringify(beat));
+assert(beat.viewers === 0 && beat.gone.length === 1 && beat.gone[0] === yao && beat.version === v0 + 1, "stale viewers gone, quiet guest dropped, room told: " + JSON.stringify(beat));
 
-// The streamer's phone went quiet for 45 s: the live is over.
+// One live at a time per member: a second one cannot be created while the first is on air.
+await fails(() => sql(`insert into lives (author_id, sfu_session) values ($1, 's2')`, [aya]), "a second live for a member already on air");
+
+// The streamer's phone went quiet for a minute: the live is over (and not before).
 await sql(`update lives set last_beat = now() - interval '50 seconds' where id = $1`, [b.live]);
+await sql(`select lives_sweep()`);
+assert((await one(`select status from lives where id = $1`, [b.live])).status === "live", "50 s of silence is still within the grace");
+await sql(`update lives set last_beat = now() - interval '65 seconds' where id = $1`, [b.live]);
 await sql(`select lives_sweep()`);
 const over = await one(`select status, ended_by from lives where id = $1`, [b.live]);
 assert(over.status === "ended" && over.ended_by === "timeout", "a silent live is closed");
+// After an ended live the member can start another.
+await sql(`insert into lives (author_id, sfu_session) values ($1, 's3')`, [aya]);
 await as(yao, () => fails(() => sql(`select lives_sweep()`), "a member calling the sweep"));
 
 // Settings: only the owner, and only sensible values.

@@ -47,6 +47,7 @@ export async function iceServers(): Promise<RTCIceServer[] | null> {
       headers: { Authorization: `Bearer ${TURN_TOKEN}`, "Content-Type": "application/json" },
       body: JSON.stringify({ ttl: ICE_TTL }),
       cache: "no-store",
+      signal: AbortSignal.timeout(6000),
     });
     if (!res.ok) {
       console.error("turn credentials failed", res.status, (await res.text().catch(() => "")).slice(0, 200));
@@ -77,6 +78,8 @@ export async function broadcast(topic: string, event: string, payload: Record<st
       headers,
       body: JSON.stringify({ messages: [{ topic, event, payload, private: false }] }),
       cache: "no-store",
+      // Never let a slow Realtime hold up the request that wanted to ring or tell a room.
+      signal: AbortSignal.timeout(6000),
     });
     if (!res.ok) console.error("call broadcast failed", res.status, (await res.text().catch(() => "")).slice(0, 200));
     return res.ok;

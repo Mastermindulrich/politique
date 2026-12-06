@@ -12,7 +12,7 @@ import { markRead } from "@/lib/data/messages";
 import { DM_MAX_FILES } from "@/lib/dm-media";
 import { stickerFile } from "@/lib/stickers";
 import { attachLink } from "@/lib/social-actions";
-import { endLiveOfPost } from "@/lib/live-actions";
+import { endLiveOfPost } from "@/lib/live-server";
 import { cleanName, nameOk } from "@/lib/names";
 import { cleanWebsite, isSiteMedia } from "@/lib/site-media";
 import type { DmMedia, Media } from "@/lib/types";

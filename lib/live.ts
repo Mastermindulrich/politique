@@ -35,6 +35,8 @@ const API = process.env.CLOUDFLARE_REALTIME_API || "https://rtc.live.cloudflare.
 
 /** Longest live. Past it the server ends it at the streamer's next "still here". */
 export const LIVE_MAX_SECONDS = 4 * 60 * 60;
+/** A live whose streamer's phone has said nothing for this long is over (network lost, app closed). Same value in lives_sweep(). */
+export const LIVE_SILENCE_MS = 60_000;
 /** Guests on screen with the streamer at once (four faces in all). */
 export const LIVE_MAX_GUESTS = 3;
 /** What a viewer is sent, in kbit/s: one person in full quality, or each person in the half version. */
@@ -56,6 +58,9 @@ async function sfu<T = SfuAnswer>(method: "GET" | "POST" | "PUT", path: string, 
       headers: { Authorization: `Bearer ${APP_TOKEN}`, "Content-Type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: "no-store",
+      // Cloudflare answers in well under a second. A request that hangs must not hold a phone's
+      // whole queue behind it: give up and let the phone ask again.
+      signal: AbortSignal.timeout(8000),
     });
     const data = (await res.json().catch(() => null)) as (T & { errorCode?: string; errorDescription?: string }) | null;
     if (!res.ok || !data || data.errorCode) {

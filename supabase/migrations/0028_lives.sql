@@ -12,7 +12,7 @@
 --                     server, which holds the Cloudflare key.
 --   * live_guests:    who asked to come on screen, who was invited, who is on screen now.
 --   * live_viewers:   who is watching right now (a keyed hash for visitors), for an honest
---                     viewer count. Rows vanish 45 s after the viewer leaves and when the live ends.
+--                     viewer count. Rows vanish 75 s after the viewer leaves and when the live ends.
 --   * live_messages:  the comments written in the live room. Written by the server only.
 --   * live_usage:     megabytes sent to viewers per month (estimate), for the owner's monthly cap.
 --   * posts.live_id:  the post that announces a live. Set once, by the live's author.
@@ -47,6 +47,8 @@ create table if not exists lives (
 );
 create index if not exists lives_on on lives (started_at desc) where status = 'live';
 create index if not exists lives_author on lives (author_id, started_at desc);
+-- One live at a time per member, whatever two phones ask at the same moment.
+create unique index if not exists lives_one_per_author on lives (author_id) where status = 'live';
 
 alter table lives enable row level security;
 drop policy if exists lives_read on lives;
@@ -142,6 +144,7 @@ create table if not exists live_guests (
   status      text not null check (status in ('requested', 'invited', 'live', 'left')),
   updated_at  timestamptz not null default now(),
   joined_at   timestamptz,
+  seen_at     timestamptz,           -- the guest's phone says "still on screen" every 15 s
   -- Server only.
   sfu_session text,
   sfu_tracks  jsonb not null default '{}'::jsonb,
@@ -205,8 +208,8 @@ alter table live_usage enable row level security;
 revoke all on live_usage from anon, authenticated;
 grant select, insert, update on live_usage to service_role;
 
--- A viewer's phone reports every 20 s that it is still watching. What is counted is the time
--- since its previous report (at most 60 s), so reporting more often adds nothing. The data sent
+-- A viewer's phone reports every 30 s that it is still watching. What is counted is the time
+-- since its previous report (at most 90 s), so reporting more often adds nothing. The data sent
 -- is estimated from who is on screen: one person in full quality (p_solo_kbps), or several, each
 -- smaller (p_each_kbps). The people on screen are kept in the list (it shows they are still
 -- there) but are not counted as viewers.
@@ -220,7 +223,7 @@ begin
   insert into live_viewers (live_id, viewer, user_id, last_seen) values (p_live, left(p_viewer, 80), p_user, now())
   on conflict (live_id, viewer) do update set last_seen = now(), user_id = excluded.user_id;
   if prev is null then return; end if;
-  s := least(greatest(extract(epoch from (now() - prev))::int, 0), 60);
+  s := least(greatest(extract(epoch from (now() - prev))::int, 0), 90);
   if s = 0 then return; end if;
   select 1 + count(*) into faces from live_guests where live_id = p_live and status = 'live';
   if p_user is not null and (p_user = host or exists (select 1 from live_guests where live_id = p_live and user_id = p_user and status = 'live')) then
@@ -243,35 +246,45 @@ language sql security definer set search_path = politique, extensions, public as
 $$;
 
 -- The streamer's phone, every 15 s: still live. Counts who is watching (the people on screen
--- are not viewers), and takes off screen a guest whose phone went quiet for 45 s.
+-- are not viewers) and tidies the room:
+--   * a guest whose phone has not said "still on screen" for 45 s leaves the screen;
+--   * an invitation nobody answered for 2 minutes is withdrawn (it was holding a place);
+--   * a request from someone who is no longer watching is dropped from the streamer's list.
 create or replace function live_host_beat(p_live uuid) returns jsonb
 language plpgsql security definer set search_path = politique, extensions, public as $$
-declare n int; dropped int; v int;
+declare n int; v int; gone uuid[]; expired uuid[];
 begin
-  delete from live_viewers where live_id = p_live and last_seen < now() - interval '45 seconds';
-  with gone as (
-    update live_guests g set status = 'left', updated_at = now()
-    where g.live_id = p_live and g.status = 'live' and g.joined_at < now() - interval '45 seconds'
-      and not exists (select 1 from live_viewers w where w.live_id = p_live and w.user_id = g.user_id)
-    returning 1
-  ) select count(*) into dropped from gone;
+  delete from live_viewers where live_id = p_live and last_seen < now() - interval '75 seconds';
+  with g as (
+    update live_guests set status = 'left', updated_at = now()
+    where live_id = p_live and status = 'live' and coalesce(seen_at, joined_at) < now() - interval '45 seconds'
+    returning user_id
+  ) select coalesce(array_agg(user_id), '{}') into gone from g;
+  with g as (
+    update live_guests set status = 'left', updated_at = now()
+    where live_id = p_live and status = 'invited' and updated_at < now() - interval '2 minutes'
+    returning user_id
+  ) select coalesce(array_agg(user_id), '{}') into expired from g;
+  update live_guests g set status = 'left', updated_at = now()
+  where g.live_id = p_live and g.status = 'requested' and g.updated_at < now() - interval '90 seconds'
+    and not exists (select 1 from live_viewers w where w.live_id = p_live and w.user_id = g.user_id);
   select count(*) into n from live_viewers w
   where w.live_id = p_live
     and (w.user_id is null or (w.user_id <> (select author_id from lives where id = p_live)
          and not exists (select 1 from live_guests g where g.live_id = p_live and g.user_id = w.user_id and g.status = 'live')));
   update lives set last_beat = now(), viewers_now = n, viewers_peak = greatest(viewers_peak, n),
-                   lineup_version = lineup_version + (case when dropped > 0 then 1 else 0 end)
+                   lineup_version = lineup_version + (case when cardinality(gone) > 0 then 1 else 0 end)
   where id = p_live and status = 'live'
   returning lineup_version into v;
-  return jsonb_build_object('viewers', n, 'version', v, 'dropped', dropped);
+  return jsonb_build_object('viewers', n, 'version', v, 'gone', to_jsonb(gone), 'expired', to_jsonb(expired));
 end $$;
 
--- Lives whose phone stopped saying "still here" for 45 s are over (network lost, app killed).
+-- Lives whose phone stopped saying "still here" for 60 s are over (network lost, app killed).
 create or replace function lives_sweep() returns void
 language plpgsql security definer set search_path = politique, extensions, public as $$
 begin
   update lives set status = 'ended', ended_at = last_beat, ended_by = 'timeout', viewers_now = 0
-  where status = 'live' and last_beat < now() - interval '45 seconds';
+  where status = 'live' and last_beat < now() - interval '60 seconds';
   delete from live_viewers w using lives l where l.id = w.live_id and l.status = 'ended';
   update live_guests g set status = 'left', updated_at = now() from lives l
   where l.id = g.live_id and l.status = 'ended' and g.status <> 'left';

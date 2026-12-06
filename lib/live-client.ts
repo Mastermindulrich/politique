@@ -1,6 +1,7 @@
 "use client";
 
-import { answerLive, syncLive, watchBeat, type Incoming, type LiveComment, type LiveError, type LiveState } from "@/lib/live-actions";
+import { liveApi } from "@/lib/live-api";
+import type { Incoming, LiveComment, LiveError, LiveState } from "@/lib/live-server";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 /**
@@ -72,6 +73,62 @@ export async function openCamera(facing: Facing, maxHeight: 720 | 1080, withAudi
 }
 
 /**
+ * Changes the camera of a stream that is already showing (front to back, or the same one again
+ * after the phone took it away). `put` hands the new picture to whoever is sending it.
+ * Answers which camera the stream ends up with, or null when no camera could be opened at all.
+ */
+export async function switchCamera(stream: MediaStream, to: Facing, maxHeight: 720 | 1080, put?: (t: MediaStreamTrack) => Promise<void>): Promise<Facing | null> {
+  const old = stream.getVideoTracks()[0];
+  const other: Facing = to === "user" ? "environment" : "user";
+  const open = (f: Facing) => openCamera(f, maxHeight, false).then((s) => s.getVideoTracks()[0] ?? null, () => null);
+  let got: Facing = to;
+  let next = await open(to);
+  if (!next) {
+    // Many Android phones cannot open a second camera while the first is on: free it, then ask again.
+    old?.stop();
+    next = await open(to);
+    if (!next) {
+      // Still no: back to the camera we had rather than a black picture.
+      got = other;
+      next = await open(other);
+    }
+  }
+  if (!next) return null;
+  try {
+    await put?.(next);
+  } catch {
+    /* the connection is being rebuilt: the stream below is what it will send */
+  }
+  if (old) {
+    stream.removeTrack(old);
+    old.stop();
+  }
+  stream.addTrack(next);
+  return got;
+}
+
+/** A new microphone for a stream whose microphone the phone took away (a phone call, another app). */
+export async function reopenMicrophone(stream: MediaStream, put?: (t: MediaStreamTrack) => Promise<void>): Promise<boolean> {
+  const next = await navigator.mediaDevices
+    .getUserMedia({ audio: { echoCancellation: { ideal: true }, noiseSuppression: { ideal: true }, autoGainControl: { ideal: true }, channelCount: { ideal: 1 } } })
+    .then((s) => s.getAudioTracks()[0] ?? null, () => null);
+  if (!next) return false;
+  const old = stream.getAudioTracks()[0];
+  next.enabled = old ? old.enabled : true;
+  try {
+    await put?.(next);
+  } catch {
+    /* as above */
+  }
+  if (old) {
+    stream.removeTrack(old);
+    old.stop();
+  }
+  stream.addTrack(next);
+  return true;
+}
+
+/**
  * Waits until the phone has listed the network paths it can be reached on, at most `ms`:
  * Cloudflare wants them inside the description we send (it does not take them one by one).
  */
@@ -100,7 +157,9 @@ type Send<T> = (offer: Sdp, tracks: { mid: string; kind: "video" | "audio" }[]) 
 export class Publisher {
   pc: RTCPeerConnection | null = null;
   private video: RTCRtpTransceiver | null = null;
+  private audio: RTCRtpTransceiver | null = null;
   private stopped = false;
+  private watch = 0;
 
   /** Called when the connection to Cloudflare is lost for good (the network changed): time to `restart`. */
   onLost: () => void = () => {};
@@ -110,77 +169,99 @@ export class Publisher {
     private opts: { role: "host" | "guest"; maxHeight: 720 | 1080; ice: RTCIceServer[] },
   ) {}
 
-  /** Connects and publishes. `send` hands our offer to the server and brings back Cloudflare's answer. */
+  /**
+   * Connects and publishes. `send` hands our offer to the server and brings back Cloudflare's
+   * answer. Never throws: anything that goes wrong comes back as { ok: false }.
+   */
   async start<T>(send: Send<T>): Promise<SendResult<T>> {
-    const pc = new RTCPeerConnection({ iceServers: this.opts.ice, bundlePolicy: "max-bundle" });
-    this.pc = pc;
-    const v = this.stream.getVideoTracks()[0];
-    const a = this.stream.getAudioTracks()[0];
-    if (v) {
-      const layers = this.opts.role === "guest" ? LAYERS.guest : this.opts.maxHeight === 720 ? LAYERS.host720 : LAYERS.host1080;
-      try {
-        this.video = pc.addTransceiver(v, { direction: "sendonly", streams: [this.stream], sendEncodings: layers });
-      } catch {
-        // A browser without simulcast sends one version.
-        this.video = pc.addTransceiver(v, { direction: "sendonly", streams: [this.stream] });
-      }
-      // Under a weak network, drop a little sharpness before dropping fluidity.
-      try { v.contentHint = "motion"; } catch { /* older browsers */ }
-    }
-    const audio = a ? pc.addTransceiver(a, { direction: "sendonly", streams: [this.stream] }) : null;
-    await pc.setLocalDescription(await pc.createOffer());
-    await gathered(pc);
+    const failed = { ok: false as const, error: "failed" as LiveError };
+    let pc: RTCPeerConnection;
     const tracks: { mid: string; kind: "video" | "audio" }[] = [];
-    if (this.video?.mid) tracks.push({ mid: this.video.mid, kind: "video" });
-    if (audio?.mid) tracks.push({ mid: audio.mid, kind: "audio" });
-    const res = await send({ type: "offer", sdp: pc.localDescription!.sdp }, tracks).catch(() => ({ ok: false as const, error: "failed" as LiveError }));
-    if (!res.ok || this.stopped) {
+    try {
+      pc = new RTCPeerConnection({ iceServers: this.opts.ice, bundlePolicy: "max-bundle" });
+      this.pc = pc;
+      const v = this.stream.getVideoTracks()[0];
+      const a = this.stream.getAudioTracks()[0];
+      if (!v && !a) throw new Error("nothing to send");
+      if (v) {
+        const layers = this.opts.role === "guest" ? LAYERS.guest : this.opts.maxHeight === 720 ? LAYERS.host720 : LAYERS.host1080;
+        try {
+          this.video = pc.addTransceiver(v, { direction: "sendonly", streams: [this.stream], sendEncodings: layers });
+        } catch {
+          // A browser without simulcast sends one version.
+          this.video = pc.addTransceiver(v, { direction: "sendonly", streams: [this.stream] });
+        }
+        // Under a weak network, drop a little sharpness before dropping fluidity.
+        try { v.contentHint = "motion"; } catch { /* older browsers */ }
+      }
+      this.audio = a ? pc.addTransceiver(a, { direction: "sendonly", streams: [this.stream] }) : null;
+      await pc.setLocalDescription(await pc.createOffer());
+      await gathered(pc);
+      if (this.video?.mid) tracks.push({ mid: this.video.mid, kind: "video" });
+      if (this.audio?.mid) tracks.push({ mid: this.audio.mid, kind: "audio" });
+    } catch {
+      this.drop();
+      return failed;
+    }
+    const res = await send({ type: "offer", sdp: pc.localDescription!.sdp }, tracks).catch(() => failed);
+    if (!res.ok || this.stopped || this.pc !== pc) {
       pc.close();
       if (this.pc === pc) this.pc = null;
-      return res.ok ? { ok: false, error: "failed" } : res;
+      return res.ok ? failed : res;
     }
-    await pc.setRemoteDescription(res.answer);
+    try {
+      await pc.setRemoteDescription(res.answer);
+    } catch {
+      this.drop();
+      return failed;
+    }
     let lost = 0;
+    const gone = () => this.pc === pc && !this.stopped && this.onLost();
     pc.addEventListener("connectionstatechange", () => {
       if (this.pc !== pc || this.stopped) return;
       window.clearTimeout(lost);
-      if (pc.connectionState === "failed") this.onLost();
+      if (pc.connectionState === "connected") window.clearTimeout(this.watch);
+      else if (pc.connectionState === "failed") gone();
       // "disconnected" often heals by itself (a tunnel, a lift); only give up after a few seconds.
-      else if (pc.connectionState === "disconnected") lost = window.setTimeout(() => this.pc === pc && pc.connectionState === "disconnected" && this.onLost(), 6000);
+      else if (pc.connectionState === "disconnected") lost = window.setTimeout(() => pc.connectionState === "disconnected" && gone(), 6000);
     });
+    // A connection that never comes up (a network that lets the request through but not the video) is lost too.
+    window.clearTimeout(this.watch);
+    this.watch = window.setTimeout(() => pc.connectionState !== "connected" && gone(), 20_000);
     return res;
+  }
+
+  private drop() {
+    window.clearTimeout(this.watch);
+    this.pc?.close();
+    this.pc = null;
+    this.video = null;
+    this.audio = null;
   }
 
   /** After the network changed under us (Wi-Fi to mobile data): a fresh connection, same camera. */
   async restart<T>(send: Send<T>): Promise<SendResult<T>> {
-    this.pc?.close();
-    this.pc = null;
-    this.video = null;
+    this.drop();
+    if (this.stopped) return { ok: false, error: "failed" };
     return this.start(send);
   }
 
-  /** Front or back camera, without leaving the screen. */
-  async swap(next: MediaStreamTrack) {
-    const old = this.stream.getVideoTracks()[0];
+  /** Hands a new camera picture (front or back) or a new microphone to the connection. */
+  putVideo = async (next: MediaStreamTrack) => {
+    try { next.contentHint = "motion"; } catch { /* older browsers */ }
     await this.video?.sender.replaceTrack(next);
-    if (old) {
-      this.stream.removeTrack(old);
-      old.stop();
-    }
-    this.stream.addTrack(next);
-  }
+  };
+  putAudio = async (next: MediaStreamTrack) => {
+    await this.audio?.sender.replaceTrack(next);
+  };
 
   mute(on: boolean) {
     this.stream.getAudioTracks().forEach((t) => (t.enabled = !on));
   }
-  hide(on: boolean) {
-    this.stream.getVideoTracks().forEach((t) => (t.enabled = !on));
-  }
 
   stop() {
     this.stopped = true;
-    this.pc?.close();
-    this.pc = null;
+    this.drop();
     this.stream.getTracks().forEach((t) => t.stop());
   }
 }
@@ -191,7 +272,13 @@ export class Publisher {
 
 export type Reception = "connecting" | "playing" | "ended" | "blocked" | "failed";
 
-/** Receives everyone on screen. One connection, updated when someone joins or leaves the screen. */
+/**
+ * Receives everyone on screen. One connection, updated when someone joins or leaves the screen.
+ *
+ * Built to keep the picture: an answer the server could not give (no network for a moment, the
+ * server busy) never throws away a connection that is playing, it only means "ask again a little
+ * later". The connection is rebuilt from scratch only when it is really gone.
+ */
 export class Receiver {
   private pc: RTCPeerConnection | null = null;
   private session: { id: string; ticket: string } | null = null;
@@ -200,9 +287,15 @@ export class Receiver {
   private chain: Promise<void> = Promise.resolve();
   private queued = false;
   private closed = false;
+  /** Goes up each time the connection is rebuilt: an answer that belongs to an older one is ignored. */
+  private gen = 0;
   private tries = 0;
+  private soft = 0;
+  private owed = 0;
   private beat = 0;
   private again = 0;
+  private nudged = 0;
+  private watch = 0;
   private vid = visitId();
 
   constructor(
@@ -223,16 +316,36 @@ export class Receiver {
     return this.chain;
   }
 
+  /**
+   * The same, a random moment later (at most `spread` ms): when the room is told "someone came on
+   * screen", a thousand phones must not all ask the server in the same instant.
+   */
+  nudge(spread: number) {
+    if (this.closed || this.nudged) return;
+    this.nudged = window.setTimeout(() => {
+      this.nudged = 0;
+      void this.sync();
+    }, Math.random() * spread);
+  }
+
+  private playing() {
+    return this.pc?.connectionState === "connected";
+  }
+
   private async run() {
     if (this.closed) return;
-    const res = await syncLive(this.liveId, this.session, this.have.map(({ mid, name, rid }) => ({ mid, name, rid })), this.vid, this.h.onScreen());
-    if (this.closed) return;
+    const gen = this.gen;
+    const res = await liveApi.syncLive(this.liveId, this.session, this.have.map(({ mid, name, rid }) => ({ mid, name, rid })), this.vid, this.h.onScreen());
+    if (this.closed || gen !== this.gen) return;
+    // No answer, or the server could not do it this time: keep what plays and ask again.
+    if (!res || (!res.ok && (res.error === "limit" || res.error === "failed" || res.error === "unavailable"))) return this.later();
     if (!res.ok) {
       if (res.error === "ended") return this.h.onReception("ended");
       if (res.error === "blocked") return this.h.onReception("blocked");
-      // The session is gone on Cloudflare's side or ours: start over.
+      // The session is no longer ours (signed in or out meanwhile): start over.
       return this.retry();
     }
+    this.soft = 0;
     this.h.onState(res.state);
     const on = new Set(res.state.stage.map((s) => s.uid));
     this.have = this.have.filter((t) => on.has(t.uid));
@@ -253,18 +366,37 @@ export class Receiver {
     }
     if (res.offer && this.pc && this.session) {
       const pc = this.pc;
+      const session = this.session;
       // A newer track of the same person replaces the one we had (they reconnected).
       for (const t of res.tracks) this.have = [...this.have.filter((x) => !(x.uid === t.uid && x.kind === t.kind)), t];
       await pc.setRemoteDescription(res.offer);
       await pc.setLocalDescription(await pc.createAnswer());
       await gathered(pc);
-      const ok = await answerLive(this.liveId, this.session.id, this.session.ticket, { type: "answer", sdp: pc.localDescription!.sdp }, this.vid);
-      if (!ok.ok) return this.retry();
+      const ok = await liveApi.answerLive(this.liveId, session.id, session.ticket, { type: "answer", sdp: pc.localDescription!.sdp }, this.vid);
+      if (this.closed || gen !== this.gen) return;
+      // Cloudflare did not get our answer: this connection cannot be continued.
+      if (!ok?.ok) return this.retry();
     } else if (!res.sessionId && !res.state.stage.some((s) => this.streams.has(s.uid))) {
       // Nobody to receive (the streamer alone on screen): nothing to wait for.
       this.h.onReception("playing");
     }
     if (changed) this.h.onStreams(new Map(this.streams));
+    // Someone's picture could not be handed over yet (their phone was just connecting): ask again shortly.
+    if (res.owed > 0 && this.owed < 6) this.soon(1200 * ++this.owed);
+    else if (!res.owed) this.owed = 0;
+  }
+
+  private soon(ms: number) {
+    window.clearTimeout(this.again);
+    this.again = window.setTimeout(() => void this.sync(), ms);
+  }
+
+  /** The server gave no usable answer. A picture that plays is kept; otherwise it counts as a failed try. */
+  private later() {
+    this.soft++;
+    // (Someone on screen with nobody else to receive has no connection to rebuild either.)
+    if (this.playing() || (!this.session && this.h.onScreen())) return this.soon(Math.min(2000 * this.soft, 10_000));
+    this.retry();
   }
 
   private open(ice: RTCIceServer[]) {
@@ -284,47 +416,60 @@ export class Receiver {
       if (this.closed || this.pc !== pc) return;
       window.clearTimeout(lost);
       if (pc.connectionState === "connected") {
+        window.clearTimeout(this.watch);
         this.tries = 0;
         this.h.onReception("playing");
       } else if (pc.connectionState === "failed") this.retry();
       else if (pc.connectionState === "disconnected") lost = window.setTimeout(() => this.pc === pc && pc.connectionState === "disconnected" && this.retry(), 6000);
     });
+    // A connection that never comes up is rebuilt, not waited for.
+    window.clearTimeout(this.watch);
+    this.watch = window.setTimeout(() => this.pc === pc && pc.connectionState !== "connected" && this.retry(), 20_000);
+    const beat = () => {
+      if (this.session && this.pc === pc && pc.connectionState === "connected") void liveApi.watchBeat(this.liveId, this.session.id, this.session.ticket, this.vid);
+    };
     window.clearInterval(this.beat);
-    this.beat = window.setInterval(() => {
-      if (this.session && this.pc?.connectionState === "connected") void watchBeat(this.liveId, this.session.id, this.session.ticket, this.vid).catch(() => undefined);
-    }, 20_000);
-    // Counted as a viewer from the first seconds, not only after the first 20.
-    window.setTimeout(() => this.session && this.pc === pc && void watchBeat(this.liveId, this.session.id, this.session.ticket, this.vid).catch(() => undefined), 2500);
+    this.beat = window.setInterval(beat, 30_000);
+    // Counted as a viewer from the first seconds, not only after the first 30.
+    window.setTimeout(beat, 3000);
   }
 
-  /** Drops the connection and builds a new one, a little later each time; gives up after six tries. */
+  /** Drops the connection and builds a new one, a little later each time; gives up after eight tries. */
   private retry() {
+    this.gen++;
+    window.clearTimeout(this.watch);
+    window.clearInterval(this.beat);
     this.pc?.close();
     this.pc = null;
     this.session = null;
     this.have = [];
+    this.owed = 0;
     if (this.streams.size) {
       this.streams.clear();
       this.h.onStreams(new Map());
     }
     if (this.closed) return;
-    if (++this.tries > 6) return this.h.onReception("failed");
+    if (++this.tries > 8) return this.h.onReception("failed");
     this.h.onReception("connecting");
-    window.clearTimeout(this.again);
-    this.again = window.setTimeout(() => void this.sync(), Math.min(1000 * this.tries, 5000));
+    this.soon(Math.min(1000 * this.tries, 6000));
   }
 
-  /** Tries again from scratch after "failed" (the viewer tapped "Réessayer"). */
+  /** Tries again from scratch after "failed" (the viewer tapped "Réessayer", or the network came back). */
   restart() {
+    if (this.closed) return;
     this.tries = 0;
+    this.soft = 0;
     this.h.onReception("connecting");
     void this.sync();
   }
 
   stop() {
     this.closed = true;
+    this.gen++;
     window.clearInterval(this.beat);
     window.clearTimeout(this.again);
+    window.clearTimeout(this.nudged);
+    window.clearTimeout(this.watch);
     this.pc?.close();
     this.pc = null;
   }
@@ -349,11 +494,13 @@ export class Signals {
   private lastNews = 0;
   private lastReact = 0;
   joined = false;
+  /** When the server was last heard in this room (it speaks at least every 15 s while the live is on). */
+  heardAt = Date.now();
 
   constructor(
     private liveId: string,
     jwk: Jwk | null,
-    private h: { onComment: (c: LiveComment) => void; onUncomment: (id: number) => void; onNews: (n: RoomNews) => void; onReact: (emoji: string) => void },
+    private h: { onComment: (c: LiveComment) => void; onUncomment: (id: number) => void; onNews: (n: RoomNews) => void; onReact: (emoji: string) => void; /** The channel came back after being away: something may have been missed. */ onBack: () => void },
   ) {
     this.key = jwk && crypto.subtle ? crypto.subtle.importKey("jwk", jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]).catch(() => null) : Promise.resolve(null);
     this.ch = supabaseBrowser().channel(`live-${liveId}`, { config: { broadcast: { self: false, ack: false } } });
@@ -361,8 +508,14 @@ export class Signals {
     this.ch.on("broadcast", { event: "react" }, ({ payload }: { payload: { e?: unknown } }) => {
       if (typeof payload?.e === "string" && payload.e.length <= 8) this.h.onReact(payload.e);
     });
+    let once = false;
     this.ch.subscribe((status: string) => {
+      const was = this.joined;
       this.joined = status === "SUBSCRIBED";
+      if (this.joined && !was) {
+        if (once) this.h.onBack();
+        once = true;
+      }
     });
   }
 
@@ -375,6 +528,7 @@ export class Signals {
       if (!ok) return;
       const m = JSON.parse(p.b) as { l: string; e: string; t: number; d: Record<string, unknown> };
       if (m.l !== this.liveId) return;
+      this.heardAt = Date.now();
       if (m.e === "comment") this.h.onComment(m.d as unknown as LiveComment);
       else if (m.e === "uncomment" && typeof m.d.id === "number") this.h.onUncomment(m.d.id);
       else if (m.e === "state" && m.t >= this.lastNews) {

@@ -77,7 +77,7 @@ A live is a normal post with a room attached (`posts.live_id`), so feeds, search
 
 Setup: in the Cloudflare dashboard create a Realtime SFU app, then set `CLOUDFLARE_REALTIME_APP_ID` and `CLOUDFLARE_REALTIME_APP_TOKEN` (server only) on the host. Run `supabase/migrations/0028_lives.sql` first: the Live entry points appear as soon as the two keys are set. Cost: Cloudflare gives 1,000 GB a month free, shared with the call relay, then bills $0.05 per GB; one viewer watching one hour in 1080p is about 1.3 GB.
 
-Code: `lib/live.ts` (Cloudflare calls, signing), `lib/live-actions.ts` (server actions), `lib/live-client.ts` (camera, receiving, reconnecting), `app/components/live`, `app/(app)/direct`. `node tests/lives.test.mjs` checks the migration as real database roles (notifications, private columns, viewer counting, the cap).
+Code: `lib/live.ts` (Cloudflare calls, signing), `lib/live-server.ts` (what phones may ask, reached through `app/api/live` and `lib/live-api.ts`, not server actions: a live must survive a site update), `lib/live-client.ts` (camera, receiving, reconnecting), `app/components/live`, `app/(app)/direct`. `node tests/lives.test.mjs` checks the migration as real database roles (notifications, private columns, viewer counting, the cap).
 
 ## Where things are
 

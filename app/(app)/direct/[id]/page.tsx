@@ -5,7 +5,7 @@ import { fetchLiveByPost } from "@/lib/data/lives";
 import { fetchPost } from "@/lib/data/posts";
 import { getLang } from "@/lib/lang";
 import { roomPublicKey } from "@/lib/live";
-import { liveComments, liveState } from "@/lib/live-actions";
+import { liveComments, liveState } from "@/lib/live-server";
 import { createClient, getViewer } from "@/lib/supabase/server";
 
 const UUID = /^[0-9a-f-]{36}$/;
@@ -33,10 +33,12 @@ export default async function LiveRoomPage({ params }: { params: Promise<{ id: s
   const lang = viewer?.lang ?? (await getLang());
   const supabase = await createClient();
   const [post, live] = await Promise.all([fetchPost(supabase, id, viewer?.id ?? null), fetchLiveByPost(supabase, id)]);
-  if (!post || !live) notFound();
+  if (!post) notFound();
+  // An ordinary post, or a live that no longer exists: its page.
+  if (!live) redirect(`/p/${id}`);
   // Over, removed or hidden: the post page says so and keeps the replies.
   if (post.deleted_at || post.is_hidden || live.status !== "live") redirect(`/p/${id}`);
-  const [state, comments] = await Promise.all([liveState(live.id), liveComments(live.id)]);
+  const [state, comments] = await Promise.all([liveState(live.id).catch(() => null), liveComments(live.id).catch(() => [])]);
   if (!state || state.status !== "live") redirect(`/p/${id}`);
   const me = viewer
     ? {
