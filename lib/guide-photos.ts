@@ -29,7 +29,7 @@ export type GuidePhotoId =
   | "photo-alloco"
   | "photo-plage";
 
-const READY = new Set<GuidePhotoId>(["ciel-abidjan", "appel-awa", "appel-moi", "appel-moi-detouree", "bureau-vide", "groupe-aya", "groupe-moussa", "groupe-mariam", "groupe-koffi", "groupe-serge", "fond-ecran", "photo-lagune", "photo-marche", "photo-nid-de-poule", "photo-pont", "photo-alloco", "photo-plage"]);
+const READY = new Set<GuidePhotoId>(["ciel-abidjan", "appel-awa", "appel-moi", "appel-moi-detouree", "bureau-vide", "groupe-aya", "groupe-moussa", "groupe-mariam", "groupe-koffi", "groupe-serge", "fond-ecran", "photo-lagune", "photo-marche", "photo-nid-de-poule", "photo-pont", "photo-alloco", "photo-plage", "groupe-yao"]);
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -37,7 +37,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
  * People photos that also have the person cut out (public/guide/<id>-cut.webp): the films move
  * the person a little in front of their room, so a still reads as live video.
  */
-const CUTS = new Set<GuidePhotoId>(["appel-awa", "groupe-aya", "groupe-moussa", "groupe-mariam", "groupe-koffi", "groupe-serge"]);
+const CUTS = new Set<GuidePhotoId>(["appel-awa", "groupe-yao", "groupe-aya", "groupe-moussa", "groupe-mariam", "groupe-koffi", "groupe-serge"]);
 
 /** The person cut out of a photo, or null. My own picture's cut-out is its own slot. */
 export function guideCut(id: GuidePhotoId): string | null {
