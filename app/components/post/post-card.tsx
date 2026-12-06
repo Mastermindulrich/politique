@@ -18,6 +18,8 @@ import { communeLabel } from "@/lib/ci-geo";
 import { Avatar } from "../ui/avatar";
 import { NameBadge } from "../ui/badge";
 import { I } from "../ui/icons";
+import { LikeBurst, PostIcon } from "./action-icons";
+import { RollingCount } from "./rolling-count";
 import { S } from "../ui/icons-social";
 import { EditDialog, HistoryDialog } from "./edit-dialog";
 import { LinkCard } from "./link-card";
@@ -78,6 +80,11 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   useEffect(() => setReplyDelta(0), [post.reply_count]);
   const replies = post.reply_count + replyDelta;
   const [gone, setGone] = useState(false);
+  // The last action touched, with a counter: its icon is remounted on every tap so its move replays.
+  const [fx, setFx] = useState<{ k: string; n: number } | null>(null);
+  const fire = (k: string) => setFx((f) => ({ k, n: (f?.n ?? 0) + 1 }));
+  const fxKey = (k: string) => `${k}${fx?.k === k ? fx.n : 0}`;
+  const fxClass = (k: string, cls: string) => `flex ${fx?.k === k ? cls : ""}`;
   const [dismissed, setDismissed] = useState(false);
   const [policy, setPolicy] = useState<ReplyPolicy>(post.reply_policy ?? "everyone");
   const [policySheet, setPolicySheet] = useState(false);
@@ -134,6 +141,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     if (!canAct) return router.push(joinHref());
     haptic();
     const on = !liked;
+    fire("like");
     setLiked(on);
     setLikes((n) => n + (on ? 1 : -1));
     start(() => void toggleLike(post.id, on));
@@ -142,6 +150,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     if (!canAct) return router.push(joinHref());
     haptic();
     const on = !reposted;
+    fire("repost");
     setReposted(on);
     setReposts((n) => n + (on ? 1 : -1));
     start(() => void toggleRepost(post.id, on));
@@ -253,7 +262,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   // The same list of things you can do with a post, shown as a sheet on a phone.
   const menuActions: SheetAction[] = [
     ...(canAct ? [{ label: bookmarked ? t.post.unbookmark : t.post.bookmark, onSelect: bookmark, icon: <I.bookmark className="h-[18px] w-[18px]" filled={bookmarked} /> }] : []),
-    { label: t.post.share, onSelect: share, icon: <I.share className="h-[18px] w-[18px]" /> },
+    { label: t.post.share, onSelect: share, icon: <PostIcon.share className="h-[18px] w-[18px]" /> },
     { label: t.post.whatsapp, onSelect: whatsapp, icon: <I.whatsapp className="h-[18px] w-[18px]" /> },
     ...(canEdit ? [{ label: s.post.edit, onSelect: () => setEditing(true), icon: <S.pencil className="h-[18px] w-[18px]" /> }] : []),
     ...(mine && post.kind !== "reply" ? [{ label: pinned ? s.post.unpin : s.post.pin, onSelect: pin, icon: <S.pushpin className="h-[18px] w-[18px]" /> }] : []),
@@ -277,7 +286,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     <>
       {post.reposted_by && (
         <div className="mb-1 flex items-center gap-2 pl-8 text-[13px] font-semibold text-muted">
-          <I.repost className="h-4 w-4" />
+          <PostIcon.repost className="h-4 w-4" />
           {post.reposted_by.display_name} {t.feed.reposted}
         </div>
       )}
@@ -355,7 +364,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
                       </button>
                     )}
                     <button role="menuitem" type="button" onClick={() => { setMenu(false); share(); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
-                      <I.share className="h-[18px] w-[18px]" /> {t.post.share}
+                      <PostIcon.share className="h-[18px] w-[18px]" /> {t.post.share}
                     </button>
                     <a role="menuitem" href={`https://wa.me/?text=${encodeURIComponent(body.text.slice(0, 200) + " " + (typeof window !== "undefined" ? window.location.origin : "") + href)}`} target="_blank" rel="noopener noreferrer" className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                       <I.whatsapp className="h-[18px] w-[18px]" /> {t.post.whatsapp}
@@ -490,42 +499,43 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               invisible ring. Only the round icon tints on a press: the row itself holding still is
               what makes a tap on "like" feel like a tap on "like" and not on the whole post. */}
           <div className={`-ml-2 flex items-center justify-between ${detail ? "mt-1 max-w-md" : "mt-2 max-w-sm"} text-muted`}>
-            <button data-row type="button" onClick={() => (!canAct ? router.push(joinHref()) : replyAllowed ? setReplying((r) => !r) : toast({ text: replyPolicyLabel(policy, lang, "note") }))} aria-disabled={canAct && !replyAllowed ? true : undefined} className={`group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep ${canAct && !replyAllowed ? "opacity-50" : ""}`} aria-label={`${t.post.reply} (${replies})`}>
+            <button data-row type="button" onClick={() => (!canAct ? router.push(joinHref()) : replyAllowed ? (fire("reply"), setReplying((r) => !r)) : toast({ text: replyPolicyLabel(policy, lang, "note") }))} aria-disabled={canAct && !replyAllowed ? true : undefined} className={`group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep ${canAct && !replyAllowed ? "opacity-50" : ""}`} aria-label={`${t.post.reply} (${replies})`}>
               <span className="flex h-8 w-8 items-center justify-center rounded-full transition-colors group-hover:bg-green-soft group-active:bg-green-soft">
-                <I.reply className="h-[18px] w-[18px]" />
+                <span key={fxKey("reply")} className={fxClass("reply", "fx-reply")}><PostIcon.reply /></span>
               </span>
-              <span>{formatCount(replies, lang)}</span>
+              <RollingCount value={replies} text={formatCount(replies, lang)} />
             </button>
             <button data-row type="button" onClick={repost} aria-pressed={reposted} className={`group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep ${reposted ? "text-green-deep" : ""}`} aria-label={reposted ? t.post.unrepost : t.post.repost}>
               <span className="flex h-8 w-8 items-center justify-center rounded-full transition-colors group-hover:bg-green-soft group-active:bg-green-soft">
-                <span key={reposted ? "on" : "off"} className={reposted ? "pop" : ""}><I.repost className="h-[18px] w-[18px]" /></span>
+                <span key={fxKey("repost")} className={fxClass("repost", reposted ? "fx-repost" : "fx-shrink")}><PostIcon.repost on={reposted} /></span>
               </span>
-              <span>{formatCount(reposts, lang)}</span>
+              <RollingCount value={reposts} text={formatCount(reposts, lang)} />
             </button>
             {canAct && (
-              <button data-row type="button" onClick={() => { haptic("medium"); setQuote(true); }} className="group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep" aria-label={t.post.quote}>
+              <button data-row type="button" onClick={() => { haptic("medium"); fire("quote"); setQuote(true); }} className="group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep" aria-label={t.post.quote}>
                 <span className="flex h-8 w-8 items-center justify-center rounded-full transition-colors group-hover:bg-green-soft group-active:bg-green-soft">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M10 7H6.5A1.5 1.5 0 0 0 5 8.5V12h5V7zM10 12c0 3-1.5 5-4.5 5.5" /><path d="M19 7h-3.5A1.5 1.5 0 0 0 14 8.5V12h5V7zM19 12c0 3-1.5 5-4.5 5.5" /></svg>
+                  <span key={fxKey("quote")} className={fxClass("quote", "fx-quote")}><PostIcon.quote /></span>
                 </span>
                 <span>{formatCount(post.quote_count, lang)}</span>
               </button>
             )}
             <button data-row type="button" onClick={like} aria-pressed={liked} className={`group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-orange ${liked ? "text-orange" : ""}`} aria-label={t.post.like}>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full transition-colors group-hover:bg-orange-soft group-active:bg-orange-soft">
-                <span key={liked ? "on" : "off"} className={liked ? "pop" : ""}><I.heart className="h-[18px] w-[18px]" filled={liked} /></span>
+              <span className="relative flex h-8 w-8 items-center justify-center rounded-full transition-colors group-hover:bg-orange-soft group-active:bg-orange-soft">
+                <span key={fxKey("like")} className={fxClass("like", liked ? "fx-like" : "fx-shrink")}><PostIcon.like on={liked} /></span>
+                {liked && fx?.k === "like" && <LikeBurst key={`burst${fx.n}`} />}
               </span>
-              <span>{formatCount(likes, lang)}</span>
+              <RollingCount value={likes} text={formatCount(likes, lang)} />
             </button>
             {!detail && (
               /* A count, not a button: nothing happens when it is touched, so it takes no press. */
               <span className="pointer-events-none relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] before:absolute before:-inset-1 before:content-['']" title={t.post.views}>
-                <span className="flex h-8 w-8 items-center justify-center"><I.eye className="h-[18px] w-[18px]" /></span>
-                {post.view_count > 0 && <span>{formatCount(post.view_count, lang)}</span>}
+                <span className="flex h-8 w-8 items-center justify-center"><PostIcon.views /></span>
+                {post.view_count > 0 && <span className="whitespace-nowrap">{formatCount(post.view_count, lang)}</span>}
               </span>
             )}
-            <button data-row type="button" onClick={share} className="group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep" aria-label={t.post.share}>
+            <button data-row type="button" onClick={() => { fire("share"); void share(); }} className="group relative flex min-h-[44px] items-center gap-1.5 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep" aria-label={t.post.share}>
               <span className="flex h-8 w-8 items-center justify-center rounded-full transition-colors group-hover:bg-green-soft group-active:bg-green-soft">
-                <I.share className="h-[18px] w-[18px]" />
+                <span key={fxKey("share")} className={fxClass("share", "fx-share")}><PostIcon.share /></span>
               </span>
             </button>
           </div>

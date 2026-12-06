@@ -6,6 +6,7 @@ import { NotificationList, type Row } from "./list";
 import { Avatar } from "@/app/components/ui/avatar";
 import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
+import { PostIcon } from "@/app/components/post/action-icons";
 import { fetchAuthors } from "@/lib/data/people";
 import { DOC_LABEL, REPORT_STATUS, type DocType } from "@/lib/everyday";
 import { t as dict, formatDate, timeAgo } from "@/lib/i18n";
@@ -15,6 +16,13 @@ import type { Notification } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Notifications" };
 
+// Likes, replies, reposts and quotes show the same glass icons as the buttons under a post.
+const POST_ICON: Partial<Record<Notification["type"], (p: { className?: string; on?: boolean }) => React.ReactNode>> = {
+  like: PostIcon.like,
+  reply: PostIcon.reply,
+  repost: PostIcon.repost,
+  quote: PostIcon.quote,
+};
 const ICON: Record<Notification["type"], { icon: keyof typeof I; tone: string }> = {
   like: { icon: "heart", tone: "text-orange" },
   reply: { icon: "reply", tone: "text-green-deep" },
@@ -97,7 +105,7 @@ export default async function NotificationsPage() {
             body: (
               <>
                 <span className="flex w-10 flex-none justify-end pt-0.5">
-                  <Icon className={`h-7 w-7 ${meta.tone}`} filled />
+                  {POST_ICON[n.type] ? POST_ICON[n.type]!({ className: `h-7 w-7 ${meta.tone}`, on: true }) : <Icon className={`h-7 w-7 ${meta.tone}`} filled />}
                 </span>
                 <div className="min-w-0 flex-1">
                   {actor && <Avatar src={actor.avatar_url} name={actor.display_name} size={32} />}

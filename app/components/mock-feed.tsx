@@ -1,5 +1,6 @@
 import type { Content } from "@/lib/content";
 import { Verified } from "./icons";
+import { PostIcon } from "./post/action-icons";
 
 type Mock = Content["mock"];
 
@@ -29,18 +30,16 @@ function Head({ name, handle, role, time, badge, verified }: { name: string; han
 
 function Actions({ replies, reposts, likes }: { replies: string; reposts: string; likes: string }) {
   const items = [
-    { d: "M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z", n: replies },
-    { d: "M17 2.5 21 6.5l-4 4M3 11V8.5a2 2 0 0 1 2-2h16M7 21.5l-4-4 4-4M21 13v2.5a2 2 0 0 1-2 2H3", n: reposts },
-    { d: "M12 20.5s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 3.1c0 5.8-8 10.4-8 10.4z", n: likes },
+    { Icon: PostIcon.reply, n: replies },
+    { Icon: PostIcon.repost, n: reposts },
+    { Icon: PostIcon.like, n: likes },
   ];
   return (
     <div aria-hidden="true" className="mt-3 flex max-w-xs justify-between text-[13px] text-muted">
-      {items.map((it, i) => (
+      {items.map(({ Icon, n }, i) => (
         <span key={i} className="inline-flex items-center gap-1.5">
-          <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-            <path d={it.d} />
-          </svg>
-          {it.n}
+          <Icon className="h-[18px] w-[18px]" />
+          {n}
         </span>
       ))}
     </div>
