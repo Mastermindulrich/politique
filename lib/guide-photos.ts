@@ -39,6 +39,19 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
  */
 const CUTS = new Set<GuidePhotoId>(["appel-awa", "groupe-yao", "groupe-aya", "groupe-moussa", "groupe-mariam", "groupe-koffi", "groupe-serge"]);
 
+/**
+ * People photos that also have a real video clip (public/guide/<id>.mp4): 5 s made by Ulrich in
+ * Krea (Seedance) from the photo itself, looped seamlessly, about 100 to 450 KB each, as
+ * <id>.mp4 (H.264) and <id>.webm (VP9). The photo
+ * stays underneath, so a clip that can't play leaves the still picture.
+ */
+const CLIPS = new Set<GuidePhotoId>(["appel-moi", "appel-awa", "groupe-yao", "groupe-moussa", "groupe-aya"]);
+
+/** The photo's video clip, or null. */
+export function guideClip(id: GuidePhotoId): string | null {
+  return READY.has(id) && CLIPS.has(id) ? `${base}/guide/${id}.mp4` : null;
+}
+
 /** The person cut out of a photo, or null. My own picture's cut-out is its own slot. */
 export function guideCut(id: GuidePhotoId): string | null {
   if (id === "appel-moi") return guidePhoto("appel-moi-detouree");
@@ -64,15 +77,15 @@ export const CAST_PHOTO: Record<string, [GuidePhotoId, string]> = {
   Serge: ["groupe-serge", "50% 34%"],
 };
 
-/** A cast member's photo by full name or first name ("Aya" or "Aya Koné"); "" is me. [photo, head position, cut-out] */
-export function castPhoto(name: string): [string, string, string | null] | null {
+/** A cast member's photo by full name or first name ("Aya" or "Aya Koné"); "" is me. [photo, head position, cut-out, video clip] */
+export function castPhoto(name: string): [string, string, string | null, string | null] | null {
   if (!name) {
     const me = guidePhoto(ME_PHOTO);
-    return me ? [me, "50% 36%", guideCut(ME_PHOTO)] : null;
+    return me ? [me, "50% 36%", guideCut(ME_PHOTO), guideClip(ME_PHOTO)] : null;
   }
   const key = Object.keys(CAST_PHOTO).find((k) => k === name || k.split(" ")[0] === name || name.split(" ")[0] === k);
   if (!key) return null;
   const [id, pos] = CAST_PHOTO[key];
   const src = guidePhoto(id);
-  return src ? [src, pos, guideCut(id)] : null;
+  return src ? [src, pos, guideCut(id), guideClip(id)] : null;
 }

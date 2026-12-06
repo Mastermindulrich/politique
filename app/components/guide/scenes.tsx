@@ -77,8 +77,10 @@ function Lens() {
 }
 
 /**
- * Someone's video: their photo, still, with a front camera's grain and darker corners. (A moving
- * version read as a dragged image rather than video, Ulrich 2026-12-06.) `seed` is kept for callers.
+ * Someone's video: the real clip made from their photo when there is one (looping, muted), over
+ * the still photo, with a front camera's grain and darker corners. The clip fades in once it
+ * actually plays; with Data saver or reduced motion, or if it can't play, the still stays.
+ * (Moving the still itself read as a dragged image, Ulrich 2026-12-06.) `seed` is kept for callers.
  */
 function Feed({ who, pos, seed = 0 }: { who: string; pos?: string; seed?: number }) {
   const pic = castPhoto(who);
@@ -86,8 +88,49 @@ function Feed({ who, pos, seed = 0 }: { who: string; pos?: string; seed?: number
   return (
     <div className="absolute inset-0 overflow-hidden">
       <Snap src={pic[0]} pos={pos} />
+      {pic[3] && <Clip src={pic[3]} pos={pos} />}
       <Lens />
     </div>
+  );
+}
+
+function clipsAllowed(): boolean {
+  if (typeof window === "undefined") return false;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
+  const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  return !c?.saveData;
+}
+
+function Clip({ src, pos = "50% 50%" }: { src: string; pos?: string }) {
+  const [ok] = useState(clipsAllowed);
+  const [on, setOn] = useState(false);
+  if (!ok) return null;
+  return (
+    <video
+      autoPlay
+      muted
+      loop
+      playsInline
+      disablePictureInPicture
+      preload="auto"
+      aria-hidden="true"
+      onPlaying={() => setOn(true)}
+      // iPhones only autoplay a video whose muted attribute is there when it starts, and React sets
+      // only the property: set both, then ask it to play.
+      ref={(v) => {
+        if (!v || v.dataset.ready) return;
+        v.dataset.ready = "1";
+        v.muted = true;
+        v.setAttribute("muted", "");
+        v.play().catch(() => {});
+      }}
+      className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover transition-opacity duration-300"
+      style={{ objectPosition: pos, opacity: on ? 1 : 0 }}
+    >
+      {/* H.264 for iPhones, VP9 for browsers built without H.264. */}
+      <source src={src} type="video/mp4" />
+      <source src={src.replace(/\.mp4$/, ".webm")} type="video/webm" />
+    </video>
   );
 }
 
