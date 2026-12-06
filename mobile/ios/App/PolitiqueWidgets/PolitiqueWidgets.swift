@@ -106,12 +106,19 @@ struct Provider: TimelineProvider {
             completion(placeholder(in: context))
             return
         }
-        Task { completion(await WidgetStore.load()) }
+        Task {
+            var entry = await WidgetStore.load(fresh: 180)
+            entry.page = CommunePager.current
+            completion(entry)
+        }
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<PolitiqueEntry>) -> Void) {
         Task {
-            let entry = await WidgetStore.load()
+            // A tap on the Ma commune arrows asks for a new timeline: the answer of the last few
+            // minutes is reused, so the page turns at once.
+            var entry = await WidgetStore.load(fresh: 180)
+            entry.page = CommunePager.current
             // Every 30 minutes; iOS spaces it out further when the widget is rarely seen. The app
             // also asks for a refresh when it opens (PolitiqueShell.setDeviceToken).
             let next = Calendar.current.date(byAdding: .minute, value: entry.state == .ready ? 30 : 15, to: Date())!
@@ -272,36 +279,196 @@ struct CommuneView: View {
     @Environment(\.widgetFamily) var family
     let entry: PolitiqueEntry
 
+    private var page: CommunePager.Page { CommunePager.Page(rawValue: entry.page) ?? .overview }
+    private var big: Bool { family == .systemLarge }
+
     var body: some View {
         if let data = entry.data, let commune = data.commune {
-            VStack(alignment: .leading, spacing: family == .systemLarge ? 8 : 6) {
-                HStack {
-                    PQLabel(text: (entry.fr ? "Ma commune · " : "My commune · ") + commune.name)
-                    Spacer()
-                    Text(entry.date, style: .time).font(.system(size: 11)).foregroundStyle(.secondary)
-                }
-                alert(data)
-                if family == .systemLarge {
-                    large(data)
-                } else {
-                    HStack(alignment: .top, spacing: 12) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            if let p = data.pharmacies.first {
-                                HStack(spacing: 5) { Cross(size: 14); Text(entry.fr ? "De garde" : "On duty").font(.system(size: 11, weight: .bold)).pqGreen() }
-                                Text(pretty(p.name)).font(.system(size: 13, weight: .semibold)).lineLimit(2)
-                            }
-                            if let r = data.reminder { reminder(r).padding(.top, 2) }
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        prices(data).frame(maxWidth: .infinity)
-                    }
+            VStack(alignment: .leading, spacing: big ? 8 : 6) {
+                header(commune.name)
+                switch page {
+                case .overview: overview(data)
+                case .alerts: alertsPage(data)
+                case .pharmacies: pharmaciesPage(data)
+                case .prices: pricesPage(data)
+                case .elus: elusPage(data)
+                case .deadlines: deadlinesPage(data)
                 }
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .widgetURL(PolitiqueShared.page("/ma-commune"))
+            .widgetURL(PolitiqueShared.page(link))
         } else {
             Message(entry: entry)
+        }
+    }
+
+    /// Where a tap outside the buttons leads: the page of the site that matches the page shown.
+    private var link: String {
+        switch page {
+        case .overview: return "/ma-commune"
+        case .alerts: return "/ma-commune/alertes"
+        case .pharmacies: return "/ma-commune/pharmacies"
+        case .prices: return "/ma-commune/prix"
+        case .elus: return entry.data?.elus?.url ?? "/mes-elus"
+        case .deadlines: return "/ma-commune#rappels"
+        }
+    }
+
+    private var pageTitle: String {
+        switch page {
+        case .overview: return entry.fr ? "Ma commune" : "My commune"
+        case .alerts: return entry.fr ? "Alertes" : "Alerts"
+        case .pharmacies: return entry.fr ? "De garde" : "On duty"
+        case .prices: return entry.fr ? "Prix officiels" : "Official prices"
+        case .elus: return entry.fr ? "Vos élus" : "Your officials"
+        case .deadlines: return entry.fr ? "Échéances" : "Deadlines"
+        }
+    }
+
+    /// Title, page dots and the two arrows. Apple does not let a widget be swiped: the arrows
+    /// are buttons that turn the page without opening the app (iOS 17 interactive widgets).
+    private func header(_ name: String) -> some View {
+        HStack(spacing: 6) {
+            VStack(alignment: .leading, spacing: 3) {
+                PQLabel(text: page == .overview ? pageTitle + " · " + name : pageTitle, green: page == .pharmacies)
+                HStack(spacing: 3) {
+                    ForEach(CommunePager.Page.allCases, id: \.rawValue) { p in
+                        Capsule().fill(p == page ? Color.pqGreen : Color.secondary.opacity(0.35))
+                            .frame(width: p == page ? 12 : 4, height: 4)
+                    }
+                }
+                .accessibilityHidden(true)
+            }
+            Spacer(minLength: 4)
+            arrow(-1, "chevron.left", entry.fr ? "Page précédente" : "Previous page")
+            arrow(1, "chevron.right", entry.fr ? "Page suivante" : "Next page")
+        }
+    }
+
+    private func arrow(_ step: Int, _ icon: String, _ label: String) -> some View {
+        Button(intent: CommunePageIntent(step: step)) {
+            Image(systemName: icon)
+                .font(.system(size: 12, weight: .bold))
+                .frame(width: 28, height: 28)
+                .background(Circle().fill(Color.secondary.opacity(0.16)))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+    }
+
+    @ViewBuilder private func overview(_ data: WidgetData) -> some View {
+        alert(data)
+        if big {
+            large(data)
+        } else {
+            HStack(alignment: .top, spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    if let p = data.pharmacies.first {
+                        HStack(spacing: 5) { Cross(size: 14); Text(entry.fr ? "De garde" : "On duty").font(.system(size: 11, weight: .bold)).pqGreen() }
+                        Text(pretty(p.name)).font(.system(size: 13, weight: .semibold)).lineLimit(2)
+                    }
+                    if let r = data.reminder { reminder(r).padding(.top, 2) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                prices(data).frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    @ViewBuilder private func alertsPage(_ data: WidgetData) -> some View {
+        if data.alerts.isEmpty {
+            alert(data)
+            Text(entry.fr ? "Coupures, inondations, routes fermées : elles s'affichent ici dès qu'elles sont publiées." : "Outages, floods, closed roads show up here as soon as they are published.")
+                .font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(3)
+        } else {
+            ForEach(Array(data.alerts.prefix(big ? 3 : 2).enumerated()), id: \.offset) { _, a in
+                Link(destination: PolitiqueShared.page(a.url)) {
+                    Text(a.emoji + " " + a.title)
+                        .font(.system(size: 12.5, weight: .semibold))
+                        .lineLimit(big ? 3 : 2)
+                        .foregroundStyle(a.level != "info" ? Color.pqOrange : .primary)
+                        .padding(.horizontal, 9).padding(.vertical, 6)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(Color.pqOrange.opacity(0.14)))
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func pharmaciesPage(_ data: WidgetData) -> some View {
+        if data.pharmacies.isEmpty {
+            Text(entry.fr ? "La liste de la semaine n'est pas encore publiée." : "This week's list is not out yet.").font(.system(size: 13)).foregroundStyle(.secondary)
+        }
+        ForEach(Array(data.pharmacies.prefix(big ? 5 : 2).enumerated()), id: \.offset) { _, p in
+            HStack(spacing: 8) {
+                Cross(size: big ? 20 : 16)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(pretty(p.name)).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                    Text(Fmt.until(p.until, fr: entry.fr)).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                }
+                Spacer(minLength: 4)
+                if let phone = p.phone, let url = Fmt.tel(phone) {
+                    Link(destination: url) {
+                        Text(entry.fr ? "Appeler" : "Call").font(.system(size: 11.5, weight: .bold)).foregroundStyle(.white)
+                            .padding(.horizontal, 10).padding(.vertical, 5).background(Capsule().fill(Color.pqGreen))
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func pricesPage(_ data: WidgetData) -> some View {
+        if data.prices.isEmpty {
+            Text(entry.fr ? "Pas de prix publié pour le moment." : "No price published yet.").font(.system(size: 13)).foregroundStyle(.secondary)
+        }
+        ForEach(Array(data.prices.prefix(big ? 5 : 3).enumerated()), id: \.offset) { _, p in
+            HStack {
+                Text(short(p)).font(.system(size: 13)).lineLimit(1)
+                Spacer(minLength: 4)
+                Text(Fmt.fcfa(p.price)).font(.system(size: 13, weight: .bold)).monospacedDigit()
+                Text("/ " + p.unit).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+            }
+        }
+    }
+
+    @ViewBuilder private func elusPage(_ data: WidgetData) -> some View {
+        if let e = data.elus {
+            Link(destination: PolitiqueShared.page(e.url)) {
+                HStack(alignment: .top, spacing: 8) {
+                    Avatar(image: e.avatar.flatMap { entry.photos[$0] }, name: e.name, size: big ? 36 : 30)
+                    VStack(alignment: .leading, spacing: 2) {
+                        (Text(e.name).bold() + Text(" · " + Fmt.ago(e.at, fr: entry.fr)).foregroundColor(.secondary)).font(.system(size: 12.5)).lineLimit(1)
+                        Text(e.text).font(.system(size: 12.5)).lineLimit(big ? 8 : 3)
+                    }
+                }
+            }
+        } else {
+            Text(entry.fr ? "Vos élus n'ont rien publié récemment. Leurs annonces s'afficheront ici." : "Your officials haven't posted lately. Their news will show here.")
+                .font(.system(size: 12.5)).foregroundStyle(.secondary).lineLimit(3)
+        }
+    }
+
+    @ViewBuilder private func deadlinesPage(_ data: WidgetData) -> some View {
+        if let r = data.reminder {
+            Link(destination: PolitiqueShared.page(r.url)) {
+                HStack(spacing: 10) {
+                    Text("\(max(r.days, 0))").font(.system(size: big ? 40 : 30, weight: .heavy)).monospacedDigit()
+                        .foregroundStyle(r.days <= 30 ? Color.pqOrange : .primary)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(r.label).font(.system(size: 13, weight: .semibold)).lineLimit(2)
+                        Text(days(r.days)).font(.system(size: 11.5)).foregroundStyle(.secondary)
+                    }
+                }
+            }
+        } else {
+            Text(entry.fr ? "Ajoutez vos papiers (CNI, passeport, permis) : le widget compte les jours avant leur expiration." : "Add your documents (ID, passport, licence): the widget counts the days before they expire.")
+                .font(.system(size: 12.5)).foregroundStyle(.secondary).lineLimit(3)
+        }
+        let u = data.unread
+        if u.messages + u.notifications > 0 {
+            Text(entry.fr ? "\(u.messages) message(s) · \(u.notifications) notification(s) non lus" : "\(u.messages) message(s) · \(u.notifications) notification(s) unread")
+                .font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
         }
     }
 
@@ -416,7 +583,7 @@ struct CommuneWidget: Widget {
             CommuneView(entry: entry).containerBackground(.fill.tertiary, for: .widget)
         }
         .configurationDisplayName("Ma commune")
-        .description("Alertes, pharmacies de garde, prix officiels, vos élus et vos échéances.")
+        .description("Alertes, pharmacies de garde, prix officiels, vos élus et vos échéances : les flèches passent de l'un à l'autre.")
         .supportedFamilies([.systemMedium, .systemLarge])
     }
 }
@@ -473,6 +640,22 @@ struct DeadlineWidget: Widget {
         .configurationDisplayName("Mes papiers")
         .description("Les jours avant l'expiration de votre prochain document.")
         .supportedFamilies([.accessoryCircular])
+    }
+}
+
+// MARK: - Ma commune arrows (interactive widget, iOS 17)
+
+struct CommunePageIntent: AppIntent {
+    static var title: LocalizedStringResource = "Page du widget Ma commune"
+    static var isDiscoverable = false
+    @Parameter(title: "Pas") var step: Int
+
+    init() { step = 1 }
+    init(step: Int) { self.step = step }
+
+    func perform() async throws -> some IntentResult {
+        CommunePager.move(step)
+        return .result()
     }
 }
 

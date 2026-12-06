@@ -149,6 +149,8 @@ export function CallScreen(p: CallScreenProps) {
   const live = view.phase === "active" || view.phase === "connecting" || view.phase === "outgoing";
   const peer = view.peer;
   const group = view.group;
+  const [floatOk, setFloatOk] = useState(false);
+  useEffect(() => setFloatOk(canFloat()), []);
   const gridMode = Boolean(group) && view.phase !== "incoming" && view.phase !== "ended";
   const groupName = group ? group.title || [...group.members.map((m) => m.peer.display_name), ...group.invited.filter((p) => !group.members.some((m) => m.peer.id === p.id)).map((p) => p.display_name)].slice(0, 3).join(", ") || t.groupCall : "";
   const title = group ? (view.phase === "incoming" ? group.title || peer?.display_name || t.groupCall : groupName) : peer?.display_name ?? "";
@@ -240,7 +242,7 @@ export function CallScreen(p: CallScreenProps) {
       <div role="dialog" aria-modal={!mini} aria-label={view.video ? t.videoCall : t.voiceCall} className={wrap}>
         <div ref={setPanelRef} className={panel} onClick={mini ? undefined : onStage} title={mini ? t.expand : undefined}>
           {/* Their video fills the screen; mine does before they answer, or after a swap. */}
-          {bigRemote && <StreamVideo stream={remote} tick={remoteTick} className={`${bigVideo} ${view.remoteScreen ? "object-contain" : "object-cover"}`} />}
+          {bigRemote && <StreamVideo remote stream={remote} tick={remoteTick} className={`${bigVideo} ${view.remoteScreen ? "object-contain" : "object-cover"}`} />}
           {bigLocal && <StreamVideo stream={local} tick={localTick} label={t.you} className={`${bigVideo} object-cover ${mirrorLocal ? "-scale-x-100" : ""}`} />}
           {/* Group call: everyone in a grid. Mounted while minimized too: each member's sound plays from it. */}
           {gridMode && group && (
@@ -345,7 +347,7 @@ export function CallScreen(p: CallScreenProps) {
                   className={`absolute z-20 ${CORNER_TILE[tileCorner]} aspect-[3/4] w-[108px] touch-none select-none overflow-hidden rounded-[20px] bg-black shadow-[0_10px_30px_rgba(0,0,0,.45)] ring-1 ring-white/20 sm:w-[136px]`}
                 >
                   {smallLocal && <StreamVideo stream={local} tick={localTick} label={t.you} className={`${tileVideo} ${mirrorLocal ? "-scale-x-100" : ""}`} />}
-                  {smallRemote && <StreamVideo stream={remote} tick={remoteTick} className={tileVideo} />}
+                  {smallRemote && <StreamVideo remote stream={remote} tick={remoteTick} className={tileVideo} />}
                   {smallLocal && shown && touch && view.phase !== "incoming" && (
                     <div className="absolute right-1.5 top-1.5 flex flex-col gap-1.5">
                       {!view.sharing && (
@@ -390,6 +392,9 @@ export function CallScreen(p: CallScreenProps) {
                     <div className="call-glass overflow-hidden rounded-[26px] py-1.5 text-white shadow-xl">
                       {view.camOn && (
                         <MenuRow icon={<MoreIcons.sparkles className="h-5 w-5" />} label={t.effects} onClick={() => setSheet("effects")} />
+                      )}
+                      {floatOk && !group && remote && view.phase === "active" && (
+                        <MenuRow icon={<MoreIcons.minimize className="h-5 w-5" />} label={t.floatWindow} sub={t.floatHint} onClick={() => { floatRemote(); setSheet(null); }} />
                       )}
                       {p.canShare && (
                         <MenuRow icon={<MoreIcons.screen className="h-5 w-5" />} label={view.sharing ? t.stopShare : t.shareScreen} onClick={() => { setSheet(null); p.onShare(); }} />
@@ -538,7 +543,31 @@ function MenuRow({ icon, label, sub, onClick }: { icon: React.ReactNode; label: 
 }
 
 /** One video element playing a stream (each place a video can appear has its own). */
-function StreamVideo({ stream, tick, className, label }: { stream: MediaStream | null; tick: unknown; className: string; label?: string }) {
+function StreamVideo({ stream, tick, className, label, remote }: { stream: MediaStream | null; tick: unknown; className: string; label?: string; remote?: boolean }) {
   const ref = useStream<HTMLVideoElement>(stream, tick);
-  return <video ref={ref} autoPlay playsInline muted aria-label={label} className={className} />;
+  return <video ref={ref} autoPlay playsInline muted aria-label={label} data-remote={remote ? "" : undefined} className={className} />;
+}
+
+type PipVideo = HTMLVideoElement & { webkitSupportsPresentationMode?: (m: string) => boolean; webkitSetPresentationMode?: (m: string) => void };
+
+/** Whether this browser can float a video above other apps (iPhone, Mac Safari, Chrome). */
+function canFloat(): boolean {
+  if (typeof document === "undefined") return false;
+  if ((document as Document & { pictureInPictureEnabled?: boolean }).pictureInPictureEnabled) return true;
+  const v = document.createElement("video") as PipVideo;
+  return typeof v.webkitSupportsPresentationMode === "function" && v.webkitSupportsPresentationMode("picture-in-picture");
+}
+
+/**
+ * The other person's video in the system's floating window, which stays over other apps. Must run
+ * from a tap: iPhone refuses it otherwise (so it cannot start by itself when the app is left).
+ */
+function floatRemote() {
+  const v = document.querySelector<PipVideo>("video[data-remote]");
+  if (!v) return;
+  if (typeof v.requestPictureInPicture === "function") {
+    v.requestPictureInPicture().catch(() => v.webkitSetPresentationMode?.("picture-in-picture"));
+  } else {
+    v.webkitSetPresentationMode?.("picture-in-picture");
+  }
 }
