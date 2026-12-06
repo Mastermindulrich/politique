@@ -1,0 +1,65 @@
+/**
+ * Real-looking photos for the guides' films (Ulrich, 2026-12-06: "the images of people making
+ * video calls can be made extremely realistic"). He renders them from a brief, one prompt per
+ * slot, and they live in public/guide/<id>.webp.
+ *
+ * Only the ids listed in READY have a file. Every other slot keeps its drawn version, so a slot
+ * can be filled at any time by adding its file and its id here, nothing else.
+ *
+ * Every person in them is made up. Officials in the films (a mayor, a deputy) never get a photo,
+ * so no face is ever tied to a political role.
+ */
+export type GuidePhotoId =
+  | "ciel-abidjan"
+  | "appel-awa"
+  | "appel-moi"
+  | "appel-moi-detouree"
+  | "bureau-vide"
+  | "groupe-yao"
+  | "groupe-aya"
+  | "groupe-moussa"
+  | "groupe-koffi"
+  | "groupe-mariam"
+  | "groupe-serge"
+  | "photo-lagune"
+  | "fond-ecran"
+  | "photo-marche"
+  | "photo-nid-de-poule"
+  | "photo-pont"
+  | "photo-alloco"
+  | "photo-plage";
+
+const READY = new Set<GuidePhotoId>([]);
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+/** The photo's address, or null while the slot still uses its drawing. */
+export function guidePhoto(id: GuidePhotoId): string | null {
+  return READY.has(id) ? `${base}/guide/${id}.webp` : null;
+}
+
+/** The made-up people of the films and the photo each one appears in (head position in it). */
+/** My own picture in the calls ("Vous"). */
+export const ME_PHOTO: GuidePhotoId = "appel-moi";
+
+export const CAST_PHOTO: Record<string, [GuidePhotoId, string]> = {
+  "Awa Traoré": ["appel-awa", "50% 34%"],
+  "Yao Kouassi": ["groupe-yao", "50% 34%"],
+  "Aya Koné": ["groupe-aya", "50% 34%"],
+  "Moussa Diabaté": ["groupe-moussa", "50% 34%"],
+  Koffi: ["groupe-koffi", "50% 34%"],
+  Mariam: ["groupe-mariam", "50% 34%"],
+  Serge: ["groupe-serge", "50% 34%"],
+};
+
+/** A cast member's photo by full name or first name ("Aya" or "Aya Koné"); "" is me. */
+export function castPhoto(name: string): [string, string] | null {
+  if (!name) {
+    const me = guidePhoto(ME_PHOTO);
+    return me ? [me, "50% 34%"] : null;
+  }
+  const key = Object.keys(CAST_PHOTO).find((k) => k === name || k.split(" ")[0] === name);
+  if (!key) return null;
+  const src = guidePhoto(CAST_PHOTO[key][0]);
+  return src ? [src, CAST_PHOTO[key][1]] : null;
+}

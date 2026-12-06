@@ -1223,6 +1223,30 @@ html.glass-lite .fab-glass {
 @keyframes gx-card-in { from { opacity: 0; transform: translate3d(0,22px,0) scale(.97); } to { opacity: 1; transform: none; } }
 .gx-steps { display: flex; gap: 3px; }
 .gx-steps > i { height: 4px; flex: 1; border-radius: 9999px; background: rgb(var(--line)); transition: background .3s; }
+/* Richer films (2026-12-06): the camera that pushes in, the phone leaning with the swipe, a glint
+   crossing the glass, photos that drift like a hand-held phone, and the story turning like a cube. */
+.gx-tilt { transform: perspective(1100px) rotateY(var(--gx-ry, 0deg)) rotateX(var(--gx-rx, 0deg)); transition: transform .45s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
+.gx-cam { position: absolute; inset: 0; transition: transform 1.05s cubic-bezier(.65,0,.35,1); will-change: transform; }
+.gx-glare { position: absolute; inset: 0; z-index: 41; pointer-events: none; border-radius: inherit; background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.13) 47%, rgba(255,255,255,.04) 52%, transparent 60%); background-size: 320% 100%; animation: gx-glare 9s ease-in-out infinite; mix-blend-mode: screen; }
+@keyframes gx-glare { 0%, 55% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
+.gx-live { animation: gx-live 7s ease-in-out infinite alternate; transform-origin: 50% 40%; }
+@keyframes gx-live { 0% { transform: scale(1.06) translate3d(-1.2%, .6%, 0) rotate(-.5deg); } 35% { transform: scale(1.075) translate3d(.8%, -.5%, 0) rotate(.35deg); } 70% { transform: scale(1.065) translate3d(-.3%, .9%, 0) rotate(-.15deg); } 100% { transform: scale(1.08) translate3d(1%, 0, 0) rotate(.45deg); } }
+/* A still photo's backdrop slowly pushes in (the first and last stories). */
+.gx-dolly { animation: gx-dolly 24s ease-in-out infinite alternate; transform-origin: 50% 70%; }
+@keyframes gx-dolly { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.16) translate3d(-2%, -1.5%, 0); } }
+/* Grain and a faint vignette over call video, as a real front camera gives. */
+.gx-grain { position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); animation: gx-grain .9s steps(3) infinite; }
+@keyframes gx-grain { 0% { background-position: 0 0; } 33% { background-position: -37px 21px; } 66% { background-position: 18px -44px; } 100% { background-position: 0 0; } }
+.gx-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(0,0,0,.38)); }
+/* Titles arrive word by word. */
+.gx-word { display: inline-block; opacity: 0; animation: gx-word .6s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: var(--at, 0s); }
+@keyframes gx-word { from { opacity: 0; transform: translate3d(0, .45em, 0) rotate(2deg); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+/* The story turns like the face of a cube, following the finger, then settles. */
+.gx-cube { transform-origin: var(--gx-o, 50%) 50%; backface-visibility: hidden; }
+.gx-turn-in { animation: gx-turn-in .62s cubic-bezier(.2,.8,.2,1); transform-origin: 0% 50%; }
+@keyframes gx-turn-in { from { opacity: .35; transform: perspective(1200px) rotateY(32deg) translate3d(18%, 0, 0) scale(.94); } to { opacity: 1; transform: none; } }
+.gx-turn-back { animation: gx-turn-back .62s cubic-bezier(.2,.8,.2,1); transform-origin: 100% 50%; }
+@keyframes gx-turn-back { from { opacity: .35; transform: perspective(1200px) rotateY(-32deg) translate3d(-18%, 0, 0) scale(.94); } to { opacity: 1; transform: none; } }
 .gx-steps > i.gap { margin-left: 5px; }
 .gx-steps > i.on { background: #0A7A4A; }
 /* "Suivant": a slow glint, so the way forward is never in doubt. */
@@ -1234,7 +1258,9 @@ html.glass-lite .fab-glass {
 @media (prefers-reduced-motion: reduce) {
   .gx-blob, .gx-phone, .gx-note, .gx-signin::after, .gx-go::after, .gx-ring, .gx-orbit, .gx-hole::after, .gx-shine, .gx-ringing { animation: none !important; }
   .gx-in, .gx-pop, .gx-note, .gx-card-in { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
-  .gx-scene-in, .gx-scene-back { animation: none; }
+  .gx-scene-in, .gx-scene-back, .gx-turn-in, .gx-turn-back, .gx-live, .gx-dolly, .gx-glare, .gx-grain { animation: none; }
+  .gx-word { animation: none; opacity: 1; }
+  .gx-cam, .gx-tilt { transition: none; transform: none !important; }
   .gx-hole, .gx-hole.is-tracking { transition: none; }
 }
 
