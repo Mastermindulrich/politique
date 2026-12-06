@@ -57,8 +57,8 @@ export async function POST(req: NextRequest) {
   let html = mail.html || undefined;
   let attachments: { filename: string; content: string; content_type?: string; content_id?: string }[] = [];
   if (mail.raw?.download_url) {
-    const res = await fetch(mail.raw.download_url);
-    if (!res.ok) return fail("raw", String(res.status));
+    const res = await fetch(mail.raw.download_url, { signal: AbortSignal.timeout(10_000) }).catch(() => null);
+    if (!res?.ok) return fail("raw", String(res?.status ?? "timeout"));
     const parsed = await PostalMime.parse(await res.arrayBuffer(), { attachmentEncoding: "base64" });
     text = parsed.text || text;
     html = parsed.html || html;

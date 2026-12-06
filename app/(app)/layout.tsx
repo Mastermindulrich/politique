@@ -12,6 +12,8 @@ import { Guides } from "../components/guide/guides";
 import { ActivityPing } from "../components/shell/activity-ping";
 import { DebugConsole } from "../components/shell/debug-console";
 import { WebVitals } from "../components/shell/web-vitals";
+import { LivesFlag } from "../components/live/lives-flag";
+import { livesConfigured } from "@/lib/live";
 
 export const dynamic = "force-dynamic";
 
@@ -51,6 +53,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     messages: ["les messages privés", "direct messages"], interpellations: ["les interpellations", "questions to officials"],
     promises: ["les promesses", "promises"], ideas: ["la boîte à idées", "the idea box"], barometer: ["le baromètre", "the barometer"],
     media_uploads: ["l'envoi de photos et vidéos", "photo and video uploads"], verification_requests: ["les demandes de certification", "verification requests"],
+    lives: ["les directs vidéo", "live video"],
   };
   const paused = viewer && !staff ? Object.keys(names).filter((k) => !settings[k as keyof typeof settings]).map((k) => names[k][lang === "fr" ? 0 : 1]) : [];
   const a = settings.announcement;
@@ -74,7 +77,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <WebVitals />
       {viewer ? (
         <CallProvider viewerId={viewer.id} me={{ id: viewer.id, display_name: viewer.display_name, handle: viewer.handle, avatar_url: viewer.avatar_url }} inbox={inboxTopic(viewer.id)} enabled={callsConfigured() && allowed(settings, "messages", staff)} lang={lang}>
-          <Shell viewer={viewer} lang={lang}>{children}</Shell>
+          <LivesFlag on={livesConfigured() && allowed(settings, "lives", staff) && allowed(settings, "posting", staff)}>
+            <Shell viewer={viewer} lang={lang}>{children}</Shell>
+          </LivesFlag>
           <AppSetup viewerId={viewer.id} lang={lang} />
           <Guides lang={lang} name={viewer.display_name.trim().split(/\s+/)[0] ?? ""} />
           <ActivityPing />

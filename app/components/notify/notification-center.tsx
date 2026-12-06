@@ -178,9 +178,13 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
     [dismiss],
   );
 
+  const refreshRef = useRef(refresh);
+  refreshRef.current = refresh;
+
   // Live notifications over Supabase Realtime.
   useEffect(() => {
     let gone = false;
+    let joinedOnce = false;
     let stop: (() => void) | null = null;
     void browserClient().then(async (supabase) => {
       // Joined before the session reaches the live connection, the server checks the filter
@@ -207,7 +211,13 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
           }
           void show(row);
         })
-        .subscribe();
+        // The connection drops and joins again by itself (network change, phone asleep): whatever
+        // arrived in between was never pushed, so the badges are counted again on each re-join.
+        .subscribe((status: string) => {
+          if (status !== "SUBSCRIBED") return;
+          if (joinedOnce) void refreshRef.current();
+          joinedOnce = true;
+        });
       stop = () => void supabase.removeChannel(channel);
     });
     return () => {
@@ -225,8 +235,13 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
       void refresh();
       delivered();
     };
+    const onOnline = () => void refresh();
     document.addEventListener("visibilitychange", onVisible);
-    return () => document.removeEventListener("visibilitychange", onVisible);
+    window.addEventListener("online", onOnline);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("online", onOnline);
+    };
   }, [refresh]);
 
   // Opening a page clears its badge locally; the server marks rows read.

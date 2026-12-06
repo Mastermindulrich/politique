@@ -99,9 +99,23 @@ export type Post = {
   reply_policy?: "everyone" | "following" | "mentioned" | "nobody";
   /** A reply the conversation's author tucked away under "Réponses masquées" (0022). */
   hidden_by_author?: boolean;
+  /** The live this post announces (0028). Missing before that migration runs. */
+  live_id?: string | null;
   created_at: string;
   edited_at: string | null;
   deleted_at: string | null;
+};
+
+/** A live video (0028), as members see it: never where the picture is on Cloudflare. */
+export type LiveInfo = {
+  id: string;
+  post_id: string | null;
+  author_id: string;
+  status: "live" | "ended";
+  started_at: string;
+  ended_at: string | null;
+  viewers_now: number;
+  viewers_peak: number;
 };
 
 export type PostLabel = {
@@ -117,6 +131,8 @@ export type PostLabel = {
 export type FeedPost = Post & {
   author: Pick<Profile, "id" | "handle" | "display_name" | "avatar_url" | "verified" | "account_type" | "is_owner">;
   poll: Poll | null;
+  /** Set when the post announces a live (on air or ended). */
+  live?: LiveInfo | null;
   quoted: (Post & { author: FeedPost["author"] }) | null;
   labels: PostLabel[];
   liked: boolean;
@@ -224,7 +240,7 @@ export type Notification = {
   type:
     | "like" | "reply" | "repost" | "quote" | "follow" | "mention" | "poll_end"
     | "interpellation_answer" | "official_post" | "verification" | "moderation" | "message" | "following_post"
-    | "alert" | "reminder" | "report_update";
+    | "alert" | "reminder" | "report_update" | "live";
   post_id: string | null;
   ref_id: string | null;
   read_at: string | null;

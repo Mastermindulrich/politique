@@ -41,7 +41,7 @@ export type PushPayload = {
 };
 export type CallInfo = { id: string; caller: string; video: boolean; first?: boolean; cancelOnly?: boolean };
 
-const URGENT: NotifType[] = ["message", "reply", "mention", "quote", "official_post", "interpellation_answer", "moderation", "verification", "alert"];
+const URGENT: NotifType[] = ["message", "reply", "mention", "quote", "official_post", "interpellation_answer", "moderation", "verification", "alert", "live"];
 
 /** Sends every subscription of a user one payload. Removes subscriptions the push service says are gone. */
 async function sendTo(subs: Sub[], payload: PushPayload) {
@@ -85,6 +85,7 @@ async function sendTo(subs: Sub[], payload: PushPayload) {
           TTL: payload.type === "call" ? 60 : payload.type === "message" ? 60 * 60 * 24 : 60 * 60 * 12,
           urgency: payload.type === "call" || URGENT.includes(payload.type) ? "high" : "normal",
           topic: payload.tag.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 32) || undefined,
+          timeout: 8000,
         });
         used.push(s.id);
       } catch (e) {

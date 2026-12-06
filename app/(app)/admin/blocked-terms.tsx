@@ -1,11 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { I } from "@/app/components/ui/icons";
 import { t as dict } from "@/lib/i18n";
 import { errorText, social } from "@/lib/i18n-social";
 import { addBlockedTerm, removeBlockedTerm } from "@/lib/social-actions";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 /** The moderators' word filter: a post containing one of these words is refused. */
 export function BlockedTerms({ terms, lang }: { terms: string[]; lang: "fr" | "en" }) {
@@ -14,7 +15,7 @@ export function BlockedTerms({ terms, lang }: { terms: string[]; lang: "fr" | "e
   const router = useRouter();
   const [value, setValue] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
 
   function run(action: () => Promise<{ ok: boolean; error?: string }>, done?: () => void) {
     setError(null);

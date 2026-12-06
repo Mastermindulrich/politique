@@ -1,0 +1,227 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { LiveRoom, type HostKit } from "@/app/components/live/live-room";
+import { useWakeLock } from "@/app/components/live/room-parts";
+import { I } from "@/app/components/ui/icons";
+import { Spinner } from "@/app/components/ui/spinner";
+import { useScrollLock } from "@/app/components/ui/sheet";
+import { haptic } from "@/lib/haptics";
+import { liveApi } from "@/lib/live-api";
+import { livesSupported, openCamera, Publisher, switchCamera, type Facing, type Jwk } from "@/lib/live-client";
+import { liveText } from "@/lib/live-i18n";
+import type { LiveError, LivePerson, LiveState } from "@/lib/live-server";
+
+type Lang = "fr" | "en";
+type OnAir = { liveId: string; postId: string; kit: HostKit; initial: LiveState; title: string };
+/** The member's own live still on air (their app closed or the page reloaded a moment ago). */
+export type Resumable = { liveId: string; postId: string; title: string; state: LiveState };
+
+const failed = { ok: false as const, error: "failed" as LiveError };
+
+/**
+ * Before the live: the streamer sees themselves, writes a title if they want and starts.
+ * Once Cloudflare has the camera, the same picture carries on in the live room (LiveRoom).
+ *
+ * `resume`: the streamer was on air seconds ago and landed here again (the app was closed by the
+ * phone, the page reloaded). They carry on with the same live, same viewers, or end it.
+ */
+export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHeight: 720 | 1080; me: { person: LivePerson; staff: boolean }; jwk: Jwk | null; resume?: Resumable | null }) {
+  const t = liveText(lang);
+  const router = useRouter();
+  const video = useRef<HTMLVideoElement>(null);
+  const cam = useRef<MediaStream | null>(null);
+  const handed = useRef(false);
+  const busy = useRef(false);
+  const [ready, setReady] = useState(false);
+  const [facing, setFacing] = useState<Facing>("user");
+  const [muted, setMuted] = useState(false);
+  const [text, setText] = useState("");
+  const [starting, setStarting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [noCamera, setNoCamera] = useState(false);
+  const [again, setAgain] = useState<Resumable | null>(resume ?? null);
+  const [air, setAir] = useState<OnAir | null>(null);
+  useWakeLock(!air);
+  useScrollLock(!air);
+
+  const show = (s: MediaStream) => {
+    cam.current = s;
+    if (video.current) video.current.srcObject = s;
+    setNoCamera(false);
+    setError(null);
+    setReady(true);
+  };
+
+  // Camera on as soon as the screen opens, so the streamer sees themselves before going live.
+  const gone = useRef(false);
+  const openCam = () => {
+    openCamera("user", maxHeight)
+      .then((s) => (gone.current ? s.getTracks().forEach((x) => x.stop()) : show(s)))
+      .catch(() => {
+        if (gone.current) return;
+        setNoCamera(true);
+        setError(t.camera);
+      });
+  };
+  useEffect(() => {
+    gone.current = false;
+    if (!livesSupported()) return setError(t.unsupported);
+    openCam();
+    return () => {
+      gone.current = true;
+      // Left before going live: the camera light goes off. On air, the room owns the camera.
+      if (!handed.current) cam.current?.getTracks().forEach((x) => x.stop());
+      cam.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const flip = async () => {
+    const s = cam.current;
+    if (!s || busy.current) return;
+    busy.current = true;
+    haptic("selection");
+    const want: Facing = facing === "user" ? "environment" : "user";
+    const got = await switchCamera(s, want, maxHeight);
+    busy.current = false;
+    if (got) setFacing(got);
+    if (got !== want) setError(t.camera);
+  };
+
+  const toggleMute = () => {
+    const m = !muted;
+    haptic("selection");
+    setMuted(m);
+    cam.current?.getAudioTracks().forEach((x) => (x.enabled = !m));
+  };
+
+  /** Starts a new live, or carries on with `again`. The camera stays on if it does not work, for another try. */
+  const start = async (carryOn: Resumable | null) => {
+    const stream = cam.current;
+    if (!stream || busy.current) return;
+    busy.current = true;
+    setError(null);
+    setStarting(true);
+    haptic("medium");
+    const stop = (why?: LiveError | null) => {
+      busy.current = false;
+      setStarting(false);
+      setError(t.errors[why ?? "failed"] ?? t.errors.failed);
+    };
+    const title = carryOn ? carryOn.title : text.replace(/\s+/g, " ").trim();
+    const prep = await liveApi.prepareLive();
+    if (!prep?.ok) return stop(prep?.error);
+    const publisher = new Publisher(stream, { role: "host", maxHeight: prep.maxHeight, ice: prep.ice });
+    // The live exists on the server from the moment it answers, even if this phone then fails to
+    // finish the connection: remember it, to close it rather than leave an empty live behind.
+    let made: { liveId: string; postId: string; hostTopic: string; key: string } | null = null;
+    const res = await publisher.start(async (offer, tracks) => {
+      if (carryOn) {
+        const r = (await liveApi.republishLive(carryOn.liveId, offer, tracks)) ?? failed;
+        if (r.ok) made = { liveId: carryOn.liveId, postId: carryOn.postId, hostTopic: r.hostTopic, key: r.key };
+        return r;
+      }
+      const r = (await liveApi.goLive({ offer, tracks, text: title, communeId: null })) ?? failed;
+      if (r.ok) made = { liveId: r.liveId, postId: r.postId, hostTopic: r.hostTopic, key: r.key };
+      return r;
+    });
+    const live = made as { liveId: string; postId: string; hostTopic: string; key: string } | null;
+    if (!res.ok || !live) {
+      if (live && !carryOn) void liveApi.endLive(live.liveId);
+      if (carryOn && !res.ok && res.error === "ended") setAgain(null);
+      return stop(res.ok ? null : res.error);
+    }
+    handed.current = true;
+    busy.current = false;
+    setAir({
+      liveId: live.liveId,
+      postId: live.postId,
+      title,
+      kit: { publisher, topic: live.hostTopic, facing, maxHeight: prep.maxHeight, key: live.key },
+      initial: carryOn?.state ?? { status: "live", viewers: 0, version: 1, stage: [{ uid: me.person.id, role: "host", person: me.person }], me: "host", startedAt: new Date().toISOString() },
+    });
+  };
+
+  const endOld = async () => {
+    if (!again || busy.current) return;
+    busy.current = true;
+    await liveApi.endLive(again.liveId);
+    busy.current = false;
+    setAgain(null);
+  };
+
+  if (air) {
+    return <LiveRoom liveId={air.liveId} postId={air.postId} lang={lang} me={me} initial={air.initial} initialComments={[]} jwk={jwk} title={air.title} kit={air.kit} startMuted={muted} />;
+  }
+
+  const round = "tap flex h-11 w-11 items-center justify-center rounded-full";
+  return (
+    <div className="kb-fit fixed inset-0 z-[60] overflow-hidden bg-black text-white" role="region" aria-label={t.go}>
+      <video ref={video} autoPlay playsInline muted className={`absolute inset-0 h-full w-full object-cover ${facing === "user" ? "-scale-x-100" : ""}`} />
+      {!ready && !error && (
+        <p className="absolute inset-0 flex items-center justify-center"><Spinner /></p>
+      )}
+
+      <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 bg-gradient-to-b from-black/60 to-transparent px-3 pb-10" style={{ paddingTop: "calc(env(safe-area-inset-top) + 10px)" }}>
+        <button type="button" onClick={() => (history.length > 1 ? router.back() : router.push("/direct"))} aria-label={t.close} className={`${round} bg-black/40`}>
+          <I.x className="h-6 w-6" />
+        </button>
+        {ready && (
+          <div className="flex flex-col gap-2">
+            <button type="button" onClick={() => void flip()} disabled={starting} aria-label={t.flip} className={`${round} bg-black/40`}>
+              <I.repost className="h-5 w-5" />
+            </button>
+            <button type="button" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? t.unmute : t.mute} className={`${round} ${muted ? "bg-white text-black" : "bg-black/40"}`}>
+              <I.mic className="h-5 w-5" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pt-16" style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 14px)" }}>
+        <div className="mx-auto max-w-md">
+          {error && (
+            <div role="alert" className="mb-3 rounded-2xl bg-black/75 px-4 py-3 text-[14px] leading-snug">
+              <p>{error}</p>
+              {noCamera && (
+                <button type="button" onClick={() => { setError(null); setNoCamera(false); openCam(); }} className="tap mt-2 h-10 rounded-full bg-white px-4 text-[14px] font-bold text-black">{t.retry}</button>
+              )}
+            </div>
+          )}
+          {again ? (
+            <>
+              <p className="text-[18px] font-bold">{t.resumeTitle}</p>
+              <p className="mt-1 text-[14px] leading-snug text-white/85">{t.resumeHint}</p>
+              <button type="button" onClick={() => void start(again)} disabled={!ready || starting} className="tap mt-3 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[#e0245e] text-[17px] font-bold disabled:opacity-50">
+                {starting ? <><Spinner /> {t.starting}</> : <><span className="h-2.5 w-2.5 rounded-full bg-white" /> {t.resume}</>}
+              </button>
+              <button type="button" onClick={() => void endOld()} disabled={starting} className="tap mt-2 flex h-12 w-full items-center justify-center rounded-full border border-white/30 text-[16px] font-bold disabled:opacity-50">{t.resumeEnd}</button>
+            </>
+          ) : (
+            <>
+              <label className="sr-only" htmlFor="live-title">{t.titleLabel}</label>
+              <input
+                id="live-title"
+                value={text}
+                maxLength={280}
+                onChange={(e) => setText(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && (e.currentTarget.blur(), void start(null))}
+                enterKeyHint="go"
+                autoComplete="off"
+                placeholder={t.titlePlaceholder}
+                disabled={starting}
+                className="h-12 w-full rounded-2xl border border-white/25 bg-black/45 px-4 text-[16px] text-white placeholder:text-white/60 focus:border-white/50 focus:outline-none"
+              />
+              <button type="button" onClick={() => void start(null)} disabled={!ready || starting} className="tap mt-3 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[#e0245e] text-[17px] font-bold disabled:opacity-50">
+                {starting ? <><Spinner /> {t.starting}</> : <><span className="h-2.5 w-2.5 rounded-full bg-white" /> {t.go}</>}
+              </button>
+              <p className="mt-3 text-center text-[13px] leading-snug text-white/80">{t.hint} {t.keepOpen}</p>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

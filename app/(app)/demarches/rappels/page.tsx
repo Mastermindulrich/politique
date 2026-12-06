@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Expiry dates of the member's documents; a notification comes 90, 30 and 7 days before, and on the day. */
 export default async function RemindersPage() {
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion?next=/demarches/rappels");
+  if (!viewer) redirect("/connexion?stale=1&next=/demarches/rappels");
   const lang = viewer.lang;
   const fr = lang === "fr";
   const supabase = await createClient();

@@ -12,6 +12,7 @@ import { markRead } from "@/lib/data/messages";
 import { DM_MAX_FILES } from "@/lib/dm-media";
 import { stickerFile } from "@/lib/stickers";
 import { attachLink } from "@/lib/social-actions";
+import { endLiveOfPost } from "@/lib/live-server";
 import { cleanName, nameOk } from "@/lib/names";
 import { cleanWebsite, isSiteMedia } from "@/lib/site-media";
 import type { DmMedia, Media } from "@/lib/types";
@@ -65,7 +66,12 @@ export async function createPost(input: z.infer<typeof postSchema>): Promise<Res
   if (error || !data) return { ok: false, error: error?.message ?? "insert" };
   if (poll) {
     const ends = new Date(Date.now() + poll.days * 86400_000).toISOString();
-    await supabase.from("polls").insert({ post_id: data.id, options: poll.options, ends_at: ends });
+    const { error: pollError } = await supabase.from("polls").insert({ post_id: data.id, options: poll.options, ends_at: ends });
+    // A poll that did not save leaves no half post behind: the author keeps the text and tries again.
+    if (pollError) {
+      await supabase.from("posts").update({ deleted_at: new Date().toISOString() }).eq("id", data.id).eq("author_id", viewer.id);
+      return { ok: false, error: pollError.message };
+    }
   }
   if (!noLink && !(media && media.length) && !poll && !quotedId) await attachLink(data.id, text, link).catch(() => undefined);
   // @politique was called: it answers in the thread once the response is sent.
@@ -80,6 +86,8 @@ export async function deletePost(id: string): Promise<Result> {
   const supabase = await createClient();
   const { error } = await supabase.from("posts").update({ deleted_at: new Date().toISOString() }).eq("id", id).eq("author_id", viewer.id);
   if (error) return { ok: false, error: error.message };
+  // A post that announced a live still on air takes the live with it.
+  await endLiveOfPost(id).catch(() => undefined);
   revalidatePath("/accueil");
   return { ok: true };
 }
@@ -290,9 +298,18 @@ export async function requestVerification(input: z.infer<typeof verifSchema>): P
   return { ok: true };
 }
 
-export async function signOut() {
+/**
+ * Signs out everywhere; when the auth server cannot be reached, at least on this device (the
+ * cookie goes). Before, a failed call kept the cookie and the person stayed signed in.
+ */
+async function signOutHere() {
   const supabase = await createClient();
-  await supabase.auth.signOut();
+  const { error } = await supabase.auth.signOut().catch((e: Error) => ({ error: e }));
+  if (error) await supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
+}
+
+export async function signOut() {
+  await signOutHere();
   redirect("/");
 }
 
@@ -336,14 +353,15 @@ export async function deleteAccount(confirmHandle: string): Promise<Result> {
   const { data: owner } = await admin.from("profiles").select("id").eq("is_owner", true).limit(1).maybeSingle();
   if (owner) await admin.rpc("detach_member", { uid: viewer.id, heir: owner.id });
   const { data: joined } = await admin.from("profiles").select("created_at").eq("id", viewer.id).maybeSingle();
-  // Sign in with Apple: Apple requires the app to revoke its tokens when the account goes.
-  const apple = await revokeApple(admin, viewer.id);
-  if (apple !== "none") console.log(`account-delete apple=${apple}`);
   const { error } = await admin.from("profiles").delete().eq("id", viewer.id);
   if (error) return { ok: false, error: error.message };
+  // Sign in with Apple: Apple requires the app to revoke its tokens when the account goes. Done
+  // once the deletion went through (the token is kept on the login, not the profile), so a
+  // deletion that fails leaves Apple sign-in working.
+  const apple = await revokeApple(admin, viewer.id);
+  if (apple !== "none") console.log(`account-delete apple=${apple}`);
   await deleteLoginIfOnlyPolitique(admin, viewer.id, (joined as { created_at: string } | null)?.created_at ?? null);
-  const supabase = await createClient();
-  await supabase.auth.signOut();
+  await signOutHere();
   redirect("/");
 }
 
@@ -364,9 +382,14 @@ export async function createInterpellation(input: { officialId: string; title: s
     handle = p?.handle ?? null;
   }
   const text = `${handle ? "@" + handle + " " : ""}${s.data.title}${s.data.body ? "\n\n" + s.data.body : ""}\n#Interpellation`.slice(0, 1000);
-  const { data: post } = await supabase.from("posts").insert({ author_id: viewer.id, kind: "post", text, lang: viewer.lang }).select("id").single();
-  const { data, error } = await supabase.from("interpellations").insert({ author_id: viewer.id, official_id: s.data.officialId, post_id: post?.id ?? null, title: s.data.title, body: s.data.body ?? null }).select("id").single();
-  if (error || !data) return { ok: false, error: error?.message ?? "insert" };
+  const { data: post, error: pe } = await supabase.from("posts").insert({ author_id: viewer.id, kind: "post", text, lang: viewer.lang }).select("id").single();
+  if (pe || !post) return { ok: false, error: pe?.message ?? "post" };
+  const { data, error } = await supabase.from("interpellations").insert({ author_id: viewer.id, official_id: s.data.officialId, post_id: post.id, title: s.data.title, body: s.data.body ?? null }).select("id").single();
+  if (error || !data) {
+    // No public post left standing for a question that was not saved.
+    await supabase.from("posts").update({ deleted_at: new Date().toISOString() }).eq("id", post.id).eq("author_id", viewer.id);
+    return { ok: false, error: error?.message ?? "insert" };
+  }
   await supabase.from("interpellation_votes").insert({ interpellation_id: data.id, user_id: viewer.id });
   revalidatePath(`/elus/${s.data.officialId}`);
   return { ok: true, data: { id: data.id } };
@@ -685,6 +708,7 @@ export async function moderate(input: { reportId?: string; reportIds?: string[];
   if (ids.length > 1 || (ids.length === 1 && !input.reportId)) input = { ...input, reportId: ids[0] };
   if (input.action === "hide_post" && input.postId) {
     await supabase.from("posts").update({ is_hidden: true }).eq("id", input.postId);
+    await endLiveOfPost(input.postId).catch(() => undefined);
     await supabase.from("moderation_actions").insert({ moderator_id: viewer.id, target_user_id: input.userId ?? null, post_id: input.postId, report_id: input.reportId ?? null, action: "hide_post", reason: input.reason ?? null });
     if (input.userId) await supabase.rpc("mod_notify", { uid: input.userId, ntype: "moderation", pid: input.postId });
   }

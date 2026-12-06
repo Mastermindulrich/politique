@@ -16,7 +16,9 @@ type Member = {
 };
 
 export async function fetchConversations(supabase: SupabaseClient, viewerId: string): Promise<Conversation[]> {
-  const { data: mine } = await supabase.from("conversation_members").select("conversation_id").eq("user_id", viewerId);
+  const { data: mine, error } = await supabase.from("conversation_members").select("conversation_id").eq("user_id", viewerId);
+  // An empty inbox shown because the database did not answer would look like lost conversations.
+  if (error) throw new Error(`conversations: ${error.message}`);
   const ids = ((mine ?? []) as { conversation_id: string }[]).map((m) => m.conversation_id);
   if (!ids.length) return [];
   const [convRes, memRes] = await Promise.all([
@@ -24,6 +26,7 @@ export async function fetchConversations(supabase: SupabaseClient, viewerId: str
     supabase.from("conversations").select("*").in("id", ids).or("last_message_at.not.is.null,is_group.eq.true").order("last_message_at", { ascending: false, nullsFirst: true }).limit(50),
     supabase.from("conversation_members").select("conversation_id, user_id, last_read_at, read_receipt_at, muted, pinned_at, archived_at, marked_unread").in("conversation_id", ids),
   ]);
+  if (convRes.error) throw new Error(`conversations: ${convRes.error.message}`);
   const convs = (convRes.data ?? []) as Omit<Conversation, "members">[];
   const members = (memRes.data ?? []) as Member[];
   const authors = await fetchAuthors(supabase, members.map((m) => m.user_id));
@@ -97,6 +100,8 @@ export async function fetchConversation(supabase: SupabaseClient, id: string, vi
     conversationMembers(supabase, id),
     supabase.from("messages").select("*").eq("conversation_id", id).is("deleted_at", null).order("created_at", { ascending: false }).limit(100),
   ]);
+  if (convRes.error && convRes.error.code !== "22P02") throw new Error(`conversation: ${convRes.error.message}`);
+  if (msgRes.error) throw new Error(`messages: ${msgRes.error.message}`);
   if (!convRes.data) return null;
   const members = (memRes.data ?? []) as { user_id: string; last_read_at: string | null; read_receipt_at: string | null; delivered_at?: string | null }[];
   if (!members.some((m) => m.user_id === viewerId)) return null;

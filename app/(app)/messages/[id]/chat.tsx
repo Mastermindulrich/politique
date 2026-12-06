@@ -1,11 +1,12 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ReportDialog } from "@/app/components/post/report-dialog";
 import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
 import { ActionSheet, Sheet, useConfirm } from "@/app/components/ui/sheet";
+import { useToast } from "@/app/components/ui/toast";
 import { markConversationRead, sendMessage, toggleBlock } from "@/lib/actions";
 import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, pathsToSign, stickerOf } from "@/lib/dm-media";
 import { prepare, removeUploaded, signPaths, tooBig, upload } from "@/lib/dm-upload";
@@ -29,6 +30,7 @@ import { clearDraft, getDraft, setDraft } from "@/lib/dm-drafts";
 import { Quote } from "./quote";
 import { ForwardSheet } from "./forward-sheet";
 import { revealMessage } from "./chat-search";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Props = {
   conversationId: string;
@@ -178,7 +180,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   // The reply arrow shown beside a message being pulled to the right, and the heart of a double tap.
   const hintRef = useRef<HTMLSpanElement>(null);
   const burstRef = useRef<HTMLSpanElement>(null);
-  const [, start] = useTransition();
+  const [, start] = useSafeTransition();
+  const toast = useToast();
   const log = useRef<HTMLDivElement>(null);
   const libraryRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
@@ -1333,7 +1336,9 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                       });
                       if (!ok) return;
                       start(async () => {
-                        await toggleBlock(sender.id, true);
+                        const r = await toggleBlock(sender.id, true);
+                        // Leaving the conversation as if it worked would hide that they can still write.
+                        if (!r.ok) return toast({ text: lang === "fr" ? "Le blocage n'a pas marché. Réessayez." : "Blocking didn't work. Try again.", error: true });
                         router.push("/messages");
                       });
                     })();

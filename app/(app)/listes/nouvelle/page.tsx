@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NewPackPage() {
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion");
+  if (!viewer) redirect("/connexion?stale=1");
   return (
     <>
       <PageHeader title={viewer.lang === "fr" ? "Créer une liste" : "Make a pack"} back="/listes" />

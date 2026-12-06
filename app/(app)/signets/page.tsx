@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BookmarksPage() {
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion");
+  if (!viewer) redirect("/connexion?stale=1");
   const t = dict(viewer.lang);
   const posts = await fetchBookmarks(await createClient(), viewer.id);
   return (

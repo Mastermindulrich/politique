@@ -1,10 +1,12 @@
 import type { Db as SupabaseClient } from "@/lib/supabase/schema";
-import type { ContextNote, FeedPost, Poll, Post, PostLabel, Profile } from "@/lib/types";
+import type { ContextNote, FeedPost, LiveInfo, Poll, Post, PostLabel, Profile } from "@/lib/types";
 import { entitiesOf } from "@/lib/text-entities";
 import { hasMutedWord } from "@/lib/muted-words";
 
 export const AUTHOR_COLS = "id, handle, display_name, avatar_url, verified, account_type, is_owner";
 export const PAGE = 25;
+/** What members may read of a live (0028 grants only these columns). */
+export const LIVE_COLS = "id, post_id, author_id, status, started_at, ended_at, viewers_now, viewers_peak";
 
 type Author = FeedPost["author"];
 
@@ -27,7 +29,8 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
 
   // Posts that limit replies to "accounts the author follows": does each author follow the viewer?
   const gated = rows.filter((r) => !r.parent_id && r.reply_policy === "following" && r.author_id !== viewerId);
-  const [authorsRes, pollsRes, labelsRes, likesRes, repostsRes, bookmarksRes, votesRes, followsMeRes, notesRes] = await Promise.all([
+  const liveIds = rows.map((r) => r.live_id).filter((x): x is string => Boolean(x));
+  const [authorsRes, pollsRes, labelsRes, likesRes, repostsRes, bookmarksRes, votesRes, followsMeRes, notesRes, livesRes] = await Promise.all([
     supabase.from("profiles").select(AUTHOR_COLS).in("id", authorIds),
     supabase.from("polls").select("*").in("post_id", allIds),
     supabase.from("post_labels").select("*").in("post_id", ids),
@@ -38,7 +41,9 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
     viewerId && gated.length ? supabase.from("follows").select("follower_id").eq("followee_id", viewerId).in("follower_id", gated.map((r) => r.author_id)) : Promise.resolve({ data: [] }),
     // Notes de contexte rated helpful (0023). Before that migration runs this simply errors: no notes.
     supabase.rpc("shown_notes", { ids }),
+    liveIds.length ? supabase.from("lives").select(LIVE_COLS).in("id", liveIds) : Promise.resolve({ data: [] }),
   ]);
+  const lives = new Map(((livesRes.data ?? []) as LiveInfo[]).map((l) => [l.id, l]));
   const notes = new Map<string, ContextNote>(
     ((notesRes.error ? [] : notesRes.data ?? []) as (ContextNote & { post_id: string })[]).map((n) => [n.post_id, { id: n.id, classification: n.classification, text: n.text, source_url: n.source_url }]),
   );
@@ -71,6 +76,7 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
       ...r,
       author: authors.get(r.author_id) ?? fallback(r.author_id),
       poll: polls.get(r.id) ?? null,
+      live: r.live_id ? lives.get(r.live_id) ?? null : null,
       quoted: q ? { ...q, author: authors.get(q.author_id) ?? fallback(q.author_id) } : null,
       labels: labels.get(r.id) ?? [],
       liked: liked.has(r.id),
@@ -91,15 +97,23 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
  */
 export async function fetchForYou(supabase: SupabaseClient, viewerId: string | null, offset = 0, anchor?: string) {
   const at = anchor && !Number.isNaN(Date.parse(anchor)) ? anchor : new Date().toISOString();
-  const { data, error } = await supabase.rpc("feed_for_you", { lim: PAGE, before: at, off: offset });
-  if (error || !data?.length) return [] as FeedPost[];
-  const ranked = data as { post_id: string; score: number; reason: string }[];
+  // Lives on air open the first page: the most watched, people you follow first (lib/data/lives.ts).
+  const [{ data, error }, lives] = await Promise.all([
+    supabase.rpc("feed_for_you", { lim: PAGE, before: at, off: offset }),
+    offset === 0 ? import("./lives").then((m) => m.fetchLivesNow(supabase, viewerId, 3)).catch(() => [] as FeedPost[]) : Promise.resolve([] as FeedPost[]),
+  ]);
+  const onAir = lives.map((p) => ({ ...p, reason: "en_direct", created_at_sort: at }));
+  // A failed read is not the end of the feed: the page (or the "Réessayer" strip) asks again.
+  if (error) throw new Error(`feed_for_you: ${error.message}`);
+  if (!data?.length) return onAir;
+  const skip = new Set(onAir.map((p) => p.id));
+  const ranked = (data as { post_id: string; score: number; reason: string }[]).filter((r) => !skip.has(r.post_id));
   const { data: rows } = await supabase.from("posts").select("*").in("id", ranked.map((r) => r.post_id));
   const byId = new Map(((rows ?? []) as Post[]).map((p) => [p.id, p]));
   const ordered = ranked.map((r) => byId.get(r.post_id)).filter((p): p is Post => Boolean(p));
   const hydrated = await hydratePosts(supabase, ordered, viewerId);
   const reasons = new Map(ranked.map((r) => [r.post_id, r.reason]));
-  return hydrated.map((p) => ({ ...p, reason: reasons.get(p.id) ?? null, created_at_sort: at }));
+  return [...onAir, ...hydrated.map((p) => ({ ...p, reason: reasons.get(p.id) ?? null, created_at_sort: at }))];
 }
 
 /** The viewer's muted words, already lower case and without accents. */
@@ -110,7 +124,8 @@ export async function fetchMutedWords(supabase: SupabaseClient, viewerId: string
 
 /** "Abonnements": chronological posts and reposts from followed accounts. */
 export async function fetchFollowing(supabase: SupabaseClient, viewerId: string, before?: string) {
-  const { data: f } = await supabase.from("follows").select("followee_id").eq("follower_id", viewerId);
+  const { data: f, error } = await supabase.from("follows").select("followee_id").eq("follower_id", viewerId);
+  if (error) throw new Error(`following: ${error.message}`);
   const ids = [viewerId, ...((f ?? []) as { followee_id: string }[]).map((x) => x.followee_id)];
   const cutoff = before ?? new Date().toISOString();
   const [postsRes, repostsRes, muted] = await Promise.all([
@@ -118,6 +133,8 @@ export async function fetchFollowing(supabase: SupabaseClient, viewerId: string,
     supabase.from("reposts").select("post_id, user_id, created_at").in("user_id", ids).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE),
     fetchMutedWords(supabase, viewerId),
   ]);
+  // A failed read is not the end of the feed (see fetchForYou).
+  if (postsRes.error) throw new Error(`following: ${postsRes.error.message}`);
   const posts = (postsRes.data ?? []) as Post[];
   const reposts = (repostsRes.data ?? []) as { post_id: string; user_id: string; created_at: string }[];
   let repostPosts: Post[] = [];
@@ -149,7 +166,9 @@ export async function fetchFollowing(supabase: SupabaseClient, viewerId: string,
 }
 
 export async function fetchPost(supabase: SupabaseClient, id: string, viewerId: string | null) {
-  const { data } = await supabase.from("posts").select("*").eq("id", id).maybeSingle();
+  const { data, error } = await supabase.from("posts").select("*").eq("id", id).maybeSingle();
+  // A malformed id is simply "no such post"; any other failure is not, and must not show a 404.
+  if (error && error.code !== "22P02") throw new Error(`post: ${error.message}`);
   if (!data) return null;
   const [p] = await hydratePosts(supabase, [data as Post], viewerId);
   return p ?? null;

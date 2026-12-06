@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState, useTransition } from "react";
+import { useRef, useState } from "react";
 import { communes } from "@/lib/ci-geo";
 import {
   ALERT_KINDS, ALERT_LABEL, ALERT_LEVELS, DOC_LABEL, DOC_TYPES, LEVEL_LABEL, OPPORTUNITY_KINDS, OPPORTUNITY_LABEL,
@@ -15,6 +15,7 @@ import { uploadDisplayCopy } from "@/lib/display-copy";
 import { browserClient } from "@/lib/supabase/lazy";
 import { FormActions, Reveal, useSubmit } from "./civic";
 import { I } from "./ui/icons";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Lang = "fr" | "en";
 const sorted = [...communes].sort((a, b) => a.name.localeCompare(b.name, "fr"));
@@ -42,7 +43,7 @@ export function ReportIdeaForm({ communeId, lang, signedIn, initialKind, open: s
   const [photo, setPhoto] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const fileRef = useRef<HTMLInputElement>(null);
   const isReport = kind === "signalement";
 
@@ -187,7 +188,7 @@ export function PharmacyImport({ lang }: { lang: Lang }) {
   const [paste, setPaste] = useState("");
   const [label, setLabel] = useState("");
   const [url, setUrl] = useState("");
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const go = (mode: "fetch" | "paste") =>
     start(async () => {
       setMsg(null);
@@ -246,7 +247,7 @@ export function ReminderForm({ lang, initial, id, onDone }: { lang: Lang; initia
   const [label, setLabel] = useState(initial?.label ?? "");
   const [expiresOn, setExpiresOn] = useState(initial?.expiresOn ?? "");
   const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   return (
     <form
       className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end"

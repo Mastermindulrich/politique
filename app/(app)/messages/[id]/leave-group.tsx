@@ -1,19 +1,20 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { S } from "@/app/components/ui/icons-social";
 import { Sheet } from "@/app/components/ui/sheet";
 import { leaveConversation } from "@/lib/social-actions";
 import { t as dict } from "@/lib/i18n";
 import { social } from "@/lib/i18n-social";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 export function LeaveGroup({ conversationId, lang }: { conversationId: string; lang: "fr" | "en" }) {
   const t = dict(lang);
   const s = social(lang);
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} aria-label={s.messages.leave} title={s.messages.leave} className="icon-btn -mr-2" >

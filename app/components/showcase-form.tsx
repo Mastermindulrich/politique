@@ -1,17 +1,18 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { saveShowcase } from "@/lib/actions";
 import type { TownHallShowcase } from "@/lib/communes";
 import { I } from "./ui/icons";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 /** The town hall's corner of its Découvertes page: a welcome word, the next event, the official site. */
 export function ShowcaseForm({ communeId, name, initial, lang }: { communeId: number; name: string; initial: TownHallShowcase | null; lang: "fr" | "en" }) {
   const fr = lang === "fr";
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const [error, setError] = useState(false);
   const [f, setF] = useState({
     tagline: initial?.tagline ?? "",

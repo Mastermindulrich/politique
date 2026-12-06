@@ -31,5 +31,12 @@ export async function GET(req: Request) {
   const purge = await svc.rpc("purge_web_vitals");
   out.vitals = purge.error ? purge.error.message : "purged";
   out.notes = await runNotesScoring({ force: true }).catch((e: unknown) => String(e));
+  // @politique answers that the platform cut off mid-way stay "pending" forever otherwise.
+  const stale = await svc
+    .from("assistant_requests")
+    .update({ status: "failed", detail: "timed out" })
+    .eq("status", "pending")
+    .lt("created_at", new Date(Date.now() - 3600_000).toISOString());
+  out.assistant = stale.error ? stale.error.message : "swept";
   return NextResponse.json({ ok: true, ...out });
 }

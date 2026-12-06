@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function MyCommunePage() {
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion?next=/ma-commune");
+  if (!viewer) redirect("/connexion?stale=1&next=/ma-commune");
   const lang = viewer.lang;
   const fr = lang === "fr";
   const t = dict(lang);

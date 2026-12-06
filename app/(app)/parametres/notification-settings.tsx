@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import { openAppSetup } from "@/app/components/shell/app-setup";
 import { useToast } from "@/app/components/ui/toast";
 import { Chevron, Group, GroupNote, GroupTitle, PanelIntro, Switch, SwitchRow } from "./ui";
@@ -10,6 +10,7 @@ import { CATEGORIES, CATEGORY_LABELS, defaultPref, type Category, type Lang, typ
 import { sendTestNotification, updateNotificationPrefs } from "@/lib/notify-actions";
 import { isNativeApp, pushDiagnostics, type PushAttempt } from "@/lib/native";
 import { disablePush, enablePush, pushState, type PushState } from "@/lib/push-client";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 const copy = {
   fr: {
@@ -111,7 +112,7 @@ export function NotificationSettings({ lang, initial }: { lang: Lang; initial: P
   const [device, setDevice] = useState<PushState | null>(null);
   const [busy, setBusy] = useState(false);
   const toast = useToast();
-  const [, start] = useTransition();
+  const [, start] = useSafeTransition();
   const first = useRef(true);
 
   useEffect(() => {
@@ -147,7 +148,7 @@ export function NotificationSettings({ lang, initial }: { lang: Lang; initial: P
       });
     }, 400);
     return () => window.clearTimeout(id);
-  }, [prefs, t.error, toast]);
+  }, [prefs, start, t.error, toast]);
 
   const on = (c: Category, push: boolean) => (push ? prefs.push[c] ?? defaultPref(c, true) : prefs.inapp[c] ?? defaultPref(c, false));
   const set = (c: Category, push: boolean, v: boolean) =>
@@ -206,7 +207,7 @@ export function NotificationSettings({ lang, initial }: { lang: Lang; initial: P
                   disabled={busy}
                   onClick={async () => {
                     setBusy(true);
-                    setDevice(await disablePush());
+                    setDevice(await disablePush().catch(() => "on" as PushState));
                     setBusy(false);
                   }}
                 >

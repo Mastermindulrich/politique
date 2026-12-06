@@ -3,7 +3,7 @@ import { cache } from "react";
 import { createPublicClient, supabaseConfigured } from "@/lib/supabase/server";
 
 /** Site-wide switches the owner controls from the control center. */
-export const FEATURES = ["signups_open", "posting", "interactions", "messages", "interpellations", "promises", "ideas", "barometer", "media_uploads", "verification_requests"] as const;
+export const FEATURES = ["signups_open", "posting", "interactions", "messages", "interpellations", "promises", "ideas", "barometer", "media_uploads", "verification_requests", "lives"] as const;
 export type Feature = (typeof FEATURES)[number];
 
 export type Announcement = { fr: string; en: string; tone: "info" | "warning" };
@@ -12,7 +12,9 @@ export type Announcement = { fr: string; en: string; tone: "info" | "warning" };
  * below its minimum shows a screen it cannot close (app/components/shell/app-update.tsx).
  */
 export type AppUpdate = { ios_min: number; android_min: number; ios_url: string; android_url: string };
-export type SiteSettings = Record<Feature, boolean> & { maintenance: boolean; announcement: Announcement; app_update: AppUpdate };
+/** Lives (0028): the owner's monthly cap in GB sent to viewers (0 = none) and the best picture height. */
+export type LiveLimits = { monthly_gb: number; max_height: 720 | 1080 };
+export type SiteSettings = Record<Feature, boolean> & { maintenance: boolean; announcement: Announcement; app_update: AppUpdate; live_limits: LiveLimits };
 
 /** TestFlight's own app (the update button is there) and the Play Store page. */
 export const DEFAULT_UPDATE_URLS = {
@@ -24,9 +26,11 @@ export const DEFAULT_UPDATE_URLS = {
 
 const DEFAULTS: SiteSettings = {
   signups_open: true, posting: true, interactions: true, messages: true, interpellations: true, promises: true,
-  ideas: true, barometer: true, media_uploads: true, verification_requests: true, maintenance: false,
+  ideas: true, barometer: true, media_uploads: true, verification_requests: true, lives: true, maintenance: false,
   announcement: { fr: "", en: "", tone: "info" },
   app_update: { ios_min: 0, android_min: 0, ios_url: DEFAULT_UPDATE_URLS.ios, android_url: DEFAULT_UPDATE_URLS.android },
+  // Below Cloudflare's 1,000 free GB, leaving room for calls.
+  live_limits: { monthly_gb: 900, max_height: 1080 },
 };
 
 const wholeNumber = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
@@ -43,7 +47,7 @@ export const SETTINGS_TAG = "site-settings";
 const readSettings = unstable_cache(
   async (): Promise<SiteSettings> => {
     const { data } = await createPublicClient().from("site_settings").select("key, value");
-    const out: SiteSettings = { ...DEFAULTS, announcement: { ...DEFAULTS.announcement }, app_update: { ...DEFAULTS.app_update } };
+    const out: SiteSettings = { ...DEFAULTS, announcement: { ...DEFAULTS.announcement }, app_update: { ...DEFAULTS.app_update }, live_limits: { ...DEFAULTS.live_limits } };
     for (const row of (data ?? []) as { key: string; value: unknown }[]) {
       if (row.key === "announcement" && row.value && typeof row.value === "object") {
         const a = row.value as Partial<Announcement>;
@@ -56,6 +60,9 @@ const readSettings = unstable_cache(
           ios_url: link(u.ios_url, DEFAULT_UPDATE_URLS.ios),
           android_url: link(u.android_url, DEFAULT_UPDATE_URLS.android),
         };
+      } else if (row.key === "live_limits" && row.value && typeof row.value === "object") {
+        const l = row.value as Record<string, unknown>;
+        out.live_limits = { monthly_gb: typeof l.monthly_gb === "number" && l.monthly_gb >= 0 ? Math.floor(l.monthly_gb) : DEFAULTS.live_limits.monthly_gb, max_height: l.max_height === 720 ? 720 : 1080 };
       } else if (row.key in out && typeof row.value === "boolean") {
         (out as Record<string, unknown>)[row.key] = row.value;
       }

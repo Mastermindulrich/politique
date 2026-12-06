@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
  */
 export default async function WelcomePage() {
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion");
+  if (!viewer) redirect("/connexion?stale=1");
   const priv = await getMyPrivate();
   const askPlace = !priv?.vote_region_id && viewer.account_type !== "institution" && viewer.account_type !== "media";
   const askName = Boolean(viewer.needs_name);

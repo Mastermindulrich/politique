@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect;
 import { recordViews } from "@/lib/actions";
@@ -9,6 +9,7 @@ import { t as dict } from "@/lib/i18n";
 import type { FeedPost } from "@/lib/types";
 import { PostCard } from "./post/post-card";
 import { leaving } from "./shell/tabs";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Props = {
   initial: FeedPost[];
@@ -55,7 +56,7 @@ export function Feed({ initial, viewerId, lang, lowData, isModerator, showReason
   });
   const [done, setDone] = useState(restored.current ? restored.current.done : !loadMore || initial.length < 10);
   const [failed, setFailed] = useState(false);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const sentinel = useRef<HTMLDivElement>(null);
   const seen = useRef(new Set<string>());
 

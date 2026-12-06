@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ badge?: string; fonction?: string; lien?: string }> }) {
   const { badge, fonction, lien } = await searchParams;
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion");
+  if (!viewer) redirect("/connexion?stale=1");
   const supabase = await createClient();
 
   const [priv, userRes, verifRes, officialsRes, blocksRes, mutesRes, notifRes, wordsRes, hoodRes] = await Promise.all([

@@ -1,12 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { Avatar } from "@/app/components/ui/avatar";
 import { useToast } from "@/app/components/ui/toast";
 import { createPack, searchPeople } from "@/lib/follow-pack-actions";
 import { haptic } from "@/lib/haptics";
 import { errorText } from "@/lib/i18n-social";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Person = { id: string; handle: string; display_name: string; avatar_url: string | null };
 
@@ -19,7 +20,7 @@ export function NewPackForm({ lang }: { lang: "fr" | "en" }) {
   const [q, setQ] = useState("");
   const [found, setFound] = useState<Person[]>([]);
   const [picked, setPicked] = useState<Person[]>([]);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
 
   useEffect(() => {
     const query = q.trim();

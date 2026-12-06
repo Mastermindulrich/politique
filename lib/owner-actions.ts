@@ -62,6 +62,18 @@ export async function setAppUpdate(input: z.infer<typeof appUpdateSchema>): Prom
   return done(error);
 }
 
+const liveLimitsSchema = z.object({ monthly_gb: z.number().int().min(0).max(100_000), max_height: z.union([z.literal(720), z.literal(1080)]) });
+
+/** Lives: the month's ceiling in GB sent to viewers (0 = none) and the best picture height. */
+export async function setLiveLimits(input: z.infer<typeof liveLimitsSchema>): Promise<Result> {
+  if (!(await staff(true))) return { ok: false, error: "forbidden" };
+  const a = liveLimitsSchema.safeParse(input);
+  if (!a.success) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("owner_set_setting", { k: "live_limits", v: a.data });
+  return done(error);
+}
+
 export async function setRole(userId: string, role: "member" | "moderator" | "admin"): Promise<Result> {
   if (!(await staff(true))) return { ok: false, error: "forbidden" };
   if (!z.string().uuid().safeParse(userId).success || !["member", "moderator", "admin"].includes(role)) return { ok: false, error: "invalid" };

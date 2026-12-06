@@ -1,18 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { createBarometer, moderate, reviewVerification, upsertOfficial } from "@/lib/actions";
 import { communes, departments, regions } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
 import type { Mandate } from "@/lib/types";
 import { useConfirm } from "@/app/components/ui/sheet";
+import { attempt, useSafeTransition } from "@/lib/safe-transition";
 
 type Lang = "fr" | "en";
 
 function useAct() {
   const router = useRouter();
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const [error, setError] = useState(false);
   const [done, setDone] = useState(false);
   const run = (fn: () => Promise<{ ok: boolean }>, after?: () => void) =>
@@ -79,8 +80,8 @@ export function QueueActions({ reportIds, postId, userId, taken, lang }: { repor
       return;
     if (action === "acknowledge") {
       setMine(true);
-      const r = await moderate({ reportIds, action });
-      if (!r.ok) setMine(false);
+      const r = await attempt(moderate({ reportIds, action }));
+      if (!r?.ok) setMine(false);
       return;
     }
     run(() => moderate({ reportIds, postId: postId ?? undefined, userId: userId ?? undefined, action }));

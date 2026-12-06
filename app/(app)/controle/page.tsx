@@ -10,6 +10,7 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 import { AnnouncementForm, MemberActions, MemberSearch, Switch } from "./controls";
 import { CommandCenter } from "./command-center";
 import { AppVersions } from "./app-versions";
+import { LivesPanel } from "./lives-panel";
 import { ReportActions } from "../admin/admin-forms";
 import { commandCenterSnapshot } from "@/lib/command-center";
 import { fetchAuthors } from "@/lib/data/people";
@@ -46,6 +47,7 @@ const COPY = {
       barometer: ["Baromètre", "Vote au baromètre mensuel."],
       media_uploads: ["Photos et vidéos", "Envoi de photos et de vidéos."],
       verification_requests: ["Demandes de certification", "Les élus, médias et institutions peuvent demander le badge."],
+      lives: ["Directs vidéo", "Les membres peuvent passer en direct et inviter des personnes à l'écran."],
     } as Record<Feature, [string, string]>,
     maintenance: ["Mode maintenance", "Le site est fermé à tous sauf à l'équipe. La connexion reste possible."],
     staffNote: "Vous et les administrateurs gardez l'accès à tout, même quand une fonction est coupée.",
@@ -56,7 +58,7 @@ const COPY = {
     joined: "inscrit",
     lastSeen: "dernière connexion",
     posts: "publications",
-    log: { setting: "Réglage modifié", role: "Rôle modifié", badge: "Badge modifié", remove_member: "Membre supprimé", suspend: "Suspension", ban: "Bannissement", unban: "Sanction levée" },
+    log: { setting: "Réglage modifié", role: "Rôle modifié", badge: "Badge modifié", remove_member: "Membre supprimé", suspend: "Suspension", ban: "Bannissement", unban: "Sanction levée", end_live: "Direct arrêté" },
     noLog: "Aucune action pour l'instant.",
     by: "par",
   },
@@ -80,6 +82,7 @@ const COPY = {
       barometer: ["Barometer", "Voting in the monthly barometer."],
       media_uploads: ["Photos and videos", "Uploading photos and videos."],
       verification_requests: ["Verification requests", "Officials, media and institutions can request the badge."],
+      lives: ["Live video", "Members can go live and invite people on screen."],
     } as Record<Feature, [string, string]>,
     maintenance: ["Maintenance mode", "The site is closed to everyone but staff. Logging in still works."],
     staffNote: "You and the admins keep access to everything, even when a feature is off.",
@@ -90,7 +93,7 @@ const COPY = {
     joined: "joined",
     lastSeen: "last login",
     posts: "posts",
-    log: { setting: "Setting changed", role: "Role changed", badge: "Badge changed", remove_member: "Member removed", suspend: "Suspension", ban: "Ban", unban: "Sanction lifted" },
+    log: { setting: "Setting changed", role: "Role changed", badge: "Badge changed", remove_member: "Member removed", suspend: "Suspension", ban: "Ban", unban: "Sanction lifted", end_live: "Live stopped" },
     noLog: "No actions yet.",
     by: "by",
   },
@@ -127,6 +130,7 @@ export default async function ControlCenter({ searchParams }: { searchParams: Pr
       {tab === "apercu" && <Overview supabase={supabase} lang={lang} />}
       {tab === "vitesse" && <Speed supabase={supabase} lang={lang} />}
       {tab === "reglages" && <Settings lang={lang} owner={owner} />}
+      {tab === "reglages" && <LivesPanel lang={lang} owner={owner} />}
       {tab === "reglages" && <AppVersions supabase={supabase} lang={lang} owner={owner} />}
       {tab === "reglages" && owner && <DebugConsoleToggle lang={lang} />}
       {tab === "membres" && <Members supabase={supabase} lang={lang} owner={owner} viewerId={viewer.id} q={sp.q ?? ""} filter={sp.filtre ?? "all"} />}
@@ -407,7 +411,7 @@ function describe(r: LogRow, lang: "fr" | "en") {
   const d = r.details ?? {};
   if (r.action === "setting") {
     const key = String(d.key);
-    const name = key === "maintenance" ? COPY[lang].maintenance[0] : key === "announcement" ? COPY[lang].announcement : COPY[lang].features[key as Feature]?.[0] ?? key;
+    const name = key === "maintenance" ? COPY[lang].maintenance[0] : key === "announcement" ? COPY[lang].announcement : key === "live_limits" ? (lang === "fr" ? "Limites des directs" : "Live limits") : COPY[lang].features[key as Feature]?.[0] ?? key;
     const v = d.value;
     return typeof v === "boolean" ? `${name} : ${v ? (lang === "fr" ? "activé" : "on") : (lang === "fr" ? "coupé" : "off")}` : name;
   }

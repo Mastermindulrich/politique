@@ -1375,6 +1375,17 @@ html.glass-lite .fab-glass {
   transition: none !important;
 }
 
+/* Lives (0028): the blinking dot of "EN DIRECT", and hearts floating up in the room. */
+@keyframes live-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.live-dot { animation: live-blink 1.2s ease-in-out infinite; }
+@keyframes live-float {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  12% { opacity: 1; transform: translate(0, -20px) scale(1.1); }
+  100% { transform: translate(var(--drift, 0px), -260px) scale(0.9); opacity: 0; }
+}
+.live-float { animation: live-float 2.4s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .live-dot, .live-float { animation: none; } }
+
 /* The home screen's top bar on phones (accueil/home-bar.tsx): it slides up out of the way while the
    feed is read downwards and comes back on the way up. In the apps the status bar strip stays
    covered, so only the row of feeds leaves. */

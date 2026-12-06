@@ -71,6 +71,7 @@ function items(lang: Lang, handle: string | null, unread: Unread, isModerator: b
     ...pub,
     { href: "/explorer", label: t.explore, icon: "search", match: ["/explorer", "/t/"] },
     { href: "/decouvertes", label: lang === "fr" ? "Découvertes" : "Discoveries", icon: "pin" },
+    { href: "/direct", label: lang === "fr" ? "En direct" : "Live", icon: "video" },
     { href: "/ma-commune", label: lang === "fr" ? "Ma commune" : "My commune", icon: "landmark", match: ["/ma-commune", "/mes-elus", "/elus", "/interpellations", "/barometre", "/idees"] },
     { href: "/demarches", label: lang === "fr" ? "Démarches" : "Procedures", icon: "clipboard" },
     { href: "/bibliotheque", label: lang === "fr" ? "Bibliothèque" : "Library", icon: "book" },
@@ -164,7 +165,7 @@ export function NavLinks({ lang, handle, unread: initial, isModerator, isStaff =
             <div className="mb-2 flex justify-end">
               <button type="button" aria-label={t.common.close} onClick={() => setOpen(false)} className="icon-btn"><I.x className="h-5 w-5" /></button>
             </div>
-            <Composer lang={lang} autoFocus onPosted={(id) => { setOpen(false); router.push(`/p/${id}`); }} />
+            <Composer lang={lang} autoFocus onLeave={() => setOpen(false)} onPosted={(id) => { setOpen(false); router.push(`/p/${id}`); }} />
           </div>
         </div>
       )}
@@ -226,6 +227,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
     ? [
         // Same order as the desktop sidebar.
         { href: "/decouvertes", label: lang === "fr" ? "Découvertes" : "Discoveries", icon: "pin" },
+        { href: "/direct", label: lang === "fr" ? "En direct" : "Live", icon: "video" },
         { href: "/demarches", label: lang === "fr" ? "Démarches" : "Procedures", icon: "clipboard" },
         { href: "/bibliotheque", label: lang === "fr" ? "Bibliothèque" : "Library", icon: "book" },
         { href: "/notifications", label: t.notifications, icon: "bell", badge: unread.notifications },
@@ -590,7 +592,7 @@ export function ComposeFab({ lang }: { lang: Lang }) {
             <div data-composer-actions />
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4">
-            <Composer lang={lang} autoFocus actionsSlot="[data-composer-actions]" onPosted={(id) => { setOpen(false); router.push(`/p/${id}`); }} />
+            <Composer lang={lang} autoFocus actionsSlot="[data-composer-actions]" onLeave={() => setOpen(false)} onPosted={(id) => { setOpen(false); router.push(`/p/${id}`); }} />
           </div>
         </div>
       )}

@@ -99,6 +99,7 @@ async function fcmAccessToken(a: ServiceAccount) {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: jwt }),
+    signal: AbortSignal.timeout(8000),
   });
   if (!r.ok) throw new Error(`fcm oauth ${r.status}`);
   const j = (await r.json()) as { access_token: string; expires_in: number };
@@ -126,6 +127,8 @@ async function fcmPost(message: unknown): Promise<NativeResult> {
       method: "POST",
       headers: { Authorization: `Bearer ${access}`, "Content-Type": "application/json" },
       body: JSON.stringify({ message }),
+      // One slow answer must not hold every other phone's notification.
+      signal: AbortSignal.timeout(8000),
     });
     if (r.ok) return "ok";
     const text = await r.text();

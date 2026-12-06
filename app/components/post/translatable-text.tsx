@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useState } from "react";
 import { detectLang } from "@/lib/detect-lang";
 import { haptic } from "@/lib/haptics";
 import { translatePost } from "@/lib/translate-actions";
 import type { TextEntity } from "@/lib/types";
 import { PostText } from "./post-text";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Lang = "fr" | "en";
 const L = {
@@ -24,7 +25,7 @@ export function TranslatableText({ postId, text, lang, className, entities }: { 
   const [translated, setTranslated] = useState<string | null>(null);
   const [showing, setShowing] = useState(false);
   const [note, setNote] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
 
   const offer = text.trim().length > 0 && detected !== lang;
   if (!offer) return <PostText text={text} className={className} entities={entities} />;

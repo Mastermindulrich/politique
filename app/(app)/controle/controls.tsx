@@ -1,16 +1,17 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { removeMember, sanction, setAnnouncement, setBadge, setRole, setSwitch } from "@/lib/owner-actions";
 import type { Announcement } from "@/lib/settings";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Lang = "fr" | "en";
 const tr = (lang: Lang, fr: string, en: string) => (lang === "fr" ? fr : en);
 
 function useRun() {
   const router = useRouter();
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const [error, setError] = useState<string | null>(null);
   const run = (fn: () => Promise<{ ok: boolean; error?: string }>, after?: () => void) =>
     start(async () => {

@@ -1,19 +1,20 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { useConfirm } from "@/app/components/ui/sheet";
 import { useToast } from "@/app/components/ui/toast";
 import { deletePack, followPack } from "@/lib/follow-pack-actions";
 import { haptic } from "@/lib/haptics";
 import { errorText } from "@/lib/i18n-social";
 import { joinHref } from "@/lib/join";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 export function FollowAll({ pack, left, lang, signedIn }: { pack: string; left: number; lang: "fr" | "en"; signedIn: boolean }) {
   const fr = lang === "fr";
   const router = useRouter();
   const toast = useToast();
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const [done, setDone] = useState(left === 0);
   if (done) return <span className="btn-ghost btn-sm pointer-events-none">{fr ? "Vous suivez toute la liste" : "You follow everyone"}</span>;
   return (
@@ -47,7 +48,7 @@ export function DeletePack({ id, lang }: { id: string; lang: "fr" | "en" }) {
   const fr = lang === "fr";
   const router = useRouter();
   const ask = useConfirm();
-  const [, start] = useTransition();
+  const [, start] = useSafeTransition();
   return (
     <button
       type="button"

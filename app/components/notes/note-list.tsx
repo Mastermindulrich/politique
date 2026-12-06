@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { NOTE_TEXT, sourceHost } from "@/lib/context-notes";
 import { deleteMyNote, rateNote, writeNote } from "@/lib/notes-actions";
 import { errorText } from "@/lib/i18n-social";
@@ -9,6 +9,7 @@ import { haptic } from "@/lib/haptics";
 import type { NoteKind } from "@/lib/types";
 import { I } from "../ui/icons";
 import { useToast } from "../ui/toast";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Lang = "fr" | "en";
 export type NoteRow = {
@@ -33,7 +34,7 @@ export function NoteItem({ note, lang, postId, showStatus = true }: { note: Note
   const router = useRouter();
   const [mine, setMine] = useState<number | null>(note.my_rating ?? null);
   const [gone, setGone] = useState(false);
-  const [, start] = useTransition();
+  const [, start] = useSafeTransition();
   if (gone) return null;
 
   const rate = (v: 0 | 0.5 | 1) => {
@@ -47,7 +48,7 @@ export function NoteItem({ note, lang, postId, showStatus = true }: { note: Note
         setMine(before);
         toast({ text: errorText(r.error, lang, lang === "fr" ? "Action impossible pour le moment." : "Something went wrong.") });
       } else if (next !== null && before === null) toast({ text: n.thanks });
-    });
+    }, () => setMine(before));
   };
 
   return (
@@ -101,7 +102,7 @@ export function NoteForm({ postId, lang, onDone, inSheet = false }: { postId: st
   const [text, setText] = useState("");
   const [source, setSource] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   return (
     <form
       className={inSheet ? "flex flex-col gap-3 px-4 pb-3 pt-1" : "flex flex-col gap-3 border-t border-line bg-paper px-4 py-3"}

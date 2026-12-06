@@ -5,7 +5,7 @@ import { ImageCropper } from "@/app/components/ui/image-cropper";
 import { nameHelp } from "@/lib/names";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Avatar } from "@/app/components/ui/avatar";
 import { useConfirm } from "@/app/components/ui/sheet";
 import { useToast } from "@/app/components/ui/toast";
@@ -21,12 +21,13 @@ import { prepareImage } from "@/lib/image-shrink";
 import { uploadDisplayCopy } from "@/lib/display-copy";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import type { AccountType, Official, Profile } from "@/lib/types";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Lang = "fr" | "en";
 
 function useSave() {
   const router = useRouter();
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const [state, setState] = useState<"idle" | "saved" | string>("idle");
   const run = (fn: () => Promise<{ ok: true } | { ok: false; error: string }>) =>
     start(async () => {
@@ -521,15 +522,22 @@ export function PeopleList({ lang, blocked, muted }: { lang: Lang; blocked: Pers
   const fr = lang === "fr";
   const router = useRouter();
   const toast = useToast();
-  const [, start] = useTransition();
+  const [, start] = useSafeTransition();
   const [gone, setGone] = useState<string[]>([]);
-  const remove = (key: string, fn: () => Promise<unknown>, done: string) => {
+  const remove = (key: string, fn: () => Promise<{ ok: boolean }>, done: string) => {
     setGone((g) => [...g, key]);
+    const back = () => setGone((g) => g.filter((k) => k !== key));
     start(async () => {
-      await fn();
+      const r = await fn();
+      // The person comes back in the list when it did not go through.
+      if (!r.ok) {
+        back();
+        toast({ text: fr ? "Ça n'a pas marché. Réessayez." : "That didn't work. Try again.", error: true });
+        return;
+      }
       toast({ text: done });
       router.refresh();
-    });
+    }, back);
   };
   const b = blocked.filter((p) => !gone.includes(`b${p.id}`));
   const m = muted.filter((p) => !gone.includes(`m${p.id}`));
@@ -609,7 +617,7 @@ export function DeleteAccount({ lang, handle }: { lang: Lang; handle: string }) 
   const [open, setOpen] = useState(false);
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState(false);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const matches = confirm.replace(/^@/, "").toLowerCase() === handle.toLowerCase();
 
   return (

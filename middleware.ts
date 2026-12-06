@@ -74,6 +74,19 @@ export async function middleware(req: NextRequest) {
   // sits in another continent from most members: each call adds a long round trip to every
   // page). This is only routing: pages still prove who is asking through the database's
   // row level security, so a forged cookie gets nothing but an empty page and a redirect.
+  // A page found no member behind this session (account deleted, or never finished joining) and
+  // sent the person to sign in with ?stale=1: the cookie is dropped and the sign-in page shown.
+  // Without this the cookie alone sent them back to /accueil, which sent them here, in a loop.
+  if (within(path, AUTH_PAGES) && req.nextUrl.searchParams.has("stale")) {
+    const to = req.nextUrl.clone();
+    to.searchParams.delete("stale");
+    const out = NextResponse.redirect(to);
+    for (const c of req.cookies.getAll()) {
+      if (c.name.startsWith("sb-") && /-auth-token(\.\d+)?$/.test(c.name) || /-auth-token-code-verifier$/.test(c.name)) out.cookies.set(c.name, "", { path: "/", maxAge: 0 });
+    }
+    return out;
+  }
+
   const fresh = freshSession(req);
   if (fresh) {
     if (within(path, AUTH_PAGES) || LANDING.includes(path)) {
@@ -86,6 +99,8 @@ export async function middleware(req: NextRequest) {
   }
 
   const supabase = createServerClient(url, key, {
+    // The auth server not answering must not hold every page: 8 s, then decide without it.
+    global: { fetch: (input, init) => fetch(input, init?.signal ? init : { ...init, signal: AbortSignal.timeout(8000) }) },
     cookies: {
       getAll: () => req.cookies.getAll(),
       setAll: (list) => {
@@ -98,7 +113,11 @@ export async function middleware(req: NextRequest) {
 
   // Refreshes the session cookie when it is about to expire, and checks the token's
   // signature (locally when the project signs with public keys). Do not remove.
-  const { data } = await supabase.auth.getClaims();
+  const { data, error } = await supabase.auth.getClaims();
+  // Could not reach the auth server (network, timeout, outage): that says nothing about the
+  // session, so the page decides with the cookie it has rather than sending a member to sign in.
+  const unreachable = error && (error.name === "AuthRetryableFetchError" || !("status" in error) || !error.status || (error.status as number) >= 500);
+  if (unreachable) return res;
   const signedIn = Boolean(data?.claims?.sub);
 
   // The session has run out: in the app that means the join screen again, not a public page.

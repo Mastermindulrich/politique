@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { LivePill } from "@/app/components/live/live-card";
 import { SmartImg } from "@/app/components/ui/smart-img";
 import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
@@ -21,13 +22,15 @@ type Tab = "posts" | "replies" | "media" | "likes";
 
 async function getProfile(handle: string) {
   const supabase = await createClient();
-  const { data } = await supabase.from("profiles").select("*").eq("handle", handle.toLowerCase()).maybeSingle();
+  const { data, error } = await supabase.from("profiles").select("*").eq("handle", handle.toLowerCase()).maybeSingle();
+  // "This profile does not exist" only when the database said so, not when it did not answer.
+  if (error) throw new Error(`profile: ${error.message}`);
   return data as Profile | null;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle } = await params;
-  const p = await getProfile(decodeURIComponent(handle));
+  const p = await getProfile(decodeURIComponent(handle)).catch(() => null);
   if (!p) return { title: (await getLang()) === "fr" ? "Profil" : "Profile" };
   return { title: `${p.display_name} (@${p.handle})`, description: p.bio ?? undefined };
 }
@@ -52,7 +55,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
 
   const supabase = await createClient();
   const isMe = viewer?.id === profile.id;
-  const [followRes, followsMeRes, blockRes, muteRes, officialsRes, posts] = await Promise.all([
+  const [followRes, followsMeRes, blockRes, muteRes, officialsRes, posts, liveRes] = await Promise.all([
     viewer && !isMe ? supabase.from("follows").select("follower_id").eq("follower_id", viewer.id).eq("followee_id", profile.id).maybeSingle() : Promise.resolve({ data: null }),
     viewer && !isMe ? supabase.from("follows").select("follower_id").eq("follower_id", profile.id).eq("followee_id", viewer.id).maybeSingle() : Promise.resolve({ data: null }),
     // Like X: "i_blocked", "blocked_me", "both" or "none", only ever about the viewer.
@@ -60,7 +63,10 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
     viewer && !isMe ? supabase.from("mutes").select("muter_id").eq("muter_id", viewer.id).eq("muted_id", profile.id).maybeSingle() : Promise.resolve({ data: null }),
     supabase.from("officials").select("*").or(`profile_id.eq.${profile.id},personal_profile_id.eq.${profile.id}`),
     fetchProfilePosts(supabase, profile.id, tab, viewer?.id ?? null),
+    // On air right now? (Nothing before migration 0028.)
+    supabase.from("lives").select("post_id, viewers_now").eq("author_id", profile.id).eq("status", "live").not("post_id", "is", null).limit(1).maybeSingle(),
   ]);
+  const onAir = (liveRes.data as { post_id: string; viewers_now: number } | null) ?? null;
   const officials = (officialsRes.data ?? []) as Official[];
   const blockState = (blockRes.data as string | null) ?? "none";
   const iBlocked = blockState === "i_blocked" || blockState === "both";
@@ -113,6 +119,13 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
               {Boolean(followsMeRes.data) && <span className="chip bg-paper text-muted">{t.profile.followsYou}</span>}
             </div>
           </div>
+          {onAir && blockState === "none" && (
+            <Link href={`/direct/${onAir.post_id}`} className="press mt-3 flex items-center gap-3 rounded-2xl bg-[#e0245e] px-4 py-3 text-white">
+              <LivePill lang={lang} className="!bg-white !text-[#e0245e] [&>span]:!bg-[#e0245e]" />
+              <span className="min-w-0 flex-1 truncate text-[15px] font-bold">{lang === "fr" ? "En ce moment" : "Right now"}</span>
+              <span className="flex-none text-[14px] font-bold">{lang === "fr" ? "Regarder" : "Watch"}</span>
+            </Link>
+          )}
           {suspended && <p className="mt-3 rounded-xl border border-orange/30 bg-orange-soft px-3 py-2 text-[14px] font-medium text-orange">{t.profile.suspended}</p>}
           {profile.bio && <p className="mt-3 whitespace-pre-wrap text-[15px] leading-snug">{profile.bio}</p>}
 

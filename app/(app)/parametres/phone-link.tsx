@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState, useTransition } from "react";
+import { useRef, useState } from "react";
 import { confirmPhoneLink, requestPhoneLink } from "@/lib/auth-actions";
 import { CODE_MIN, codeDigits, shouldAutoSubmit } from "@/lib/otp-input";
 import { formatPhone, normalizePhone } from "@/lib/phone";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 /** Add a phone number to log in with a code by WhatsApp or SMS, as well as by e-mail. */
 export function PhoneLink({ lang, current }: { lang: "fr" | "en"; current: string | null }) {
@@ -15,7 +16,7 @@ export function PhoneLink({ lang, current }: { lang: "fr" | "en"; current: strin
   const [sent, setSent] = useState<string | null>(null);
   const [code, setCode] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const form = useRef<HTMLFormElement>(null);
 
   if (!open) {
