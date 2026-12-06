@@ -1,6 +1,7 @@
 "use client";
 // Browser side of attachments in direct messages: shrink photos, read sizes, upload.
 import { prepareImage } from "./image-shrink";
+import { copyPath, uploadDisplayCopy } from "./display-copy";
 import { DM_BUCKET, DM_MAX_BYTES, kindOf, storageType } from "./dm-media";
 import { supabaseBrowser } from "./supabase/client";
 import type { DmAttachment } from "./types";
@@ -56,9 +57,12 @@ export async function upload(conversationId: string, viewerId: string, p: Prepar
   const path = `${conversationId}/${viewerId}/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${safeExt(p.name, p.mime)}`;
   const { error } = await supabase.storage.from(DM_BUCKET).upload(path, p.blob, { contentType: storageType(p.mime), cacheControl: "31536000", upsert: false });
   if (error) throw new Error(error.message);
+  // Photos: a light copy for the bubble; the original stays for the viewer and "save".
+  const preview = p.kind === "image" && (await uploadDisplayCopy(supabase.storage.from(DM_BUCKET), path, p.blob, "message"));
   return {
     type: p.kind,
     path,
+    ...(preview ? { preview: true } : {}),
     name: p.name.slice(0, 200),
     size: p.blob.size,
     mime: p.mime.slice(0, 120),
@@ -68,7 +72,7 @@ export async function upload(conversationId: string, viewerId: string, p: Prepar
 
 export async function removeUploaded(path: string) {
   try {
-    await supabaseBrowser().storage.from(DM_BUCKET).remove([path]);
+    await supabaseBrowser().storage.from(DM_BUCKET).remove([path, copyPath(path)]);
   } catch {
     /* best effort */
   }

@@ -32,6 +32,7 @@ class MainViewController: CAPBridgeViewController {
 
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(PolitiqueCallPlugin())
+        bridge?.registerPluginInstance(PolitiqueAuthPlugin())
         let shell = PolitiqueShellPlugin()
         shell.onTheme = { [weak self] dark in self?.paint(dark: dark) }
         bridge?.registerPluginInstance(shell)

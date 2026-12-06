@@ -6,6 +6,7 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 import type { AccountType, VerificationRequest } from "@/lib/types";
 import { DEFAULT_PREFS, type Prefs } from "@/lib/notify";
 import { phoneLoginEnabled } from "@/lib/sms";
+import { enabledProviders } from "@/lib/oauth-config";
 import { SettingsView } from "./settings-view";
 import type { VisibilityReport } from "./under-the-hood";
 
@@ -46,6 +47,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       email={userRes.data.user?.email ?? ""}
       phone={userRes.data.user?.phone || null}
       phoneOn={phoneLoginEnabled()}
+      oauth={enabledProviders()}
+      identities={(userRes.data.user?.identities ?? []).map((i) => ({ provider: i.provider, email: typeof i.identity_data?.email === "string" ? i.identity_data.email : null }))}
       canDelete={Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY)}
       votingPlace={{
         vote_region_id: priv?.vote_region_id ?? null,

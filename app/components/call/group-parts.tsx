@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Avatar } from "@/app/components/ui/avatar";
+import { SmartImg } from "@/app/components/ui/smart-img";
 import { callableContacts, type Peer } from "@/lib/call-actions";
 import type { CallDict } from "@/lib/call-i18n";
 import type { Member } from "@/lib/group-call";
@@ -54,7 +55,7 @@ export function GroupGrid({ members, invited, me, local, camOn, micOn, mirrored,
             <>
               {tile.peer.avatar_url && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={tile.peer.avatar_url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-30 blur-2xl" />
+                <SmartImg src={tile.peer.avatar_url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-30 blur-2xl" />
               )}
               <span className="absolute inset-0 flex items-center justify-center">
                 <span className={`rounded-full ${tile.speaking ? "ring-4 ring-[#3DD68C]" : ""} ${tile.waiting ? "opacity-60" : ""}`}>

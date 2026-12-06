@@ -21,7 +21,7 @@ const TYPE_LABELS: Record<"fr" | "en", Record<AccountType, string>> = {
   en: { citoyen: "Citizen", elu: "Elected official", institution: "Institution", media: "Media" },
 };
 
-export function SignupForm({ lang, phoneEnabled = false }: { lang: "fr" | "en"; phoneEnabled?: boolean }) {
+export function SignupForm({ lang, phoneEnabled = false, quick }: { lang: "fr" | "en"; phoneEnabled?: boolean; quick?: React.ReactNode }) {
   const t = dict(lang);
   const router = useRouter();
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -96,6 +96,8 @@ export function SignupForm({ lang, phoneEnabled = false }: { lang: "fr" | "en"; 
 
   return (
     <div>
+      {/* Google / Apple: one tap, then only "where do you vote" is left to answer. */}
+      {step === 1 && quick}
       <ol className="mb-6 flex gap-2" aria-label={lang === "fr" ? "Étapes" : "Steps"}>
         {steps.map((label, i) => (
           <li key={label} className="flex-1" aria-current={step === i + 1 ? "step" : undefined}>

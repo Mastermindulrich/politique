@@ -29,6 +29,7 @@
 		A1C0DE0000000000000000B2 /* PolitiqueCallPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A2 /* PolitiqueCallPlugin.swift */; };
 		A1C0DE0000000000000000B3 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A3 /* MainViewController.swift */; };
 		A1C0DE0000000000000000B4 /* PolitiqueShellPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A4 /* PolitiqueShellPlugin.swift */; };
+		A1C0DE0000000000000000B5 /* PolitiqueAuthPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A5 /* PolitiqueAuthPlugin.swift */; };
 		AD2CC179FC39298C1F7E5D31 /* PolitiqueWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F4C6E2E88BBB150CCF0ED5C0 /* PolitiqueWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B8F94DFA030388F87614240A /* PolitiqueShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1C4CF60953DA74267C817D80 /* PolitiqueShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D51819982D4E206D94772186 /* PolitiqueShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ABAFA7084FA796BA5D3E72C /* PolitiqueShared.swift */; };
@@ -100,6 +101,7 @@
 		A1C0DE0000000000000000A2 /* PolitiqueCallPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueCallPlugin.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A3 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A4 /* PolitiqueShellPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueShellPlugin.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000000A5 /* PolitiqueAuthPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueAuthPlugin.swift; sourceTree = "<group>"; };
 		A882014DCB4318BE5F9BF800 /* ShareViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		AFD78E1F3024CE1DEA4580FA /* PolitiqueNotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PolitiqueNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C51955DE4EA7F599CD3AA968 /* PolitiqueShare.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = PolitiqueShare.entitlements; sourceTree = "<group>"; };
@@ -188,6 +190,7 @@
 				A1C0DE0000000000000000A2 /* PolitiqueCallPlugin.swift */,
 				A1C0DE0000000000000000A3 /* MainViewController.swift */,
 				A1C0DE0000000000000000A4 /* PolitiqueShellPlugin.swift */,
+				A1C0DE0000000000000000A5 /* PolitiqueAuthPlugin.swift */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
 				504EC3131FED79650016851F /* Info.plist */,
@@ -419,6 +422,7 @@
 				A1C0DE0000000000000000B2 /* PolitiqueCallPlugin.swift in Sources */,
 				A1C0DE0000000000000000B3 /* MainViewController.swift in Sources */,
 				A1C0DE0000000000000000B4 /* PolitiqueShellPlugin.swift in Sources */,
+				A1C0DE0000000000000000B5 /* PolitiqueAuthPlugin.swift in Sources */,
 				8E9E91492D65A82957F0F76D /* AppShortcuts.swift in Sources */,
 				D51819982D4E206D94772186 /* PolitiqueShared.swift in Sources */,
 			);

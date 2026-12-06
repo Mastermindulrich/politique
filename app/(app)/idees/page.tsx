@@ -1,3 +1,4 @@
+import { SmartImg } from "@/app/components/ui/smart-img";
 import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
 import Link from "next/link";
@@ -100,8 +101,7 @@ export default async function IdeasPage({ searchParams }: { searchParams: Promis
                   <p className="mt-1 whitespace-pre-wrap text-[14px] text-muted">{r.body}</p>
                   {r.photo_url && (
                     <a href={r.photo_url} target="_blank" rel="noopener noreferrer" className="mt-2 block w-fit">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={r.photo_url} alt={fr ? "Photo du signalement" : "Report photo"} loading="lazy" className="max-h-56 rounded-xl border border-line object-cover" />
+                      <SmartImg src={r.photo_url} alt={fr ? "Photo du signalement" : "Report photo"} loading="lazy" className="max-h-56 rounded-xl border border-line object-cover" />
                     </a>
                   )}
                   <p className="mt-2 flex flex-wrap items-center gap-2 text-[13px] text-muted">

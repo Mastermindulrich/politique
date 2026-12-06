@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(PolitiqueAuthPlugin.class);
         super.onCreate(savedInstanceState);
         handleCall(getIntent());
     }

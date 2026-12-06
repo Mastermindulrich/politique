@@ -7,8 +7,9 @@ import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
 import { Sheet, useConfirm } from "@/app/components/ui/sheet";
 import { markConversationRead, sendMessage, toggleBlock } from "@/lib/actions";
-import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, stickerOf } from "@/lib/dm-media";
+import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, pathsToSign, stickerOf } from "@/lib/dm-media";
 import { prepare, removeUploaded, signPaths, tooBig, upload } from "@/lib/dm-upload";
+import { copyPath } from "@/lib/display-copy";
 import { t as dict } from "@/lib/i18n";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { realtimeAuthReady } from "@/lib/supabase/realtime-auth";
@@ -212,7 +213,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       if (!mem) return;
       setReads(Object.fromEntries(mem.filter((m) => m.user_id !== viewerId).map((m) => [m.user_id, m.read_receipt_at])));
     });
-    const paths = rows.flatMap((r) => attachmentsOf(r.media).map((a) => a.path));
+    const paths = rows.flatMap((r) => pathsToSign(r.media));
     if (paths.length) {
       const missing = Array.from(new Set(paths.filter((p) => !urlsRef.current[p])));
       if (missing.length) void signPaths(missing, DM_URL_TTL).then((signed) => setUrls((v) => ({ ...signed, ...v })));
@@ -257,7 +258,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       .on("postgres_changes", { event: "INSERT", schema: "politique", table: "messages", filter: `conversation_id=eq.${conversationId}` }, (payload: { new: Message }) => {
         const row = payload.new;
         setMessages((m) => (m.some((x) => x.id === row.id) ? m : mergeMessages(m, [row])));
-        const missing = attachmentsOf(row.media).map((a) => a.path);
+        const missing = pathsToSign(row.media);
         if (missing.length) {
           void signPaths(missing, DM_URL_TTL).then((signed) => setUrls((u) => ({ ...signed, ...u })));
         }
@@ -547,7 +548,11 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     // The sender sees their own photos at once from the local copies.
     setUrls((u) => {
       const next = { ...u };
-      for (const d of ready) if (!next[d.att!.path]) next[d.att!.path] = d.preview;
+      for (const d of ready) {
+        if (!next[d.att!.path]) next[d.att!.path] = d.preview;
+        // Keeps the bubble on the local copy instead of swapping to the light copy's link.
+        if (d.att!.preview && !next[copyPath(d.att!.path)]) next[copyPath(d.att!.path)] = d.preview;
+      }
       return next;
     });
     const quoted = replyTo;

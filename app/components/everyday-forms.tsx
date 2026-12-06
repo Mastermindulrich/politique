@@ -11,6 +11,7 @@ import {
   cancelAlert, createReportOrIdea, deleteReminder, importPharmacies, publishAlert, publishOpportunity, removeOpportunity, saveReminder, savePrice,
 } from "@/lib/everyday-actions";
 import { prepareImage } from "@/lib/image-shrink";
+import { uploadDisplayCopy } from "@/lib/display-copy";
 import { browserClient } from "@/lib/supabase/lazy";
 import { FormActions, Reveal, useSubmit } from "./civic";
 import { I } from "./ui/icons";
@@ -57,6 +58,7 @@ export function ReportIdeaForm({ communeId, lang, signedIn, initialKind, open: s
       const path = `${uid}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${small.ext}`;
       const { error: e } = await supabase.storage.from("politique-media").upload(path, small.blob, { contentType: small.mime, cacheControl: "31536000" });
       if (e) throw e;
+      await uploadDisplayCopy(supabase.storage.from("politique-media"), path, small.blob, "post");
       setPhoto(supabase.storage.from("politique-media").getPublicUrl(path).data.publicUrl);
     } catch {
       setError(fr ? "La photo n'a pas pu être envoyée." : "The photo could not be uploaded.");
