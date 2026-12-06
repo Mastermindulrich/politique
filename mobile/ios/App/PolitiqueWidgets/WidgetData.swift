@@ -34,17 +34,26 @@ struct PolitiqueEntry: TimelineEntry {
     let state: State
     let data: WidgetData?
     let photos: [String: UIImage]
+    /// The page the Ma commune widget shows (its arrows move it, see CommunePager).
+    var page = 0
 
     var fr: Bool { data?.fr ?? PolitiqueShared.french }
 }
 
 enum WidgetStore {
     private static let cacheKey = "politique.widget.last"
+    private static let cacheAtKey = "politique.widget.lastAt"
 
     /// Network first; the last good answer when the network fails (shown as it was, with its time).
-    static func load() async -> PolitiqueEntry {
+    /// `fresh`: an answer younger than this is reused without asking again (a tap on the widget's
+    /// arrows redraws it at once instead of waiting for the network).
+    static func load(fresh: TimeInterval = 0) async -> PolitiqueEntry {
         guard var req = PolitiqueShared.request("/api/app/widget") else {
             return PolitiqueEntry(date: Date(), state: .signedOut, data: nil, photos: [:])
+        }
+        if fresh > 0, let at = UserDefaults.standard.object(forKey: cacheAtKey) as? Date, Date().timeIntervalSince(at) < fresh,
+           let body = UserDefaults.standard.data(forKey: cacheKey), let data = try? JSONDecoder().decode(WidgetData.self, from: body) {
+            return PolitiqueEntry(date: Date(), state: .ready, data: data, photos: await photos(for: data))
         }
         req.cachePolicy = .reloadIgnoringLocalCacheData
         do {
@@ -53,6 +62,7 @@ enum WidgetStore {
             if code == 401 { return PolitiqueEntry(date: Date(), state: .signedOut, data: nil, photos: [:]) }
             if code == 200, let data = try? JSONDecoder().decode(WidgetData.self, from: body) {
                 UserDefaults.standard.set(body, forKey: cacheKey)
+                UserDefaults.standard.set(Date(), forKey: cacheAtKey)
                 return PolitiqueEntry(date: Date(), state: .ready, data: data, photos: await photos(for: data))
             }
         } catch {}
@@ -130,5 +140,22 @@ enum Fmt {
 
     static func tel(_ phone: String) -> URL? {
         URL(string: "tel:" + phone.filter { $0.isNumber || $0 == "+" })
+    }
+}
+
+/// Which page of the Ma commune widget is showing. Kept in the widget extension's own defaults:
+/// the arrow buttons (CommunePageIntent) run in the same process as the widget.
+enum CommunePager {
+    enum Page: Int, CaseIterable { case overview, alerts, pharmacies, prices, elus, deadlines }
+    private static let key = "politique.widget.communePage"
+
+    static var current: Int {
+        let n = Page.allCases.count
+        return ((UserDefaults.standard.integer(forKey: key) % n) + n) % n
+    }
+
+    static func move(_ step: Int) {
+        let n = Page.allCases.count
+        UserDefaults.standard.set(((current + step) % n + n) % n, forKey: key)
     }
 }
