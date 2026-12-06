@@ -29,7 +29,7 @@ export type GuidePhotoId =
   | "photo-alloco"
   | "photo-plage";
 
-const READY = new Set<GuidePhotoId>(["ciel-abidjan", "appel-awa", "appel-moi", "appel-moi-detouree", "bureau-vide", "groupe-aya"]);
+const READY = new Set<GuidePhotoId>(["ciel-abidjan", "appel-awa", "appel-moi", "appel-moi-detouree", "bureau-vide", "groupe-aya", "groupe-moussa", "groupe-mariam", "groupe-koffi", "groupe-serge", "fond-ecran", "photo-lagune"]);
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
