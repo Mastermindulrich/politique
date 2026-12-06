@@ -29,9 +29,21 @@ export type GuidePhotoId =
   | "photo-alloco"
   | "photo-plage";
 
-const READY = new Set<GuidePhotoId>(["ciel-abidjan", "appel-awa", "appel-moi", "appel-moi-detouree", "bureau-vide", "groupe-aya", "groupe-moussa", "groupe-mariam", "groupe-koffi", "groupe-serge", "fond-ecran", "photo-lagune"]);
+const READY = new Set<GuidePhotoId>(["ciel-abidjan", "appel-awa", "appel-moi", "appel-moi-detouree", "bureau-vide", "groupe-aya", "groupe-moussa", "groupe-mariam", "groupe-koffi", "groupe-serge", "fond-ecran", "photo-lagune", "photo-marche", "photo-nid-de-poule", "photo-pont", "photo-alloco", "photo-plage"]);
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+/**
+ * People photos that also have the person cut out (public/guide/<id>-cut.webp): the films move
+ * the person a little in front of their room, so a still reads as live video.
+ */
+const CUTS = new Set<GuidePhotoId>(["appel-awa", "groupe-aya", "groupe-moussa", "groupe-mariam", "groupe-koffi", "groupe-serge"]);
+
+/** The person cut out of a photo, or null. My own picture's cut-out is its own slot. */
+export function guideCut(id: GuidePhotoId): string | null {
+  if (id === "appel-moi") return guidePhoto("appel-moi-detouree");
+  return READY.has(id) && CUTS.has(id) ? `${base}/guide/${id}-cut.webp` : null;
+}
 
 /** The photo's address, or null while the slot still uses its drawing. */
 export function guidePhoto(id: GuidePhotoId): string | null {
@@ -52,14 +64,15 @@ export const CAST_PHOTO: Record<string, [GuidePhotoId, string]> = {
   Serge: ["groupe-serge", "50% 34%"],
 };
 
-/** A cast member's photo by full name or first name ("Aya" or "Aya Koné"); "" is me. */
-export function castPhoto(name: string): [string, string] | null {
+/** A cast member's photo by full name or first name ("Aya" or "Aya Koné"); "" is me. [photo, head position, cut-out] */
+export function castPhoto(name: string): [string, string, string | null] | null {
   if (!name) {
     const me = guidePhoto(ME_PHOTO);
-    return me ? [me, "50% 36%"] : null;
+    return me ? [me, "50% 36%", guideCut(ME_PHOTO)] : null;
   }
   const key = Object.keys(CAST_PHOTO).find((k) => k === name || k.split(" ")[0] === name);
   if (!key) return null;
-  const src = guidePhoto(CAST_PHOTO[key][0]);
-  return src ? [src, CAST_PHOTO[key][1]] : null;
+  const [id, pos] = CAST_PHOTO[key];
+  const src = guidePhoto(id);
+  return src ? [src, pos, guideCut(id)] : null;
 }

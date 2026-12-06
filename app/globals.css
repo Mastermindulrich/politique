@@ -1231,6 +1231,18 @@ html.glass-lite .fab-glass {
 @keyframes gx-glare { 0%, 55% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
 .gx-live { animation: gx-live 7s ease-in-out infinite alternate; transform-origin: 50% 40%; }
 @keyframes gx-live { 0% { transform: scale(1.06) translate3d(-1.2%, .6%, 0) rotate(-.5deg); } 35% { transform: scale(1.075) translate3d(.8%, -.5%, 0) rotate(.35deg); } 70% { transform: scale(1.065) translate3d(-.3%, .9%, 0) rotate(-.15deg); } 100% { transform: scale(1.08) translate3d(1%, 0, 0) rotate(.45deg); } }
+/* The person in a call photo sways, nods and leans in a little, pivoting on the shoulders. */
+.gx-head { animation: gx-head 5.6s ease-in-out infinite; transform-origin: 50% 92%; }
+@keyframes gx-head {
+  0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0) scale(1); }
+  18% { transform: rotate(-.7deg) translate3d(-.4%, .3%, 0) scale(1.004); }
+  37% { transform: rotate(.25deg) translate3d(.2%, .6%, 0) scale(1.012); }
+  52% { transform: rotate(.6deg) translate3d(.5%, .1%, 0) scale(1.008); }
+  74% { transform: rotate(-.2deg) translate3d(-.1%, -.3%, 0) scale(1.002); }
+}
+/* A front camera's auto-exposure, never quite still. */
+.gx-expo { position: absolute; inset: 0; pointer-events: none; background: #fff; mix-blend-mode: soft-light; opacity: 0; animation: gx-expo 6.5s ease-in-out infinite; }
+@keyframes gx-expo { 0%, 100% { opacity: 0; } 30% { opacity: .07; } 55% { opacity: .02; } 80% { opacity: .1; } }
 /* A still photo's backdrop slowly pushes in (the first and last stories). */
 .gx-dolly { animation: gx-dolly 24s ease-in-out infinite alternate; transform-origin: 50% 70%; }
 @keyframes gx-dolly { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.16) translate3d(-2%, -1.5%, 0); } }
@@ -1258,7 +1270,7 @@ html.glass-lite .fab-glass {
 @media (prefers-reduced-motion: reduce) {
   .gx-blob, .gx-phone, .gx-note, .gx-signin::after, .gx-go::after, .gx-ring, .gx-orbit, .gx-hole::after, .gx-shine, .gx-ringing { animation: none !important; }
   .gx-in, .gx-pop, .gx-note, .gx-card-in { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
-  .gx-scene-in, .gx-scene-back, .gx-turn-in, .gx-turn-back, .gx-live, .gx-dolly, .gx-glare, .gx-grain { animation: none; }
+  .gx-scene-in, .gx-scene-back, .gx-turn-in, .gx-turn-back, .gx-live, .gx-dolly, .gx-glare, .gx-grain, .gx-head, .gx-expo { animation: none; }
   .gx-word { animation: none; opacity: 1; }
   .gx-cam, .gx-tilt { transition: none; transform: none !important; }
   .gx-hole, .gx-hole.is-tracking { transition: none; }

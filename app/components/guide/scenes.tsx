@@ -76,16 +76,33 @@ function Lens() {
   );
 }
 
+/**
+ * Someone's video from a photo. The person, cut out, sways and leans a little in front of their
+ * room while the whole frame drifts like a hand-held phone and the exposure breathes, as a real
+ * front camera does. `seed` keeps two feeds from moving in step.
+ */
+function Feed({ who, pos, seed = 0 }: { who: string; pos?: string; seed?: number }) {
+  const pic = castPhoto(who);
+  if (!pic) return null;
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      <div className="gx-live absolute inset-0" style={{ animationDelay: `${-seed * 1.7}s` }}>
+        <Snap src={pic[0]} pos={pos} />
+        {pic[2] && <Snap src={pic[2]} pos={pos} className="gx-head" style={{ animationDelay: `${-seed * 2.3}s`, animationDuration: `${5.2 + (seed % 3) * 0.9}s` }} />}
+      </div>
+      <span aria-hidden="true" className="gx-expo" style={{ animationDelay: `${-seed * 3.1}s` }} />
+      <Lens />
+    </div>
+  );
+}
+
 /** Their video, full screen: the photo of the person when it has been made, else the drawing. */
 function Stage({ who = "Awa", look = 0, shirt = "#0A7A4A", bg, filter = "none", face, tone = 0 }: { who?: string; look?: number; shirt?: string; bg?: Bg; filter?: string; face?: "none" | "crown" | "shades"; tone?: number }) {
   const pic = castPhoto(who);
   return (
     <div className="absolute inset-0 overflow-hidden bg-black" style={{ filter, transition: "filter .5s ease" }}>
       {pic ? (
-        <>
-          <Snap src={pic[0]} live />
-          <Lens />
-        </>
+        <Feed who={who} />
       ) : (
         <>
           <Backdrop bg={bg} tone={tone} />
@@ -102,7 +119,7 @@ function SelfTile({ buttons = true, hot = false, filter = "none" }: { buttons?: 
   return (
     <div className="absolute z-[5] overflow-hidden rounded-[10px] bg-black shadow-[0_6px_16px_rgba(0,0,0,.45)] ring-1 ring-white/25" style={{ left: TILE.x, top: TILE.y, width: TILE.w, height: TILE.h, filter }}>
       {castPhoto("") ? (
-        <Snap src={castPhoto("")![0]} live style={{ animationDelay: "-3s" }} />
+        <Feed who="" pos="50% 36%" seed={2} />
       ) : (
         <>
           <Backdrop tone={1} />
@@ -602,7 +619,7 @@ function MePreview({ bg, face }: { bg: Bg; face: "none" | "crown" | "shades" }) 
       ) : (
         <Snap src={room} style={{ filter: blur ? `blur(${blur}px)` : "none", transform: blur ? "scale(1.12)" : "none", transition: "filter .5s ease, transform .5s ease" }} />
       )}
-      <Snap src={cut} />
+      <Snap src={cut} className="gx-head" />
       {face === "crown" && <span key="crown" className="absolute left-1/2 top-[6%] -ml-[22px] text-[44px] leading-none" style={pop}>👑</span>}
       {face === "shades" && <span key="shades" className="absolute left-1/2 top-[27%] -ml-[25px] text-[50px] leading-none" style={pop}>🕶️</span>}
       <Lens />
@@ -742,10 +759,7 @@ export function GroupScene({ fr, paused, onLength }: SceneProps) {
             {CAST.slice(0, n).map(([name, shirt], i) => (
               <div key={i} className="gx-pop relative overflow-hidden rounded-[12px] bg-black" style={{ gridColumn: n % 2 === 1 && i === n - 1 ? "span 2" : undefined }}>
                 {castPhoto(name) ? (
-                  <>
-                    <Snap src={castPhoto(name)![0]} pos="50% 30%" live style={{ animationDelay: `${-i * 1.7}s` }} />
-                    <Lens />
-                  </>
+                  <Feed who={name} pos="50% 30%" seed={i} />
                 ) : (
                   <>
                     <Backdrop tone={i} />
