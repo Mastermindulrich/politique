@@ -142,7 +142,7 @@ export function NavLinks({ lang, handle, unread: initial, isModerator, isStaff =
           const Icon = I[it.icon];
           const on = active(pathname, it);
           return (
-            <Link key={it.href + it.label} href={it.href} prefetch={warm(it.href) || undefined} aria-current={on ? "page" : undefined} className={`tap flex h-12 items-center gap-4 rounded-full px-3 text-[18px] hover:bg-paper/70 active:bg-line/60 ${on ? "glass font-bold" : "font-medium"}`}>
+            <Link key={it.href + it.label} href={it.href} prefetch={warm(it.href) || undefined} aria-current={on ? "page" : undefined} className={`tap flex h-12 items-center gap-4 rounded-full px-3 text-[18px] press ${on ? "glass font-bold" : "font-medium"}`}>
               <span className="relative">
                 <Icon className="h-[26px] w-[26px]" filled={on} />
                 <Badge n={it.badge} />
@@ -563,7 +563,7 @@ export function ComposeFab({ lang }: { lang: Lang }) {
           {/* Cancel on the left, Publier on the right, as in X: with the keyboard up, the button to
               post must never be the thing hidden behind it. */}
           <div className="flex h-[54px] flex-none items-center justify-between px-2" style={{ marginTop: "env(safe-area-inset-top)" }}>
-            <button type="button" onClick={() => { haptic("light"); setOpen(false); }} className="tap rounded-full px-3 py-2 text-[16px] font-medium text-ink hover:bg-paper active:bg-line/60">{t.common.cancel}</button>
+            <button type="button" onClick={() => { haptic("light"); setOpen(false); }} className="tap rounded-full px-3 py-2 text-[16px] font-medium press text-ink">{t.common.cancel}</button>
             <div data-composer-actions />
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4">

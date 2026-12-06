@@ -75,7 +75,7 @@ function Tile({ label, value, lang, sub, spark, alert, href, big }: TileProps) {
   );
   const cls = `block rounded-2xl border p-3.5 transition-colors sm:p-4 ${alert ? "border-orange/40 bg-orange-soft" : "border-line bg-card"} ${bump ? "tile-bump" : ""}`;
   return href ? (
-    <Link key={bump} href={href} className={`${cls} hover:bg-paper`}>{body}</Link>
+    <Link key={bump} href={href} className={`${cls} press`}>{body}</Link>
   ) : (
     <div key={bump} className={cls}>{body}</div>
   );
@@ -224,14 +224,14 @@ function FeedItem({ a, lang, fresh, ownerId, now }: { a: Activity; lang: Lang; f
       </div>
       {(isPost || canSanction) && !done && (
         <div className="relative flex-none">
-          <button type="button" className="grid h-8 w-8 place-items-center rounded-full text-muted hover:bg-paper hover:text-ink" aria-label={tr(lang, "Actions", "Actions")} aria-expanded={open} onClick={() => setOpen((o) => !o)} disabled={pending}>
+          <button type="button" className="grid h-8 w-8 place-items-center press rounded-full text-muted hover:text-ink" aria-label={tr(lang, "Actions", "Actions")} aria-expanded={open} onClick={() => setOpen((o) => !o)} disabled={pending}>
             <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
           </button>
           {open && (
             <div className="absolute right-0 top-9 z-20 w-56 glass-thick overflow-hidden rounded-2xl py-1">
-              {isPost && <button type="button" className="block w-full px-3 py-2.5 text-left text-[14px] hover:bg-paper" onClick={() => void act("hide_post")}>{tr(lang, "Masquer la publication", "Hide the post")}</button>}
-              {canSanction && <button type="button" className="block w-full px-3 py-2.5 text-left text-[14px] text-orange hover:bg-paper" onClick={() => void act("suspend")}>{tr(lang, "Suspendre 7 jours", "Suspend for 7 days")}</button>}
-              {a.actor_handle && <Link href={`/controle?onglet=membres&q=${encodeURIComponent(a.actor_handle)}`} className="block px-3 py-2.5 text-[14px] hover:bg-paper">{tr(lang, "Gérer le compte", "Manage account")}</Link>}
+              {isPost && <button type="button" className="block w-full px-3 py-2.5 text-left text-[14px] tap-row" onClick={() => void act("hide_post")}>{tr(lang, "Masquer la publication", "Hide the post")}</button>}
+              {canSanction && <button type="button" className="block w-full px-3 py-2.5 text-left text-[14px] text-orange tap-row" onClick={() => void act("suspend")}>{tr(lang, "Suspendre 7 jours", "Suspend for 7 days")}</button>}
+              {a.actor_handle && <Link href={`/controle?onglet=membres&q=${encodeURIComponent(a.actor_handle)}`} className="block px-3 py-2.5 text-[14px] tap-row">{tr(lang, "Gérer le compte", "Manage account")}</Link>}
             </div>
           )}
         </div>

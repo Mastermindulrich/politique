@@ -324,7 +324,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               >
                 <I.more className="h-5 w-5" />
               </button>
-              <button type="button" aria-label={t.nav.more} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)} className="tap -mr-3 -mt-2 hidden rounded-full p-3 text-muted hover:bg-paper hover:text-ink active:bg-line/60 sm:block">
+              <button type="button" aria-label={t.nav.more} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)} className="tap -mr-3 -mt-2 hidden rounded-full p-3 press text-muted hover:text-ink sm:block">
                 <I.more className="h-5 w-5" />
               </button>
               {menu && (
@@ -332,58 +332,58 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
                   <div className="fixed inset-0 z-10" onClick={() => setMenu(false)} />
                   <div role="menu" className="fade-in absolute right-0 z-20 mt-1 hidden w-60 sm:block overflow-hidden glass-thick rounded-[20px] py-1.5">
                     {canAct && (
-                      <button role="menuitem" type="button" onClick={bookmark} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                      <button role="menuitem" type="button" onClick={bookmark} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                         <I.bookmark className="h-[18px] w-[18px]" filled={bookmarked} /> {bookmarked ? t.post.unbookmark : t.post.bookmark}
                       </button>
                     )}
-                    <button role="menuitem" type="button" onClick={() => { setMenu(false); share(); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                    <button role="menuitem" type="button" onClick={() => { setMenu(false); share(); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                       <I.share className="h-[18px] w-[18px]" /> {t.post.share}
                     </button>
-                    <a role="menuitem" href={`https://wa.me/?text=${encodeURIComponent(body.text.slice(0, 200) + " " + (typeof window !== "undefined" ? window.location.origin : "") + href)}`} target="_blank" rel="noopener noreferrer" className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                    <a role="menuitem" href={`https://wa.me/?text=${encodeURIComponent(body.text.slice(0, 200) + " " + (typeof window !== "undefined" ? window.location.origin : "") + href)}`} target="_blank" rel="noopener noreferrer" className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                       <I.whatsapp className="h-[18px] w-[18px]" /> {t.post.whatsapp}
                     </a>
                     {canEdit && (
-                      <button role="menuitem" type="button" onClick={() => { setMenu(false); setEditing(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                      <button role="menuitem" type="button" onClick={() => { setMenu(false); setEditing(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                         <S.pencil className="h-[18px] w-[18px]" /> {s.post.edit}
                       </button>
                     )}
                     {mine && post.kind !== "reply" && (
-                      <button role="menuitem" type="button" onClick={pin} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                      <button role="menuitem" type="button" onClick={pin} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                         <S.pushpin className="h-[18px] w-[18px]" /> {pinned ? s.post.unpin : s.post.pin}
                       </button>
                     )}
                     {body.edited_at && (
-                      <button role="menuitem" type="button" onClick={() => { setMenu(false); setHistory(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                      <button role="menuitem" type="button" onClick={() => { setMenu(false); setHistory(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                         <S.clock className="h-[18px] w-[18px]" /> {s.post.history}
                       </button>
                     )}
                     {mine && startsConversation && (
-                      <button role="menuitem" type="button" onClick={() => { setMenu(false); setPolicySheet(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                      <button role="menuitem" type="button" onClick={() => { setMenu(false); setPolicySheet(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                         <I.reply className="h-[18px] w-[18px]" /> {w.whoReplies}
                       </button>
                     )}
                     {canHideReply && (
-                      <button role="menuitem" type="button" onClick={toggleTucked} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                      <button role="menuitem" type="button" onClick={toggleTucked} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                         <I.eye className="h-[18px] w-[18px]" /> {tucked ? w.showReply : w.hideReply}
                       </button>
                     )}
                     {canDismiss && (
-                      <button role="menuitem" type="button" onClick={notInterested} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                      <button role="menuitem" type="button" onClick={notInterested} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                         <I.x className="h-[18px] w-[18px]" /> {w.notInterested}
                       </button>
                     )}
                     {canNote && (
-                      <button role="menuitem" type="button" onClick={() => { setMenu(false); router.push(`/p/${post.id}?note=1#notes`); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                      <button role="menuitem" type="button" onClick={() => { setMenu(false); router.push(`/p/${post.id}?note=1#notes`); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                         <I.check className="h-[18px] w-[18px]" /> {w.addNote}
                       </button>
                     )}
                     {canAct && viewerId !== post.author_id && (
-                      <button role="menuitem" type="button" onClick={() => { setMenu(false); setReport(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold transition-colors hover:bg-paper active:bg-line/60">
+                      <button role="menuitem" type="button" onClick={() => { setMenu(false); setReport(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                         <I.flag className="h-[18px] w-[18px]" /> {t.post.report}
                       </button>
                     )}
                     {(viewerId === post.author_id || isModerator) && (
-                      <button role="menuitem" type="button" onClick={remove} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold text-orange transition-colors hover:bg-paper active:bg-line/60">
+                      <button role="menuitem" type="button" onClick={remove} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold text-orange tap-row">
                         <I.trash className="h-[18px] w-[18px]" /> {t.post.delete}
                       </button>
                     )}
@@ -429,7 +429,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
           {post.poll && <PollCard poll={post.poll} voted={post.voted} canVote={canAct} t={t.post} lang={lang} />}
 
           {post.quoted && (
-            <Link href={`/p/${post.quoted.id}`} className="tap-row mt-3 block card p-3" onClick={(e) => e.stopPropagation()}>
+            <Link href={`/p/${post.quoted.id}`} className="press mt-3 block card p-3" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-center gap-1.5 text-[14px]">
                 <Avatar src={post.quoted.author.avatar_url} name={post.quoted.author.display_name} size={20} />
                 <span className="font-bold">{post.quoted.author.display_name}</span>
@@ -556,7 +556,8 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   return (
     <article
       data-pressed={pressed ? "" : undefined}
-      className={`relative cursor-pointer px-4 py-3 transition-colors duration-150 hover:bg-paper/60 data-[pressed]:bg-paper ${variant === "thread" ? "" : "border-b border-line"} ${variant === "feed" ? "feed-item" : ""}`}
+      data-press-manual=""
+      className={`relative cursor-pointer px-4 py-3 tap-row ${variant === "thread" ? "" : "border-b border-line"} ${variant === "feed" ? "feed-item" : ""}`}
       onPointerDown={(e) => {
         const target = e.target as HTMLElement;
         if (target.closest("a, button, video, input, textarea, label, [role=dialog]")) return;
