@@ -1236,6 +1236,8 @@ html.glass-lite .fab-glass {
   .gx-in, .gx-pop, .gx-note, .gx-card-in { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
   .gx-scene-in, .gx-scene-back { animation: none; }
   .gx-hole, .gx-hole.is-tracking { transition: none; }
+}
+
 /* Swipe from the left edge to go back, in the iPhone app (app/components/shell/edge-back.tsx):
    pictures of the screen leaving and of the one behind it, each in a layer fixed to the screen.
    The layer moves by transform, which also makes it what the picture's fixed bars sit against. */
