@@ -17,6 +17,7 @@ export const LIVE_OPS = {
   removeLiveComment: live.removeLiveComment,
   requestStage: live.requestStage,
   stageRequests: live.stageRequests,
+  liveQueue: live.liveQueue,
   inviteToStage: live.inviteToStage,
   joinStage: live.joinStage,
   leaveStage: live.leaveStage,

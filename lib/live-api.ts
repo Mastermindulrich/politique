@@ -56,6 +56,7 @@ export const liveApi = {
   removeLiveComment: op("removeLiveComment"),
   requestStage: op("requestStage"),
   stageRequests: op("stageRequests", 10_000),
+  liveQueue: op("liveQueue", 10_000),
   inviteToStage: op("inviteToStage"),
   joinStage: op("joinStage", 20_000),
   leaveStage: op("leaveStage", 15_000, true),

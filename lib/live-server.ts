@@ -575,6 +575,17 @@ export async function requestStage(liveId: string): Promise<{ ok: true } | Fail>
 }
 
 /** The streamer's list: who asked to come on screen, and who was invited and has not answered yet. */
+/**
+ * The lives on air, as post ids in the Live tab's order (people you follow first, then the most
+ * watched). The room swipes up and down through them.
+ */
+export async function liveQueue(): Promise<string[]> {
+  const viewer = await getViewer().catch(() => null);
+  const { fetchLivesNow } = await import("@/lib/data/lives");
+  const list = await fetchLivesNow(await createClient(), viewer?.id ?? null, 100);
+  return list.map((p) => p.id);
+}
+
 export async function stageRequests(liveId: string): Promise<{ person: LivePerson; status: "requested" | "invited" }[]> {
   const viewer = await getViewer();
   const svc = createServiceClient();

@@ -180,7 +180,9 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
         )}
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pt-16" style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 14px)" }}>
+      {/* Pinned to the top of the keyboard while one is open (--kb-inset, set by KeyboardAware): an
+          absolute block ignores the .kb-fit padding, so the title field stayed under the keyboard. */}
+      <div className="absolute inset-x-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pt-16" style={{ bottom: "var(--kb-inset, 0px)", paddingBottom: "calc(env(safe-area-inset-bottom) + 14px)" }}>
         <div className="mx-auto max-w-md">
           {error && (
             <div role="alert" className="mb-3 rounded-2xl bg-black/75 px-4 py-3 text-[14px] leading-snug">
