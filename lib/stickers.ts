@@ -24,7 +24,8 @@ export type PolitiqueSticker = {
   /** What it means, for screen readers and English readers. */
   en: string;
   look: "orange" | "green" | "light" | "dark";
-  icon: "check" | "heart" | "star" | "ballot" | "mark" | "hand" | "sun" | "moon" | "bolt" | "phone" | "gift" | "flame" | "chat" | "car" | "plate" | "megaphone" | "question" | "tree";
+  icon: "check" | "heart" | "star" | "ballot" | "mark" | "hand" | "sun" | "moon" | "bolt" | "phone" | "gift" | "flame" | "chat" | "car" | "plate" | "megaphone" | "question" | "tree"
+    | "laugh" | "trophy" | "repost" | "cross" | "letter" | "glasses";
 };
 
 /** POLITIQUE's own stickers: everyday Ivorian expressions and civic ones, in the brand colours. */
@@ -70,6 +71,21 @@ export const POLITIQUE_STICKERS: PolitiqueSticker[] = [
   { name: "inscris-toi-pour-voter", fr: "Inscris-toi pour voter", en: "Register to vote", look: "green", icon: "ballot" },
   { name: "promesse-tenue", fr: "Promesse tenue ?", en: "Promise kept?", look: "dark", icon: "question" },
   { name: "debat-ouvert", fr: "Débat ouvert", en: "Open debate", look: "light", icon: "megaphone" },
+  // Third batch (Ulrich, 2026-12-06)
+  { name: "cest-ca-meme", fr: "C'est ça même", en: "That's exactly it", look: "orange", icon: "check" },
+  { name: "cest-propre", fr: "C'est propre", en: "Clean work!", look: "green", icon: "star" },
+  { name: "lhomme-nest-rien", fr: "L'homme n'est rien", en: "We are nothing", look: "dark", icon: "hand" },
+  { name: "tu-es-un-choco", fr: "Tu es un(e) choco", en: "You're so classy", look: "light", icon: "glasses" },
+  { name: "rt", fr: "RT", en: "Repost", look: "green", icon: "repost" },
+  { name: "voila-moi", fr: "Voilà moi", en: "That's me!", look: "orange", icon: "hand" },
+  { name: "mdr", fr: "MDR", en: "LOL", look: "dark", icon: "laugh" },
+  { name: "champion", fr: "Champion", en: "Champion", look: "orange", icon: "trophy" },
+  { name: "cest-dohi", fr: "C'est dôhi !", en: "So sweet!", look: "light", icon: "heart" },
+  { name: "cordialement", fr: "Cordialement", en: "Kind regards", look: "light", icon: "letter" },
+  { name: "pro-cest-pro", fr: "Pro c'est pro", en: "A pro is a pro", look: "dark", icon: "trophy" },
+  { name: "toi-meme-tu-connais", fr: "Toi même tu connais", en: "You already know", look: "green", icon: "glasses" },
+  { name: "cest-ca-qui-est-quoi", fr: "C'est ça qui est quoi ?", en: "What is that supposed to be?", look: "orange", icon: "question" },
+  { name: "jamais", fr: "Jamais !!", en: "Never!!", look: "dark", icon: "cross" },
 ];
 
 export type StickerPack = { key: "noto" | "politique"; items: { id: string; label: string; emoji?: string }[] };
