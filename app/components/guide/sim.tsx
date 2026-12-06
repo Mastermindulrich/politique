@@ -233,18 +233,20 @@ export function Snap({ src, pos = "50% 50%", live = false, className = "", style
   );
 }
 
-/** The app's icon: the flag's three bands. */
+/** The app's icon: the Hémicycle mark (lib/brand.ts, rendered by `npm run brand`). */
 export function AppIcon({ size = 40, className = "", style }: { size?: number; className?: string; style?: React.CSSProperties }) {
   return (
-    <span className={`flex flex-none overflow-hidden ${className}`} style={{ width: size, height: size, borderRadius: size * 0.26, boxShadow: "inset 0 0 0 1px rgba(0,0,0,.06)", ...style }}>
-      <i className="flex-1 bg-orange" />
-      <i className="flex-1 bg-white" />
-      <i className="flex-1 bg-green" />
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icons/icon-${size > 96 ? 512 : 192}.png`}
+      alt=""
+      draggable={false}
+      className={`block flex-none select-none ${className}`}
+      style={{ width: size, height: size, borderRadius: size * 0.26, boxShadow: "inset 0 0 0 1px rgba(255,255,255,.06)", ...style }}
+    />
   );
 }
 
-/** An animated emoji (Noto, the same files as the stickers), with the plain emoji until it loads. */
 export function Emoji({ code, size = 48, className = "" }: { code: string; size?: number; className?: string }) {
   return (
     <span className={`inline-block ${className}`} style={{ width: size, height: size }}>
