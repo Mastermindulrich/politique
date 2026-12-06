@@ -50,8 +50,9 @@ export function usableProviders(enabled: Provider[]): Provider[] {
   return enabled.filter((p) => !(p === "google" && embeddedBrowser()));
 }
 
-function confirmPath(next: string, mode: Mode) {
-  return `/auth/confirm?via=${mode === "link" ? "link" : "oauth"}&next=${encodeURIComponent(next)}`;
+function confirmPath(next: string, mode: Mode, provider: Provider) {
+  // p=: which provider answered, so the Apple token can be kept for revoking at account deletion.
+  return `/auth/confirm?via=${mode === "link" ? "link" : "oauth"}&p=${provider}&next=${encodeURIComponent(next)}`;
 }
 
 /** "signin": log in or create an account. "link": attach Google/Apple to the account already signed in. */
@@ -66,7 +67,7 @@ export async function startOAuth(provider: Provider, next: string, mode: Mode = 
   const supabase = supabaseBrowser();
   const app = inApp();
   if (app && !appCanSignIn()) return "failed";
-  const redirectTo = app ? `${APP_SCHEME}://auth?mode=${mode}&next=${encodeURIComponent(next)}` : `${window.location.origin}${confirmPath(next, mode)}`;
+  const redirectTo = app ? `${APP_SCHEME}://auth?mode=${mode}&next=${encodeURIComponent(next)}` : `${window.location.origin}${confirmPath(next, mode, provider)}`;
   const options = {
     redirectTo,
     skipBrowserRedirect: app,
@@ -96,10 +97,10 @@ export async function startOAuth(provider: Provider, next: string, mode: Mode = 
     // Let the site explain other refusals (e.g. "already linked to another account").
     const why = new URLSearchParams();
     for (const k of ["error", "error_code", "error_description"]) { const v = params.get(k); if (v) why.set(k, v); }
-    window.location.assign(`${confirmPath(next, mode)}&${why.toString()}`);
+    window.location.assign(`${confirmPath(next, mode, provider)}&${why.toString()}`);
     return "redirecting";
   }
-  window.location.assign(`${confirmPath(next, mode)}&code=${encodeURIComponent(code)}`);
+  window.location.assign(`${confirmPath(next, mode, provider)}&code=${encodeURIComponent(code)}`);
   return "redirecting";
 }
 

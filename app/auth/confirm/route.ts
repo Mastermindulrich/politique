@@ -3,7 +3,8 @@ import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import { slugify } from "@/lib/ci-geo";
 import { cleanName, nameOk } from "@/lib/names";
-import { createClient, supabaseConfigured } from "@/lib/supabase/server";
+import { keepAppleToken } from "@/lib/apple-revoke";
+import { createClient, createServiceClient, supabaseConfigured } from "@/lib/supabase/server";
 
 type Db = Awaited<ReturnType<typeof createClient>>;
 
@@ -43,6 +44,11 @@ export async function GET(req: NextRequest) {
   if (code) {
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (error || !data.user) return fail(via ? "fournisseur" : "lien");
+    // Apple's refresh token comes only now: kept to revoke the Apple sign-in at account deletion.
+    if (url.searchParams.get("p") === "apple" && data.session?.provider_refresh_token) {
+      const admin = createServiceClient();
+      if (admin) await keepAppleToken(admin, data.user.id, data.session.provider_refresh_token);
+    }
     if (via === "link") return NextResponse.redirect(withParam(dest, "liaison", "ok"));
     const joined = await joinIfNew(supabase, data.user);
     if (!joined) {
