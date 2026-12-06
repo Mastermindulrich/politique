@@ -1,12 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { emptyVotingPlace, VotingPlaceFields, votingPlaceComplete, type VotingPlace } from "@/app/components/voting-place";
 import { completeOnboarding, setDisplayName, updatePrivateProfile } from "@/lib/actions";
 import { t as dict } from "@/lib/i18n";
 import { nameHelp, nameOk } from "@/lib/names";
 import { Spinner } from "@/app/components/ui/spinner";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 /** Asks what an account is still missing: a real name, where the person votes, or both. */
 export function WelcomeForm({ lang, askName = false, askPlace = true }: { lang: "fr" | "en"; askName?: boolean; askPlace?: boolean }) {
@@ -15,7 +16,7 @@ export function WelcomeForm({ lang, askName = false, askPlace = true }: { lang: 
   const [name, setName] = useState("");
   const [place, setPlace] = useState<VotingPlace>(emptyVotingPlace);
   const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const ready = (!askName || nameOk(name)) && (!askPlace || votingPlaceComplete(place));
   return (
     <form

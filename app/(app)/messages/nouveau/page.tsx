@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NewMessagePage() {
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion");
+  if (!viewer) redirect("/connexion?stale=1");
   return (
     <>
       <PageHeader title={social(viewer.lang).messages.new} back="/messages" />

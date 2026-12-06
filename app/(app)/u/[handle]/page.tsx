@@ -22,13 +22,15 @@ type Tab = "posts" | "replies" | "media" | "likes";
 
 async function getProfile(handle: string) {
   const supabase = await createClient();
-  const { data } = await supabase.from("profiles").select("*").eq("handle", handle.toLowerCase()).maybeSingle();
+  const { data, error } = await supabase.from("profiles").select("*").eq("handle", handle.toLowerCase()).maybeSingle();
+  // "This profile does not exist" only when the database said so, not when it did not answer.
+  if (error) throw new Error(`profile: ${error.message}`);
   return data as Profile | null;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle } = await params;
-  const p = await getProfile(decodeURIComponent(handle));
+  const p = await getProfile(decodeURIComponent(handle)).catch(() => null);
   if (!p) return { title: (await getLang()) === "fr" ? "Profil" : "Profile" };
   return { title: `${p.display_name} (@${p.handle})`, description: p.bio ?? undefined };
 }

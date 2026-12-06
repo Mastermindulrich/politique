@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ fil?: string; district?: string; q?: string }> }) {
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion");
+  if (!viewer) redirect("/connexion?stale=1");
   const { fil, district, q } = await searchParams;
   const following = fil === "abonnements";
   // Third tab on phones: the commune showcases, a key feature, one tap from home. Wider screens

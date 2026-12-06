@@ -69,12 +69,14 @@ export async function sendCode(email: string, kind: "login" | "signup", lang: "f
   // The review account types its fixed code instead: nothing to send.
   if (review) return "sent";
 
+  // A mail service that does not answer must not leave the person on a spinning button.
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: FROM, to: [email], subject: subject(kind, lang, code), html: html(kind, lang, code), text: text(kind, lang, code) }),
-  });
-  return res.ok ? "sent" : "failed";
+    signal: AbortSignal.timeout(10_000),
+  }).catch(() => null);
+  return res?.ok ? "sent" : "failed";
 }
 
 function subject(kind: "login" | "signup", lang: "fr" | "en", code: string) {

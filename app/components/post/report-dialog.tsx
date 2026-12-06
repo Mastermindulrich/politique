@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { submitReport } from "@/lib/actions";
 import type { Dict } from "@/lib/i18n";
 import { haptic } from "@/lib/haptics";
 import { Sheet } from "../ui/sheet";
 import { I } from "../ui/icons";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Reason = "haine" | "harcelement" | "desinformation" | "spam" | "violence" | "usurpation" | "contenu_adulte" | "autre";
 
@@ -13,7 +14,7 @@ export function ReportDialog({ postId, profileId, messageId, t, onClose }: { pos
   const [reason, setReason] = useState<Reason>("desinformation");
   const [details, setDetails] = useState("");
   const [done, setDone] = useState(false);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
 
   return (
     <Sheet open onClose={onClose} label={t.report.title}>

@@ -13,7 +13,9 @@ import { createClient, supabaseConfigured } from "@/lib/supabase/server";
 export async function POST() {
   if (supabaseConfigured) {
     const supabase = await createClient();
-    await supabase.auth.signOut().catch(() => undefined);
+    // When the auth server cannot be reached, the cookie still goes: signed out on this device.
+    const { error } = await supabase.auth.signOut().catch((e: Error) => ({ error: e }));
+    if (error) await supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
   }
   return new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }

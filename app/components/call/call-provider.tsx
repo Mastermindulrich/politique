@@ -657,6 +657,15 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     return () => window.removeEventListener("pagehide", bye);
   }, []);
 
+  // The provider itself going away (signing out, leaving for a page outside the app's frame): hang
+  // up and free the camera and microphone. Without this the call carried on with nobody to see it
+  // and the camera light stayed on.
+  const finishRef = useRef(finish);
+  finishRef.current = finish;
+  useEffect(() => () => {
+    if (viewRef.current.phase !== "idle") finishRef.current(null, true, "unmount");
+  }, []);
+
   // ---- group calls ----
   function me(): Peer {
     return selfPeer;

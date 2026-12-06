@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "@/app/components/ui/avatar";
 import { useConfirm } from "@/app/components/ui/sheet";
 import { moderate } from "@/lib/actions";
 import { commandCenterSnapshot, type Activity, type ActivityKind, type Dashboard } from "@/lib/command-center";
 import { timeAgo } from "@/lib/i18n";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Lang = "fr" | "en";
 const POLL_MS = 5000;
@@ -183,7 +184,7 @@ const KIND_DOT: Record<ActivityKind, string> = {
 function FeedItem({ a, lang, fresh, ownerId, now }: { a: Activity; lang: Lang; fresh: boolean; ownerId: string; now: number }) {
   const href = linkOf(a);
   const ask = useConfirm();
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const [done, setDone] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const isPost = a.kind === "post" || a.kind === "reply" || a.kind === "quote";

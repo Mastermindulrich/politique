@@ -2,17 +2,18 @@
 
 import { useRouter } from "next/navigation";
 import { joinHref } from "@/lib/join";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { toggleFollow } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 export function FollowButton({ userId, initial, lang, signedIn, size = "sm" }: { userId: string; initial: boolean; lang: "fr" | "en"; signedIn: boolean; size?: "sm" | "md" }) {
   const t = dict(lang);
   const router = useRouter();
   const [on, setOn] = useState(initial);
   const [hover, setHover] = useState(false);
-  const [, start] = useTransition();
+  const [, start] = useSafeTransition();
   return (
     <button
       type="button"
@@ -31,7 +32,7 @@ export function FollowButton({ userId, initial, lang, signedIn, size = "sm" }: {
         start(async () => {
           const r = await toggleFollow(userId, next);
           if (!r.ok) setOn(!next);
-        });
+        }, () => setOn(!next));
       }}
       className={`${on ? "btn-ghost" : "btn-dark"} ${size === "sm" ? "btn-sm" : "h-10 px-5"} flex-none ${on && hover ? "!border-orange !text-orange" : ""}`}
     >

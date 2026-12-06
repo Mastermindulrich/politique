@@ -20,7 +20,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion");
+  if (!viewer) redirect("/connexion?stale=1");
   const supabase = await createClient();
   const data = await fetchConversation(supabase, id, viewer.id);
   if (!data) notFound();

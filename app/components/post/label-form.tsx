@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { labelPost } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Label = "contexte" | "contestee" | "fausse" | "satire" | "officiel";
 
@@ -18,7 +19,7 @@ export function LabelForm({ postId, lang, onDone }: { postId: string; lang: "fr"
   const [label, setLabel] = useState<Label>("contexte");
   const [note, setNote] = useState("");
   const [source, setSource] = useState("");
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
 
   return (
     <form

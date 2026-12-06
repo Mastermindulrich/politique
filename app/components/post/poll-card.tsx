@@ -1,15 +1,16 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { votePoll } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import type { Poll } from "@/lib/types";
 import type { Dict } from "@/lib/i18n";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 export function PollCard({ poll, voted, canVote, t, lang }: { poll: Poll; voted: number | null; canVote: boolean; t: Dict["post"]; lang: "fr" | "en" }) {
   const [choice, setChoice] = useState<number | null>(voted);
   const [counts, setCounts] = useState<number[]>(poll.counts);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const ended = new Date(poll.ends_at).getTime() < Date.now();
   const total = counts.reduce((a, b) => a + b, 0);
   const showResults = choice !== null || ended || !canVote;
@@ -37,6 +38,9 @@ export function PollCard({ poll, voted, canVote, t, lang }: { poll: Poll; voted:
         setChoice(null);
         setCounts(poll.counts);
       }
+    }, () => {
+      setChoice(null);
+      setCounts(poll.counts);
     });
   }
 

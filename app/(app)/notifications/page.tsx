@@ -45,7 +45,7 @@ const ICON: Record<Notification["type"], { icon: keyof typeof I; tone: string }>
 
 export default async function NotificationsPage() {
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion");
+  if (!viewer) redirect("/connexion?stale=1");
   const lang = viewer.lang;
   const t = dict(lang);
   const supabase = await createClient();

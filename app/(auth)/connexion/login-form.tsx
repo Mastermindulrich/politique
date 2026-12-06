@@ -1,13 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { requestLoginCode, requestPhoneLoginCode } from "@/lib/auth-actions";
 import { t as dict } from "@/lib/i18n";
 import { normalizePhone } from "@/lib/phone";
 import { CodeStep } from "../code-step";
 import { ContactField } from "../contact-field";
 import { Spinner } from "@/app/components/ui/spinner";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 export function LoginForm({ lang, next, phoneEnabled = false }: { lang: "fr" | "en"; next: string; phoneEnabled?: boolean }) {
   const t = dict(lang);
@@ -17,7 +18,7 @@ export function LoginForm({ lang, next, phoneEnabled = false }: { lang: "fr" | "
   const [value, setValue] = useState("");
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
 
   const message = (code: string) =>
     code === "no_account"

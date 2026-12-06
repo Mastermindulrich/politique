@@ -12,11 +12,41 @@ export const env = {
 
 export const supabaseConfigured = Boolean(env.url && env.key);
 
+/**
+ * fetch with a time limit for database and sign-in calls made by the server. Without one, a
+ * database that stops answering held the page (or the action) until the platform killed it, and
+ * the person saw a white screen for a minute. Once a call has timed out, the next ones get a
+ * shorter limit for a little while, so a page that makes several calls in a row reaches its error
+ * screen ("Réessayer") in seconds rather than adding up every limit. Storage transfers (large
+ * files) keep no limit.
+ */
+let lastTimeout = 0;
+/** Background and trusted work (daily jobs, account deletion, lives): a longer, fixed limit. */
+const slowFetch: typeof fetch = (input, init) => {
+  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  if (init?.signal || url.includes("/storage/v1/")) return fetch(input, init);
+  return fetch(input, { ...init, signal: AbortSignal.timeout(20_000) });
+};
+
+export const timedFetch: typeof fetch = async (input, init) => {
+  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  if (init?.signal || url.includes("/storage/v1/")) return fetch(input, init);
+  const struggling = Date.now() - lastTimeout < 15_000;
+  const ms = struggling ? 3000 : url.includes("/auth/v1/") ? 6000 : 8000;
+  try {
+    return await fetch(input, { ...init, signal: AbortSignal.timeout(ms) });
+  } catch (e) {
+    if ((e as Error)?.name === "TimeoutError") lastTimeout = Date.now();
+    throw e;
+  }
+};
+
 /** Server-side Supabase client bound to the request's cookies (RSC, route handlers, server actions). */
 export async function createClient() {
   const store = await cookies();
   return createServerClient(env.url, env.key, {
     db: { schema: DB_SCHEMA },
+    global: { fetch: timedFetch },
     cookies: {
       getAll: () => store.getAll(),
       setAll: (list) => {
@@ -34,7 +64,7 @@ export async function createClient() {
 export function createServiceClient() {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key) return null;
-  return createServerClient(env.url, key, { db: { schema: DB_SCHEMA }, cookies: { getAll: () => [], setAll: () => {} } });
+  return createServerClient(env.url, key, { db: { schema: DB_SCHEMA }, global: { fetch: slowFetch }, cookies: { getAll: () => [], setAll: () => {} } });
 }
 
 /**
@@ -42,7 +72,7 @@ export function createServiceClient() {
  * (site settings, national trends). Safe to use inside a cached function.
  */
 export function createPublicClient() {
-  return createPlainClient(env.url, env.key, { db: { schema: DB_SCHEMA }, auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+  return createPlainClient(env.url, env.key, { db: { schema: DB_SCHEMA }, global: { fetch: timedFetch }, auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
 }
 
 /** The `sub` of a JWT, read without checking it. Only ever used to ask the database, which does check. */
@@ -75,7 +105,15 @@ const getMe = cache(async (): Promise<Me | null> => {
   if (!uid) return null;
 
   const mine = async (): Promise<Me | null> => {
-    const { data: row } = await supabase.from("private_profiles").select("*, profile:profiles!inner(*)").eq("user_id", uid).maybeSingle();
+    const { data: row, error } = await supabase.from("private_profiles").select("*, profile:profiles!inner(*)").eq("user_id", uid).maybeSingle();
+    // A token the database refuses means signed out. Any other failure (network, timeout, database
+    // busy) is not "no member": reading it as one sent members to the sign-in page, which sent them
+    // straight back (the cookie is still there), in a loop. It goes to the error screen instead,
+    // whose "Réessayer" asks again.
+    if (error) {
+      if (error.code === "PGRST301" || error.code === "PGRST303" || /jwt/i.test(error.message)) return null;
+      throw new Error(`viewer: ${error.code ?? ""} ${error.message}`);
+    }
     if (!row) return null;
     const { profile, ...priv } = row as PrivateProfile & { profile: Profile };
     return { profile: withOwner(profile), private: priv as PrivateProfile };

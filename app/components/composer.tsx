@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { createPost } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
@@ -19,6 +19,7 @@ import { LinkCard } from "./post/link-card";
 import { I } from "./ui/icons";
 import { useLivesOn } from "./live/lives-flag";
 import { REPLY_POLICIES, replyPolicyLabel, type ReplyPolicy } from "@/lib/reply-policy";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 const MAX = 500;
 const IMAGE_MAX = 15 * 1024 * 1024;
@@ -58,7 +59,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   const [showPlace, setShowPlace] = useState(false);
   const [replyPolicy, setReplyPolicy] = useState<ReplyPolicy>("everyone");
   const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const fileRef = useRef<HTMLInputElement>(null);
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const [mention, setMention] = useState<{ start: number; q: string } | null>(null);

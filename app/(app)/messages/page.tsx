@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: "Messages" };
 
 export default async function MessagesPage() {
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion");
+  if (!viewer) redirect("/connexion?stale=1");
   const lang = viewer.lang;
   const t = dict(lang);
   const s = social(lang);

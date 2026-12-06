@@ -37,7 +37,7 @@ function Bars({ options, counts, total, lang }: { options: string[]; counts: num
 
 export default async function BarometerPage() {
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion");
+  if (!viewer) redirect("/connexion?stale=1");
   const lang = viewer.lang;
   const t = dict(lang);
   const supabase = await createClient();

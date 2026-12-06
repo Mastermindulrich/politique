@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { addMutedWord, removeMutedWord } from "@/lib/feed-control-actions";
 import { haptic } from "@/lib/haptics";
 import { useToast } from "@/app/components/ui/toast";
 import { Group, GroupNote, GroupTitle, PanelIntro } from "./ui";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Lang = "fr" | "en";
 
@@ -14,7 +15,7 @@ export function MutedWords({ lang, initial }: { lang: Lang; initial: string[] })
   const toast = useToast();
   const [words, setWords] = useState(initial);
   const [draft, setDraft] = useState("");
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
 
   const add = (e: React.FormEvent) => {
     e.preventDefault();

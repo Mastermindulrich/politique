@@ -117,8 +117,10 @@ async function trim(name, max) {
 }
 
 async function cacheFirst(req, name, max, cors) {
-  const c = await caches.open(name);
-  const hit = await c.match(req.url, { ignoreVary: true });
+  // Cache storage can fail (full disk, storage cleared by the system): then plain network.
+  const c = await caches.open(name).catch(() => null);
+  if (!c) return fetch(req);
+  const hit = await c.match(req.url, { ignoreVary: true }).catch(() => null);
   if (hit) return hit;
   // A photo shown by an <img> is fetched "no-cors" (an opaque answer, which cannot be checked and
   // weighs megabytes in the cache's books). Supabase answers CORS, so it is fetched as such.
@@ -139,22 +141,26 @@ function pageKey(url) {
 async function page(event) {
   const req = event.request;
   const key = pageKey(req.url);
-  const c = await caches.open(CACHES.pages);
+  // Cache storage can fail (full disk, storage cleared by the system): then plain network.
+  const c = await caches.open(CACHES.pages).catch(() => null);
+  if (!c) return fetch(req);
   const network = fetch(req).then((res) => {
     // Only a real page of the site is kept: not a redirect to the login, not an error page.
     if (res.ok && res.type === "basic" && !res.redirected && (res.headers.get("content-type") || "").includes("text/html")) {
-      const copy = res.clone();
-      event.waitUntil(c.put(key, copy).then(() => trim(CACHES.pages, MAX_PAGES)).catch(() => {}));
+      // Not event.waitUntil: when the saved copy was already shown, the event is over and
+      // waitUntil throws, which lost the fresh copy.
+      c.put(key, res.clone()).then(() => trim(CACHES.pages, MAX_PAGES)).catch(() => {});
     }
     return res;
   });
-  const saved = await c.match(key);
+  const saved = await c.match(key).catch(() => null);
   if (!saved) return network;
-  // A saved copy exists: the network has PAGE_WAIT ms, then the copy is shown.
+  // A saved copy exists: the network has PAGE_WAIT ms, then the copy is shown. A server error
+  // (5xx) is not a better answer than the copy either.
   const late = new Promise((resolve) => setTimeout(() => resolve("late"), PAGE_WAIT));
   try {
     const first = await Promise.race([network, late]);
-    if (first !== "late") return first;
+    if (first !== "late" && first.status < 500) return first;
   } catch {
     return saved;
   }

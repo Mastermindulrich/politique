@@ -4,7 +4,7 @@ import { ContextNoteBox } from "./context-note";
 import Link from "next/link";
 import { joinHref } from "@/lib/join";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import { deletePost, toggleBookmark, toggleLike, toggleRepost } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { pinPost } from "@/lib/social-actions";
@@ -33,6 +33,7 @@ import { NoteForm } from "../notes/note-list";
 import { LabelForm } from "./label-form";
 import { ActionSheet, Sheet, useConfirm, type SheetAction } from "../ui/sheet";
 import { useToast } from "../ui/toast";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 /** How long after publishing a post can still be edited. */
 const EDIT_WINDOW = 5 * 60_000;
@@ -103,7 +104,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   useEffect(() => {
     if (startNote && variant === "detail") setNoteSheet(true);
   }, [startNote, variant]);
-  const [, start] = useTransition();
+  const [, start] = useSafeTransition();
   const w = L[lang];
   const toast = useToast();
   const ask = useConfirm();
@@ -149,7 +150,14 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     fire("like");
     setLiked(on);
     setLikes((n) => n + (on ? 1 : -1));
-    start(() => void toggleLike(post.id, on));
+    const undo = () => {
+      setLiked(!on);
+      setLikes((n) => n + (on ? -1 : 1));
+    };
+    start(async () => {
+      const r = await toggleLike(post.id, on);
+      if (!r.ok) undo();
+    }, undo);
   }
   function repost() {
     if (!canAct) return router.push(joinHref());
@@ -158,14 +166,30 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     fire("repost");
     setReposted(on);
     setReposts((n) => n + (on ? 1 : -1));
-    start(() => void toggleRepost(post.id, on));
+    const undo = () => {
+      setReposted(!on);
+      setReposts((n) => n + (on ? -1 : 1));
+    };
+    start(async () => {
+      const r = await toggleRepost(post.id, on);
+      if (!r.ok) {
+        undo();
+        toast({ text: w.failed, error: true });
+      }
+    }, undo);
   }
   function bookmark() {
     if (!canAct) return router.push(joinHref());
     haptic();
     const on = !bookmarked;
     setBookmarked(on);
-    start(() => void toggleBookmark(post.id, on));
+    start(async () => {
+      const r = await toggleBookmark(post.id, on);
+      if (!r.ok) {
+        setBookmarked(!on);
+        toast({ text: w.failed, error: true });
+      }
+    }, () => setBookmarked(!on));
     setMenu(false);
     // The strip says what happened and offers the way to the list, instead of a silent change.
     toast(on ? { text: w.saved, action: { label: w.see, href: "/signets" } } : { text: w.unsaved });
@@ -184,7 +208,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
         haptic("error");
         toast({ text: w.failed, error: true });
       } else toast({ text: w.policySaved });
-    });
+    }, () => setPolicy(was));
   }
   function toggleTucked() {
     setMenu(false);
@@ -200,7 +224,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
         toast({ text: on ? w.replyHidden : w.replyShown });
         router.refresh();
       }
-    });
+    }, () => setTucked(!on));
   }
   // "Pas intéressé": only offered in "Pour vous", on other people's posts.
   // Notes de contexte go on posts that start a conversation, by anyone but their author.
@@ -220,7 +244,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
         haptic("error");
         toast({ text: w.failed, error: true });
       }
-    });
+    }, () => setDismissed(false));
   }
   async function share() {
     const url = `${window.location.origin}${href}`;
@@ -243,7 +267,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
       const r = await pinPost(post.id, on);
       if (!r.ok) setPinned(!on);
       else router.refresh();
-    });
+    }, () => setPinned(!on));
   }
   async function remove() {
     setMenu(false);

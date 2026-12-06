@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import { verifyCode } from "@/lib/auth-actions";
 import { t as dict } from "@/lib/i18n";
 import { CODE_MIN, codeDigits, shouldAutoSubmit } from "@/lib/otp-input";
 import { formatPhone } from "@/lib/phone";
 import { Spinner } from "@/app/components/ui/spinner";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 /** How long before a second code can be asked for. */
 const RESEND_WAIT = 30;
@@ -17,7 +18,7 @@ export function CodeStep({ email, lang, onDone, onResend, onBack, signup }: { em
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [left, setLeft] = useState(0);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const form = useRef<HTMLFormElement>(null);
   const byPhone = !email.includes("@");
 

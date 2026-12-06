@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
     params.set("q", q);
     params.set("lang", viewer.lang === "en" ? "en" : "fr");
   }
-  const res = await fetch(`https://api.giphy.com/v1/gifs/${q ? "search" : "trending"}?${params}`, { next: { revalidate: q ? 600 : 1800 } }).catch(() => null);
+  const res = await fetch(`https://api.giphy.com/v1/gifs/${q ? "search" : "trending"}?${params}`, { next: { revalidate: q ? 600 : 1800 }, signal: AbortSignal.timeout(6000) }).catch(() => null);
   if (!res?.ok) return NextResponse.json({ error: "unavailable" }, { status: 502 });
   const body = (await res.json().catch(() => null)) as { data?: GiphyRow[] } | null;
   const gifs: GifResult[] = [];

@@ -58,7 +58,7 @@ const text = (otp: string, lang: "fr" | "en") =>
     ? `${otp} is your POLITIQUE code. It expires in 10 minutes. Never share it.`
     : `${otp} est votre code POLITIQUE. Il expire dans 10 minutes. Ne le communiquez à personne.`;
 
-async function viaWhatsApp(e164: string, otp: string) {
+async function viaWhatsApp(e164: string, otp: string, signal: AbortSignal) {
   const res = await fetch(`https://graph.facebook.com/v21.0/${env("WHATSAPP_PHONE_NUMBER_ID")}/messages`, {
     method: "POST",
     headers: { Authorization: `Bearer ${env("WHATSAPP_TOKEN")}`, "Content-Type": "application/json" },
@@ -75,18 +75,18 @@ async function viaWhatsApp(e164: string, otp: string) {
         ],
       },
     }),
-    signal: AbortSignal.timeout(8000),
+    signal,
   });
   return res.ok;
 }
 
-async function viaOrange(e164: string, otp: string, lang: "fr" | "en") {
+async function viaOrange(e164: string, otp: string, lang: "fr" | "en", signal: AbortSignal) {
   const basic = Buffer.from(`${env("ORANGE_SMS_CLIENT_ID")}:${env("ORANGE_SMS_CLIENT_SECRET")}`).toString("base64");
   const tok = await fetch("https://api.orange.com/oauth/v3/token", {
     method: "POST",
     headers: { Authorization: `Basic ${basic}`, "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
     body: "grant_type=client_credentials",
-    signal: AbortSignal.timeout(8000),
+    signal,
   });
   if (!tok.ok) return false;
   const { access_token } = (await tok.json()) as { access_token?: string };
@@ -103,12 +103,12 @@ async function viaOrange(e164: string, otp: string, lang: "fr" | "en") {
         outboundSMSTextMessage: { message: text(otp, lang) },
       },
     }),
-    signal: AbortSignal.timeout(8000),
+    signal,
   });
   return res.ok;
 }
 
-async function viaTwilio(e164: string, otp: string, lang: "fr" | "en") {
+async function viaTwilio(e164: string, otp: string, lang: "fr" | "en", signal: AbortSignal) {
   const sid = env("TWILIO_ACCOUNT_SID");
   const form = new URLSearchParams({ To: e164, Body: text(otp, lang) });
   if (env("TWILIO_MESSAGING_SERVICE_SID")) form.set("MessagingServiceSid", env("TWILIO_MESSAGING_SERVICE_SID"));
@@ -117,21 +117,27 @@ async function viaTwilio(e164: string, otp: string, lang: "fr" | "en") {
     method: "POST",
     headers: { Authorization: `Basic ${Buffer.from(`${sid}:${env("TWILIO_AUTH_TOKEN")}`).toString("base64")}`, "Content-Type": "application/x-www-form-urlencoded" },
     body: form,
-    signal: AbortSignal.timeout(8000),
+    signal,
   });
   return res.ok;
 }
 
 /** Tries each configured way in turn; true once one accepted the message. */
 export async function deliverOtp(e164: string, otp: string, lang: "fr" | "en" = "fr"): Promise<{ ok: boolean; via?: string }> {
-  const ways: [string, () => Promise<boolean>][] = [];
-  if (whatsappReady()) ways.push(["whatsapp", () => viaWhatsApp(e164, otp)]);
+  const ways: [string, (signal: AbortSignal) => Promise<boolean>][] = [];
+  if (whatsappReady()) ways.push(["whatsapp", (sig) => viaWhatsApp(e164, otp, sig)]);
   // Orange covers Ivorian numbers best; Twilio reaches numbers abroad.
-  if (orangeReady() && e164.startsWith("+225")) ways.push(["orange", () => viaOrange(e164, otp, lang)]);
-  if (twilioReady()) ways.push(["twilio", () => viaTwilio(e164, otp, lang)]);
-  for (const [via, send] of ways) {
+  if (orangeReady() && e164.startsWith("+225")) ways.push(["orange", (sig) => viaOrange(e164, otp, lang, sig)]);
+  if (twilioReady()) ways.push(["twilio", (sig) => viaTwilio(e164, otp, lang, sig)]);
+  // Supabase gives the hook about 5 seconds in all. Each way gets what is left minus 1.2 s kept
+  // for each way after it, so a slow first provider still leaves time to try the next one.
+  const deadline = Date.now() + 4500;
+  for (let i = 0; i < ways.length; i++) {
+    const [via, send] = ways[i];
+    const left = deadline - Date.now();
+    if (left < 400) break;
     try {
-      if (await send()) return { ok: true, via };
+      if (await send(AbortSignal.timeout(Math.max(1200, left - 1200 * (ways.length - i - 1))))) return { ok: true, via };
     } catch (e) {
       console.error("otp delivery failed", via, (e as Error).message);
     }

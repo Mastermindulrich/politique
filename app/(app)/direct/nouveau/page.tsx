@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Going live: the camera preview, a title, the start button. Members only. */
 export default async function GoLivePage() {
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion?next=/direct/nouveau");
+  if (!viewer) redirect("/connexion?stale=1&next=/direct/nouveau");
   const lang = viewer.lang;
   const t = liveText(lang);
   const can = await liveAvailability();

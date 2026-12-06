@@ -103,7 +103,9 @@ export async function fetchForYou(supabase: SupabaseClient, viewerId: string | n
     offset === 0 ? import("./lives").then((m) => m.fetchLivesNow(supabase, viewerId, 3)).catch(() => [] as FeedPost[]) : Promise.resolve([] as FeedPost[]),
   ]);
   const onAir = lives.map((p) => ({ ...p, reason: "en_direct", created_at_sort: at }));
-  if (error || !data?.length) return onAir;
+  // A failed read is not the end of the feed: the page (or the "Réessayer" strip) asks again.
+  if (error) throw new Error(`feed_for_you: ${error.message}`);
+  if (!data?.length) return onAir;
   const skip = new Set(onAir.map((p) => p.id));
   const ranked = (data as { post_id: string; score: number; reason: string }[]).filter((r) => !skip.has(r.post_id));
   const { data: rows } = await supabase.from("posts").select("*").in("id", ranked.map((r) => r.post_id));
@@ -122,7 +124,8 @@ export async function fetchMutedWords(supabase: SupabaseClient, viewerId: string
 
 /** "Abonnements": chronological posts and reposts from followed accounts. */
 export async function fetchFollowing(supabase: SupabaseClient, viewerId: string, before?: string) {
-  const { data: f } = await supabase.from("follows").select("followee_id").eq("follower_id", viewerId);
+  const { data: f, error } = await supabase.from("follows").select("followee_id").eq("follower_id", viewerId);
+  if (error) throw new Error(`following: ${error.message}`);
   const ids = [viewerId, ...((f ?? []) as { followee_id: string }[]).map((x) => x.followee_id)];
   const cutoff = before ?? new Date().toISOString();
   const [postsRes, repostsRes, muted] = await Promise.all([
@@ -130,6 +133,8 @@ export async function fetchFollowing(supabase: SupabaseClient, viewerId: string,
     supabase.from("reposts").select("post_id, user_id, created_at").in("user_id", ids).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE),
     fetchMutedWords(supabase, viewerId),
   ]);
+  // A failed read is not the end of the feed (see fetchForYou).
+  if (postsRes.error) throw new Error(`following: ${postsRes.error.message}`);
   const posts = (postsRes.data ?? []) as Post[];
   const reposts = (repostsRes.data ?? []) as { post_id: string; user_id: string; created_at: string }[];
   let repostPosts: Post[] = [];
@@ -161,7 +166,9 @@ export async function fetchFollowing(supabase: SupabaseClient, viewerId: string,
 }
 
 export async function fetchPost(supabase: SupabaseClient, id: string, viewerId: string | null) {
-  const { data } = await supabase.from("posts").select("*").eq("id", id).maybeSingle();
+  const { data, error } = await supabase.from("posts").select("*").eq("id", id).maybeSingle();
+  // A malformed id is simply "no such post"; any other failure is not, and must not show a 404.
+  if (error && error.code !== "22P02") throw new Error(`post: ${error.message}`);
   if (!data) return null;
   const [p] = await hydratePosts(supabase, [data as Post], viewerId);
   return p ?? null;

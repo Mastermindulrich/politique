@@ -1,12 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { useConfirm } from "@/app/components/ui/sheet";
 import { useToast } from "@/app/components/ui/toast";
 import { liveApi } from "@/lib/live-api";
 import { setLiveLimits } from "@/lib/owner-actions";
 import type { LiveLimits } from "@/lib/settings";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Lang = "fr" | "en";
 const tr = (lang: Lang, fr: string, en: string) => (lang === "fr" ? fr : en);
@@ -14,7 +15,7 @@ const tr = (lang: Lang, fr: string, en: string) => (lang === "fr" ? fr : en);
 /** The month's ceiling and the best picture quality (site setting 'live_limits'). Owner only. */
 export function LiveLimitsForm({ initial, disabled, lang }: { initial: LiveLimits; disabled?: boolean; lang: Lang }) {
   const router = useRouter();
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const [v, setV] = useState(initial);
   const [state, setState] = useState<"idle" | "saved" | "error">("idle");
   const set = (patch: Partial<LiveLimits>) => {
@@ -69,7 +70,7 @@ export function StopLive({ liveId, name, lang }: { liveId: string; name: string;
   const router = useRouter();
   const confirm = useConfirm();
   const toast = useToast();
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   return (
     <button
       type="button"

@@ -12,6 +12,8 @@ export type ToastInput = {
   /** Red strip for something that failed. */
   error?: boolean;
   ms?: number;
+  /** A button that reloads the page (after a site update), labelled with this text. */
+  reload?: string;
 };
 
 type Show = (t: ToastInput) => void;
@@ -63,6 +65,15 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 >
                   {toast.action.label}
                 </Link>
+              )}
+              {toast.reload && (
+                <button
+                  type="button"
+                  onClick={() => window.location.reload()}
+                  className="tap -my-1 flex-none rounded-full px-2 py-1 font-bold underline underline-offset-2"
+                >
+                  {toast.reload}
+                </button>
               )}
             </div>
           </div>,

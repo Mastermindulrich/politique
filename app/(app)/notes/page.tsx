@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function NotesPage({ searchParams }: { searchParams: Promise<{ vue?: string }> }) {
   const viewer = await getViewer();
-  if (!viewer) redirect("/connexion");
+  if (!viewer) redirect("/connexion?stale=1");
   const lang = viewer.lang;
   const n = NOTE_TEXT[lang];
   const mineTab = (await searchParams).vue === "miennes";

@@ -2,7 +2,7 @@
 
 import { nameHelp, nameOk } from "@/lib/names";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import { emptyVotingPlace, VotingPlaceFields, votingPlaceComplete, type VotingPlace } from "@/app/components/voting-place";
 import { checkHandle } from "@/lib/actions";
 import { requestSignupCode } from "@/lib/auth-actions";
@@ -14,6 +14,7 @@ import { ContactField } from "../contact-field";
 import { LegalLink } from "../legal-link";
 import { normalizePhone } from "@/lib/phone";
 import { Spinner } from "@/app/components/ui/spinner";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 const TYPES: AccountType[] = ["citoyen", "elu", "institution", "media"];
 const TYPE_LABELS: Record<"fr" | "en", Record<AccountType, string>> = {
@@ -35,7 +36,7 @@ export function SignupForm({ lang, phoneEnabled = false, quick }: { lang: "fr" |
   const [type, setType] = useState<AccountType>("citoyen");
   const [place, setPlace] = useState<VotingPlace>(emptyVotingPlace);
   const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const seq = useRef(0);
 
   // Suggest a handle from the name until the person edits it.

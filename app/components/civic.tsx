@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { joinHref } from "@/lib/join";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import {
   addPromiseUpdate, answerInterpellation, closeInterpellation, createInterpellation, createPermanence, createPromise,
   createProposition, setPermanenceStatus, setPropositionStatus, toggleInterpellationVote, togglePropositionVote, voteBarometer,
@@ -11,6 +11,7 @@ import { communes } from "@/lib/ci-geo";
 import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
 import { I } from "./ui/icons";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Lang = "fr" | "en";
 
@@ -31,7 +32,7 @@ export function Reveal({ label, children, signedIn, icon }: { label: string; chi
 
 export function useSubmit() {
   const router = useRouter();
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const [error, setError] = useState(false);
   const run = (fn: () => Promise<{ ok: boolean }>, after?: () => void) =>
     start(async () => {
@@ -84,7 +85,7 @@ export function InterpellationVote({ id, initial, count, lang, signedIn, disable
   const router = useRouter();
   const [on, setOn] = useState(initial);
   const [n, setN] = useState(count);
-  const [, start] = useTransition();
+  const [, start] = useSafeTransition();
   return (
     <button
       type="button"
@@ -101,7 +102,7 @@ export function InterpellationVote({ id, initial, count, lang, signedIn, disable
         start(async () => {
           const r = await toggleInterpellationVote(id, next);
           if (!r.ok) { setOn(!next); setN((x) => x + (next ? -1 : 1)); }
-        });
+        }, () => { setOn(!next); setN((x) => x + (next ? -1 : 1)); });
       }}
       className={`tap flex h-14 w-14 flex-none flex-col items-center justify-center gap-0.5 rounded-2xl border text-[14px] font-bold tabular-nums transition-colors active:scale-95 disabled:opacity-60 ${on ? "border-green bg-green text-white" : "border-line bg-card text-ink hover:border-green/60 hover:bg-green-soft/40"}`}
     >
@@ -288,7 +289,7 @@ export function PropositionVote({ id, initial, count, lang, signedIn }: { id: st
   const router = useRouter();
   const [on, setOn] = useState(initial);
   const [n, setN] = useState(count);
-  const [, start] = useTransition();
+  const [, start] = useSafeTransition();
   return (
     <button
       type="button"
@@ -302,7 +303,7 @@ export function PropositionVote({ id, initial, count, lang, signedIn }: { id: st
         start(async () => {
           const r = await togglePropositionVote(id, next);
           if (!r.ok) { setOn(!next); setN((x) => x + (next ? -1 : 1)); }
-        });
+        }, () => { setOn(!next); setN((x) => x + (next ? -1 : 1)); });
       }}
       className={`tap flex h-14 w-14 flex-none flex-col items-center justify-center gap-0.5 rounded-2xl border text-[14px] font-bold tabular-nums transition-colors active:scale-95 ${on ? "border-green bg-green text-white" : "border-line bg-card text-ink hover:border-green/60 hover:bg-green-soft/40"}`}
     >

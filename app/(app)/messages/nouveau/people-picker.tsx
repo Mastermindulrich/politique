@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { Avatar } from "@/app/components/ui/avatar";
 import { VerifiedBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
@@ -9,6 +9,7 @@ import { startConversation } from "@/lib/actions";
 import { createGroup, searchPeople } from "@/lib/social-actions";
 import { t as dict } from "@/lib/i18n";
 import { errorText, social } from "@/lib/i18n-social";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Person = Awaited<ReturnType<typeof searchPeople>>[number];
 
@@ -22,7 +23,7 @@ export function PeoplePicker({ lang }: { lang: "fr" | "en" }) {
   const [picked, setPicked] = useState<Person[]>([]);
   const [title, setTitle] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
 
   useEffect(() => {
     const term = q.trim();

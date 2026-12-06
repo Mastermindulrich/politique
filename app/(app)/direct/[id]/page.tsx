@@ -13,7 +13,7 @@ const UUID = /^[0-9a-f-]{36}$/;
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   if (!UUID.test(id)) return {};
-  const post = await fetchPost(await createClient(), id, null);
+  const post = await fetchPost(await createClient(), id, null).catch(() => null);
   // Link previews are fetched without a language cookie, so they stay in French.
   const fr = (await getLang()) === "fr";
   if (!post || post.deleted_at) return { title: fr ? "En direct" : "Live" };

@@ -1,14 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { FollowButton } from "@/app/components/follow-button";
 import { ReportDialog } from "@/app/components/post/report-dialog";
 import { I } from "@/app/components/ui/icons";
 import { ActionSheet, useConfirm, type SheetAction } from "@/app/components/ui/sheet";
+import { useToast } from "@/app/components/ui/toast";
 import { haptic } from "@/lib/haptics";
 import { moderate, startConversation, toggleBlock, toggleMute } from "@/lib/actions";
 import { t as dict } from "@/lib/i18n";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Props = { userId: string; lang: "fr" | "en"; signedIn: boolean; following: boolean; blocked: boolean; muted: boolean; isModerator: boolean; suspended: boolean; blockedMe?: boolean };
 
@@ -17,12 +19,13 @@ export function ProfileActions({ userId, lang, signedIn, following, blocked: b0,
   const fr = lang === "fr";
   const router = useRouter();
   const ask = useConfirm();
+  const toast = useToast();
   const [menu, setMenu] = useState(false);
   const [phone, setPhone] = useState(false);
   const [blocked, setBlocked] = useState(b0);
   const [muted, setMuted] = useState(m0);
   const [report, setReport] = useState(false);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
 
   // On a phone the menu rises from the bottom edge, where the thumb already is; on a wide screen
   // it stays the small panel hanging under the button.
@@ -37,7 +40,13 @@ export function ProfileActions({ userId, lang, signedIn, following, blocked: b0,
   const toggleMuted = () => {
     const on = !muted;
     setMuted(on);
-    start(() => void toggleMute(userId, on));
+    start(async () => {
+      const r = await toggleMute(userId, on);
+      if (!r.ok) {
+        setMuted(!on);
+        toast({ text: fr ? "Ça n'a pas marché. Réessayez." : "That didn't work. Try again.", error: true });
+      }
+    }, () => setMuted(!on));
   };
 
   // Blocking, suspending and banning are asked for first: they are not something to do by mistake.
@@ -53,9 +62,14 @@ export function ProfileActions({ userId, lang, signedIn, following, blocked: b0,
       }))) return;
       setBlocked(on);
       start(async () => {
-        await toggleBlock(userId, on);
+        const r = await toggleBlock(userId, on);
+        if (!r.ok) {
+          setBlocked(!on);
+          toast({ text: fr ? "Ça n'a pas marché. Réessayez." : "That didn't work. Try again.", error: true });
+          return;
+        }
         router.refresh();
-      });
+      }, () => setBlocked(!on));
     })();
 
   const askThenModerate = (action: "suspend" | "ban" | "unban") =>

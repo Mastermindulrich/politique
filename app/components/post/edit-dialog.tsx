@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { editPost, getPostEdits } from "@/lib/social-actions";
 import { haptic } from "@/lib/haptics";
 import { Sheet } from "../ui/sheet";
 import { errorText, social } from "@/lib/i18n-social";
 import { t as dict, formatDate } from "@/lib/i18n";
 import type { LinkPreview } from "@/lib/types";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 const MAX = 500;
 type Lang = "fr" | "en";
@@ -29,7 +30,7 @@ export function EditDialog({ postId, text, lang, onClose, onSaved }: { postId: s
   const s = social(lang);
   const [value, setValue] = useState(text);
   const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const left = MAX - value.length;
   const canSave = !pending && left >= 0 && value.trim() !== text.trim();
 

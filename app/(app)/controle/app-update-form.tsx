@@ -1,9 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { setAppUpdate } from "@/lib/owner-actions";
 import type { AppUpdate } from "@/lib/settings";
+import { useSafeTransition } from "@/lib/safe-transition";
 
 type Lang = "fr" | "en";
 const tr = (lang: Lang, fr: string, en: string) => (lang === "fr" ? fr : en);
@@ -11,7 +12,7 @@ const tr = (lang: Lang, fr: string, en: string) => (lang === "fr" ? fr : en);
 /** Minimum build per platform and the update links (site setting 'app_update'). Owner only. */
 export function AppUpdateForm({ initial, latest, disabled, lang }: { initial: AppUpdate; latest: { ios: number; android: number }; disabled?: boolean; lang: Lang }) {
   const router = useRouter();
-  const [pending, start] = useTransition();
+  const [pending, start] = useSafeTransition();
   const [v, setV] = useState(initial);
   const [state, setState] = useState<"idle" | "saved" | "error">("idle");
   const set = (patch: Partial<AppUpdate>) => {
