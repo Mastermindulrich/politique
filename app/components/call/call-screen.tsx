@@ -1,7 +1,7 @@
 "use client";
 
 import { SmartImg } from "@/app/components/ui/smart-img";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Avatar } from "@/app/components/ui/avatar";
 import { useScrollLock } from "@/app/components/ui/sheet";
@@ -14,6 +14,7 @@ import { haptic } from "@/lib/haptics";
 import type { CallView } from "./call-provider";
 import { Bars, CallIcons, MORE_REACTIONS, MoreIcons, QUICK_REACTIONS, ReactionsLayer, useCallQuality, useDragToCorner, type Corner, type FloatingReaction } from "./call-parts";
 import { EffectsPanel } from "./effects-panel";
+import { useMediaEl } from "./use-media-el";
 import { AddPersonSheet, GroupGrid } from "./group-parts";
 import type { Peer } from "@/lib/call-actions";
 
@@ -34,17 +35,6 @@ function useTimer(start: number | null) {
   return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
-/** Plays a MediaStream in a <video> or <audio>, keeping srcObject in sync. */
-function useStream<T extends HTMLMediaElement>(stream: MediaStream | null, tick: unknown) {
-  const ref = useRef<T>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (el.srcObject !== stream) el.srcObject = stream;
-    if (stream) void el.play().catch(() => {});
-  }, [stream, tick]);
-  return ref;
-}
 
 /** A round button of the incoming-call screen (Decline / Answer), with its label below. */
 function Big({ label, onClick, tone, children }: { label: string; onClick: () => void; tone: "red" | "green"; children: React.ReactNode }) {
@@ -74,9 +64,10 @@ function Ctl({ label, onClick, on = false, red = false, children, pressed }: { l
   );
 }
 
+// Top corners sit below the round buttons on the right (add someone, chat), so my video never covers them.
 const CORNER_TILE: Record<Corner, string> = {
-  tl: "left-3 top-[calc(max(env(safe-area-inset-top),12px)+64px)]",
-  tr: "right-3 top-[calc(max(env(safe-area-inset-top),12px)+64px)]",
+  tl: "left-3 top-[calc(max(env(safe-area-inset-top),14px)+116px)]",
+  tr: "right-3 top-[calc(max(env(safe-area-inset-top),14px)+116px)]",
   bl: "left-3 bottom-[calc(max(env(safe-area-inset-bottom),16px)+104px)]",
   br: "right-3 bottom-[calc(max(env(safe-area-inset-bottom),16px)+104px)]",
 };
@@ -132,7 +123,7 @@ export function CallScreen(p: CallScreenProps) {
   const router = useRouter();
   const timer = useTimer(view.phase === "active" ? view.startedAt : null);
   const remoteTick = remote?.getTracks().map((x) => x.id).join() ?? "";
-  const remoteAudio = useStream<HTMLAudioElement>(remote, remoteTick);
+  const remoteAudio = useMediaEl<HTMLAudioElement>(remote, remoteTick);
   const localTick = local?.getVideoTracks()[0]?.id;
   const [touch, setTouch] = useState(false);
   useEffect(() => setTouch(window.matchMedia("(pointer: coarse)").matches), []);
@@ -151,6 +142,8 @@ export function CallScreen(p: CallScreenProps) {
   const group = view.group;
   const [floatOk, setFloatOk] = useState(false);
   useEffect(() => setFloatOk(canFloat()), []);
+  // The floating window never outlives the call or their video.
+  useEffect(() => () => leaveFloat(), []);
   const gridMode = Boolean(group) && view.phase !== "incoming" && view.phase !== "ended";
   const groupName = group ? group.title || [...group.members.map((m) => m.peer.display_name), ...group.invited.filter((p) => !group.members.some((m) => m.peer.id === p.id)).map((p) => p.display_name)].slice(0, 3).join(", ") || t.groupCall : "";
   const title = group ? (view.phase === "incoming" ? group.title || peer?.display_name || t.groupCall : groupName) : peer?.display_name ?? "";
@@ -162,6 +155,9 @@ export function CallScreen(p: CallScreenProps) {
   const smallLocal = showLocalVideo && !bigLocal;
   const smallRemote = showRemoteVideo && bigLocal;
   const videoMode = bigLocal || bigRemote || gridMode;
+  useEffect(() => {
+    if (!showRemoteVideo || view.phase === "ended") leaveFloat();
+  }, [showRemoteVideo, view.phase]);
 
   // Ended: come back full size so "Call ended" is seen; no call: reset for the next one.
   useEffect(() => {
@@ -232,7 +228,7 @@ export function CallScreen(p: CallScreenProps) {
     ? "pointer-events-none fixed inset-0 z-[90]"
     : "fixed inset-0 z-[80] flex items-center justify-center bg-black/60 sm:p-6";
   const panel = mini
-    ? `pointer-events-auto absolute ${CORNER_MINI[miniCorner]} cursor-pointer overflow-hidden rounded-[22px] bg-[#0E1012] text-white shadow-[0_12px_40px_rgba(0,0,0,.45)] ring-1 ring-white/15 ${videoMode && !gridMode ? "h-[168px] w-[112px] lg:h-[200px] lg:w-[150px]" : "h-[64px] w-[214px]"}`
+    ? `call-vclip pointer-events-auto absolute ${CORNER_MINI[miniCorner]} cursor-pointer overflow-hidden rounded-[22px] bg-[#0E1012] text-white shadow-[0_12px_40px_rgba(0,0,0,.45)] ring-1 ring-white/15 ${videoMode && !gridMode ? "h-[168px] w-[112px] lg:h-[200px] lg:w-[150px]" : "h-[64px] w-[214px]"}`
     : "relative flex h-full w-full flex-col overflow-hidden bg-[#0E1012] text-white sm:h-[min(820px,92vh)] sm:max-w-[480px] sm:rounded-[28px] sm:shadow-2xl";
   const bigVideo = "absolute inset-0 h-full w-full bg-black";
   const tileVideo = mini ? "hidden" : "h-full w-full bg-black object-cover";
@@ -344,7 +340,7 @@ export function CallScreen(p: CallScreenProps) {
                 <div
                   ref={tileRef}
                   data-keep
-                  className={`absolute z-20 ${CORNER_TILE[tileCorner]} aspect-[3/4] w-[108px] touch-none select-none overflow-hidden rounded-[20px] bg-black shadow-[0_10px_30px_rgba(0,0,0,.45)] ring-1 ring-white/20 sm:w-[136px]`}
+                  className={`call-vclip absolute z-20 ${CORNER_TILE[tileCorner]} aspect-[3/4] w-[108px] touch-none select-none overflow-hidden rounded-[20px] bg-black shadow-[0_10px_30px_rgba(0,0,0,.45)] ring-1 ring-white/20 sm:w-[136px]`}
                 >
                   {smallLocal && <StreamVideo stream={local} tick={localTick} label={t.you} className={`${tileVideo} ${mirrorLocal ? "-scale-x-100" : ""}`} />}
                   {smallRemote && <StreamVideo remote stream={remote} tick={remoteTick} className={tileVideo} />}
@@ -362,6 +358,9 @@ export function CallScreen(p: CallScreenProps) {
                   )}
                 </div>
               )}
+
+              {/* A soft dim behind the open panel, so it never reads on top of their name or photo; a tap closes it. */}
+              {(sheet === "more" || sheet === "quality" || sheet === "lock") && <div aria-hidden="true" className="absolute inset-0 z-[15] bg-black/50" />}
 
               {/* ---------- the "More" panel: reactions + extra actions ---------- */}
               {sheet === "more" && (
@@ -393,7 +392,7 @@ export function CallScreen(p: CallScreenProps) {
                       {view.camOn && (
                         <MenuRow icon={<MoreIcons.sparkles className="h-5 w-5" />} label={t.effects} onClick={() => setSheet("effects")} />
                       )}
-                      {floatOk && !group && remote && view.phase === "active" && (
+                      {floatOk && !group && showRemoteVideo && view.phase === "active" && (
                         <MenuRow icon={<MoreIcons.minimize className="h-5 w-5" />} label={t.floatWindow} sub={t.floatHint} onClick={() => { floatRemote(); setSheet(null); }} />
                       )}
                       {p.canShare && (
@@ -544,15 +543,33 @@ function MenuRow({ icon, label, sub, onClick }: { icon: React.ReactNode; label: 
 
 /** One video element playing a stream (each place a video can appear has its own). */
 function StreamVideo({ stream, tick, className, label, remote }: { stream: MediaStream | null; tick: unknown; className: string; label?: string; remote?: boolean }) {
-  const ref = useStream<HTMLVideoElement>(stream, tick);
-  return <video ref={ref} autoPlay playsInline muted aria-label={label} data-remote={remote ? "" : undefined} className={className} />;
+  const ref = useMediaEl<HTMLVideoElement>(stream, tick);
+  return (
+    <video
+      ref={ref}
+      autoPlay
+      playsInline
+      muted
+      disablePictureInPicture
+      disableRemotePlayback
+      x-webkit-airplay="deny"
+      aria-label={label}
+      data-remote={remote ? "" : undefined}
+      className={className}
+    />
+  );
 }
 
 type PipVideo = HTMLVideoElement & { webkitSupportsPresentationMode?: (m: string) => boolean; webkitSetPresentationMode?: (m: string) => void };
 
-/** Whether this browser can float a video above other apps (iPhone, Mac Safari, Chrome). */
+/**
+ * Whether to offer the floating window: computers only (Chrome, Edge, Safari on a Mac). On iPhone
+ * and in the apps the system window cannot play a call's live video (it showed a grey window with a
+ * spinner that stayed after hanging up), so it is not offered there.
+ */
 function canFloat(): boolean {
   if (typeof document === "undefined") return false;
+  if (/PolitiqueApp\//.test(navigator.userAgent) || window.matchMedia("(pointer: coarse)").matches || /iPhone|iPad|Android/.test(navigator.userAgent)) return false;
   if ((document as Document & { pictureInPictureEnabled?: boolean }).pictureInPictureEnabled) return true;
   const v = document.createElement("video") as PipVideo;
   return typeof v.webkitSupportsPresentationMode === "function" && v.webkitSupportsPresentationMode("picture-in-picture");
@@ -565,9 +582,26 @@ function canFloat(): boolean {
 function floatRemote() {
   const v = document.querySelector<PipVideo>("video[data-remote]");
   if (!v) return;
+  // Our own players refuse it by default (so the system never floats one by itself).
+  v.disablePictureInPicture = false;
+  const back = () => {
+    v.disablePictureInPicture = true;
+    v.removeEventListener("leavepictureinpicture", back);
+  };
+  v.addEventListener("leavepictureinpicture", back);
   if (typeof v.requestPictureInPicture === "function") {
-    v.requestPictureInPicture().catch(() => v.webkitSetPresentationMode?.("picture-in-picture"));
+    v.requestPictureInPicture().catch(() => back());
   } else {
     v.webkitSetPresentationMode?.("picture-in-picture");
   }
+}
+
+/** Closes the floating window (call over, their video gone). */
+function leaveFloat() {
+  if (typeof document === "undefined") return;
+  const d = document as Document & { pictureInPictureElement?: Element | null; exitPictureInPicture?: () => Promise<void> };
+  if (d.pictureInPictureElement) void d.exitPictureInPicture?.().catch(() => {});
+  document.querySelectorAll<PipVideo & { webkitPresentationMode?: string }>("video").forEach((v) => {
+    if (v.webkitPresentationMode === "picture-in-picture") v.webkitSetPresentationMode?.("inline");
+  });
 }

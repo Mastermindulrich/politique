@@ -188,10 +188,11 @@ function vision() {
   return visionP;
 }
 async function withGpuFallback<T>(make: (d: "GPU" | "CPU") => Promise<T>): Promise<T> {
+  const [first, second]: ("GPU" | "CPU")[] = preferCpu() ? ["CPU", "GPU"] : ["GPU", "CPU"];
   try {
-    return await make("GPU");
+    return await make(first);
   } catch {
-    return make("CPU");
+    return make(second);
   }
 }
 function segmenter() {
@@ -226,25 +227,34 @@ function faceMarker() {
 const VS = `#version 300 es
 in vec2 p; out vec2 v;
 void main(){ v = vec2((p.x+1.)*.5, (1.-p.y)*.5); gl_Position = vec4(p,0.,1.); }`;
+// uVid is the full camera frame; uCrop maps the output picture onto it ("cover", centred), so the
+// output keeps one fixed size whatever the camera sends. uSmall is the same picture, small (about
+// 320 px), for the blurs: sampling it is cheap and needs no mipmaps (generating mipmaps of a camera
+// texture every frame is slow on phones and unreliable on iPhone).
 const FS = `#version 300 es
 precision highp float;
 in vec2 v; out vec4 o;
-uniform sampler2D uVid, uMask, uBg;
+uniform sampler2D uVid, uMask, uBg, uSmall;
 uniform int uBgMode; uniform float uBlur, uTouch, uLow;
 uniform vec3 uR, uG, uB; uniform vec3 uOff;
-uniform vec4 uBgMap;
-vec3 blurAt(vec2 q, float lod){
-  vec2 px = exp2(lod) / vec2(textureSize(uVid, 0));
-  vec3 s = vec3(0.);
-  for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) s += textureLod(uVid, q + vec2(x, y) * px, lod).rgb;
-  return s / 9.;
+uniform vec4 uBgMap, uCrop; uniform vec2 uPx;
+vec3 blurS(vec2 q, float r){
+  vec3 s = texture(uSmall, q).rgb;
+  for (int i = 0; i < 12; i++) {
+    float a = float(i) * .5235988 + (r > 2. ? .26 : 0.);
+    vec2 d = vec2(cos(a), sin(a)) * uPx;
+    s += texture(uSmall, q + d * r).rgb;
+    s += texture(uSmall, q + d * r * .62).rgb;
+    s += texture(uSmall, q + d * r * .3).rgb;
+  }
+  return s / 37.;
 }
 void main(){
-  vec3 c = texture(uVid, v).rgb;
+  vec3 c = texture(uVid, v * uCrop.xy + uCrop.zw).rgb;
   float m = 1.;
   if (uBgMode > 0) m = smoothstep(.35, .75, texture(uMask, v).r);
-  if (uTouch > 0.) { vec3 b = blurAt(v, 1.6); float d = length(c - b); c = mix(c, b, uTouch * exp(-d * d * 60.) * m); }
-  if (uBgMode == 1) c = mix(blurAt(v, uBlur), c, m);
+  if (uTouch > 0.) { vec3 b = blurS(v, 1.4); float d = length(c - b); c = mix(c, b, uTouch * exp(-d * d * 60.) * m); }
+  if (uBgMode == 1) c = mix(blurS(v, uBlur), c, m);
   else if (uBgMode == 2) c = mix(texture(uBg, v * uBgMap.xy + uBgMap.zw).rgb, c, m);
   if (uLow > 0.) c = min(pow(c, vec3(1. / (1. + uLow * .8))) * (1. + uLow * .12), 1.);
   c = vec3(dot(uR, c), dot(uG, c), dot(uB, c)) + uOff;
@@ -252,6 +262,19 @@ void main(){
 }`;
 
 type Pt = { x: number; y: number };
+
+/** Long side of the picture sent with effects on: plenty for a phone screen, and keeps the phone cool. */
+const OUT_LONG = 960;
+/** Long side of the small copy the blurs and the face and background models work on. */
+const SMALL_LONG = 320;
+
+/** iPhone and Mac Safari run MediaPipe more reliably on the processor than on the graphics chip. */
+function preferCpu() {
+  const ua = typeof navigator === "undefined" ? "" : navigator.userAgent;
+  return /AppleWebKit/.test(ua) && !/Chrome|Chromium|CriOS|Android|Edg\//.test(ua);
+}
+
+const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
 
 export class EffectsEngine {
   private state: EffectsState = NO_EFFECTS;
@@ -261,12 +284,17 @@ export class EffectsEngine {
   private glCanvas: HTMLCanvasElement | null = null;
   private out2d: HTMLCanvasElement | null = null;
   private ctx: CanvasRenderingContext2D | null = null;
-  private prog: WebGLProgram | null = null;
-  private tex: { vid: WebGLTexture; mask: WebGLTexture; bg: WebGLTexture } | null = null;
+  private small: HTMLCanvasElement | null = null;
+  private sctx: CanvasRenderingContext2D | null = null;
+  private tex: { vid: WebGLTexture; mask: WebGLTexture; bg: WebGLTexture; small: WebGLTexture } | null = null;
   private uni: Record<string, WebGLUniformLocation | null> = {};
   private outTrack: MediaStreamTrack | null = null;
   private running = false;
+  private broken = false;
   private frameReq = 0;
+  private watchdog = 0;
+  private lastFrameAt = 0;
+  private frameNo = 0;
   private seg: Segmenter | null = null;
   private face: FaceMarker | null = null;
   private mask: Uint8Array | null = null;
@@ -275,27 +303,57 @@ export class EffectsEngine {
   private bgSize = { w: 1, h: 1 };
   private photo: ImageBitmap | null = null;
   private pts: Pt[] | null = null;
+  private ptsAt = 0;
   private lastTs = 0;
+  /** The picture's size, fixed while the engine runs (a canvas track keeps the size it started with on iPhone). */
   private w = 0;
   private h = 0;
   onStatus: (s: EffectsStatus) => void = () => {};
+  /** The engine can no longer draw (graphics memory taken back by the phone): send the plain camera. */
+  onFail: () => void = () => {};
+
+  get failed() {
+    return this.broken;
+  }
 
   /** Starts (or updates) the effects on this camera track and returns the track to send. */
   async start(input: MediaStreamTrack, state: EffectsState): Promise<MediaStreamTrack> {
+    if (this.broken) throw new Error("effects-broken");
     this.state = state;
-    if (!this.running) this.setup();
+    if (!this.gl) this.setup();
     if (this.input !== input) {
       this.input = input;
       this.video!.srcObject = new MediaStream([input]);
       await this.video!.play().catch(() => {});
     }
+    if (!this.w) {
+      // The canvas must have its final size BEFORE its track is made: Safari keeps the size a canvas
+      // had when captureStream was called (the default 300 x 150, which stretched and blurred the picture).
+      const { w, h } = await this.cameraSize(input);
+      const k = Math.min(1, OUT_LONG / Math.max(w, h));
+      this.w = even(w * k);
+      this.h = even(h * k);
+      this.glCanvas!.width = this.out2d!.width = this.w;
+      this.glCanvas!.height = this.out2d!.height = this.h;
+      const ks = SMALL_LONG / Math.max(this.w, this.h);
+      this.small!.width = even(this.w * ks);
+      this.small!.height = even(this.h * ks);
+      this.gl!.viewport(0, 0, this.w, this.h);
+      this.bgId = null;
+      this.mask = null;
+      this.ctx!.fillStyle = "#000";
+      this.ctx!.fillRect(0, 0, this.w, this.h);
+    }
     if (!this.outTrack || this.outTrack.readyState === "ended") {
       this.outTrack = (this.out2d as HTMLCanvasElement & { captureStream(fps?: number): MediaStream }).captureStream(30).getVideoTracks()[0];
+      if (!this.outTrack) throw new Error("capture");
       (this.outTrack as MediaStreamTrack & { contentHint?: string }).contentHint = "motion";
     }
     if (!this.running) {
       this.running = true;
+      this.lastFrameAt = performance.now();
       this.loop();
+      this.watchdog = window.setInterval(this.watch, 1000);
     }
     void this.loadModels();
     return this.outTrack;
@@ -313,15 +371,56 @@ export class EffectsEngine {
     this.bgId = null;
   }
 
+  /** Back from another app or the lock screen: the hidden player may have been paused. */
+  resume() {
+    if (this.running && this.video?.paused) void this.video.play().catch(() => {});
+  }
+
   stop() {
     this.running = false;
-    if (this.video && "cancelVideoFrameCallback" in this.video) (this.video as HTMLVideoElement & { cancelVideoFrameCallback(h: number): void }).cancelVideoFrameCallback(this.frameReq);
-    cancelAnimationFrame(this.frameReq);
+    window.clearInterval(this.watchdog);
+    this.cancelFrame();
     this.outTrack?.stop();
     this.outTrack = null;
     if (this.video) this.video.srcObject = null;
     this.input = null;
+    // The next start sizes the picture again (the next camera may be held the other way).
+    this.w = this.h = 0;
+    this.pts = null;
   }
+
+  /** The camera's picture size, read from the first frame (or the track's settings). */
+  private async cameraSize(input: MediaStreamTrack): Promise<{ w: number; h: number }> {
+    const v = this.video!;
+    const t0 = performance.now();
+    while (!(v.videoWidth && v.videoHeight) && performance.now() - t0 < 2500) await new Promise((r) => window.setTimeout(r, 40));
+    if (v.videoWidth && v.videoHeight) return { w: v.videoWidth, h: v.videoHeight };
+    const s = input.getSettings?.() ?? {};
+    if (s.width && s.height) {
+      // Settings give the sensor's landscape size; a phone held upright shows it upright.
+      const portrait = typeof window !== "undefined" && window.innerHeight > window.innerWidth;
+      const [a, b] = [Math.max(s.width, s.height), Math.min(s.width, s.height)];
+      return portrait ? { w: b, h: a } : { w: a, h: b };
+    }
+    return { w: 720, h: 1280 };
+  }
+
+  private cancelFrame() {
+    const v = this.video as (HTMLVideoElement & { cancelVideoFrameCallback?: (h: number) => void }) | null;
+    v?.cancelVideoFrameCallback?.(this.frameReq);
+    cancelAnimationFrame(this.frameReq);
+  }
+
+  private watch = () => {
+    if (!this.running || !this.video) return;
+    if (this.video.paused) void this.video.play().catch(() => {});
+    // No frame for 2 s while the camera is live: the frame callback was lost, start the loop again.
+    if (performance.now() - this.lastFrameAt > 2000 && this.input?.readyState === "live" && !document.hidden) {
+      this.cancelFrame();
+      this.lastFrameAt = performance.now();
+      this.loop();
+    }
+  };
 
   private async loadModels() {
     const needSeg = this.state.bg !== "none" && !this.seg;
@@ -343,13 +442,30 @@ export class EffectsEngine {
     video.muted = true;
     video.playsInline = true;
     video.setAttribute("playsinline", "");
+    video.setAttribute("muted", "");
+    (video as HTMLVideoElement & { disablePictureInPicture?: boolean }).disablePictureInPicture = true;
+    // In the page (but invisible): iPhone may stop decoding a camera player that is not in the page.
+    const host = document.createElement("div");
+    host.setAttribute("aria-hidden", "true");
+    host.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:0.01;pointer-events:none;z-index:-1";
+    video.style.cssText = "width:2px;height:2px";
+    host.appendChild(video);
+    document.body.appendChild(host);
     this.video = video;
     this.glCanvas = document.createElement("canvas");
     this.out2d = document.createElement("canvas");
     this.ctx = this.out2d.getContext("2d");
+    this.small = document.createElement("canvas");
+    this.sctx = this.small.getContext("2d", { willReadFrequently: false });
     const gl = this.glCanvas.getContext("webgl2", { preserveDrawingBuffer: true, premultipliedAlpha: false, antialias: false });
-    if (!gl) throw new Error("webgl2");
-    this.gl = gl;
+    if (!gl || !this.ctx || !this.sctx) throw new Error("webgl2");
+    this.glCanvas.addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      this.broken = true;
+      this.stop();
+      this.onStatus("error");
+      this.onFail();
+    });
     const sh = (type: number, src: string) => {
       const s = gl.createShader(type)!;
       gl.shaderSource(s, src);
@@ -363,29 +479,31 @@ export class EffectsEngine {
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || "link");
     gl.useProgram(prog);
-    this.prog = prog;
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, "p");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const mk = (unit: number, mip: boolean) => {
+    const mk = (unit: number) => {
       const t = gl.createTexture()!;
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
       return t;
     };
-    this.tex = { vid: mk(0, true), mask: mk(1, false), bg: mk(2, false) };
-    for (const n of ["uVid", "uMask", "uBg", "uBgMode", "uBlur", "uTouch", "uLow", "uR", "uG", "uB", "uOff", "uBgMap"]) this.uni[n] = gl.getUniformLocation(prog, n);
+    this.tex = { vid: mk(0), mask: mk(1), bg: mk(2), small: mk(3) };
+    for (const n of ["uVid", "uMask", "uBg", "uSmall", "uBgMode", "uBlur", "uTouch", "uLow", "uR", "uG", "uB", "uOff", "uBgMap", "uCrop", "uPx"]) this.uni[n] = gl.getUniformLocation(prog, n);
     gl.uniform1i(this.uni.uVid, 0);
     gl.uniform1i(this.uni.uMask, 1);
     gl.uniform1i(this.uni.uBg, 2);
+    gl.uniform1i(this.uni.uSmall, 3);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    this.gl = gl;
   }
 
   private loop = () => {
@@ -404,39 +522,45 @@ export class EffectsEngine {
     const gl = this.gl!;
     const vw = video.videoWidth;
     const vh = video.videoHeight;
-    if (!vw || !vh || video.readyState < 2) return;
-    // Long side at most 960 px: plenty for a phone screen, and keeps the phone cool.
-    const k = Math.min(1, 960 / Math.max(vw, vh));
-    const w = Math.round((vw * k) / 2) * 2;
-    const h = Math.round((vh * k) / 2) * 2;
-    if (w !== this.w || h !== this.h) {
-      this.w = w;
-      this.h = h;
-      this.glCanvas!.width = this.out2d!.width = w;
-      this.glCanvas!.height = this.out2d!.height = h;
-      gl.viewport(0, 0, w, h);
-      this.bgId = null;
-    }
+    if (!vw || !vh || video.readyState < 2 || !this.w) return;
+    this.lastFrameAt = performance.now();
+    const w = this.w;
+    const h = this.h;
+    // "Cover": the part of the camera frame that fills our fixed picture, centred.
+    const ra = w / h;
+    let sw = vw;
+    let sh = vh;
+    if (vw / vh > ra) sw = vh * ra;
+    else sh = vw / ra;
+    const sx = (vw - sw) / 2;
+    const sy = (vh - sh) / 2;
+    const small = this.small!;
+    this.sctx!.drawImage(video, sx, sy, sw, sh, 0, 0, small.width, small.height);
+
     const s = this.state;
     let ts = performance.now();
     if (ts <= this.lastTs) ts = this.lastTs + 1;
     this.lastTs = ts;
+    this.frameNo++;
 
-    // Background: person mask from the segmenter.
+    // Background: person mask from the segmenter, computed on the small copy (same framing as the output).
     let bgMode = 0;
     if (s.bg !== "none" && this.seg) {
-      this.seg.segmentForVideo(video, ts, (r) => {
-        const m = r.confidenceMasks?.[0];
-        if (!m) return;
-        const f = m.getAsFloat32Array();
-        if (!this.mask || this.mask.length !== f.length) this.mask = new Uint8Array(f.length);
-        for (let i = 0; i < f.length; i++) this.mask[i] = f[i] * 255;
-        this.maskSize = { w: m.width, h: m.height };
-      });
+      try {
+        this.seg.segmentForVideo(small, ts, (r) => {
+          const m = r.confidenceMasks?.[0];
+          if (!m) return;
+          const f = m.getAsFloat32Array();
+          if (!this.mask || this.mask.length !== f.length) this.mask = new Uint8Array(f.length);
+          for (let i = 0; i < f.length; i++) this.mask[i] = f[i] * 255;
+          this.maskSize = { w: m.width, h: m.height };
+        });
+      } catch (e) {
+        console.warn("effects: segmentation failed", e);
+      }
       if (this.mask) {
         gl.activeTexture(gl.TEXTURE1);
         gl.bindTexture(gl.TEXTURE_2D, this.tex!.mask);
-        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, this.maskSize.w, this.maskSize.h, 0, gl.RED, gl.UNSIGNED_BYTE, this.mask);
         bgMode = s.bg === "blur" || s.bg === "blurLight" ? 1 : 2;
         if (bgMode === 2) this.prepareBg(s.bg);
@@ -446,24 +570,29 @@ export class EffectsEngine {
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, this.tex!.vid);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
-    gl.generateMipmap(gl.TEXTURE_2D);
+    if (s.touch || bgMode === 1) {
+      gl.activeTexture(gl.TEXTURE3);
+      gl.bindTexture(gl.TEXTURE_2D, this.tex!.small);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, small);
+    }
 
     const m = MATRICES[s.filter] ?? ID;
     gl.uniform3f(this.uni.uR, m[0], m[1], m[2]);
     gl.uniform3f(this.uni.uG, m[4], m[5], m[6]);
     gl.uniform3f(this.uni.uB, m[8], m[9], m[10]);
     gl.uniform3f(this.uni.uOff, m[3], m[7], m[11]);
+    gl.uniform4f(this.uni.uCrop, sw / vw, sh / vh, sx / vw, sy / vh);
+    gl.uniform2f(this.uni.uPx, 1 / small.width, 1 / small.height);
     gl.uniform1i(this.uni.uBgMode, bgMode);
-    gl.uniform1f(this.uni.uBlur, s.bg === "blurLight" ? 3.2 : 4.6);
-    gl.uniform1f(this.uni.uTouch, s.touch ? 0.75 : 0);
+    gl.uniform1f(this.uni.uBlur, s.bg === "blurLight" ? 3.5 : 7);
+    gl.uniform1f(this.uni.uTouch, s.touch ? 0.7 : 0);
     gl.uniform1f(this.uni.uLow, s.lowLight ? 1 : 0);
     if (bgMode === 2) {
       // "cover": fill the frame with the background, cropping what sticks out
-      const ra = w / h;
       const rb = this.bgSize.w / this.bgSize.h;
-      const sx = ra < rb ? ra / rb : 1;
-      const sy = ra < rb ? 1 : rb / ra;
-      gl.uniform4f(this.uni.uBgMap, sx, sy, (1 - sx) / 2, (1 - sy) / 2);
+      const bx = ra < rb ? ra / rb : 1;
+      const by = ra < rb ? 1 : rb / ra;
+      gl.uniform4f(this.uni.uBgMap, bx, by, (1 - bx) / 2, (1 - by) / 2);
     }
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
@@ -471,11 +600,21 @@ export class EffectsEngine {
     ctx.drawImage(this.glCanvas!, 0, 0);
 
     if (s.face !== "none" && this.face) {
-      const r = this.face.detectForVideo(video, ts);
-      const lm = r.faceLandmarks?.[0];
-      // Keep the last position for a few frames so effects don't flicker when tracking slips.
-      this.pts = lm ? lm.map((p) => ({ x: p.x * w, y: p.y * h })) : null;
-      if (this.pts) drawFace(ctx, s.face, this.pts, ts / 1000);
+      // Every other frame is enough for the tracking (and keeps the phone cool); the last position
+      // is kept for a moment so the effect does not flicker when tracking slips.
+      if (this.frameNo % 2 === 0 || !this.pts) {
+        try {
+          const r = this.face.detectForVideo(small, ts);
+          const lm = r.faceLandmarks?.[0];
+          if (lm) {
+            this.pts = lm.map((p) => ({ x: p.x * w, y: p.y * h }));
+            this.ptsAt = ts;
+          }
+        } catch (e) {
+          console.warn("effects: face tracking failed", e);
+        }
+      }
+      if (this.pts && ts - this.ptsAt < 400) drawFace(ctx, s.face, this.pts, ts / 1000);
     }
   }
 

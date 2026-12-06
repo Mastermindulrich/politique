@@ -330,6 +330,12 @@ export class CallSession {
     void this.tuneSenders();
   }
 
+  /** Swaps the microphone track (a new one after the system took the old one away). */
+  async setAudioTrack(track: MediaStreamTrack | null) {
+    if (!this.audioTx) return;
+    await this.audioTx.sender.replaceTrack(track);
+  }
+
   /**
    * Caller, while still connecting: send our offer and candidates again. Realtime broadcast is
    * "fire and forget", so on a weak mobile network a message can be lost; repeating is harmless.
