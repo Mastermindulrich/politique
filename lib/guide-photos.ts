@@ -29,7 +29,7 @@ export type GuidePhotoId =
   | "photo-alloco"
   | "photo-plage";
 
-const READY = new Set<GuidePhotoId>(["ciel-abidjan", "appel-awa", "appel-moi"]);
+const READY = new Set<GuidePhotoId>(["ciel-abidjan", "appel-awa", "appel-moi", "appel-moi-detouree", "bureau-vide", "groupe-aya"]);
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -56,7 +56,7 @@ export const CAST_PHOTO: Record<string, [GuidePhotoId, string]> = {
 export function castPhoto(name: string): [string, string] | null {
   if (!name) {
     const me = guidePhoto(ME_PHOTO);
-    return me ? [me, "50% 30%"] : null;
+    return me ? [me, "50% 36%"] : null;
   }
   const key = Object.keys(CAST_PHOTO).find((k) => k === name || k.split(" ")[0] === name);
   if (!key) return null;
