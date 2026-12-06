@@ -117,3 +117,31 @@ export function newOpening() {
     sessionStorage.removeItem(SESSION);
   } catch {}
 }
+
+/**
+ * The review account (Apple, Google Play) gets both guides again on each of its next sign-ins, up
+ * to REVIEW_REPLAYS, until the reviewer picks "Ne plus afficher". The server marks each of its
+ * sign-ins with the cookie guide-review (lib/auth-actions.ts).
+ */
+export const REVIEW_REPLAYS = 4;
+const REVIEW_LEFT = "guide-review-left";
+
+/** True when this page load follows a review sign-in and the guides were put back. */
+export function replayForReviewer(): boolean {
+  try {
+    if (!/(?:^|; )guide-review=1(?:;|$)/.test(document.cookie)) return false;
+    document.cookie = "guide-review=; path=/; max-age=0; samesite=lax";
+    const tour = read(TOUR_KEY);
+    if (!tour || tour.done === "never") return false;
+    const left = Number(localStorage.getItem(REVIEW_LEFT) ?? REVIEW_REPLAYS);
+    if (!(left > 0)) return false;
+    localStorage.setItem(REVIEW_LEFT, String(left - 1));
+    write(TOUR_KEY, { shown: 0 });
+    const news = read(WHATS_NEW_KEY);
+    if (news && news.done !== "never") write(WHATS_NEW_KEY, { shown: 0 });
+    newOpening();
+    return true;
+  } catch {
+    return false;
+  }
+}

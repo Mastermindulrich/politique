@@ -1,9 +1,9 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { z } from "zod";
 import { departmentById, communeById, regionById } from "@/lib/ci-geo";
-import { createClient, supabaseConfigured } from "@/lib/supabase/server";
+import { createClient, createServiceClient, supabaseConfigured } from "@/lib/supabase/server";
 import { ownMailer, reviewLogin, reviewOtp, sameCode, sendCode } from "@/lib/auth-email";
 import { getSettings } from "@/lib/settings";
 import { cleanName, nameOk } from "@/lib/names";
@@ -179,9 +179,26 @@ export async function verifyCode(email: string, token: string, signup?: z.infer<
     if (!fresh) return { ok: false, error: "failed" };
     otp = fresh;
   }
-  const { error } = await supabase.auth.verifyOtp({ email: email.toLowerCase(), token: otp, type: "email" });
+  const { data, error } = await supabase.auth.verifyOtp({ email: email.toLowerCase(), token: otp, type: "email" });
   if (error) return { ok: false, error: "code" };
-  return joinAfterVerify(supabase, signup);
+  const joined = await joinAfterVerify(supabase, signup);
+  if (fixed && data.user) await welcomeReviewer(data.user.id);
+  return joined;
+}
+
+/**
+ * The App Store / Play review account (Ulrich, 2026-12-06): reviewers read English, and should see
+ * the whole app. Each sign-in puts the account back in English and leaves a note for the page
+ * (cookie guide-review) to offer the guided tour and the what's-new stories again, on its next
+ * four sign-ins, unless the reviewer chose "Ne plus afficher" (app/components/guide/guides.tsx).
+ */
+async function welcomeReviewer(id: string) {
+  const admin = createServiceClient();
+  await admin?.from("profiles").update({ lang: "en" }).eq("id", id);
+  const store = await cookies();
+  const year = 60 * 60 * 24 * 365;
+  store.set("lang", "en", { path: "/", maxAge: year, sameSite: "lax" });
+  store.set("guide-review", "1", { path: "/", maxAge: 60 * 60 * 24, sameSite: "lax" });
 }
 
 async function joinAfterVerify(supabase: Awaited<ReturnType<typeof createClient>>, signup?: z.infer<typeof signupSchema>): Promise<Result> {

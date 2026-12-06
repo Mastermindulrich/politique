@@ -12,8 +12,9 @@ import { useToast } from "@/app/components/ui/toast";
 import { LangSwitch } from "@/app/components/lang-switch";
 import { Group, GroupNote, GroupTitle, SwitchRow } from "./ui";
 import { haptic, hapticsAvailable } from "@/lib/haptics";
+import { signOutAndLeave } from "@/lib/sign-out";
 import { VotingPlaceFields, votingPlaceComplete, type VotingPlace } from "@/app/components/voting-place";
-import { deleteAccount, requestVerification, setReadReceipts, signOut, toggleBlock, toggleMute, updatePrefs, updatePrivateProfile, updateProfile, updateProfileImage } from "@/lib/actions";
+import { deleteAccount, requestVerification, setReadReceipts, toggleBlock, toggleMute, updatePrefs, updatePrivateProfile, updateProfile, updateProfileImage } from "@/lib/actions";
 import { communes } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
 import { prepareImage } from "@/lib/image-shrink";
@@ -567,10 +568,21 @@ export function SignOutButton({ lang }: { lang: Lang }) {
   const fr = lang === "fr";
   const ask = useConfirm();
   const form = useRef<HTMLFormElement>(null);
+  const [busy, setBusy] = useState(false);
   return (
-    <form ref={form} action={signOut} data-signout>
+    <form
+      ref={form}
+      data-signout
+      onSubmit={(e) => {
+        e.preventDefault();
+        setBusy(true);
+        void signOutAndLeave();
+      }}
+    >
       <button
         type="button"
+        disabled={busy}
+        aria-busy={busy}
         className="tap-row flex min-h-[56px] w-full items-center justify-center gap-2 px-4 text-[15px] font-semibold text-orange active:scale-100"
         onClick={async () => {
           haptic("medium");
@@ -584,7 +596,7 @@ export function SignOutButton({ lang }: { lang: Lang }) {
           if (ok) form.current?.requestSubmit();
         }}
       >
-        {t.settings.logout}
+        {busy ? (fr ? "Déconnexion…" : "Logging out…") : t.settings.logout}
       </button>
     </form>
   );

@@ -19,6 +19,7 @@ import {
   guideUntouched,
   newOpening,
   openingUsed,
+  replayForReviewer,
   takeOpening,
 } from "@/lib/guide";
 import { useCalls } from "../call/call-provider";
@@ -100,6 +101,8 @@ export function Guides({ lang, name }: { lang: "fr" | "en"; name: string }) {
   }, []);
 
   useEffect(() => {
+    // The review account just signed in: both guides are offered again (lib/guide.ts).
+    replayForReviewer();
     // A phone that has never been set up is a new install: nothing is "new" for it, so the
     // stories are put away and the tour does the welcoming.
     try {
