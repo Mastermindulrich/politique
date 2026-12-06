@@ -3,10 +3,14 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { Wordmark } from "./components/wordmark";
+import { reportError } from "@/lib/telemetry";
 
 /** Shown instead of a blank "Application error" page when something breaks inside a page. */
 export default function PageError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
-  useEffect(() => console.error(error), [error]);
+  useEffect(() => {
+    console.error(error);
+    reportError(error, "page");
+  }, [error]);
   return <ErrorScreen onRetry={reset} />;
 }
 

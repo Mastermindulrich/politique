@@ -48,6 +48,10 @@ class MainViewController: CAPBridgeViewController {
         web.allowsLinkPreview = false
         web.isOpaque = false
         paint(dark: traitCollection.userInterfaceStyle == .dark)
+        // Larger Text (Settings > Accessibility > Display & Text Size) enlarges the whole page, as
+        // in any native app: the site is sized in pixels, so the web view zooms its layout instead.
+        applyTextSize()
+        NotificationCenter.default.addObserver(self, selector: #selector(applyTextSize), name: UIContentSizeCategory.didChangeNotification, object: nil)
         // Capacitor keeps the web view from rubber-banding (scrollView.bounces = false), so the top
         // and bottom bars never detach from the screen edges. That also means a UIRefreshControl
         // could never fire here: pull-to-refresh is drawn by the page (app/components/shell/in-app.tsx).
@@ -61,6 +65,22 @@ class MainViewController: CAPBridgeViewController {
             PolitiqueRouterState.pending = nil
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { SceneDelegate.openFromWidget(url, scene: scene) }
         }
+    }
+
+    @objc private func applyTextSize() {
+        let zoom: CGFloat
+        switch traitCollection.preferredContentSizeCategory {
+        case .extraSmall: zoom = 0.88
+        case .small: zoom = 0.94
+        case .medium: zoom = 0.97
+        case .large: zoom = 1.0
+        case .extraLarge: zoom = 1.08
+        case .extraExtraLarge: zoom = 1.16
+        case .extraExtraExtraLarge: zoom = 1.24
+        case .accessibilityMedium: zoom = 1.32
+        default: zoom = traitCollection.preferredContentSizeCategory.isAccessibilityCategory ? 1.4 : 1.0
+        }
+        if webView?.pageZoom != zoom { webView?.pageZoom = zoom }
     }
 
     /// The site's own background (white, or near-black in dark mode) behind the web view before the
