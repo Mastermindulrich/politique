@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
 import { redirect } from "next/navigation";
 import { Feed } from "@/app/components/feed";
-import { BellLink } from "@/app/components/shell/nav";
 import { Tabs } from "@/app/components/shell/shell";
+import { PullLogo } from "@/app/components/shell/in-app";
 import { Avatar } from "@/app/components/ui/avatar";
 import { fetchFollowing, fetchForYou } from "@/lib/data/posts";
 import { loadFollowing, loadForYou } from "@/lib/feed-actions";
 import { t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import { DiscoveriesBrowser } from "../decouvertes/browser";
+import { HomeBar } from "./home-bar";
 import { HomeComposer } from "./home-composer";
 
 // The browser tab says the page's name in the reader's language.
@@ -33,27 +34,31 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   return (
     <>
       <span id="top" />
-      <div data-tour="feed-tabs" className="bar sticky top-0 z-30 border-b">
+      {/* Phones: one slim row, the logo then the feeds. Notifications are in the menu (the picture at
+          the bottom right, with their count on it), so the row needs no bell. */}
+      <HomeBar feed={fil ?? ""} data-tour="feed-tabs" className="bar sticky top-0 z-30 border-b">
         <h1 className="sr-only">{t.nav.home}</h1>
-        {/* Phones: the flag sits above the tabs, like the app icon. Tapping it scrolls back to the top. */}
-        <div className="relative sm:hidden">
-          <a href="#top" aria-hidden="true" tabIndex={-1} className="flex h-12 items-center justify-center">
-            <span className="flag !h-7 !w-7 !rounded-lg"><span /><span /><span /></span>
+        <div className="flex items-stretch">
+          {/* Tapping the logo brings the feed back to its top. It is drawn live, not an image, so its
+              seats wave while the page refreshes (pull to refresh in the apps). */}
+          <a href="#top" aria-label={viewer.lang === "fr" ? "Revenir en haut" : "Back to top"} className="press flex w-12 flex-none items-center justify-center pl-2 sm:hidden">
+            <span className="home-logo"><PullLogo /></span>
           </a>
-          {/* Notifications live here on phones, not in the bottom bar: one tap from home. */}
-          <BellLink label={t.nav.notifications} className="!absolute left-3 top-1" />
+          <div className="min-w-0 flex-1 pr-1 sm:pr-0">
+            <Tabs
+              label={viewer.lang === "fr" ? "Fils" : "Feeds"}
+              pager
+              dense
+              preview={!viewer.low_data}
+              items={[
+                { href: "/accueil", label: t.feed.forYou, on: !following && !discover },
+                { href: "/accueil?fil=abonnements", label: t.feed.following, on: following },
+                { href: "/accueil?fil=decouvertes", label: viewer.lang === "fr" ? "Découvertes" : "Discoveries", on: discover, phoneOnly: true },
+              ]}
+            />
+          </div>
         </div>
-        <Tabs
-          label={viewer.lang === "fr" ? "Fils" : "Feeds"}
-          pager
-          preview={!viewer.low_data}
-          items={[
-            { href: "/accueil", label: t.feed.forYou, on: !following && !discover },
-            { href: "/accueil?fil=abonnements", label: t.feed.following, on: following },
-            { href: "/accueil?fil=decouvertes", label: viewer.lang === "fr" ? "Découvertes" : "Discoveries", on: discover, phoneOnly: true },
-          ]}
-        />
-      </div>
+      </HomeBar>
 
       {discover ? (
         <DiscoveriesBrowser viewer={viewer} lang={viewer.lang} path="/accueil" fil="decouvertes" district={district} q={q} />

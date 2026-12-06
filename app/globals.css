@@ -787,26 +787,28 @@ html.in-app .nav-progress {
   display: none;
 }
 
-/* Pull to refresh in the apps (app/components/shell/in-app.tsx renders it only there): a small disc
-   that slides out from under the top bar as the page is pulled, its arc filling up, then spins until
-   the fresh page is on screen. Sits beneath the frosted bar (z-30), so it emerges through the blur. */
+/* Pull to refresh in the apps (app/components/shell/in-app.tsx renders it only there): the POLITIQUE
+   logo, on its dark tile like the app icon, slides out from under the top bar as the page is pulled.
+   Its seats light up one by one around the arc (--p, 0 to 1); once all are lit the page refreshes and
+   a wave runs through the seats until the fresh page is on screen. Sits beneath the frosted bar
+   (z-30), so it emerges through the blur. */
 .pull-indicator {
+  --p: 0;
   position: fixed;
   left: 50%;
   top: calc(env(safe-area-inset-top) + 6px);
   z-index: 25;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  margin-top: -40px;
-  border-radius: 9999px;
-  background: rgb(var(--card));
+  width: 42px;
+  height: 42px;
+  margin-top: -46px;
+  border-radius: 11px;
+  background: #16181c;
   box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.08),
-    0 4px 14px rgb(0 0 0 / 0.14),
-    0 0 0 0.5px rgb(var(--line));
-  color: rgb(var(--muted));
+    0 1px 2px rgb(0 0 0 / 0.1),
+    0 6px 18px rgb(0 0 0 / 0.22),
+    0 0 0 0.5px rgb(255 255 255 / 0.08);
   opacity: 0;
   transform: translate3d(-50%, 0, 0);
   pointer-events: none;
@@ -819,29 +821,90 @@ html.in-app .nav-progress {
   transition: none;
 }
 .pull-indicator svg {
-  width: 22px;
-  height: 22px;
+  width: 31px;
+  height: 20px;
   overflow: visible;
 }
-.pull-indicator circle {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-dasharray: 56.55;
-  stroke-dashoffset: 56.55;
-  transform: rotate(-90deg);
+.pull-indicator .seat {
+  transform-box: fill-box;
+  transform-origin: center;
+  /* Seat i lights as the pull passes i/5 of the way, growing in from a small grey dot. */
+  opacity: clamp(0.18, calc(var(--p) * 5 - var(--i) + 0.18), 1);
+  transform: scale(clamp(0.55, calc(0.55 + (var(--p) * 5 - var(--i)) * 0.45), 1));
+  transition:
+    opacity 0.12s ease,
+    transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.pull-indicator .lectern {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  opacity: clamp(0.35, calc(var(--p) * 1.3), 1);
+}
+.pull-indicator.is-refreshing .seat {
+  opacity: 1;
+  transform: none;
+  animation: seat-wave 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: calc(var(--i) * 0.11s);
+}
+.pull-indicator.is-refreshing .lectern {
+  opacity: 1;
+  animation: lectern-beat 1.05s ease-in-out infinite;
+}
+@keyframes seat-wave {
+  0%, 55%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  22% {
+    transform: translate3d(0, -16%, 0) scale(1.16);
+    opacity: 1;
+  }
+  38% {
+    opacity: 0.55;
+  }
+}
+@keyframes lectern-beat {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  70% {
+    transform: scaleY(0.82);
+  }
+}
+/* The same logo at the top left of home: a dark tile like the app icon. While a pull refreshes the
+   page its seats wave along with the indicator's. */
+.home-logo {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #16181c;
+}
+.home-logo svg {
+  width: 20px;
+  height: 13px;
+  overflow: visible;
+}
+.home-logo .seat,
+.home-logo .lectern {
+  transform-box: fill-box;
   transform-origin: center;
 }
-.pull-indicator.is-refreshing svg {
-  animation: pull-spin 0.8s linear infinite;
+.home-logo .lectern {
+  transform-origin: center bottom;
 }
-.pull-indicator.is-refreshing circle {
-  stroke-dashoffset: 14 !important;
+html.pull-refreshing .home-logo .seat {
+  animation: seat-wave 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: calc(var(--i) * 0.11s);
 }
-@keyframes pull-spin {
-  to {
-    transform: rotate(360deg);
+html.pull-refreshing .home-logo .lectern {
+  animation: lectern-beat 1.05s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pull-indicator.is-refreshing .seat,
+  .pull-indicator.is-refreshing .lectern {
+    animation-duration: 2.4s;
   }
 }
 
@@ -1272,4 +1335,28 @@ html.glass-lite .fab-glass {
 .edge-shot * {
   animation: none !important;
   transition: none !important;
+}
+
+/* The home screen's top bar on phones (accueil/home-bar.tsx): it slides up out of the way while the
+   feed is read downwards and comes back on the way up. In the apps the status bar strip stays
+   covered, so only the row of feeds leaves. */
+@media (max-width: 639px) {
+  .bar-away {
+    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
+  }
+  .bar-away[data-away] {
+    transform: translate3d(0, -100%, 0);
+  }
+  html.in-app .bar-away[data-away] {
+    transform: translate3d(0, calc(-100% + env(safe-area-inset-top)), 0);
+  }
+  html.guide-open .bar-away[data-away] {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-away {
+    transition: none;
+  }
 }

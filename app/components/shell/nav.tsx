@@ -205,9 +205,9 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
   const list: Item[] = signedIn
     ? [
         // Four tabs and the menu, with Ma commune in the middle and a little larger: it is what this
-        // app has that no other does. Notifications are one tap from home (the bell at its top
-        // left) and in the menu; a dot on the house says there is something new there.
-        { href: "/accueil", label: t.home, icon: "home", match: ["/accueil", "/notifications"], dot: unread.notifications > 0 && pathname !== "/accueil" && pathname !== "/notifications" },
+        // app has that no other does. Notifications are in the menu: their count sits on the
+        // picture that opens it.
+        { href: "/accueil", label: t.home, icon: "home", match: ["/accueil"] },
         { href: "/explorer", label: t.explore, icon: "search", match: ["/explorer", "/t/"], fresh: true },
         { href: "/ma-commune", label: lang === "fr" ? "Ma commune" : "My commune", icon: "landmark", match: ["/ma-commune", "/mes-elus", "/elus", "/interpellations", "/barometre", "/idees"], big: true },
         { href: "/messages", label: t.messages, icon: "mail", badge: unread.messages },
@@ -250,11 +250,16 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
             extra={
               signedIn
                 ? {
-                    label: t.more,
+                    label: unread.notifications ? `${t.more}, ${unread.notifications} ${t.notifications.toLowerCase()}` : t.more,
                     on: menuOn,
                     open: menu,
                     pick: () => setMenu(true),
-                    node: <Avatar src={avatar} name={name || handle || "?"} size={30} className={menuOn ? "ring-2 ring-green ring-offset-2 ring-offset-transparent" : "ring-1 ring-black/5"} />,
+                    node: (
+                      <span className="relative">
+                        <Avatar src={avatar} name={name || handle || "?"} size={30} className={menuOn ? "ring-2 ring-green ring-offset-2 ring-offset-transparent" : "ring-1 ring-black/5"} />
+                        {pathname !== "/notifications" && <Badge n={unread.notifications} small />}
+                      </span>
+                    ),
                   }
                 : undefined
             }
@@ -498,17 +503,6 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
         </button>
       )}
     </div>
-  );
-}
-
-/** The bell at the top left of the home screen on phones: notifications, with their count. */
-export function BellLink({ label, className = "" }: { label: string; className?: string }) {
-  const unread = useUnread();
-  return (
-    <Link href="/notifications" data-tour="bell" aria-label={unread.notifications ? `${label} (${unread.notifications})` : label} title={label} onClick={() => haptic("selection")} className={`glass-btn relative ${className}`}>
-      <I.bell className="h-[22px] w-[22px]" />
-      <Badge n={unread.notifications} small />
-    </Link>
   );
 }
 
