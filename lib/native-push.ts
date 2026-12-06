@@ -29,6 +29,10 @@ export type NativeMessage = {
   urgent: boolean;
   ttlSeconds: number;
   badge?: number;
+  /** Who it is from (photo for the iPhone's Communication Notifications, mobile/ios PolitiqueNotificationService). */
+  sender?: { id: string; name: string; avatar: string | null };
+  /** A photo to show in the notification (the post's first photo). */
+  image?: string | null;
   /** Incoming call (ringing) or its end (caller gave up, nobody answered). */
   call?: { id: string; caller: string; video: boolean; ringing: boolean; cancelOnly?: boolean };
 };
@@ -241,9 +245,14 @@ export async function sendApns(token: string, m: NativeMessage): Promise<NativeR
         "thread-id": m.type === "message" ? m.tag : m.type === "call" || m.call ? "calls" : "activity",
         "interruption-level": TIME_SENSITIVE.has(m.type) ? "time-sensitive" : "active",
         ...(typeof m.badge === "number" ? { badge: m.badge } : {}),
+        // Lets the app's notification extension add the sender's photo (or the post's photo)
+        // before iOS shows it. Without a photo nothing is changed, so nothing is asked.
+        ...(m.sender?.avatar || m.image ? { "mutable-content": 1 } : {}),
       },
       url: m.url,
       type: m.type,
+      ...(m.sender ? { sender: m.sender } : {}),
+      ...(m.image ? { image: m.image } : {}),
     },
   );
 }

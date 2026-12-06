@@ -33,6 +33,9 @@ export type PushPayload = {
   ts: number;
   type: NotifType | "call";
   unread?: number;
+  /** Who it is from, and a photo to show (native apps only). */
+  sender?: { id: string; name: string; avatar: string | null };
+  image?: string | null;
   /** Calls only: lets the apps ring natively (and stop). `first` is the first ring of the call. */
   call?: CallInfo & { ringing: boolean };
 };
@@ -67,6 +70,8 @@ async function sendTo(subs: Sub[], payload: PushPayload) {
           urgent: payload.type === "call" || URGENT.includes(payload.type),
           ttlSeconds: payload.type === "call" ? 60 : payload.type === "message" ? 60 * 60 * 24 : 60 * 60 * 12,
           badge: payload.unread,
+          sender: payload.sender,
+          image: payload.image,
           call,
         });
         if (r === "ok") used.push(s.id);
@@ -132,7 +137,7 @@ export async function dispatchNotifications(ids: string[]) {
     svc.from("push_subscriptions").select("id, user_id, endpoint, p256dh, auth").in("user_id", users),
     svc.from("profiles").select("id, lang").in("id", users),
     actors.length ? svc.from("profiles").select("id, display_name, handle, avatar_url").in("id", actors) : Promise.resolve({ data: [] }),
-    postIds.length ? svc.from("posts").select("id, text").in("id", postIds) : Promise.resolve({ data: [] }),
+    postIds.length ? svc.from("posts").select("id, text, media").in("id", postIds) : Promise.resolve({ data: [] }),
     svc.from("notification_prefs").select("user_id, previews").in("user_id", users),
     // The newest message per conversation is the one that just arrived.
     convIds.length ? svc.from("messages").select("conversation_id, sender_id, text, media, created_at").in("conversation_id", convIds).is("deleted_at", null).order("created_at", { ascending: false }).limit(convIds.length * 5) : Promise.resolve({ data: [] }),
@@ -145,6 +150,7 @@ export async function dispatchNotifications(ids: string[]) {
   const lang = new Map(((recipRes.data ?? []) as { id: string; lang: Lang }[]).map((p) => [p.id, p.lang]));
   const actor = new Map(((actorRes.data ?? []) as { id: string; display_name: string; handle: string; avatar_url: string | null }[]).map((p) => [p.id, p]));
   const post = new Map(((postRes.data ?? []) as { id: string; text: string }[]).map((p) => [p.id, p.text]));
+  const postPhoto = new Map(((postRes.data ?? []) as { id: string; media: { type: string; url: string }[] | null }[]).map((p) => [p.id, (p.media ?? []).find((m) => m.type === "image")?.url ?? null]));
   const previews = new Map(((prefRes.data ?? []) as { user_id: string; previews: boolean }[]).map((p) => [p.user_id, p.previews]));
   const msgs = (msgRes.data ?? []) as { conversation_id: string; sender_id: string; text: string; media: unknown }[];
   const unread = new Map<string, number>();
@@ -182,6 +188,9 @@ export async function dispatchNotifications(ids: string[]) {
       type: r.type,
       // The app icon's count: unread notifications plus unread conversations (0 clears it).
       unread: unread.get(r.user_id) ?? 0,
+      sender: a ? { id: r.actor_id!, name: a.display_name, avatar: a.avatar_url } : undefined,
+      // A DM photo stays private (its link is signed); only a post's public photo is shown.
+      image: r.post_id && (previews.get(r.user_id) ?? DEFAULT_PREFS.previews) ? postPhoto.get(r.post_id) ?? null : null,
     });
     sent += res.sent;
     removed += res.removed;

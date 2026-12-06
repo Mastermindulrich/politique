@@ -1,7 +1,9 @@
 import Capacitor
 import Foundation
+import StoreKit
 import UIKit
 import UserNotifications
+import WidgetKit
 
 /// Small native touches driven by the page (window.Capacitor plugin "PolitiqueShell", see
 /// app/components/shell/in-app.tsx and lib/native.ts on the site): the page's resolved theme, and
@@ -15,6 +17,9 @@ public class PolitiqueShellPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "setBadge", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "haptic", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "primeHaptics", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "requestReview", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openSettings", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setDeviceToken", returnType: CAPPluginReturnPromise),
     ]
 
     /// Set by MainViewController.
@@ -80,6 +85,51 @@ public class PolitiqueShellPlugin: CAPPlugin, CAPBridgedPlugin {
             }
         }
         call.resolve()
+    }
+
+    /// Apple's own "Enjoying POLITIQUE?" rating card. The site decides when to ask (a good moment,
+    /// a few times a year at most); iOS decides whether the card really shows (at most 3 times a
+    /// year per person, never in TestFlight), so a call is never guaranteed to show anything.
+    @objc func requestReview(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            let scene = UIApplication.shared.connectedScenes
+                .first { $0.activationState == .foregroundActive } as? UIWindowScene
+            if let scene = scene {
+                if #available(iOS 16.0, *) {
+                    AppStore.requestReview(in: scene)
+                } else {
+                    SKStoreReviewController.requestReview(in: scene)
+                }
+            }
+            call.resolve(["asked": scene != nil])
+        }
+    }
+
+    /// Opens POLITIQUE's page in the iPhone's Settings (page "notifications": its notification
+    /// settings), for a member who once said no to notifications, the camera or the microphone.
+    @objc func openSettings(_ call: CAPPluginCall) {
+        let page = call.getString("page") ?? ""
+        Task { @MainActor in
+            var target = UIApplication.openSettingsURLString
+            if page == "notifications", #available(iOS 16.0, *) {
+                target = UIApplication.openNotificationSettingsURLString
+            }
+            guard let url = URL(string: target) else {
+                call.reject("no settings page")
+                return
+            }
+            UIApplication.shared.open(url) { opened in call.resolve(["opened": opened]) }
+        }
+    }
+
+    /// The token the widgets and the share sheet act with (sent by the site after each launch, empty
+    /// on sign-out). The widgets are refreshed at once, so they follow a sign-in or sign-out.
+    @objc func setDeviceToken(_ call: CAPPluginCall) {
+        let token = call.getString("token") ?? ""
+        let changed = PolitiqueShared.token() != (token.isEmpty ? nil : token)
+        PolitiqueShared.saveToken(token)
+        WidgetCenter.shared.reloadAllTimelines()
+        call.resolve(["changed": changed])
     }
 
     @objc func setTheme(_ call: CAPPluginCall) {

@@ -181,7 +181,31 @@ export function InAppShell() {
     };
     document.addEventListener("click", onClick, true);
 
-    const links = listenAppLinks((path) => router.push(path));
+    // Offline copies of pages and photos (public/sw.js). Only builds that let the web view run a
+    // service worker have navigator.serviceWorker (app-bound domains, mobile/ios Info.plist).
+    if ("serviceWorker" in navigator) {
+      void navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+    }
+    // Signing out leaves no page copy of the account on the phone.
+    const onSubmit = (e: SubmitEvent) => {
+      if (!(e.target as HTMLElement | null)?.closest?.("form[data-signout]")) return;
+      navigator.serviceWorker?.controller?.postMessage({ kind: "forget" });
+      void caches?.delete("pq-pages-v1").catch(() => {});
+      // …and the widgets and share sheet stop acting for this account.
+      void (shell as unknown as { setDeviceToken?: (o: { token: string }) => Promise<void> } | null)?.setDeviceToken?.({ token: "" }).catch(() => {});
+    };
+    document.addEventListener("submit", onSubmit, true);
+
+    const links = listenAppLinks((path) => {
+      // "Publier" from the app icon's quick actions while that page is already open: no
+      // navigation (only ?publier=1 would change, which nothing watches), the composer is told.
+      const to = new URL(path, location.origin);
+      if (to.searchParams.has("publier") && to.pathname === location.pathname) {
+        window.dispatchEvent(new Event("politique:compose"));
+        return;
+      }
+      router.push(path);
+    });
 
     // While the keyboard is up, the tab bar and the compose button step out of the way instead of
     // floating over the keyboard, the way they do in every chat app.
@@ -213,6 +237,7 @@ export function InAppShell() {
       document.removeEventListener("pointerup", onFocusOut);
       html.classList.remove("kb-open");
       document.removeEventListener("click", onClick, true);
+      document.removeEventListener("submit", onSubmit, true);
       observer.disconnect();
       scheme.removeEventListener("change", theme);
       void links.then((stop) => stop());

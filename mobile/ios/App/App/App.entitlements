@@ -14,6 +14,14 @@
 		<string>applinks:politique-ci.com</string>
 		<string>applinks:politique.prototypex.org</string>
 	</array>
+	<!-- Message notifications show the sender's photo (PolitiqueNotificationService). -->
+	<key>com.apple.developer.usernotifications.communication</key>
+	<true/>
+	<!-- Shared with the widgets and the share sheet: the device token (Shared/PolitiqueShared.swift). -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.politiqueci.app.shared</string>
+	</array>
 	<key>com.apple.developer.usernotifications.time-sensitive</key>
 	<true/>
 </dict>

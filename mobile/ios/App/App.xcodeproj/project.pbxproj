@@ -7,21 +7,79 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0CB0508D89EF709017C9B422 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A8C8D4C9DF1F4287F770188 /* Foundation.framework */; };
+		2D3178FA2387AA3D225F7CBD /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A882014DCB4318BE5F9BF800 /* ShareViewController.swift */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
+		34C645AF4E841EB098B51B47 /* PolitiqueShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ABAFA7084FA796BA5D3E72C /* PolitiqueShared.swift */; };
+		41684F6574203889FF50401C /* PolitiqueWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B99440375DCD86A19D84AA9 /* PolitiqueWidgets.swift */; };
+		434ABE1BBEABB44F0A8F6FD6 /* WidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 903B6E165CDC3D54814C42CE /* WidgetData.swift */; };
+		4485C72DA6FFE0A7855EFF19 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A8C8D4C9DF1F4287F770188 /* Foundation.framework */; };
+		47D9A9C6A2E6F20791163B79 /* PolitiqueNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AFD78E1F3024CE1DEA4580FA /* PolitiqueNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
 		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		5E4FDFC77BDE69E30E38148D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A8C8D4C9DF1F4287F770188 /* Foundation.framework */; };
+		73B0455CF00422990EB4EE1A /* PolitiqueShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ABAFA7084FA796BA5D3E72C /* PolitiqueShared.swift */; };
+		8E9E91492D65A82957F0F76D /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059886A3D09F3A13B95C61D6 /* AppShortcuts.swift */; };
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
 		A1C0DE0000000000000000B1 /* CallManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A1 /* CallManager.swift */; };
 		A1C0DE0000000000000000B2 /* PolitiqueCallPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A2 /* PolitiqueCallPlugin.swift */; };
 		A1C0DE0000000000000000B3 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A3 /* MainViewController.swift */; };
 		A1C0DE0000000000000000B4 /* PolitiqueShellPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A4 /* PolitiqueShellPlugin.swift */; };
+		AD2CC179FC39298C1F7E5D31 /* PolitiqueWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F4C6E2E88BBB150CCF0ED5C0 /* PolitiqueWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B8F94DFA030388F87614240A /* PolitiqueShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1C4CF60953DA74267C817D80 /* PolitiqueShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D51819982D4E206D94772186 /* PolitiqueShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ABAFA7084FA796BA5D3E72C /* PolitiqueShared.swift */; };
+		E9BCC01BCE8871710A2268BC /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CDDC93DBBF20398AA3C161C /* NotificationService.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		875F5E5F867113D16F91EA38 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C108AF758E05524501BB05DC;
+			remoteInfo = PolitiqueWidgets;
+		};
+		A36EDFE88680051B3CDB1A57 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 90F242CA36688058DD7A0B9C;
+			remoteInfo = PolitiqueShare;
+		};
+		C45CDCBE994D52F790F25763 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BD19525ADD554869F920541D;
+			remoteInfo = PolitiqueNotificationService;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6505ADF8DF54942F0063AB0E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				47D9A9C6A2E6F20791163B79 /* PolitiqueNotificationService.appex in Embed Foundation Extensions */,
+				AD2CC179FC39298C1F7E5D31 /* PolitiqueWidgets.appex in Embed Foundation Extensions */,
+				B8F94DFA030388F87614240A /* PolitiqueShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		059886A3D09F3A13B95C61D6 /* AppShortcuts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
+		0A8C8D4C9DF1F4287F770188 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		1ABAFA7084FA796BA5D3E72C /* PolitiqueShared.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PolitiqueShared.swift; sourceTree = "<group>"; };
+		1C4CF60953DA74267C817D80 /* PolitiqueShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PolitiqueShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -30,12 +88,23 @@
 		504EC3111FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
+		5CDDC93DBBF20398AA3C161C /* NotificationService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		86EF1302246E2FEAF9371535 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		903B6E165CDC3D54814C42CE /* WidgetData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetData.swift; sourceTree = "<group>"; };
 		9582B6822FE993A50072D4E8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		95CF3A8822E5B41EE117355F /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9B99440375DCD86A19D84AA9 /* PolitiqueWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PolitiqueWidgets.swift; sourceTree = "<group>"; };
+		9C49053779A0FA2C5E717950 /* PolitiqueWidgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = PolitiqueWidgets.entitlements; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A1 /* CallManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallManager.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A2 /* PolitiqueCallPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueCallPlugin.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A3 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A4 /* PolitiqueShellPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueShellPlugin.swift; sourceTree = "<group>"; };
+		A882014DCB4318BE5F9BF800 /* ShareViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		AFD78E1F3024CE1DEA4580FA /* PolitiqueNotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PolitiqueNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C51955DE4EA7F599CD3AA968 /* PolitiqueShare.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = PolitiqueShare.entitlements; sourceTree = "<group>"; };
+		CE767AF32680FB1DA2D405AE /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F4C6E2E88BBB150CCF0ED5C0 /* PolitiqueWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PolitiqueWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,15 +116,54 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		58DE4A4BE7BDDF0A532B12DE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E4FDFC77BDE69E30E38148D /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6471EFFEB02B2BE1CA2E2C7E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4485C72DA6FFE0A7855EFF19 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0CB371E6B4C274F5A5EA3E4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0CB0508D89EF709017C9B422 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		32A2AD99CD2C3DCFA4B517DF /* PolitiqueNotificationService */ = {
+			isa = PBXGroup;
+			children = (
+				5CDDC93DBBF20398AA3C161C /* NotificationService.swift */,
+				95CF3A8822E5B41EE117355F /* Info.plist */,
+			);
+			name = PolitiqueNotificationService;
+			path = PolitiqueNotificationService;
+			sourceTree = "<group>";
+		};
 		504EC2FB1FED79650016851F = {
 			isa = PBXGroup;
 			children = (
 				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
 				504EC3061FED79650016851F /* App */,
 				504EC3051FED79650016851F /* Products */,
+				C5EAC9F8539E09578AF3E8CB /* Shared */,
+				C043685B6DFFF1856DD85FAA /* Frameworks */,
+				32A2AD99CD2C3DCFA4B517DF /* PolitiqueNotificationService */,
+				FC81CFE019A418254CA99A44 /* PolitiqueWidgets */,
+				E815D44E3C06A5002105E0F8 /* PolitiqueShare */,
 			);
 			sourceTree = "<group>";
 		};
@@ -63,6 +171,9 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				AFD78E1F3024CE1DEA4580FA /* PolitiqueNotificationService.appex */,
+				F4C6E2E88BBB150CCF0ED5C0 /* PolitiqueWidgets.appex */,
+				1C4CF60953DA74267C817D80 /* PolitiqueShare.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -82,8 +193,57 @@
 				504EC3131FED79650016851F /* Info.plist */,
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				50B271D01FEDC1A000F3C39B /* public */,
+				059886A3D09F3A13B95C61D6 /* AppShortcuts.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		C043685B6DFFF1856DD85FAA /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D3E84A89B73F293A4BF298C4 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C5EAC9F8539E09578AF3E8CB /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				1ABAFA7084FA796BA5D3E72C /* PolitiqueShared.swift */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		D3E84A89B73F293A4BF298C4 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				0A8C8D4C9DF1F4287F770188 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		E815D44E3C06A5002105E0F8 /* PolitiqueShare */ = {
+			isa = PBXGroup;
+			children = (
+				A882014DCB4318BE5F9BF800 /* ShareViewController.swift */,
+				CE767AF32680FB1DA2D405AE /* Info.plist */,
+				C51955DE4EA7F599CD3AA968 /* PolitiqueShare.entitlements */,
+			);
+			name = PolitiqueShare;
+			path = PolitiqueShare;
+			sourceTree = "<group>";
+		};
+		FC81CFE019A418254CA99A44 /* PolitiqueWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				903B6E165CDC3D54814C42CE /* WidgetData.swift */,
+				9B99440375DCD86A19D84AA9 /* PolitiqueWidgets.swift */,
+				86EF1302246E2FEAF9371535 /* Info.plist */,
+				9C49053779A0FA2C5E717950 /* PolitiqueWidgets.entitlements */,
+			);
+			name = PolitiqueWidgets;
+			path = PolitiqueWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -96,10 +256,14 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				6505ADF8DF54942F0063AB0E /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				F815A68F49D01D8B5DC7B065 /* PBXTargetDependency */,
+				31F77725CB6A6727E802FF1E /* PBXTargetDependency */,
+				D177412B4236DF8782F89284 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -108,6 +272,57 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		90F242CA36688058DD7A0B9C /* PolitiqueShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 65C2F660F54C4E86330DAA08 /* Build configuration list for PBXNativeTarget "PolitiqueShare" */;
+			buildPhases = (
+				ABF0AB1DCF96C6D71D332FC2 /* Sources */,
+				58DE4A4BE7BDDF0A532B12DE /* Frameworks */,
+				FCD9825AA0AF204446487371 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PolitiqueShare;
+			productName = PolitiqueShare;
+			productReference = 1C4CF60953DA74267C817D80 /* PolitiqueShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		BD19525ADD554869F920541D /* PolitiqueNotificationService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1AD50EBB35C3970EB95AEE96 /* Build configuration list for PBXNativeTarget "PolitiqueNotificationService" */;
+			buildPhases = (
+				353AFA151483F0362C88513A /* Sources */,
+				C0CB371E6B4C274F5A5EA3E4 /* Frameworks */,
+				E204A6FD5481F7E269AB5E8E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PolitiqueNotificationService;
+			productName = PolitiqueNotificationService;
+			productReference = AFD78E1F3024CE1DEA4580FA /* PolitiqueNotificationService.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C108AF758E05524501BB05DC /* PolitiqueWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A4E3D5B921C69ED596FA5205 /* Build configuration list for PBXNativeTarget "PolitiqueWidgets" */;
+			buildPhases = (
+				967D7A13B5AE99BCC110D9B7 /* Sources */,
+				6471EFFEB02B2BE1CA2E2C7E /* Frameworks */,
+				EF732BAFB94487F221878C40 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PolitiqueWidgets;
+			productName = PolitiqueWidgets;
+			productReference = F4C6E2E88BBB150CCF0ED5C0 /* PolitiqueWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -142,6 +357,9 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				BD19525ADD554869F920541D /* PolitiqueNotificationService */,
+				C108AF758E05524501BB05DC /* PolitiqueWidgets */,
+				90F242CA36688058DD7A0B9C /* PolitiqueShare */,
 			);
 		};
 /* End PBXProject section */
@@ -159,9 +377,38 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E204A6FD5481F7E269AB5E8E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EF732BAFB94487F221878C40 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FCD9825AA0AF204446487371 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		353AFA151483F0362C88513A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E9BCC01BCE8871710A2268BC /* NotificationService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		504EC3001FED79650016851F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -172,10 +419,52 @@
 				A1C0DE0000000000000000B2 /* PolitiqueCallPlugin.swift in Sources */,
 				A1C0DE0000000000000000B3 /* MainViewController.swift in Sources */,
 				A1C0DE0000000000000000B4 /* PolitiqueShellPlugin.swift in Sources */,
+				8E9E91492D65A82957F0F76D /* AppShortcuts.swift in Sources */,
+				D51819982D4E206D94772186 /* PolitiqueShared.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		967D7A13B5AE99BCC110D9B7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				434ABE1BBEABB44F0A8F6FD6 /* WidgetData.swift in Sources */,
+				41684F6574203889FF50401C /* PolitiqueWidgets.swift in Sources */,
+				34C645AF4E841EB098B51B47 /* PolitiqueShared.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ABF0AB1DCF96C6D71D332FC2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D3178FA2387AA3D225F7CBD /* ShareViewController.swift in Sources */,
+				73B0455CF00422990EB4EE1A /* PolitiqueShared.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		31F77725CB6A6727E802FF1E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PolitiqueWidgets;
+			target = C108AF758E05524501BB05DC /* PolitiqueWidgets */;
+			targetProxy = 875F5E5F867113D16F91EA38 /* PBXContainerItemProxy */;
+		};
+		D177412B4236DF8782F89284 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PolitiqueShare;
+			target = 90F242CA36688058DD7A0B9C /* PolitiqueShare */;
+			targetProxy = A36EDFE88680051B3CDB1A57 /* PBXContainerItemProxy */;
+		};
+		F815A68F49D01D8B5DC7B065 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PolitiqueNotificationService;
+			target = BD19525ADD554869F920541D /* PolitiqueNotificationService */;
+			targetProxy = C45CDCBE994D52F790F25763 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC3101FED79650016851F /* LaunchScreen.storyboard */ = {
@@ -189,6 +478,60 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		0610E74FAE0232826C24BF7E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PolitiqueNotificationService/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.politiqueci.app.NotificationService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		16BEB045A345D0150B479BF6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = PolitiqueShare/PolitiqueShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PolitiqueShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.politiqueci.app.Share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
 		504EC3141FED79650016851F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
@@ -303,9 +646,9 @@
 			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -318,7 +661,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -326,9 +669,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -340,13 +683,131 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
+		};
+		75D62C23DE0145C5DB84BD16 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = PolitiqueWidgets/PolitiqueWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PolitiqueWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.politiqueci.app.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		958248DB8D7BA50862876D47 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = PolitiqueShare/PolitiqueShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PolitiqueShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.politiqueci.app.Share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		DB3ED6925949486FC20777F8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PolitiqueNotificationService/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.politiqueci.app.NotificationService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E7C103397F880032FFB46DCB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = PolitiqueWidgets/PolitiqueWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PolitiqueWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.politiqueci.app.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		1AD50EBB35C3970EB95AEE96 /* Build configuration list for PBXNativeTarget "PolitiqueNotificationService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0610E74FAE0232826C24BF7E /* Release */,
+				DB3ED6925949486FC20777F8 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		504EC2FF1FED79650016851F /* Build configuration list for PBXProject "App" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -361,6 +822,24 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		65C2F660F54C4E86330DAA08 /* Build configuration list for PBXNativeTarget "PolitiqueShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				958248DB8D7BA50862876D47 /* Release */,
+				16BEB045A345D0150B479BF6 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A4E3D5B921C69ED596FA5205 /* Build configuration list for PBXNativeTarget "PolitiqueWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				75D62C23DE0145C5DB84BD16 /* Release */,
+				E7C103397F880032FFB46DCB /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

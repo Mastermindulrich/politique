@@ -187,6 +187,8 @@ jobs:
           set -o pipefail
           mkdir -p "$LOGS"
           echo "POLITIQUE $APP_VERSION ($BUILD_NUMBER)"
+          # The extensions (widgets, share sheet, notification service) need their identifiers.
+          node ../../scripts/register-bundle-ids.mjs
           AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID")
           # The archive is only ad-hoc signed (it keeps the app's entitlements), so no device or
           # development profile is needed. The export below signs it for the App Store with an
@@ -204,6 +206,9 @@ jobs:
           fi
           echo "::group::Entitlements in the archive"
           codesign -d --entitlements - "$RUNNER_TEMP/POLITIQUE.xcarchive/Products/Applications/App.app" 2>&1
+          for x in "$RUNNER_TEMP"/POLITIQUE.xcarchive/Products/Applications/App.app/PlugIns/*.appex; do
+            echo "-- $(basename "$x")"; codesign -d --entitlements - "$x" 2>&1
+          done
           echo "::endgroup::"
           cat > "$RUNNER_TEMP/export.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>

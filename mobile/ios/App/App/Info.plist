@@ -29,14 +29,28 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>WKAppBoundDomains</key>
+	<array>
+		<string>www.politique-ci.com</string>
+		<string>politique-ci.com</string>
+		<string>politique.prototypex.org</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>POLITIQUE utilise l'appareil photo pour les appels vidéo, votre photo de profil et les photos et vidéos que vous publiez.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>POLITIQUE utilise le micro pour les appels vocaux et vidéo et pour les vidéos que vous publiez.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>POLITIQUE utilise votre position, seulement quand vous le demandez, pour vous montrer ce qui est près de vous : pharmacies de garde, services et élus de votre commune.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>POLITIQUE enregistre dans vos photos les images que vous choisissez de garder.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>POLITIQUE accède à vos photos pour que vous puissiez choisir une image à publier ou une photo de profil.</string>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>INSendMessageIntent</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -69,13 +83,6 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-	</array>
-	<key>UISupportedInterfaceOrientations~ipad</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>

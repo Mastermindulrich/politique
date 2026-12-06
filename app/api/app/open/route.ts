@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { issueAppToken } from "@/lib/app-token";
 import { getSettings } from "@/lib/settings";
 import { createServiceClient, getViewer } from "@/lib/supabase/server";
 
@@ -42,5 +43,8 @@ export async function POST(req: NextRequest) {
     required: min > 0 && build < min,
     min,
     url: platform === "ios" ? u.ios_url : u.android_url,
+    // For the widgets and the share sheet, which cannot see the web view's login (lib/app-token.ts).
+    // Null signed out: the app then erases the one it kept.
+    deviceToken: viewer ? issueAppToken(viewer.id) : null,
   });
 }
