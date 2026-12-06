@@ -330,8 +330,12 @@ const clip = (main: HTMLElement | null, on: boolean) => {
  * finger is the tab itself (see `shots`) rather than grey rows. With `preview`, the tabs beside
  * the one on screen are also fetched ahead, once the page is at rest, so even a tab that has
  * never been opened slides in with its real content.
+ *
+ * `look="pills"` draws the same strip as a row of filter pills (cities on Explorer, institutions on
+ * the directory, kinds of offer on the jobs board): no green bar, the pill lights up instead, and
+ * the content swipes from one filter to the next the same way.
  */
-export function Tabs({ label, items, className = "", pager = false, preview = true }: { label: string; items: Item[]; className?: string; pager?: boolean; preview?: boolean }) {
+export function Tabs({ label, items, className = "", pager = false, preview = true, look = "line" }: { label: string; items: Item[]; className?: string; pager?: boolean; preview?: boolean; look?: "line" | "pills" }) {
   const router = useRouter();
   const nav = useRef<HTMLElement>(null);
   const ink = useRef<HTMLSpanElement>(null);
@@ -355,7 +359,8 @@ export function Tabs({ label, items, className = "", pager = false, preview = tr
    */
   const markOf = (i: number) => {
     const a = labels.current[i];
-    const row = ink.current?.parentElement;
+    // A strip of pills has no green bar: its labels are measured from the strip itself.
+    const row = ink.current?.parentElement ?? nav.current;
     if (!a || !row) return { x: 0, w: 0 };
     const r = a.getBoundingClientRect();
     return { x: r.left - row.getBoundingClientRect().left, w: r.width };
@@ -388,6 +393,25 @@ export function Tabs({ label, items, className = "", pager = false, preview = tr
     return () => ro.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  /**
+   * The tab now shown is kept in sight along the strip: swiped to a label that was off the edge,
+   * the strip follows it, as X's does. scrollTo on the strip itself, never scrollIntoView, which
+   * moves the whole page on iPhone.
+   */
+  useEffect(() => {
+    const strip = nav.current;
+    const a = labels.current[shown];
+    if (!strip || !a || strip.scrollWidth <= strip.clientWidth + 2) return;
+    const s = strip.getBoundingClientRect();
+    const r = (look === "pills" ? (a.parentElement ?? a) : a).getBoundingClientRect();
+    const pad = 16;
+    let left: number | null = null;
+    if (r.left < s.left + pad) left = strip.scrollLeft + r.left - s.left - pad;
+    else if (r.right > s.right - pad) left = strip.scrollLeft + r.right - s.right + pad;
+    if (left !== null) strip.scrollTo({ left: Math.max(left, 0), behavior: calm() || !ready ? "auto" : "smooth" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown, ready]);
 
   /**
    * The old screen leaves by one side while the next one's stand-in comes in by the other. `fade`
@@ -665,6 +689,8 @@ export function Tabs({ label, items, className = "", pager = false, preview = tr
       // The screen's edges belong to the system (back gesture), and the strip scrolls by itself.
       if (p.clientX < 24 || p.clientX > window.innerWidth - 24) return;
       if (strip.contains(e.target as Node) || ownsSideways(e.target)) return;
+      // Only the content below the strip turns: what sits above it (a form, a page's intro) stays.
+      if (p.clientY < hostOf(strip, main).getBoundingClientRect().bottom - 1) return;
       const marks = itemsRef.current.map((_, i) => markOf(i));
       const order = marks.map((_, i) => i).filter((i) => marks[i].w > 0);
       const at = order.indexOf(current);
@@ -781,9 +807,10 @@ export function Tabs({ label, items, className = "", pager = false, preview = tr
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeKey, pager]);
 
+  const pills = look === "pills";
   return (
-    <nav ref={nav} aria-label={label} className={`no-scrollbar overflow-x-auto ${className}`}>
-      <div className="relative flex min-w-full">
+    <nav ref={nav} aria-label={label} className={pills ? `no-scrollbar flex gap-2 overflow-x-auto overscroll-x-contain scroll-px-4 ${className}` : `no-scrollbar overflow-x-auto ${className}`}>
+      <div className={pills ? "contents" : "relative flex min-w-full"}>
         {items.map((x, i) => (
           <Link
             key={x.href}
@@ -846,16 +873,20 @@ export function Tabs({ label, items, className = "", pager = false, preview = tr
               }, 130);
             }}
             aria-current={x.on ? "page" : undefined}
-            className={`tap-row flex h-[52px] min-w-fit flex-1 items-stretch justify-center whitespace-nowrap px-4 text-[15px] active:scale-100 ${x.phoneOnly ? "sm:hidden" : ""}`}
+            className={
+              pills
+                ? `flex-none ${i === shown ? "pill-on" : "pill"} ${x.phoneOnly ? "sm:hidden" : ""}`
+                : `tap-row flex h-[52px] min-w-fit flex-1 items-stretch justify-center whitespace-nowrap px-4 text-[15px] active:scale-100 ${x.phoneOnly ? "sm:hidden" : ""}`
+            }
           >
-            <span ref={(el) => { labels.current[i] = el; }} className={`relative flex items-center transition-colors duration-200 ${i === shown ? "font-bold text-ink" : "font-medium text-muted"}`}>
+            <span ref={(el) => { labels.current[i] = el; }} className={pills ? "" : `relative flex items-center transition-colors duration-200 ${i === shown ? "font-bold text-ink" : "font-medium text-muted"}`}>
               {x.label}
               {/* Until the page is interactive, a plain bar under the current tab; then the sliding one takes over. */}
-              {!ready && x.on && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 rounded-full bg-green" />}
+              {!pills && !ready && x.on && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 rounded-full bg-green" />}
             </span>
           </Link>
         ))}
-        <span ref={ink} aria-hidden="true" className="tabs-ink" />
+        {!pills && <span ref={ink} aria-hidden="true" className="tabs-ink" />}
       </div>
     </nav>
   );

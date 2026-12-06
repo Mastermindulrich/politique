@@ -5,14 +5,14 @@ import Link from "next/link";
 import { PropositionStatus, PropositionVote } from "@/app/components/civic";
 import { ReportIdeaForm } from "@/app/components/everyday-forms";
 import { StatusChip } from "@/app/components/official-card";
-import { Empty, PageHeader } from "@/app/components/shell/shell";
+import { Empty, PageHeader, Tabs } from "@/app/components/shell/shell";
 import { communeById, communes } from "@/lib/ci-geo";
 import { fetchAuthors } from "@/lib/data/people";
 import { REPORT_LABEL, REPORT_STATUS, type ReportCategory } from "@/lib/everyday";
 import { t as dict, timeAgo } from "@/lib/i18n";
 import { createClient, getViewer, getViewerPrivate } from "@/lib/supabase/server";
 import type { Proposition } from "@/lib/types";
-import { CommuneFilter, FilterTabs } from "./controls";
+import { CommuneFilter } from "./controls";
 
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
@@ -81,7 +81,7 @@ export default async function IdeasPage({ searchParams }: { searchParams: Promis
       <div className="border-b border-line px-4 py-3">
         <ReportIdeaForm communeId={communeId} lang={lang} signedIn={Boolean(viewer)} initialKind={tab === "idee" ? "idee" : "signalement"} open={sp.nouveau === "1"} />
       </div>
-      <FilterTabs label={fr ? "Filtrer" : "Filter"} items={TABS.map((x) => ({ href: href(x.k), label: x.l, on: tab === x.k }))} />
+      <Tabs label={fr ? "Filtrer" : "Filter"} pager className="sub-bar bar border-b border-line" items={TABS.map((x) => ({ href: href(x.k), label: x.l, on: tab === x.k }))} />
       {!communeId ? (
         <Empty>{fr ? "Choisissez une commune pour voir ses signalements et ses idées." : "Choose a commune to see its reports and ideas."}</Empty>
       ) : rows.length === 0 ? (
