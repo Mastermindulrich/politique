@@ -5,6 +5,7 @@ import { I } from "../ui/icons";
 import { CallIcons } from "../call/call-parts";
 import { At, Face, FINGER, FingerDot, timeline, useFinger, usePlay } from "./sim";
 import type { SceneProps } from "./scenes";
+import { guidePhoto } from "@/lib/guide-photos";
 
 /**
  * Small films inside the tour's cards: how to do each thing the app expects of a member, played
@@ -43,8 +44,8 @@ export function InterpelDemo({ fr, paused }: SceneProps) {
   return (
     <Frame>
       <div className="flex items-center gap-2 border-b border-line px-3 py-2.5">
-        <Face name="Yao Kouassi" size={34} tone={1} />
-        <span className="min-w-0 flex-1"><b className="block text-[12px]">Yao Kouassi</b><span className="text-[10.5px] text-muted">{fr ? "Maire de Cocody" : "Mayor of Cocody"}</span></span>
+        <Face name="Paul N'Dri" size={34} tone={1} />
+        <span className="min-w-0 flex-1"><b className="block text-[12px]">Paul N&apos;Dri</b><span className="text-[10.5px] text-muted">{fr ? "Maire de Cocody" : "Mayor of Cocody"}</span></span>
         <Btn>{fr ? "Interpeller" : "Ask"}</Btn>
       </div>
       {!sent ? (
@@ -101,8 +102,8 @@ export function ReportDemo({ fr, paused }: SceneProps) {
         {cats.map((c, i) => <span key={c} className={`rounded-full px-2.5 py-1 text-[10.5px] font-bold transition-all ${i === cat ? "scale-105 bg-orange text-white" : "bg-paper"}`}>{c}</span>)}
       </div>
       <div className="mt-2.5 flex items-center gap-2 px-3">
-        <span className={`flex h-12 w-12 flex-none items-center justify-center rounded-xl transition-all duration-500 ${photo ? "" : "border border-dashed border-line"}`} style={photo ? { background: "linear-gradient(150deg,#8a6a4a,#3a2a1c)" } : undefined}>
-          {photo ? <span className="h-4 w-6 rounded-full bg-[#1a120c]/70" /> : <I.camera className="h-5 w-5 text-muted" />}
+        <span className={`flex h-12 w-12 flex-none items-center justify-center rounded-xl transition-all duration-500 ${photo ? "" : "border border-dashed border-line"}`} style={photo ? { background: guidePhoto("photo-nid-de-poule") ? `center / cover url(${guidePhoto("photo-nid-de-poule")})` : "linear-gradient(150deg,#8a6a4a,#3a2a1c)" } : undefined}>
+          {photo ? (guidePhoto("photo-nid-de-poule") ? null : <span className="h-4 w-6 rounded-full bg-[#1a120c]/70" />) : <I.camera className="h-5 w-5 text-muted" />}
         </span>
         <span className="min-w-0 flex-1 rounded-xl border border-line bg-card px-2 py-1.5 text-[11px]"><span className="flex items-center gap-1"><I.pin className="h-3 w-3 text-green-deep" />{place || <span className="text-muted">{fr ? "Où ?" : "Where?"}</span>}</span></span>
         <Btn on={place.length > 5}>{fr ? "Envoyer" : "Send"}</Btn>
@@ -191,8 +192,8 @@ export function PromiseDemo({ fr, paused }: SceneProps) {
   return (
     <Frame>
       <div className="flex items-center gap-2 px-3 pt-3">
-        <Face name="Awa Traoré" size={30} />
-        <span className="min-w-0"><b className="block text-[11.5px]">Awa Traoré</b><span className="text-[10px] text-muted">{fr ? "Députée" : "MP"}</span></span>
+        <Face name="Fanta Cissé" size={30} />
+        <span className="min-w-0"><b className="block text-[11.5px]">Fanta Cissé</b><span className="text-[10px] text-muted">{fr ? "Députée" : "MP"}</span></span>
       </div>
       <p className="px-3 pt-2 text-[12.5px] font-bold leading-snug">« {fr ? "Un centre de santé à Anono avant fin 2026" : "A health centre in Anono before end 2026"} »</p>
       <div className="mx-3 mt-3 h-2 overflow-hidden rounded-full bg-paper"><span className="block h-full rounded-full bg-green transition-all duration-700" style={{ width: `${(s + 1) * 33.4}%` }} /></div>
@@ -294,12 +295,12 @@ export function ComposeDemo({ fr, paused }: SceneProps) {
   );
   return (
     <Frame>
-      <div className="absolute left-3 top-3"><Face name="Awa Traoré" size={30} /></div>
+      <div className="absolute left-3 top-3"><Face name="Awa Traoré" size={30} photo /></div>
       <div className="absolute left-[50px] right-3 top-2.5">
         <p className="text-[11.5px] font-bold">Awa Traoré <span className="font-normal text-muted">@awa{sent ? ` · ${fr ? "à l'instant" : "now"}` : ""}</span></p>
         <p className="mt-0.5 text-[12.5px] leading-snug">{text}{!sent && <span className="gx-caret" />}</p>
         <div className="mt-1.5 flex items-center gap-1.5">
-          <span className="rounded-lg transition-all duration-500" style={{ width: photo ? 76 : 0, height: photo ? 44 : 0, opacity: photo ? 1 : 0, background: "linear-gradient(160deg,#f2a14a,#3a8f6a)" }} />
+          <span className="rounded-lg transition-all duration-500" style={{ width: photo ? 76 : 0, height: photo ? 44 : 0, opacity: photo ? 1 : 0, background: guidePhoto("photo-marche") ? `center / cover url(${guidePhoto("photo-marche")})` : "linear-gradient(160deg,#f2a14a,#3a8f6a)" }} />
           {photo && <span className="gx-pop flex items-center gap-1 rounded-full bg-green-soft px-2 py-0.5 text-[10px] font-bold text-green-deep"><I.pin className="h-3 w-3" />Cocody</span>}
         </div>
       </div>
@@ -346,9 +347,9 @@ export function ReactDemo({ fr, paused }: SceneProps) {
   const menu = fr ? ["Partager", "Envoyer sur WhatsApp", "Proposer une note de contexte", "Signaler"] : ["Share", "Send on WhatsApp", "Propose a context note", "Report"];
   return (
     <Frame>
-      <div className="absolute left-3 top-3"><Face name="Yao Kouassi" size={30} tone={1} /></div>
+      <div className="absolute left-3 top-3"><Face name="Paul N'Dri" size={30} tone={1} /></div>
       <div className="absolute left-[50px] right-3 top-2.5">
-        <p className="flex items-center gap-1 text-[11.5px] font-bold">Yao Kouassi <span className="flex h-3 w-3 items-center justify-center rounded-full bg-green text-white"><I.check className="h-2 w-2" /></span><span className="font-normal text-muted">· {fr ? "Maire" : "Mayor"}</span></p>
+        <p className="flex items-center gap-1 text-[11.5px] font-bold">Paul N&apos;Dri <span className="flex h-3 w-3 items-center justify-center rounded-full bg-green text-white"><I.check className="h-2 w-2" /></span><span className="font-normal text-muted">· {fr ? "Maire" : "Mayor"}</span></p>
         <p className="mt-0.5 text-[12.5px] leading-snug">{fr ? "Les travaux du boulevard Latrille démarrent lundi. Déviations par la rue des Jardins pendant trois semaines." : "Works on Latrille boulevard start Monday. Diversions via Jardins street for three weeks."}</p>
       </div>
       <At x={278} y={20} w={24} className="text-muted"><I.more className="h-4 w-4" /></At>
@@ -397,7 +398,7 @@ export function ChatDemo({ fr, paused }: SceneProps) {
   return (
     <Frame>
       <div className="absolute inset-x-0 top-0 flex h-[34px] items-center gap-2 border-b border-line bg-card px-3">
-        <Face name="Aya Koné" size={22} tone={2} />
+        <Face name="Aya Koné" size={22} tone={2} photo />
         <b className="flex-1 text-[11.5px]">Aya Koné</b>
       </div>
       <At x={246} y={17} w={24} className={`rounded-full text-green-deep transition-all duration-300 ${step === 6 ? "scale-125 bg-green-soft" : ""}`}><CallIcons.phoneOutline className="h-[15px] w-[15px]" /></At>
