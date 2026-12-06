@@ -182,3 +182,171 @@ export async function reportCallEnd(callId: string, reason: string, seconds: num
   if (!outcome || row.outcome !== "ringing") return;
   await svc.from("call_stats").update({ outcome, ended_at: now }).eq("id", callId);
 }
+
+// ---------------------------------------------------------------------------------------------
+// Group calls (lib/group-call.ts): up to 8 people, every phone linked to every other through the
+// TURN relay. A group call starts from a group conversation (all its members ring), or grows from
+// any call with "Add someone" (that person must follow the one adding them, as for any call).
+// ---------------------------------------------------------------------------------------------
+
+const GROUP_MAX = 8;
+export type GroupRing = { title: string | null; size: number };
+export type StartedGroup = { ok: true; callId: string; ice: RTCIceServer[]; title: string | null; invited: Peer[] };
+type Member = Peer & { lang: "fr" | "en" };
+
+/** The viewer, if they may use calls at all right now. */
+async function gate() {
+  const viewer = await getViewer();
+  if (!viewer) return { ok: false, error: "unauthenticated" } as Fail;
+  if (!callsConfigured()) return { ok: false, error: "unavailable" } as Fail;
+  const settings = await getSettings();
+  if (!allowed(settings, "messages", Boolean(viewer.is_admin || viewer.is_owner))) return { ok: false, error: "unavailable" } as Fail;
+  if (viewer.suspended_until && new Date(viewer.suspended_until) > new Date()) return { ok: false, error: "forbidden" } as Fail;
+  const svc = createServiceClient();
+  if (!svc) return { ok: false, error: "unavailable" } as Fail;
+  const me: Peer = { id: viewer.id, display_name: viewer.display_name, handle: viewer.handle, avatar_url: viewer.avatar_url };
+  return { ok: true as const, me, svc };
+}
+
+/** A group conversation's other members the viewer may ring (not deleted, not blocked either way). */
+async function groupMembers(conversationId: string) {
+  if (!UUID.test(conversationId)) return { ok: false, error: "invalid" } as Fail;
+  const g = await gate();
+  if (!g.ok) return g;
+  const supabase = await createClient();
+  const { data: conv } = await supabase.from("conversations").select("id, is_group, title").eq("id", conversationId).maybeSingle();
+  const c = conv as { id: string; is_group: boolean; title: string | null } | null;
+  if (!c || !c.is_group) return { ok: false, error: "forbidden" } as Fail;
+  const { data } = await supabase.from("conversation_members").select("user_id").eq("conversation_id", conversationId);
+  const ids = ((data ?? []) as { user_id: string }[]).map((r) => r.user_id);
+  if (!ids.includes(g.me.id)) return { ok: false, error: "forbidden" } as Fail;
+  const others = ids.filter((x) => x !== g.me.id).slice(0, 64);
+  const { data: profs } = await g.svc.from("profiles").select("id, display_name, handle, avatar_url, lang, deleted_at").in("id", others);
+  const members: Member[] = [];
+  for (const p of (profs ?? []) as (Member & { deleted_at: string | null })[]) {
+    if (p.deleted_at) continue;
+    const { data: blocked } = await g.svc.rpc("is_blocked_between", { a: g.me.id, b: p.id });
+    if (!blocked) members.push({ id: p.id, display_name: p.display_name, handle: p.handle, avatar_url: p.avatar_url, lang: p.lang });
+  }
+  return { ok: true as const, me: g.me, svc: g.svc, title: c.title, members: members.slice(0, GROUP_MAX - 1) };
+}
+
+function groupPayload(callId: string, conversationId: string | null, video: boolean, from: Peer, group: GroupRing) {
+  return { call_id: callId, conversation_id: conversationId, video, from, group, at: Date.now() };
+}
+
+async function ringMember(m: Member, callId: string, conversationId: string | null, video: boolean, from: Peer, group: GroupRing, first: boolean) {
+  await broadcast(inboxTopic(m.id), "ring", groupPayload(callId, conversationId, video, from, group));
+  const t = callText(m.lang);
+  await pushCall(m.id, {
+    title: t.pushGroup(from.display_name, group.title),
+    body: t.pushTap,
+    url: conversationId ? `/messages/${conversationId}` : "/messages",
+    tag: `call-${callId}`,
+    icon: from.avatar_url,
+    ringing: true,
+    call: { id: callId, caller: group.title ? `${from.display_name} · ${group.title}` : from.display_name, video, first },
+  }).catch(() => {});
+}
+
+/** Starts a group call from a group conversation: every member's phones ring. */
+export async function startGroupCall(conversationId: string, video: boolean): Promise<StartedGroup | Fail> {
+  const g = await groupMembers(conversationId);
+  if (!g.ok) return g;
+  if (!g.members.length) return { ok: false, error: "forbidden" };
+  const ice = await iceServers();
+  if (!ice) return { ok: false, error: "unavailable" };
+  const callId = randomUUID();
+  const ring: GroupRing = { title: g.title, size: g.members.length + 1 };
+  after(() => Promise.all(g.members.map((m) => ringMember(m, callId, conversationId, Boolean(video), g.me, ring, true))));
+  after(() => recordCallStart(callId, Boolean(video)));
+  return { ok: true, callId, ice, title: g.title, invited: g.members.map(({ lang: _l, ...p }) => p) };
+}
+
+/** Rings again the members who have not joined yet (with `push`: their notification too). */
+export async function ringGroupAgain(callId: string, conversationId: string, video: boolean, joined: string[], push = false) {
+  if (!UUID.test(callId)) return { ok: false };
+  const g = await groupMembers(conversationId);
+  if (!g.ok) return { ok: false };
+  const ring: GroupRing = { title: g.title, size: g.members.length + 1 };
+  const left = g.members.filter((m) => !joined.includes(m.id));
+  await Promise.all(left.map(async (m) => {
+    if (push) await ringMember(m, callId, conversationId, Boolean(video), g.me, ring, false);
+    else await broadcast(inboxTopic(m.id), "ring", groupPayload(callId, conversationId, Boolean(video), g.me, ring));
+  }));
+  return { ok: true };
+}
+
+/** Stops the ringing of group members who never answered (the call ended or everyone left). */
+export async function endGroupRing(callId: string, conversationId: string | null, userIds: string[]) {
+  if (!UUID.test(callId)) return { ok: false };
+  const g = await gate();
+  if (!g.ok) return { ok: false };
+  // Only people the viewer could ring: members of that group conversation, or their own invitees.
+  let allowedIds: string[] = [];
+  if (conversationId) {
+    const m = await groupMembers(conversationId);
+    if (m.ok) allowedIds = m.members.map((x) => x.id);
+  }
+  const ids = userIds.filter((u) => UUID.test(u)).slice(0, GROUP_MAX);
+  for (const id of ids) {
+    if (!allowedIds.includes(id)) {
+      const { data: f } = await g.svc.from("follows").select("follower_id").eq("follower_id", id).eq("followee_id", g.me.id).maybeSingle();
+      if (!f) continue;
+    }
+    await broadcast(inboxTopic(id), "cancel", { call_id: callId });
+    await pushCall(id, { title: "", body: "", url: "/messages", tag: `call-${callId}`, ringing: false, call: { id: callId, caller: g.me.display_name, video: false, cancelOnly: true } }).catch(() => {});
+  }
+  return { ok: true };
+}
+
+/**
+ * Rings one more person into a call (the "Add someone" button). They must follow the viewer and
+ * neither may have blocked the other: the same rule as starting a call with them.
+ */
+export async function inviteToCall(callId: string, userId: string, video: boolean, conversationId: string | null, title: string | null, size: number): Promise<{ ok: true; peer: Peer } | Fail> {
+  if (!UUID.test(callId) || !UUID.test(userId)) return { ok: false, error: "invalid" };
+  const g = await gate();
+  if (!g.ok) return g;
+  if (userId === g.me.id) return { ok: false, error: "invalid" };
+  const { data: prof } = await g.svc.from("profiles").select("id, display_name, handle, avatar_url, lang, deleted_at").eq("id", userId).maybeSingle();
+  const p = prof as (Member & { deleted_at: string | null }) | null;
+  if (!p || p.deleted_at) return { ok: false, error: "forbidden" };
+  const { data: blocked } = await g.svc.rpc("is_blocked_between", { a: g.me.id, b: p.id });
+  if (blocked) return { ok: false, error: "blocked" };
+  const { data: follows } = await g.svc.from("follows").select("follower_id").eq("follower_id", p.id).eq("followee_id", g.me.id).maybeSingle();
+  if (!follows) return { ok: false, error: "notFollowed" };
+  // A group conversation is only passed along when the viewer is in it.
+  let conv: string | null = null;
+  if (conversationId && UUID.test(conversationId)) {
+    const supabase = await createClient();
+    const { data } = await supabase.from("conversation_members").select("user_id").eq("conversation_id", conversationId).eq("user_id", g.me.id).maybeSingle();
+    if (data) conv = conversationId;
+  }
+  const ring: GroupRing = { title: title ? title.slice(0, 60) : null, size: Math.max(2, Math.min(GROUP_MAX, Math.round(size) || 2)) };
+  await ringMember({ id: p.id, display_name: p.display_name, handle: p.handle, avatar_url: p.avatar_url, lang: p.lang }, callId, conv, Boolean(video), g.me, ring, true);
+  return { ok: true, peer: { id: p.id, display_name: p.display_name, handle: p.handle, avatar_url: p.avatar_url } };
+}
+
+/** Relay credentials for anyone joining a group call (or turning a call into one). */
+export async function groupIce(): Promise<{ ok: true; ice: RTCIceServer[]; callId: string } | Fail> {
+  const g = await gate();
+  if (!g.ok) return g;
+  const ice = await iceServers();
+  if (!ice) return { ok: false, error: "unavailable" };
+  return { ok: true, ice, callId: randomUUID() };
+}
+
+/** People the viewer can add to a call: those who follow them, best matches first. */
+export async function callableContacts(q: string): Promise<Peer[]> {
+  const g = await gate();
+  if (!g.ok) return [];
+  const { data: rows } = await g.svc.from("follows").select("follower_id").eq("followee_id", g.me.id).limit(500);
+  const ids = ((rows ?? []) as { follower_id: string }[]).map((r) => r.follower_id);
+  if (!ids.length) return [];
+  let query = g.svc.from("profiles").select("id, display_name, handle, avatar_url").in("id", ids).is("deleted_at", null).order("display_name").limit(30);
+  const term = q.trim().replace(/[%_,()]/g, " ").slice(0, 40);
+  if (term) query = query.or(`display_name.ilike.%${term}%,handle.ilike.%${term}%`);
+  const { data } = await query;
+  return (data ?? []) as Peer[];
+}

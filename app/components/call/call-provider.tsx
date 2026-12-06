@@ -1,12 +1,16 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { answerIce, endRing, reportCallEnd, ringAgain, startCall, type Peer } from "@/lib/call-actions";
+import { answerIce, endGroupRing, endRing, groupIce, inviteToCall, reportCallEnd, ringAgain, ringGroupAgain, startCall, startGroupCall, type GroupRing, type Peer } from "@/lib/call-actions";
+import { GroupSession, GROUP_MAX, type Member } from "@/lib/group-call";
 import { callText } from "@/lib/call-i18n";
 import { AUDIO_CONSTRAINTS, CallSession, VIDEO_CONSTRAINTS, callsSupported, newDeviceId, type Sig } from "@/lib/call-session";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { flushTrace, trace } from "@/lib/call-trace";
 import { endNativeCall, initNativeCalls, takePendingAnswer } from "@/lib/native-call";
+import { EffectsEngine, hasEffects, saveEffects, savedEffects, NO_EFFECTS, type EffectsState, type EffectsStatus } from "@/lib/call-effects";
+import { callAudio, type AudioRoute } from "@/lib/call-audio";
+import type { FloatingReaction } from "./call-parts";
 import { CallScreen } from "./call-screen";
 import { playHangupTone, setAudioMode, startRingback, startRingtone, unlockAudio } from "./tones";
 
@@ -36,17 +40,32 @@ export type CallView = {
   remoteMic: boolean;
   reconnecting: boolean;
   conversationId: string | null;
+  /** I am sending my screen instead of my camera (computers). */
+  sharing: boolean;
+  /** They are sending their screen: shown whole, not cropped. */
+  remoteScreen: boolean;
+  /** A group call: its name (group conversation title) and who is in it. */
+  group: GroupView | null;
 };
 
-type Ring = { call_id: string; conversation_id: string; video: boolean; from: Peer; at: number };
+export type GroupView = { title: string | null; members: Member[]; invited: Peer[] };
 
-type Ctx = { enabled: boolean; busy: boolean; call: (conversationId: string, video: boolean, peer: Peer) => void };
-const CallContext = createContext<Ctx>({ enabled: false, busy: false, call: () => {} });
+export type CallAudioState = AudioRoute;
+
+type Ring = { call_id: string; conversation_id: string; video: boolean; from: Peer; at: number; group?: GroupRing };
+
+type Ctx = {
+  enabled: boolean;
+  busy: boolean;
+  call: (conversationId: string, video: boolean, peer: Peer) => void;
+  callGroup: (conversationId: string, video: boolean, title: string | null) => void;
+};
+const CallContext = createContext<Ctx>({ enabled: false, busy: false, call: () => {}, callGroup: () => {} });
 export const useCalls = () => useContext(CallContext);
 
 const RING_TIMEOUT = 45_000;
 const RING_EVERY = 4_000;
-const IDLE: CallView = { phase: "idle", peer: null, video: false, role: "caller", startedAt: null, reason: null, micOn: true, camOn: false, facing: "user", remoteCam: false, remoteMic: true, reconnecting: false, conversationId: null };
+const IDLE: CallView = { phase: "idle", peer: null, video: false, role: "caller", startedAt: null, reason: null, micOn: true, camOn: false, facing: "user", remoteCam: false, remoteMic: true, reconnecting: false, conversationId: null, sharing: false, remoteScreen: false, group: null };
 
 function mediaError(e: unknown): EndReason {
   const name = (e as { name?: string })?.name;
@@ -55,7 +74,7 @@ function mediaError(e: unknown): EndReason {
   return "failed";
 }
 
-export function CallProvider({ viewerId, inbox, enabled, lang, children }: { viewerId: string; inbox: string; enabled: boolean; lang: "fr" | "en"; children: React.ReactNode }) {
+export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, children }: { viewerId: string; me: Peer; inbox: string; enabled: boolean; lang: "fr" | "en"; children: React.ReactNode }) {
   const [view, setView] = useState<CallView>(IDLE);
   const [supported, setSupported] = useState(false);
   const local = useRef<MediaStream | null>(null);
@@ -79,11 +98,28 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
   // Apps: a call answered on the phone's own call screen, picked up as soon as its ring arrives.
   const pendingAnswer = useRef<string | null>(null);
   const acceptRef = useRef<() => void>(() => {});
+  const moveToGroupRef = useRef<(gid: string, ice: RTCIceServer[]) => void>(() => {});
+  const moveToGroupFn = useRef<(gid: string, ice: RTCIceServer[], invited: Peer[], caller: boolean) => Promise<void>>(async () => {});
   const endRef = useRef<() => void>(() => {});
+  // Effects: the camera's own track, and the engine that turns it into the track we send.
+  const rawCam = useRef<MediaStreamTrack | null>(null);
+  const screenTrack = useRef<MediaStreamTrack | null>(null);
+  const fx = useRef<EffectsEngine | null>(null);
+  const [effects, setEffects] = useState<EffectsState>(NO_EFFECTS);
+  const effectsRef = useRef<EffectsState>(NO_EFFECTS);
+  const [fxStatus, setFxStatus] = useState<EffectsStatus>("idle");
+  const [reactions, setReactions] = useState<FloatingReaction[]>([]);
+  const reactionId = useRef(0);
+  const [audio, setAudio] = useState<AudioRoute | null>(null);
+  // Group calls: the mesh session, and what the call is about (for ringing and the screen).
+  const group = useRef<GroupSession | null>(null);
+  const groupInfo = useRef<{ id: string; conversationId: string | null; title: string | null; invited: Peer[]; video: boolean; caller: boolean; ice?: RTCIceServer[] } | null>(null);
 
   useEffect(() => {
     deviceId.current = newDeviceId();
     setSupported(callsSupported());
+    effectsRef.current = savedEffects();
+    setEffects(effectsRef.current);
     // Phones only allow sound after a tap. Unlock it on the first tap anywhere in the app,
     // so a call that arrives later can actually ring.
     const unlock = () => {
@@ -133,7 +169,7 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
 
   /** Tears everything down and shows why for a moment (or closes at once with no reason). */
   const finish = useCallback((reason: EndReason | null, sendHangup = true, site = "") => {
-    const cid = callRef.current?.id ?? session.current?.callId;
+    const cid = callRef.current?.id ?? session.current?.callId ?? groupInfo.current?.id;
     trace(cid, "finish", { reason, site, phase: viewRef.current.phase });
     if (cid) endNativeCall(cid);
     flushTrace(cid);
@@ -144,8 +180,24 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
     clearTimers();
     session.current?.close(sendHangup);
     session.current = null;
+    const gi = groupInfo.current;
+    if (group.current) {
+      // The one who rang stops the phones of those who never answered once nobody is left.
+      const joined = new Set(group.current.members().map((m) => m.peer.id));
+      const waiting = gi?.invited.filter((p) => !joined.has(p.id)).map((p) => p.id) ?? [];
+      if (gi?.caller && waiting.length && group.current.connectedCount() === 0) void endGroupRing(gi.id, gi.conversationId, waiting).catch(() => {});
+      group.current.close();
+    }
+    group.current = null;
+    groupInfo.current = null;
     local.current?.getTracks().forEach((t) => t.stop());
     local.current = null;
+    rawCam.current?.stop();
+    rawCam.current = null;
+    screenTrack.current?.stop();
+    screenTrack.current = null;
+    fx.current?.stop();
+    setAudio(null);
     remote.current = null;
     setStreams({ local: null, remote: null });
     void wakeLock.current?.release().catch(() => {});
@@ -188,9 +240,49 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
       s = await navigator.mediaDevices.getUserMedia(constraints);
       setAudioMode("call");
     }
+    // The camera goes through the effects the member picked last time (if any) before it is sent.
+    const cam = s.getVideoTracks()[0] ?? null;
+    rawCam.current = cam;
+    if (cam) {
+      const out = await route(cam);
+      if (out !== cam) {
+        s.removeTrack(cam);
+        s.addTrack(out);
+      }
+    }
     local.current = s;
     setStreams((x) => ({ ...x, local: s }));
     return s;
+  }
+
+  /** The track to send for this camera track: itself, or the effects canvas when an effect is on. */
+  async function route(cam: MediaStreamTrack): Promise<MediaStreamTrack> {
+    if (!hasEffects(effectsRef.current)) {
+      fx.current?.stop();
+      return cam;
+    }
+    try {
+      if (!fx.current) {
+        fx.current = new EffectsEngine();
+        fx.current.onStatus = setFxStatus;
+      }
+      return await fx.current.start(cam, effectsRef.current);
+    } catch (e) {
+      console.warn("effects off", e);
+      setFxStatus("error");
+      return cam;
+    }
+  }
+
+  /** Puts a new outgoing video track in the call and in my preview. */
+  async function sendVideo(track: MediaStreamTrack | null) {
+    const stream = local.current;
+    if (!stream) return;
+    for (const old of stream.getVideoTracks()) if (old !== track) stream.removeTrack(old);
+    if (track && !stream.getVideoTracks().includes(track)) stream.addTrack(track);
+    await session.current?.setVideoTrack(track);
+    group.current?.setVideoTrack(track);
+    setStreams((x) => ({ ...x, local: new MediaStream(stream.getTracks()) }));
   }
 
   const onConnection = useCallback((state: RTCPeerConnectionState) => {
@@ -271,8 +363,14 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
       }
       if (sig.k === "hangup") finish("ended", false);
       else if (sig.k === "media") {
-        const d = sig.d as { mic?: boolean; cam?: boolean };
-        patch({ remoteMic: d.mic !== false, remoteCam: Boolean(d.cam) });
+        const d = sig.d as { mic?: boolean; cam?: boolean; screen?: boolean };
+        patch({ remoteMic: d.mic !== false, remoteCam: Boolean(d.cam), remoteScreen: Boolean(d.screen) });
+      } else if (sig.k === "upgrade") {
+        const gid = String((sig.d as { gid?: unknown })?.gid ?? "");
+        if (/^[0-9a-f-]{36}$/i.test(gid)) void groupIce().then((r) => r && r.ok && moveToGroupRef.current(gid, r.ice));
+      } else if (sig.k === "react") {
+        const e = String((sig.d as { e?: unknown })?.e ?? "").slice(0, 16);
+        if (e) showReaction(e, false);
       }
     },
   }), [clearTimers, finish, later, onConnection, patch, silence]);
@@ -330,6 +428,8 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
         finish("noAnswer", false);
       }
     }, RING_TIMEOUT);
+    // getMedia only reads refs and stable setters
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [apply, enabled, every, finish, handlers, later, patch, viewerId]);
 
   // ---- incoming ----
@@ -343,9 +443,28 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
         if (seen.current.has(payload.call_id)) return;
         seen.current.add(payload.call_id);
         // Already on a call: say so, without disturbing the current one.
-        if (viewRef.current.phase !== "idle" || !callsSupported()) {
+        if ((viewRef.current.phase !== "idle" || !callsSupported()) && !payload.group) {
           const busy = new CallSession(payload.call_id, viewerId, deviceId.current, { onSignal: () => {}, onRemoteTrack: () => {}, onConnection: () => {} });
           void busy.join().then(() => busy.send("busy")).catch(() => {}).finally(() => window.setTimeout(() => busy.close(false), 600));
+          return;
+        }
+        if (payload.group) {
+          if (viewRef.current.phase !== "idle" || !callsSupported()) return; // busy: they simply keep ringing elsewhere
+          groupInfo.current = { id: payload.call_id, conversationId: payload.conversation_id, title: payload.group.title, invited: [], video: Boolean(payload.video), caller: false };
+          apply({ ...IDLE, phase: "incoming", peer: payload.from, video: Boolean(payload.video), role: "callee", camOn: Boolean(payload.video), remoteCam: Boolean(payload.video), conversationId: payload.conversation_id, group: { title: payload.group.title, members: [], invited: [] } });
+          // Listen on the call's channel now: if I answer on my other phone, this one stops ringing.
+          const g: GroupSession = new GroupSession(payload.call_id, me(), deviceId.current, groupHandlers(() => g));
+          group.current = g;
+          void g.join().catch(() => {});
+          if (pendingAnswer.current === payload.call_id) {
+            pendingAnswer.current = null;
+            acceptRef.current();
+            return;
+          }
+          stopSound.current = startRingtone();
+          later(() => {
+            if (group.current === g && viewRef.current.phase === "incoming") finish(null, false);
+          }, RING_TIMEOUT + 5000);
           return;
         }
         callRef.current = { id: payload.call_id, conversationId: payload.conversation_id, video: Boolean(payload.video), role: "callee" };
@@ -367,16 +486,19 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
         }, RING_TIMEOUT + 5000);
       })
       .on("broadcast", { event: "cancel" }, ({ payload }: { payload: { call_id?: string } }) => {
-        if (payload?.call_id && callRef.current?.id === payload.call_id && viewRef.current.phase === "incoming") finish(null, false);
+        if (payload?.call_id && (callRef.current?.id ?? groupInfo.current?.id) === payload.call_id && viewRef.current.phase === "incoming") finish(null, false);
         if (payload?.call_id) seen.current.add(payload.call_id);
       })
       .subscribe();
     return () => {
       void supabase.removeChannel(ch);
     };
+    // groupHandlers and me only read refs and the viewer's own profile
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [apply, enabled, finish, handlers, inbox, later, viewerId]);
 
   const accept = useCallback(async () => {
+    if (groupInfo.current && group.current && viewRef.current.phase === "incoming") return acceptGroup();
     const call = callRef.current;
     const s = session.current;
     if (!call || !s || viewRef.current.phase !== "incoming") return;
@@ -412,14 +534,18 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
       later(sendAccept, 1500);
     };
     sendAccept();
+    // getMedia only reads refs and stable setters
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finish, later, patch, silence]);
 
   const decline = useCallback(() => {
+    if (group.current) return finish(null, false);
     session.current?.send("decline");
     finish(null, false);
   }, [finish]);
 
   const hangup = useCallback(() => {
+    if (group.current) return finish("ended", false);
     const call = callRef.current;
     const s = session.current;
     if (call?.role === "caller" && s && !s.peerDevice) {
@@ -432,6 +558,7 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
 
   // Apps (Android and iPhone): answer and hang up from the phone's own call screen.
   useEffect(() => {
+    moveToGroupRef.current = (gid, ice) => void moveToGroupFn.current(gid, ice, [], false);
     acceptRef.current = () => void accept();
     endRef.current = () => (viewRef.current.phase === "incoming" ? decline() : hangup());
   }, [accept, decline, hangup]);
@@ -441,14 +568,14 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
     let stop = () => {};
     let gone = false;
     const answered = (id: string) => {
-      if (callRef.current?.id === id && viewRef.current.phase === "incoming") acceptRef.current();
-      else if (!callRef.current) pendingAnswer.current = id;
+      if ((callRef.current?.id ?? groupInfo.current?.id) === id && viewRef.current.phase === "incoming") acceptRef.current();
+      else if (!callRef.current && !groupInfo.current) pendingAnswer.current = id;
     };
     void takePendingAnswer().then((id) => id && answered(id));
     void initNativeCalls({
       answer: answered,
       end: (id) => {
-        if (callRef.current?.id === id) endRef.current();
+        if ((callRef.current?.id ?? groupInfo.current?.id) === id) endRef.current();
         if (pendingAnswer.current === id) pendingAnswer.current = null;
       },
     }).then((s) => (gone ? s() : (stop = s)));
@@ -458,38 +585,56 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
     };
   }, [enabled]);
 
+  const media = useCallback(() => {
+    const v = viewRef.current;
+    return { mic: v.micOn, cam: v.camOn || v.sharing, screen: v.sharing };
+  }, []);
+
   const toggleMic = useCallback(() => {
     const track = local.current?.getAudioTracks()[0];
     if (!track) return;
     track.enabled = !track.enabled;
     patch({ micOn: track.enabled });
-    session.current?.send("media", { mic: track.enabled, cam: viewRef.current.camOn });
-  }, [patch]);
+    session.current?.send("media", media(), session.current.peerDevice);
+    group.current?.setMedia(media());
+  }, [media, patch]);
 
   const setCamera = useCallback(async (on: boolean, facing: "user" | "environment" = viewRef.current.facing) => {
     const s = session.current;
-    const stream = local.current;
-    if (!stream) return;
-    for (const old of stream.getVideoTracks()) {
-      old.stop();
-      stream.removeTrack(old);
-    }
+    if (!local.current) return;
+    rawCam.current?.stop();
+    rawCam.current = null;
     let track: MediaStreamTrack | null = null;
     if (on) {
       try {
         const v = await navigator.mediaDevices.getUserMedia({ video: { ...VIDEO_CONSTRAINTS, facingMode: facing } });
-        track = v.getVideoTracks()[0] ?? null;
+        rawCam.current = v.getVideoTracks()[0] ?? null;
       } catch {
-        track = null;
+        rawCam.current = null;
       }
-      if (track) stream.addTrack(track);
+      if (rawCam.current) track = await route(rawCam.current);
+    } else {
+      fx.current?.stop();
     }
-    await s?.setVideoTrack(track);
-    // A fresh MediaStream object makes the preview pick up the new track everywhere.
-    setStreams((x) => ({ ...x, local: new MediaStream(stream.getTracks()) }));
-    patch({ camOn: Boolean(track), facing });
-    s?.send("media", { mic: viewRef.current.micOn, cam: Boolean(track) });
-  }, [patch]);
+    // While the screen is shared, the camera change waits for the sharing to stop.
+    if (!viewRef.current.sharing) await sendVideo(track);
+    patch({ camOn: Boolean(rawCam.current), facing });
+    s?.send("media", media(), s.peerDevice);
+    group.current?.setMedia(media());
+    // route and sendVideo only read refs
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [media, patch]);
+
+  const [canShare, setCanShare] = useState(false);
+  useEffect(() => {
+    setCanShare(Boolean(navigator.mediaDevices && "getDisplayMedia" in navigator.mediaDevices) && !window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+  // Video calls start on the loudspeaker, voice calls on the earpiece, like a phone call (iPhone app).
+  useEffect(() => {
+    if (view.phase !== "active") return;
+    void callAudio("speaker", viewRef.current.video).then((r) => r && setAudio(r));
+  }, [view.phase]);
+  const readStats = useCallback(async () => (group.current ? await group.current.stats() : (await session.current?.stats()) ?? null), []);
 
   const toggleCam = useCallback(() => void setCamera(!viewRef.current.camOn), [setCamera]);
   const flip = useCallback(() => void setCamera(true, viewRef.current.facing === "user" ? "environment" : "user"), [setCamera]);
@@ -498,6 +643,10 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
   useEffect(() => {
     const bye = () => {
       if (viewRef.current.phase === "idle" || viewRef.current.phase === "ended") return;
+      if (group.current) {
+        if (viewRef.current.phase !== "incoming") group.current.close();
+        return;
+      }
       const call = callRef.current;
       if (call?.role === "caller" && !session.current?.peerDevice) session.current?.send("cancel");
       else if (viewRef.current.phase === "incoming") return;
@@ -507,12 +656,275 @@ export function CallProvider({ viewerId, inbox, enabled, lang, children }: { vie
     return () => window.removeEventListener("pagehide", bye);
   }, []);
 
+  // ---- group calls ----
+  function me(): Peer {
+    return selfPeer;
+  }
+  function refreshGroup() {
+    const g = group.current;
+    if (!g) return;
+    const members = g.members();
+    const connected = members.some((m) => m.state === "connected");
+    apply((v) => {
+      if (!v.group) return v;
+      let phase = v.phase;
+      let startedAt = v.startedAt;
+      if (connected && (phase === "outgoing" || phase === "connecting")) {
+        phase = "active";
+        startedAt = startedAt ?? Date.now();
+      }
+      return { ...v, phase, startedAt, reconnecting: false, group: { ...v.group, members, invited: groupInfo.current?.invited ?? v.group.invited } };
+    });
+    if (connected) {
+      silence();
+      void keepAwake();
+    }
+    // Everyone else has left: the call is over for me too.
+    if (!members.length && viewRef.current.phase === "active" && viewRef.current.startedAt) {
+      later(() => {
+        if (group.current === g && !g.members().length) finish("ended", false, "group-empty");
+      }, 2500);
+    }
+  }
+  function groupHandlers(getG: () => GroupSession | null) {
+    return {
+      onChange: () => {
+        if (group.current === getG()) refreshGroup();
+      },
+      onReact: (e: string) => showReaction(e, false),
+      onSelfElsewhere: () => {
+        if (group.current === getG() && viewRef.current.phase === "incoming") finish("answeredElsewhere", false);
+      },
+    };
+  }
+
+  async function enterGroup(g: GroupSession, ice: RTCIceServer[]) {
+    const stream = local.current;
+    if (!stream) return;
+    g.start(ice, stream, media());
+    refreshGroup();
+  }
+
+  async function callGroup(conversationId: string, video: boolean, title: string | null) {
+    if (viewRef.current.phase !== "idle" || !enabled) return;
+    unlockAudio();
+    apply({ ...IDLE, phase: "outgoing", peer: null, video, role: "caller", camOn: video, remoteCam: false, conversationId, group: { title, members: [], invited: [] } });
+    if (!callsSupported()) return finish("unsupported", false);
+    try {
+      await getMedia(video);
+    } catch (e) {
+      return finish(mediaError(e), false);
+    }
+    if ((viewRef.current.phase as Phase) !== "outgoing") return finish(null, false);
+    const r = await startGroupCall(conversationId, video).catch(() => null);
+    if (!r || !r.ok) return finish("unavailable", false);
+    if ((viewRef.current.phase as Phase) !== "outgoing") return finish(null, false);
+    groupInfo.current = { id: r.callId, conversationId, title: r.title, invited: r.invited, video, caller: true, ice: r.ice };
+    apply((v) => ({ ...v, group: { title: r.title, members: [], invited: r.invited } }));
+    const g: GroupSession = new GroupSession(r.callId, me(), deviceId.current, groupHandlers(() => g));
+    group.current = g;
+    try {
+      await g.join();
+    } catch {
+      return finish("failed", false, "group-join");
+    }
+    await enterGroup(g, r.ice);
+    stopSound.current = startRingback();
+    let rings = 0;
+    every(() => {
+      if (group.current !== g || (viewRef.current.phase as Phase) !== "outgoing") return;
+      const joined = g.members().map((m) => m.peer.id);
+      void ringGroupAgain(r.callId, conversationId, video, joined, ++rings % 2 === 0);
+    }, RING_EVERY);
+    later(() => {
+      if (group.current === g && !g.members().length) finish("noAnswer", false);
+    }, RING_TIMEOUT);
+  }
+
+  async function acceptGroup() {
+    const g = group.current;
+    const gi = groupInfo.current;
+    if (!g || !gi) return;
+    unlockAudio();
+    silence();
+    patch({ phase: "connecting" });
+    try {
+      await getMedia(gi.video, gi.id);
+    } catch (e) {
+      return finish(mediaError(e), false);
+    }
+    const r = await groupIce().catch(() => null);
+    if (!r || !r.ok) return finish("unavailable", false);
+    if (group.current !== g) return;
+    gi.ice = r.ice;
+    await enterGroup(g, r.ice);
+    later(() => {
+      if (group.current === g && !g.connectedCount()) finish("failed", false, "group-no-connect");
+    }, 30_000);
+  }
+
+  /** "Add someone": rings one more person into this call; a one-to-one call becomes a group call. */
+  async function addPerson(p: Peer): Promise<string | null> {
+    const v = viewRef.current;
+    if (v.phase !== "active" && v.phase !== "outgoing" && v.phase !== "connecting") return null;
+    if (group.current && groupInfo.current) {
+      const gi = groupInfo.current;
+      const size = group.current.members().length + 2;
+      if (size > GROUP_MAX) return "full";
+      const r = await inviteToCall(gi.id, p.id, v.video || v.camOn, gi.conversationId, gi.title, size).catch(() => null);
+      if (!r || !r.ok) return r && !r.ok ? r.error : "failed";
+      gi.invited = [...gi.invited.filter((x) => x.id !== p.id), r.peer];
+      refreshGroup();
+      return null;
+    }
+    // One-to-one: move both of us to a new group call, then ring the new person into it.
+    const s = session.current;
+    if (!s || !s.peerDevice || v.phase !== "active") return "failed";
+    const r = await groupIce().catch(() => null);
+    if (!r || !r.ok) return "unavailable";
+    const inv = await inviteToCall(r.callId, p.id, v.video || v.camOn, null, null, 3).catch(() => null);
+    if (!inv || !inv.ok) return inv && !inv.ok ? inv.error : "failed";
+    s.send("upgrade", { gid: r.callId }, s.peerDevice);
+    await moveToGroup(r.callId, r.ice, [inv.peer], true);
+    return null;
+  }
+
+  /** Leaves the one-to-one link for a group call, keeping my microphone, camera and effects. */
+  async function moveToGroup(gid: string, ice: RTCIceServer[], invited: Peer[], caller: boolean) {
+    const v = viewRef.current;
+    const peer = v.peer;
+    const old = session.current;
+    session.current = null;
+    // Close the old link without stopping my tracks (they move to the group links).
+    old?.detach();
+    callRef.current = null;
+    groupInfo.current = { id: gid, conversationId: null, title: null, invited, video: v.video || v.camOn, caller, ice };
+    apply((x) => ({ ...x, phase: "connecting", group: { title: null, members: [], invited }, remoteScreen: false }));
+    const g: GroupSession = new GroupSession(gid, me(), deviceId.current, groupHandlers(() => g));
+    group.current = g;
+    try {
+      await g.join();
+    } catch {
+      return finish("failed", false, "upgrade-join");
+    }
+    await enterGroup(g, ice);
+    later(() => {
+      if (group.current === g && !g.connectedCount()) finish("failed", false, "upgrade-no-connect");
+    }, 30_000);
+    void peer;
+  }
+
+  // ---- reactions ----
+  function showReaction(e: string, mine: boolean) {
+    const id = ++reactionId.current;
+    setReactions((r) => [...r.slice(-24), { id, e, mine }]);
+    window.setTimeout(() => setReactions((r) => r.filter((x) => x.id !== id)), 3600);
+  }
+  const sendReaction = (e: string) => {
+    showReaction(e, true);
+    session.current?.send("react", { e }, session.current.peerDevice);
+    group.current?.react(e);
+  };
+
+  // ---- effects ----
+  async function applyEffects(next: EffectsState) {
+    effectsRef.current = next;
+    setEffects(next);
+    saveEffects(next);
+    const cam = rawCam.current;
+    if (!cam || viewRef.current.sharing) return;
+    const sending = local.current?.getVideoTracks()[0];
+    if (hasEffects(next) && fx.current && sending && sending !== cam && sending.readyState === "live") {
+      fx.current.update(next); // already running: the same track keeps going, only the look changes
+      return;
+    }
+    const out = await route(cam);
+    if (local.current?.getVideoTracks()[0] !== out) await sendVideo(out);
+  }
+  async function pickPhoto(f: File) {
+    if (!fx.current) {
+      fx.current = new EffectsEngine();
+      fx.current.onStatus = setFxStatus;
+    }
+    try {
+      await fx.current.setPhoto(f);
+      await applyEffects({ ...effectsRef.current, bg: "photo" });
+    } catch {
+      setFxStatus("error");
+    }
+  }
+
+  // ---- screen sharing (computers) ----
+  async function toggleShare() {
+    if (viewRef.current.sharing) {
+      screenTrack.current?.stop();
+      screenTrack.current = null;
+      patch({ sharing: false });
+      const cam = rawCam.current;
+      await sendVideo(cam ? await route(cam) : null);
+      session.current?.send("media", media(), session.current.peerDevice);
+      group.current?.setMedia(media());
+      return;
+    }
+    try {
+      const s = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 15, max: 30 } }, audio: false });
+      const track = s.getVideoTracks()[0];
+      if (!track) return;
+      (track as MediaStreamTrack & { contentHint?: string }).contentHint = "detail";
+      screenTrack.current = track;
+      // The browser's own "Stop sharing" button ends the track: go back to the camera then.
+      track.onended = () => {
+        if (screenTrack.current === track) void toggleShare();
+      };
+      patch({ sharing: true });
+      await sendVideo(track);
+      session.current?.send("media", media(), session.current.peerDevice);
+      group.current?.setMedia(media());
+    } catch {
+      // cancelled by the member
+    }
+  }
+
+  // ---- sound output (iPhone app) ----
+  async function speaker() {
+    const r = await callAudio("speaker", !audio?.speaker);
+    if (r) setAudio(r);
+  }
+
+  moveToGroupFn.current = moveToGroup;
   const t = callText(lang);
   return (
-    <CallContext.Provider value={{ enabled: enabled && supported, busy: view.phase !== "idle", call: (c, v, p) => void call(c, v, p) }}>
+    <CallContext.Provider value={{ enabled: enabled && supported, busy: view.phase !== "idle", call: (c, v, p) => void call(c, v, p), callGroup: (c, v, title) => void callGroup(c, v, title) }}>
       {children}
       {view.phase !== "idle" && (
-        <CallScreen view={view} local={streams.local} remote={streams.remote} t={t} lang={lang} onAccept={() => void accept()} onDecline={decline} onHangup={hangup} onMic={toggleMic} onCam={toggleCam} onFlip={flip} />
+        <CallScreen
+          view={view}
+          local={streams.local}
+          remote={streams.remote}
+          t={t}
+          lang={lang}
+          onAccept={() => void accept()}
+          onDecline={decline}
+          onHangup={hangup}
+          onMic={toggleMic}
+          onCam={toggleCam}
+          onFlip={flip}
+          reactions={reactions}
+          onReact={sendReaction}
+          effects={effects}
+          effectsStatus={fxStatus}
+          onEffects={(s) => void applyEffects(s)}
+          onPhoto={(f) => void pickPhoto(f)}
+          canShare={canShare}
+          onShare={() => void toggleShare()}
+          audio={audio}
+          onSpeaker={() => void speaker()}
+          onAudioOut={() => void callAudio("picker").then((r) => r && setAudio(r))}
+          onMicModes={() => void callAudio("micModes").then((r) => r && setAudio(r))}
+          readStats={readStats}
+          onAddPerson={addPerson}
+          me={selfPeer}
+        />
       )}
     </CallContext.Provider>
   );

@@ -77,6 +77,13 @@ export function useScrollLock(active: boolean) {
 const stack: symbol[] = [];
 /** Names each layer's own history step, so a layer only ever removes the one it added. */
 let overlaySeq = 0;
+/**
+ * A layer that closed by a tap leaves its history step here for a moment. When another layer
+ * opens in the same render (the reaction bar's "+" swapping the actions for the emoji picker),
+ * it takes that step over instead of pushing a new one: going back and pushing at once made the
+ * late "back" land on the new layer and close it straight away.
+ */
+let handoff: number | null = null;
 
 export function useOverlayHistory(open: boolean, close: () => void) {
   const closeRef = useRef(close);
@@ -88,7 +95,12 @@ export function useOverlayHistory(open: boolean, close: () => void) {
     let ours = true;
     const stamp = ++overlaySeq;
     try {
-      history.pushState({ ...history.state, overlay: stamp }, "");
+      if (handoff !== null && (history.state as { overlay?: number } | null)?.overlay === handoff) {
+        handoff = null;
+        history.replaceState({ ...history.state, overlay: stamp }, "");
+      } else {
+        history.pushState({ ...history.state, overlay: stamp }, "");
+      }
     } catch {
       ours = false;
     }
@@ -121,7 +133,14 @@ export function useOverlayHistory(open: boolean, close: () => void) {
       const at = stack.lastIndexOf(me);
       if (at >= 0) stack.splice(at, 1);
       // Closed by a tap, staying on this page: take our own step out of the history again.
-      if (ours && !leaving && (history.state as { overlay?: number } | null)?.overlay === stamp) history.back();
+      if (ours && !leaving && (history.state as { overlay?: number } | null)?.overlay === stamp) {
+        handoff = stamp;
+        queueMicrotask(() => {
+          if (handoff !== stamp) return;
+          handoff = null;
+          history.back();
+        });
+      }
     };
   }, [open]);
 }

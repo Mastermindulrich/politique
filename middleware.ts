@@ -9,7 +9,8 @@ const AUTH_PAGES = ["/connexion", "/inscription", "/rejoindre"];
 // Inside the iPhone and Android apps there is no website to browse: someone who is not signed in
 // gets the join screen and nothing else. The stores require the rules and the privacy notice to
 // stay reachable from there, and /auth carries the link sent by e-mail.
-const OPEN_IN_APP = ["/rejoindre", "/connexion", "/inscription", "/regles", "/confidentialite", "/auth"];
+// /api: the widgets and the share sheet call with the app's user agent and a device token, no cookie.
+const OPEN_IN_APP = ["/api", "/rejoindre", "/connexion", "/inscription", "/regles", "/confidentialite", "/auth"];
 // The landing pages are static: members are sent to their feed from here instead.
 const LANDING = ["/", "/en"];
 

@@ -46,5 +46,7 @@ export async function POST(req: NextRequest) {
     // For the widgets and the share sheet, which cannot see the web view's login (lib/app-token.ts).
     // Null signed out: the app then erases the one it kept.
     deviceToken: viewer ? issueAppToken(viewer.id) : null,
+    // The member's language, for the share sheet and the widgets' empty states (not the phone's).
+    lang: viewer?.lang ?? null,
   });
 }

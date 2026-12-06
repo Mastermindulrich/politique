@@ -11,13 +11,33 @@ enum PolitiqueShared {
     private static let service = "com.politiqueci.app.device-token"
     private static let account = "member"
 
-    private static func query() -> [String: Any] {
+    private static func query(_ name: String = account) -> [String: Any] {
         [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
-            kSecAttrAccount as String: account,
+            kSecAttrAccount as String: name,
             kSecAttrAccessGroup as String: keychainGroup,
         ]
+    }
+
+    /// The member's language on POLITIQUE ("fr" or "en"), sent with the token: the share sheet and
+    /// the widgets speak it, not the phone's language. French until the app has said otherwise.
+    static func saveLang(_ lang: String) {
+        SecItemDelete(query("lang") as CFDictionary)
+        guard let data = lang.data(using: .utf8) else { return }
+        var add = query("lang")
+        add[kSecValueData as String] = data
+        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
+        SecItemAdd(add as CFDictionary, nil)
+    }
+
+    static var french: Bool {
+        var q = query("lang")
+        q[kSecReturnData as String] = true
+        q[kSecMatchLimit as String] = kSecMatchLimitOne
+        var out: AnyObject?
+        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let data = out as? Data else { return true }
+        return String(data: data, encoding: .utf8) != "en"
     }
 
     /// nil or empty erases it.

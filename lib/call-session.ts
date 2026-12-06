@@ -16,7 +16,10 @@ import { AUDIO_MAX_BITRATE, tuneOpus } from "@/lib/call-sdp";
  *   and one video slot from the start, so turning the camera on later is a track swap, not a new offer.
  */
 
-export type SigKind = "accept" | "taken" | "decline" | "busy" | "cancel" | "hangup" | "desc" | "cand" | "media";
+export type SigKind = "accept" | "taken" | "decline" | "busy" | "cancel" | "hangup" | "desc" | "cand" | "media" | "react" | "upgrade";
+
+/** A snapshot of how the call is doing, for the signal bars and the "call quality" sheet. */
+export type CallStats = { rtt: number | null; lost: number; received: number; outKbps: number | null; inKbps: number | null; width: number | null; height: number | null; fps: number | null; inBytes: number; at: number };
 export type Sig = { k: SigKind; f: string; t?: string; u: string; d?: unknown };
 
 /**
@@ -292,6 +295,34 @@ export class CallSession {
     }
   }
 
+  /** Round trip, packets and video size, read from the connection (nothing leaves the phone). */
+  async stats(): Promise<CallStats | null> {
+    const pc = this.pc;
+    if (!pc) return null;
+    try {
+      const r = await pc.getStats();
+      const out: CallStats = { rtt: null, lost: 0, received: 0, outKbps: null, inKbps: null, width: null, height: null, fps: null, inBytes: 0, at: Date.now() };
+      r.forEach((x: Record<string, unknown>) => {
+        if (x.type === "candidate-pair" && x.state === "succeeded" && (x.nominated || x.selected)) {
+          if (typeof x.currentRoundTripTime === "number") out.rtt = Math.round(x.currentRoundTripTime * 1000);
+          if (typeof x.availableOutgoingBitrate === "number") out.outKbps = Math.round(x.availableOutgoingBitrate / 1000);
+        } else if (x.type === "inbound-rtp") {
+          out.lost += Number(x.packetsLost) || 0;
+          out.received += Number(x.packetsReceived) || 0;
+          out.inBytes += Number(x.bytesReceived) || 0;
+          if (x.kind === "video") {
+            out.width = (x.frameWidth as number) ?? null;
+            out.height = (x.frameHeight as number) ?? null;
+            out.fps = typeof x.framesPerSecond === "number" ? Math.round(x.framesPerSecond) : null;
+          }
+        }
+      });
+      return out;
+    } catch {
+      return null;
+    }
+  }
+
   /** Swaps the camera track (on, off or the other camera) without renegotiating. */
   async setVideoTrack(track: MediaStreamTrack | null) {
     if (!this.videoTx) return;
@@ -319,6 +350,20 @@ export class CallSession {
     } catch {
       // older browsers: nothing to do, the call will end on "failed"
     }
+  }
+
+  /** Leaves this link quietly, keeping my tracks alive (the call is moving to a group call). */
+  detach() {
+    this.closed = true;
+    try {
+      this.pc?.close();
+    } catch {
+      // already closed
+    }
+    this.pc = null;
+    const ch = this.channel;
+    this.channel = null;
+    if (ch) window.setTimeout(() => void supabaseBrowser().removeChannel(ch), 1500);
   }
 
   close(sendHangup: boolean) {
