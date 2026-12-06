@@ -1,6 +1,7 @@
 import { after, NextResponse, type NextRequest } from "next/server";
 import { appTokenUser } from "@/lib/app-token";
 import { fetchPreview, firstUrl } from "@/lib/link-preview";
+import { withinLimits } from "@/lib/rate-limit";
 import { createServiceClient } from "@/lib/supabase/server";
 import type { Media } from "@/lib/types";
 
@@ -16,9 +17,11 @@ const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png",
  * link and up to four photos become a post of the member signed in to the app.
  *
  * Called by the share extension with the app's device token (lib/app-token.ts). The service role
- * writes the post, so the rules the database applies to a member's own insert (posts_insert and
- * switch_posts policies) are checked here first: not suspended, posting switched on. The extension
- * re-encodes photos as JPEG, which drops their location and other hidden data.
+ * writes the post, so the rules the database applies to a member's own insert are checked here
+ * first: not suspended, posting switched on (posts_insert and switch_posts policies), the same
+ * pace as posting from the app (8 a minute, 60 an hour), the word filter and the "same text twice"
+ * check (trg_posts_before). The extension re-encodes photos as JPEG, which drops their location
+ * and other hidden data.
  */
 export async function POST(req: NextRequest) {
   const uid = appTokenUser(req);
@@ -40,6 +43,16 @@ export async function POST(req: NextRequest) {
   if (!profile) return NextResponse.json({ error: "signed_out" }, { status: 401 });
   if (suspended.data === true) return NextResponse.json({ error: "suspended" }, { status: 403 });
   if (allowed.data === false) return NextResponse.json({ error: "posting_off" }, { status: 403 });
+  if (!(await withinLimits(["share", uid, 8, 60], ["share-hour", uid, 60, 3600]))) return NextResponse.json({ error: "rate" }, { status: 429 });
+  if (text) {
+    const [content, twin] = await Promise.all([
+      db.rpc("check_content", { txt: text }),
+      db.from("posts").select("id", { count: "exact", head: true }).eq("author_id", uid).eq("text", text).is("deleted_at", null).is("parent_id", null)
+        .gt("created_at", new Date(Date.now() - 10 * 60_000).toISOString()),
+    ]);
+    if (content.error && /blocked_term|too_many_links|too_many_mentions/.test(content.error.message)) return NextResponse.json({ error: "content" }, { status: 422 });
+    if ((twin.count ?? 0) > 0) return NextResponse.json({ error: "duplicate" }, { status: 409 });
+  }
 
   const media: Media[] = [];
   for (const f of photos) {

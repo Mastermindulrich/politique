@@ -9,10 +9,33 @@ import { getSettings } from "@/lib/settings";
 import { cleanName, nameOk } from "@/lib/names";
 import { normalizePhone } from "@/lib/phone";
 import { phoneAllowed, phoneLoginEnabled } from "@/lib/sms";
+import { clientNetwork, withinLimits } from "@/lib/rate-limit";
 
 type Result = { ok: true } | { ok: false; error: "invalid" | "closed" | "handle_taken" | "no_account" | "rate" | "code" | "config" | "failed" };
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+/**
+ * Asking for a code: 20 in ten minutes and 120 a day from one network address, on top of the
+ * limit per e-mail address (lib/auth-email.ts) and per phone number (lib/sms.ts). Generous enough
+ * for a whole neighbourhood behind one mobile-network address, far too low for a script.
+ */
+async function mayAskForCode() {
+  const net = await clientNetwork();
+  return withinLimits(["code-net", net, 20, 600], ["code-net-day", net, 120, 86_400]);
+}
+
+/**
+ * Typing a code: 40 tries in ten minutes from one network address; 30 in ten minutes and 200 a
+ * day for one e-mail address or phone number, wherever the tries come from. A six-digit code
+ * cannot be guessed inside those numbers, and that includes the app-store review account's
+ * fixed code.
+ */
+async function mayTryCode(identifier: string) {
+  const net = await clientNetwork();
+  const id = identifier.trim().toLowerCase();
+  return withinLimits(["verify-net", net, 40, 600], ["verify-id", id, 30, 600], ["verify-id-day", id, 200, 86_400]);
+}
 
 async function confirmUrl() {
   const h = await headers();
@@ -53,6 +76,7 @@ export async function requestSignupCode(input: z.infer<typeof signupSchema>): Pr
   const phone = d.phone ? normalizePhone(d.phone) : null;
   if (d.phone && (!phone || !phoneLoginEnabled())) return { ok: false, error: "invalid" };
   if (!phone && !d.email) return { ok: false, error: "invalid" };
+  if (!(await mayAskForCode())) return { ok: false, error: "rate" };
 
   const supabase = await createClient();
   const { data: free } = await supabase.rpc("handle_available", { h: d.handle });
@@ -101,6 +125,7 @@ export async function requestLoginCode(email: string, lang: "fr" | "en" = "fr"):
   if (!supabaseConfigured) return { ok: false, error: "config" };
   const p = z.string().email().max(200).safeParse(email);
   if (!p.success) return { ok: false, error: "invalid" };
+  if (!(await mayAskForCode())) return { ok: false, error: "rate" };
   if (ownMailer()) {
     const sent = await sendCode(p.data.toLowerCase(), "login", lang === "en" ? "en" : "fr");
     return sent === "sent" ? { ok: true } : { ok: false, error: sent };
@@ -120,7 +145,7 @@ export async function requestPhoneLoginCode(input: string): Promise<Result> {
   if (!supabaseConfigured || !phoneLoginEnabled()) return { ok: false, error: "config" };
   const phone = normalizePhone(input);
   if (!phone) return { ok: false, error: "invalid" };
-  if (!(await phoneAllowed(phone))) return { ok: false, error: "rate" };
+  if (!(await mayAskForCode()) || !(await phoneAllowed(phone))) return { ok: false, error: "rate" };
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithOtp({ phone, options: { shouldCreateUser: false, channel: "sms" } });
   if (error) {
@@ -136,8 +161,10 @@ export async function verifyCode(email: string, token: string, signup?: z.infer<
   if (!supabaseConfigured) return { ok: false, error: "config" };
   const code = token.replace(/\s+/g, "");
   if (!/^\d{6,8}$/.test(code)) return { ok: false, error: "code" };
-  const supabase = await createClient();
+  if (typeof email !== "string" || email.length > 200) return { ok: false, error: "code" };
   const phone = !email.includes("@") ? normalizePhone(email) : null;
+  if (!(await mayTryCode(phone ?? email))) return { ok: false, error: "rate" };
+  const supabase = await createClient();
   if (phone) {
     const { error } = await supabase.auth.verifyOtp({ phone, token: code, type: "sms" });
     if (error) return { ok: false, error: "code" };
@@ -181,7 +208,7 @@ export async function requestPhoneLink(input: string): Promise<Result> {
   if (!supabaseConfigured || !phoneLoginEnabled()) return { ok: false, error: "config" };
   const phone = normalizePhone(input);
   if (!phone) return { ok: false, error: "invalid" };
-  if (!(await phoneAllowed(phone))) return { ok: false, error: "rate" };
+  if (!(await mayAskForCode()) || !(await phoneAllowed(phone))) return { ok: false, error: "rate" };
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   if (!data.user) return { ok: false, error: "failed" };
@@ -196,6 +223,7 @@ export async function confirmPhoneLink(input: string, token: string): Promise<Re
   const phone = normalizePhone(input);
   const code = token.replace(/\s+/g, "");
   if (!phone || !/^\d{6,8}$/.test(code)) return { ok: false, error: "code" };
+  if (!(await mayTryCode(phone))) return { ok: false, error: "rate" };
   const supabase = await createClient();
   const { error } = await supabase.auth.verifyOtp({ phone, token: code, type: "phone_change" });
   return error ? { ok: false, error: "code" } : { ok: true };

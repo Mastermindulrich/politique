@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { z } from "zod";
 import { fetchPreview, firstUrl, signPreview, verifyPreview } from "@/lib/link-preview";
+import { withinLimits } from "@/lib/rate-limit";
 import { createClient, createServiceClient, getViewer } from "@/lib/supabase/server";
 import type { LinkPreview, Media } from "@/lib/types";
 
@@ -59,10 +60,12 @@ export async function attachLink(postId: string, text: string, signed?: Signed |
 /** The card for the first link of a draft, signed so publishing does not fetch it again. */
 const previewCache = new Map<string, { at: number; value: Signed | null }>();
 export async function previewLink(url: string): Promise<Signed | null> {
-  await viewerOrFail();
+  const viewer = await viewerOrFail();
   if (typeof url !== "string" || url.length > 600) return null;
   const hit = previewCache.get(url);
   if (hit && Date.now() - hit.at < 10 * 60_000) return hit.value;
+  // Each new address makes the server fetch a page: a member cannot turn that into a crawler.
+  if (!(await withinLimits(["link-preview", viewer.id, 60, 600]))) return null;
   const preview = await fetchPreview(url);
   const value = preview ? { preview, sig: signPreview(preview) } : null;
   if (previewCache.size > 500) previewCache.clear();

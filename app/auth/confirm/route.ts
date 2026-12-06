@@ -2,6 +2,7 @@ import type { EmailOtpType, User } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import { slugify } from "@/lib/ci-geo";
+import { safePath } from "@/lib/join";
 import { cleanName, nameOk } from "@/lib/names";
 import { keepAppleToken } from "@/lib/apple-revoke";
 import { createClient, createServiceClient, supabaseConfigured } from "@/lib/supabase/server";
@@ -18,7 +19,7 @@ export async function GET(req: NextRequest) {
   const url = req.nextUrl;
   const next = url.searchParams.get("next");
   const via = url.searchParams.get("via"); // "oauth": Google/Apple sign-in, "link": linking from Settings
-  const safeNext = next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/accueil";
+  const safeNext = safePath(next);
   // `next` may carry its own query and #section: parse it instead of assigning it as a path.
   const dest = new URL(safeNext, url.origin);
 

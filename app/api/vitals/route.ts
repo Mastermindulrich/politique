@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { clientNetwork, withinLimits } from "@/lib/rate-limit";
 import { createServiceClient } from "@/lib/supabase/server";
 
 /**
@@ -26,6 +27,8 @@ export async function POST(req: Request) {
     return new NextResponse(null, { status: 400 });
   }
   if (!parsed.success) return new NextResponse(null, { status: 400 });
+  // Open to visitors: one network address cannot fill the table (a page sends two or three batches).
+  if (!(await withinLimits(["vitals", await clientNetwork(req), 120, 600]))) return new NextResponse(null, { status: 429 });
   const svc = createServiceClient();
   if (svc) await svc.from("web_vitals").insert(parsed.data.map((r) => ({ ...r, rating: r.rating ?? null, connection: r.connection ?? null })));
   return new NextResponse(null, { status: 204 });

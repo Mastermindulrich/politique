@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { clientNetwork, withinLimits } from "@/lib/rate-limit";
 import { getViewer } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -9,6 +10,7 @@ export const dynamic = "force-dynamic";
  * a token and whether it was saved. Never the token itself. Signed-in members only.
  */
 export async function POST(req: NextRequest) {
+  if (!(await withinLimits(["native-check", await clientNetwork(req), 60, 600]))) return NextResponse.json({ error: "rate" }, { status: 429 });
   const viewer = await getViewer();
   const text = (await req.text().catch(() => "")).slice(0, 2000);
   try {

@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { fetchPharmacyWeek } from "@/lib/pharmacy-import";
 import { createServiceClient } from "@/lib/supabase/server";
@@ -11,8 +12,10 @@ export const maxDuration = 60;
  * pharmacies when they are not loaded yet, then the Notes de contexte scores. Vercel sends "Authorization: Bearer CRON_SECRET".
  */
 export async function GET(req: Request) {
-  const secret = process.env.CRON_SECRET;
-  if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) return new NextResponse("forbidden", { status: 403 });
+  const secret = process.env.CRON_SECRET || "";
+  const given = Buffer.from((req.headers.get("authorization") || "").replace(/^Bearer\s+/i, ""));
+  const wanted = Buffer.from(secret);
+  if (!secret || given.length !== wanted.length || !timingSafeEqual(given, wanted)) return new NextResponse("forbidden", { status: 403 });
   const svc = createServiceClient();
   if (!svc) return NextResponse.json({ ok: false, error: "config" }, { status: 500 });
   const out: Record<string, unknown> = {};

@@ -5,6 +5,7 @@ import { z } from "zod";
 import { communeById } from "@/lib/ci-geo";
 import { ALERT_KINDS, ALERT_LEVELS, DOC_TYPES, OPPORTUNITY_KINDS, REPORT_CATEGORIES } from "@/lib/everyday";
 import { fetchPharmacyWeek, storeWeek } from "@/lib/pharmacy-import";
+import { isSiteMedia } from "@/lib/site-media";
 import { createClient, getViewer } from "@/lib/supabase/server";
 
 type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
@@ -69,7 +70,7 @@ export async function createReportOrIdea(input: z.input<typeof propSchema>): Pro
   if (!p.success) return { ok: false, error: "invalid" };
   const d = p.data;
   // Photos come from our own storage, in the member's own folder.
-  if (d.photoUrl && !d.photoUrl.includes(`/politique-media/${v.id}/`)) return { ok: false, error: "invalid" };
+  if (d.photoUrl && !isSiteMedia(d.photoUrl, v.id)) return { ok: false, error: "invalid" };
   const supabase = await createClient();
   const { data, error } = await supabase.from("propositions").insert({
     author_id: v.id, commune_id: d.communeId, kind: d.kind, category: d.kind === "signalement" ? d.category ?? "autre" : null,
