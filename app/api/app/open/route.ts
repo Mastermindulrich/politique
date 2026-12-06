@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { issueAppToken } from "@/lib/app-token";
+import { clientNetwork, withinLimits } from "@/lib/rate-limit";
 import { getSettings } from "@/lib/settings";
 import { createServiceClient, getViewer } from "@/lib/supabase/server";
 
@@ -26,7 +27,9 @@ export async function POST(req: NextRequest) {
 
   // Also in the server log, so builds can be counted from Vercel even before the table exists.
   console.log(`app-open ${platform} ${version} (${build}) u=${viewer ? viewer.id.slice(0, 8) : "anon"}`);
-  if (install) {
+  // Open to visitors (the update screen must work signed out): the answer is always given, but one
+  // network address cannot write install rows without end.
+  if (install && (await withinLimits(["app-open", await clientNetwork(req), 120, 600]))) {
     const db = createServiceClient();
     if (db) {
       const row: Record<string, unknown> = { install_id: install, platform, version, build, last_seen: new Date().toISOString() };

@@ -1,5 +1,72 @@
 /** @type {import('next').NextConfig} */
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+// ---------------------------------------------------------------------------
+// Security headers, sent with every page, file and API answer.
+// ---------------------------------------------------------------------------
+const origin = (value, fallback = "") => {
+  try {
+    return new URL(value).origin;
+  } catch {
+    return fallback;
+  }
+};
+const dev = process.env.NODE_ENV !== "production";
+const supabase = origin(process.env.NEXT_PUBLIC_SUPABASE_URL);
+const supabaseLive = supabase.replace(/^http/, "ws"); // live messages and notifications (WebSocket)
+const posthog = origin(process.env.NEXT_PUBLIC_POSTHOG_HOST, "https://us.i.posthog.com");
+const posthogAssets = posthog.replace(".i.posthog.com", "-assets.i.posthog.com");
+// Vercel's comment toolbar, on preview deployments only.
+const toolbar = process.env.VERCEL_ENV === "preview" ? ["https://vercel.live"] : [];
+
+// The browser only runs scripts served by this site (plus the error-reporting helper), only talks
+// to this site, its own database and storage, and the audience measurement, never lets another
+// site put POLITIQUE in a frame (clickjacking), and never sends a form anywhere but here or to
+// the sign-in pages of Google and Apple.
+const csp = [
+  ["default-src", "'self'"],
+  // Next.js writes small inline scripts into every page; 'wasm-unsafe-eval' is for the on-device
+  // call effects (MediaPipe, WebAssembly). No eval in production.
+  ["script-src", "'self'", "'unsafe-inline'", "'wasm-unsafe-eval'", dev ? "'unsafe-eval'" : "", posthogAssets, ...toolbar],
+  ["style-src", "'self'", "'unsafe-inline'"],
+  // Photos come from our storage; link cards and GIFs from the sites they point to.
+  ["img-src", "'self'", "data:", "blob:", "https:", supabase],
+  ["media-src", "'self'", "data:", "blob:", "https:", supabase],
+  ["font-src", "'self'", "data:"],
+  ["connect-src", "'self'", "data:", "blob:", supabase, supabaseLive, posthog, posthogAssets, ...toolbar, dev ? "ws:" : ""],
+  ["worker-src", "'self'", "blob:"],
+  ["manifest-src", "'self'"],
+  ["frame-src", "'self'", ...toolbar],
+  ["frame-ancestors", "'none'"],
+  ["object-src", "'none'"],
+  ["base-uri", "'self'"],
+  ["form-action", "'self'", supabase, "https://accounts.google.com", "https://appleid.apple.com"],
+  // Not on a local stack served over plain http.
+  ...(dev || !supabase.startsWith("https://") ? [] : [["upgrade-insecure-requests"]]),
+]
+  .map((d) => d.filter(Boolean).join(" "))
+  .join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  // Two years of HTTPS only, sub-domains included.
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  // Other sites learn that a visitor came from POLITIQUE, never which page or conversation.
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+  { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
+  // Camera, microphone, screen and position: this site only (calls, photos, nearby pharmacies).
+  // Everything else a page could ask a phone for is switched off.
+  {
+    key: "Permissions-Policy",
+    value:
+      "camera=(self), microphone=(self), display-capture=(self), geolocation=(self), fullscreen=(self), picture-in-picture=(self), " +
+      "payment=(), usb=(), serial=(), bluetooth=(), hid=(), midi=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()",
+  },
+];
+
 module.exports = {
   reactStrictMode: true,
   basePath,
@@ -21,11 +88,13 @@ module.exports = {
       { source: "/bibliotheque/demarches/:id", destination: "/demarches/:id", permanent: true },
     ];
   },
-  // The service worker must always be fresh so fixes to notifications reach every device.
+  // Security headers everywhere (above). The service worker must always be fresh so fixes to
+  // notifications reach every device.
   async headers() {
     // Stickers and the emoji list change only with a release: phones keep them a day.
     const keep = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
     return [
+      { source: "/:path*", headers: securityHeaders },
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }, { key: "Content-Type", value: "application/javascript; charset=utf-8" }] },
       // iPhone reads this to open politique-ci.com links straight in the app (universal links).
       { source: "/.well-known/apple-app-site-association", headers: [{ key: "Content-Type", value: "application/json" }] },

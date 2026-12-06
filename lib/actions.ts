@@ -13,6 +13,7 @@ import { DM_MAX_FILES } from "@/lib/dm-media";
 import { stickerFile } from "@/lib/stickers";
 import { attachLink } from "@/lib/social-actions";
 import { cleanName, nameOk } from "@/lib/names";
+import { cleanWebsite, isSiteMedia } from "@/lib/site-media";
 import type { DmMedia, Media } from "@/lib/types";
 
 type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
@@ -26,8 +27,9 @@ async function viewerOrFail() {
 // ---------------------------------------------------------------------------
 // Posts
 // ---------------------------------------------------------------------------
+// Photos and videos of a post are files of our own storage (lib/site-media.ts), never an address elsewhere.
 const mediaSchema = z.array(
-  z.object({ type: z.enum(["image", "video"]), url: z.string().url(), alt: z.string().max(400).optional(), width: z.number().optional(), height: z.number().optional(), duration: z.number().optional(), poster: z.string().optional(), thumbhash: z.string().max(64).regex(/^[A-Za-z0-9+/]+={0,2}$/).optional() }),
+  z.object({ type: z.enum(["image", "video"]), url: z.string().refine((u) => isSiteMedia(u)), alt: z.string().max(400).optional(), width: z.number().optional(), height: z.number().optional(), duration: z.number().optional(), poster: z.string().refine((u) => isSiteMedia(u)).optional(), thumbhash: z.string().max(64).regex(/^[A-Za-z0-9+/]+={0,2}$/).optional() }),
 ).max(4);
 
 const postSchema = z.object({
@@ -51,6 +53,8 @@ export async function createPost(input: z.infer<typeof postSchema>): Promise<Res
   if (!parsed.success) return { ok: false, error: "invalid" };
   const { text, parentId, quotedId, media, communeId, poll, visibility, link, noLink, replyPolicy } = parsed.data;
   if (!text.trim() && !(media && media.length)) return { ok: false, error: "empty" };
+  // …uploaded by the author, into their own folder.
+  if (media?.some((m) => !isSiteMedia(m.url, viewer.id) || (m.poster !== undefined && !isSiteMedia(m.poster, viewer.id)))) return { ok: false, error: "invalid" };
   const supabase = await createClient();
   const kind = parentId ? "reply" : quotedId ? "quote" : "post";
   const { data, error } = await supabase
@@ -183,11 +187,14 @@ export async function updateProfile(input: z.infer<typeof profileSchema>): Promi
   const viewer = await viewerOrFail();
   const parsed = profileSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: parsed.error.issues.some((i) => i.path[0] === "display_name") ? "invalid_name" : "invalid" };
-  // Photos only from the member's own folder of the media bucket (as updateProfileImage).
-  const own = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/politique-media/${viewer.id}/`;
-  if ([parsed.data.avatar_url, parsed.data.banner_url].some((u) => u && !u.startsWith(own))) return { ok: false, error: "invalid" };
+  // Photos only from the member's own folder of the media bucket (as updateProfileImage); a photo
+  // that does not change is left as it is.
+  const photos: [string | null | undefined, string | null][] = [[parsed.data.avatar_url, viewer.avatar_url], [parsed.data.banner_url, viewer.banner_url]];
+  if (photos.some(([u, now]) => u && u !== now && !isSiteMedia(u, viewer.id))) return { ok: false, error: "invalid" };
+  const website = cleanWebsite(parsed.data.website);
+  if (website === false) return { ok: false, error: "invalid" };
   const supabase = await createClient();
-  const { error } = await supabase.from("profiles").update(parsed.data).eq("id", viewer.id);
+  const { error } = await supabase.from("profiles").update({ ...parsed.data, website }).eq("id", viewer.id);
   if (error) return { ok: false, error: error.message.includes("profiles_handle_key") ? "handle_taken" : error.message.includes("reserved_name") ? "reserved_name" : error.message.includes("invalid_name") ? "invalid_name" : error.message };
   revalidatePath("/parametres");
   revalidatePath(`/u/${parsed.data.handle}`);
@@ -198,8 +205,7 @@ export async function updateProfile(input: z.infer<typeof profileSchema>): Promi
 // do not lose it by leaving the page without pressing "Enregistrer".
 export async function updateProfileImage(kind: "avatar" | "banner", url: string): Promise<Result> {
   const viewer = await viewerOrFail();
-  const base = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/politique-media/${viewer.id}/`;
-  if (!url.startsWith(base)) return { ok: false, error: "invalid" };
+  if (!isSiteMedia(url, viewer.id)) return { ok: false, error: "invalid" };
   const supabase = await createClient();
   const { error } = await supabase
     .from("profiles")
@@ -542,7 +548,12 @@ export async function sendMessage(conversationId: string, text: string, media: D
     })
     .select("id")
     .single();
-  if (error) return { ok: false, error: error.message };
+  if (error) {
+    // The database refused. When it is because one of the two blocked the other (dm_open,
+    // migration 0027), say so; anything else stays a plain error.
+    const { data: open } = await supabase.rpc("dm_open", { cid: conversationId });
+    return { ok: false, error: open === false ? "blocked" : error.message };
+  }
   return { ok: true, data: { id: (data as { id: string }).id } };
 }
 

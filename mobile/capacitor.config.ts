@@ -23,8 +23,9 @@ const config: CapacitorConfig = {
     url: `${SITE}/accueil`,
     // Shown when the phone is offline or the site cannot be reached.
     errorPath: "offline.html",
-    // Supabase storage serves photos and documents; everything else opens in the phone's browser.
-    allowNavigation: ["www.politique-ci.com", "politique-ci.com", "politique.prototypex.org", "*.supabase.co"],
+    // Our own storage serves photos and documents; everything else opens in the phone's browser.
+    // Only our own project's address: the app's bridge is never handed to another site.
+    allowNavigation: ["www.politique-ci.com", "politique-ci.com", "politique.prototypex.org", "jkkuzpqhyoynvbysjhkb.supabase.co"],
   },
   android: {
     allowMixedContent: false,

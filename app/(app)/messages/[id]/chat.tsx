@@ -11,6 +11,7 @@ import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, 
 import { prepare, removeUploaded, signPaths, tooBig, upload } from "@/lib/dm-upload";
 import { copyPath } from "@/lib/display-copy";
 import { t as dict } from "@/lib/i18n";
+import { errorText } from "@/lib/i18n-social";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { realtimeAuthReady } from "@/lib/supabase/realtime-auth";
 import { type VoiceNote, useVoiceRecorder, voiceSupported } from "@/lib/voice-recorder";
@@ -589,7 +590,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       if (!r.ok) {
         setMessages((m) => m.filter((x) => x.id !== tmp.id));
         void removeUploaded(att.path);
-        setError(t.common.error);
+        setError(errorText(r.error, lang, t.common.error));
         return;
       }
       const id = r.data!.id;
@@ -657,7 +658,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       const r = await sendMessage(conversationId, body, media, quoted?.id).catch(() => ({ ok: false as const, error: "network" }));
       if (!r.ok) {
         haptic("error");
-        setError(t.common.error);
+        setError(errorText(r.error, lang, t.common.error));
         setMessages((m) => m.filter((x) => x.id !== tmp.id));
         setText(body);
         setReplyTo(quoted);
@@ -786,7 +787,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     start(async () => {
       const r = await sendMessage(conversationId, "", [item], quoted?.id).catch(() => ({ ok: false as const, error: "network" }));
       if (!r.ok) {
-        setError(t.common.error);
+        setError(errorText(r.error, lang, t.common.error));
         setMessages((m) => m.filter((x) => x.id !== tmp.id));
         setReplyTo(quoted);
         return;

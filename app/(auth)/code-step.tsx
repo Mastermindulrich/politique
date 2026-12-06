@@ -34,7 +34,7 @@ export function CodeStep({ email, lang, onDone, onResend, onBack, signup }: { em
     start(async () => {
       setError(null);
       const r = await verifyCode(email, code, signup);
-      if (!r.ok) return setError(t.auth.invalidCode);
+      if (!r.ok) return setError(r.error === "rate" ? (fr ? "Trop de tentatives. Patientez quelques minutes avant de réessayer." : "Too many attempts. Wait a few minutes before trying again.") : t.auth.invalidCode);
       onDone();
     });
   };
