@@ -1,0 +1,27 @@
+# Makes the guide's video-call clips with Seedance on Krea. Temporary: runs on a push to this branch that touches it; removed before merge.
+name: Guide clips
+on:
+  push:
+    branches: [claude/project-thread-w45xr3]
+    paths: [scripts/guide/krea-clips.mjs, .github/workflows/guide-clips.yml, scripts/guide/clips.run]
+permissions:
+  contents: read
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/guide/krea-clips.mjs
+        env:
+          KREA_API_KEY: ${{ secrets.KREA_API_KEY }}
+          KREA_MODEL: ${{ vars.KREA_MODEL }}
+          ONLY: "appel-moi,groupe-aya"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guide-clips
+          path: clips/
+          retention-days: 7
