@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { signOut } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
+import { signOutAndLeave } from "@/lib/sign-out";
 import { warmRoute, whenAnswered } from "@/lib/nav-settle";
 import { Sheet, useConfirm, useScrollLock } from "../ui/sheet";
 import { t as dict } from "@/lib/i18n";
@@ -516,10 +516,21 @@ export function BellLink({ label, className = "" }: { label: string; className?:
 function SignOutRow({ lang, label }: { lang: Lang; label: string }) {
   const ask = useConfirm();
   const form = useRef<HTMLFormElement>(null);
+  const [busy, setBusy] = useState(false);
   return (
-    <form ref={form} action={signOut} data-signout>
+    <form
+      ref={form}
+      data-signout
+      onSubmit={(e) => {
+        e.preventDefault();
+        setBusy(true);
+        void signOutAndLeave();
+      }}
+    >
       <button
         type="button"
+        disabled={busy}
+        aria-busy={busy}
         onClick={async () => {
           haptic("medium");
           const ok = await ask({
@@ -534,7 +545,7 @@ function SignOutRow({ lang, label }: { lang: Lang; label: string }) {
         className="tap-row flex h-[56px] w-full items-center gap-4 rounded-2xl px-3 text-left text-[16px] font-semibold text-[#E5484D] active:scale-100"
       >
         <I.logout className="h-6 w-6" />
-        {label}
+        {busy ? (lang === "fr" ? "Déconnexion…" : "Logging out…") : label}
       </button>
     </form>
   );
