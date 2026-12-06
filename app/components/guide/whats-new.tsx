@@ -5,7 +5,7 @@ import { haptic } from "@/lib/haptics";
 import { useScrollLock } from "../ui/sheet";
 import { guidePhoto } from "@/lib/guide-photos";
 import { AppIcon, Skyline, Snap } from "./sim";
-import { CallScene, EffectsScene, EndScene, GroupScene, HeroScene, NotifScene, PipScene, ShareScene, ShortcutScene, SigninScene, WidgetScene, type SceneProps } from "./scenes";
+import { CallScene, EffectsScene, EndScene, GroupScene, HeroScene, LiveScene, NotifScene, PipScene, ShareScene, ShortcutScene, SigninScene, SwipeScene, WidgetScene, type SceneProps } from "./scenes";
 
 /**
  * "Quoi de neuf": the release's new features as full-screen stories (Instagram/WhatsApp style).
@@ -46,9 +46,18 @@ function slides(fr: boolean, name: string): Slide[] {
       scene: () => <HeroScene />,
       kicker: fr ? "Mise à jour" : "Update",
       title: fr ? `${name ? `${name}, ` : ""}POLITIQUE passe à la vitesse supérieure` : `${name ? `${name}, ` : ""}POLITIQUE just levelled up`,
-      body: fr ? "Un widget qui en fait plus, des appels entièrement repensés, et plein de petites choses qui changent tout. Voici le tour en une minute." : "A widget that does more, calls rebuilt from scratch, and lots of small things that change everything. Here's the one-minute tour.",
+      body: fr ? "Les directs en vidéo, un widget qui en fait plus, des appels entièrement repensés, et plein de petites choses qui changent tout. Voici le tour en une minute." : "Live video, a widget that does more, calls rebuilt from scratch, and lots of small things that change everything. Here's the one-minute tour.",
       ms: 6500,
       sky: true,
+    },
+    {
+      scene: (p) => <LiveScene {...p} />,
+      kicker: fr ? "En direct" : "Live",
+      title: fr ? "Passez en direct, en HD" : "Go live, in HD",
+      body: fr ? "Parlez à votre commune en vidéo : vos abonnés sont prévenus, les spectateurs commentent et envoient des cœurs, et jusqu'à 3 invités vous rejoignent à l'écran. Rien n'est enregistré." : "Talk to your commune on video: your followers are told, viewers comment and send hearts, and up to 3 guests join you on screen. Nothing is recorded.",
+      how: fr ? "Publier › 🎥 Passer en direct" : "Post › 🎥 Go live",
+      ms: 17000,
+      glow: ["#e0245e", "#F07C00"],
     },
     {
       scene: (p) => <WidgetScene {...p} />,
@@ -111,6 +120,14 @@ function slides(fr: boolean, name: string): Slide[] {
       body: fr ? "La photo de la personne, l'image de la publication, les messages regroupés par conversation. Et les pages déjà vues s'ouvrent même sans réseau." : "The person's picture, the post's image, messages grouped by conversation. And pages you've seen open even without a network.",
       ms: 8500,
       glow: ["#7a3b12", "#F07C00"],
+    },
+    {
+      scene: (p) => <SwipeScene {...p} />,
+      kicker: fr ? "Plus fluide" : "Smoother",
+      title: fr ? "Tout suit votre doigt" : "Everything follows your finger",
+      body: fr ? "Glissez d'un onglet à l'autre presque partout : le fil, En direct, la recherche, les idées, les emplois. La barre du haut s'efface pendant la lecture, et tirez vers le bas : le logo s'anime pendant que le fil se met à jour." : "Swipe from tab to tab almost everywhere: the feed, Live, search, ideas, jobs. The top bar steps aside while you read, and pull down: the logo comes alive while the feed refreshes.",
+      ms: 14000,
+      glow: ["#0A7A4A", "#F07C00"],
     },
     {
       scene: (p) => <SigninScene {...p} />,

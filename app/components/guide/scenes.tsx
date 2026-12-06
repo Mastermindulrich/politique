@@ -77,22 +77,60 @@ function Lens() {
 }
 
 /**
- * Someone's video from a photo. The person, cut out, sways and leans a little in front of their
- * room while the whole frame drifts like a hand-held phone and the exposure breathes, as a real
- * front camera does. `seed` keeps two feeds from moving in step.
+ * Someone's video: the real clip made from their photo when there is one (looping, muted), over
+ * the still photo, with a front camera's grain and darker corners. The clip fades in once it
+ * actually plays; with Data saver or reduced motion, or if it can't play, the still stays.
+ * (Moving the still itself read as a dragged image, Ulrich 2026-12-06.) `seed` is kept for callers.
  */
 function Feed({ who, pos, seed = 0 }: { who: string; pos?: string; seed?: number }) {
   const pic = castPhoto(who);
   if (!pic) return null;
   return (
     <div className="absolute inset-0 overflow-hidden">
-      <div className="gx-live absolute inset-0" style={{ animationDelay: `${-seed * 1.7}s` }}>
-        <Snap src={pic[0]} pos={pos} />
-        {pic[2] && <Snap src={pic[2]} pos={pos} className="gx-head" style={{ animationDelay: `${-seed * 2.3}s`, animationDuration: `${5.2 + (seed % 3) * 0.9}s` }} />}
-      </div>
-      <span aria-hidden="true" className="gx-expo" style={{ animationDelay: `${-seed * 3.1}s` }} />
+      <Snap src={pic[0]} pos={pos} />
+      {pic[3] && <Clip src={pic[3]} pos={pos} />}
       <Lens />
     </div>
+  );
+}
+
+function clipsAllowed(): boolean {
+  if (typeof window === "undefined") return false;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
+  const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  return !c?.saveData;
+}
+
+function Clip({ src, pos = "50% 50%" }: { src: string; pos?: string }) {
+  const [ok] = useState(clipsAllowed);
+  const [on, setOn] = useState(false);
+  if (!ok) return null;
+  return (
+    <video
+      autoPlay
+      muted
+      loop
+      playsInline
+      disablePictureInPicture
+      preload="auto"
+      aria-hidden="true"
+      onPlaying={() => setOn(true)}
+      // iPhones only autoplay a video whose muted attribute is there when it starts, and React sets
+      // only the property: set both, then ask it to play.
+      ref={(v) => {
+        if (!v || v.dataset.ready) return;
+        v.dataset.ready = "1";
+        v.muted = true;
+        v.setAttribute("muted", "");
+        v.play().catch(() => {});
+      }}
+      className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover transition-opacity duration-300"
+      style={{ objectPosition: pos, opacity: on ? 1 : 0 }}
+    >
+      {/* H.264 for iPhones, VP9 for browsers built without H.264. */}
+      <source src={src} type="video/mp4" />
+      <source src={src.replace(/\.mp4$/, ".webm")} type="video/webm" />
+    </video>
   );
 }
 
@@ -1065,5 +1103,319 @@ export function EndScene() {
       <Confetti />
       <div className="gx-pop" style={{ ["--at" as string]: ".1s" } as React.CSSProperties}><Emoji code="1f973" size={150} /></div>
     </div>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------
+// 11. The home feed as on a phone: logo, the feeds you swipe between, posts
+// ------------------------------------------------------------------------------------------------
+
+/** Home's feeds, in the order of the real tabs (app/(app)/accueil/page.tsx). */
+const FEEDS_FR = ["Pour vous", "Abonnements", "En direct"];
+const FEEDS_EN = ["For you", "Following", "Live"];
+const FEED_TAB_X = [36, 101, 166];
+const HOME_TOP = 70;
+
+function MiniPost({ who, tone, text, shot }: { who: string; tone: number; text: string; shot?: number }) {
+  return (
+    <div className="flex gap-2 border-b border-black/5 px-2.5 py-2.5">
+      <Face name={who} size={24} tone={tone} photo />
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[9.5px]"><b>{who}</b> <span className="text-[#8a9097]">@{who.split(" ")[0].toLowerCase()} · 2 h</span></p>
+        <p className="mt-0.5 text-[10px] leading-snug">{text}</p>
+        {shot !== undefined && <Shot i={shot} className="mt-1.5 h-[74px] rounded-[10px]" />}
+        <div className="mt-1.5 flex justify-between pr-4 text-[#8a9097]"><I.reply className="h-3 w-3" /><I.repost className="h-3 w-3" /><I.heart className="h-3 w-3" /><I.bookmark className="h-3 w-3" /></div>
+      </div>
+    </div>
+  );
+}
+
+/** A live in the En direct feed: a dark card, the host's photo blurred behind a ringed picture. */
+function LiveCardMini({ who, tone, viewers, fr }: { who: string; tone: number; viewers: string; fr: boolean }) {
+  const pic = castPhoto(who.split(" ")[0]);
+  return (
+    <div className="relative mx-2.5 mt-2.5 h-[128px] overflow-hidden rounded-[14px] bg-[#16181c] text-white">
+      {pic && <Snap src={pic[0]} className="scale-125 opacity-60 blur-[10px]" />}
+      <div className="absolute left-2 top-2 flex gap-1">
+        <span className="flex items-center gap-1 rounded-[4px] bg-[#e0245e] px-1.5 py-[1px] text-[7.5px] font-extrabold uppercase tracking-wide"><i className="block h-1 w-1 rounded-full bg-white" style={{ animation: "live-blink 1.2s ease-in-out infinite" }} />{fr ? "En direct" : "Live"}</span>
+        <span className="flex items-center gap-0.5 rounded-[4px] bg-black/50 px-1.5 py-[1px] text-[7.5px] font-bold"><I.eye className="h-2.5 w-2.5" />{viewers}</span>
+      </div>
+      <span className="absolute left-1/2 top-[30px] -translate-x-1/2 rounded-full ring-2 ring-[#e0245e] ring-offset-2 ring-offset-transparent"><Face name={who} size={44} tone={tone} photo /></span>
+      <p className="absolute inset-x-2 bottom-2 truncate text-center text-[9.5px] font-bold">{who}</p>
+    </div>
+  );
+}
+
+function HomeFeeds({ fr }: { fr: boolean }) {
+  return [
+    <div key="0">
+      <MiniPost who="Awa Traoré" tone={0} text={fr ? "Le marché de Cocody rouvre demain matin, tout neuf 👏" : "Cocody market reopens tomorrow morning, brand new 👏"} shot={3} />
+      <MiniPost who="Aya Koné" tone={3} text={fr ? "Qui vient à la réunion de quartier samedi ?" : "Who's coming to the neighbourhood meeting on Saturday?"} />
+      <MiniPost who="Koffi Yao" tone={5} text={fr ? "Le pont est enfin éclairé la nuit." : "The bridge is finally lit at night."} />
+    </div>,
+    <div key="1">
+      <MiniPost who="Moussa Diabaté" tone={4} text={fr ? "Coucher de soleil sur la lagune ce soir 🌅" : "Sunset over the lagoon tonight 🌅"} shot={0} />
+      <MiniPost who="Mariam Bamba" tone={6} text={fr ? "Merci à la mairie pour la nouvelle fontaine !" : "Thanks to the town hall for the new fountain!"} />
+    </div>,
+    <div key="2">
+      <LiveCardMini who="Aya Koné" tone={3} viewers="214" fr={fr} />
+      <LiveCardMini who="Moussa Diabaté" tone={4} viewers="58" fr={fr} />
+    </div>,
+  ];
+}
+
+/** The home logo, its seats waving while the feed refreshes (the real one is PullLogo). */
+function HomeLogo({ wave = false, size = 22 }: { wave?: boolean; size?: number }) {
+  const seats: [number, number, string, number][] = [[157, 700, "#F07C00", 0], [307, 700, "#F07C00", 0], [261, 449, "#F07C00", 1], [512, 345, "#FFFFFF", 2], [512, 495, "#FFFFFF", 2], [763, 449, "#0A7A4A", 3], [867, 700, "#0A7A4A", 4], [717, 700, "#0A7A4A", 4]];
+  return (
+    <span className={`gx-logo ${wave ? "is-waving" : ""}`} style={{ width: size, height: size, borderRadius: size * 0.25 }}>
+      <svg viewBox="100 290 824 530" style={{ width: size * 0.72, height: size * 0.46 }}>
+        {seats.map(([cx, cy, fill, i]) => <circle key={`${cx}-${cy}`} className="seat" cx={cx} cy={cy} r={66} fill={fill} style={{ "--i": i } as React.CSSProperties} />)}
+        <rect className="lectern" x={402} y={626} width={220} height={140} rx={40} fill="#FFFFFF" />
+      </svg>
+    </span>
+  );
+}
+
+/**
+ * The home screen of the phone app: the slim bar (logo, then the feeds), the feeds side by side
+ * under it. `tab` is the feed shown, `drag` how far the finger has pulled it sideways, `pull` how far
+ * the feed is pulled down, `away` the bar stepped aside while reading down.
+ */
+function HomeScreenApp({ fr, tab, drag = 0, pull = 0, wave = false, away = false, scroll = 0, compose = true }: { fr: boolean; tab: number; drag?: number; pull?: number; wave?: boolean; away?: boolean; scroll?: number; compose?: boolean }) {
+  const names = fr ? FEEDS_FR : FEEDS_EN;
+  const pos = tab - drag / 202;
+  return (
+    <div className="absolute inset-0 overflow-hidden bg-white text-[#16181c]">
+      {/* The feeds, side by side: the finger carries them. */}
+      <div className="absolute inset-x-0 bottom-0" style={{ top: HOME_TOP + pull, transition: pull ? "top .25s ease-out" : "top .45s cubic-bezier(.2,.8,.2,1)" }}>
+        <div className="flex h-full w-[606px]" style={{ transform: `translate3d(${-pos * 202}px, ${-scroll}px, 0)`, transition: drag ? "transform .08s linear" : "transform .55s cubic-bezier(.2,.8,.2,1)" }}>
+          {HomeFeeds({ fr }).map((f, i) => <div key={i} className="h-full w-[202px] flex-none">{f}</div>)}
+        </div>
+      </div>
+      {/* Pull to refresh: the logo comes down and its seats wave. */}
+      <div className="absolute left-1/2 z-[5] -translate-x-1/2" style={{ top: HOME_TOP + pull / 2 - 12, opacity: pull > 8 ? 1 : 0, transition: "top .25s ease-out, opacity .2s" }}>
+        <HomeLogo wave={wave} size={24} />
+      </div>
+      {/* The slim bar: the status bar stays frosted when the rest steps aside. */}
+      <div className="absolute inset-x-0 top-0 z-10 bg-white/95 backdrop-blur" style={{ height: HOME_TOP, transform: away ? "translateY(-40px)" : "none", transition: "transform .35s cubic-bezier(.2,.8,.2,1)", boxShadow: "0 1px 0 rgba(0,0,0,.06)" }}>
+        <div className="absolute inset-x-0 top-[28px] flex justify-center transition-opacity duration-300" style={{ opacity: away ? 0 : 1 }}><HomeLogo wave={wave} /></div>
+        <div className="absolute inset-x-0 bottom-0 h-[20px] transition-opacity duration-300" style={{ opacity: away ? 0 : 1 }}>
+          {names.map((n, i) => (
+            <span key={n} className={`absolute -translate-x-1/2 whitespace-nowrap text-[9.5px] transition-colors ${Math.round(pos) === i ? "font-bold text-[#16181c]" : "font-medium text-[#8a9097]"}`} style={{ left: FEED_TAB_X[i], top: 3 }}>{n}</span>
+          ))}
+          <span className="absolute bottom-0 h-[2.5px] rounded-full bg-[#0A7A4A]" style={{ left: 36 + pos * 65 - 16, width: 32, transition: drag ? "left .08s linear" : "left .55s cubic-bezier(.2,.8,.2,1)" }} />
+        </div>
+      </div>
+      <div className="absolute inset-x-0 top-0 z-20 h-[30px] bg-white/95"><StatusBar dark /></div>
+      {compose && <At x={172} y={360} w={36} className="z-10 rounded-full bg-[#0A7A4A] text-white shadow-lg"><I.plus className="h-[16px] w-[16px]" /></At>}
+      {/* The tab bar. */}
+      <div className="absolute inset-x-3 bottom-2.5 z-10 flex h-[34px] items-center justify-around rounded-full bg-white/90 text-[#16181c] shadow-[0_6px_18px_rgba(0,0,0,.12)] ring-1 ring-black/5">
+        <I.home className="h-[15px] w-[15px]" /><I.search className="h-[15px] w-[15px] text-[#8a9097]" /><I.landmark className="h-[17px] w-[17px] text-[#8a9097]" /><I.mail className="h-[15px] w-[15px] text-[#8a9097]" /><Face name="" size={17} tone={1} photo />
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------
+// 12. Swipe between tabs, the bar that steps aside, the logo that refreshes
+// ------------------------------------------------------------------------------------------------
+
+export function SwipeScene({ fr, paused, onLength }: SceneProps) {
+  const [f, setF] = useFinger();
+  const [tab, setTab] = useState(0);
+  const [drag, setDrag] = useState(0);
+  const [pull, setPull] = useState(0);
+  const [wave, setWave] = useState(false);
+  const [away, setAway] = useState(false);
+  const [scroll, setScroll] = useState(0);
+  usePlay(
+    () => {
+      const tl = timeline().wait(700);
+      // Two swipes to the left, the strip and its underline under the finger, then back home.
+      for (const to of [1, 2]) {
+        tl.tap(setF, 168, 210, undefined, { hold: 60, glide: to === 1 ? 560 : 320 })
+          .drag(setF, 40, 214, () => setDrag(110))
+          .do(() => { setDrag(0); setTab(to); })
+          .wait(900);
+      }
+      tl.tap(setF, 36, 200, undefined, { hold: 60, glide: 380 }).drag(setF, 170, 204, () => setDrag(-110)).do(() => { setDrag(0); setTab(1); }).wait(250);
+      tl.tap(setF, 36, 200, undefined, { hold: 60, glide: 260 }).drag(setF, 170, 204, () => setDrag(-110)).do(() => { setDrag(0); setTab(0); }).wait(500);
+      // Reading down: the bar steps aside. Back up a little: it comes back.
+      tl.tap(setF, 120, 330, undefined, { hold: 60, glide: 420 }).drag(setF, 120, 190, () => { setScroll(110); setAway(true); }).wait(500);
+      tl.tap(setF, 120, 200, undefined, { hold: 60, glide: 300 }).drag(setF, 120, 280, () => { setScroll(0); setAway(false); }).wait(600);
+      // Pull down from the top: the logo comes down and waves while the feed refreshes.
+      tl.tap(setF, 101, 120, undefined, { hold: 60, glide: 360 }).drag(setF, 101, 220, () => setPull(64)).do(() => setWave(true)).hide(setF).wait(1700);
+      tl.do(() => { setPull(0); setWave(false); });
+      return tl.end(1600);
+    },
+    () => { setTab(0); setDrag(0); setPull(0); setWave(false); setAway(false); setScroll(0); setF(FINGER); },
+    paused,
+    onLength,
+  );
+  return (
+    <Phone>
+      <HomeScreenApp fr={fr} tab={tab} drag={drag} pull={pull} wave={wave} away={away} scroll={scroll} />
+      <FingerDot f={f} />
+    </Phone>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------
+// 13. Go live: from the composer to a live with a guest on screen
+// ------------------------------------------------------------------------------------------------
+
+const GO_LIVE_BTN = { x: 101, y: 360 };
+const LIVE_ICON = { x: 117, y: 407 };
+const LIVE_PEOPLE = { x: 128, y: 404 };
+const LIVE_HEART = { x: 184, y: 404 };
+const REQ_ACCEPT = { x: 164, y: 334 };
+
+const LIVE_COMMENTS_FR: [string, number, string][] = [["Aya Koné", 3, "Bonsoir depuis Yopougon 👋"], ["Koffi Yao", 5, "Les horaires changent aussi ?"], ["Mariam Bamba", 6, "Merci pour le direct !"], ["Moussa Diabaté", 4, "❤️❤️"]];
+const LIVE_COMMENTS_EN: [string, number, string][] = [["Aya Koné", 3, "Good evening from Yopougon 👋"], ["Koffi Yao", 5, "Are the opening hours changing too?"], ["Mariam Bamba", 6, "Thanks for going live!"], ["Moussa Diabaté", 4, "❤️❤️"]];
+
+export function LiveScene({ fr, paused, onLength }: SceneProps) {
+  const [f, setF] = useFinger();
+  const [stage, setStage] = useState<"home" | "compose" | "ready" | "live">("home");
+  const [title, setTitle] = useState("");
+  const [viewers, setViewers] = useState(0);
+  const [said, setSaid] = useState(0);
+  const [asks, setAsks] = useState(0);
+  const [sheet, setSheet] = useState(false);
+  const [guest, setGuest] = useState(false);
+  const [told, setTold] = useState(false);
+  const [cam, setCam] = useState<Cam>(null);
+  const floats = useFloats();
+  const clock = useClock(stage === "live", paused);
+  const line = fr ? "Le nouveau marché, parlons-en" : "The new market, let's talk";
+  const comments = fr ? LIVE_COMMENTS_FR : LIVE_COMMENTS_EN;
+  usePlay(
+    () => {
+      const tl = timeline()
+        .wait(700)
+        .tap(setF, 172, 360, () => setStage("compose"))
+        .wait(350)
+        .do(() => setCam({ x: LIVE_ICON.x, y: LIVE_ICON.y - 30, z: 1.25 }))
+        .wait(350)
+        .tap(setF, LIVE_ICON.x, LIVE_ICON.y, () => { setStage("ready"); setCam(null); }, { glide: 420 })
+        .hide(setF)
+        .wait(400)
+        .type(setTitle, line, 48)
+        .wait(250)
+        .tap(setF, GO_LIVE_BTN.x, GO_LIVE_BTN.y, () => { setStage("live"); setTold(true); })
+        .hide(setF)
+        .wait(1300)
+        .do(() => setTold(false));
+      // People arrive, comment, send hearts.
+      [12, 47, 86, 128].forEach((n, i) => {
+        tl.do(() => setViewers(n)).do(() => setSaid(i + 1)).wait(420).do(() => floats.fire("2764-fe0f", LIVE_HEART.x - 6, LIVE_HEART.y - 30)).wait(380);
+      });
+      // Aya asks to come on screen; I accept.
+      tl.do(() => setAsks(1)).wait(500)
+        .tap(setF, LIVE_PEOPLE.x, LIVE_PEOPLE.y, () => setSheet(true))
+        .wait(450)
+        .tap(setF, REQ_ACCEPT.x, REQ_ACCEPT.y, () => { setSheet(false); setAsks(0); setGuest(true); }, { glide: 420 })
+        .hide(setF)
+        .do(() => setViewers(161))
+        .wait(700)
+        .do(() => floats.fire("1f44f", LIVE_HEART.x - 10, LIVE_HEART.y - 30))
+        .wait(500)
+        .do(() => { setViewers(203); floats.fire("2764-fe0f", LIVE_HEART.x - 4, LIVE_HEART.y - 30); });
+      return tl.end(2600);
+    },
+    () => { setStage("home"); setTitle(""); setViewers(0); setSaid(0); setAsks(0); setSheet(false); setGuest(false); setTold(false); setCam(null); floats.clear(); setF(FINGER); },
+    paused,
+    onLength,
+  );
+  const live = stage === "live";
+  const camera = stage === "ready" || live;
+  const round = "rounded-full bg-black/45 text-white";
+  return (
+    <Phone cam={cam}>
+      <HomeScreenApp fr={fr} tab={0} />
+      <ComposeSheet fr={fr} open={stage === "compose"} text="" />
+      {/* "Passer en direct": the red camera at the end of the composer's tools. */}
+      <At {...LIVE_ICON} w={24} className="z-20 text-[#e0245e] transition-opacity duration-300" style={{ opacity: stage === "compose" ? 1 : 0 }}><I.video className="h-[18px] w-[18px]" /></At>
+
+      {/* My camera, before and during the live. */}
+      <div className="absolute inset-0 z-30 overflow-hidden bg-black text-white transition-opacity duration-300" style={{ opacity: camera ? 1 : 0, pointerEvents: "none" }}>
+        <div className="absolute inset-x-0 top-0 overflow-hidden transition-all duration-500" style={{ bottom: guest ? "40%" : 0, transitionTimingFunction: EASE }}>
+          <div className="absolute inset-y-0 left-0 transition-all duration-500" style={{ width: guest ? "50%" : "100%", transitionTimingFunction: EASE }}>
+            <Feed who="" pos="50% 34%" seed={1} />
+            {guest && <span className="absolute bottom-1 left-1.5 rounded-full bg-black/45 px-1.5 py-[1px] text-[8px] font-bold">{fr ? "Vous" : "You"}</span>}
+          </div>
+          <div className="absolute inset-y-0 right-0 overflow-hidden transition-all duration-500" style={{ width: guest ? "50%" : "0%", transitionTimingFunction: EASE }}>
+            <div className="absolute inset-y-0 right-0 w-[101px]"><Feed who="Aya" pos="50% 30%" seed={3} /></div>
+            <span className="absolute bottom-1 left-1.5 rounded-full bg-black/45 px-1.5 py-[1px] text-[8px] font-bold">Aya Koné</span>
+          </div>
+          <div className="absolute inset-x-0 top-0 h-[90px]" style={{ background: "linear-gradient(180deg,rgba(0,0,0,.55),transparent)" }} />
+        </div>
+        <StatusBar />
+
+        {/* Before: close, flip, mic; the title; the red button. */}
+        <div className="absolute inset-0 transition-opacity duration-300" style={{ opacity: stage === "ready" ? 1 : 0 }}>
+          <At x={22} y={46} w={22} className={round}><I.x className="h-[11px] w-[11px]" /></At>
+          <At x={152} y={46} w={22} className={round}><I.repost className="h-[11px] w-[11px]" /></At>
+          <At x={180} y={46} w={22} className={round}><I.mic className="h-[11px] w-[11px]" /></At>
+          <div className="absolute inset-x-0 bottom-0 h-[170px]" style={{ background: "linear-gradient(0deg,rgba(0,0,0,.8),transparent)" }} />
+          <p className="absolute inset-x-3 top-[300px] text-[8.5px] font-semibold text-white/70">{fr ? "Titre du direct (facultatif)" : "Live title (optional)"}</p>
+          <p className="absolute inset-x-3 top-[312px] rounded-[10px] bg-white/15 px-2.5 py-1.5 text-[10.5px] font-semibold backdrop-blur">{title || <span className="text-white/50">{fr ? "De quoi allez-vous parler ?" : "What will you talk about?"}</span>}{stage === "ready" && <span className="gx-caret" />}</p>
+          <At {...GO_LIVE_BTN} w={178} h={30} className="gap-1.5 rounded-full bg-[#e0245e] text-[11.5px] font-bold"><I.video className="h-[13px] w-[13px]" />{fr ? "Passer en direct" : "Go live"}</At>
+          <p className="absolute inset-x-4 top-[384px] text-center text-[7.5px] leading-snug text-white/75">{fr ? "Vos abonnés reçoivent une notification." : "Your followers get a notification."}</p>
+        </div>
+
+        {/* On air. */}
+        <div className="absolute inset-0 transition-opacity duration-300" style={{ opacity: live ? 1 : 0 }}>
+          <div className="absolute left-[8px] top-[34px] flex items-center gap-1.5 rounded-full bg-black/40 py-[3px] pl-[3px] pr-2.5">
+            <Face name="" size={22} tone={1} photo />
+            <span>
+              <b className="block text-[9.5px] leading-tight">{fr ? "Vous" : "You"}</b>
+              <span className="mt-[1px] flex items-center gap-1 text-[7.5px] leading-tight">
+                <span className="flex items-center gap-[3px] rounded-[3px] bg-[#e0245e] px-1 text-[6.5px] font-extrabold uppercase"><i className="block h-1 w-1 rounded-full bg-white" style={{ animation: "live-blink 1.2s ease-in-out infinite" }} />{fr ? "En direct" : "Live"}</span>
+                <I.eye className="h-2.5 w-2.5" /><span className="tabular-nums">{viewers}</span><span className="tabular-nums text-white/80">· {clock}</span>
+              </span>
+            </span>
+          </div>
+          <At x={176} y={46} w={44} h={22} className="rounded-full bg-white text-[9px] font-bold text-black">{fr ? "Terminer" : "End"}</At>
+          <p className="absolute inset-x-2.5 top-[66px] truncate text-[9.5px] font-semibold [text-shadow:0_1px_2px_rgba(0,0,0,.7)]">{line}</p>
+          {/* Comments run under the picture. */}
+          <div className="absolute inset-x-0 bottom-0 transition-all duration-500" style={{ top: guest ? "60%" : "auto", height: guest ? undefined : 190, background: guest ? "#000" : "linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.3) 60%,transparent)", transitionTimingFunction: EASE }} />
+          <div className="absolute inset-x-2.5 bottom-[30px] flex flex-col justify-end gap-1.5">
+            {comments.slice(0, said).map(([who, tone, text], i) => (
+              <p key={i} className="gx-in flex items-start gap-1.5 text-[8.5px] leading-tight [text-shadow:0_1px_2px_rgba(0,0,0,.6)]" style={{ ["--at" as string]: "0s" } as React.CSSProperties}>
+                <Face name={who} size={15} tone={tone} photo />
+                <span className="min-w-0"><b className="block text-[8px] text-white/80">{who}</b>{text}</span>
+              </p>
+            ))}
+          </div>
+          <div className="absolute inset-x-2 bottom-[8px] flex items-center gap-1">
+            <span className="flex h-[22px] min-w-0 flex-1 items-center rounded-full bg-white/15 px-2 text-[8.5px] text-white/60">{fr ? "Commenter…" : "Comment…"}</span>
+            <span className={`flex h-[22px] w-[22px] items-center justify-center ${round}`}><I.mic className="h-[11px] w-[11px]" /></span>
+            <span className={`flex h-[22px] w-[22px] items-center justify-center ${round}`}><I.repost className="h-[11px] w-[11px]" /></span>
+            <span className={`relative flex h-[22px] w-[22px] items-center justify-center ${round}`}>
+              <I.people className="h-[11px] w-[11px]" />
+              {asks > 0 && <span className="gx-pop absolute -right-1 -top-1 flex h-[11px] min-w-[11px] items-center justify-center rounded-full bg-[#e0245e] text-[7px] font-bold">{asks}</span>}
+            </span>
+            <span className={`flex h-[22px] w-[22px] items-center justify-center ${round}`}><I.smile className="h-[11px] w-[11px]" /></span>
+            <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-[#e0245e]"><I.heart className="h-[11px] w-[11px]" /></span>
+          </div>
+        </div>
+        <Floats items={floats.items} onGone={floats.gone} />
+      </div>
+
+      {/* Who asked to come on screen. */}
+      <div className="absolute inset-x-0 bottom-0 z-40 rounded-t-[18px] bg-white px-3 pb-4 pt-2.5 text-[#16181c] shadow-2xl transition-transform duration-500" style={{ top: 280, transform: sheet ? "none" : "translateY(105%)", transitionTimingFunction: EASE }}>
+        <span className="mx-auto block h-1 w-8 rounded-full bg-black/15" />
+        <p className="mt-2 text-[12px] font-extrabold">{fr ? "Demandes" : "Requests"}</p>
+        <div className="mt-2.5 flex items-center gap-2">
+          <Face name="Aya Koné" size={28} tone={3} photo />
+          <span className="min-w-0 flex-1"><b className="block text-[10.5px] leading-tight">Aya Koné</b><span className="block text-[8.5px] text-[#8a9097]">@aya</span></span>
+        </div>
+        <At x={REQ_ACCEPT.x} y={REQ_ACCEPT.y - 280} w={50} h={22} className="rounded-full bg-[#0A7A4A] text-[9px] font-bold text-white">{fr ? "Accepter" : "Accept"}</At>
+        <p className="mt-4 text-[8.5px] leading-snug text-[#8a9097]">{fr ? "Jusqu'à 3 invités à l'écran avec vous." : "Up to 3 guests on screen with you."}</p>
+      </div>
+      <Toast show={told}><span>🔔</span>{fr ? "Vos abonnés sont prévenus" : "Your followers have been told"}</Toast>
+      <FingerDot f={f} />
+    </Phone>
   );
 }
