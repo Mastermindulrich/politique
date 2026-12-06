@@ -7,7 +7,7 @@ import { isNativeApp } from "@/lib/native";
 import { afterActions } from "@/lib/nav-settle";
 import { I } from "../ui/icons";
 import { AppIcon, Confetti, Emoji, FINGER, FingerDot, Skyline, type Finger } from "./sim";
-import { CallScene, WidgetScene, type SceneProps } from "./scenes";
+import { CallScene, LiveScene, WidgetScene, type SceneProps } from "./scenes";
 import { BaroDemo, ChatDemo, ComposeDemo, DEMO_H, DEMO_W, IdeaDemo, InterpelDemo, LibraryDemo, PromiseDemo, ReactDemo, ReportDemo, StepsDemo } from "./tour-demos";
 
 /**
@@ -56,6 +56,7 @@ function chapters(fr: boolean): { icon: keyof typeof I; name: string }[] {
   return [
     { icon: "home", name: fr ? "Le fil" : "The feed" },
     { icon: "search", name: fr ? "Explorer" : "Explore" },
+    { icon: "video", name: fr ? "En direct" : "Live" },
     { icon: "landmark", name: fr ? "Ma commune" : "My commune" },
     { icon: "mail", name: fr ? "Messages et appels" : "Messages and calls" },
     { icon: "book", name: fr ? "Ressources" : "Resources" },
@@ -68,6 +69,7 @@ function places(fr: boolean): Record<string, string> {
   return {
     "/accueil": fr ? "Accueil" : "Home",
     "/explorer": fr ? "Explorer" : "Explore",
+    "/direct": fr ? "En direct" : "Live",
     "/ma-commune": fr ? "Ma commune" : "My commune",
     "/messages": "Messages",
     "/decouvertes": fr ? "Découvertes" : "Discoveries",
@@ -99,10 +101,10 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
       pad: 0,
       title: t("Votre fil d'actualité", "Your feed"),
       body: t(
-        "« Pour vous » réunit ce qui compte près de chez vous, « Abonnements » ne montre que les comptes que vous suivez, « Découvertes » vous fait visiter les communes. Glissez à gauche ou à droite pour passer de l'un à l'autre. La barre se retire quand vous descendez et revient dès que vous remontez.",
-        "“For you” gathers what matters near you, “Following” only shows the accounts you follow, “Discoveries” takes you round the communes. Swipe left or right to switch. The bar steps aside as you scroll down and comes back as soon as you scroll up.",
+        "« Pour vous » réunit ce qui compte près de chez vous, « Abonnements » ne montre que les comptes que vous suivez, « En direct » montre qui est en direct maintenant, « Découvertes » vous fait visiter les communes. Glissez à gauche ou à droite pour passer de l'un à l'autre. La barre se retire quand vous descendez et revient dès que vous remontez.",
+        "“For you” gathers what matters near you, “Following” only shows the accounts you follow, “Live” shows who is live right now, “Discoveries” takes you round the communes. Swipe left or right to switch. The bar steps aside as you scroll down and comes back as soon as you scroll up.",
       ),
-      tip: t("Touchez le logo pour revenir en haut", "Tap the logo to go back to the top"),
+      tip: t("Tirez vers le bas : le logo s'anime et le fil se met à jour", "Pull down: the logo comes alive and the feed refreshes"),
     },
     {
       id: "bell",
@@ -151,15 +153,32 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
       target: 'form[role="search"]',
       title: t("Une seule recherche pour tout", "One search for everything"),
       body: t(
-        "Personnes, élus, publications, hashtags : tapez un mot, tout arrive au même endroit. En dessous, les tendances du moment, les élus et des comptes à suivre.",
-        "People, officials, posts, hashtags: type a word and it all comes up in one place. Below, what is trending, officials and accounts to follow.",
+        "Personnes, élus, publications, hashtags : tapez un mot, tout arrive au même endroit, et glissez d'un onglet de résultats à l'autre. En dessous, les tendances du moment, les élus et des comptes à suivre.",
+        "People, officials, posts, hashtags: type a word and it all comes up in one place, and swipe from one tab of results to the next. Below, what is trending, officials and accounts to follow.",
       ),
+      tip: t("Les onglets se glissent presque partout dans l'app", "Tabs swipe almost everywhere in the app"),
     },
 
-    // 3. My commune
+    // 3. Live
+    {
+      id: "live",
+      chapter: 2,
+      path: "/direct",
+      target: mark("live-tabs"),
+      pad: 0,
+      title: t("Regardez et passez en direct", "Watch and go live"),
+      body: t(
+        "Ici, ceux qui sont en direct maintenant et les directs terminés. Pour lancer le vôtre : Publier, puis la caméra rouge. Vos abonnés sont prévenus, les spectateurs commentent et envoient des cœurs, et vous pouvez inviter jusqu'à 3 personnes à l'écran. Rien n'est enregistré.",
+        "Here, who is live right now and the lives that just ended. To start yours: Post, then the red camera. Your followers are told, viewers comment and send hearts, and you can invite up to 3 people on screen. Nothing is recorded.",
+      ),
+      tip: t("Spectateur ? Touchez la caméra pour demander à participer", "Watching? Tap the camera to ask to join"),
+      film: (p) => <LiveScene {...p} />,
+    },
+
+    // 4. My commune
     {
       id: "today",
-      chapter: 2,
+      chapter: 3,
       path: "/ma-commune",
       target: mark("commune-today"),
       pad: 0,
@@ -172,7 +191,7 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
     },
     {
       id: "interpeller",
-      chapter: 2,
+      chapter: 3,
       path: "/ma-commune",
       target: mark("commune-elus"),
       pad: 0,
@@ -185,7 +204,7 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
     },
     {
       id: "promises",
-      chapter: 2,
+      chapter: 3,
       path: "/ma-commune",
       target: mark("commune-elus"),
       pad: 0,
@@ -198,7 +217,7 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
     },
     {
       id: "report",
-      chapter: 2,
+      chapter: 3,
       path: "/ma-commune",
       target: mark("commune-report"),
       frame: mark("commune-ideas"),
@@ -211,7 +230,7 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
     },
     {
       id: "ideas",
-      chapter: 2,
+      chapter: 3,
       path: "/ma-commune",
       target: mark("commune-ideas"),
       pad: 0,
@@ -224,7 +243,7 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
     },
     {
       id: "barometer",
-      chapter: 2,
+      chapter: 3,
       path: "/ma-commune",
       target: mark("commune-barometer"),
       title: t("Donnez votre avis chaque mois", "Have your say every month"),
@@ -235,10 +254,10 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
       demo: (p) => <BaroDemo {...p} />,
     },
 
-    // 4. Messages and calls
+    // 5. Messages and calls
     {
       id: "messages",
-      chapter: 3,
+      chapter: 4,
       path: "/messages",
       target: mark("dm-new"),
       title: t("Discutez en privé", "Chat in private"),
@@ -250,7 +269,7 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
     },
     {
       id: "calls",
-      chapter: 3,
+      chapter: 4,
       path: "/messages",
       title: t("Appelez gratuitement, en voix ou en vidéo", "Call for free, voice or video"),
       body: t(
@@ -260,10 +279,10 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
       film: (p) => <CallScene {...p} />,
     },
 
-    // 5. Resources
+    // 6. Resources
     {
       id: "discover",
-      chapter: 4,
+      chapter: 5,
       path: "/decouvertes",
       target: mark("discover"),
       pad: 0,
@@ -275,7 +294,7 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
     },
     {
       id: "procedures",
-      chapter: 4,
+      chapter: 5,
       path: "/demarches",
       target: mark("demarches-top"),
       pad: 0,
@@ -288,7 +307,7 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
     },
     {
       id: "tools",
-      chapter: 4,
+      chapter: 5,
       path: "/demarches",
       target: mark("demarches-tools"),
       pad: 0,
@@ -300,7 +319,7 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
     },
     {
       id: "library",
-      chapter: 4,
+      chapter: 5,
       path: "/bibliotheque",
       target: mark("library"),
       pad: 0,
@@ -312,10 +331,10 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
       demo: (p) => <LibraryDemo {...p} />,
     },
 
-    // 6. Your space
+    // 7. Your space
     {
       id: "account",
-      chapter: 5,
+      chapter: 6,
       target: `${mark("tab-menu")}, ${mark("nav/parametres")}`,
       title: t("Votre espace", "Your space"),
       body: t(
@@ -328,7 +347,7 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
   if (app) {
     steps.push({
       id: "phone",
-      chapter: 5,
+      chapter: 6,
       title: t("POLITIQUE sur votre écran d'accueil", "POLITIQUE on your home screen"),
       body: t(
         "Ajoutez le widget « Ma commune » : alertes, pharmacies, prix, élus et échéances, sans ouvrir l'app. Vous pouvez aussi partager une photo vers POLITIQUE depuis n'importe quelle app, ou dire « Dis Siri, publier sur POLITIQUE ».",
@@ -418,7 +437,9 @@ function Fit({ w, h, room, children }: { w: number; h: number; room: number; chi
   );
 }
 
-export default function Tour({ lang, name, auto, onClose }: { lang: "fr" | "en"; name: string; auto: boolean; onClose: (why: TourEnd, at: number, of: number) => void }) {
+export default function Tour({ lang: start, name, auto, onClose }: { lang: "fr" | "en"; name: string; auto: boolean; onClose: (why: TourEnd, at: number, of: number) => void }) {
+  // Starts in the phone's language; the first card has a small FR / EN switch.
+  const [lang, setLang] = useState(start);
   const fr = lang === "fr";
   const router = useRouter();
   const app = useMemo(() => isNativeApp(), []);
@@ -720,6 +741,13 @@ export default function Tour({ lang, name, auto, onClose }: { lang: "fr" | "en";
               <div className="relative h-[168px] overflow-hidden">
                 <Skyline className="absolute inset-0 h-full w-full" fit="xMidYMid slice" top={62} bottom={226} />
                 <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(4,11,8,.25) 0%, rgba(4,11,8,0) 40%, rgba(4,11,8,.6) 100%)" }} />
+                <div role="group" aria-label={fr ? "Langue de la visite" : "Tour language"} className="absolute right-3 top-3 flex rounded-full bg-black/35 p-0.5 text-[12px] font-bold text-white backdrop-blur">
+                  {(["fr", "en"] as const).map((l) => (
+                    <button key={l} type="button" aria-pressed={lang === l} onClick={() => { haptic("selection"); setLang(l); }} className={`rounded-full px-2.5 py-1 ${lang === l ? "bg-white text-ink" : ""}`}>
+                      {l.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
                 <div className="absolute inset-x-0 bottom-3.5 flex items-end gap-3 px-5">
                   <span className="gx-pop inline-flex"><AppIcon size={52} style={{ boxShadow: "0 10px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.25)" }} /></span>
                   <p className="gx-in pb-1 text-[12px] font-bold uppercase tracking-[0.16em] text-white" style={{ ["--at" as string]: ".15s" } as React.CSSProperties}>

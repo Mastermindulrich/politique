@@ -200,7 +200,7 @@ export function StatusBar({ dark = false }: { dark?: boolean }) {
 const TONES = ["#0A7A4A", "#F07C00", "#2563eb", "#9333ea", "#db2777", "#0891b2", "#65a30d", "#b45309"];
 
 /**
- * A made-up person's round picture: their photo when it has been made (`photo`, citizens only:
+ * A made-up person's round picture, head and shoulders (Ulrich: not a close-up on the face): their photo when it has been made (`photo`, citizens only:
  * an official always keeps initials), otherwise initials on a colour.
  */
 export function Face({ name, size = 32, tone = 0, ring = false, photo = false }: { name: string; size?: number; tone?: number; ring?: boolean; photo?: boolean }) {
@@ -211,7 +211,7 @@ export function Face({ name, size = 32, tone = 0, ring = false, photo = false }:
         role="img"
         aria-label={name}
         className={`block flex-none rounded-full bg-[#1c2420] bg-no-repeat ${ring ? "ring-2 ring-white" : ""}`}
-        style={{ width: size, height: size, backgroundImage: `url(${pic[0]})`, backgroundSize: "240% auto", backgroundPosition: pic[1] }}
+        style={{ width: size, height: size, backgroundImage: `url(${pic[0]})`, backgroundSize: "115% auto", backgroundPosition: "50% 18%" }}
       />
     );
   const initials = name.split(" ").map((w) => w[0]).join("").slice(0, 2);
