@@ -1,13 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { NOTE_TEXT, sourceHost } from "@/lib/context-notes";
 import { deleteMyNote, rateNote, writeNote } from "@/lib/notes-actions";
 import { errorText } from "@/lib/i18n-social";
 import { haptic } from "@/lib/haptics";
 import type { NoteKind } from "@/lib/types";
+import { I } from "../ui/icons";
 import { useToast } from "../ui/toast";
 
 type Lang = "fr" | "en";
@@ -93,7 +93,7 @@ export function NoteItem({ note, lang, postId, showStatus = true }: { note: Note
 }
 
 /** "Proposer une note": what the post is, what readers should know, and a source. */
-export function NoteForm({ postId, lang, onDone }: { postId: string; lang: Lang; onDone: () => void }) {
+export function NoteForm({ postId, lang, onDone, inSheet = false }: { postId: string; lang: Lang; onDone: () => void; inSheet?: boolean }) {
   const n = NOTE_TEXT[lang];
   const toast = useToast();
   const router = useRouter();
@@ -104,7 +104,7 @@ export function NoteForm({ postId, lang, onDone }: { postId: string; lang: Lang;
   const [pending, start] = useTransition();
   return (
     <form
-      className="flex flex-col gap-3 border-t border-line bg-paper px-4 py-3"
+      className={inSheet ? "flex flex-col gap-3 px-4 pb-3 pt-1" : "flex flex-col gap-3 border-t border-line bg-paper px-4 py-3"}
       onSubmit={(e) => {
         e.preventDefault();
         setError(null);
@@ -121,6 +121,7 @@ export function NoteForm({ postId, lang, onDone }: { postId: string; lang: Lang;
         });
       }}
     >
+      {inSheet && <h2 className="text-[17px] font-bold">{n.propose}</h2>}
       <fieldset>
         <legend className="mb-1.5 text-[13px] font-semibold text-muted">{n.kindQ}</legend>
         <div className="flex flex-wrap gap-2">
@@ -150,33 +151,40 @@ export function NoteForm({ postId, lang, onDone }: { postId: string; lang: Lang;
   );
 }
 
-/** The "Notes de contexte" part of a post page. */
-export function PostNotes({ postId, lang, notes, canWrite, startWriting = false }: { postId: string; lang: Lang; notes: NoteRow[]; canWrite: boolean; startWriting?: boolean }) {
+/**
+ * The "Notes de contexte" part of a post page, only when the post has notes. It stays one quiet,
+ * folded row under the replies' box, so the page is about replying; it opens to rate the notes.
+ * Proposing a note lives in the post's ⋯ menu, and the queue of notes to rate in Explorer.
+ */
+export function PostNotes({ postId, lang, notes }: { postId: string; lang: Lang; notes: NoteRow[] }) {
   const n = NOTE_TEXT[lang];
-  const wroteOne = notes.some((x) => x.mine);
-  const [writing, setWriting] = useState(startWriting && canWrite && !wroteOne);
+  const [open, setOpen] = useState(false);
+  // "Évaluer cette note" under a shown note links here: arrive with the list open.
+  useEffect(() => {
+    const check = () => window.location.hash === "#notes" && setOpen(true);
+    check();
+    window.addEventListener("hashchange", check);
+    return () => window.removeEventListener("hashchange", check);
+  }, []);
+  if (notes.length === 0) return null;
+  const toRate = notes.filter((x) => x.can_rate && x.my_rating == null).length;
   return (
     <section id="notes" className="scroll-mt-16 border-b border-line">
-      <div className="flex items-center justify-between gap-3 px-4 py-2.5">
-        <h2 className="min-w-0 text-[15px] font-bold">
-          {n.section}
-          {notes.length > 0 && <span className="font-normal text-muted"> · {notes.length}</span>}
-        </h2>
-        {canWrite && !wroteOne && !writing && (
-          <button type="button" className="btn-soft btn-sm flex-none" onClick={() => setWriting(true)}>{n.propose}</button>
-        )}
-      </div>
-      {writing && <NoteForm postId={postId} lang={lang} onDone={() => setWriting(false)} />}
-      {notes.length > 0 && (
+      <button type="button" aria-expanded={open} onClick={() => { haptic("selection"); setOpen((o) => !o); }} className="tap-row flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-[13px] text-muted">
+        <I.people className="h-4 w-4 flex-none" />
+        <span className="min-w-0 flex-1 truncate">
+          {n.section} · {notes.length}
+          {toRate > 0 && <span className="font-semibold text-green-deep"> · {lang === "fr" ? `${toRate} à évaluer` : `${toRate} to rate`}</span>}
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" className={`h-4 w-4 flex-none fill-none stroke-current stroke-2 transition-transform ${open ? "rotate-90" : ""}`}><path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+      {open && (
         <ul className="border-t border-line">
           {notes.map((x) => (
             <NoteItem key={x.id} note={x} lang={lang} postId={postId} />
           ))}
         </ul>
       )}
-      <Link href="/notes" className="block border-t border-line px-4 py-2.5 text-[13px] font-semibold text-green-deep">
-        {n.toRate} →
-      </Link>
     </section>
   );
 }

@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ReplyBox } from "./reply-box";
 import { HiddenReplies } from "./hidden-replies";
 import { replyPolicyLabel } from "@/lib/reply-policy";
-import { LabelForm } from "./label-form";
 import { PostNotes, type NoteRow } from "@/app/components/notes/note-list";
 import { PostCard } from "@/app/components/post/post-card";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
@@ -66,9 +65,10 @@ export default async function PostPage({ params, searchParams }: { params: Promi
       {ancestors.map((a) => (
         <PostCard key={a.id} post={a} viewerId={viewer?.id ?? null} lang={lang} lowData={viewer?.low_data} variant="thread" isModerator={isMod} />
       ))}
-      <PostCard post={post} viewerId={viewer?.id ?? null} lang={lang} lowData={viewer?.low_data} variant="detail" isModerator={isMod} />
-      {canLabel && <LabelForm postId={post.id} lang={lang} />}
-      {viewer && notes && <PostNotes key={startNote ? "write" : "read"} postId={post.id} lang={lang} notes={notes} canWrite={viewer.id !== post.author_id && !post.is_hidden} startWriting={startNote} />}
+      {/* The page is about replying, as on X: the reply box comes straight after the post. Notes and
+          fact-check labels are proposed from the post's ⋯ menu; notes already written fold into
+          one quiet row below the box. */}
+      <PostCard post={post} viewerId={viewer?.id ?? null} lang={lang} lowData={viewer?.low_data} variant="detail" isModerator={isMod} canLabel={canLabel} noteDone={Boolean(notes?.some((x) => x.mine))} startNote={startNote && Boolean(notes)} />
       {viewer && canReply && (
         <div className="border-b border-line px-4 py-3">
           <ReplyBox lang={lang} parentId={post.id} replyTo={post.author.handle} />
@@ -77,6 +77,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
       {viewer && !canReply && rootPolicy !== "everyone" && (
         <p className="border-b border-line px-4 py-3.5 text-[14px] text-muted">{replyPolicyLabel(rootPolicy, lang, "note")}.</p>
       )}
+      {viewer && notes && <PostNotes postId={post.id} lang={lang} notes={notes} />}
       <h2 className="sr-only">{t.post.replies}</h2>
       {shown.map((r) => (
         <PostCard key={r.id} post={r} viewerId={viewer?.id ?? null} lang={lang} lowData={viewer?.low_data} isModerator={isMod} rootAuthorId={root.author_id} />
