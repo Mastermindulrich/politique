@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { clientNetwork, withinLimits } from "@/lib/rate-limit";
 
 /**
  * "Continue with Google / Apple" in the iPhone and Android apps: where the sign-in sheet opens.
@@ -70,6 +71,9 @@ export async function POST(req: NextRequest) {
   // Linking from Settings already gets the provider's own page.
   if (isProvider(to)) return json(to.toString());
   if (!isOurs(to)) return json(null, 400);
+  // Each call makes the server ask Supabase once: one network address cannot make it ask without
+  // end. Over the limit the app falls back to the GET above, which costs the server nothing.
+  if (!(await withinLimits(["auth-start", await clientNetwork(req), 60, 600]))) return json(null, 429);
   try {
     const res = await fetch(to, { redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(6000) });
     const next = res.status >= 300 && res.status < 400 ? parse(res.headers.get("location")) : null;
