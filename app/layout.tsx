@@ -11,6 +11,7 @@ import { AppUpdateGate } from "./components/shell/app-update";
 import { KeyboardAware } from "./components/shell/keyboard-aware";
 import { PressGlow } from "./components/shell/press-glow";
 import { NavDepth } from "./components/shell/back-button";
+import { EdgeBack } from "./components/shell/edge-back";
 import { ConfirmProvider } from "./components/ui/sheet";
 import { ToastProvider } from "./components/ui/toast";
 
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Suspense fallback={null}>
           <NavDepth />
         </Suspense>
+        <EdgeBack />
         <ConfirmProvider>
           <ToastProvider>{children}</ToastProvider>
         </ConfirmProvider>

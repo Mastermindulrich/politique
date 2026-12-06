@@ -33,6 +33,22 @@ export function NavDepth() {
   return null;
 }
 
+/** The page named by the back arrow on screen, if there is one (see `goBack`). */
+let target: string | null = null;
+export const backTarget = () => target;
+
+/**
+ * One screen back, the same way the back arrow and the swipe from the edge both go: a real back
+ * inside a visit, or, when there is nothing behind (a notification or a shared link opened this
+ * screen first), the page the screen's back arrow names, else the home page.
+ */
+export function goBack(router: { back: () => void; replace: (href: string) => void }, to?: string) {
+  if (navDepth() > 1 && history.length > 1) {
+    setDepth(navDepth() - 2); // the move back counts one of its own
+    router.back();
+  } else router.replace(to ?? target ?? "/accueil");
+}
+
 /**
  * The back arrow of a screen. Inside a visit it is a real back: the screen behind comes back
  * exactly as it was left, at the same place in the page. Only when there is nothing behind (a
@@ -50,6 +66,12 @@ export function BackButton({
   children?: React.ReactNode;
 }) {
   const router = useRouter();
+  useEffect(() => {
+    target = to;
+    return () => {
+      if (target === to) target = null;
+    };
+  }, [to]);
   return (
     <button
       type="button"
@@ -57,10 +79,7 @@ export function BackButton({
       className={className}
       onClick={() => {
         haptic("light");
-        if (navDepth() > 1 && history.length > 1) {
-          setDepth(navDepth() - 2); // the move back counts one of its own
-          router.back();
-        } else router.replace(to);
+        goBack(router, to);
       }}
     >
       {children ?? (

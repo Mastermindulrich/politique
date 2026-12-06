@@ -43,8 +43,15 @@ class MainViewController: CAPBridgeViewController {
             loadGuard = guardian
             web.navigationDelegate = guardian
         }
-        // Swipe from the left edge to go back, like any native iPhone app.
-        web.allowsBackForwardNavigationGestures = true
+        // Swipe from the left edge to go back is drawn by the page (app/components/shell/edge-back.tsx),
+        // not by WebKit. WebKit's gesture skips every screen the site opened by script (all of them)
+        // and shows plain white when it has no picture of the page it is going to, which left people
+        // on a blank screen when swiping back from a conversation. The page only takes the gesture
+        // over when it is told this build has turned WebKit's off.
+        web.allowsBackForwardNavigationGestures = false
+        web.configuration.userContentController.addUserScript(
+            WKUserScript(source: "window.PolitiqueEdgeBack = true;", injectionTime: .atDocumentStart, forMainFrameOnly: true)
+        )
         // No Safari-style link preview popups on long press.
         web.allowsLinkPreview = false
         web.isOpaque = false
