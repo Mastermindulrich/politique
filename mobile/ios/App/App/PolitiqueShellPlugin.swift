@@ -1,3 +1,5 @@
+import AVFoundation
+import AVKit
 import Capacitor
 import Foundation
 import StoreKit
@@ -20,6 +22,7 @@ public class PolitiqueShellPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "requestReview", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "openSettings", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setDeviceToken", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "callAudio", returnType: CAPPluginReturnPromise),
     ]
 
     /// Set by MainViewController.
@@ -130,6 +133,52 @@ public class PolitiqueShellPlugin: CAPPlugin, CAPBridgedPlugin {
         PolitiqueShared.saveToken(token)
         WidgetCenter.shared.reloadAllTimelines()
         call.resolve(["changed": changed])
+    }
+
+    /// Sound during a call (app/components/call): "state" says where the sound goes, "speaker"
+    /// switches between the earpiece and the loudspeaker, "picker" opens iPhone's own list of
+    /// outputs (AirPods, car, speaker), "micModes" opens iPhone's Mic Mode panel (Standard, Voice
+    /// Isolation, Wide Spectrum). Older app builds don't have this method: the page hides the buttons.
+    @objc func callAudio(_ call: CAPPluginCall) {
+        let action = call.getString("action") ?? "state"
+        let on = call.getBool("on") ?? false
+        DispatchQueue.main.async {
+            let session = AVAudioSession.sharedInstance()
+            switch action {
+            case "speaker":
+                try? session.overrideOutputAudioPort(on ? .speaker : .none)
+            case "picker":
+                let picker = AVRoutePickerView(frame: .zero)
+                picker.isHidden = true
+                self.bridge?.viewController?.view.addSubview(picker)
+                if let button = picker.subviews.compactMap({ $0 as? UIButton }).first {
+                    button.sendActions(for: .touchUpInside)
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { picker.removeFromSuperview() }
+            case "micModes":
+                if #available(iOS 15.0, *) {
+                    AVCaptureDevice.showSystemUserInterface(.microphoneModes)
+                }
+            default:
+                break
+            }
+            let outputs = session.currentRoute.outputs.map { $0.portType }
+            let external = outputs.contains { [.bluetoothA2DP, .bluetoothHFP, .bluetoothLE, .headphones, .carAudio, .airPlay, .usbAudio].contains($0) }
+            var mode = "standard"
+            if #available(iOS 15.0, *) {
+                switch AVCaptureDevice.activeMicrophoneMode {
+                case .voiceIsolation: mode = "voiceIsolation"
+                case .wideSpectrum: mode = "wideSpectrum"
+                default: mode = "standard"
+                }
+            }
+            call.resolve([
+                "speaker": outputs.contains(.builtInSpeaker),
+                "external": external,
+                "output": session.currentRoute.outputs.first?.portName ?? "",
+                "micMode": mode,
+            ])
+        }
     }
 
     @objc func setTheme(_ call: CAPPluginCall) {

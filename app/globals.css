@@ -399,6 +399,20 @@ select,
     -webkit-backdrop-filter: var(--glass-thick-filter);
     backdrop-filter: var(--glass-thick-filter);
   }
+  /* Calls are always dark (like every call screen), whatever the app's theme: smoked glass over
+     the video, with a hairline edge. html.glass-lite (no blur) gets a more solid smoke instead. */
+  .call-glass {
+    background-color: rgb(20 22 26 / 0.42);
+    -webkit-backdrop-filter: blur(28px) saturate(1.6);
+    backdrop-filter: blur(28px) saturate(1.6);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 18px 50px rgb(0 0 0 / 0.35);
+    color: #fff;
+  }
+  html.glass-lite .call-glass {
+    background-color: rgb(20 22 26 / 0.82);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
   /* Clear glass, for the small things that float over the page (the phone tab bar, round
      buttons): thinner and less blurred, so what scrolls behind stays recognisable, as in the
      tab bars of iOS 27 apps. The backdrop is lightened (dark theme: darkened) to keep the icons

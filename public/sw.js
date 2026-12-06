@@ -162,7 +162,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin === self.location.origin) {
     if (/^\/(api|auth|controle|admin)(\/|$)/.test(url.pathname)) return;
-    if (url.pathname.startsWith("/_next/static/") || /^\/(fonts|icons|stickers|emoji|brand)\//.test(url.pathname)) {
+    if (url.pathname.startsWith("/_next/static/") || /^\/(fonts|icons|stickers|emoji|brand|mediapipe)\//.test(url.pathname)) {
       event.respondWith(cacheFirst(req, CACHES.static, 0));
       return;
     }

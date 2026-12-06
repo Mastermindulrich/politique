@@ -72,7 +72,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       {viewer && <PrefsSync theme={viewer.theme} lang={viewer.lang} />}
       <WebVitals />
       {viewer ? (
-        <CallProvider viewerId={viewer.id} inbox={inboxTopic(viewer.id)} enabled={callsConfigured() && allowed(settings, "messages", staff)} lang={lang}>
+        <CallProvider viewerId={viewer.id} me={{ id: viewer.id, display_name: viewer.display_name, handle: viewer.handle, avatar_url: viewer.avatar_url }} inbox={inboxTopic(viewer.id)} enabled={callsConfigured() && allowed(settings, "messages", staff)} lang={lang}>
           <Shell viewer={viewer} lang={lang}>{children}</Shell>
           <AppSetup viewerId={viewer.id} lang={lang} />
           <ActivityPing />
