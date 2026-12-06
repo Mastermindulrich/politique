@@ -6,6 +6,8 @@ import UserNotifications
 ///  - a message: shown as a Communication Notification, with the sender's round photo in place of
 ///    the app icon, the way Messages and WhatsApp show theirs;
 ///  - anything else with a photo (a post's photo, or the person's): the photo is attached.
+/// A message also tells the site it has reached this phone, even with the app closed: the
+/// sender's second tick (app/api/app/delivered, with the device token from the shared keychain).
 /// Whatever fails (slow network, bad photo), the notification is shown as it came, in time.
 class NotificationService: UNNotificationServiceExtension {
     private var deliver: ((UNNotificationContent) -> Void)?
@@ -22,6 +24,10 @@ class NotificationService: UNNotificationServiceExtension {
         let type = info["type"] as? String ?? ""
         let sender = info["sender"] as? [String: Any]
         let image = info["image"] as? String
+
+        if type == "message", let url = info["url"] as? String {
+            Self.delivered(url)
+        }
 
         Task {
             var result: UNNotificationContent = content
@@ -74,6 +80,18 @@ class NotificationService: UNNotificationServiceExtension {
         guard let deliver = deliver else { return }
         self.deliver = nil
         deliver(content)
+    }
+
+    /// "/messages/<id>" → POST { conversation: id }. Fire and forget: the tick is a courtesy, the
+    /// notification never waits for it.
+    private static func delivered(_ url: String) {
+        let parts = url.split(separator: "/")
+        guard parts.count >= 2, parts[0] == "messages", parts[1].count == 36,
+              var req = PolitiqueShared.request("/api/app/delivered", method: "POST") else { return }
+        req.timeoutInterval = 8
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: ["conversation": String(parts[1])])
+        URLSession.shared.dataTask(with: req).resume()
     }
 
     private static func download(_ url: URL?) async -> Data? {

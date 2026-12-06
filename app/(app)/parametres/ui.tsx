@@ -113,6 +113,17 @@ export function LinkRow({ href, title, help, icon, value, onClick, external }: {
   );
 }
 
+/** A row that does something here and now, instead of leading to another screen. */
+export function ActionRow({ title, help, icon, onClick }: { title: string; help?: React.ReactNode; icon?: React.ReactNode; onClick: () => void }) {
+  return (
+    <button type="button" className="tap-row flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-left" onClick={() => { haptic("light"); onClick(); }}>
+      {icon && <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-paper text-ink">{icon}</span>}
+      <RowText title={title} help={help} />
+      <Chevron />
+    </button>
+  );
+}
+
 /** A status chip at the end of a row ("Vérifié", "En cours"). */
 export function StatusChip({ tone, children }: { tone: "green" | "orange" | "muted"; children: React.ReactNode }) {
   const c = tone === "green" ? "bg-green-soft text-green-deep" : tone === "orange" ? "bg-orange-soft text-orange" : "bg-paper text-muted";

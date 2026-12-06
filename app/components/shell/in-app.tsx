@@ -286,7 +286,7 @@ export function InAppShell() {
       pulling = false;
       if (state.active || e.touches.length !== 1) return;
       // A conversation, or anything covering the screen: the pull belongs to that, not to the page.
-      if (html.classList.contains("chat-open") || html.classList.contains("overlay-open")) return;
+      if (html.classList.contains("chat-open") || html.classList.contains("overlay-open") || html.classList.contains("guide-open")) return;
       if (scrollTop() > 0 || ownScroller(e.target)) return;
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;

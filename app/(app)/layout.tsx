@@ -8,6 +8,7 @@ import { allowed, getSettings } from "@/lib/settings";
 import { callsConfigured, inboxTopic } from "@/lib/calls";
 import { CallProvider } from "../components/call/call-provider";
 import { AppSetup } from "../components/shell/app-setup";
+import { Guides } from "../components/guide/guides";
 import { ActivityPing } from "../components/shell/activity-ping";
 import { DebugConsole } from "../components/shell/debug-console";
 import { WebVitals } from "../components/shell/web-vitals";
@@ -75,6 +76,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <CallProvider viewerId={viewer.id} me={{ id: viewer.id, display_name: viewer.display_name, handle: viewer.handle, avatar_url: viewer.avatar_url }} inbox={inboxTopic(viewer.id)} enabled={callsConfigured() && allowed(settings, "messages", staff)} lang={lang}>
           <Shell viewer={viewer} lang={lang}>{children}</Shell>
           <AppSetup viewerId={viewer.id} lang={lang} />
+          <Guides lang={lang} name={viewer.display_name.trim().split(/\s+/)[0] ?? ""} />
           <ActivityPing />
           <DebugConsole owner={Boolean(viewer.is_owner)} />
         </CallProvider>

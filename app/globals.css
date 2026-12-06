@@ -1108,3 +1108,96 @@ html.glass-lite .fab-glass {
 /* Photo cropper (app/components/ui/image-cropper.tsx): a round frame for profile photos. */
 .image-cropper cropper-selection.round { border-radius: 9999px; box-shadow: 0 0 0 2px rgba(255,255,255,0.9); }
 .image-cropper cropper-canvas { background-color: #000; }
+
+/* ---------------------------------------------------------------------------------------------
+   Guides: the "Quoi de neuf" stories and the guided tour (app/components/guide). Every scene is
+   drawn with plain elements and animated here or by the little timeline in guide/sim.tsx, so
+   nothing heavy is downloaded; the animated emoji are the Noto files the stickers already use.
+   --------------------------------------------------------------------------------------------- */
+.gx-stage { background: radial-gradient(120% 80% at 50% 0%, #0f3b29 0%, #07160f 55%, #040b08 100%); color: #fff; }
+.gx-blob { position: absolute; border-radius: 9999px; filter: blur(48px); opacity: .55; animation: gx-blob 14s ease-in-out infinite alternate; }
+@keyframes gx-blob { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(30px,-40px,0) scale(1.2); } 100% { transform: translate3d(-30px,20px,0) scale(.9); } }
+
+/* The stories' progress bars. Holding the screen pauses the bar and the film together. */
+.gx-bar { position: relative; height: 3px; flex: 1; overflow: hidden; border-radius: 9999px; background: rgba(255,255,255,.28); }
+.gx-bar > span { position: absolute; inset: 0; transform-origin: left; background: #fff; transform: scaleX(0); }
+.gx-bar.is-done > span { transform: scaleX(1); }
+.gx-bar.is-on > span { animation: gx-progress var(--d, 7s) linear forwards; }
+.gx-paused .gx-bar.is-on > span, .gx-paused .gx-art * { animation-play-state: paused !important; }
+@keyframes gx-progress { to { transform: scaleX(1); } }
+
+/* Entrances. */
+.gx-in { opacity: 0; animation: gx-in .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: var(--at, 0s); }
+@keyframes gx-in { from { opacity: 0; transform: translate3d(0,18px,0) scale(.98); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.gx-pop { opacity: 0; animation: gx-pop .6s cubic-bezier(.34,1.56,.64,1) forwards; animation-delay: var(--at, 0s); }
+@keyframes gx-pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+.gx-scene-in { animation: gx-scene .55s cubic-bezier(.2,.8,.2,1); }
+@keyframes gx-scene { from { opacity: 0; transform: translate3d(28px,0,0) scale(.97); } to { opacity: 1; transform: none; } }
+.gx-scene-back { animation: gx-scene-back .55s cubic-bezier(.2,.8,.2,1); }
+@keyframes gx-scene-back { from { opacity: 0; transform: translate3d(-28px,0,0) scale(.97); } to { opacity: 1; transform: none; } }
+.gx-shine { background: linear-gradient(100deg, #fff 20%, #ffd29b 40%, #fff 60%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gx-shine 3.2s linear infinite; }
+@keyframes gx-shine { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+/* A phone, drawn. */
+.gx-phone { position: relative; border-radius: 38px; padding: 9px; background: linear-gradient(145deg,#2b2f36,#0d0f12); box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,255,255,.14); animation: gx-hover 6s ease-in-out infinite; }
+.gx-phone > .gx-screen { position: relative; height: 100%; overflow: hidden; border-radius: 30px; background: linear-gradient(170deg,#1d6b4b 0%,#0e3324 60%,#0a2219 100%); }
+.gx-phone > .gx-screen::before { content: ""; position: absolute; left: 50%; top: 7px; z-index: 40; width: 62px; height: 18px; margin-left: -31px; border-radius: 12px; background: #000; }
+@keyframes gx-hover { 0%,100% { transform: translate3d(0,0,0) rotate(-1.5deg); } 50% { transform: translate3d(0,-10px,0) rotate(1.5deg); } }
+
+/* Small parts of the films. */
+.gx-dots { display: flex; gap: 4px; }
+.gx-dots > i { width: 5px; height: 5px; border-radius: 9999px; background: #d4d1cb; }
+.gx-dots > i.on { width: 12px; background: #0A7A4A; }
+.gx-float { position: absolute; width: 44px; height: 44px; opacity: 0; animation: gx-float 3.6s ease-out; animation-delay: var(--at, 0s); }
+@keyframes gx-float { 0% { opacity: 0; transform: translate3d(0,0,0) scale(.5); } 12% { opacity: 1; transform: translate3d(0,-20px,0) scale(1.1); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--dx, 10px), calc(var(--rise, 230px) * -1), 0) scale(.9) rotate(var(--rot, 8deg)); } }
+.gx-note { position: relative; display: flex; align-items: center; gap: 8px; padding: 9px; border-radius: 16px; background: rgba(255,255,255,.82); color: #16181c; backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; animation: gx-note 8s cubic-bezier(.34,1.56,.64,1) infinite; animation-delay: var(--at, 0s); }
+@keyframes gx-note { 0% { opacity: 0; transform: translateY(-40px) scale(.95); } 8%, 80% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: translateY(-10px); } }
+.gx-signin { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; overflow: hidden; border-radius: 9999px; font-weight: 700; }
+.gx-signin::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); background-size: 250% 100%; animation: gx-sweep 2.6s ease-in-out infinite; animation-delay: var(--at, 0s); }
+@keyframes gx-sweep { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+.gx-ring { position: absolute; left: 50%; top: 50%; border-radius: 9999px; border: 1.5px solid rgba(255,255,255,.35); animation: gx-ring 3.6s ease-out infinite; animation-delay: var(--at, 0s); }
+@keyframes gx-ring { from { width: 80px; height: 80px; margin: -40px; opacity: .9; } to { width: 340px; height: 340px; margin: -170px; opacity: 0; } }
+.gx-orbit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; animation: gx-spin var(--d, 12s) linear infinite; }
+.gx-orbit > i { position: absolute; left: var(--r, 110px); top: -5px; width: 10px; height: 10px; border-radius: 9999px; background: var(--c, #f07c00); box-shadow: 0 0 16px var(--c, #f07c00); }
+@keyframes gx-spin { to { rotate: 360deg; } }
+@keyframes gx-nod { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg) translateY(2px); } }
+@keyframes gx-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes gx-speak { 0%, 100% { opacity: 0; } 10%, 22% { opacity: 1; } 30% { opacity: 0; } }
+@keyframes gx-tapring { from { opacity: 1; transform: scale(.4); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes gx-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+.gx-caret { display: inline-block; width: 1.5px; height: 1.05em; margin-left: 1px; vertical-align: -2px; background: #0A7A4A; animation: gx-caret 1s steps(1) infinite; }
+@keyframes gx-caret { 50% { opacity: 0; } }
+.gx-ringing { animation: gx-ringpulse 1.6s ease-out infinite; }
+@keyframes gx-ringpulse { 0% { box-shadow: 0 0 0 0 rgba(61,220,151,.55); } 100% { box-shadow: 0 0 0 26px rgba(61,220,151,0); } }
+.gx-confetti { position: absolute; left: 50%; top: 40%; width: 8px; height: 14px; border-radius: 2px; opacity: 0; animation: gx-confetti 2.6s cubic-bezier(.15,.7,.3,1) forwards; animation-delay: var(--at, 0s); }
+@keyframes gx-confetti { 0% { opacity: 1; transform: translate3d(0,0,0) rotate(0); } 100% { opacity: 0; transform: translate3d(var(--x), var(--y), 0) rotate(var(--r)); } }
+
+/* The tour. The screen is dimmed by the shadow of a "hole" that sits over what is being explained
+   and glides from one thing to the next; once it has arrived it follows its target frame by frame
+   (is-tracking), so a page that is still loading or scrolling cannot leave it behind. */
+.gx-hole { position: fixed; z-index: 91; border-radius: 18px; box-shadow: 0 0 0 200vmax rgba(4,11,8,.74); pointer-events: none; transition: top .55s cubic-bezier(.2,.8,.2,1), left .55s cubic-bezier(.2,.8,.2,1), width .55s cubic-bezier(.2,.8,.2,1), height .55s cubic-bezier(.2,.8,.2,1), border-radius .4s, box-shadow .45s; }
+.gx-hole.is-tracking { transition: border-radius .4s, box-shadow .45s; }
+/* On the way to another screen the dim lifts, so the menus being tapped and the screen arriving are seen. */
+.gx-hole.is-trip { box-shadow: 0 0 0 200vmax rgba(4,11,8,.34); }
+.gx-hole::after { content: ""; position: absolute; inset: -5px; border-radius: inherit; border: 2px solid #3ddc97; animation: gx-halo 1.8s ease-out infinite; }
+@keyframes gx-halo { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.1); } }
+.gx-card { position: fixed; z-index: 92; transition: opacity .25s ease; }
+.gx-card.is-away { opacity: 0; pointer-events: none; }
+.gx-card-in { animation: gx-card-in .5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes gx-card-in { from { opacity: 0; transform: translate3d(0,22px,0) scale(.97); } to { opacity: 1; transform: none; } }
+.gx-steps { display: flex; gap: 3px; }
+.gx-steps > i { height: 4px; flex: 1; border-radius: 9999px; background: rgb(var(--line)); transition: background .3s; }
+.gx-steps > i.gap { margin-left: 5px; }
+.gx-steps > i.on { background: #0A7A4A; }
+/* "Suivant": a slow glint, so the way forward is never in doubt. */
+.gx-go { position: relative; overflow: hidden; }
+.gx-go::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); background-size: 250% 100%; animation: gx-sweep 3.2s ease-in-out infinite; pointer-events: none; }
+.gx-trip { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 14px); z-index: 93; padding: 9px 16px 9px 10px; border-radius: 9999px; background: rgba(12,16,14,.88); color: #fff; font-size: 14px; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.35); backdrop-filter: blur(10px); opacity: 0; transform: translate3d(-50%,-14px,0); transition: opacity .3s ease, transform .4s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.gx-trip.is-on { opacity: 1; transform: translate3d(-50%,0,0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gx-blob, .gx-phone, .gx-note, .gx-signin::after, .gx-go::after, .gx-ring, .gx-orbit, .gx-hole::after, .gx-shine, .gx-ringing { animation: none !important; }
+  .gx-in, .gx-pop, .gx-note, .gx-card-in { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+  .gx-scene-in, .gx-scene-back { animation: none; }
+  .gx-hole, .gx-hole.is-tracking { transition: none; }
+}

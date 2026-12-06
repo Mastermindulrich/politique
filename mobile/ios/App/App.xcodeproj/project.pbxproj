@@ -28,6 +28,7 @@
 		5E4FDFC77BDE69E30E38148D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A8C8D4C9DF1F4287F770188 /* Foundation.framework */; };
 		73B0455CF00422990EB4EE1A /* PolitiqueShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ABAFA7084FA796BA5D3E72C /* PolitiqueShared.swift */; };
 		8E9E91492D65A82957F0F76D /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059886A3D09F3A13B95C61D6 /* AppShortcuts.swift */; };
+		8F35616E21A29216EDC7432A /* PolitiqueShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ABAFA7084FA796BA5D3E72C /* PolitiqueShared.swift */; };
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
 		A1C0DE0000000000000000B1 /* CallManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A1 /* CallManager.swift */; };
 		A1C0DE0000000000000000B2 /* PolitiqueCallPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A2 /* PolitiqueCallPlugin.swift */; };
@@ -105,6 +106,7 @@
 		95CF3A8822E5B41EE117355F /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		9B99440375DCD86A19D84AA9 /* PolitiqueWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PolitiqueWidgets.swift; sourceTree = "<group>"; };
 		9C49053779A0FA2C5E717950 /* PolitiqueWidgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = PolitiqueWidgets.entitlements; sourceTree = "<group>"; };
+		9CCD9DB80CD8ED28E85F9F0D /* PolitiqueNotificationService.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = PolitiqueNotificationService.entitlements; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A1 /* CallManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallManager.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A2 /* PolitiqueCallPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueCallPlugin.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A3 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
@@ -159,6 +161,7 @@
 				5CDDC93DBBF20398AA3C161C /* NotificationService.swift */,
 				95CF3A8822E5B41EE117355F /* Info.plist */,
 				07FF2346612577462570BB62 /* PrivacyInfo.xcprivacy */,
+				9CCD9DB80CD8ED28E85F9F0D /* PolitiqueNotificationService.entitlements */,
 			);
 			name = PolitiqueNotificationService;
 			path = PolitiqueNotificationService;
@@ -425,6 +428,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E9BCC01BCE8871710A2268BC /* NotificationService.swift in Sources */,
+				8F35616E21A29216EDC7432A /* PolitiqueShared.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -503,6 +507,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = PolitiqueNotificationService/PolitiqueNotificationService.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -768,6 +773,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = PolitiqueNotificationService/PolitiqueNotificationService.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;

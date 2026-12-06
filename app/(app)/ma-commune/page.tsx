@@ -86,7 +86,7 @@ export default async function MyCommunePage() {
       </section>
 
       {/* Today: what is going on, then the shortcuts. */}
-      <section className="border-b border-line px-4 py-4">
+      <section data-tour="commune-today" className="border-b border-line px-4 py-4">
         <div className="flex items-baseline justify-between">
           <h2 className="section-title">{fr ? "Aujourd'hui" : "Today"}</h2>
           <Link href={`/ma-commune/alertes${q}`} className="text-action text-[14px]">{fr ? "Toutes les alertes" : "All alerts"}</Link>
@@ -114,7 +114,7 @@ export default async function MyCommunePage() {
       </section>
 
       {/* The elected officials for where the member votes. */}
-      <section className="border-b border-line">
+      <section data-tour="commune-elus" className="border-b border-line">
         <div className="flex items-baseline justify-between px-4 pt-4">
           <h2 className="section-title">{t.myOfficials.title}</h2>
           <Link href="/elus" className="text-action text-[14px]">{fr ? "Tous les élus" : "All officials"}</Link>
@@ -153,7 +153,7 @@ export default async function MyCommunePage() {
       )}
 
       {/* What neighbours report and propose. */}
-      <section className="border-b border-line">
+      <section data-tour="commune-ideas" className="border-b border-line">
         <div className="flex items-baseline justify-between px-4 pt-4">
           <h2 className="section-title">{fr ? "Signalements et idées" : "Reports and ideas"}</h2>
           <Link href={`/idees${q}`} className="text-action text-[14px]">{t.common.showMore}</Link>
@@ -180,7 +180,7 @@ export default async function MyCommunePage() {
           </ul>
         )}
         <div className="flex gap-2 px-4 pb-4 pt-1">
-          <Link href={`/idees${q}${q ? "&" : "?"}type=signalement&nouveau=1`} className="btn-soft btn-sm"><I.alert className="h-4 w-4" />{fr ? "Signaler" : "Report"}</Link>
+          <Link href={`/idees${q}${q ? "&" : "?"}type=signalement&nouveau=1`} data-tour="commune-report" className="btn-soft btn-sm"><I.alert className="h-4 w-4" />{fr ? "Signaler" : "Report"}</Link>
           <Link href={`/idees${q}${q ? "&" : "?"}type=idee&nouveau=1`} className="btn-ghost btn-sm"><I.bulb className="h-4 w-4" />{fr ? "Proposer une idée" : "Propose an idea"}</Link>
         </div>
       </section>
@@ -205,7 +205,7 @@ export default async function MyCommunePage() {
       )}
 
       <div className="grid gap-3 p-4 sm:grid-cols-2">
-        <Link href="/barometre" className="tap-row card p-4">
+        <Link href="/barometre" data-tour="commune-barometer" className="tap-row card p-4">
           <I.chart className="h-6 w-6 text-green-deep" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{t.myOfficials.barometer}</h2>
           <p className="mt-1 text-[14px] text-muted">{barometer ? barometer.question : t.barometer.none}</p>

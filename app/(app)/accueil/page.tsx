@@ -28,7 +28,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   return (
     <>
       <span id="top" />
-      <div className="bar sticky top-0 z-30 border-b">
+      <div data-tour="feed-tabs" className="bar sticky top-0 z-30 border-b">
         <h1 className="sr-only">{t.nav.home}</h1>
         {/* Phones: the flag sits above the tabs, like the app icon. Tapping it scrolls back to the top. */}
         <div className="relative sm:hidden">

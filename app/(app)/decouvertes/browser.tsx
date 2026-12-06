@@ -62,7 +62,7 @@ export async function DiscoveriesBrowser({ viewer, lang, path, fil, district: ra
 
   return (
     <>
-      <div className="border-b border-line px-4 py-3.5">
+      <div data-tour="discover" className="border-b border-line px-4 py-3.5">
         <p className="text-[14px] leading-relaxed text-muted">
           {fr
             ? "Ce que chaque commune a de spécial à offrir : ses sites, sa culture, ses saveurs, ses fêtes et ses produits. Les mairies présentes sur POLITIQUE y ajoutent leur touche personnelle."

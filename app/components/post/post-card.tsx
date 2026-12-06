@@ -31,6 +31,9 @@ import { LabelForm } from "./label-form";
 import { ActionSheet, Sheet, useConfirm, type SheetAction } from "../ui/sheet";
 import { useToast } from "../ui/toast";
 
+/** How long after publishing a post can still be edited. */
+const EDIT_WINDOW = 5 * 60_000;
+
 /** Words this card needs that are not in the shared dictionaries yet. */
 const L = {
   fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment.", notInterested: "Pas intéressé par ce post", dismissed: "Merci. Vous verrez moins de posts comme celui-ci.", undo: "Annuler", newVoice: "Nouvelle voix sur POLITIQUE", whoReplies: "Qui peut répondre", hideReply: "Masquer cette réponse", showReply: "Réafficher cette réponse", replyHidden: "Réponse masquée. Elle reste visible sous « Réponses masquées ».", replyShown: "Réponse réaffichée", policySaved: "Réglage enregistré", addNote: "Proposer une note de contexte", addLabel: "Ajouter une étiquette de vérification" },
@@ -127,8 +130,9 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   const detail = variant === "detail";
   const href = `/p/${post.id}`;
   const mine = viewerId === post.author_id;
-  // Editing stays open for one hour; the database enforces the same window.
-  const canEdit = mine && !post.is_hidden && Date.now() - new Date(post.created_at).getTime() < 3600_000;
+  // Editable for 5 minutes after publishing (edit_post, migration 0026). Worked out again each time
+  // the menu opens, since opening it renders the card again.
+  const canEdit = mine && !post.is_hidden && Date.now() - new Date(post.created_at).getTime() < EDIT_WINDOW;
 
   function like() {
     if (!canAct) return router.push(joinHref());

@@ -26,7 +26,7 @@ export default async function MessagesPage() {
     <>
       <KeepFresh renderedAt={Date.now()} />
       <PageHeader title={t.messages.title}>
-        <Link href="/messages/nouveau" aria-label={s.messages.new} title={s.messages.new} className="tap -mr-2 flex h-9 w-9 flex-none items-center justify-center rounded-full text-green-deep hover:bg-green-soft">
+        <Link href="/messages/nouveau" data-tour="dm-new" aria-label={s.messages.new} title={s.messages.new} className="tap -mr-2 flex h-9 w-9 flex-none items-center justify-center rounded-full text-green-deep hover:bg-green-soft">
           <S.compose className="h-[21px] w-[21px]" />
         </Link>
       </PageHeader>

@@ -238,7 +238,7 @@ export type Conversation = {
   is_group: boolean;
   title: string | null;
   last_message_at: string | null;
-  members: { user_id: string; last_read_at: string | null; read_receipt_at?: string | null; profile: FeedPost["author"] }[];
+  members: { user_id: string; last_read_at: string | null; read_receipt_at?: string | null; delivered_at?: string | null; profile: FeedPost["author"] }[];
   last_message?: Pick<Message, "text" | "sender_id" | "created_at" | "media"> | null;
   /** The viewer's own view of this conversation: kept per member, not shared. */
   pinned_at?: string | null;
@@ -287,6 +287,8 @@ export type Message = {
   deleted_at: string | null;
   /** The message this one answers, quoted above it. Null once that message is deleted. */
   reply_to?: string | null;
+  /** When the sender last changed its text (migration 0026); shown as "modifié". */
+  edited_at?: string | null;
 };
 
 export type Report = {

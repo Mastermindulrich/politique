@@ -6,6 +6,7 @@ import { enableNativePush, isNativeApp, nativePushState, pushDiagnostics, report
 import { DEFAULT_PREFS, type Prefs } from "@/lib/notify";
 import { updateNotificationPrefs } from "@/lib/notify-actions";
 import { browserClient } from "@/lib/supabase/lazy";
+import { SETUP_DONE } from "@/lib/guide";
 
 /**
  * First launch of the iPhone and Android apps: one screen that walks the member through
@@ -168,6 +169,8 @@ export function AppSetup({ viewerId, lang }: { viewerId: string; lang: "fr" | "e
     reportNative("setup-done", { notif, mic, cam, push_messages: prefs.push.messages !== false });
     haptic("success");
     setOpen(false);
+    // The guides wait for this screen before they offer themselves (app/components/guide).
+    window.dispatchEvent(new Event(SETUP_DONE));
   };
 
   const row = (title: string, help: string, state: Step, onAllow: () => void) => (

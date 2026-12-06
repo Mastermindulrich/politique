@@ -142,7 +142,7 @@ export function NavLinks({ lang, handle, unread: initial, isModerator, isStaff =
           const Icon = I[it.icon];
           const on = active(pathname, it);
           return (
-            <Link key={it.href + it.label} href={it.href} prefetch={warm(it.href) || undefined} aria-current={on ? "page" : undefined} className={`tap flex h-12 items-center gap-4 rounded-full px-3 text-[18px] press ${on ? "glass font-bold" : "font-medium"}`}>
+            <Link key={it.href + it.label} data-tour={`nav${it.href.startsWith("/u/") ? "/profil" : it.href}`} href={it.href} prefetch={warm(it.href) || undefined} aria-current={on ? "page" : undefined} className={`tap flex h-12 items-center gap-4 rounded-full px-3 text-[18px] press ${on ? "glass font-bold" : "font-medium"}`}>
               <span className="relative">
                 <Icon className="h-[26px] w-[26px]" filled={on} />
                 <Badge n={it.badge} />
@@ -153,7 +153,7 @@ export function NavLinks({ lang, handle, unread: initial, isModerator, isStaff =
         })}
       </nav>
       {signedIn && (
-        <button type="button" onClick={() => setOpen(true)} className="btn-primary mt-3 h-12 w-12 !px-0 xl:w-full xl:!px-6" aria-label={t.nav.post}>
+        <button type="button" data-tour="compose" onClick={() => setOpen(true)} className="btn-primary mt-3 h-12 w-12 !px-0 xl:w-full xl:!px-6" aria-label={t.nav.post}>
           <I.plus className="h-6 w-6 xl:hidden" />
           <span className="hidden xl:inline">{t.nav.post}</span>
         </button>
@@ -279,7 +279,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
                 const on = active(pathname, it);
                 return (
                   <li key={it.href}>
-                    <Link href={it.href} onClick={() => setMenu(false)} aria-current={on ? "page" : undefined} className={`tap-row flex h-[56px] items-center gap-4 rounded-2xl px-3 text-[16px] active:scale-100 ${on ? "font-bold" : "font-medium"}`}>
+                    <Link href={it.href} data-tour={`menu${it.href}`} onClick={() => setMenu(false)} aria-current={on ? "page" : undefined} className={`tap-row flex h-[56px] items-center gap-4 rounded-2xl px-3 text-[16px] active:scale-100 ${on ? "font-bold" : "font-medium"}`}>
                       <Icon className="h-6 w-6" filled={on} />
                       <span className="min-w-0 flex-1 truncate">{it.label}</span>
                       {Boolean(it.badge) && <span className="flex h-[22px] min-w-[22px] flex-none items-center justify-center rounded-full bg-orange px-1.5 text-[12px] font-bold text-white">{it.badge! > 99 ? "99+" : it.badge}</span>}
@@ -464,7 +464,7 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
         const Icon = I[it.icon];
         const on = i === shown;
         return (
-          <Link key={it.href} href={it.href} replace scroll={false} prefetch={warm(it.href) || undefined} aria-label={it.label} aria-current={active(pathname, it) ? "page" : undefined} draggable={false} onClick={(e) => {
+          <Link key={it.href} data-tour={`tab${it.href}`} href={it.href} replace scroll={false} prefetch={warm(it.href) || undefined} aria-label={it.label} aria-current={active(pathname, it) ? "page" : undefined} draggable={false} onClick={(e) => {
             haptic("selection");
             if (pathname === it.href) {
               e.preventDefault();
@@ -484,6 +484,7 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
       {extra && (
         <button
           type="button"
+          data-tour="tab-menu"
           aria-label={extra.label}
           aria-haspopup="dialog"
           aria-expanded={extra.open}
@@ -504,7 +505,7 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
 export function BellLink({ label, className = "" }: { label: string; className?: string }) {
   const unread = useUnread();
   return (
-    <Link href="/notifications" aria-label={unread.notifications ? `${label} (${unread.notifications})` : label} title={label} onClick={() => haptic("selection")} className={`glass-btn relative ${className}`}>
+    <Link href="/notifications" data-tour="bell" aria-label={unread.notifications ? `${label} (${unread.notifications})` : label} title={label} onClick={() => haptic("selection")} className={`glass-btn relative ${className}`}>
       <I.bell className="h-[22px] w-[22px]" />
       <Badge n={unread.notifications} small />
     </Link>
@@ -568,6 +569,7 @@ export function ComposeFab({ lang }: { lang: Lang }) {
       <button
         type="button"
         aria-label={t.nav.post}
+        data-tour="compose"
         onClick={() => setOpen(true)}
         className="fab-glass glass-float tap hide-with-keyboard fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full text-white active:scale-90 sm:hidden"
         style={{ bottom: "calc(var(--tabbar-bottom) + var(--tabbar-h) + 14px)" }}

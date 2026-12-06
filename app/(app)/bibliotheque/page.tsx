@@ -38,7 +38,7 @@ export default async function LibraryPage() {
       </section>
 
       {/* The Constitution: the main document of the library. */}
-      <section className="px-4 pb-5">
+      <section data-tour="library" className="px-4 pb-5">
         <div className="relative overflow-hidden rounded-[20px] bg-ink p-5 text-bg">
           <span className="absolute inset-x-0 top-0 flex h-[5px]"><span className="flex-1 bg-orange" /><span className="flex-1 bg-white" /><span className="flex-1 bg-green" /></span>
           <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.18em] opacity-70">{fr ? "La loi fondamentale" : "The fundamental law"}</p>

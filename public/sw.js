@@ -25,6 +25,12 @@ self.addEventListener("push", (event) => {
   }
   const title = data.title || "POLITIQUE";
   const url = data.url || "/notifications";
+  // A message reached this browser: the sender's second tick (app/api/app/delivered).
+  const conv = data.type === "message" && /^\/messages\/([0-9a-f-]{36})/.exec(url);
+  const receipt = conv
+    ? fetch("/api/app/delivered", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ conversation: conv[1] }) }).catch(() => {})
+    : Promise.resolve();
+  event.waitUntil(receipt);
   event.waitUntil(
     (async () => {
       const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
