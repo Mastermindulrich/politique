@@ -1,39 +1,65 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * First stop of "Continue with Google / Apple" in the iPhone and Android apps.
+ * "Continue with Google / Apple" in the iPhone and Android apps: where the sign-in sheet opens.
  *
- * iOS asks "POLITIQUE wants to use <domain> to sign in" before opening the system sign-in sheet,
- * and names the domain of the first address the sheet loads. Starting here shows
- * www.politique-ci.com instead of the database's own address (…supabase.co), which looked
- * untrustworthy. This page only forwards to the sign-in address the app was given; it accepts
- * nothing but our Supabase project and the Google / Apple sign-in pages, so it can never be
- * used to send someone elsewhere.
+ * Before opening the system sign-in sheet, iOS asks "POLITIQUE wants to use <domain> to sign in"
+ * and names the domain of the first address the sheet loads. Supabase's sign-in address
+ * (…supabase.co/auth/v1/authorize) only redirects to Google or Apple, but opening the sheet on it
+ * made iOS name the database's address, which looked untrustworthy.
+ *
+ * POST { to }: follows that one redirect on the server and answers { url }, Google's or Apple's
+ * own sign-in page, so the question reads "…wants to use google.com to sign in". Supabase keeps
+ * the sign-in's state in its database, not in a cookie, so the sheet can start at the provider.
+ *
+ * GET ?to=: the same hop made by the sheet itself (it then names www.politique-ci.com); the app
+ * falls back to it when the POST fails.
+ *
+ * Both accept nothing but our Supabase project's sign-in address and the Google / Apple sign-in
+ * pages, so they can never be used to send someone elsewhere.
  */
 const PROVIDER_HOSTS = ["accounts.google.com", "appleid.apple.com"];
 
-function allowed(raw: string | null): URL | null {
-  if (!raw) return null;
-  let to: URL;
+function parse(raw: unknown): URL | null {
+  if (typeof raw !== "string" || !raw || raw.length > 4000) return null;
   try {
-    to = new URL(raw);
+    const to = new URL(raw);
+    return to.protocol === "https:" && !to.username && !to.password ? to : null;
   } catch {
     return null;
   }
-  if (to.protocol !== "https:" || to.username || to.password) return null;
+}
+
+const isProvider = (to: URL) => PROVIDER_HOSTS.includes(to.host);
+
+function isOurs(to: URL) {
   const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (supabase) {
-    const base = new URL(supabase);
-    if (to.host === base.host && to.pathname.startsWith("/auth/v1/")) return to;
-  }
-  return PROVIDER_HOSTS.includes(to.host) ? to : null;
+  if (!supabase) return false;
+  return to.host === new URL(supabase).host && to.pathname === "/auth/v1/authorize";
 }
 
 export function GET(req: NextRequest) {
-  const to = allowed(req.nextUrl.searchParams.get("to"));
-  if (!to) return NextResponse.redirect(new URL("/connexion?erreur=fournisseur", req.url));
+  const to = parse(req.nextUrl.searchParams.get("to"));
+  if (!to || !(isProvider(to) || isOurs(to))) return NextResponse.redirect(new URL("/connexion?erreur=fournisseur", req.url));
   const res = NextResponse.redirect(to, 302);
   res.headers.set("Cache-Control", "no-store");
   res.headers.set("Referrer-Policy", "no-referrer");
   return res;
+}
+
+export async function POST(req: NextRequest) {
+  const body = (await req.json().catch(() => null)) as { to?: unknown } | null;
+  const to = parse(body?.to);
+  const json = (url: string | null, status = 200) => NextResponse.json({ url }, { status, headers: { "Cache-Control": "no-store" } });
+  if (!to) return json(null, 400);
+  // Linking from Settings already gets the provider's own page.
+  if (isProvider(to)) return json(to.toString());
+  if (!isOurs(to)) return json(null, 400);
+  try {
+    const res = await fetch(to, { redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(6000) });
+    const next = res.status >= 300 && res.status < 400 ? parse(res.headers.get("location")) : null;
+    return next && isProvider(next) ? json(next.toString()) : json(null, 502);
+  } catch {
+    return json(null, 502);
+  }
 }
