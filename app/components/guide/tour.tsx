@@ -99,20 +99,21 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
       pad: 0,
       title: t("Votre fil d'actualité", "Your feed"),
       body: t(
-        "« Pour vous » réunit ce qui compte près de chez vous. « Abonnements » ne montre que les comptes que vous suivez. Glissez à gauche ou à droite pour passer de l'un à l'autre.",
-        "“For you” gathers what matters near you. “Following” only shows the accounts you follow. Swipe left or right to switch.",
+        "« Pour vous » réunit ce qui compte près de chez vous, « Abonnements » ne montre que les comptes que vous suivez, « Découvertes » vous fait visiter les communes. Glissez à gauche ou à droite pour passer de l'un à l'autre. La barre se retire quand vous descendez et revient dès que vous remontez.",
+        "“For you” gathers what matters near you, “Following” only shows the accounts you follow, “Discoveries” takes you round the communes. Swipe left or right to switch. The bar steps aside as you scroll down and comes back as soon as you scroll up.",
       ),
-      tip: t("Tirez vers le bas pour actualiser", "Pull down to refresh"),
+      tip: t("Touchez le logo pour revenir en haut", "Tap the logo to go back to the top"),
     },
     {
       id: "bell",
       chapter: 0,
       path: "/accueil",
-      target: `${mark("bell")}, ${mark("nav/notifications")}`,
+      // Phones: the picture that opens the menu, where the notifications are. Computers: the sidebar row.
+      target: `${mark("tab-menu")}, ${mark("nav/notifications")}`,
       title: t("Ne manquez rien", "Never miss a thing"),
       body: t(
-        "La cloche rassemble les réponses, les mentions, les nouveaux abonnés et les réponses de vos élus. Vous choisissez ce qui vous est notifié dans Paramètres.",
-        "The bell gathers replies, mentions, new followers and answers from your officials. You choose what you are notified about in Settings.",
+        "Vos notifications rassemblent les réponses, les mentions, les nouveaux abonnés et les réponses de vos élus. Sur téléphone, elles sont dans le menu, sous votre photo : un chiffre orange sur la photo dit combien sont nouvelles. Vous choisissez ce qui vous est notifié dans Paramètres.",
+        "Your notifications gather replies, mentions, new followers and answers from your officials. On a phone they are in the menu, under your picture: an orange number on the picture says how many are new. You choose what you are notified about in Settings.",
       ),
     },
     {

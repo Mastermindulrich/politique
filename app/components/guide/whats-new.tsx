@@ -1,16 +1,31 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { haptic } from "@/lib/haptics";
 import { useScrollLock } from "../ui/sheet";
-import { AppIcon, Skyline } from "./sim";
+import { guidePhoto } from "@/lib/guide-photos";
+import { AppIcon, Skyline, Snap } from "./sim";
 import { CallScene, EffectsScene, EndScene, GroupScene, HeroScene, NotifScene, PipScene, ShareScene, ShortcutScene, SigninScene, WidgetScene, type SceneProps } from "./scenes";
 
 /**
  * "Quoi de neuf": the release's new features as full-screen stories (Instagram/WhatsApp style).
  * Each story plays a little film of the feature being used, a finger tapping through it. Tap the
  * right side for the next one, the left side to go back, hold to pause, swipe down to close.
+ * A sideways swipe turns the story like the face of a cube, under the finger.
  */
+
+/** The title, one word after the other. */
+function Words({ text, at = 0.12 }: { text: string; at?: number }) {
+  return (
+    <>
+      {text.split(" ").map((w, k) => (
+        <Fragment key={k}>
+          <span className="gx-word" style={{ ["--at" as string]: `${at + k * 0.055}s` } as React.CSSProperties}>{w}</span>{" "}
+        </Fragment>
+      ))}
+    </>
+  );
+}
 
 type Close = "done" | "skip" | "never";
 type Slide = {
@@ -150,6 +165,8 @@ export default function WhatsNew({ lang, name, auto, onClose, onTour }: { lang: 
   const [held, setHeld] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [drag, setDrag] = useState(0);
+  /** The sideways swipe in progress, in pixels: the story turns with it. */
+  const [slide, setSlide] = useState(0);
   const art = useRef<HTMLDivElement>(null);
   const scale = useFit(art);
   const down = useRef<{ x: number; y: number; t: number; id: number } | null>(null);
@@ -192,12 +209,12 @@ export default function WhatsNew({ lang, name, auto, onClose, onTour }: { lang: 
       aria-roledescription={fr ? "histoires" : "stories"}
       aria-label={fr ? "Quoi de neuf dans POLITIQUE" : "What's new in POLITIQUE"}
       className={`gx-stage fixed inset-0 z-[95] flex select-none flex-col overflow-hidden ${paused ? "gx-paused" : ""}`}
-      style={{ transform: drag ? `translateY(${drag}px) scale(${1 - drag / 2500})` : undefined, borderRadius: drag ? 28 : 0, transition: drag ? "none" : "transform .35s cubic-bezier(.2,.8,.2,1), border-radius .35s" }}
+      style={{ transform: drag ? `translateY(${drag}px) scale(${1 - drag / 2500})` : undefined, borderRadius: drag ? 28 : 0, transition: drag ? "none" : "transform .35s cubic-bezier(.2,.8,.2,1), border-radius .35s", ["--gx-ry" as string]: `${(slide / 390) * 16}deg` } as React.CSSProperties}
     >
       {/* Light behind the scene: Abidjan at sunset for the first and last story, glows otherwise. */}
       {s.sky ? (
         <div key={`sky${i}`} className="fade-in pointer-events-none absolute inset-0">
-          <Skyline className="h-full w-full" top={-398} bottom={502} palms={false} />
+          {guidePhoto("ciel-abidjan") ? <Snap src={guidePhoto("ciel-abidjan")!} pos="50% 60%" className="gx-dolly" /> : <Skyline className="h-full w-full" top={-398} bottom={502} palms={false} />}
           <div className="absolute inset-x-0 top-0 h-[30%]" style={{ background: "linear-gradient(180deg,#040b08 0%,rgba(4,11,8,0) 100%)" }} />
         </div>
       ) : (
@@ -228,6 +245,14 @@ export default function WhatsNew({ lang, name, auto, onClose, onTour }: { lang: 
       {/* The film, and the touch surface (tap sides, hold, swipe down). */}
       <div
         className="relative z-[1] flex min-h-0 flex-1 flex-col"
+        style={{
+          // The page cannot scroll behind the stories; without this the browser would claim the swipe and cancel it.
+          touchAction: "none",
+          transform: slide ? `perspective(1200px) translate3d(${slide * 0.45}px,0,0) rotateY(${(slide / 390) * 38}deg)` : undefined,
+          transformOrigin: slide < 0 ? "0% 50%" : "100% 50%",
+          opacity: slide ? 1 - Math.min(0.5, Math.abs(slide) / 700) : undefined,
+          transition: slide ? "none" : "transform .4s cubic-bezier(.2,.8,.2,1), opacity .4s",
+        }}
         onPointerDown={(e) => {
           if ((e.target as HTMLElement).closest("button")) return;
           down.current = { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId };
@@ -237,9 +262,15 @@ export default function WhatsNew({ lang, name, auto, onClose, onTour }: { lang: 
           const d = down.current;
           if (!d || d.id !== e.pointerId) return;
           const dy = e.clientY - d.y;
-          if (dy > 8 && Math.abs(dy) > Math.abs(e.clientX - d.x)) {
+          const dx = e.clientX - d.x;
+          if (dy > 8 && Math.abs(dy) > Math.abs(dx) && !slide) {
             setHeld(true);
             setDrag(dy);
+          } else if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) && !drag) {
+            setHeld(true);
+            // Past the first or the last story, the turn resists.
+            const edge = (i === 0 && dx > 0) || (last && dx < 0);
+            setSlide(edge ? dx * 0.25 : dx);
           }
         }}
         onPointerUp={(e) => {
@@ -250,6 +281,7 @@ export default function WhatsNew({ lang, name, auto, onClose, onTour }: { lang: 
           const dx = e.clientX - d.x;
           const dy = e.clientY - d.y;
           setDrag(0);
+          setSlide(0);
           if (dy > 110) return onClose("skip", i, list.length);
           if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) return go(dx < 0 ? i + 1 : i - 1);
           if (Date.now() - d.t < 250 && Math.abs(dx) < 10 && Math.abs(dy) < 10) {
@@ -261,11 +293,14 @@ export default function WhatsNew({ lang, name, auto, onClose, onTour }: { lang: 
           down.current = null;
           setHeld(false);
           setDrag(0);
+          setSlide(0);
         }}
       >
         <div ref={art} className="gx-art relative flex min-h-0 flex-1 items-center justify-center">
-          <div key={i} className={dir > 0 ? "gx-scene-in" : "gx-scene-back"} style={{ transform: `scale(${scale})` }}>
+          <div key={i} className={dir > 0 ? "gx-turn-in" : "gx-turn-back"}>
+            <div style={{ transform: `scale(${scale})` }}>
             {s.scene({ fr, paused, onLength })}
+            </div>
           </div>
         </div>
 
@@ -274,7 +309,7 @@ export default function WhatsNew({ lang, name, auto, onClose, onTour }: { lang: 
           <p className="gx-in text-[12px] font-bold uppercase tracking-[0.16em] text-[#ffb35c]" style={{ ["--at" as string]: ".05s" } as React.CSSProperties}>{s.kicker}</p>
           {/* The shine sits on an inner span: on the heading itself it would replace the entrance and leave the title unseen. */}
           <h2 className="gx-in mt-1.5 font-display text-[26px] font-bold leading-[1.12] tracking-[-0.01em]" style={{ ["--at" as string]: ".12s" } as React.CSSProperties}>
-            {i === 0 || last ? <span className="gx-shine">{s.title}</span> : s.title}
+            {i === 0 || last ? <span className="gx-shine">{s.title}</span> : <Words text={s.title} />}
           </h2>
           <p className="gx-in mt-2 text-[15px] leading-relaxed text-white/80" style={{ ["--at" as string]: ".22s" } as React.CSSProperties}>{s.body}</p>
           {s.how && (

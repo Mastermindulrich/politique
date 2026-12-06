@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { StickerView } from "@/app/(app)/messages/[id]/sticker";
+import { castPhoto } from "@/lib/guide-photos";
 
 /**
  * The little engine behind the guides' demos: a phone, a finger that glides and taps, text that
@@ -118,12 +119,14 @@ export function useFinger() {
 }
 
 /**
- * The fingertip: a soft disc that glides, presses down, and leaves a ripple. `big` is the one the
- * tour moves over the real app, the size of a real fingertip.
+ * The fingertip: a soft disc that glides on a slight curve (as a thumb swings), hovers with a
+ * wide soft shadow, sinks onto the glass when it presses, and leaves a ripple. `big` is the one
+ * the tour moves over the real app, the size of a real fingertip.
  */
 export function FingerDot({ f, big = false }: { f: Finger; big?: boolean }) {
   const d = big ? 44 : 30;
   const ring = big ? 76 : 48;
+  const ms = f.ms ?? 560;
   return (
     <span
       aria-hidden="true"
@@ -132,10 +135,12 @@ export function FingerDot({ f, big = false }: { f: Finger; big?: boolean }) {
         left: f.x,
         top: f.y,
         opacity: f.show ? 1 : 0,
-        transition: `left ${f.ms ?? 560}ms cubic-bezier(.45,0,.2,1), top ${f.ms ?? 560}ms cubic-bezier(.45,0,.2,1), opacity .3s`,
+        // Different curves on the two axes bend the path into an arc instead of a ruler line.
+        transition: `left ${ms}ms cubic-bezier(.45,0,.2,1), top ${ms}ms cubic-bezier(.3,.15,.15,1), opacity .3s`,
       }}
     >
       {f.down && <span key={f.n} className="absolute rounded-full border-2 border-white/80" style={{ left: -ring / 2, top: -ring / 2, width: ring, height: ring, animation: "gx-tapring .5s ease-out forwards" }} />}
+      {f.down && <span key={`w${f.n}`} className="absolute rounded-full" style={{ left: -ring / 2, top: -ring / 2, width: ring, height: ring, background: "radial-gradient(circle, rgba(255,255,255,.35), transparent 70%)", animation: "gx-tapring .7s ease-out forwards" }} />}
       <span
         className="absolute rounded-full"
         style={{
@@ -143,21 +148,38 @@ export function FingerDot({ f, big = false }: { f: Finger; big?: boolean }) {
           top: -d / 2,
           width: d,
           height: d,
-          background: "radial-gradient(circle at 40% 35%, rgba(255,255,255,.95), rgba(255,255,255,.55) 60%, rgba(255,255,255,.25))",
-          boxShadow: "0 4px 14px rgba(0,0,0,.35), 0 0 0 1.5px rgba(10,122,74,.55)",
-          transform: f.down ? "scale(.78)" : "scale(1)",
-          transition: "transform .14s ease",
+          background: "radial-gradient(circle at 40% 35%, rgba(255,255,255,.97), rgba(255,255,255,.6) 58%, rgba(255,255,255,.28))",
+          boxShadow: f.down ? "0 1px 3px rgba(0,0,0,.4), 0 0 0 1.5px rgba(10,122,74,.7)" : "0 10px 22px rgba(0,0,0,.32), 0 3px 6px rgba(0,0,0,.18), 0 0 0 1.5px rgba(10,122,74,.5)",
+          transform: f.down ? "scale(.76)" : "scale(1) translateY(-2px)",
+          transition: "transform .14s ease, box-shadow .14s ease",
         }}
       />
     </span>
   );
 }
 
-/** A drawn phone. Its screen is 202 × 432 points, the coordinates every scene uses. */
-export function Phone({ children, className = "", tilt = true }: { children: React.ReactNode; className?: string; tilt?: boolean }) {
+/** Where the film's camera looks: a point of the screen and how close (1 = the whole screen). */
+export type Cam = { x: number; y: number; z: number } | null;
+
+/**
+ * A drawn phone. Its screen is 202 × 432 points, the coordinates every scene uses. `cam` pushes
+ * in on part of the screen, like a product film's close-up, and eases back out when it is null.
+ * The whole phone leans with the member's swipe through the stories (--gx-ry, --gx-rx).
+ */
+export function Phone({ children, className = "", tilt = true, cam = null }: { children: React.ReactNode; className?: string; tilt?: boolean; cam?: Cam }) {
+  // Zooming out keeps the point it zoomed in on, or the screen would jump to the centre first.
+  const at = useRef({ x: 101, y: 216 });
+  if (cam) at.current = { x: cam.x, y: cam.y };
   return (
-    <div className={`gx-phone ${tilt ? "" : "!animate-none"} ${className}`} style={{ width: 220, height: 450 }}>
-      <div className="gx-screen">{children}</div>
+    <div className="gx-tilt">
+      <div className={`gx-phone ${tilt ? "" : "!animate-none"} ${className}`} style={{ width: 220, height: 450 }}>
+        <div className="gx-screen">
+          <div className="gx-cam" style={{ transform: cam ? `scale(${cam.z})` : "none", transformOrigin: `${at.current.x}px ${at.current.y}px` }}>
+            {children}
+          </div>
+          <span aria-hidden="true" className="gx-glare" />
+        </div>
+      </div>
     </div>
   );
 }
@@ -177,8 +199,21 @@ export function StatusBar({ dark = false }: { dark?: boolean }) {
 
 const TONES = ["#0A7A4A", "#F07C00", "#2563eb", "#9333ea", "#db2777", "#0891b2", "#65a30d", "#b45309"];
 
-/** A made-up person's round picture: initials on a colour. */
-export function Face({ name, size = 32, tone = 0, ring = false }: { name: string; size?: number; tone?: number; ring?: boolean }) {
+/**
+ * A made-up person's round picture: their photo when it has been made (`photo`, citizens only:
+ * an official always keeps initials), otherwise initials on a colour.
+ */
+export function Face({ name, size = 32, tone = 0, ring = false, photo = false }: { name: string; size?: number; tone?: number; ring?: boolean; photo?: boolean }) {
+  const pic = photo ? castPhoto(name) : null;
+  if (pic)
+    return (
+      <span
+        role="img"
+        aria-label={name}
+        className={`block flex-none rounded-full bg-[#1c2420] bg-no-repeat ${ring ? "ring-2 ring-white" : ""}`}
+        style={{ width: size, height: size, backgroundImage: `url(${pic[0]})`, backgroundSize: "240% auto", backgroundPosition: pic[1] }}
+      />
+    );
   const initials = name.split(" ").map((w) => w[0]).join("").slice(0, 2);
   return (
     <span className={`flex flex-none items-center justify-center rounded-full font-extrabold text-white ${ring ? "ring-2 ring-white" : ""}`} style={{ width: size, height: size, fontSize: size * 0.38, background: `linear-gradient(140deg, ${TONES[tone % 8]}, ${TONES[(tone + 3) % 8]})` }}>
@@ -187,18 +222,31 @@ export function Face({ name, size = 32, tone = 0, ring = false }: { name: string
   );
 }
 
-/** The app's icon: the flag's three bands. */
-export function AppIcon({ size = 40, className = "", style }: { size?: number; className?: string; style?: React.CSSProperties }) {
+/**
+ * A photo filling its box. `live`: the slow drift of a phone held in a hand, so a still frame
+ * reads as video.
+ */
+export function Snap({ src, pos = "50% 50%", live = false, className = "", style }: { src: string; pos?: string; live?: boolean; className?: string; style?: React.CSSProperties }) {
   return (
-    <span className={`flex flex-none overflow-hidden ${className}`} style={{ width: size, height: size, borderRadius: size * 0.26, boxShadow: "inset 0 0 0 1px rgba(0,0,0,.06)", ...style }}>
-      <i className="flex-1 bg-orange" />
-      <i className="flex-1 bg-white" />
-      <i className="flex-1 bg-green" />
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt="" draggable={false} decoding="async" className={`pointer-events-none absolute inset-0 h-full w-full select-none object-cover ${live ? "gx-live" : ""} ${className}`} style={{ objectPosition: pos, ...style }} />
   );
 }
 
-/** An animated emoji (Noto, the same files as the stickers), with the plain emoji until it loads. */
+/** The app's icon: the Hémicycle mark (lib/brand.ts, rendered by `npm run brand`). */
+export function AppIcon({ size = 40, className = "", style }: { size?: number; className?: string; style?: React.CSSProperties }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icons/icon-${size > 96 ? 512 : 192}.png`}
+      alt=""
+      draggable={false}
+      className={`block flex-none select-none ${className}`}
+      style={{ width: size, height: size, borderRadius: size * 0.26, boxShadow: "inset 0 0 0 1px rgba(255,255,255,.06)", ...style }}
+    />
+  );
+}
+
 export function Emoji({ code, size = 48, className = "" }: { code: string; size?: number; className?: string }) {
   return (
     <span className={`inline-block ${className}`} style={{ width: size, height: size }}>

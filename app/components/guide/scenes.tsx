@@ -4,7 +4,8 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { AppleMark, GoogleMark } from "@/app/(auth)/oauth-buttons";
 import { CallIcons, MoreIcons } from "../call/call-parts";
 import { I } from "../ui/icons";
-import { AppIcon, At, Confetti, Emoji, Face, FINGER, FingerDot, Person, Phone, StatusBar, timeline, useFinger, usePlay } from "./sim";
+import { castPhoto, guidePhoto, type GuidePhotoId } from "@/lib/guide-photos";
+import { AppIcon, At, type Cam, Confetti, Emoji, Face, FINGER, FingerDot, Person, Phone, Snap, StatusBar, timeline, useFinger, usePlay } from "./sim";
 
 /**
  * The films played in the guides. Each one is a drawn phone showing a simplified copy of a real
@@ -65,12 +66,49 @@ function Backdrop({ bg = "room", tone = 0 }: { bg?: Bg; tone?: number }) {
   );
 }
 
-/** Their video, full screen. */
-function Stage({ look = 0, shirt = "#0A7A4A", bg, filter = "none", face, tone = 0 }: { look?: number; shirt?: string; bg?: Bg; filter?: string; face?: "none" | "crown" | "shades"; tone?: number }) {
+/** A front camera's look over a photo: a little grain and darker corners. */
+function Lens() {
+  return (
+    <>
+      <span aria-hidden="true" className="gx-grain" />
+      <span aria-hidden="true" className="gx-vignette" />
+    </>
+  );
+}
+
+/**
+ * Someone's video from a photo. The person, cut out, sways and leans a little in front of their
+ * room while the whole frame drifts like a hand-held phone and the exposure breathes, as a real
+ * front camera does. `seed` keeps two feeds from moving in step.
+ */
+function Feed({ who, pos, seed = 0 }: { who: string; pos?: string; seed?: number }) {
+  const pic = castPhoto(who);
+  if (!pic) return null;
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      <div className="gx-live absolute inset-0" style={{ animationDelay: `${-seed * 1.7}s` }}>
+        <Snap src={pic[0]} pos={pos} />
+        {pic[2] && <Snap src={pic[2]} pos={pos} className="gx-head" style={{ animationDelay: `${-seed * 2.3}s`, animationDuration: `${5.2 + (seed % 3) * 0.9}s` }} />}
+      </div>
+      <span aria-hidden="true" className="gx-expo" style={{ animationDelay: `${-seed * 3.1}s` }} />
+      <Lens />
+    </div>
+  );
+}
+
+/** Their video, full screen: the photo of the person when it has been made, else the drawing. */
+function Stage({ who = "Awa", look = 0, shirt = "#0A7A4A", bg, filter = "none", face, tone = 0 }: { who?: string; look?: number; shirt?: string; bg?: Bg; filter?: string; face?: "none" | "crown" | "shades"; tone?: number }) {
+  const pic = castPhoto(who);
   return (
     <div className="absolute inset-0 overflow-hidden bg-black" style={{ filter, transition: "filter .5s ease" }}>
-      <Backdrop bg={bg} tone={tone} />
-      <Person look={look} shirt={shirt} face={face} className="absolute -bottom-[10px] left-1/2 h-[312px] w-[230px] -translate-x-1/2" />
+      {pic ? (
+        <Feed who={who} />
+      ) : (
+        <>
+          <Backdrop bg={bg} tone={tone} />
+          <Person look={look} shirt={shirt} face={face} className="absolute -bottom-[10px] left-1/2 h-[312px] w-[230px] -translate-x-1/2" />
+        </>
+      )}
       <div className="absolute inset-x-0 top-0 h-[90px]" style={{ background: "linear-gradient(180deg,rgba(0,0,0,.55),transparent)" }} />
     </div>
   );
@@ -80,8 +118,14 @@ function Stage({ look = 0, shirt = "#0A7A4A", bg, filter = "none", face, tone = 
 function SelfTile({ buttons = true, hot = false, filter = "none" }: { buttons?: boolean; hot?: boolean; filter?: string }) {
   return (
     <div className="absolute z-[5] overflow-hidden rounded-[10px] bg-black shadow-[0_6px_16px_rgba(0,0,0,.45)] ring-1 ring-white/25" style={{ left: TILE.x, top: TILE.y, width: TILE.w, height: TILE.h, filter }}>
-      <Backdrop tone={1} />
-      <Person look={1} shirt="#F07C00" className="absolute -bottom-[3px] left-1/2 h-[62px] w-[46px] -translate-x-1/2" />
+      {castPhoto("") ? (
+        <Feed who="" pos="50% 36%" seed={2} />
+      ) : (
+        <>
+          <Backdrop tone={1} />
+          <Person look={1} shirt="#F07C00" className="absolute -bottom-[3px] left-1/2 h-[62px] w-[46px] -translate-x-1/2" />
+        </>
+      )}
       {buttons && (
         <>
           <span className="absolute right-[3px] top-[3px] flex h-[15px] w-[15px] items-center justify-center rounded-full bg-black/45 text-white"><CallIcons.flip className="h-[9px] w-[9px]" /></span>
@@ -215,8 +259,22 @@ function Toast({ show, children }: { show: boolean; children: React.ReactNode })
 
 const SHOTS = [["#f2a14a", "#7a3b12"], ["#3a8f6a", "#0b3b28"], ["#6fb6ff", "#1e3a8a"], ["#ffd29b", "#c46a22"], ["#c86bff", "#4c1d95"], ["#3ddc97", "#0A7A4A"], ["#ff8a8a", "#9f1239"], ["#9fd3ff", "#0e7490"], ["#ffe2b0", "#b45309"], ["#a3e635", "#3f6212"], ["#fca5a5", "#7f1d1d"], ["#93c5fd", "#1e40af"], ["#fde68a", "#a16207"], ["#86efac", "#166534"], ["#f0abfc", "#86198f"]];
 
-/** A photo, drawn: the first one is a sunset over the lagoon. */
-function Shot({ i, className = "", style }: { i: number; className?: string; style?: React.CSSProperties }) {
+/**
+ * A photo in a gallery or a post: the real one when it has been made, else drawn. The first is a
+ * sunset over the lagoon, the second the bridge, the fourth the market; the others fill the photo
+ * grid from the same few pictures, some of them mirrored.
+ */
+const SHOT_PHOTO: Record<number, GuidePhotoId> = { 0: "photo-lagune", 1: "photo-pont", 3: "photo-marche" };
+const GALLERY: GuidePhotoId[] = ["photo-alloco", "photo-plage", "photo-nid-de-poule", "photo-marche", "photo-pont", "photo-lagune"];
+
+export function Shot({ i, className = "", style }: { i: number; className?: string; style?: React.CSSProperties }) {
+  const src = guidePhoto(SHOT_PHOTO[i] ?? GALLERY[i % GALLERY.length]);
+  if (src)
+    return (
+      <span className={`relative block overflow-hidden bg-[#222] ${className}`} style={style}>
+        <Snap src={src} style={i >= 6 && !SHOT_PHOTO[i] ? { transform: "scaleX(-1) scale(1.3)" } : undefined} />
+      </span>
+    );
   return (
     <span className={`relative block overflow-hidden ${className}`} style={{ background: `linear-gradient(170deg, ${SHOTS[i % SHOTS.length][0]}, ${SHOTS[i % SHOTS.length][1]})`, ...style }}>
       {i === 0 && (
@@ -241,7 +299,7 @@ function ComposeSheet({ fr, open, text, photo = false, top = 0 }: { fr: boolean;
         <span className={`rounded-full px-3 py-1 text-[10.5px] font-bold text-white transition-colors ${text.length > 10 ? "bg-[#0A7A4A]" : "bg-[#0A7A4A]/40"}`}>{fr ? "Publier" : "Post"}</span>
       </div>
       <div className="mt-3 flex gap-2">
-        <Face name="Awa Traoré" size={26} />
+        <Face name="Awa Traoré" size={26} photo />
         <p className="min-h-[40px] flex-1 text-[12px] leading-snug">{text}<span className="gx-caret" /></p>
       </div>
       {photo && <Shot i={0} className="ml-[34px] mt-2 h-[104px] rounded-[14px]" />}
@@ -378,7 +436,7 @@ function widgetPages(fr: boolean) {
       title: fr ? "Vos élus" : "Your officials",
       body: (
         <>
-          {([["Awa Traoré", fr ? "Députée" : "MP", 0], ["Yao Kouassi", fr ? "Maire" : "Mayor", 1]] as [string, string, number][]).map(([n, r, t]) => (
+          {([["Fanta Cissé", fr ? "Députée" : "MP", 0], ["Paul N'Dri", fr ? "Maire" : "Mayor", 1]] as [string, string, number][]).map(([n, r, t]) => (
             <div key={n} className="flex items-center gap-2 py-1.5">
               <Face name={n} size={26} tone={t} />
               <span className="min-w-0"><b className="block truncate text-[11px]">{n}</b><span className="block text-[10px] text-[#5b6168]">{r}</span></span>
@@ -413,7 +471,7 @@ function ChatScreen({ fr }: { fr: boolean }) {
       <div className="absolute inset-x-0 top-0 h-[68px] border-b border-black/5 bg-white" />
       <div className="absolute left-[10px] top-[38px] flex items-center gap-2">
         <I.back className="h-4 w-4" />
-        <Face name="Awa Traoré" size={26} />
+        <Face name="Awa Traoré" size={26} photo />
         <span><b className="block text-[11.5px] leading-tight">Awa Traoré</b><span className="block text-[9.5px] leading-tight text-[#0A7A4A]">{fr ? "En ligne" : "Online"}</span></span>
       </div>
       <At x={CHAT_VIDEO.x - 28} y={CHAT_VIDEO.y} w={22} className="text-[#0A7A4A]"><CallIcons.phoneOutline className="h-[15px] w-[15px]" /></At>
@@ -431,11 +489,15 @@ function ChatScreen({ fr }: { fr: boolean }) {
 }
 
 function Ringing({ fr, name }: { fr: boolean; name: string }) {
+  const pic = castPhoto(name);
   return (
-    <div className="absolute inset-0 flex flex-col items-center bg-[radial-gradient(90%_60%_at_50%_30%,#1f6b4b,#0b241a_70%)] pt-[96px] text-white">
-      <span className="gx-ringing rounded-full"><Face name={name} size={78} /></span>
-      <p className="mt-4 font-display text-[16px] font-bold">{name}</p>
-      <p className="mt-0.5 text-[11px] text-white/80">{fr ? "Ça sonne…" : "Ringing…"}</p>
+    <div className="absolute inset-0 flex flex-col items-center overflow-hidden bg-[radial-gradient(90%_60%_at_50%_30%,#1f6b4b,#0b241a_70%)] pt-[96px] text-white">
+      {/* Like the phone's own call screen: their photo, blurred, fills the background. */}
+      {pic && <Snap src={pic[0]} className="scale-125 opacity-70 blur-[18px]" />}
+      {pic && <span className="absolute inset-0 bg-black/35" />}
+      <span className="gx-ringing relative rounded-full"><Face name={name} size={78} photo /></span>
+      <p className="relative mt-4 font-display text-[16px] font-bold">{name}</p>
+      <p className="relative mt-0.5 text-[11px] text-white/80">{fr ? "Ça sonne…" : "Ringing…"}</p>
       <At x={101} y={392} w={40} className="rounded-full bg-[#E5484D]"><CallIcons.hangup className="h-[20px] w-[20px]" /></At>
     </div>
   );
@@ -447,6 +509,7 @@ export function CallScene({ fr, paused, onLength }: SceneProps) {
   const [chrome, setChrome] = useState(true);
   const [more, setMore] = useState(false);
   const [picked, setPicked] = useState(-1);
+  const [cam, setCam] = useState<Cam>(null);
   const floats = useFloats();
   const clock = useClock(screen === "call", paused);
   usePlay(
@@ -461,29 +524,32 @@ export function CallScene({ fr, paused, onLength }: SceneProps) {
         .tap(setF, CHAT_VIDEO.x, CHAT_VIDEO.y, () => setScreen("ring"))
         .hide(setF)
         .wait(1500)
-        .do(() => setScreen("call"))
+        .do(() => { setScreen("call"); setCam({ x: 101, y: 150, z: 1.1 }); })
         .wait(1200)
+        .do(() => setCam(null))
         .tap(setF, 60, 170, () => setChrome(false))
         .wait(800)
         .tap(setF, 60, 170, () => setChrome(true), { glide: 80 })
         .wait(250)
         .tap(setF, CTL_X[0], CTL_Y, () => setMore(true))
-        .wait(450)
+        .do(() => setCam({ x: 101, y: 250, z: 1.22 }))
+        .wait(650)
         .tap(setF, EMO_X[1], EMO_Y, react(1), { glide: 420 })
         .tap(setF, EMO_X[2], EMO_Y, react(2), { glide: 200 })
         .tap(setF, EMO_X[5], EMO_Y, react(5), { glide: 320 })
         .tap(setF, EMO_X[1], EMO_Y, react(1), { glide: 360 })
         .wait(500)
+        .do(() => setCam(null))
         .tap(setF, 60, 150, () => setMore(false))
         .hide(setF)
         .end(1900);
     },
-    () => { setScreen("chat"); setChrome(true); setMore(false); setPicked(-1); floats.clear(); setF(FINGER); },
+    () => { setScreen("chat"); setChrome(true); setMore(false); setPicked(-1); setCam(null); floats.clear(); setF(FINGER); },
     paused,
     onLength,
   );
   return (
-    <Phone>
+    <Phone cam={cam}>
       {screen === "chat" && <ChatScreen fr={fr} />}
       {screen === "ring" && <div className="gx-scene-in absolute inset-0"><Ringing fr={fr} name="Awa Traoré" /></div>}
       {screen === "call" && (
@@ -518,16 +584,61 @@ const FILTER_CSS = ["none", "saturate(1.5) contrast(1.08)", "sepia(.28) saturate
 const FACE_ID = ["none", "none", "none", "shades", "crown"] as const;
 const BG_ID: Bg[] = ["room", "blurLight", "blur", "studio", "flag"];
 
+/**
+ * My picture in the effects screen. With the photos made, it is built in layers as the real effect
+ * works: my room (sharp or blurred) or a replaced background, me cut out on top, then the face
+ * effect; the layers drift together like a hand-held phone. Without them, the drawing.
+ */
+function MePreview({ bg, face }: { bg: Bg; face: "none" | "crown" | "shades" }) {
+  const cut = guidePhoto("appel-moi-detouree");
+  const room = guidePhoto("bureau-vide");
+  const me = guidePhoto("appel-moi");
+  // My photo without its cut-out yet: the photo and the face effects, the background left as it is.
+  if (me && (!cut || !room))
+    return (
+      <div className="gx-live absolute inset-0">
+        <Snap src={me} pos="50% 30%" />
+        {face === "crown" && <span key="crown" className="absolute left-1/2 top-[-2%] -ml-[22px] text-[44px] leading-none" style={{ animation: "gx-pop .5s cubic-bezier(.34,1.56,.64,1) both" }}>👑</span>}
+        {face === "shades" && <span key="shades" className="absolute left-1/2 top-[18%] -ml-[25px] text-[50px] leading-none" style={{ animation: "gx-pop .5s cubic-bezier(.34,1.56,.64,1) both" }}>🕶️</span>}
+        <Lens />
+      </div>
+    );
+  if (!cut || !room)
+    return (
+      <>
+        <Backdrop bg={bg} tone={1} />
+        <Person look={1} shirt="#F07C00" face={face} className="absolute -bottom-[6px] left-1/2 h-[206px] w-[152px] -translate-x-1/2" />
+      </>
+    );
+  const blur = bg === "blur" ? 7 : bg === "blurLight" ? 3 : 0;
+  const pop = { transformBox: "fill-box", animation: "gx-pop .5s cubic-bezier(.34,1.56,.64,1) both" } as React.CSSProperties;
+  return (
+    <div className="gx-live absolute inset-0">
+      {BG_FILL[bg] ? (
+        <div className="absolute inset-0" style={{ background: BG_FILL[bg] }} />
+      ) : (
+        <Snap src={room} style={{ filter: blur ? `blur(${blur}px)` : "none", transform: blur ? "scale(1.12)" : "none", transition: "filter .5s ease, transform .5s ease" }} />
+      )}
+      <Snap src={cut} className="gx-head" />
+      {face === "crown" && <span key="crown" className="absolute left-1/2 top-[6%] -ml-[22px] text-[44px] leading-none" style={pop}>👑</span>}
+      {face === "shades" && <span key="shades" className="absolute left-1/2 top-[27%] -ml-[25px] text-[50px] leading-none" style={pop}>🕶️</span>}
+      <Lens />
+    </div>
+  );
+}
+
 export function EffectsScene({ fr, paused, onLength }: SceneProps) {
   const [f, setF] = useFinger();
   const [open, setOpen] = useState(false);
   const [fx, setFx] = useState<Fx>(FX0);
+  const [cam, setCam] = useState<Cam>(null);
   const set = (p: Partial<Fx>) => () => setFx((s) => ({ ...s, ...p }));
   usePlay(
     () =>
       timeline()
         .wait(800)
         .tap(setF, FX.x, FX.y, () => setOpen(true))
+        .do(() => setCam({ x: 101, y: 165, z: 1.14 }))
         .wait(500)
         .tap(setF, BULB.x, BULB.y, set({ low: true }), { glide: 420 })
         .wait(500)
@@ -547,8 +658,10 @@ export function EffectsScene({ fr, paused, onLength }: SceneProps) {
         .wait(850)
         .tap(setF, SW_X[4], SW_Y, set({ bg: 4 }), { glide: 300 })
         .hide(setF)
-        .end(2200),
-    () => { setOpen(false); setFx(FX0); setF(FINGER); },
+        .wait(500)
+        .do(() => setCam(null))
+        .end(1700),
+    () => { setOpen(false); setFx(FX0); setCam(null); setF(FINGER); },
     paused,
     onLength,
   );
@@ -567,7 +680,7 @@ export function EffectsScene({ fr, paused, onLength }: SceneProps) {
   };
   const look = `${FILTER_CSS[fx.filter] === "none" ? "" : FILTER_CSS[fx.filter]} ${fx.low ? "brightness(1.28)" : "brightness(.82)"}`.trim();
   return (
-    <Phone>
+    <Phone cam={cam}>
       <Stage />
       <SelfTile hot={open} />
       <CallTop title="Awa Traoré" status={`2:14 · ${fr ? "chiffré" : "encrypted"}`} />
@@ -579,8 +692,7 @@ export function EffectsScene({ fr, paused, onLength }: SceneProps) {
         <At {...BULB} w={22} className={`rounded-full transition-colors ${fx.low ? "bg-white text-[#16181C]" : "bg-white/15"}`}><MoreIcons.bulb className="h-[12px] w-[12px]" /></At>
         <At x={180} y={46} w={22} className="rounded-full bg-white/15"><MoreIcons.wand className="h-[12px] w-[12px]" /></At>
         <div className="absolute overflow-hidden rounded-[14px] bg-black shadow-2xl" style={{ left: 28, top: 66, width: 146, height: 195, filter: look, transition: "filter .45s ease" }}>
-          <Backdrop bg={BG_ID[fx.bg]} tone={1} />
-          <Person look={1} shirt="#F07C00" face={FACE_ID[fx.face]} className="absolute -bottom-[6px] left-1/2 h-[206px] w-[152px] -translate-x-1/2" />
+          <MePreview bg={BG_ID[fx.bg]} face={FACE_ID[fx.face]} />
         </div>
         {names.map((n, i) => (
           <Fragment key={`${fx.tab}-${i}`}>
@@ -617,24 +729,25 @@ export function GroupScene({ fr, paused, onLength }: SceneProps) {
   const [asked, setAsked] = useState(0);
   // How many people are in the call, me included.
   const [n, setN] = useState(2);
+  const [cam, setCam] = useState<Cam>(null);
   const clock = useClock(true, paused, 95);
   usePlay(
     () => {
-      const tl = timeline().wait(900).tap(setF, ADD.x, ADD.y, () => setSheet(true)).wait(450);
+      const tl = timeline().wait(900).tap(setF, ADD.x, ADD.y, () => setSheet(true)).do(() => setCam({ x: 101, y: 140, z: 1.16 })).wait(450);
       LIST_Y.forEach((y, i) => tl.tap(setF, LIST_BTN_X, y, () => setAsked(i + 1), { glide: i ? 240 : 420 }).wait(200));
-      tl.tap(setF, LIST_CLOSE.x, LIST_CLOSE.y, () => setSheet(false), { glide: 380 }).hide(setF).wait(350);
+      tl.tap(setF, LIST_CLOSE.x, LIST_CLOSE.y, () => { setSheet(false); setCam(null); }, { glide: 380 }).hide(setF).wait(350);
       for (let k = 3; k <= 5; k++) tl.do(() => setN(k)).wait(700);
       tl.wait(600);
       for (let k = 6; k <= 8; k++) tl.do(() => setN(k)).wait(420);
       return tl.end(2600);
     },
-    () => { setSheet(false); setAsked(0); setN(2); setF(FINGER); },
+    () => { setSheet(false); setAsked(0); setN(2); setCam(null); setF(FINGER); },
     paused,
     onLength,
   );
   const rows = Math.ceil(n / 2);
   return (
-    <Phone>
+    <Phone cam={cam}>
       {n === 2 ? (
         <>
           <Stage />
@@ -645,8 +758,14 @@ export function GroupScene({ fr, paused, onLength }: SceneProps) {
           <div className="absolute grid gap-[4px]" style={{ left: 6, top: 62, width: 190, height: 308, gridTemplateColumns: "1fr 1fr", gridTemplateRows: `repeat(${rows}, 1fr)` }}>
             {CAST.slice(0, n).map(([name, shirt], i) => (
               <div key={i} className="gx-pop relative overflow-hidden rounded-[12px] bg-black" style={{ gridColumn: n % 2 === 1 && i === n - 1 ? "span 2" : undefined }}>
-                <Backdrop tone={i} />
-                <Person look={i} shirt={shirt} className="absolute -bottom-[4%] left-1/2 h-[92%] -translate-x-1/2" style={{ aspectRatio: "140 / 190" }} />
+                {castPhoto(name) ? (
+                  <Feed who={name} pos="50% 30%" seed={i} />
+                ) : (
+                  <>
+                    <Backdrop tone={i} />
+                    <Person look={i} shirt={shirt} className="absolute -bottom-[4%] left-1/2 h-[92%] -translate-x-1/2" style={{ aspectRatio: "140 / 190" }} />
+                  </>
+                )}
                 <span className="absolute bottom-1 left-1.5 rounded-full bg-black/45 px-1.5 py-[1px] text-[8px] font-bold text-white">{name || (fr ? "Vous" : "You")}</span>
                 <span className="absolute inset-0 rounded-[12px]" style={{ boxShadow: "inset 0 0 0 2.5px #3ddc97", opacity: 0, animation: `gx-speak ${n * 1.1}s ease-in-out ${i * 1.1}s infinite` }} />
               </div>
@@ -664,7 +783,7 @@ export function GroupScene({ fr, paused, onLength }: SceneProps) {
         {CAST.slice(2, 5).map(([name], i) => (
           <span key={name}>
             <span className="absolute flex items-center gap-2" style={{ left: 9, top: LIST_Y[i] - 62 - 13 }}>
-              <Face name={name} size={26} tone={i + 2} />
+              <Face name={`${name} ${["Kouassi", "Koné", "Diabaté"][i]}`} size={26} tone={i + 2} photo />
               <span><b className="block text-[10.5px] leading-tight">{name} {["Kouassi", "Koné", "Diabaté"][i]}</b><span className="block text-[8.5px] leading-tight text-white/60">{asked > i ? (fr ? "Ça sonne…" : "Ringing…") : `@${name.toLowerCase()}`}</span></span>
             </span>
             <At x={LIST_BTN_X - 9} y={LIST_Y[i] - 62} w={40} h={20} className={`rounded-full text-[8.5px] font-bold transition-colors duration-200 ${asked > i ? "bg-white/15 text-white/80" : "bg-[#0A7A4A] text-white"}`}>{asked > i ? "✓" : fr ? "Appeler" : "Call"}</At>
@@ -748,6 +867,7 @@ export function ShareScene({ fr, paused, onLength }: SceneProps) {
   const [compose, setCompose] = useState(false);
   const [text, setText] = useState("");
   const [done, setDone] = useState(false);
+  const [cam, setCam] = useState<Cam>(null);
   const line = fr ? "Coucher de soleil sur la lagune Ébrié ce soir 🌅" : "Sunset over the Ébrié lagoon tonight 🌅";
   usePlay(
     () =>
@@ -756,8 +876,9 @@ export function ShareScene({ fr, paused, onLength }: SceneProps) {
         .tap(setF, 34, 86, () => setOpen(true))
         .wait(500)
         .tap(setF, SHARE_BTN.x, SHARE_BTN.y, () => setSheet(true))
-        .wait(600)
-        .tap(setF, SHARE_US.x, SHARE_US.y, () => { setSheet(false); setCompose(true); })
+        .do(() => setCam({ x: SHARE_US.x, y: SHARE_US.y - 20, z: 1.2 }))
+        .wait(800)
+        .tap(setF, SHARE_US.x, SHARE_US.y, () => { setSheet(false); setCompose(true); setCam(null); })
         .hide(setF)
         .wait(450)
         .type(setText, line, 50)
@@ -765,12 +886,12 @@ export function ShareScene({ fr, paused, onLength }: SceneProps) {
         .tap(setF, POST_BTN.x, POST_BTN.y, () => { setCompose(false); setOpen(false); setDone(true); })
         .hide(setF)
         .end(2300),
-    () => { setOpen(false); setSheet(false); setCompose(false); setText(""); setDone(false); setF(FINGER); },
+    () => { setOpen(false); setSheet(false); setCompose(false); setText(""); setDone(false); setCam(null); setF(FINGER); },
     paused,
     onLength,
   );
   return (
-    <Phone>
+    <Phone cam={cam}>
       <div className="absolute inset-0 bg-white">
         <StatusBar dark />
         <p className="absolute left-3 top-[32px] text-[16px] font-extrabold text-[#16181c]">Photos</p>
@@ -813,6 +934,7 @@ export function NotifScene({ fr }: SceneProps) {
   return (
     <Phone>
       <div className="absolute inset-0" style={{ background: "linear-gradient(170deg,#7a3b12,#2a1206 55%,#0b241a)" }} />
+      {guidePhoto("fond-ecran") && <Snap src={guidePhoto("fond-ecran")!} className="gx-dolly" />}
       <StatusBar />
       <p className="relative pt-12 text-center text-[11px] font-semibold text-white/85">{fr ? "samedi 6 décembre" : "Saturday, December 6"}</p>
       <p className="relative text-center font-display text-[54px] font-bold leading-none text-white/95">9:41</p>
@@ -820,7 +942,7 @@ export function NotifScene({ fr }: SceneProps) {
         {notes.map((n, i) => (
           <div key={i} className="gx-note" style={{ ["--at" as string]: `${0.5 + i * 1.2}s` } as React.CSSProperties}>
             <span className="relative flex-none">
-              <Face name={n.who} size={32} tone={n.t} />
+              <Face name={n.who} size={32} tone={n.t} photo />
               <AppIcon size={13} className="absolute -bottom-0.5 -right-0.5 ring-2 ring-white" />
             </span>
             <span className="min-w-0 flex-1">
