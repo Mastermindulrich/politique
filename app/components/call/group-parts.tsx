@@ -8,6 +8,7 @@ import type { CallDict } from "@/lib/call-i18n";
 import type { Member } from "@/lib/group-call";
 import { CallIcons, MoreIcons } from "./call-parts";
 import { useMediaEl } from "./use-media-el";
+import { FitVideo } from "./fit-video";
 
 function Media({ stream, kind, className, mirrored }: { stream: MediaStream | null; kind: "video" | "audio"; className?: string; mirrored?: boolean }) {
   const tick = stream?.getTracks().map((x) => x.id).join();
@@ -15,7 +16,7 @@ function Media({ stream, kind, className, mirrored }: { stream: MediaStream | nu
   return kind === "audio" ? (
     <audio ref={ref} autoPlay playsInline className="hidden" />
   ) : (
-    <video ref={ref} autoPlay playsInline muted disablePictureInPicture disableRemotePlayback x-webkit-airplay="deny" className={`${className ?? ""} ${mirrored ? "-scale-x-100" : ""}`} />
+    <FitVideo stream={stream} tick={tick} mirrored={mirrored} className={className} />
   );
 }
 
@@ -49,7 +50,7 @@ export function GroupGrid({ members, invited, me, local, camOn, micOn, mirrored,
           className={`relative min-h-0 overflow-hidden rounded-[18px] bg-[#1b1e23] ${n === 3 && i === 0 ? "col-span-2" : ""} ${n === 5 && i === 0 ? "col-span-2" : ""} ${n === 7 && i === 0 ? "col-span-3" : ""}`}
         >
           {tile.cam && tile.stream ? (
-            <Media stream={tile.stream} kind="video" mirrored={tile.me && mirrored} className="absolute inset-0 h-full w-full object-cover" />
+            <Media stream={tile.stream} kind="video" mirrored={tile.me && mirrored} className="absolute inset-0 h-full w-full" />
           ) : (
             <>
               {tile.peer.avatar_url && (

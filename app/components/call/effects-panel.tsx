@@ -5,7 +5,7 @@ import type { CallDict } from "@/lib/call-i18n";
 import { BACKGROUNDS, BG_SWATCH, FACES, FILTERS, FILTER_CSS, type BgId, type EffectsState, type EffectsStatus, type FaceId, type FilterId } from "@/lib/call-effects";
 import { MoreIcons } from "./call-parts";
 import { CallIcons } from "./call-parts";
-import { useMediaEl } from "./use-media-el";
+import { FitVideo } from "./fit-video";
 
 const FACE_ICON: Record<FaceId, string> = {
   none: "", puppy: "🐶", hearts: "😍", shades: "🕶️", crown: "👑", civ: "🇨🇮", tears: "😢", party: "🥳", moustache: "🥸", blush: "☺️", tongue: "😛",
@@ -26,7 +26,6 @@ export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onP
   const [tab, setTab] = useState<Tab>(state.face !== "none" ? "faces" : state.bg !== "none" ? "bg" : "filters");
   const file = useRef<HTMLInputElement>(null);
   const trackId = stream?.getVideoTracks()[0]?.id;
-  const video = useMediaEl<HTMLVideoElement>(stream, trackId);
 
   const set = (p: Partial<EffectsState>) => onChange({ ...state, ...p });
   const Toggle = ({ on, label, onClick, children }: { on: boolean; label: string; onClick: () => void; children: React.ReactNode }) => (
@@ -72,7 +71,7 @@ export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onP
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-8 py-5">
         {/* The frame has the size; the video only fills it (Safari can mis-size a video sized by its own aspect ratio). */}
         <div className="call-vclip relative aspect-[3/4] h-full max-h-full max-w-full overflow-hidden rounded-[26px] bg-black shadow-2xl">
-          <video ref={video} autoPlay playsInline muted disablePictureInPicture disableRemotePlayback aria-label={t.you} className={`absolute inset-0 h-full w-full object-cover ${mirrored ? "-scale-x-100" : ""}`} />
+          <FitVideo stream={stream} tick={trackId} mirrored={mirrored} label={t.you} className="absolute inset-0 h-full w-full" />
         </div>
         {status === "loading" && (
           <p className="absolute bottom-8 flex items-center gap-2 rounded-full bg-black/60 px-3.5 py-1.5 text-[13px]">

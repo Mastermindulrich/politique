@@ -15,6 +15,7 @@ import type { CallView } from "./call-provider";
 import { Bars, CallIcons, MORE_REACTIONS, MoreIcons, QUICK_REACTIONS, ReactionsLayer, useCallQuality, useDragToCorner, type Corner, type FloatingReaction } from "./call-parts";
 import { EffectsPanel } from "./effects-panel";
 import { useMediaEl } from "./use-media-el";
+import { FitVideo } from "./fit-video";
 import { AddPersonSheet, GroupGrid } from "./group-parts";
 import type { Peer } from "@/lib/call-actions";
 
@@ -231,15 +232,15 @@ export function CallScreen(p: CallScreenProps) {
     ? `call-vclip pointer-events-auto absolute ${CORNER_MINI[miniCorner]} cursor-pointer overflow-hidden rounded-[22px] bg-[#0E1012] text-white shadow-[0_12px_40px_rgba(0,0,0,.45)] ring-1 ring-white/15 ${videoMode && !gridMode ? "h-[168px] w-[112px] lg:h-[200px] lg:w-[150px]" : "h-[64px] w-[214px]"}`
     : "relative flex h-full w-full flex-col overflow-hidden bg-[#0E1012] text-white sm:h-[min(820px,92vh)] sm:max-w-[480px] sm:rounded-[28px] sm:shadow-2xl";
   const bigVideo = "absolute inset-0 h-full w-full bg-black";
-  const tileVideo = mini ? "hidden" : "h-full w-full bg-black object-cover";
+  const tileVideo = mini ? "hidden" : "h-full w-full bg-black";
 
   return (
     <>
       <div role="dialog" aria-modal={!mini} aria-label={view.video ? t.videoCall : t.voiceCall} className={wrap}>
         <div ref={setPanelRef} className={panel} onClick={mini ? undefined : onStage} title={mini ? t.expand : undefined}>
           {/* Their video fills the screen; mine does before they answer, or after a swap. */}
-          {bigRemote && <StreamVideo remote stream={remote} tick={remoteTick} className={`${bigVideo} ${view.remoteScreen ? "object-contain" : "object-cover"}`} />}
-          {bigLocal && <StreamVideo stream={local} tick={localTick} label={t.you} className={`${bigVideo} object-cover ${mirrorLocal ? "-scale-x-100" : ""}`} />}
+          {bigRemote && <FitVideo remote stream={remote} tick={remoteTick} fit={view.remoteScreen ? "contain" : "cover"} className={bigVideo} />}
+          {bigLocal && <FitVideo stream={local} tick={localTick} label={t.you} mirrored={mirrorLocal} className={bigVideo} />}
           {/* Group call: everyone in a grid. Mounted while minimized too: each member's sound plays from it. */}
           {gridMode && group && (
             <div className={mini ? "hidden" : ""}>
@@ -342,8 +343,8 @@ export function CallScreen(p: CallScreenProps) {
                   data-keep
                   className={`call-vclip absolute z-20 ${CORNER_TILE[tileCorner]} aspect-[3/4] w-[108px] touch-none select-none overflow-hidden rounded-[20px] bg-black shadow-[0_10px_30px_rgba(0,0,0,.45)] ring-1 ring-white/20 sm:w-[136px]`}
                 >
-                  {smallLocal && <StreamVideo stream={local} tick={localTick} label={t.you} className={`${tileVideo} ${mirrorLocal ? "-scale-x-100" : ""}`} />}
-                  {smallRemote && <StreamVideo remote stream={remote} tick={remoteTick} className={tileVideo} />}
+                  {smallLocal && <FitVideo stream={local} tick={localTick} label={t.you} mirrored={mirrorLocal} className={tileVideo} />}
+                  {smallRemote && <FitVideo remote stream={remote} tick={remoteTick} className={tileVideo} />}
                   {smallLocal && shown && touch && view.phase !== "incoming" && (
                     <div className="absolute right-1.5 top-1.5 flex flex-col gap-1.5">
                       {!view.sharing && (
@@ -538,25 +539,6 @@ function MenuRow({ icon, label, sub, onClick }: { icon: React.ReactNode; label: 
         {sub && <span className="block truncate text-[13px] text-white/60">{sub}</span>}
       </span>
     </button>
-  );
-}
-
-/** One video element playing a stream (each place a video can appear has its own). */
-function StreamVideo({ stream, tick, className, label, remote }: { stream: MediaStream | null; tick: unknown; className: string; label?: string; remote?: boolean }) {
-  const ref = useMediaEl<HTMLVideoElement>(stream, tick);
-  return (
-    <video
-      ref={ref}
-      autoPlay
-      playsInline
-      muted
-      disablePictureInPicture
-      disableRemotePlayback
-      x-webkit-airplay="deny"
-      aria-label={label}
-      data-remote={remote ? "" : undefined}
-      className={className}
-    />
   );
 }
 
