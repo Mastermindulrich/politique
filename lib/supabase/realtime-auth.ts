@@ -22,3 +22,14 @@ export function realtimeAuthReady(client: Client): Promise<void> {
   ready.set(client, p);
   return p;
 }
+
+// When the session ends in an open tab (signed out elsewhere, refresh token gone), the client hands
+// the live connection the visitor key and every channel joins again as a visitor, which the server
+// refuses ("invalid column for filter user_id") again at each reconnect. Close the member's
+// channels at that moment instead.
+export function onSignedOut(client: Client, done: () => void): () => void {
+  const { data } = client.auth.onAuthStateChange((event: string) => {
+    if (event === "SIGNED_OUT") done();
+  });
+  return () => data.subscription.unsubscribe();
+}

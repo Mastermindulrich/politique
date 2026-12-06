@@ -39,7 +39,7 @@ export default async function NumbersPage() {
                     <span className="block text-[15px] font-bold">{n.name[lang]}</span>
                     <span className="block text-[13px] text-muted">{n.what[lang]} · <a href={n.source} target="_blank" rel="noopener noreferrer" className="hover:underline">{fr ? "source" : "source"} ↗</a></span>
                   </span>
-                  <span className="flex flex-none flex-wrap justify-end gap-1.5">
+                  <span className="flex max-w-[62%] shrink-0 flex-wrap justify-end gap-1.5">
                     {n.numbers.map((num) => (
                       <a key={num} href={telHref(num)} className="btn-soft btn-sm whitespace-nowrap" aria-label={`${fr ? "Appeler" : "Call"} ${n.name[lang]} ${num}`}>
                         <I.phone className="h-4 w-4" /><span className="tabular-nums">{num}</span>
