@@ -938,6 +938,13 @@ html .kb-fit {
   top: var(--kb-top, 0px);
   padding-bottom: var(--kb-inset, 0px);
 }
+/* Space under the page while the keyboard is up, so that a field near the very end of a page can
+   still be scrolled above the keyboard (set by keyboard-aware.tsx only when needed, 0 otherwise). */
+body::after {
+  content: "";
+  display: block;
+  height: var(--kb-room, 0px);
+}
 html .kb-fit > [role="dialog"]:not(.sheet-full) {
   max-height: min(88dvh, 100%);
 }
