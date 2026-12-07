@@ -8,6 +8,10 @@ register("data:text/javascript," + encodeURIComponent(`
       const base = root + spec.slice(2);
       for (const ext of ["", ".ts", ".tsx", "/index.ts"]) { try { return await next(base + ext, ctx); } catch {} }
     }
+    // App modules import each other without extensions ("./ci-geo"), as Next allows.
+    if (spec.startsWith(".") && ctx.parentURL?.startsWith(root) && !/\.[cm]?[jt]sx?$|\.json$/.test(spec)) {
+      for (const ext of [".ts", ".tsx"]) { try { return await next(spec + ext, ctx); } catch {} }
+    }
     return next(spec, ctx);
   }
 `));
