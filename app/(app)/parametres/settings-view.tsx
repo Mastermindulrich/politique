@@ -50,7 +50,7 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
   const lang = viewer.lang;
   const fr = lang === "fr";
   const t = dict(lang);
-  const place = communeLabel(votingPlace.vote_commune_id ?? null);
+  const place = communeLabel(votingPlace.vote_commune_id ?? null, lang);
 
   const verifChip = viewer.verified ? (
     <StatusChip tone="green">{fr ? "Vérifié" : "Verified"}</StatusChip>

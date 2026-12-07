@@ -13,15 +13,17 @@ import { getLang } from "@/lib/lang";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Official } from "@/lib/types";
 import { JumpLink, MapLink, ShareLink } from "./links";
+import { productIn, taglineIn } from "@/lib/communes-en";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = showcaseBySlug.get((await params).slug);
-  if (!s) return { title: "Découvertes" };
+  const fr = (await getLang()) === "fr";
+  if (!s) return { title: fr ? "Découvertes" : "Discover" };
   const cover = s.photos[0];
   return {
-    title: `${s.name} · Découvertes`,
-    description: `${s.tagline}. ${s.intro}`.slice(0, 200),
-    openGraph: { title: `Découvrir ${s.name}`, description: s.tagline, ...(cover ? { images: [{ url: photoUrl(cover, 960) }] } : {}) },
+    title: `${s.name} · ${fr ? "Découvertes" : "Discover"}`,
+    description: fr ? `${s.tagline}. ${s.intro}`.slice(0, 200) : taglineIn(s.slug, s.tagline, "en"),
+    openGraph: { title: fr ? `Découvrir ${s.name}` : `Discover ${s.name}`, description: fr ? s.tagline : taglineIn(s.slug, s.tagline, "en"), ...(cover ? { images: [{ url: photoUrl(cover, 960) }] } : {}) },
   };
 }
 
@@ -58,7 +60,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
   const hasHall = Boolean(hall && (hall.message || hall.event_title || hall.website));
 
   const cover = s.photos[0];
-  const tagline = hall?.tagline || s.tagline;
+  const tagline = hall?.tagline || taglineIn(s.slug, s.tagline, lang);
   const url = `${site.origin}/decouvertes/${s.slug}`;
   const share = `${s.name} : ${tagline} ${url}`;
 
@@ -227,7 +229,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
         <section className="border-b border-line px-4 py-4">
           <h2 className="section-title">{fr ? "Produits et savoir-faire" : "Products and know-how"}</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
-            {s.products.map((p) => <li key={p} className="rounded-full border border-line bg-paper/60 px-3.5 py-1.5 text-[14px] font-semibold">{p}</li>)}
+            {s.products.map((p) => <li key={p} className="rounded-full border border-line bg-paper/60 px-3.5 py-1.5 text-[14px] font-semibold">{productIn(p, lang)}</li>)}
           </ul>
         </section>
       )}

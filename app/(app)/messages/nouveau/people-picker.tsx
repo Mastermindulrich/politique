@@ -90,7 +90,7 @@ export function PeoplePicker({ lang }: { lang: "fr" | "en" }) {
               <button type="button" onClick={() => toggle(p)} aria-pressed={isPicked(p.id)} className="tap-row flex min-h-[44px] w-full items-center gap-3 border-b border-line px-4 py-3 text-left active:scale-100">
                 <Avatar src={p.avatar_url} name={p.display_name} size={44} />
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-1 text-[15px] font-bold"><span className="truncate">{p.display_name}</span>{p.verified && <VerifiedBadge type={p.account_type} size={16} />}</span>
+                  <span className="flex items-center gap-1 text-[15px] font-bold"><span className="truncate">{p.display_name}</span>{p.verified && <VerifiedBadge type={p.account_type} size={16} title={lang === "en" ? "Verified account" : "Compte vérifié"} />}</span>
                   <span className="block truncate text-[14px] text-muted">@{p.handle}</span>
                 </span>
                 <span className={`flex h-6 w-6 flex-none items-center justify-center rounded-full border ${isPicked(p.id) ? "border-green bg-green text-white" : "border-line"}`}>{isPicked(p.id) && <I.check className="h-4 w-4" />}</span>

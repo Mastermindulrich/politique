@@ -7,6 +7,7 @@ import { getLang } from "@/lib/lang";
 import { CATEGORY_LABEL, EDITION_NOTICE, builtEditions, library, libraryById, upcoming, type LibraryCategory } from "@/lib/library";
 import { getViewer } from "@/lib/supabase/server";
 import { LibraryPicker } from "./picker";
+import { EDITION_NOTICE_EN, UPCOMING_EN, libraryIn } from "@/lib/library-en";
 
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,8 +22,9 @@ export default async function LibraryPage() {
   const lang = viewer?.lang ?? (await getLang());
   const fr = lang === "fr";
   const built = builtEditions.editions as Record<string, { pages: number; bytes: number; articles: number }>;
-  const editions = library.filter((e) => e.edition && built[e.id]);
-  const constitution = libraryById.get("constitution")!;
+  const shelf = library.map((e) => libraryIn(e, lang));
+  const editions = shelf.filter((e) => e.edition && built[e.id]);
+  const constitution = libraryIn(libraryById.get("constitution")!, lang);
   const cBuilt = built.constitution;
 
   return (
@@ -74,7 +76,7 @@ export default async function LibraryPage() {
       )}
 
       {ORDER.map((cat) => {
-        const items = library.filter((e) => e.category === cat);
+        const items = shelf.filter((e) => e.category === cat);
         if (!items.length) return null;
         return (
           <section key={cat} className="border-b border-line">
@@ -117,10 +119,10 @@ export default async function LibraryPage() {
 
       <section className="border-b border-line px-4 py-5">
         <h3 className="text-[13px] font-bold uppercase tracking-[0.12em] text-muted">{fr ? "Bientôt dans la bibliothèque" : "Coming to the library"}</h3>
-        <ul className="mt-2 flex flex-wrap gap-2">{upcoming.map((u) => <li key={u} className="rounded-full border border-line px-3.5 py-1.5 text-[14px] font-semibold leading-snug">{u}</li>)}</ul>
+        <ul className="mt-2 flex flex-wrap gap-2">{(fr ? upcoming : UPCOMING_EN).map((u) => <li key={u} className="rounded-full border border-line px-3.5 py-1.5 text-[14px] font-semibold leading-snug">{u}</li>)}</ul>
       </section>
 
-      <p className="px-4 py-5 text-[12px] leading-relaxed text-muted">{EDITION_NOTICE}</p>
+      <p className="px-4 py-5 text-[12px] leading-relaxed text-muted">{fr ? EDITION_NOTICE : EDITION_NOTICE_EN}</p>
     </>
   );
 }

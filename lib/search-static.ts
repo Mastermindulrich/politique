@@ -8,6 +8,7 @@ import { demarches } from "@/lib/demarches";
 import { demarcheIn } from "@/lib/demarches-en";
 import { DOC_LABEL, USEFUL_NUMBERS } from "@/lib/everyday";
 import { library } from "@/lib/library";
+import { taglineIn } from "@/lib/communes-en";
 
 export type Hit = { href: string; title: string; hint: string; external?: boolean };
 export type StaticResults = { services: Hit[]; demarches: Hit[]; library: Hit[]; communes: Hit[]; numbers: Hit[] };
@@ -74,7 +75,7 @@ export function searchStatic(q: string, lang: "fr" | "en", limit = 6): StaticRes
   const comm = communes
     .filter((c) => matches(q, c.name))
     .slice(0, limit)
-    .map((c) => ({ href: `/decouvertes/${communeSlug(c.id)}`, title: c.name, hint: showcaseById.get(c.id)?.tagline || (lang === "fr" ? "Découvrir la commune" : "Discover the commune") }));
+    .map((c) => ({ href: `/decouvertes/${communeSlug(c.id)}`, title: c.name, hint: (showcaseById.get(c.id) && taglineIn(showcaseById.get(c.id)!.slug, showcaseById.get(c.id)!.tagline, lang)) || (lang === "fr" ? "Découvrir la commune" : "Discover the commune") }));
   const nums = USEFUL_NUMBERS.filter((n) => matches(q, n.name.fr, n.name.en, n.what.fr, n.what.en, n.numbers.join(" ")))
     .slice(0, limit)
     .map((n) => ({ href: "/ma-commune/numeros", title: `${n.name[lang]} · ${n.numbers.join(", ")}`, hint: n.what[lang] }));

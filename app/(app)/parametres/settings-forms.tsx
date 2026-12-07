@@ -15,13 +15,14 @@ import { haptic, hapticsAvailable } from "@/lib/haptics";
 import { signOutAndLeave } from "@/lib/sign-out";
 import { VotingPlaceFields, votingPlaceComplete, type VotingPlace } from "@/app/components/voting-place";
 import { deleteAccount, requestVerification, setReadReceipts, toggleBlock, toggleMute, updatePrefs, updatePrivateProfile, updateProfile, updateProfileImage } from "@/lib/actions";
-import { communes } from "@/lib/ci-geo";
+import { communes, placeName } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
 import { prepareImage } from "@/lib/image-shrink";
 import { uploadDisplayCopy } from "@/lib/display-copy";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import type { AccountType, Official, Profile } from "@/lib/types";
 import { useSafeTransition } from "@/lib/safe-transition";
+import { officialTitle, officialNote } from "@/lib/official-title";
 
 type Lang = "fr" | "en";
 
@@ -177,7 +178,7 @@ export function ProfileForm({ viewer, lang }: { viewer: Profile; lang: Lang }) {
         <span className="label">{t.settings.shownCommune}</span>
         <select className="select" value={commune ?? ""} onChange={(e) => setCommune(e.target.value ? Number(e.target.value) : null)}>
           <option value="">{t.settings.none}</option>
-          {[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          {[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => <option key={c.id} value={c.id}>{placeName(c.name, lang)}</option>)}
         </select>
         <span className="mt-1.5 block text-[13px] leading-relaxed text-muted">
           {lang === "fr"
@@ -353,6 +354,7 @@ const BADGES: Exclude<AccountType, "citoyen">[] = ["elu", "institution", "media"
 
 export type OfficeOption = Pick<Official, "id" | "full_name" | "mandate" | "title" | "institution" | "profile_id" | "personal_profile_id" | "vacant">;
 
+const INSTITUTION_LABEL_EN: Record<string, string> = { presidence: "Presidency", gouvernement: "Government", assemblee: "National Assembly", senat: "Senate", district: "Autonomous districts", region: "Regional councils", commune: "Town halls", prefectoral: "Prefectoral corps" };
 const INSTITUTION_LABEL: Record<string, string> = { presidence: "Présidence", gouvernement: "Gouvernement", assemblee: "Assemblée nationale", senat: "Sénat", district: "Districts autonomes", region: "Conseils régionaux", commune: "Mairies", prefectoral: "Corps préfectoral" };
 
 /**
@@ -473,8 +475,8 @@ export function VerificationForm({ lang, userId, defaultType, defaultName, offic
             <select className="select" value={officialId} onChange={(e) => setOfficialId(e.target.value)}>
               <option value="">{lang === "fr" ? "Ma fonction n'est pas dans la liste" : "My office is not listed"}</option>
               {groups.map((g) => (
-                <optgroup key={g} label={INSTITUTION_LABEL[g] ?? g}>
-                  {choices.filter((o) => (o.institution ?? "autre") === g).map((o) => <option key={o.id} value={o.id}>{o.title || t.officials.mandates[o.mandate]}{o.vacant ? "" : ` · ${o.full_name}`}</option>)}
+                <optgroup key={g} label={(lang === "fr" ? INSTITUTION_LABEL : INSTITUTION_LABEL_EN)[g] ?? g}>
+                  {choices.filter((o) => (o.institution ?? "autre") === g).map((o) => <option key={o.id} value={o.id}>{officialTitle(o.title, lang) || t.officials.mandates[o.mandate]}{o.vacant ? "" : ` · ${o.full_name}`}</option>)}
                 </optgroup>
               ))}
             </select>

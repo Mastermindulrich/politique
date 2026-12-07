@@ -7,7 +7,7 @@ import {
   addPromiseUpdate, answerInterpellation, closeInterpellation, createInterpellation, createPermanence, createPromise,
   createProposition, setPermanenceStatus, setPropositionStatus, toggleInterpellationVote, togglePropositionVote, voteBarometer,
 } from "@/lib/actions";
-import { communes } from "@/lib/ci-geo";
+import { communes, placeName } from "@/lib/ci-geo";
 import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
 import { I } from "./ui/icons";
@@ -271,7 +271,7 @@ export function PropositionForm({ communeId, lang, signedIn }: { communeId: numb
             <span className="label">{t.ideas.commune}</span>
             <select className="select h-10 text-[16px] sm:text-[14px]" required value={commune} onChange={(e) => setCommune(e.target.value ? Number(e.target.value) : "")}>
               <option value="" disabled>—</option>
-              {[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              {[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => <option key={c.id} value={c.id}>{placeName(c.name, lang)}</option>)}
             </select>
             <span className="mt-1.5 block text-[12px] leading-snug text-muted">{lang === "fr" ? "L'idée et sa commune sont publiques. Elles ne disent pas où vous votez : vous pouvez proposer pour n'importe quelle commune." : "The idea and its commune are public. They don't say where you vote: you can propose for any commune."}</span>
           </label>

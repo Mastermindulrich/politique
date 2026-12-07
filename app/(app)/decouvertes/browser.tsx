@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Empty } from "@/app/components/shell/shell";
 import { I } from "@/app/components/ui/icons";
 import { coverTone, districts, fold, photoUrl, showcaseById, showcases, type Showcase } from "@/lib/communes";
+import { taglineIn } from "@/lib/communes-en";
 import { getMyPrivate } from "@/lib/data/people";
 import type { Profile } from "@/lib/types";
 // The pill row is shared with the other browse pages, where it lives.
@@ -50,14 +51,18 @@ export async function DiscoveriesBrowser({ viewer, lang, path, fil, district: ra
   };
   const lowData = Boolean(viewer?.low_data);
   const priv = viewer ? await getMyPrivate().catch(() => null) : null;
-  const mine = showcaseById.get(priv?.vote_commune_id ?? viewer?.shown_commune_id ?? -1);
+  // English readers get each commune's tagline in English; the rest of a page stays in French.
+  const local = (s: Showcase): Showcase => (lang === "en" ? { ...s, tagline: taglineIn(s.slug, s.tagline, lang) } : s);
+  const found = showcaseById.get(priv?.vote_commune_id ?? viewer?.shown_commune_id ?? -1);
+  const mine = found && local(found);
 
   const district = districts.includes(rawDistrict ?? "") ? rawDistrict! : null;
   const q = fold((rawQ ?? "").trim().slice(0, 60));
   const list = showcases
+    .map(local)
     .filter((s) => (!district || s.district === district) && (!q || fold(`${s.name} ${s.department} ${s.region} ${s.tagline}`).includes(q)))
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
-  const featured = showcases.filter((s) => s.featured && s.photos.length);
+  const featured = showcases.filter((s) => s.featured && s.photos.length).map(local);
   const browsing = !district && !q;
 
   return (

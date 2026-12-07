@@ -169,11 +169,15 @@ export function contactEmail(contact: string | null) {
   return (contact ?? "").match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/)?.[0] ?? null;
 }
 
+/** The contract as stored (French, as employers write it) and how English readers see it. */
+export const CONTRACT_EN: Record<string, string> = { CDI: "Permanent contract", CDD: "Fixed-term contract", Stage: "Internship", "Intérim": "Temporary work", "Temps partiel": "Part-time", Freelance: "Freelance", Alternance: "Work-study" };
+export const contractLabel = (c: string, lang: "fr" | "en") => (lang === "fr" ? c : c.split(/\s*(,|&)\s*/).map((p) => CONTRACT_EN[p] ?? p).join(" ").replace(/ ([,&]) /g, (_, s) => (s === "," ? ", " : " & ")));
+
 /** Official places to look for public jobs and exams, always shown (checked 2 December 2026). */
 export const OPPORTUNITY_PORTALS = [
-  { l: "Concours administratifs (guichet unique)", u: "https://gucaci.ciconcours.com/", d: "Inscription, paiement et rendez-vous pour les concours de la Fonction publique." },
-  { l: "Ministère de la Fonction publique", u: "https://www.fonctionpublique.gouv.ci/", d: "Arrêtés d'ouverture, calendriers, résultats." },
-  { l: "Agence Emploi Jeunes", u: "https://agenceemploijeunes.ci/", d: "Offres d'emploi, stages et programmes pour les 16-40 ans." },
+  { l: "Concours administratifs (guichet unique)", u: "https://gucaci.ciconcours.com/", d: "Inscription, paiement et rendez-vous pour les concours de la Fonction publique.", en: ["Civil service exams (one-stop portal)", "Registration, payment and appointments for civil service exams."] },
+  { l: "Ministère de la Fonction publique", u: "https://www.fonctionpublique.gouv.ci/", d: "Arrêtés d'ouverture, calendriers, résultats.", en: ["Ministry of the Civil Service", "Exam notices, timetables, results."] },
+  { l: "Agence Emploi Jeunes", u: "https://agenceemploijeunes.ci/", d: "Offres d'emploi, stages et programmes pour les 16-40 ans.", en: ["Youth Employment Agency", "Jobs, internships and programmes for 16 to 40 year olds."] },
 ];
 
 // --- Document reminders ---------------------------------------------------------------

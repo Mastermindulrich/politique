@@ -33,7 +33,7 @@ export default async function DemarchesPage() {
   const demarcheById = new Map(demarches.map((d) => [d.id, d]));
   const online = demarches.filter((d) => d.mode !== "office").length;
   const priv = viewer ? await getMyPrivate() : null;
-  const place = communeLabel(priv?.vote_commune_id);
+  const place = communeLabel(priv?.vote_commune_id, lang);
 
   return (
     <>

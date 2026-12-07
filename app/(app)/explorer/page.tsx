@@ -9,7 +9,7 @@ import { Empty, Tabs } from "@/app/components/shell/shell";
 import { Avatar } from "@/app/components/ui/avatar";
 import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
-import { communeById, communes } from "@/lib/ci-geo";
+import { communeById, communes, placeName } from "@/lib/ci-geo";
 import { coverTone, photoUrl, showcaseById, showcases } from "@/lib/communes";
 import { fetchByCommune, searchPosts } from "@/lib/data/posts";
 import { loadCommune } from "@/lib/feed-actions";
@@ -20,6 +20,8 @@ import { OPPORTUNITY_LABEL, pharmacyName, type OpportunityKind } from "@/lib/eve
 import { searchStatic, type Hit } from "@/lib/search-static";
 import { CityPicker } from "./city-picker";
 import { Pills } from "./pills";
+import { officialTitle, officialNote } from "@/lib/official-title";
+import { taglineIn } from "@/lib/communes-en";
 
 /** One block of search results that are not people or posts. */
 function HitSection({ title, hits, icon }: { title: string; hits: Hit[]; icon: keyof typeof I }) {
@@ -150,7 +152,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
                     <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><I.landmark className="h-5 w-5" /></span>
                     <span className="min-w-0">
                       <span className="block truncate text-[15px] font-bold">{o.full_name}</span>
-                      <span className="block truncate text-[13px] text-muted">{o.title ?? t.officials.mandates[o.mandate]}{o.party ? ` · ${o.party}` : ""}</span>
+                      <span className="block truncate text-[13px] text-muted">{officialTitle(o.title, lang) ?? t.officials.mandates[o.mandate]}{o.party ? ` · ${o.party}` : ""}</span>
                     </span>
                   </Link>
                 </li>
@@ -221,7 +223,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
             <span className="relative p-3 text-white">
               <span className="block text-[12px] font-semibold uppercase tracking-[0.08em] text-white/85">{lang === "fr" ? (show ? "Découvrir la commune" : "Commune à découvrir") : (show ? "Discover the commune" : "Commune to discover")}</span>
               <span className="block font-display text-[19px] font-bold leading-tight">{disc.name}</span>
-              <span className="line-clamp-1 text-[13px] text-white/90">{disc.tagline}</span>
+              <span className="line-clamp-1 text-[13px] text-white/90">{taglineIn(disc.slug, disc.tagline, lang)}</span>
             </span>
           </span>
         </Link>
@@ -278,7 +280,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
                   <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><I.landmark className="h-5 w-5" /></span>
                   <span className="min-w-0">
                     <span className="block truncate text-[15px] font-bold">{o.full_name}</span>
-                    <span className="block truncate text-[13px] text-muted">{o.title ?? t.officials.mandates[o.mandate]}</span>
+                    <span className="block truncate text-[13px] text-muted">{officialTitle(o.title, lang) ?? t.officials.mandates[o.mandate]}</span>
                   </span>
                 </Link>
               </li>
@@ -314,7 +316,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
           <h2 className="font-display text-[19px] font-bold">{t.explore.byCity}</h2>
           <CityPicker
             label={t.explore.chooseCity}
-            cities={[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => ({ id: c.id, name: c.name }))}
+            cities={[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => ({ id: c.id, name: placeName(c.name, lang) }))}
           />
           {!viewer && <Empty>{lang === "fr" ? "Créez un compte pour suivre vos élus et participer." : "Create an account to follow your officials and take part."}</Empty>}
         </section>

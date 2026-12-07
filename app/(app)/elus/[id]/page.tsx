@@ -19,6 +19,7 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Interpellation, Official, Permanence, Promise_ } from "@/lib/types";
 // The pill row is shared with the other browse pages, where it lives.
 import { Pills } from "@/app/(app)/explorer/pills";
+import { officialNote, officialSource, officialTitle } from "@/lib/official-title";
 
 type Tab = "interpellations" | "promesses" | "permanences" | "posts";
 type PromiseUpdate = { id: string; promise_id: string; author_id: string; new_status: Promise_["status"] | null; text: string; source_url: string | null; created_at: string };
@@ -35,7 +36,9 @@ async function getOfficial(id: string) {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const o = await getOfficial(id);
-  if (!o) return { title: "Élu" };
+  const lang = await getLang();
+  if (!o) return { title: lang === "fr" ? "Élu" : "Official" };
+  if (lang === "en") return { title: `${o.full_name} — ${officialTitle(o.title, lang) ?? "Official"}`, description: `Public questions, promises and live sessions of ${o.full_name} on POLITIQUE.` };
   return { title: `${o.full_name} — ${o.title ?? "Élu"}`, description: `Interpellations, promesses et permanences de ${o.full_name} sur POLITIQUE.` };
 }
 
@@ -213,7 +216,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
 
   return (
     <>
-      <PageHeader title={o.full_name} subtitle={o.title ?? t.officials.mandates[o.mandate]} back="/elus" />
+      <PageHeader title={o.full_name} subtitle={officialTitle(o.title, lang) ?? t.officials.mandates[o.mandate]} back="/elus" />
       <div className="border-b border-line px-4 py-4">
         <div className="flex items-start gap-4">
           <Avatar src={o.profile?.avatar_url ?? o.photo_url} name={o.full_name} size={72} />
@@ -226,8 +229,8 @@ export default async function OfficialPage({ params, searchParams }: { params: P
               {o.vacant ? (lang === "fr" ? "Poste vacant" : "Vacant office") : o.full_name}
               {o.profile && <NameBadge p={{ ...o.profile, account_type: "elu" }} size={22} lang={lang} />}
             </h2>
-            <p className="text-[15px] text-muted">{o.title ?? `${t.officials.mandates[o.mandate]} · ${officialPlace(o, geo)}`}</p>
-            {o.role && <p className="mt-0.5 text-[14px] font-semibold">{o.role}</p>}
+            <p className="text-[15px] text-muted">{officialTitle(o.title, lang) ?? `${t.officials.mandates[o.mandate]} · ${officialPlace(o, geo)}`}</p>
+            {o.role && <p className="mt-0.5 text-[14px] font-semibold">{officialTitle(o.role, lang)}</p>}
             <p className="mt-1 flex flex-wrap gap-x-3 text-[13px] text-muted">
               {o.party && <span>{o.party}</span>}
               <span className="inline-flex items-center gap-1"><I.pin className="h-3.5 w-3.5" />{officialPlace(o, geo)}</span>
@@ -245,7 +248,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
             </span>
           </Link>
         )}
-        {o.vacant && o.note && <p className="mt-3 rounded-xl bg-orange-soft px-3 py-2 text-[14px] text-orange">{o.note}</p>}
+        {o.vacant && o.note && <p className="mt-3 rounded-xl bg-orange-soft px-3 py-2 text-[14px] text-orange">{officialNote(o.note, lang)}</p>}
         {o.personal && (
           <Link href={`/u/${o.personal.handle}`} className="tap-row mt-3 flex items-center gap-3 card px-3 py-2.5">
             <Avatar src={o.personal.avatar_url} name={o.personal.display_name} size={36} />
@@ -291,7 +294,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
         </div>
         {o.source_url && (
           <p className="mt-4 text-[12px] leading-relaxed text-muted">
-            Source{colon(lang)}<a href={o.source_url} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-2 hover:text-ink">{o.source_label ?? o.source_url}</a>
+            Source{colon(lang)}<a href={o.source_url} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-2 hover:text-ink">{officialSource(o.source_label, lang) ?? o.source_url}</a>
             {o.source_checked ? ` · ${lang === "fr" ? "vérifié le" : "checked"} ${formatDate(o.source_checked, lang)}` : ""}.
           </p>
         )}

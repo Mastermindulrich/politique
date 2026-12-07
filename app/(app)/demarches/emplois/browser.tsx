@@ -9,9 +9,10 @@ import { SaveJob } from "@/app/components/jobs";
 import { I } from "@/app/components/ui/icons";
 import { communeById } from "@/lib/ci-geo";
 import { openOpportunitiesCounted } from "@/lib/data/everyday";
-import { OPPORTUNITY_KINDS, OPPORTUNITY_LABEL, OPPORTUNITY_PORTALS, daysLeft, postedAgo, type Opportunity, type OpportunityKind } from "@/lib/everyday";
+import { CONTRACT_EN, OPPORTUNITY_KINDS, OPPORTUNITY_LABEL, OPPORTUNITY_PORTALS, daysLeft, postedAgo, type Opportunity, type OpportunityKind } from "@/lib/everyday";
 import { createClient, getViewerPrivate } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
+
 
 type Lang = "fr" | "en";
 const PAGE = 20;
@@ -51,7 +52,7 @@ export function JobCard({ o, lang, saved, signedIn }: { o: Opportunity; lang: La
         <p className="truncate text-[14px] font-semibold text-muted">{o.organisation}</p>
         <p className="mt-2 flex flex-wrap items-center gap-1.5">
           {o.in_app_apply && <span className="chip bg-green-soft text-green-deep"><I.check className="h-3 w-3" />{fr ? "Postulez ici" : "Apply here"}</span>}
-          {o.contract && <span className="chip bg-line/50 text-ink">{o.contract.split(/\s*(?:,|&)\s*/).slice(0, 2).join(" · ")}</span>}
+          {o.contract && <span className="chip bg-line/50 text-ink">{o.contract.split(/\s*(?:,|&)\s*/).slice(0, 2).map((c) => (fr ? c : CONTRACT_EN[c] ?? c)).join(" · ")}</span>}
           {o.salary && <span className="chip bg-line/50 text-ink">{o.salary}</span>}
           <DeadlineChip deadline={o.deadline} lang={lang} />
           <span className="text-[12.5px] text-muted">{postedAgo(o, lang)}{o.source_label ? ` · ${o.source_label}` : ""}</span>
@@ -172,8 +173,8 @@ export async function JobsBrowser({ viewer, lang, path, fil, sp }: { viewer: Pro
             {OPPORTUNITY_PORTALS.map((p) => (
               <li key={p.u}>
                 <a href={p.u} target="_blank" rel="noopener noreferrer" className="block">
-                  <span className="block text-[14.5px] font-semibold text-green-deep">{p.l} ↗</span>
-                  <span className="block text-[13px] leading-snug text-muted">{p.d}</span>
+                  <span className="block text-[14.5px] font-semibold text-green-deep">{fr ? p.l : p.en[0]} ↗</span>
+                  <span className="block text-[13px] leading-snug text-muted">{fr ? p.d : p.en[1]}</span>
                 </a>
               </li>
             ))}

@@ -184,11 +184,27 @@ export const regionById = new Map(regions.map((r) => [r.id, r]));
 export const departmentById = new Map(departments.map((d) => [d.id, d]));
 export const communeById = new Map(communes.map((c) => [c.id, c]));
 
-export function communeLabel(id: number | null | undefined) {
+export function communeLabel(id: number | null | undefined, lang: "fr" | "en" = "fr") {
   if (!id) return null;
   const c = communeById.get(id);
   if (!c) return null;
   const d = departmentById.get(c.departmentId);
   const r = d && regionById.get(d.regionId);
-  return { commune: c.name, department: d?.name ?? "", region: r?.name ?? "", district: r?.district ?? "" };
+  return { commune: placeName(c.name, lang), department: placeName(d?.name ?? "", lang), region: placeName(r?.name ?? "", lang), district: r?.district ?? "" };
+}
+
+const DIASPORA_EN: Record<string, string> = { Afrique: "Africa", Europe: "Europe", "Amériques": "Americas", "Asie et Océanie": "Asia and Oceania" };
+
+/**
+ * A place's name in the reader's language. Names are proper names and stay as they are;
+ * only the few that carry French words around them change ("District autonome d'Abidjan",
+ * the diaspora entries).
+ */
+export function placeName(name: string, lang: "fr" | "en") {
+  if (lang !== "en" || !name) return name;
+  let m: RegExpMatchArray | null;
+  if ((m = name.match(/^District autonome d(?:e |')(.+)$/))) return `${m[1]} Autonomous District`;
+  if (name === "Diaspora (vote à l'étranger)") return "Diaspora (voting abroad)";
+  if ((m = name.match(/^Diaspora — (.+)$/))) return `Diaspora — ${DIASPORA_EN[m[1]] ?? m[1]}`;
+  return name;
 }

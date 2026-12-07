@@ -25,7 +25,7 @@ export default async function ElectionsPage() {
   const lang = viewer?.lang ?? (await getLang());
   const fr = lang === "fr";
   const priv = viewer ? await getMyPrivate() : null;
-  const place = communeLabel(priv?.vote_commune_id);
+  const place = communeLabel(priv?.vote_commune_id, lang);
 
   return (
     <>

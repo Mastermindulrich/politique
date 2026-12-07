@@ -1,7 +1,7 @@
 "use client";
 
 import Form from "next/form";
-import { communes } from "@/lib/ci-geo";
+import { communes, placeName } from "@/lib/ci-geo";
 import { haptic } from "@/lib/haptics";
 
 type Lang = "fr" | "en";
@@ -29,7 +29,7 @@ export function CommunePicker({ action, communeId, lang, allLabel, keep }: { act
         >
           <option value="">{allLabel ?? (lang === "fr" ? "Toutes les communes" : "All communes")}</option>
           {[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => (
-            <option key={c.id} value={c.id}>{c.name}</option>
+            <option key={c.id} value={c.id}>{placeName(c.name, lang)}</option>
           ))}
         </select>
       </label>
