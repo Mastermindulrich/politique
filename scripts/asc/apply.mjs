@@ -60,6 +60,11 @@ export async function apply({ submit, check }) {
     }
   }
 
+  await step("review notes", async () => {
+    const rd = (await api(`/v1/appStoreVersions/${version}/appStoreReviewDetail`)).data;
+    await api(`/v1/appStoreReviewDetails/${rd.id}`, { method: "PATCH", body: { data: { type: "appStoreReviewDetails", id: rd.id, attributes: { notes: readFileSync(here("./review-notes.txt"), "utf8").trim() } } } });
+  });
+
   await step("age rating", async () => {
     const attributes = {
       alcoholTobaccoOrDrugUseOrReferences: "NONE", contests: "NONE", gamblingSimulated: "NONE", gunsOrOtherWeapons: "NONE",
