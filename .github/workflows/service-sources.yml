@@ -1,0 +1,36 @@
+name: Service sources
+# Every Monday: the links behind démarches, library, job portals and useful numbers still
+# answer, and both on-duty pharmacy lists are still readable. On a problem, one issue
+# "Sources à revérifier" is opened (or updated) with the report. Runs on GitHub because
+# the development container cannot reach most .ci sites.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  pull_request:
+    paths: ["lib/demarches.ts", "lib/library.ts", "lib/everyday.ts", "scripts/check-service-sources.mts", ".github/workflows/service-sources.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: run
+        run: node --experimental-strip-types --import ./tests/alias-loader.mjs scripts/check-service-sources.mts
+        env:
+          REPORT: report.md
+        continue-on-error: true
+      - name: Report in an issue
+        if: steps.run.outcome == 'failure' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search "Sources à revérifier in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file report.md; else gh issue create --title "Sources à revérifier" --body-file report.md; fi
+      - if: steps.run.outcome == 'failure'
+        run: exit 1
