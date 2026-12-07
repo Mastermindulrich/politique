@@ -156,7 +156,7 @@ export function AppSetup({ viewerId, lang }: { viewerId: string; lang: "fr" | "e
 
   const savePrefs = (next: Prefs) => {
     setPrefs(next);
-    void updateNotificationPrefs(next).then(() => window.dispatchEvent(new CustomEvent("politique:prefs", { detail: { sound: next.sound, prefs: next, from: "setup" } })));
+    void updateNotificationPrefs(next).then(() => window.dispatchEvent(new CustomEvent("politique:prefs", { detail: { sound: next.sound, prefs: next, from: "setup" } }))).catch(() => undefined);
   };
 
   const allowNotif = async () => {

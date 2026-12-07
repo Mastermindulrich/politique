@@ -73,6 +73,10 @@ const EDIT_WINDOW = 15 * 60_000;
 /** `at` is a mark (delivered, read) that has reached the moment `iso`. */
 const reached = (at: string | null | undefined, iso: string) => Boolean(at && Date.parse(at) >= Date.parse(iso));
 
+/** A name for a message on screen before the server has given it one; never twice the same. */
+let tmpSeq = 0;
+const nextTmpId = () => `tmp-${Date.now()}-${++tmpSeq}`;
+
 /** A "sending…" copy that this stored row replaces. */
 const isEcho = (tmp: Message, row: Message) => tmp.id.startsWith("tmp-") && tmp.sender_id === row.sender_id && tmp.text === row.text && samePaths(tmp.media, row.media);
 
@@ -83,8 +87,11 @@ const isEcho = (tmp: Message, row: Message) => tmp.id.startsWith("tmp-") && tmp.
 function mergeMessages(current: Message[], rows: Message[]): Message[] {
   const byId = new Map<string, Message>();
   for (const m of current) byId.set(m.id, m);
+  // Only a row that is new here can be the stored copy of a message being sent: an older "ok" already
+  // on screen must not swallow the "ok" just written.
+  const fresh = rows.filter((r) => !byId.has(r.id));
   for (const r of rows) byId.set(r.id, r);
-  const all = Array.from(byId.values()).filter((m) => !m.id.startsWith("tmp-") || !rows.some((r) => isEcho(m, r)));
+  const all = Array.from(byId.values()).filter((m) => !m.id.startsWith("tmp-") || !fresh.some((r) => isEcho(m, r)));
   return all.sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
 }
 
@@ -150,6 +157,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   urlsRef.current = urls;
   const [text, setText] = useState("");
   const [drafts, setDrafts] = useState<Draft[]>([]);
+  // Messages that could not leave (no network), kept in the list with a way to send them again.
+  const [unsent, setUnsent] = useState<Record<string, Message>>({});
   const [menu, setMenu] = useState(false);
   const [touch, setTouch] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -348,7 +357,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
         if (row.sender_id !== viewerId) {
           // Reading further up: the list stays where it is, and the button says how many arrived.
           if (!atBottomRef.current) setBehind((n) => n + 1);
-          void markConversationRead(conversationId);
+          void markConversationRead(conversationId).catch(() => undefined);
           setTyping((t) => {
             if (!t[row.sender_id]) return t;
             const next = { ...t };
@@ -381,11 +390,11 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   useEffect(() => {
     void catchUp();
     // The kept page did not mark the conversation read on the server this time.
-    void markConversationRead(conversationId);
+    void markConversationRead(conversationId).catch(() => undefined);
     const onShow = () => {
       if (document.visibilityState !== "visible") return;
       void catchUp();
-      void markConversationRead(conversationId);
+      void markConversationRead(conversationId).catch(() => undefined);
     };
     document.addEventListener("visibilitychange", onShow);
     window.addEventListener("pageshow", onShow);
@@ -587,7 +596,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       const base = await upload(conversationId, viewerId, { blob: note.blob, name: `vocal-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")}.${ext}`, mime: note.mime, kind: "file" });
       const att: DmAttachment = { ...base, voice: true, duration: Math.round(note.duration * 10) / 10, peaks: note.peaks };
       setUrls((u) => ({ ...u, [att.path]: URL.createObjectURL(note.blob) }));
-      const tmp: Message = { id: `tmp-${Date.now()}`, conversation_id: conversationId, sender_id: viewerId, text: "", media: [att], created_at: new Date().toISOString(), deleted_at: null };
+      const tmp: Message = { id: nextTmpId(), conversation_id: conversationId, sender_id: viewerId, text: "", media: [att], created_at: new Date().toISOString(), deleted_at: null };
       setMessages((m) => [...m, tmp]);
       const r = await sendMessage(conversationId, "", [att]).catch(() => ({ ok: false as const, error: "network" }));
       if (!r.ok) {
@@ -625,6 +634,54 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     }
   }
 
+  /**
+   * Sends a message already shown in the list. When the network fails, the bubble stays with
+   * "Not sent, tap to retry" (as WhatsApp and iMessage do) instead of vanishing, and it goes out by
+   * itself when the connection comes back. A refusal from the server takes the bubble away and
+   * hands the words back through `refused`.
+   */
+  function deliver(tmp: Message, refused?: () => void) {
+    setUnsent((u) => { if (!(tmp.id in u)) return u; const n = { ...u }; delete n[tmp.id]; return n; });
+    start(async () => {
+      const r = await sendMessage(conversationId, tmp.text, (tmp.media ?? []) as DmMedia[], tmp.reply_to ?? null).catch(() => ({ ok: false as const, error: "network" }));
+      if (!r.ok) {
+        haptic("error");
+        if (r.error === "network") {
+          setUnsent((u) => ({ ...u, [tmp.id]: tmp }));
+          return;
+        }
+        setError(errorText(r.error, lang, t.common.error));
+        setMessages((m) => m.filter((x) => x.id !== tmp.id));
+        refused?.();
+        return;
+      }
+      const id = r.data!.id;
+      setMessages((m) => (m.some((x) => x.id === id) ? m.filter((x) => x.id !== tmp.id) : m.map((x) => (x.id === tmp.id ? { ...x, id } : x))));
+    });
+  }
+  const unsentRef = useRef(unsent);
+  unsentRef.current = unsent;
+  // Back online: what did not leave goes now, in the order it was written.
+  useEffect(() => {
+    const again = () => {
+      const shown = new Set(messagesRef.current.map((m) => m.id));
+      const all = Object.values(unsentRef.current).filter((m) => shown.has(m.id)).sort((a, b) => a.created_at.localeCompare(b.created_at));
+      for (const m of all) deliver(m);
+    };
+    window.addEventListener("online", again);
+    return () => window.removeEventListener("online", again);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Leaving with words that never left: they wait in the message box of this conversation.
+  useEffect(() => () => {
+    const lost = Object.values(unsentRef.current).filter((m) => m.text.trim()).map((m) => m.text.trim());
+    if (lost.length) setDraft(conversationId, [...lost, getDraft(conversationId)].filter((x) => x.trim()).join("\n"));
+  }, [conversationId]);
+  function dropUnsent(id: string) {
+    haptic("light");
+    setUnsent((u) => { const n = { ...u }; delete n[id]; return n; });
+    setMessages((m) => m.filter((x) => x.id !== id));
+  }
+
   function send() {
     if (!canSend) return;
     if (editing) {
@@ -648,7 +705,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       return next;
     });
     const quoted = replyTo;
-    const tmp: Message = { id: `tmp-${Date.now()}`, conversation_id: conversationId, sender_id: viewerId, text: body, media, created_at: new Date().toISOString(), deleted_at: null, reply_to: quoted?.id ?? null };
+    const tmp: Message = { id: nextTmpId(), conversation_id: conversationId, sender_id: viewerId, text: body, media, created_at: new Date().toISOString(), deleted_at: null, reply_to: quoted?.id ?? null };
     setMessages((m) => [...m, tmp]);
     setText("");
     setReplyTo(null);
@@ -657,19 +714,12 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     clearDraft(conversationId);
     if (areaRef.current) areaRef.current.style.height = "";
     setDrafts((d) => d.filter((x) => x.status === "error"));
-    start(async () => {
-      const r = await sendMessage(conversationId, body, media, quoted?.id).catch(() => ({ ok: false as const, error: "network" }));
-      if (!r.ok) {
-        haptic("error");
-        setError(errorText(r.error, lang, t.common.error));
-        setMessages((m) => m.filter((x) => x.id !== tmp.id));
-        setText(body);
-        setReplyTo(quoted);
-        setDrafts((d) => [...sent.filter((x) => x.status === "done"), ...d]);
-        return;
-      }
-      const id = r.data!.id;
-      setMessages((m) => (m.some((x) => x.id === id) ? m.filter((x) => x.id !== tmp.id) : m.map((x) => (x.id === tmp.id ? { ...x, id } : x))));
+    deliver(tmp, () => {
+      // Refused for good (blocked, not allowed): the words go back in the box, after anything
+      // typed since, and the photos back above it.
+      setText((cur) => (cur.trim() ? `${body}\n${cur}` : body));
+      setReplyTo((r) => r ?? quoted);
+      setDrafts((d) => [...sent.filter((x) => x.status === "done"), ...d]);
     });
     // One message after another without the keyboard sliding away in between.
     areaRef.current?.focus({ preventScroll: true });
@@ -785,7 +835,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     haptic("light");
     const quoted = replyTo;
     setReplyTo(null);
-    const tmp: Message = { id: `tmp-${Date.now()}`, conversation_id: conversationId, sender_id: viewerId, text: "", media: [item], created_at: new Date().toISOString(), deleted_at: null, reply_to: quoted?.id ?? null };
+    const tmp: Message = { id: nextTmpId(), conversation_id: conversationId, sender_id: viewerId, text: "", media: [item], created_at: new Date().toISOString(), deleted_at: null, reply_to: quoted?.id ?? null };
     setMessages((m) => [...m, tmp]);
     start(async () => {
       const r = await sendMessage(conversationId, "", [item], quoted?.id).catch(() => ({ ok: false as const, error: "network" }));
@@ -1028,7 +1078,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
             const gif = gifOf(m.media);
             const jumbo = !atts.length && isJumboEmoji(m.text);
             const rx = reactions.filter((r) => r.message_id === m.id);
-            const pending = m.id.startsWith("tmp-");
+            const failed = m.id in unsent;
+            const pending = m.id.startsWith("tmp-") && !failed;
             // Corner on the sender's side: round at the top of a group, flat in the middle, tail at the end.
             const corner = mine
               ? `${first ? "" : "rounded-tr-lg"} ${last ? "rounded-br-md" : "rounded-br-lg"}`
@@ -1088,7 +1139,17 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                     )}
                   </div>
                   {rx.length > 0 && <ReactionChips items={rx} viewerId={viewerId} mine={mine} lang={lang} onOpen={() => setDetailsFor(m.id)} />}
-                  {last ? (
+                  {failed ? (
+                    <span className="mt-0.5 flex items-center gap-1 px-1 text-[12px] font-medium text-orange">
+                      <button type="button" onClick={() => { haptic("light"); deliver(m); }} className="tap inline-flex items-center gap-1 rounded-full py-1 pl-1 pr-2 active:scale-95">
+                        <span aria-hidden="true" className="flex h-4 w-4 items-center justify-center rounded-full bg-orange text-[11px] font-bold leading-none text-white">!</span>
+                        {lang === "fr" ? "Non envoyé · Réessayer" : "Not sent · Retry"}
+                      </button>
+                      <button type="button" aria-label={t.messages.delete} onClick={() => dropUnsent(m.id)} className="tap rounded-full p-1 text-muted active:scale-90">
+                        <I.x className="h-3.5 w-3.5" />
+                      </button>
+                    </span>
+                  ) : last ? (
                     <span className={`mt-0.5 px-1 text-[11px] text-muted ${mine ? "text-right" : ""}`}>
                       {pending ? t.messages.sending : fmtTime(m.created_at)}
                       {m.edited_at && !pending && <> · {t.messages.edited}</>}

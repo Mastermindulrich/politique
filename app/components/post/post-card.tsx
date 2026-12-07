@@ -128,7 +128,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
           onClick={() => {
             haptic();
             setDismissed(false);
-            void setNotInterested(post.id, false);
+            void setNotInterested(post.id, false).catch(() => undefined);
           }}
         >
           {L[lang].undo}
@@ -156,7 +156,10 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     };
     start(async () => {
       const r = await toggleLike(post.id, on);
-      if (!r.ok) undo();
+      if (!r.ok) {
+        undo();
+        toast({ text: w.failed, error: true });
+      }
     }, undo);
   }
   function repost() {

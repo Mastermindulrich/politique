@@ -154,7 +154,7 @@ async function page(event) {
     return res;
   });
   const saved = await c.match(key).catch(() => null);
-  if (!saved) return network;
+  if (!saved) return network.catch(() => offlinePage(req.url));
   // A saved copy exists: the network has PAGE_WAIT ms, then the copy is shown. A server error
   // (5xx) is not a better answer than the copy either.
   const late = new Promise((resolve) => setTimeout(() => resolve("late"), PAGE_WAIT));
@@ -167,9 +167,38 @@ async function page(event) {
   return saved;
 }
 
+/**
+ * The screen shown when a page is opened with no network and no copy of it is kept (the site, or a
+ * page the app never opened): instead of the browser's own error page or a blank white screen in
+ * the app, a POLITIQUE screen that says what happened and opens the page by itself once the
+ * connection is back. Nothing here is cached; it exists only inside this file.
+ */
+function offlinePage(url) {
+  const en = /^en\b/i.test((self.navigator && self.navigator.language) || "");
+  const t = en
+    ? { title: "No connection", body: "This page needs the internet. It will open by itself as soon as the connection is back.", retry: "Try again", back: "Back" }
+    : { title: "Pas de connexion", body: "Cette page a besoin d'internet. Elle s'ouvrira d'elle-même dès le retour de la connexion.", retry: "Réessayer", back: "Retour" };
+  const html = `<!doctype html><html lang="${en ? "en" : "fr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A7A4A"><title>POLITIQUE · ${t.title}</title>
+<style>:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top));font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fff;color:#0f1419}
+@media (prefers-color-scheme:dark){body{background:#000;color:#e7e9ea}p{color:#8b98a5!important}.ghost{border-color:#2f3336!important;color:#e7e9ea!important}}
+main{max-width:340px;text-align:center}svg{display:block;margin:0 auto 18px}h1{font-size:22px;margin:0 0 8px}p{margin:0 0 22px;color:#536471}
+button{font:inherit;font-weight:700;border-radius:999px;padding:12px 22px;border:0;margin:4px;cursor:pointer}.go{background:#0A7A4A;color:#fff}.ghost{background:transparent;border:1px solid #cfd9de;color:#0f1419}</style></head>
+<body><main><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0A7A4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M9.6 5.2A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.4-2M12.8 9.6A10 10 0 0 1 19 12.5M8.5 16.1a5 5 0 0 1 5.6-.6M12 20h.01M3 3l18 18"/></svg>
+<h1>${t.title}</h1><p>${t.body}</p><button class="go" onclick="location.reload()">${t.retry}</button>${"<button class=\"ghost\" onclick=\"history.length>1?history.back():location.assign('/')\">" + t.back + "</button>"}</main>
+<script>addEventListener("online",function(){location.reload()});setInterval(function(){if(navigator.onLine)fetch(${JSON.stringify(url)},{method:"HEAD",cache:"no-store"}).then(function(r){if(r.ok)location.reload()}).catch(function(){})},5000)</script></body></html>`;
+  return new Response(html, { status: 503, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+}
+
 self.addEventListener("fetch", (event) => {
-  if (!IN_APP) return;
   const req = event.request;
+  // The website keeps plain browser caching; only a page that cannot be reached at all gets the
+  // offline screen above instead of the browser's error page.
+  if (!IN_APP) {
+    if (req.mode === "navigate" && req.method === "GET" && new URL(req.url).origin === self.location.origin) {
+      event.respondWith(fetch(req).catch(() => offlinePage(req.url)));
+    }
+    return;
+  }
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin === self.location.origin) {

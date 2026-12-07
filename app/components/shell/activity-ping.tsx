@@ -18,7 +18,7 @@ export function ActivityPing() {
       } catch {
         // storage refused (private browsing): the interval below still keeps it rare
       }
-      void pingActivity(nativePlatform() ?? "web");
+      void pingActivity(nativePlatform() ?? "web").catch(() => undefined);
     };
     ping();
     const id = window.setInterval(ping, 60_000);

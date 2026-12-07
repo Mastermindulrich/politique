@@ -370,6 +370,7 @@ function Preview({ c, lang }: { c: Category; lang: Lang }) {
   return (
     <div className="mx-4 rounded-[22px] bg-gradient-to-br from-[#1f7a4d] via-[#2f8f6a] to-[#d98a2b] p-4">
       <div className="glass-thick flex items-start gap-3 rounded-[18px] p-3 shadow-lg">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/icons/icon-192.png" alt="" className="h-9 w-9 flex-none rounded-[9px]" />
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-2">
