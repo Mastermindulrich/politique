@@ -10,6 +10,7 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { demarches } from "@/lib/demarches";
+import { USEFUL_NUMBERS } from "@/lib/everyday";
 import { articleLabel, library, type Edition } from "@/lib/library";
 import { fold } from "@/lib/search-static";
 import { createServiceClient } from "@/lib/supabase/server";
@@ -54,6 +55,11 @@ async function loadCorpus(): Promise<Passage[]> {
       /* an edition that fails to load is skipped */
     }
   }
+  // Emergency and service numbers are claims people pass around ("the police is 111"): the
+  // checked list is part of what the assistant knows.
+  for (const n of USEFUL_NUMBERS) {
+    out.push({ doc: "Numéros utiles POLITIQUE", ref: n.name.fr, url: n.source, text: `${n.name.fr} : ${n.numbers.join(", ")}. ${n.what.fr}.` });
+  }
   for (const d of demarches) {
     out.push({ doc: "Démarches POLITIQUE", ref: d.title, url: d.source, text: [d.summary, d.organisme, d.cost, d.delay, d.where, (d.pieces ?? []).join("; "), d.note].filter(Boolean).join("\n") });
   }
@@ -61,6 +67,31 @@ async function loadCorpus(): Promise<Passage[]> {
 }
 
 const STOP = new Set("le la les un une des du de d l et ou a au aux en dans sur pour par avec est sont que qui quoi ce cet cette ces il elle ils elles on nous vous je tu se sa son ses leur leurs pas ne plus tout tous the of and to is are in on for vrai faux politique".split(" "));
+/** The official prices in force now, as an extract (fuel prices are a frequent claim). */
+async function priceExtract(svc: NonNullable<ReturnType<typeof createServiceClient>>): Promise<string> {
+  const today = new Date().toISOString().slice(0, 10);
+  const { data } = await svc.from("price_notices").select("product, label, unit, price_fcfa, valid_from, valid_to, source_url").lte("valid_from", today).order("valid_from", { ascending: false }).limit(40);
+  const seen = new Set<string>();
+  const lines: string[] = [];
+  for (const r of (data ?? []) as { product: string; label: string; unit: string; price_fcfa: number; valid_from: string; valid_to: string | null; source_url: string | null }[]) {
+    if (seen.has(r.product)) continue;
+    seen.add(r.product);
+    lines.push(`${r.label} : ${Number(r.price_fcfa)} FCFA par ${r.unit}, du ${r.valid_from}${r.valid_to ? ` au ${r.valid_to}` : ""}`);
+  }
+  return lines.length ? `[Prix officiels plafonds en vigueur, POLITIQUE] (https://www.politique-ci.com/ma-commune/prix)\n${lines.join("\n")}` : "";
+}
+
+/**
+ * Keeps only the sources the assistant actually had in front of it: the extracts it was given,
+ * POLITIQUE's own pages, and the pages its web searches returned. A URL it wrote from memory
+ * (which can be wrong or invented) is dropped rather than shown as a source.
+ */
+export function seenSources(sources: string[], seen: Set<string>): string[] {
+  const norm = (u: string) => u.replace(/^https:\/\/(www\.)?/, "").replace(/[#?].*$/, "").replace(/\/$/, "");
+  const known = new Set([...seen].map(norm));
+  return sources.filter((u) => /^https:\/\/(www\.)?politique-ci\.com\//.test(u) || known.has(norm(u)));
+}
+
 /** The passages sharing the most (rare) words with the question and the thread. */
 export async function retrieve(query: string, k = 14): Promise<Passage[]> {
   const words = [...new Set(fold(query).split(" ").filter((w) => w.length > 2 && !STOP.has(w)))];
@@ -162,7 +193,8 @@ export async function answerSummons(postId: string): Promise<void> {
     const thread = chain.map(line).join("\n---\n") + (quoted ? `\n--- Publication citée ---\n${line(quoted)}` : "");
 
     const passages = await retrieve(all.map((p) => p.text).join(" "));
-    const extracts = passages.map((p) => `[${p.doc}, ${p.ref}] (${p.url})\n${p.text.slice(0, 1500)}`).join("\n\n");
+    const prices = /carburant|essence|super|gasoil|gas-oil|p[eé]trole|gaz|butane|prix|litre|fuel|price/i.test(thread) ? await priceExtract(svc) : "";
+    const extracts = [prices, ...passages.map((p) => `[${p.doc}, ${p.ref}] (${p.url})\n${p.text.slice(0, 1500)}`)].filter(Boolean).join("\n\n");
     const today = new Date().toISOString().slice(0, 10);
 
     const api = new Anthropic({ timeout: 120_000, maxRetries: 1 });
@@ -189,6 +221,11 @@ export async function answerSummons(postId: string): Promise<void> {
       await done("failed", { detail: `unparsed (${response.stop_reason})` });
       return;
     }
+    // Sources it saw: the extracts, and every page its searches returned (any "url" in the
+    // tool results and citations).
+    const seen = new Set<string>(passages.map((p) => p.url));
+    for (const m of JSON.stringify(response.content).matchAll(/"url":"(https:[^"]+)"/g)) seen.add(m[1]);
+    answer.sources = seenSources(answer.sources, seen);
     const lang = asker.lang === "en" ? "en" : "fr";
     const { data: reply, error } = await svc.from("posts").insert({ author_id: bot.id, kind: "reply", text: formatReply(answer, lang), parent_id: post.id, lang }).select("id").single();
     if (error || !reply) {

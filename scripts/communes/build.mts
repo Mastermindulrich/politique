@@ -144,6 +144,20 @@ const slugs = new Set<string>();
 for (const o of out) { if (slugs.has(o.slug)) problems.push(`duplicate slug ${o.slug}`); slugs.add(o.slug); }
 
 writeFileSync(new URL("showcase.json", root), JSON.stringify(out) + "\n");
+// Small id -> [lat, lon] map for distance lookups (nearest on-duty pharmacy, weather), so pages
+// that only need a position do not load the whole showcase. When Wikidata gives no position,
+// the centre already in coords.json (from the commune's Wikipedia article) is kept.
+{
+  const coordsFile = new URL("coords.json", root);
+  const kept: Record<string, [number, number]> = existsSync(coordsFile) ? JSON.parse(readFileSync(coordsFile, "utf8")) : {};
+  const coords: Record<string, [number, number]> = {};
+  for (const o of out as { id: number; coords: { lat: number; lon: number } | null }[]) {
+    const c = o.coords ? [Math.round(o.coords.lat * 1000) / 1000, Math.round(o.coords.lon * 1000) / 1000] as [number, number] : kept[String(o.id)];
+    if (c) coords[String(o.id)] = c;
+    else problems.push(`no position for commune ${o.id}`);
+  }
+  writeFileSync(coordsFile, JSON.stringify(coords));
+}
 console.log(`${out.length} showcases, ${out.reduce((a, o) => a + o.photos.length, 0)} photos`);
 if (problems.length) {
   console.log(problems.join("\n"));

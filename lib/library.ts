@@ -42,8 +42,9 @@ export const library: LibraryEntry[] = [
     category: "fondamental",
     reference: "Loi n° 2016-886 du 8 novembre 2016, modifiée par les lois constitutionnelles n° 2020-348 du 19 mars 2020 et n° 2023-693 du 25 juillet 2023",
     summary: "La loi fondamentale : droits et devoirs, Président et vice-Président de la République, Gouvernement, Parlement, justice, Conseil constitutionnel, collectivités territoriales et révision.",
-    officialUrl: "https://www.assnat.ci/CONSTITUTION.pdf",
-    officialLabel: "Assemblée nationale",
+    // assnat.ci/CONSTITUTION.pdf answers 404 since December 2026 (weekly source check).
+    officialUrl: "https://conseil-constitutionnel.ci/lois-et-decrets/la-constitution",
+    officialLabel: "Conseil constitutionnel",
     edition: { version: "Texte en vigueur au 15 novembre 2026" },
   },
   {

@@ -12,13 +12,38 @@ export async function activeAlerts(supabase: SupabaseClient, communeId: number |
   return (data ?? []) as CommuneAlert[];
 }
 
-/** This week's on-duty pharmacies, for one commune or all. */
+/**
+ * The on-duty pharmacies in force now, for one commune or all. A week's list runs Saturday 8 AM
+ * to the next Saturday 8 AM but is published as "Saturday to Friday"; until the new list is in,
+ * last week's stays (it is still the one in force on Saturday morning, and the best there is
+ * after). Of each list (Abidjan, interior) only its newest week is kept.
+ */
 export async function pharmaciesNow(supabase: SupabaseClient, communeId: number | null): Promise<Pharmacy[]> {
   const d = today();
-  let q = supabase.from("pharmacies_garde").select("*").lte("starts_on", d).gte("ends_on", d);
+  const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+  let q = supabase.from("pharmacies_garde").select("*").lte("starts_on", d).gte("ends_on", yesterday);
   if (communeId) q = q.eq("commune_id", communeId);
-  const { data } = await q.order("zone").order("name").limit(400);
-  return (data ?? []) as Pharmacy[];
+  // The newest week of each list is decided over the whole list, not the commune's rows: a commune
+  // with no pharmacy on duty this week must show none, not last week's.
+  const weeks = communeId
+    ? supabase.from("pharmacies_garde").select("source_url,source_label,starts_on").lte("starts_on", d).gte("ends_on", yesterday).order("starts_on", { ascending: false }).limit(600)
+    : null;
+  const [{ data }, w] = await Promise.all([q.order("zone").order("name").limit(600), weeks]);
+  const rows = (data ?? []) as Pharmacy[];
+  const newest = new Map<string, string>();
+  for (const r of ((w?.data ?? rows) as Pick<Pharmacy, "source_url" | "source_label" | "starts_on">[])) {
+    const k = r.source_url ?? r.source_label;
+    if ((newest.get(k) ?? "") < r.starts_on) newest.set(k, r.starts_on);
+  }
+  return rows.filter((r) => newest.get(r.source_url ?? r.source_label) === r.starts_on);
+}
+
+/** Which communes have an on-duty pharmacy in force now (for "nearest town with one"). */
+export async function pharmacyCommunes(supabase: SupabaseClient): Promise<Map<number, number>> {
+  const all = await pharmaciesNow(supabase, null);
+  const out = new Map<number, number>();
+  for (const r of all) if (r.commune_id) out.set(r.commune_id, (out.get(r.commune_id) ?? 0) + 1);
+  return out;
 }
 
 /** The latest official price of each product. */
@@ -31,7 +56,7 @@ export async function currentPrices(supabase: SupabaseClient): Promise<PriceNoti
     seen.add(r.product);
     out.push({ ...r, price_fcfa: Number(r.price_fcfa) });
   }
-  const order = ["super", "gasoil", "petrole", "butane_6", "butane_12"];
+  const order = ["super", "gasoil", "petrole", "butane_6", "butane_12", "butane_15", "butane_17", "butane_25", "butane_28"];
   return out.sort((a, b) => (order.indexOf(a.product) + 1 || 99) - (order.indexOf(b.product) + 1 || 99));
 }
 

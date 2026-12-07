@@ -154,6 +154,8 @@ const ABIDJAN_ZONES: [RegExp, string][] = [
   [/^KOUMASSI/, "Koumassi"], [/^MARCORY/, "Marcory"], [/^PLATEAU/, "Plateau"], [/^PORT[ -]BOUET/, "Port-Bouët"],
   [/^TREICHVILLE/, "Treichville"], [/^YOPOUGON/, "Yopougon"], [/^ANYAMA/, "Anyama"], [/^BINGERVILLE/, "Bingerville"],
   [/^SONGON/, "Songon"], [/^ALEPE/, "Alépé"],
+  // Interior towns the list spells differently from the commune's official name.
+  [/^AGNIBILEKROU?$/, "Agnibilékrou"],
 ];
 const byName = new Map(communes.map((c) => [slugify(c.name), c.id]));
 /** The commune of a zone as the weekly list writes it ("COCODY - II PLATEAUX" is Cocody). */
@@ -193,10 +195,34 @@ export function parsePharmacyList(html: string): { starts_on: string; ends_on: s
   return { starts_on: iso(year1, m1, d1), ends_on: iso(year2, m2, d2), rows };
 }
 
-export const PHARMACY_SOURCE = {
-  label: "pharmacies-de-garde.ci",
-  url: "https://www.pharmacies-de-garde.ci/liste-des-pharmacies-de-garde-a-abidjan-votre-permanence/",
-};
+/** The weekly lists read every day: Abidjan's communes, and the towns of the interior. */
+export const PHARMACY_SOURCES = [
+  { key: "abidjan", label: "pharmacies-de-garde.ci", url: "https://www.pharmacies-de-garde.ci/liste-des-pharmacies-de-garde-a-abidjan-votre-permanence/" },
+  { key: "interieur", label: "pharmacies-de-garde.ci", url: "https://www.pharmacies-de-garde.ci/liste-des-pharmacies-de-garde-a-linterieur-votre-permanence/" },
+] as const;
+export const PHARMACY_SOURCE = PHARMACY_SOURCES[0];
+
+const SMALL = new Set(["de", "du", "des", "la", "le", "les", "et", "d", "l", "au", "aux", "en"]);
+/**
+ * "PHARMACIE DE L'INDENIE" → "Pharmacie de l'Indenie". The lists are typed in capitals; read in a
+ * list of forty they shout. Accents the source left out cannot be guessed, so none are added.
+ */
+export function pharmacyName(name: string) {
+  if (/[a-z]/.test(name)) return name;
+  let first = true;
+  return name.toLowerCase().replace(/[a-zà-ÿ0-9]+/g, (w, at: number, all: string) => {
+    const afterApos = at > 0 && /['’]/.test(all[at - 1]);
+    const out = !first && SMALL.has(w) && !afterApos ? w : /^(ii|iii|iv|vi|vii|viii|ix|xi|pk|cie|chu|sicogi|sogefiha)$/.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1);
+    first = false;
+    return out;
+  });
+}
+
+/** Opens the maps app on a search for the pharmacy (the lists give no address, the maps know most). */
+export function directionsHref(p: Pick<Pharmacy, "name" | "zone">) {
+  const town = p.zone.split(/\s+[-+]\s+/)[0];
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${pharmacyName(p.name)}, ${pharmacyName(town)}, Côte d'Ivoire`)}`;
+}
 
 /** "07 78 68 11 74" → "+2250778681174" for tel: links. */
 export function telHref(n: string) {

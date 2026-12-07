@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
 import Link from "next/link";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AlertCard, Tile, fcfa } from "@/app/components/everyday";
+import { WeatherCard, WeatherSkeleton } from "@/app/components/weather-card";
 import { OfficialCard, StatusChip } from "@/app/components/official-card";
 import { PageHeader } from "@/app/components/shell/shell";
 import { I } from "@/app/components/ui/icons";
-import { communeLabel, departmentById, regionById } from "@/lib/ci-geo";
+import { communeById, communeLabel, departmentById, regionById } from "@/lib/ci-geo";
+import { nearestCommunes } from "@/lib/commune-coords";
 import { communeSlug } from "@/lib/communes";
 import { activeAlerts, currentPrices, openOpportunities, pharmaciesNow } from "@/lib/data/everyday";
 import { attachProfiles, getMyPrivate } from "@/lib/data/people";
@@ -50,9 +53,9 @@ export default async function MyCommunePage() {
   const ids = officials.map((o) => o.id);
   const now = new Date().toISOString();
 
-  const [alerts, pharmacies, prices, jobs, interRes, permRes, baroRes, reportsRes] = await Promise.all([
+  const [alerts, allPharmacies, prices, jobs, interRes, permRes, baroRes, reportsRes] = await Promise.all([
     activeAlerts(supabase, cid, 5),
-    cid ? pharmaciesNow(supabase, cid) : Promise.resolve([]),
+    cid ? pharmaciesNow(supabase, null) : Promise.resolve([]),
     currentPrices(supabase),
     openOpportunities(supabase, { communeId: cid, limit: 40 }),
     ids.length ? supabase.from("interpellations").select("*").in("official_id", ids).eq("status", "ouverte").order("upvotes_count", { ascending: false }).limit(4) : Promise.resolve({ data: [] }),
@@ -66,6 +69,9 @@ export default async function MyCommunePage() {
   const reports = (reportsRes.data ?? []) as (Proposition & { kind?: string; category?: ReportCategory | null })[];
   const byId = new Map(officials.map((o) => [o.id, o]));
   const superPrice = prices.find((p) => p.product === "super");
+  const pharmacies = allPharmacies.filter((p) => p.commune_id === cid);
+  // No list for the commune this week: say where the nearest one is.
+  const nearest = cid && pharmacies.length === 0 ? nearestCommunes(cid, allPharmacies.map((p) => p.commune_id).filter((x): x is number => x !== null), 1)[0] : undefined;
   const emergency = USEFUL_NUMBERS.filter((n) => n.group === "urgence").slice(0, 3);
   const q = cid ? `?commune=${cid}` : "";
 
@@ -96,13 +102,18 @@ export default async function MyCommunePage() {
           <h2 className="section-title">{fr ? "Aujourd'hui" : "Today"}</h2>
           <Link href={`/ma-commune/alertes${q}`} className="text-action text-[14px]">{fr ? "Toutes les alertes" : "All alerts"}</Link>
         </div>
+        {cid && (
+          <Suspense fallback={<WeatherSkeleton />}>
+            <WeatherCard communeId={cid} lang={lang} />
+          </Suspense>
+        )}
         {alerts.length > 0 ? (
           <div className="mt-3 space-y-2">{alerts.slice(0, 3).map((a) => <AlertCard key={a.id} a={a} lang={lang} compact />)}</div>
         ) : (
           <p className="mt-2 text-[14px] text-muted">{fr ? "Aucune alerte en cours pour votre commune." : "No current alert for your commune."}</p>
         )}
         <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-          <Tile href={`/ma-commune/pharmacies${q}`} icon="cross" title={fr ? "Pharmacies de garde" : "On-duty pharmacies"} value={cid && pharmacies.length ? String(pharmacies.length) : undefined} hint={cid ? (pharmacies.length ? (fr ? "cette semaine" : "this week") : fr ? "Liste de la semaine" : "This week's list") : fr ? "Par commune" : "By commune"} />
+          <Tile href={`/ma-commune/pharmacies${q}`} icon="cross" title={fr ? "Pharmacies de garde" : "On-duty pharmacies"} value={cid && pharmacies.length ? String(pharmacies.length) : undefined} hint={cid ? (pharmacies.length ? (fr ? "cette semaine" : "this week") : nearest ? `${communeById.get(nearest.id)?.name} · ${Math.round(nearest.km)} km` : fr ? "Liste de la semaine" : "This week's list") : fr ? "Par commune" : "By commune"} />
           <Tile href="/ma-commune/prix" icon="fuel" title={fr ? "Prix du mois" : "Prices this month"} value={superPrice ? fcfa(superPrice.price_fcfa, lang) : undefined} hint={superPrice ? (fr ? "le litre de super" : "per litre of super") : undefined} tone="orange" />
           <Tile href="/ma-commune/numeros" icon="phone" title={fr ? "Numéros utiles" : "Useful numbers"} value="185 · 180 · 170" hint={fr ? "SAMU, pompiers, police" : "Ambulance, fire, police"} tone="ink" />
           <Tile href={`/idees${q}${q ? "&" : "?"}type=signalement`} icon="alert" title={fr ? "Signaler un problème" : "Report a problem"} hint={fr ? "Route, ordures, éclairage…" : "Road, rubbish, lights…"} tone="orange" />

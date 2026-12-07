@@ -24,7 +24,7 @@ export function matches(q: string, ...texts: (string | null | undefined)[]) {
 type Service = { href: string; fr: string; en: string; hint: { fr: string; en: string }; keys: string };
 /** The everyday services, with the words people type to reach them. */
 const SERVICES: Service[] = [
-  { href: "/ma-commune/pharmacies", fr: "Pharmacies de garde", en: "On-duty pharmacies", hint: { fr: "La liste de la semaine, par commune", en: "This week's list, by commune" }, keys: "pharmacie pharmacies garde medicament nuit dimanche sante" },
+  { href: "/ma-commune/pharmacies", fr: "Pharmacies de garde", en: "On-duty pharmacies", hint: { fr: "La liste de la semaine, par commune", en: "This week's list, by commune" }, keys: "pharmacie pharmacies pharmacy chemist garde medicament medicaments nuit dimanche sante ouverte" },
   { href: "/ma-commune/prix", fr: "Prix officiels du carburant et du gaz", en: "Official fuel and gas prices", hint: { fr: "Super, gasoil, pétrole, butane", en: "Petrol, diesel, kerosene, butane" }, keys: "prix carburant essence super sans plomb gasoil gazoil petrole gaz butane bouteille pompe litre" },
   { href: "/ma-commune/numeros", fr: "Numéros utiles", en: "Useful numbers", hint: { fr: "SAMU, pompiers, police, CIE, SODECI", en: "Ambulance, fire, police, power, water" }, keys: "numero numeros urgence telephone appeler samu pompiers police cie sodeci secours" },
   { href: "/ma-commune/alertes", fr: "Alertes de ma commune", en: "Alerts in my commune", hint: { fr: "Coupures, inondations, routes", en: "Cuts, floods, roads" }, keys: "alerte alertes coupure courant electricite eau inondation pluie route delestage" },
@@ -32,12 +32,34 @@ const SERVICES: Service[] = [
   { href: "/demarches/rappels", fr: "Rappels de mes papiers", en: "Document reminders", hint: { fr: "Avant l'expiration de vos documents", en: "Before your documents expire" }, keys: "rappel rappels expiration expire renouveler renouvellement papiers documents cni passeport permis" },
   { href: "/demarches/emplois", fr: "Emplois et concours", en: "Jobs and exams", hint: { fr: "Offres, concours, stages, formations", en: "Offers, exams, internships, training" }, keys: "emploi emplois travail job boulot concours stage stages formation bourse recrutement offre" },
   { href: "/demarches/elections", fr: "Élections", en: "Elections", hint: { fr: "Liste électorale, inscription", en: "Electoral list, registration" }, keys: "election elections vote voter electeur electorale liste inscription cei carte" },
+  { href: "/ma-commune", fr: "Météo de ma commune", en: "Weather in my commune", hint: { fr: "Pluie, chaleur, les prochains jours", en: "Rain, heat, the next days" }, keys: "meteo temps pluie pluies orage orages chaleur temperature prevision previsions weather rain forecast" },
   { href: "/ma-commune", fr: "Ma commune et mes élus", en: "My commune and officials", hint: { fr: "Maire, député, alertes, services", en: "Mayor, MP, alerts, services" }, keys: "ma commune mes elus maire depute mairie" },
   { href: "/bibliotheque", fr: "Bibliothèque des textes", en: "Library of texts", hint: { fr: "Constitution, codes, lois", en: "Constitution, codes, laws" }, keys: "bibliotheque constitution loi lois code codes texte textes" },
 ];
 
+/**
+ * The commune named in a query, and the query without it: "pharmacie de garde bouake" is
+ * Bouaké + "pharmacie de garde". Longest names first, so "Grand-Bassam" wins over "Bassam".
+ */
+const byLength = [...communes].sort((a, b) => b.name.length - a.name.length).map((c) => ({ c, f: fold(c.name) }));
+export function communeInQuery(q: string): { id: number; name: string; rest: string } | null {
+  const fq = ` ${fold(q)} `;
+  for (const { c, f } of byLength) {
+    if (f.length < 3) continue;
+    const at = fq.indexOf(` ${f} `);
+    if (at >= 0) return { id: c.id, name: c.name, rest: (fq.slice(0, at) + " " + fq.slice(at + f.length + 2)).replace(/\b(a|au|de|du|des|d|en|sur|pour|in|at)\b/g, " ").replace(/\s+/g, " ").trim() };
+  }
+  return null;
+}
+
 export function searchStatic(q: string, lang: "fr" | "en", limit = 6): StaticResults {
-  const services = SERVICES.filter((s) => matches(q, s.fr, s.en, s.keys)).slice(0, 4).map((s) => ({ href: s.href, title: s[lang], hint: s.hint[lang] }));
+  let services = SERVICES.filter((s) => matches(q, s.fr, s.en, s.keys)).slice(0, 4).map((s) => ({ href: s.href, title: s[lang], hint: s.hint[lang] }));
+  // "pharmacie bouake": straight to that commune's on-duty pharmacies, first.
+  const place = communeInQuery(q);
+  if (place && place.rest && SERVICES[0] && matches(place.rest, SERVICES[0].fr, SERVICES[0].en, SERVICES[0].keys)) {
+    const hit = { href: `/ma-commune/pharmacies?commune=${place.id}`, title: lang === "fr" ? `Pharmacies de garde à ${place.name}` : `On-duty pharmacies in ${place.name}`, hint: lang === "fr" ? "Cette semaine, ou les plus proches" : "This week, or the nearest" };
+    services = [hit, ...services.filter((h) => h.href !== "/ma-commune/pharmacies")].slice(0, 4);
+  }
   const docKeys = (id: string) => Object.values(DOC_LABEL).filter((d) => d.demarche === id).map((d) => `${d.fr} ${d.en}`).join(" ");
   const dem = demarches
     .filter((d) => matches(q, d.title, d.summary, d.organisme, d.theme, docKeys(d.id)))
