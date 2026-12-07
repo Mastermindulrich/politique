@@ -4,11 +4,11 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { communes } from "@/lib/ci-geo";
 import {
-  ALERT_KINDS, ALERT_LABEL, ALERT_LEVELS, DOC_LABEL, DOC_TYPES, LEVEL_LABEL, OPPORTUNITY_KINDS, OPPORTUNITY_LABEL,
+  ALERT_KINDS, ALERT_LABEL, ALERT_LEVELS, DOC_LABEL, DOC_TYPES, LEVEL_LABEL, 
   REPORT_CATEGORIES, REPORT_LABEL, type DocType, type ReportCategory,
 } from "@/lib/everyday";
 import {
-  cancelAlert, createReportOrIdea, deleteReminder, importPharmacies, publishAlert, publishOpportunity, removeOpportunity, saveReminder, savePrice,
+  cancelAlert, createReportOrIdea, deleteReminder, importPharmacies, publishAlert, saveReminder, savePrice,
 } from "@/lib/everyday-actions";
 import { prepareImage } from "@/lib/image-shrink";
 import { uploadDisplayCopy } from "@/lib/display-copy";
@@ -291,39 +291,3 @@ export function ReminderDelete({ id, lang }: { id: string; lang: Lang }) {
   );
 }
 
-// --- Jobs and opportunities ---------------------------------------------------------------------------
-export function OpportunityForm({ lang }: { lang: Lang }) {
-  const fr = lang === "fr";
-  const { pending, error, run } = useSubmit();
-  const [commune, setCommune] = useState<number | "">("");
-  const [f, setF] = useState({ kind: "emploi", title: "", organisation: "", place: "", description: "", url: "", contact: "", deadline: "", sourceLabel: "" });
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
-  return (
-    <Reveal label={fr ? "Publier une offre" : "Post an offer"} signedIn icon={<I.plus className="h-4 w-4" />}>
-      {(close) => (
-        <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); run(() => publishOpportunity({ ...f, kind: f.kind as (typeof OPPORTUNITY_KINDS)[number], communeId: commune === "" ? null : commune }), close); }}>
-          <h3 className="font-display text-[17px] font-bold">{fr ? "Nouvelle offre" : "New offer"}</h3>
-          <div className="grid gap-2 sm:grid-cols-2">
-            <label><span className="label">{fr ? "Type" : "Type"}</span><select className="select" value={f.kind} onChange={set("kind")}>{OPPORTUNITY_KINDS.map((k) => <option key={k} value={k}>{OPPORTUNITY_LABEL[k][lang]}</option>)}</select></label>
-            <label><span className="label">{fr ? "Commune" : "Commune"}</span><CommuneSelect value={commune} onChange={setCommune} lang={lang} allowNone /></label>
-          </div>
-          <label><span className="label">{fr ? "Intitulé" : "Title"}</span><input className="input" required minLength={5} maxLength={160} value={f.title} onChange={set("title")} /></label>
-          <label><span className="label">{fr ? "Employeur ou organisme" : "Employer or organisation"}</span><input className="input" required minLength={2} maxLength={160} value={f.organisation} onChange={set("organisation")} /></label>
-          <label><span className="label">{fr ? "Lieu précis (facultatif)" : "Exact place (optional)"}</span><input className="input" maxLength={160} value={f.place} onChange={set("place")} /></label>
-          <label><span className="label">{fr ? "Description, conditions, pièces à fournir" : "Description, requirements"}</span><textarea className="textarea" maxLength={4000} value={f.description} onChange={set("description")} /></label>
-          <div className="grid gap-2 sm:grid-cols-2">
-            <label><span className="label">{fr ? "Lien pour postuler (https)" : "Link to apply (https)"}</span><input className="input" type="url" pattern="https://.*" value={f.url} onChange={set("url")} /></label>
-            <label><span className="label">{fr ? "Ou contact (e-mail, téléphone)" : "Or contact"}</span><input className="input" maxLength={200} value={f.contact} onChange={set("contact")} /></label>
-            <label><span className="label">{fr ? "Date limite" : "Deadline"}</span><input className="input" type="date" value={f.deadline} onChange={set("deadline")} /></label>
-            <label><span className="label">{fr ? "Source" : "Source"}</span><input className="input" maxLength={160} value={f.sourceLabel} onChange={set("sourceLabel")} /></label>
-          </div>
-          <FormActions pending={pending} error={error} submit={fr ? "Publier" : "Publish"} onCancel={close} lang={lang} />
-        </form>
-      )}
-    </Reveal>
-  );
-}
-export function RemoveOpportunity({ id, lang }: { id: string; lang: Lang }) {
-  const { pending, run } = useSubmit();
-  return <button type="button" className="text-[13px] font-semibold text-orange hover:underline disabled:opacity-50" disabled={pending} onClick={() => run(() => removeOpportunity(id))}>{lang === "fr" ? "Retirer" : "Remove"}</button>;
-}

@@ -10,6 +10,7 @@ import { loadFollowing, loadForYou } from "@/lib/feed-actions";
 import { t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import { DiscoveriesBrowser } from "../decouvertes/browser";
+import { JobsBrowser } from "../demarches/emplois/browser";
 import { HomeBar } from "./home-bar";
 import { HomeComposer } from "./home-composer";
 import { LivesList } from "@/app/components/live/lives-list";
@@ -20,19 +21,22 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: fr ? "Accueil" : "Home" };
 }
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ fil?: string; district?: string; q?: string }> }) {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ fil?: string; district?: string; q?: string; commune?: string; type?: string; quand?: string; p?: string }> }) {
   const viewer = await getViewer();
   if (!viewer) redirect("/connexion?stale=1");
-  const { fil, district, q } = await searchParams;
+  const sp = await searchParams;
+  const { fil, district, q } = sp;
   const following = fil === "abonnements";
   // Third tab on phones: the commune showcases, a key feature, one tap from home. Wider screens
   // already have Découvertes in the sidebar, so the tab is hidden there.
   const discover = fil === "decouvertes";
   // "En direct": who is live right now, like the Live tab of the big apps (lib/data/lives.ts).
   const live = fil === "direct";
+  // Last panel on the right: jobs and exams (Ulrich, 2026-12-07). Swipe all the way to find work.
+  const jobs = fil === "emplois";
   const t = dict(viewer.lang);
   const supabase = await createClient();
-  const posts = discover || live ? [] : following ? await fetchFollowing(supabase, viewer.id) : await fetchForYou(supabase, viewer.id);
+  const posts = discover || live || jobs ? [] : following ? await fetchFollowing(supabase, viewer.id) : await fetchForYou(supabase, viewer.id);
 
   return (
     <>
@@ -52,15 +56,18 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           dense
           preview={!viewer.low_data}
           items={[
-            { href: "/accueil", label: t.feed.forYou, on: !following && !discover && !live },
+            { href: "/accueil", label: t.feed.forYou, on: !following && !discover && !live && !jobs },
             { href: "/accueil?fil=abonnements", label: t.feed.following, on: following },
             { href: "/accueil?fil=direct", label: viewer.lang === "fr" ? "En direct" : "Live", on: live },
             { href: "/accueil?fil=decouvertes", label: viewer.lang === "fr" ? "Découvertes" : "Discoveries", on: discover, phoneOnly: true },
+            { href: "/accueil?fil=emplois", label: viewer.lang === "fr" ? "Emplois" : "Jobs", on: jobs },
           ]}
         />
       </HomeBar>
 
-      {live ? (
+      {jobs ? (
+        <JobsBrowser viewer={viewer} lang={viewer.lang} path="/accueil" fil="emplois" sp={sp} />
+      ) : live ? (
         <LivesList viewer={viewer} lang={viewer.lang} which="now" />
       ) : discover ? (
         <DiscoveriesBrowser viewer={viewer} lang={viewer.lang} path="/accueil" fil="decouvertes" district={district} q={q} />

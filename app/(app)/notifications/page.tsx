@@ -44,6 +44,8 @@ const ICON: Record<Notification["type"], { icon: keyof typeof I; tone: string }>
   pharmacy: { icon: "cross", tone: "text-green-deep" },
   price: { icon: "fuel", tone: "text-orange" },
   opportunity: { icon: "briefcase", tone: "text-green-deep" },
+  job_application: { icon: "briefcase", tone: "text-orange" },
+  application_update: { icon: "briefcase", tone: "text-green-deep" },
   interpellation_new: { icon: "question", tone: "text-orange" },
   proposition_new: { icon: "bulb", tone: "text-green-deep" },
   permanence: { icon: "calendar", tone: "text-green-deep" },

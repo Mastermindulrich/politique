@@ -66,15 +66,35 @@ export async function priceHistory(supabase: SupabaseClient): Promise<PriceNotic
   return ((data ?? []) as PriceNotice[]).map((r) => ({ ...r, price_fcfa: Number(r.price_fcfa) }));
 }
 
-/** Open opportunities (no deadline or not past), for a commune and the whole country. */
-export async function openOpportunities(supabase: SupabaseClient, opts: { communeId?: number | null; kind?: string | null; q?: string; limit?: number } = {}): Promise<Opportunity[]> {
-  let q = supabase.from("opportunities").select("*").or(`deadline.is.null,deadline.gte.${today()}`);
-  if (opts.communeId) q = q.or(`commune_id.is.null,commune_id.eq.${opts.communeId}`);
+export type JobFilters = { communeId?: number | null; kind?: string | null; q?: string; when?: "week" | null; limit?: number; offset?: number };
+function jobsQuery(supabase: SupabaseClient, opts: JobFilters, count: boolean) {
+  let q = supabase.from("opportunities").select("*", count ? { count: "exact" } : undefined).eq("status", "open").or(`deadline.is.null,deadline.gte.${today()}`);
+  // A commune sees its own offers, the ones that list it among several towns, and country-wide ones.
+  if (opts.communeId) q = q.or(`commune_id.eq.${opts.communeId},areas.cs.{${opts.communeId}},and(commune_id.is.null,areas.is.null)`);
   if (opts.kind) q = q.eq("kind", opts.kind);
+  if (opts.when === "week") q = q.gte("published_on", new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10));
   if (opts.q) {
     const s = opts.q.replace(/[%,()]/g, "");
-    q = q.or(`title.ilike.%${s}%,organisation.ilike.%${s}%,place.ilike.%${s}%`);
+    q = q.or(`title.ilike.%${s}%,organisation.ilike.%${s}%,place.ilike.%${s}%,sector.ilike.%${s}%`);
   }
-  const { data } = await q.order("created_at", { ascending: false }).limit(opts.limit ?? 60);
-  return (data ?? []) as Opportunity[];
+  const from = opts.offset ?? 0;
+  // Offers posted here by verified employers come before indexed ones of the same day.
+  return q.order("published_on", { ascending: false, nullsFirst: false }).order("in_app_apply", { ascending: false }).order("created_at", { ascending: false })
+    .range(from, from + (opts.limit ?? 30) - 1);
+}
+/** Open opportunities (open, no deadline or not past), for a commune and the whole country, newest first. */
+export async function openOpportunities(supabase: SupabaseClient, opts: JobFilters = {}): Promise<Opportunity[]> {
+  const { data } = await jobsQuery(supabase, opts, false);
+  return (data ?? []) as unknown as Opportunity[];
+}
+/** The same list with how many offers match in all (for "552 offres ouvertes" and "Voir plus"). */
+export async function openOpportunitiesCounted(supabase: SupabaseClient, opts: JobFilters = {}): Promise<{ rows: Opportunity[]; total: number }> {
+  const { data, count } = await jobsQuery(supabase, opts, true);
+  const rows = (data ?? []) as unknown as Opportunity[];
+  return { rows, total: count ?? rows.length };
+}
+export async function opportunityById(supabase: SupabaseClient, id: string): Promise<Opportunity | null> {
+  if (!/^[0-9a-f-]{36}$/.test(id)) return null;
+  const { data } = await supabase.from("opportunities").select("*").eq("id", id).maybeSingle();
+  return (data as unknown as Opportunity) ?? null;
 }

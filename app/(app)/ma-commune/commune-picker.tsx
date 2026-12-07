@@ -12,9 +12,10 @@ type Lang = "fr" | "en";
  * fetches the new list without reloading the document. It lives beside "Ma commune" because the
  * daily services are its pages; the jobs board borrows the same picker.
  */
-export function CommunePicker({ action, communeId, lang, allLabel }: { action: string; communeId: number | null; lang: Lang; allLabel?: string }) {
+export function CommunePicker({ action, communeId, lang, allLabel, keep }: { action: string; communeId: number | null; lang: Lang; allLabel?: string; /** Other filters of the page, sent along. */ keep?: Record<string, string> }) {
   return (
     <Form action={action}>
+      {keep && Object.entries(keep).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       <label className="block">
         <span className="sr-only">{lang === "fr" ? "Commune" : "Commune"}</span>
         <select

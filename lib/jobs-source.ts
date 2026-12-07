@@ -1,0 +1,162 @@
+// Reading job boards into our offers. Pure functions, no network: lib/jobs-import.ts fetches and stores.
+//
+// Emploi.ci (robots.txt, 2026-12-07): "Content-Signal: search=yes, use=reference", crawl-delay 10.
+// So we keep what an index may keep, and send people to the board to apply:
+//  title, employer, towns, contract, studies, experience, date, a short excerpt, and the link.
+// Never the full text, never the employer's contact details.
+
+import { communes, slugify } from "@/lib/ci-geo";
+
+export const EMPLOI_CI = {
+  label: "Emploi.ci",
+  list: "https://www.emploi.ci/recherche-jobs-cote-ivoire",
+  applyHow: "Candidature en ligne sur Emploi.ci : bouton « Postuler », CV en PDF ou Word. Aucun frais à payer.",
+} as const;
+
+export type ImportedJob = {
+  external_id: string;
+  kind: "emploi" | "stage";
+  title: string;
+  organisation: string;
+  source_url: string;
+  url: string;
+  description: string;
+  education: string | null;
+  experience: string | null;
+  contract: string | null;
+  place: string | null;
+  commune_id: number | null;
+  areas: number[] | null;
+  published_on: string | null;
+};
+
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", eacute: "é", egrave: "è", agrave: "à", ccedil: "ç", ocirc: "ô", ecirc: "ê", hellip: "…" };
+export function decode(s: string) {
+  return s
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
+}
+const text = (s: string) => decode(s.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+
+/** A short excerpt, cut on a word, as an index may show. */
+export function excerpt(s: string, max = 240) {
+  const t = s.replace(/\.\.\.\s*$/, "").replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), max - 30)).replace(/[\s,;:.–-]+$/, "")}…`;
+}
+
+const ABIDJAN = communes.filter((c) => c.departmentId === 1).map((c) => c.id);
+const BY_SLUG = new Map(communes.map((c) => [slugify(c.name), c.id]));
+// Spellings the boards use for our communes.
+const ALIASES: Record<string, string> = { "san-pedro": "san-pedro", "grand-bassam": "grand-bassam", "yamoussoukro": "yamoussoukro", "assinie": "assinie-mafia" };
+
+/**
+ * The board's "Région de" list ("Abidjan - Bouaflé - Bouaké & Yamoussoukro") as our communes.
+ * One town: commune_id. Several (or Abidjan's 13 communes): areas. None we know: whole country.
+ */
+export function placeFor(raw: string | null): Pick<ImportedJob, "place" | "commune_id" | "areas"> {
+  if (!raw) return { place: null, commune_id: null, areas: null };
+  const names = raw.split(/\s+-\s+|\s*&\s*|\s*,\s*/).map((s) => s.trim()).filter(Boolean);
+  const ids = new Set<number>();
+  let abroad = false;
+  for (const n of names) {
+    const s = slugify(n);
+    if (s === "abidjan") ABIDJAN.forEach((id) => ids.add(id));
+    else if (s === "international" || s === "etranger") abroad = true;
+    else {
+      const id = BY_SLUG.get(ALIASES[s] ?? s);
+      if (id) ids.add(id);
+    }
+  }
+  const place = names.join(", ").slice(0, 160) || null;
+  // "Toute la Côte d'Ivoire", a long list of regions, or abroad: shown to everyone.
+  if (ids.size === 0 || names.length >= 8 || abroad) return { place, commune_id: null, areas: null };
+  if (ids.size === 1) return { place, commune_id: [...ids][0], areas: null };
+  return { place, commune_id: null, areas: [...ids].sort((a, b) => a - b) };
+}
+
+/** An internship when the title says so, or when the board offers nothing but an internship. */
+/**
+ * Boards end titles with the town ("Comptable Senior - Abidjan", "Superviseur Terrain - Yopougon",
+ * "Commercial Terrain H/F - Abidjan Cocody Danga"). The town is shown apart, so the title loses it,
+ * and when it names one commune of Abidjan the offer is filed under that commune.
+ */
+export function splitTitle(raw: string, where: Pick<ImportedJob, "place" | "commune_id" | "areas">) {
+  const cut = raw.lastIndexOf(" - ");
+  if (cut < 5) return { title: raw, ...where };
+  const tail = raw.slice(cut + 3).trim();
+  const words = tail.split(/[\s,()/]+/).filter(Boolean);
+  const town = (w: string) => { const k = slugify(w); return k === "abidjan" || BY_SLUG.has(ALIASES[k] ?? k) || k === "yopougoun"; };
+  // Also two-word towns: "San Pedro", "Grand Bassam".
+  const first = words.length ? town(words[0]) || (words.length > 1 && town(`${words[0]}-${words[1]}`)) : false;
+  if (!first || tail.length > 60) return { title: raw, ...where };
+  const title = raw.slice(0, cut).trim();
+  if (title.length < 5) return { title: raw, ...where };
+  const inAbidjan = new Set(ABIDJAN);
+  const named = [...new Set(words.map((w) => BY_SLUG.get(slugify(w) === "yopougoun" ? "yopougon" : slugify(w))).filter((id): id is number => Boolean(id) && inAbidjan.has(id!)))];
+  const onlyAbidjan = where.areas?.length === ABIDJAN.length && where.areas.every((id) => inAbidjan.has(id));
+  if (onlyAbidjan && named.length === 1) return { title, place: tail.slice(0, 160), commune_id: named[0], areas: null };
+  return { title, ...where, place: onlyAbidjan && words.length > 1 ? tail.slice(0, 160) : where.place };
+}
+
+const short = (s: string | null) => (s ? s.replace(/Expérience\s+/g, "").replace(/^entre/, "Entre").replace(/^./, (c) => c.toUpperCase()) : s);
+
+export function kindFor(title: string, contract: string | null): ImportedJob["kind"] {
+  if (/\b(stage|stagiaire|internship|intern)\b/i.test(title)) return "stage";
+  const kinds = (contract ?? "").split(/\s*(?:,|&)\s*/).filter(Boolean);
+  return kinds.length > 0 && kinds.every((k) => /^(stage|alternance)$/i.test(k)) ? "stage" : "emploi";
+}
+
+/** Text of a card's excerpt: some employers paste a mail with its style sheet; drop it. */
+export function cleanExcerpt(html: string) {
+  const t = text(html.replace(/<style[\s\S]*?<\/style>/gi, " "));
+  return t.replace(/^(?:[^{}]{0,80}\{[^}]*\}\s*)+/, "").trim();
+}
+
+/** Every offer card of an Emploi.ci listing page. */
+export function parseEmploiCiList(html: string): ImportedJob[] {
+  const out: ImportedJob[] = [];
+  const cards = html.split(/<div class="card card-job[^"]*"/).slice(1);
+  for (const card of cards) {
+    const link = card.match(/<h3><a href="(https:\/\/www\.emploi\.ci\/offre-emploi-cote-ivoire\/[^"]+-(\d+))"[^>]*>([\s\S]*?)<\/a><\/h3>/);
+    if (!link) continue;
+    const [, url, id, rawTitle] = link;
+    const org = card.match(/class="card-job-company[^"]*"[^>]*>([\s\S]*?)<\/a>/)?.[1];
+    const desc = card.match(/<div class="card-job-description">\s*<p>([\s\S]*?)<\/p>/)?.[1] ?? "";
+    const field = (label: RegExp) => {
+      const li = [...card.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]).find((s) => label.test(text(s)));
+      const v = li?.match(/<strong>([\s\S]*?)<\/strong>/)?.[1];
+      return v ? text(v).slice(0, 120) : null;
+    };
+    const date = card.match(/<time datetime="(\d{4}-\d{2}-\d{2})"/)?.[1] ?? null;
+    const fullTitle = text(rawTitle).slice(0, 160);
+    const organisation = (org ? text(org) : "").slice(0, 160) || "Employeur non précisé";
+    if (fullTitle.length < 5) continue;
+    const contract = field(/^Contrat propos/i);
+    const region = field(/^Région de/i);
+    // Offers only abroad (France, Djibouti...) are left out: not what members come for, and the usual bait of job scams.
+    if (region && /^international$/i.test(region.trim())) continue;
+    out.push({
+      external_id: `emploi.ci:${id}`,
+      kind: kindFor(fullTitle, contract),
+      organisation,
+      source_url: url,
+      url,
+      description: excerpt(cleanExcerpt(desc)),
+      education: field(/^Niveau d.études/i),
+      experience: short(field(/^Niveau d.expérience/i)),
+      contract: contract ? contract.slice(0, 80) : null,
+      ...splitTitle(fullTitle, placeFor(region)),
+      published_on: date,
+    });
+  }
+  return out;
+}
+
+/** Number of listing pages, read from the pager ("?page=22" is the 23rd). */
+export function emploiCiPages(html: string) {
+  const nums = [...html.matchAll(/recherche-jobs-cote-ivoire\?page=(\d+)/g)].map((m) => Number(m[1]));
+  return nums.length ? Math.max(...nums) + 1 : 1;
+}

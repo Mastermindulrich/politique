@@ -76,6 +76,7 @@ function places(fr: boolean): Record<string, string> {
     "/messages": "Messages",
     "/decouvertes": fr ? "Découvertes" : "Discoveries",
     "/demarches": fr ? "Démarches" : "Procedures",
+    "/demarches/emplois": fr ? "Emplois" : "Jobs",
     "/bibliotheque": fr ? "Bibliothèque" : "Library",
   };
 }
@@ -313,11 +314,24 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
       path: "/demarches",
       target: mark("demarches-tools"),
       pad: 0,
-      title: t("Rappels, emplois, élections", "Reminders, jobs, elections"),
+      title: t("Rappels et élections", "Reminders and elections"),
       body: t(
-        "« Mes rappels » vous prévient avant l'expiration de vos papiers. « Emplois » réunit les offres et les concours. « Élections » vous aide à vérifier votre inscription sur la liste électorale.",
-        "“Reminders” warns you before your papers expire. “Jobs” gathers offers and public exams. “Elections” helps you check you are on the electoral list.",
+        "« Mes rappels » vous prévient avant l'expiration de vos papiers. « Élections » vous aide à vérifier votre inscription sur la liste électorale. Et « Emplois », que voici.",
+        "“Reminders” warns you before your papers expire. “Elections” helps you check you are on the electoral list. And “Jobs”, coming next.",
       ),
+    },
+    {
+      id: "jobs",
+      chapter: 5,
+      path: "/demarches/emplois",
+      target: mark("jobs"),
+      pad: 0,
+      title: t("Trouvez un emploi, un concours", "Find a job, an exam"),
+      body: t(
+        "Des centaines d'offres relues chaque jour, chacune avec sa source : emplois, concours, stages, formations, bourses. Cherchez par métier et par commune, enregistrez une offre, postulez en un geste.",
+        "Hundreds of offers re-read every day, each with its source: jobs, exams, internships, training, scholarships. Search by trade and commune, save an offer, apply in one gesture.",
+      ),
+      tip: t("Sur l'accueil, balayez tout à droite : les emplois sont le dernier panneau. Vous recrutez ? Publiez vos offres avec un compte vérifié.", "On home, swipe all the way right: jobs are the last panel. Hiring? Post offers with a verified account."),
     },
     {
       id: "library",

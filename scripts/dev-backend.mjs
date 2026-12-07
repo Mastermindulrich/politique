@@ -24,7 +24,7 @@ export async function createDb() {
   const db = new PGlite({ extensions: { citext, pg_trgm, unaccent } });
   await db.exec(`
     create schema auth; create schema storage;
-    create table auth.users (id uuid primary key default gen_random_uuid(), email text unique, phone text, raw_user_meta_data jsonb, created_at timestamptz default now());
+    create table auth.users (id uuid primary key default gen_random_uuid(), email text unique, phone text, phone_confirmed_at timestamptz, raw_user_meta_data jsonb, created_at timestamptz default now());
     create or replace function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
     create or replace function auth.uid() returns uuid language sql stable as $$ select nullif(auth.jwt() ->> 'sub', '')::uuid $$;
     create or replace function auth.role() returns text language sql stable as $$ select auth.jwt() ->> 'role' $$;
@@ -228,7 +228,7 @@ export async function startBackend({ port = PORT, quiet = false } = {}) {
 
   const session = (user) => {
     const exp = Math.floor(Date.now() / 1000) + 30 * 86400;
-    const u = { id: user.id, aud: "authenticated", role: "authenticated", email: user.email, user_metadata: user.raw_user_meta_data || {}, app_metadata: {}, created_at: user.created_at };
+    const u = { id: user.id, aud: "authenticated", role: "authenticated", email: user.email, phone: user.phone || "", phone_confirmed_at: user.phone_confirmed_at || null, user_metadata: user.raw_user_meta_data || {}, app_metadata: {}, created_at: user.created_at };
     return { access_token: mint({ sub: user.id, email: user.email, role: "authenticated", aud: "authenticated", exp }), token_type: "bearer", expires_in: 30 * 86400, expires_at: exp, refresh_token: `r-${user.id}`, user: u };
   };
 

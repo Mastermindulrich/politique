@@ -120,11 +120,11 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       all || focus === "elus" ? supabase.from("officials").select("*").or(`full_name.ilike.%${like}%,title.ilike.%${like}%,party.ilike.%${like}%`).limit(all ? 5 : 30) : none,
       // One search bar for everything: this week's pharmacies and open offers too.
       all && like.length >= 3 ? supabase.from("pharmacies_garde").select("id, name, zone, phone, commune_id").lte("starts_on", today).gte("ends_on", new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)).or(`name.ilike.%${like}%,zone.ilike.%${like}%`).limit(6) : Promise.resolve({ data: [] }),
-      all && like.length >= 3 ? supabase.from("opportunities").select("id, title, organisation, kind").or(`deadline.is.null,deadline.gte.${today}`).or(`title.ilike.%${like}%,organisation.ilike.%${like}%`).limit(5) : Promise.resolve({ data: [] }),
+      all && like.length >= 3 ? supabase.from("opportunities").select("id, title, organisation, kind").eq("status", "open").or(`deadline.is.null,deadline.gte.${today}`).or(`title.ilike.%${like}%,organisation.ilike.%${like}%`).limit(5) : Promise.resolve({ data: [] }),
     ]);
     const found = all ? searchStatic(q, lang) : { services: [], demarches: [], library: [], communes: [], numbers: [] };
     const pharm = ((pharmRes.data ?? []) as { id: string; name: string; zone: string; phone: string | null; commune_id: number | null }[]).map((p) => ({ href: `/ma-commune/pharmacies?commune=${p.commune_id ?? ""}`, title: pharmacyName(p.name), hint: `${pharmacyName(p.zone)}${p.phone ? ` · ${p.phone}` : ""}` }));
-    const jobs = ((jobsRes.data ?? []) as { id: string; title: string; organisation: string; kind: OpportunityKind }[]).map((o) => ({ href: `/demarches/emplois?q=${encodeURIComponent(o.title.slice(0, 60))}`, title: o.title, hint: `${OPPORTUNITY_LABEL[o.kind]?.[lang] ?? ""} · ${o.organisation}` }));
+    const jobs = ((jobsRes.data ?? []) as { id: string; title: string; organisation: string; kind: OpportunityKind }[]).map((o) => ({ href: `/demarches/emplois/${o.id}`, title: o.title, hint: `${OPPORTUNITY_LABEL[o.kind]?.[lang] ?? ""} · ${o.organisation}` }));
     const anyStatic = Object.values(found).some((l) => l.length) || pharm.length > 0 || jobs.length > 0;
     const fr = lang === "fr";
     const profiles = (people.data ?? []) as Profile[];

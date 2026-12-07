@@ -85,15 +85,89 @@ export type Opportunity = {
   title: string;
   organisation: string;
   commune_id: number | null;
+  /** Several towns (an Abidjan offer covers its 13 communes). With commune_id null too: whole country. */
+  areas: number[] | null;
   place: string | null;
   description: string;
   url: string | null;
   contact: string | null;
   deadline: string | null;
   source_label: string | null;
+  source_url: string | null;
+  /** Set on offers indexed from a job board: "emploi.ci:1782593". */
+  external_id: string | null;
+  contract: string | null;
+  education: string | null;
+  experience: string | null;
+  salary: string | null;
+  sector: string | null;
+  apply_how: string | null;
+  published_on: string | null;
+  status: "open" | "closed";
+  closed_reason: string | null;
+  /** The employer takes applications here (verified employers only). */
+  in_app_apply: boolean;
+  applications_count: number;
+  reports_count: number;
   author_id: string | null;
+  is_hidden: boolean;
   created_at: string;
 };
+export const APPLICATION_STATUSES = ["sent", "seen", "shortlisted", "declined", "hired"] as const;
+export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
+export const APPLICATION_LABEL: Record<ApplicationStatus, L> = {
+  sent: { fr: "Envoyée", en: "Sent" },
+  seen: { fr: "Vue par l'employeur", en: "Seen by the employer" },
+  shortlisted: { fr: "Retenue pour la suite", en: "Shortlisted" },
+  declined: { fr: "Non retenue", en: "Not selected" },
+  hired: { fr: "Embauché(e)", en: "Hired" },
+};
+export type OpportunityApplication = {
+  id: string;
+  opportunity_id: string;
+  applicant_id: string;
+  message: string;
+  phone: string | null;
+  cv_path: string | null;
+  cv_name: string | null;
+  status: ApplicationStatus;
+  created_at: string;
+  updated_at: string;
+};
+export const JOB_REPORT_REASONS = ["closed", "scam", "wrong"] as const;
+export type JobReportReason = (typeof JOB_REPORT_REASONS)[number];
+export const JOB_REPORT_LABEL: Record<JobReportReason, L & { help: L }> = {
+  closed: { fr: "L'offre est fermée", en: "The offer is closed", help: { fr: "Poste pourvu, lien mort, date dépassée.", en: "Filled, dead link, past its date." } },
+  scam: { fr: "On me demande de l'argent", en: "I am asked for money", help: { fr: "Frais de dossier, formation payante, « caution » : c'est une arnaque.", en: "Fees, paid training, a “deposit”: that is a scam." } },
+  wrong: { fr: "Une information est fausse", en: "Something is wrong", help: { fr: "Mauvais lieu, mauvais employeur, mauvais contact.", en: "Wrong place, employer or contact." } },
+};
+/** How long ago an offer came out, in words people use. */
+export function postedAgo(o: Pick<Opportunity, "published_on" | "created_at">, lang: "fr" | "en", now = new Date()) {
+  const d = new Date(`${o.published_on ?? o.created_at.slice(0, 10)}T12:00:00Z`);
+  const days = Math.max(0, Math.round((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 12) - d.getTime()) / 86_400_000));
+  const fr = lang === "fr";
+  if (days === 0) return fr ? "Aujourd'hui" : "Today";
+  if (days === 1) return fr ? "Hier" : "Yesterday";
+  if (days < 7) return fr ? `Il y a ${days} jours` : `${days} days ago`;
+  if (days < 31) { const w = Math.round(days / 7); return fr ? `Il y a ${w} semaine${w > 1 ? "s" : ""}` : `${w} week${w > 1 ? "s" : ""} ago`; }
+  const m = Math.round(days / 30);
+  return fr ? `Il y a ${m} mois` : `${m} month${m > 1 ? "s" : ""} ago`;
+}
+/** Days left before the deadline (0 = today), or null. */
+export function daysLeft(deadline: string | null, now = new Date()) {
+  if (!deadline) return null;
+  return Math.round((new Date(`${deadline}T12:00:00Z`).getTime() - Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 12)) / 86_400_000);
+}
+/** A phone number inside a contact line, as a tel: link, when there is one. */
+export function contactPhone(contact: string | null) {
+  const m = (contact ?? "").match(/(?:\+?225[\s.-]?)?(?:\d[\s.-]?){10}/);
+  if (!m) return null;
+  const digits = m[0].replace(/\D/g, "");
+  return `+225${digits.length > 10 ? digits.slice(-10) : digits}`;
+}
+export function contactEmail(contact: string | null) {
+  return (contact ?? "").match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/)?.[0] ?? null;
+}
 
 /** Official places to look for public jobs and exams, always shown (checked 2 December 2026). */
 export const OPPORTUNITY_PORTALS = [

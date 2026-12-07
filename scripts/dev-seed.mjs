@@ -98,6 +98,12 @@ export async function seed(db, files, base = "http://localhost:54321") {
   const dm2 = await as(infos, async () => (await q(`select politique.get_or_create_dm($1) id`, [aya])).rows[0].id);
   await say(infos, dm2, "Bonjour, accepteriez-vous de témoigner pour notre reportage sur l'éclairage public ?", "5 hours");
 
-  console.log("seeded demo data: aya@demo.ci, awa@demo.ci, yao@demo.ci (any 6-digit code)");
+  // Jobs: a verified institution (mairie@demo.ci) takes applications here; Yao has a phone confirmed by
+  // SMS and can apply; Aya has none and is asked to confirm hers.
+  await q(`update auth.users set phone = '2250700000001', phone_confirmed_at = now() where email = 'yao@demo.ci'`);
+  await as(mairie, () => q(`insert into politique.opportunities (kind, title, organisation, commune_id, place, description, deadline, author_id, contract, salary, education, experience, in_app_apply)
+    values ('emploi', 'Agent d''accueil à l''état civil', 'Mairie de Cocody', $1, 'Hôtel de ville', 'Accueillir et orienter les usagers du service de l''état civil, enregistrer les demandes d''actes, tenir le registre des rendez-vous.\n\nProfil : sens du service, bonne expression orale, maîtrise de Word et Excel.', current_date + 12, $2, 'CDD', '180 000 FCFA / mois', 'Bac', 'Débutant accepté', true)`, [cocody.id, mairie]));
+
+  console.log("seeded demo data: aya@demo.ci, awa@demo.ci, yao@demo.ci, mairie@demo.ci (any 6-digit code)");
   return { aya, awa, yao, infos, mariam, kone, p1, p3, p6, dm, grp, ip };
 }
