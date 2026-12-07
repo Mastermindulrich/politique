@@ -240,7 +240,8 @@ export type Notification = {
   type:
     | "like" | "reply" | "repost" | "quote" | "follow" | "mention" | "poll_end"
     | "interpellation_answer" | "official_post" | "verification" | "moderation" | "message" | "following_post"
-    | "alert" | "reminder" | "report_update" | "live";
+    | "alert" | "reminder" | "report_update" | "live"
+    | "pharmacy" | "price" | "opportunity" | "interpellation_new" | "proposition_new" | "permanence" | "context_note" | "message_reaction";
   post_id: string | null;
   ref_id: string | null;
   read_at: string | null;

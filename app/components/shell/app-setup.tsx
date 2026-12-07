@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { haptic } from "@/lib/haptics";
 import { enableNativePush, isNativeApp, nativePushState, pushDiagnostics, reportNative } from "@/lib/native";
-import { DEFAULT_PREFS, type Prefs } from "@/lib/notify";
+import { DEFAULT_PREFS, callsRing, toPrefs, type Prefs } from "@/lib/notify";
 import { updateNotificationPrefs } from "@/lib/notify-actions";
 import { browserClient } from "@/lib/supabase/lazy";
 import { SETUP_DONE } from "@/lib/guide";
@@ -140,8 +140,8 @@ export function AppSetup({ viewerId, lang }: { viewerId: string; lang: "fr" | "e
       void mediaState("microphone").then(setMic);
       void mediaState("camera").then(setCam);
       void browserClient()
-        .then((supabase) => supabase.from("notification_prefs").select("inapp, push, sound, previews, quiet_start, quiet_end").eq("user_id", viewerId).maybeSingle())
-        .then(({ data }: { data: Prefs | null }) => data && setPrefs({ ...DEFAULT_PREFS, ...data }));
+        .then((supabase) => supabase.from("notification_prefs").select("*").eq("user_id", viewerId).maybeSingle())
+        .then(({ data }: { data: Prefs | null }) => data && setPrefs(toPrefs(data)));
     };
     window.addEventListener(OPEN_EVENT, show);
     let done = true;
@@ -171,7 +171,7 @@ export function AppSetup({ viewerId, lang }: { viewerId: string; lang: "fr" | "e
     try {
       localStorage.setItem(DONE_KEY, String(Date.now()));
     } catch {}
-    reportNative("setup-done", { notif, mic, cam, push_messages: prefs.push.messages !== false });
+    reportNative("setup-done", { notif, mic, cam, push_messages: callsRing(prefs) });
     haptic("success");
     setOpen(false);
     // The guides wait for this screen before they offer themselves (app/components/guide).
@@ -236,7 +236,7 @@ export function AppSetup({ viewerId, lang }: { viewerId: string; lang: "fr" | "e
 
         <h2 className="mt-6 text-[13px] font-semibold uppercase tracking-wide text-muted">{t.prefs}</h2>
         <ul className="divide-y divide-line">
-          {pref(t.calls, t.callsHelp, prefs.push.messages !== false, (v) => savePrefs({ ...prefs, push: { ...prefs.push, messages: v } }))}
+          {pref(t.calls, t.callsHelp, callsRing(prefs), (v) => savePrefs({ ...prefs, inapp: { ...prefs.inapp, calls: v || prefs.inapp.calls }, push: { ...prefs.push, calls: v } }))}
           {pref(t.sound, t.soundHelp, prefs.sound, (v) => savePrefs({ ...prefs, sound: v }))}
           {pref(t.previews, t.previewsHelp, prefs.previews, (v) => savePrefs({ ...prefs, previews: v }))}
         </ul>

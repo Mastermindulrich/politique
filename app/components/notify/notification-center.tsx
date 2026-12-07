@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { messagePreview } from "@/lib/dm-media";
 import { describe, hrefFor, type Lang, type NotifType } from "@/lib/notify";
+import { loadDetails } from "@/lib/notify-detail";
 import { type ForegroundPush, clearDelivered, initNative, isNativeApp, setNativeBadge } from "@/lib/native";
 import { forgetDevice, registerWorker, syncPush } from "@/lib/push-client";
 import { browserClient } from "@/lib/supabase/lazy";
@@ -140,14 +141,18 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
           : Promise.resolve({ data: null }),
       ]);
       const a = actor.data as { display_name: string; handle: string; avatar_url: string | null } | null;
+      // Pharmacies, prices, jobs...: say what it is about, as the push and the list do.
+      const d = row.ref_id && row.type !== "message" ? (await loadDetails(supabase, [row]).catch(() => null))?.get(row.ref_id) : undefined;
       const { title, body } = describe({
+        detail: d?.text(lang) ?? null,
+        detailTitle: d?.title?.(lang) ?? null,
         type: row.type,
         actorName: a?.display_name ?? null,
         postText: (post.data as { text: string } | null)?.text ?? null,
         messageText: msg.data ? messagePreview((msg.data as { text: string; media: unknown }).text, (msg.data as { media: unknown }).media, lang) || null : null,
         lang,
       });
-      const toast: Toast = { id: row.id, title, body, href: hrefFor({ ...row, actorHandle: a?.handle }), avatar: a?.avatar_url ?? null, name: a?.display_name ?? "POLITIQUE", type: row.type };
+      const toast: Toast = { id: row.id, title, body, href: hrefFor({ ...row, actorHandle: a?.handle, refHref: d?.href }), avatar: a?.avatar_url ?? null, name: a?.display_name ?? "POLITIQUE", type: row.type };
       recent.current.set(toast.href, Date.now());
       setToasts((t) => [toast, ...t.filter((x) => x.id !== row.id && !(x.id.startsWith("push:") && x.href === toast.href) && !(row.type === "message" && x.type === "message" && x.href === toast.href))].slice(0, MAX_TOASTS));
       if (sound.current && document.visibilityState === "visible") chime(row.type === "message" ? "message" : "other");
@@ -195,6 +200,8 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
         .channel(`notify-${viewerId}`)
         .on("postgres_changes", { event: "INSERT", schema: "politique", table: "notifications", filter: `user_id=eq.${viewerId}` }, (payload: { new: Row }) => {
           const row = payload.new;
+          // A reaction to one's message only rings the phone, like other messaging apps.
+          if (row.type === "message_reaction") return;
           const openChat = row.type === "message" && path.current === `/messages/${row.ref_id}`;
           if (row.type === "message") {
             delivered(row.ref_id);

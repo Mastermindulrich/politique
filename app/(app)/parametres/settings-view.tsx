@@ -1,12 +1,12 @@
 import type { OfficeOption } from "./settings-forms";
 import { t as dict } from "@/lib/i18n";
 import type { AccountType, Profile, VerificationRequest } from "@/lib/types";
-import type { Prefs } from "@/lib/notify";
+import { CATEGORIES, CATEGORY_LABELS, type Prefs } from "@/lib/notify";
 import { communeLabel } from "@/lib/ci-geo";
 import { Avatar } from "@/app/components/ui/avatar";
 import { I } from "@/app/components/ui/icons";
 import type { VotingPlace } from "@/app/components/voting-place";
-import { NotificationSettings } from "./notification-settings";
+import { CategorySettings, CommuneSettings, NotificationSettings, QuietSettings } from "./notification-settings";
 import { MutedWords } from "./feed-controls";
 import { UnderTheHood, type VisibilityReport } from "./under-the-hood";
 import { PhoneLink } from "./phone-link";
@@ -97,7 +97,7 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
 
       <GroupTitle>{fr ? "Préférences" : "Preferences"}</GroupTitle>
       <Group>
-        <LinkRow href="#notifications" icon={I.bell({ className: ic })} title="Notifications" help={fr ? "Push, sons, ne pas déranger" : "Push, sounds, do not disturb"} />
+        <LinkRow href="#notifications" icon={I.bell({ className: ic })} title="Notifications" help={fr ? "Pause, ne pas déranger, pharmacies, prix…" : "Pause, do not disturb, pharmacies, prices…"} />
         <LinkRow href="#affichage" icon={I.sliders({ className: ic })} title={fr ? "Affichage et langue" : "Display and language"} help={`${fr ? "Français" : "English"} · ${fr ? "thème" : "theme"} ${themeName.toLowerCase()}`} />
       </Group>
 
@@ -264,7 +264,26 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
     {
       id: "notifications",
       title: "Notifications",
-      content: <NotificationSettings lang={lang} initial={notifPrefs} />,
+      content: <NotificationSettings lang={lang} initial={notifPrefs} voteCommuneId={votingPlace.vote_commune_id ?? null} />,
+    },
+    // One screen per kind of notification, and two shared ones, all under Notifications.
+    ...CATEGORIES.map((c): Panel => ({
+      id: `notifications-${c}`,
+      title: CATEGORY_LABELS[lang][c].label,
+      parent: "notifications",
+      content: <CategorySettings c={c} lang={lang} initial={notifPrefs} voteCommuneId={votingPlace.vote_commune_id ?? null} />,
+    })),
+    {
+      id: "notifications-calme",
+      title: fr ? "Ne pas déranger" : "Do not disturb",
+      parent: "notifications",
+      content: <QuietSettings lang={lang} initial={notifPrefs} />,
+    },
+    {
+      id: "notifications-communes",
+      title: fr ? "Mes communes" : "My communes",
+      parent: "notifications",
+      content: <CommuneSettings lang={lang} initial={notifPrefs} voteCommuneId={votingPlace.vote_commune_id ?? null} />,
     },
     {
       id: "affichage",

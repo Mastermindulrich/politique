@@ -10,7 +10,8 @@ import { haptic } from "@/lib/haptics";
  * gesture or the browser's back button returns to the list.
  */
 
-export type Panel = { id: string; title: string; content: React.ReactNode };
+/** `parent`: a screen inside another one (Notifications > Pharmacies): back returns there. */
+export type Panel = { id: string; title: string; content: React.ReactNode; parent?: string };
 
 /** Older anchors, from before the settings were split into screens, still land somewhere sensible. */
 const ALIASES: Record<string, string> = { langue: "affichage", preferences: "affichage", messages: "confidentialite", comptes: "bloques", securite: "compte" };
@@ -49,9 +50,21 @@ export function SettingsApp({ title, index, panels }: { title: string; index: Re
 
   const closePanel = () => {
     haptic("light");
-    // Opened from the list: going back is the same step the phone's back gesture takes.
+    // Opened from the list (or from its parent screen): going back is the same step the phone's back gesture takes.
     if (window.history.state?.settingsFromList) return window.history.back();
-    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    const up = current?.parent ? `#${current.parent}` : "";
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + up);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  };
+
+  // Mark the history entry a row creates, so "back" on the screen it opens can pop it.
+  const onRowCapture = (e: React.MouseEvent) => {
+    const a = (e.target as HTMLElement).closest("a[href^='#']");
+    if (!a) return;
+    const id = a.getAttribute("href")!.slice(1);
+    if (!panels.some((p) => p.id === (ALIASES[id] ?? id))) return;
+    e.preventDefault();
+    window.history.pushState({ ...(window.history.state ?? {}), settingsFromList: true }, "", `#${id}`);
     window.dispatchEvent(new HashChangeEvent("hashchange"));
   };
 
@@ -61,36 +74,26 @@ export function SettingsApp({ title, index, panels }: { title: string; index: Re
       <style>{`html[data-settings] [data-settings-index]{display:none}${panels.map((p) => `html[data-settings="${p.id}"] [data-settings-panel="${p.id}"]{display:block!important}`).join("")}`}</style>
 
       <div data-settings-index hidden={Boolean(current)}>
-        <div
-          onClickCapture={(e) => {
-            // Mark the history entry a row creates, so "back" on the screen it opens can pop it.
-            const a = (e.target as HTMLElement).closest("a[href^='#']");
-            if (!a) return;
-            e.preventDefault();
-            const id = a.getAttribute("href")!.slice(1);
-            window.history.pushState({ ...(window.history.state ?? {}), settingsFromList: true }, "", `#${id}`);
-            window.dispatchEvent(new HashChangeEvent("hashchange"));
-          }}
-        >
+        <div onClickCapture={onRowCapture}>
           {index}
         </div>
       </div>
 
       {panels.map((p) => (
-        <section key={p.id} data-settings-panel={p.id} hidden={current?.id !== p.id} aria-labelledby={`settings-${p.id}-title`} className="pb-10">
+        <section key={p.id} data-settings-panel={p.id} hidden={current?.id !== p.id} aria-labelledby={`settings-${p.id}-title`} className="pb-10" onClickCapture={onRowCapture}>
           <div className="bar sticky top-0 z-30 border-b">
             <div className="flex min-h-[54px] items-center gap-2 px-4 py-1.5">
               <button
                 type="button"
                 onClick={closePanel}
-                aria-label={title}
+                aria-label={(p.parent && panels.find((x) => x.id === p.parent)?.title) || title}
                 className="tap relative -ml-2 mr-1 flex h-9 w-9 flex-none items-center justify-center rounded-full text-ink before:absolute before:-inset-1 before:content-[''] press"
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>
               </button>
               <div className="min-w-0 flex-1">
                 <h1 id={`settings-${p.id}-title`} className="truncate font-display text-[19px] font-bold leading-tight tracking-[-0.01em]">{p.title}</h1>
-                <p className="truncate text-[13px] leading-tight text-muted">{title}</p>
+                <p className="truncate text-[13px] leading-tight text-muted">{(p.parent && panels.find((x) => x.id === p.parent)?.title) || title}</p>
               </div>
             </div>
           </div>

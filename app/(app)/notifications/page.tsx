@@ -8,9 +8,9 @@ import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
 import { PostIcon } from "@/app/components/post/action-icons";
 import { fetchAuthors } from "@/lib/data/people";
-import { DOC_LABEL, REPORT_STATUS, type DocType } from "@/lib/everyday";
-import { t as dict, formatDate, timeAgo } from "@/lib/i18n";
+import { t as dict, timeAgo } from "@/lib/i18n";
 import { hrefFor } from "@/lib/notify";
+import { loadDetails } from "@/lib/notify-detail";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Notification } from "@/lib/types";
 
@@ -41,6 +41,14 @@ const ICON: Record<Notification["type"], { icon: keyof typeof I; tone: string }>
   alert: { icon: "alert", tone: "text-orange" },
   reminder: { icon: "clock", tone: "text-orange" },
   report_update: { icon: "check", tone: "text-green-deep" },
+  pharmacy: { icon: "cross", tone: "text-green-deep" },
+  price: { icon: "fuel", tone: "text-orange" },
+  opportunity: { icon: "briefcase", tone: "text-green-deep" },
+  interpellation_new: { icon: "question", tone: "text-orange" },
+  proposition_new: { icon: "bulb", tone: "text-green-deep" },
+  permanence: { icon: "calendar", tone: "text-green-deep" },
+  context_note: { icon: "flag", tone: "text-orange" },
+  message_reaction: { icon: "smile", tone: "text-muted" },
 };
 
 export default async function NotificationsPage() {
@@ -49,7 +57,7 @@ export default async function NotificationsPage() {
   const lang = viewer.lang;
   const t = dict(lang);
   const supabase = await createClient();
-  const { data } = await supabase.from("notifications").select("*").eq("user_id", viewer.id).neq("type", "message").order("created_at", { ascending: false }).limit(80);
+  const { data } = await supabase.from("notifications").select("*").eq("user_id", viewer.id).not("type", "in", "(message,message_reaction)").order("created_at", { ascending: false }).limit(80);
   const all = (data ?? []) as Notification[];
   const postIds = Array.from(new Set(all.map((r) => r.post_id).filter((x): x is string => Boolean(x))));
   // Only posts that still exist: a deleted or hidden post (moderators and the author can
@@ -60,30 +68,13 @@ export default async function NotificationsPage() {
   const posts = new Map(((postsRes.data ?? []) as { id: string; text: string }[]).map((p) => [p.id, p]));
   const rows = all.filter((r) => !r.post_id || posts.has(r.post_id));
   const authors = await fetchAuthors(supabase, rows.map((r) => r.actor_id));
-  // Alerts, reminders and report updates point at their own rows: show what they are about.
-  const refs = (t: Notification["type"]) => Array.from(new Set(rows.filter((r) => r.type === t && r.ref_id).map((r) => r.ref_id as string)));
-  const [alertRes, reminderRes, reportRes] = await Promise.all([
-    refs("alert").length ? supabase.from("commune_alerts").select("id, title").in("id", refs("alert")) : Promise.resolve({ data: [] }),
-    refs("reminder").length ? supabase.from("document_reminders").select("id, doc_type, label, expires_on").in("id", refs("reminder")) : Promise.resolve({ data: [] }),
-    refs("report_update").length ? supabase.from("propositions").select("id, title, status").in("id", refs("report_update")) : Promise.resolve({ data: [] }),
-  ]);
-  const detail = new Map<string, string>();
-  for (const a of (alertRes.data ?? []) as { id: string; title: string }[]) detail.set(a.id, a.title);
-  for (const r of (reminderRes.data ?? []) as { id: string; doc_type: DocType; label: string | null; expires_on: string }[]) {
-    detail.set(r.id, `${(DOC_LABEL[r.doc_type] ?? DOC_LABEL.autre)[lang]}${r.label ? ` (${r.label})` : ""} · ${lang === "fr" ? "expire le" : "expires on"} ${formatDate(r.expires_on, lang)}`);
-  }
-  for (const p of (reportRes.data ?? []) as { id: string; title: string; status: keyof typeof REPORT_STATUS }[]) detail.set(p.id, `${p.title} · ${(REPORT_STATUS[p.status] ?? REPORT_STATUS.nouvelle)[lang]}`);
+  // Service notifications point at their own rows: show what they are about, and open the right place.
+  const details = await loadDetails(supabase, rows);
   // Mark everything read now that it has been fetched for display.
   if (all.some((r) => !r.read_at)) await supabase.rpc("mark_notifications_read");
 
-  const href = (n: Notification) => {
-    if (n.type === "follow" && n.actor_id) return `/u/${authors.get(n.actor_id)?.handle ?? ""}`;
-    if (n.type === "interpellation_answer" && n.ref_id) return `/interpellations/${n.ref_id}`;
-    if (n.type === "verification") return "/parametres#verification";
-    if (n.type === "alert" || n.type === "reminder" || n.type === "report_update") return hrefFor(n);
-    if (n.post_id) return `/p/${n.post_id}`;
-    return "/notifications";
-  };
+  const href = (n: Notification) =>
+    hrefFor({ ...n, actorHandle: n.actor_id ? authors.get(n.actor_id)?.handle ?? null : null, refHref: n.ref_id ? details.get(n.ref_id)?.href : null });
 
   return (
     <>
@@ -99,6 +90,9 @@ export default async function NotificationsPage() {
           const meta = ICON[n.type] ?? { icon: "bell" as const, tone: "text-muted" };
           const Icon = I[meta.icon];
           const post = n.post_id ? posts.get(n.post_id) : null;
+          const d = n.ref_id ? details.get(n.ref_id) : undefined;
+          // Service notifications have no actor: their own title ("Pharmacies de garde à Cocody").
+          const headline = !actor && d?.title ? d.title(lang) : t.notifications[n.type];
           return {
             id: n.id,
             href: href(n),
@@ -117,11 +111,11 @@ export default async function NotificationsPage() {
                         <NameBadge p={actor} size={16} lang={lang} />
                       </span>
                     )}{" "}
-                    {t.notifications[n.type]}
+                    {actor ? headline : <span className="font-semibold">{headline}</span>}
                     <span className="whitespace-nowrap text-muted"> · {timeAgo(n.created_at, lang)}</span>
                   </p>
                   {post && <p className="mt-1 line-clamp-2 text-[15px] leading-snug text-muted">{post.text}</p>}
-                  {n.ref_id && detail.has(n.ref_id) && <p className="mt-1 line-clamp-2 text-[15px] leading-snug text-muted">{detail.get(n.ref_id)}</p>}
+                  {d && <p className="mt-1 line-clamp-3 text-[15px] leading-snug text-muted">{d.text(lang)}</p>}
                 </div>
               </>
             ),
