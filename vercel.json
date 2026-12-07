@@ -3,6 +3,7 @@
   "regions": ["pdx1"],
   "crons": [
     { "path": "/api/cron/daily", "schedule": "0 7 * * *" },
-    { "path": "/api/cron/pharmacies", "schedule": "0 13 * * *" }
+    { "path": "/api/cron/pharmacies", "schedule": "0 13 * * *" },
+    { "path": "/api/cron/jobs", "schedule": "30 5 * * *" }
   ]
 }

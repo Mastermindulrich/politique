@@ -126,30 +126,31 @@ const oppSchema = z.object({
   contact: z.string().trim().max(200).optional(),
   deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().or(z.literal("").transform(() => undefined)),
   sourceLabel: z.string().trim().max(160).optional(),
+  contract: z.string().trim().max(80).optional(),
+  salary: z.string().trim().max(80).optional(),
+  education: z.string().trim().max(120).optional(),
+  experience: z.string().trim().max(120).optional(),
+  /** Take applications here (the applicant's message, phone and CV reach the employer in the app). */
+  inApp: z.boolean().optional(),
 });
-export async function publishOpportunity(input: z.input<typeof oppSchema>): Promise<Result> {
+export async function publishOpportunity(input: z.input<typeof oppSchema>): Promise<Result<string>> {
   const v = await member();
   const p = oppSchema.safeParse(input);
   if (!p.success) return { ok: false, error: "invalid" };
   const d = p.data;
-  if (!d.url && !d.contact) return { ok: false, error: "invalid" };
+  // An offer must say how to apply: here, on a site, or through a contact.
+  if (!d.inApp && !d.url && !d.contact) return { ok: false, error: "invalid" };
   const supabase = await createClient();
-  const { error } = await supabase.from("opportunities").insert({
+  const { data, error } = await supabase.from("opportunities").insert({
     kind: d.kind, title: d.title, organisation: d.organisation, commune_id: d.communeId, place: d.place || null,
     description: d.description, url: d.url ?? null, contact: d.contact || null, deadline: d.deadline ?? null,
     source_label: d.sourceLabel || null, author_id: v.id,
-  });
+    contract: d.contract || null, salary: d.salary || null, education: d.education || null, experience: d.experience || null,
+    in_app_apply: Boolean(d.inApp),
+  }).select("id").single();
   if (error) return { ok: false, error: error.code === "42501" ? "forbidden" : error.message };
   revalidatePath("/demarches/emplois");
-  return { ok: true };
-}
-export async function removeOpportunity(id: string): Promise<Result> {
-  await member();
-  const supabase = await createClient();
-  const { error } = await supabase.from("opportunities").delete().eq("id", id);
-  if (error) return { ok: false, error: error.message };
-  revalidatePath("/demarches/emplois");
-  return { ok: true };
+  return { ok: true, data: data.id as string };
 }
 
 // --- Official prices (moderators) ---------------------------------------------------------------

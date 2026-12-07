@@ -138,6 +138,8 @@ const COPY = {
     pharmacy: "Pharmacies de garde de la semaine",
     price: "Prix officiels du mois",
     opportunity: "Nouvelle offre",
+    job_application: "a postulé à votre offre",
+    application_update: "Du nouveau pour votre candidature",
     interpellation_new: "vous interpelle publiquement",
     proposition_new: "a déposé une proposition pour votre commune",
     permanence: "programme une permanence en ligne",
@@ -167,6 +169,8 @@ const COPY = {
     pharmacy: "This week's on-duty pharmacies",
     price: "Official prices of the month",
     opportunity: "New opening",
+    job_application: "applied to your offer",
+    application_update: "News about your application",
     interpellation_new: "asked you a public question",
     proposition_new: "sent a proposal for your commune",
     permanence: "scheduled an online surgery",
@@ -260,6 +264,9 @@ export function describe(n: NotifContext): { title: string; body: string } {
       return { title: n.lang === "fr" ? "Note de contexte" : "Context note", body: quote ? `${c.context_note} : « ${quote} »` : c.context_note };
     case "message_reaction":
       return { title: who, body: n.detail ? clip(`${c.message_reaction} ${n.detail}`, 180) : c.message_reaction };
+    case "application_update":
+      return { title: c[n.type], body: n.detail ? clip(n.detail, 180) : "" };
+    case "job_application":
     case "interpellation_new":
     case "proposition_new":
     case "permanence":
@@ -277,6 +284,7 @@ export function hrefFor(n: { type: NotifType; post_id: string | null; ref_id: st
   if (n.type === "message_reaction") return "/messages";
   if (n.type === "pharmacy") return "/ma-commune/pharmacies";
   if (n.type === "price") return "/ma-commune/prix";
+  if ((n.type === "opportunity" || n.type === "job_application" || n.type === "application_update") && n.ref_id) return `/demarches/emplois/${n.ref_id}`;
   if (n.type === "opportunity") return "/demarches/emplois";
   if (n.type === "interpellation_new" && n.ref_id) return `/interpellations/${n.ref_id}`;
   if (n.type === "proposition_new") return "/idees";

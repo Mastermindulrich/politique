@@ -38,7 +38,7 @@ export async function loadDetails(db: Db, rows: Row[]): Promise<Map<string, Deta
     report: refs("report_update"),
     pharmacy: refs("pharmacy"),
     price: refs("price"),
-    job: refs("opportunity"),
+    job: Array.from(new Set([...refs("opportunity"), ...refs("job_application"), ...refs("application_update")])),
     question: refs("interpellation_new"),
     idea: refs("proposition_new"),
     surgery: refs("permanence"),
@@ -135,7 +135,7 @@ export async function loadDetails(db: Db, rows: Row[]): Promise<Map<string, Deta
     out.set(j.id, {
       title: (l) => `${(OPPORTUNITY_LABEL[j.kind] ?? OPPORTUNITY_LABEL.emploi)[l]}${where ? ` · ${where}` : ""}`,
       text: (l) => `${j.title} · ${j.organisation}${j.deadline ? (l === "fr" ? ` · jusqu'au ${dayMonth(j.deadline, l)}` : ` · until ${dayMonth(j.deadline, l)}`) : ""}`,
-      href: `/demarches/emplois?type=${j.kind}`,
+      href: `/demarches/emplois/${j.id}`,
     });
   }
   for (const q of (questions.data ?? []) as { id: string; title: string }[]) out.set(q.id, { text: () => `« ${q.title} »`, href: `/interpellations/${q.id}` });

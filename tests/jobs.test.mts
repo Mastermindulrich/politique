@@ -1,0 +1,88 @@
+// Run: node --experimental-strip-types --import ./tests/alias-loader.mjs tests/jobs.test.mts
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { cleanExcerpt, emploiCiPages, excerpt, kindFor, parseEmploiCiList, placeFor, splitTitle } from "../lib/jobs-source.ts";
+import { contactEmail, contactPhone, daysLeft, postedAgo } from "../lib/everyday.ts";
+
+const html = readFileSync(new URL("./fixtures/emploici-list.html", import.meta.url), "utf8");
+const jobs = parseEmploiCiList(html);
+let n = 0;
+const ok = (name: string, fn: () => void) => { fn(); n++; console.log(`ok - ${name}`); };
+
+ok("reads featured and plain cards, leaves out offers that are only abroad", () => {
+  assert.equal(jobs.length, 5);
+  assert.ok(!jobs.some((j) => /Djibouti|Evreux/.test(j.title)));
+  assert.ok(jobs.some((j) => j.title.startsWith("Chef de Projet Informatique Junior")));
+});
+ok("an offer keeps its id, link, employer and date", () => {
+  const j = jobs.find((x) => x.external_id === "emploi.ci:1782593")!;
+  assert.equal(j.title, "Chef de Ferme Avicole");
+  assert.equal(j.organisation, "Kam Agri-Business");
+  assert.equal(j.url, "https://www.emploi.ci/offre-emploi-cote-ivoire/chef-ferme-avicole-yamoussoukro-1782593");
+  assert.equal(j.source_url, j.url);
+  assert.equal(j.published_on, "2026-12-07");
+  assert.equal(j.contract, "CDI & CDD");
+  assert.match(j.education!, /^Bac\+3/);
+});
+ok("only a short excerpt is kept, never the whole ad", () => {
+  for (const j of jobs) assert.ok(j.description.length <= 241, j.title);
+});
+ok("a pasted style sheet is not shown as the excerpt", () => {
+  const j = jobs.find((x) => x.title.startsWith("Chauffeur Privé"))!;
+  assert.ok(!/text-decoration|\{/.test(j.description), j.description);
+  assert.equal(cleanExcerpt("<p>a { color: red; } tr th { border: 0; } Nous recrutons un chauffeur.</p>"), "Nous recrutons un chauffeur.");
+});
+ok("several towns become areas; Abidjan is its 13 communes", () => {
+  const farm = jobs.find((x) => x.external_id === "emploi.ci:1782593")!;
+  assert.equal(farm.commune_id, null);
+  assert.equal(farm.areas!.length, 18);
+  assert.equal(placeFor("Abidjan").areas!.length, 13);
+  const one = placeFor("Bouaké");
+  assert.ok(one.commune_id && !one.areas);
+});
+ok("unknown or abroad places are shown to the whole country", () => {
+  assert.deepEqual(placeFor("International"), { place: "International", commune_id: null, areas: null });
+  assert.deepEqual(placeFor(null), { place: null, commune_id: null, areas: null });
+  assert.equal(placeFor("Abidjan - International").areas, null);
+});
+ok("an internship is one by its title or when nothing else is offered", () => {
+  assert.equal(kindFor("Stagiaire Assistante Administrative", "Stage"), "stage");
+  assert.equal(kindFor("Technicien", "CDI, CDD, Intérim, Stage, Freelance"), "emploi");
+  assert.equal(kindFor("Assistant", "Stage & Alternance"), "stage");
+  assert.equal(jobs.find((x) => x.title.startsWith("Stagiaire"))!.kind, "stage");
+});
+ok("the town leaves the title, and one commune of Abidjan files the offer there", () => {
+  const abj = placeFor("Abidjan");
+  assert.deepEqual(splitTitle("Comptable Senior - Abidjan", abj), { title: "Comptable Senior", ...abj });
+  const yop = splitTitle("Superviseur Terrain - Yopougon", abj);
+  assert.equal(yop.title, "Superviseur Terrain");
+  assert.ok(yop.commune_id && yop.areas === null);
+  const danga = splitTitle("Commercial Terrain H/F - Abidjan Cocody Danga", abj);
+  assert.equal(danga.place, "Abidjan Cocody Danga");
+  assert.ok(danga.commune_id);
+  assert.equal(splitTitle("Commercial Management Trainee - Data Analyst", abj).title, "Commercial Management Trainee - Data Analyst");
+  assert.equal(splitTitle("Technicien Fibre Optique (H/F) - Abidjan, Bouaké, Korhogo", placeFor("Abidjan - Bouaké - Korhogo")).areas!.length, 15);
+});
+ok("the pager tells how many pages there are", () => assert.equal(emploiCiPages(html), 23));
+ok("excerpts are cut on a word", () => {
+  const e = excerpt("mot ".repeat(100));
+  assert.ok(e.length <= 241 && e.endsWith("…") && !e.endsWith(" …"));
+  assert.equal(excerpt("Court."), "Court.");
+});
+ok("posted-ago and days left speak plainly", () => {
+  const now = new Date("2026-12-07T15:00:00Z");
+  assert.equal(postedAgo({ published_on: "2026-12-07", created_at: "" }, "fr", now), "Aujourd'hui");
+  assert.equal(postedAgo({ published_on: "2026-12-06", created_at: "" }, "fr", now), "Hier");
+  assert.equal(postedAgo({ published_on: "2026-12-03", created_at: "" }, "fr", now), "Il y a 4 jours");
+  assert.equal(postedAgo({ published_on: null, created_at: "2026-11-20T10:00:00Z" }, "en", now), "2 weeks ago");
+  assert.equal(daysLeft("2026-12-10", now), 3);
+  assert.equal(daysLeft("2026-12-07", now), 0);
+  assert.equal(daysLeft(null, now), null);
+});
+ok("a contact line gives a number to call or an address to write to", () => {
+  assert.equal(contactPhone("RH : 07 08 09 10 11"), "+2250708091011");
+  assert.equal(contactPhone("+225 27 22 40 00 00"), "+2252722400000");
+  assert.equal(contactPhone("recrutement@exemple.ci"), null);
+  assert.equal(contactEmail("Écrire à recrutement@exemple.ci avant le 15"), "recrutement@exemple.ci");
+});
+console.log(`${n} checks passed`);
