@@ -12,7 +12,7 @@ async function step(name, fn) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function apply({ submit }) {
+export async function apply({ submit, check }) {
   const s = await state();
   const appInfo = s.appInfo.id;
   const version = s.version.id;
@@ -76,6 +76,7 @@ export async function apply({ submit }) {
   await step("availability (all but China mainland)", async () => { try { await api(`/v1/apps/${APP_ID}/appAvailabilityV2`); console.log("  already set"); } catch { await availability(); } });
 
   log("problems", problems);
+  if (check) { await step("submission check (not submitted)", () => submitForReview(s.version.id, { dryRun: true })); log("problems after check", problems); return; }
   if (submit) {
     if (problems.length) { console.log("NOT SUBMITTED: problems above."); process.exitCode = 1; return; }
     await submitForReview(version);
@@ -145,12 +146,14 @@ async function availability() {
   console.log(`  ${ids.length} territories, CHN off`);
 }
 
-async function submitForReview(version) {
+async function submitForReview(version, { dryRun = false } = {}) {
   const subs = await all(`/v1/apps/${APP_ID}/reviewSubmissions?filter[platform]=IOS`);
   let sub = subs.find((x) => x.attributes.state === "READY_FOR_REVIEW");
   if (!sub) sub = (await api(`/v1/reviewSubmissions`, { method: "POST", body: { data: { type: "reviewSubmissions", attributes: { platform: "IOS" }, relationships: { app: { data: { type: "apps", id: APP_ID } } } } } })).data;
   const items = await all(`/v1/reviewSubmissions/${sub.id}/items`);
   if (!items.length) await api(`/v1/reviewSubmissionItems`, { method: "POST", body: { data: { type: "reviewSubmissionItems", relationships: { reviewSubmission: { data: { type: "reviewSubmissions", id: sub.id } }, appStoreVersion: { data: { type: "appStoreVersions", id: version } } } } } });
+  log("submission items", (await all(`/v1/reviewSubmissions/${sub.id}/items`)).map((i) => ({ id: i.id, ...i.attributes })));
+  if (dryRun) return;
   const done = await api(`/v1/reviewSubmissions/${sub.id}`, { method: "PATCH", body: { data: { type: "reviewSubmissions", id: sub.id, attributes: { submitted: true } } } });
   log("SUBMITTED", { id: done.data.id, ...done.data.attributes });
 }
