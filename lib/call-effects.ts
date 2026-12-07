@@ -17,18 +17,26 @@
 /** Must equal the installed @mediapipe/tasks-vision version: scripts/mediapipe.mjs stops the build otherwise. */
 export const MP_VERSION = "1.3.0";
 
-export type FilterId = "none" | "vivid" | "warm" | "cool" | "mono" | "sepia" | "retro" | "drama" | "soft";
+export type FilterId =
+  | "none" | "vivid" | "warm" | "cool" | "mono" | "sepia" | "retro" | "drama" | "soft"
+  // Drawn by the shader itself (not a colour matrix): see STYLE.
+  | "cinema" | "cartoon" | "sketch" | "neon" | "vhs" | "thermal" | "pixel";
 export type BgId = "none" | "blurLight" | "blur" | "studio" | "flag" | "night" | "sunset" | "office" | "photo";
-export type FaceId = "none" | "puppy" | "hearts" | "shades" | "crown" | "civ" | "tears" | "party" | "moustache" | "blush" | "tongue";
+export type FaceId =
+  | "none" | "puppy" | "hearts" | "shades" | "crown" | "civ" | "tears" | "party" | "moustache" | "blush" | "tongue"
+  // Reshape the face (the shader moves the pixels) or answer the face's expressions.
+  | "bigEyes" | "bigHead" | "dragon" | "sash";
 export type EffectsState = { filter: FilterId; bg: BgId; face: FaceId; touch: boolean; lowLight: boolean };
 export type EffectsStatus = "idle" | "loading" | "ready" | "error";
 
 export const NO_EFFECTS: EffectsState = { filter: "none", bg: "none", face: "none", touch: false, lowLight: false };
 export const hasEffects = (s: EffectsState) => s.filter !== "none" || s.bg !== "none" || s.face !== "none" || s.touch || s.lowLight;
 
-export const FILTERS: FilterId[] = ["none", "vivid", "warm", "cool", "mono", "sepia", "retro", "drama", "soft"];
+export const FILTERS: FilterId[] = ["none", "vivid", "warm", "cool", "cinema", "mono", "sepia", "retro", "drama", "soft", "cartoon", "sketch", "neon", "vhs", "thermal", "pixel"];
 export const BACKGROUNDS: BgId[] = ["none", "blurLight", "blur", "studio", "flag", "night", "sunset", "office", "photo"];
-export const FACES: FaceId[] = ["none", "puppy", "hearts", "shades", "crown", "civ", "tears", "party", "moustache", "blush", "tongue"];
+export const FACES: FaceId[] = ["none", "bigEyes", "bigHead", "dragon", "puppy", "hearts", "sash", "shades", "crown", "civ", "party", "tears", "moustache", "blush", "tongue"];
+/** Face effects that answer the face: shown with a hint ("open your mouth", "smile"...). */
+export const FACE_TRIGGER: Partial<Record<FaceId, "mouth" | "smile" | "brows">> = { dragon: "mouth", hearts: "smile", party: "brows", puppy: "mouth", tongue: "mouth" };
 
 const SAVE_KEY = "pq-call-effects-v1";
 /** The look a member chose stays for the next call (face effects excepted: those are a joke of the moment). */
@@ -84,7 +92,21 @@ const MATRICES: Record<FilterId, M> = {
   retro: mul(scale(1.0, 0.95, 0.82, [0.08, 0.06, 0.06]), mul(contrast(0.85), saturate(0.7))),
   drama: mul(contrast(1.3, -0.02), saturate(0.8)),
   soft: mul(contrast(0.9, 0.04), saturate(0.9)),
+  // Film look: warm skin, teal shadows.
+  cinema: mul(contrast(1.12, -0.01), mul(scale(1.06, 1.0, 0.94, [0.0, 0.0, 0.035]), saturate(1.08))),
+  cartoon: mul(contrast(1.05), saturate(1.35)),
+  sketch: ID,
+  neon: ID,
+  vhs: mul(scale(1.04, 0.98, 1.02, [0.02, 0.0, 0.03]), saturate(1.15)),
+  thermal: ID,
+  pixel: saturate(1.15),
 };
+/** Filters the shader draws itself, after the colour matrix: the number tells the shader which. */
+const STYLE: Partial<Record<FilterId, number>> = { cartoon: 1, sketch: 2, neon: 3, vhs: 4, thermal: 5, pixel: 6 };
+/** Filters the shader draws (outlines, pencil, neon...): shown in their own "Styles" tab. */
+export const isStyle = (f: FilterId) => f === "cinema" || f in STYLE;
+/** Filters that read the small copy of the picture (outlines, blur): it must be uploaded every frame. */
+const needsSmall = (f: FilterId) => f === "cartoon" || f === "sketch" || f === "neon";
 /** CSS look-alike of each filter, for the round previews in the picker. */
 export const FILTER_CSS: Record<FilterId, string> = {
   none: "none",
@@ -96,6 +118,13 @@ export const FILTER_CSS: Record<FilterId, string> = {
   retro: "sepia(.45) contrast(.85) saturate(.8) brightness(1.05)",
   drama: "contrast(1.3) saturate(.8)",
   soft: "contrast(.9) brightness(1.05) saturate(.9)",
+  cinema: "contrast(1.12) saturate(1.1) sepia(.12) hue-rotate(-6deg)",
+  cartoon: "saturate(1.8) contrast(1.4)",
+  sketch: "grayscale(1) contrast(2) brightness(1.25)",
+  neon: "invert(1) hue-rotate(160deg) saturate(3)",
+  vhs: "saturate(1.4) hue-rotate(-14deg) contrast(1.1)",
+  thermal: "invert(1) hue-rotate(200deg) saturate(4)",
+  pixel: "saturate(1.4) contrast(1.2)",
 };
 
 // ---------- generated backgrounds (no image files) ----------
@@ -216,6 +245,8 @@ function faceMarker() {
         baseOptions: { modelAssetPath: `${BASE}/face_landmarker.task`, delegate },
         runningMode: "VIDEO",
         numFaces: 1,
+        // Mouth open, smile, eyebrows: what makes the dragon breathe fire and the hearts fly.
+        outputFaceBlendshapes: true,
       }),
     ),
   );
@@ -229,15 +260,18 @@ in vec2 p; out vec2 v;
 void main(){ v = vec2((p.x+1.)*.5, (1.-p.y)*.5); gl_Position = vec4(p,0.,1.); }`;
 // uVid is the full camera frame; uCrop maps the output picture onto it ("cover", centred), so the
 // output keeps one fixed size whatever the camera sends. uSmall is the same picture, small (about
-// 320 px), for the blurs: sampling it is cheap and needs no mipmaps (generating mipmaps of a camera
-// texture every frame is slow on phones and unreliable on iPhone).
+// 320 px), for the blurs and outlines: sampling it is cheap and needs no mipmaps (generating mipmaps
+// of a camera texture every frame is slow on phones and unreliable on iPhone).
+// uW: up to three "lenses" (centre, radius, strength) that enlarge what is under them: big eyes,
+// big head. They move where every pixel is read from, so the person, the mask and the outlines move together.
 const FS = `#version 300 es
 precision highp float;
 in vec2 v; out vec4 o;
 uniform sampler2D uVid, uMask, uBg, uSmall;
-uniform int uBgMode; uniform float uBlur, uTouch, uLow;
+uniform int uBgMode, uStyle; uniform float uBlur, uTouch, uLow, uTime, uAspect;
 uniform vec3 uR, uG, uB; uniform vec3 uOff;
 uniform vec4 uBgMap, uCrop; uniform vec2 uPx;
+uniform vec4 uW[3];
 vec3 blurS(vec2 q, float r){
   vec3 s = texture(uSmall, q).rgb;
   for (int i = 0; i < 12; i++) {
@@ -249,15 +283,75 @@ vec3 blurS(vec2 q, float r){
   }
   return s / 37.;
 }
+float lumS(vec2 q){ return dot(texture(uSmall, q).rgb, vec3(.299, .587, .114)); }
+// Outline strength (Sobel on the small copy).
+float edge(vec2 q){
+  vec2 e = uPx;
+  float tl = lumS(q + vec2(-e.x, -e.y)), t = lumS(q + vec2(0., -e.y)), tr = lumS(q + vec2(e.x, -e.y));
+  float l = lumS(q + vec2(-e.x, 0.)), r = lumS(q + vec2(e.x, 0.));
+  float bl = lumS(q + vec2(-e.x, e.y)), b = lumS(q + vec2(0., e.y)), br = lumS(q + vec2(e.x, e.y));
+  float gx = tr + 2. * r + br - tl - 2. * l - bl;
+  float gy = bl + 2. * b + br - tl - 2. * t - tr;
+  return length(vec2(gx, gy));
+}
+vec3 cam(vec2 q){ return texture(uVid, q * uCrop.xy + uCrop.zw).rgb; }
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+vec3 hue(float h){ return clamp(abs(mod(h * 6. + vec3(0., 4., 2.), 6.) - 3.) - 1., 0., 1.); }
 void main(){
-  vec3 c = texture(uVid, v * uCrop.xy + uCrop.zw).rgb;
+  vec2 q = v;
+  for (int i = 0; i < 3; i++) {
+    vec4 w = uW[i];
+    if (w.z <= 0.) continue;
+    vec2 d = (q - w.xy) * vec2(uAspect, 1.);
+    float f = clamp(length(d) / w.z, 0., 1.);
+    q = w.xy + (q - w.xy) * (1. - w.w * (1. - f * f));
+  }
+  if (uStyle == 6) {
+    // Pixel art: one colour per block, about 56 blocks across.
+    vec2 n = vec2(56., 56. / uAspect);
+    q = (floor(q * n) + .5) / n;
+  }
+  vec3 c = cam(q);
+  if (uStyle == 4) {
+    // Old video tape: colours slipping sideways, a rolling line, grain.
+    float j = (hash(vec2(floor(uTime * 12.), floor(q.y * 90.))) - .5) * .004;
+    float tear = smoothstep(.985, 1., sin(q.y * 3. - uTime * 1.7)) * .02;
+    c = vec3(cam(q + vec2(.006 + j + tear, 0.)).r, cam(q + vec2(j + tear, 0.)).g, cam(q - vec2(.006 - j - tear, 0.)).b);
+  }
   float m = 1.;
-  if (uBgMode > 0) m = smoothstep(.35, .75, texture(uMask, v).r);
-  if (uTouch > 0.) { vec3 b = blurS(v, 1.4); float d = length(c - b); c = mix(c, b, uTouch * exp(-d * d * 60.) * m); }
-  if (uBgMode == 1) c = mix(blurS(v, uBlur), c, m);
+  if (uBgMode > 0) m = smoothstep(.35, .75, texture(uMask, q).r);
+  if (uTouch > 0.) { vec3 b = blurS(q, 1.4); float d = length(c - b); c = mix(c, b, uTouch * exp(-d * d * 60.) * m); }
+  if (uBgMode == 1) c = mix(blurS(q, uBlur), c, m);
   else if (uBgMode == 2) c = mix(texture(uBg, v * uBgMap.xy + uBgMap.zw).rgb, c, m);
   if (uLow > 0.) c = min(pow(c, vec3(1. / (1. + uLow * .8))) * (1. + uLow * .12), 1.);
   c = vec3(dot(uR, c), dot(uG, c), dot(uB, c)) + uOff;
+  if (uStyle == 1) {
+    // Cartoon: flat colours with dark outlines.
+    vec3 s = mix(c, blurS(q, 1.), .6);
+    c = floor(s * 5. + .5) / 5.;
+    c = mix(c, vec3(.06), smoothstep(.28, .55, edge(q)));
+  } else if (uStyle == 2) {
+    // Pencil sketch on paper.
+    float e = smoothstep(.08, .45, edge(q));
+    float l = dot(c, vec3(.299, .587, .114));
+    float shade = .82 + .18 * smoothstep(.15, .6, l);
+    float grain = .97 + .03 * hash(q * 900.);
+    c = vec3(1., .98, .94) * shade * grain * (1. - e * .85);
+  } else if (uStyle == 3) {
+    // Neon: glowing outlines whose colour turns slowly, on a dark picture.
+    float e = smoothstep(.12, .5, edge(q));
+    c = c * .18 + hue(fract(uTime * .08 + q.y * .5)) * e * 1.4;
+  } else if (uStyle == 4) {
+    c *= .9 + .1 * sin(q.y * 900.);
+    c += (hash(q * 700. + uTime) - .5) * .07;
+  } else if (uStyle == 5) {
+    // Heat camera: dark blue (cold) to white (hot), from brightness.
+    float l = dot(c, vec3(.299, .587, .114));
+    c = l < .25 ? mix(vec3(0., 0., .2), vec3(.45, 0., .75), l * 4.)
+      : l < .5 ? mix(vec3(.45, 0., .75), vec3(.95, .1, .2), (l - .25) * 4.)
+      : l < .75 ? mix(vec3(.95, .1, .2), vec3(1., .8, 0.), (l - .5) * 4.)
+      : mix(vec3(1., .8, 0.), vec3(1.), (l - .75) * 4.);
+  }
   o = vec4(clamp(c, 0., 1.), 1.);
 }`;
 
@@ -276,7 +370,149 @@ function preferCpu() {
 
 const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
 
+// ---------- face tracking helpers ----------
+type Lm = { x: number; y: number };
+
+/**
+ * Steadies the face points between frames with the "1€ filter" (Casiez, Roussel & Vogel, CHI 2012,
+ * public method): strong smoothing while the face is still (no trembling glasses), light smoothing
+ * while it moves (no lag). Speeds are measured in face widths per second, so it behaves the same near or far.
+ */
+class LandmarkSmoother {
+  private x: Float32Array | null = null;
+  private dx: Float32Array | null = null;
+  private t = 0;
+  constructor(private minCut = 1.5, private beta = 3, private dCut = 1) {}
+  reset() {
+    this.x = this.dx = null;
+  }
+  private static alpha(dt: number, cut: number) {
+    const tau = 1 / (2 * Math.PI * cut);
+    return 1 / (1 + tau / dt);
+  }
+  apply(lm: Lm[], w: number, h: number, ts: number): Pt[] {
+    const n = lm.length * 2;
+    const raw = new Float32Array(n);
+    for (let i = 0; i < lm.length; i++) {
+      raw[i * 2] = lm[i].x * w;
+      raw[i * 2 + 1] = lm[i].y * h;
+    }
+    const size = lm.length > 454 ? Math.hypot(raw[908] - raw[468], raw[909] - raw[469]) || w * 0.3 : w * 0.3;
+    if (!this.x || this.x.length !== n || ts - this.t > 600) {
+      this.x = raw;
+      this.dx = new Float32Array(n);
+      this.t = ts;
+    } else {
+      const dt = Math.max(0.001, (ts - this.t) / 1000);
+      this.t = ts;
+      const x = this.x;
+      const dx = this.dx!;
+      const aD = LandmarkSmoother.alpha(dt, this.dCut);
+      for (let i = 0; i < n; i++) {
+        const d = (raw[i] - x[i]) / size / dt;
+        dx[i] += aD * (d - dx[i]);
+        const a = LandmarkSmoother.alpha(dt, this.minCut + this.beta * Math.abs(dx[i]));
+        x[i] += a * (raw[i] - x[i]);
+      }
+    }
+    const x = this.x;
+    const out: Pt[] = new Array(lm.length);
+    for (let i = 0; i < lm.length; i++) out[i] = { x: x[i * 2], y: x[i * 2 + 1] };
+    return out;
+  }
+}
+
+/** What the face is doing, 0 to 1 (from MediaPipe's "blendshapes"). */
+type Expr = { jaw: number; smile: number; brows: number };
+const NO_EXPR: Expr = { jaw: 0, smile: 0, brows: 0 };
+function readExpr(cats: { categoryName: string; score: number }[] | undefined, prev: Expr): Expr {
+  if (!cats?.length) return prev;
+  const g = (n: string) => cats.find((c) => c.categoryName === n)?.score ?? 0;
+  const next = { jaw: g("jawOpen"), smile: (g("mouthSmileLeft") + g("mouthSmileRight")) / 2, brows: g("browInnerUp") };
+  return { jaw: prev.jaw * 0.4 + next.jaw * 0.6, smile: prev.smile * 0.4 + next.smile * 0.6, brows: prev.brows * 0.4 + next.brows * 0.6 };
+}
+
+/** The lenses the shader applies (centre x, centre y, radius, strength), in picture units (height = 1). */
+const NO_LENS = new Float32Array(12);
+function lenses(face: FaceId, p: Pt[] | null, w: number, h: number): Float32Array {
+  if (!p || (face !== "bigEyes" && face !== "bigHead")) return NO_LENS;
+  const out = new Float32Array(12);
+  if (face === "bigEyes") {
+    const eyeW = dist(p[33], p[133]);
+    [mid(p[159], p[145]), mid(p[386], p[374])].forEach((e, i) => out.set([e.x / w, e.y / h, (eyeW * 2.1) / h, 0.5], i * 4));
+  } else {
+    const c = mid(p[10], p[152]);
+    out.set([c.x / w, (c.y - dist(p[10], p[152]) * 0.05) / h, (dist(p[10], p[152]) * 1.0) / h, 0.34], 0);
+  }
+  return out;
+}
+
+// ---------- particles (fire, hearts, confetti), drawn over the picture ----------
+type Part = { k: "fire" | "heart" | "confetti"; x: number; y: number; vx: number; vy: number; age: number; life: number; size: number; rot: number; vr: number; col: string };
+const MAX_PARTS = 220;
+class Particles {
+  private list: Part[] = [];
+  private last = 0;
+  clear() {
+    this.list = [];
+  }
+  add(p: Omit<Part, "age">) {
+    if (this.list.length >= MAX_PARTS) this.list.shift();
+    this.list.push({ ...p, age: 0 });
+  }
+  step(c: CanvasRenderingContext2D, ts: number) {
+    const dt = this.last ? Math.min(0.05, (ts - this.last) / 1000) : 0.033;
+    this.last = ts;
+    if (!this.list.length) return;
+    const keep: Part[] = [];
+    for (const p of this.list) {
+      p.age += dt;
+      if (p.age >= p.life) continue;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vr * dt;
+      if (p.k === "confetti") p.vy += p.size * 14 * dt; // falls
+      if (p.k === "fire") p.vy -= p.size * 9 * dt; // hot air rises
+      if (p.k === "heart") p.vx += Math.sin(p.age * 6 + p.rot) * p.size * 2 * dt; // sways
+      keep.push(p);
+      const k = p.age / p.life;
+      c.save();
+      c.translate(p.x, p.y);
+      if (p.k === "fire") {
+        const r = p.size * (0.7 + k * 2.2);
+        c.globalCompositeOperation = "lighter";
+        const g = c.createRadialGradient(0, 0, 0, 0, 0, r);
+        const a = (1 - k) * 0.85;
+        g.addColorStop(0, k < 0.35 ? `rgba(255,245,180,${a})` : `rgba(255,170,40,${a})`);
+        g.addColorStop(0.5, k < 0.5 ? `rgba(255,120,20,${a * 0.7})` : `rgba(220,50,20,${a * 0.6})`);
+        g.addColorStop(1, "rgba(120,20,10,0)");
+        c.fillStyle = g;
+        c.beginPath();
+        c.arc(0, 0, r, 0, Math.PI * 2);
+        c.fill();
+      } else if (p.k === "heart") {
+        c.globalAlpha = k < 0.15 ? k / 0.15 : 1 - Math.max(0, (k - 0.6) / 0.4);
+        c.rotate(Math.sin(p.rot) * 0.3);
+        c.fillStyle = p.col;
+        heart(c, p.size * (0.7 + Math.min(1, k * 4) * 0.3));
+      } else {
+        c.globalAlpha = 1 - Math.max(0, (k - 0.7) / 0.3);
+        c.rotate(p.rot);
+        c.fillStyle = p.col;
+        c.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+      }
+      c.restore();
+    }
+    this.list = keep;
+  }
+}
+const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+
+
 export class EffectsEngine {
+  /** Long side of the picture sent: 960 for calls; lives ask for more (they are watched full screen). */
+  constructor(private outLong = OUT_LONG) {}
+
   private state: EffectsState = NO_EFFECTS;
   private input: MediaStreamTrack | null = null;
   private video: HTMLVideoElement | null = null;
@@ -304,6 +540,10 @@ export class EffectsEngine {
   private photo: ImageBitmap | null = null;
   private pts: Pt[] | null = null;
   private ptsAt = 0;
+  private smooth = new LandmarkSmoother();
+  private expr: Expr = NO_EXPR;
+  private parts = new Particles();
+  private lastFace: FaceId = "none";
   private lastTs = 0;
   /** The picture's size, fixed while the engine runs (a canvas track keeps the size it started with on iPhone). */
   private w = 0;
@@ -330,7 +570,7 @@ export class EffectsEngine {
       // The canvas must have its final size BEFORE its track is made: Safari keeps the size a canvas
       // had when captureStream was called (the default 300 x 150, which stretched and blurred the picture).
       const { w, h } = await this.cameraSize(input);
-      const k = Math.min(1, OUT_LONG / Math.max(w, h));
+      const k = Math.min(1, this.outLong / Math.max(w, h));
       this.w = even(w * k);
       this.h = even(h * k);
       this.glCanvas!.width = this.out2d!.width = this.w;
@@ -387,6 +627,8 @@ export class EffectsEngine {
     // The next start sizes the picture again (the next camera may be held the other way).
     this.w = this.h = 0;
     this.pts = null;
+    this.smooth.reset();
+    this.parts.clear();
   }
 
   /** The camera's picture size, read from the first frame (or the track's settings). */
@@ -497,7 +739,7 @@ export class EffectsEngine {
       return t;
     };
     this.tex = { vid: mk(0), mask: mk(1), bg: mk(2), small: mk(3) };
-    for (const n of ["uVid", "uMask", "uBg", "uSmall", "uBgMode", "uBlur", "uTouch", "uLow", "uR", "uG", "uB", "uOff", "uBgMap", "uCrop", "uPx"]) this.uni[n] = gl.getUniformLocation(prog, n);
+    for (const n of ["uVid", "uMask", "uBg", "uSmall", "uBgMode", "uBlur", "uTouch", "uLow", "uR", "uG", "uB", "uOff", "uBgMap", "uCrop", "uPx", "uStyle", "uTime", "uAspect", "uW"]) this.uni[n] = gl.getUniformLocation(prog, n);
     gl.uniform1i(this.uni.uVid, 0);
     gl.uniform1i(this.uni.uMask, 1);
     gl.uniform1i(this.uni.uBg, 2);
@@ -551,8 +793,12 @@ export class EffectsEngine {
           const m = r.confidenceMasks?.[0];
           if (!m) return;
           const f = m.getAsFloat32Array();
-          if (!this.mask || this.mask.length !== f.length) this.mask = new Uint8Array(f.length);
-          for (let i = 0; i < f.length; i++) this.mask[i] = f[i] * 255;
+          // Blended with the previous mask: the outline of the person stops shimmering from frame to frame.
+          const fresh = !this.mask || this.mask.length !== f.length;
+          if (fresh) this.mask = new Uint8Array(f.length);
+          const mk = this.mask!;
+          if (fresh) for (let i = 0; i < f.length; i++) mk[i] = f[i] * 255;
+          else for (let i = 0; i < f.length; i++) mk[i] = mk[i] * 0.35 + f[i] * 165.75;
           this.maskSize = { w: m.width, h: m.height };
         });
       } catch (e) {
@@ -567,10 +813,34 @@ export class EffectsEngine {
       }
     }
 
+    // Face tracking first: the lenses (big eyes, big head) need the face before the picture is drawn.
+    // Every other frame is enough (and keeps the phone cool); the last position is kept for a moment
+    // so the effect does not flicker when tracking slips, and smoothed so it does not tremble.
+    if (s.face !== this.lastFace) {
+      this.lastFace = s.face;
+      this.parts.clear();
+    }
+    const faceOn = s.face !== "none" && this.face;
+    if (faceOn && (this.frameNo % 2 === 0 || !this.pts)) {
+      try {
+        const r = this.face!.detectForVideo(small, ts);
+        const lm = r.faceLandmarks?.[0];
+        if (lm) {
+          this.pts = this.smooth.apply(lm, w, h, ts);
+          this.ptsAt = ts;
+          this.expr = readExpr(r.faceBlendshapes?.[0]?.categories, this.expr);
+        }
+      } catch (e) {
+        console.warn("effects: face tracking failed", e);
+      }
+    }
+    const pts = faceOn && this.pts && ts - this.ptsAt < 400 ? this.pts : null;
+    if (!pts) this.expr = NO_EXPR;
+
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, this.tex!.vid);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
-    if (s.touch || bgMode === 1) {
+    if (s.touch || bgMode === 1 || needsSmall(s.filter)) {
       gl.activeTexture(gl.TEXTURE3);
       gl.bindTexture(gl.TEXTURE_2D, this.tex!.small);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, small);
@@ -584,6 +854,10 @@ export class EffectsEngine {
     gl.uniform4f(this.uni.uCrop, sw / vw, sh / vh, sx / vw, sy / vh);
     gl.uniform2f(this.uni.uPx, 1 / small.width, 1 / small.height);
     gl.uniform1i(this.uni.uBgMode, bgMode);
+    gl.uniform1i(this.uni.uStyle, STYLE[s.filter] ?? 0);
+    gl.uniform1f(this.uni.uTime, (ts / 1000) % 1000);
+    gl.uniform1f(this.uni.uAspect, ra);
+    gl.uniform4fv(this.uni.uW, lenses(s.face, pts, w, h));
     gl.uniform1f(this.uni.uBlur, s.bg === "blurLight" ? 3.5 : 7);
     gl.uniform1f(this.uni.uTouch, s.touch ? 0.7 : 0);
     gl.uniform1f(this.uni.uLow, s.lowLight ? 1 : 0);
@@ -599,23 +873,8 @@ export class EffectsEngine {
     const ctx = this.ctx!;
     ctx.drawImage(this.glCanvas!, 0, 0);
 
-    if (s.face !== "none" && this.face) {
-      // Every other frame is enough for the tracking (and keeps the phone cool); the last position
-      // is kept for a moment so the effect does not flicker when tracking slips.
-      if (this.frameNo % 2 === 0 || !this.pts) {
-        try {
-          const r = this.face.detectForVideo(small, ts);
-          const lm = r.faceLandmarks?.[0];
-          if (lm) {
-            this.pts = lm.map((p) => ({ x: p.x * w, y: p.y * h }));
-            this.ptsAt = ts;
-          }
-        } catch (e) {
-          console.warn("effects: face tracking failed", e);
-        }
-      }
-      if (this.pts && ts - this.ptsAt < 400) drawFace(ctx, s.face, this.pts, ts / 1000);
-    }
+    if (pts) drawFace(ctx, s.face, pts, ts / 1000, this.expr, this.parts);
+    this.parts.step(ctx, ts);
   }
 
   private prepareBg(id: BgId) {
@@ -650,7 +909,7 @@ function heart(c: CanvasRenderingContext2D, s: number) {
   c.fill();
 }
 
-function drawFace(c: CanvasRenderingContext2D, id: FaceId, p: Pt[], t: number) {
+function drawFace(c: CanvasRenderingContext2D, id: FaceId, p: Pt[], t: number, ex: Expr, parts: Particles) {
   const L = p[234];
   const R = p[454];
   const w = dist(L, R);
@@ -662,6 +921,10 @@ function drawFace(c: CanvasRenderingContext2D, id: FaceId, p: Pt[], t: number) {
   const top = p[10];
   const nose = p[4];
   const mouthOpen = dist(p[13], p[14]) / w;
+  // Mouth open: from the expression model when it answers, else from the lips' gap.
+  const jaw = Math.max(ex.jaw, Math.min(1, Math.max(0, (mouthOpen - 0.04) * 8)));
+  const down = { x: -Math.sin(roll), y: Math.cos(roll) };
+  const right = { x: Math.cos(roll), y: Math.sin(roll) };
   const lip = p[14];
   const cheekL = mid(p[50], p[205]);
   const cheekR = mid(p[280], p[425]);
@@ -751,6 +1014,11 @@ function drawFace(c: CanvasRenderingContext2D, id: FaceId, p: Pt[], t: number) {
         const a = t * 0.8 + (i * Math.PI * 2) / 5;
         const q = { x: top.x + Math.cos(a) * w * 0.62, y: top.y + w * 0.1 + Math.sin(a) * w * 0.25 };
         at(q, () => heart(c, w * 0.08), 0);
+      }
+      // A smile sends hearts flying up from the cheeks.
+      if (ex.smile > 0.4 && Math.random() < 0.25 + ex.smile * 0.4) {
+        const q = Math.random() < 0.5 ? cheekL : cheekR;
+        parts.add({ k: "heart", x: q.x, y: q.y, vx: rnd(-0.3, 0.3) * w, vy: -rnd(0.9, 1.5) * w, life: rnd(1.4, 2.1), size: w * rnd(0.07, 0.12), rot: rnd(0, 6), vr: 0, col: ["#ff2e63", "#ff6f91", "#ff9ab3", "#e0245e"][Math.floor(Math.random() * 4)] });
       }
       break;
     }
@@ -876,6 +1144,95 @@ function drawFace(c: CanvasRenderingContext2D, id: FaceId, p: Pt[], t: number) {
         c.fillRect(-w * 0.018, -w * 0.008, w * 0.036, w * 0.016);
         c.restore();
       }
+      // Eyebrows up (surprise) or a shout: a burst of confetti.
+      if (ex.brows > 0.45 || jaw > 0.55) {
+        for (let i = 0; i < 4; i++) {
+          const a = rnd(-Math.PI * 0.9, -Math.PI * 0.1);
+          const sp = rnd(1.2, 2.4) * w;
+          parts.add({ k: "confetti", x: top.x, y: top.y - w * 0.3, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rnd(1.4, 2.2), size: w * rnd(0.04, 0.07), rot: rnd(0, 6), vr: rnd(-9, 9), col: cols[Math.floor(Math.random() * cols.length)] });
+        }
+      }
+      break;
+    }
+    case "dragon": {
+      // Little horns, and fire when the mouth opens.
+      for (const side of [-1, 1]) {
+        at(top, () => {
+          c.translate(side * w * 0.26, -w * 0.02);
+          c.rotate(side * 0.35);
+          c.scale(1.5, 1.5);
+          const g = c.createLinearGradient(0, 0, 0, -w * 0.3);
+          g.addColorStop(0, "#2f7d32");
+          g.addColorStop(1, "#c9e265");
+          c.fillStyle = g;
+          c.beginPath();
+          c.moveTo(-w * 0.07, 0);
+          c.quadraticCurveTo(-w * 0.02, -w * 0.2, side * w * 0.06, -w * 0.32);
+          c.quadraticCurveTo(w * 0.03, -w * 0.14, w * 0.07, 0);
+          c.closePath();
+          c.fill();
+        });
+      }
+      if (jaw > 0.22) {
+        const m = mid(p[13], p[14]);
+        // Out of the mouth, towards the camera's bottom and sideways with the head.
+        const dir = { x: m.x - nose.x, y: m.y - nose.y };
+        const dl = Math.hypot(dir.x, dir.y) || 1;
+        const n = 4 + Math.round(jaw * 5);
+        for (let i = 0; i < n; i++) {
+          const a = Math.atan2(dir.y / dl, dir.x / dl) + rnd(-0.45, 0.45);
+          const sp = w * rnd(1.6, 2.8) * (0.6 + jaw);
+          parts.add({ k: "fire", x: m.x + rnd(-0.03, 0.03) * w, y: m.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rnd(0.5, 0.85), size: w * rnd(0.08, 0.13), rot: 0, vr: 0, col: "" });
+        }
+      }
+      break;
+    }
+    case "sash": {
+      // A mayor's sash in the national colours, across the chest, with a gold rosette.
+      const chin = p[152];
+      const at2 = (k: number, s2: number) => ({ x: chin.x + down.x * w * k + right.x * w * s2, y: chin.y + down.y * w * k + right.y * w * s2 });
+      const a0 = at2(0.3, -1.45);
+      const a1 = at2(2.35, 1.2);
+      const ang = Math.atan2(a1.y - a0.y, a1.x - a0.x);
+      const len = dist(a0, a1);
+      const bw = w * 0.34;
+      c.save();
+      c.translate(a0.x, a0.y);
+      c.rotate(ang);
+      ["#f77f00", "#f5f5f0", "#009e60"].forEach((col, i) => {
+        c.fillStyle = col;
+        c.fillRect(0, -bw / 2 + (i * bw) / 3, len, bw / 3 + 0.5);
+      });
+      c.fillStyle = "rgba(0,0,0,.18)";
+      c.fillRect(0, bw / 2 - bw * 0.06, len, bw * 0.06);
+      // A shine that runs along the sash.
+      const sx = ((t * 0.35) % 1) * len * 1.4 - len * 0.2;
+      const g = c.createLinearGradient(sx - w * 0.2, 0, sx + w * 0.2, 0);
+      g.addColorStop(0, "rgba(255,255,255,0)");
+      g.addColorStop(0.5, "rgba(255,255,255,.35)");
+      g.addColorStop(1, "rgba(255,255,255,0)");
+      c.fillStyle = g;
+      c.fillRect(0, -bw / 2, len, bw);
+      c.restore();
+      const r0 = at2(1.45, 0.0);
+      c.save();
+      c.translate(r0.x, r0.y);
+      for (let i = 0; i < 12; i++) {
+        c.rotate(Math.PI / 6);
+        c.fillStyle = i % 2 ? "#e2b23a" : "#f7d774";
+        c.beginPath();
+        c.ellipse(0, -w * 0.09, w * 0.035, w * 0.07, 0, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.fillStyle = "#c8941f";
+      c.beginPath();
+      c.arc(0, 0, w * 0.07, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = "#f7d774";
+      c.beginPath();
+      c.arc(0, 0, w * 0.045, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
       break;
     }
     case "moustache":

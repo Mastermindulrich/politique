@@ -72,30 +72,93 @@ export function CommentStream({ comments, variant, lang, empty, onPick }: { comm
   );
 }
 
-/** Reactions floating up the right side of the picture. Call `push(emoji)` to send one up. */
+/**
+ * Reactions floating up the right side of the picture. Call `push(emoji)` to send one up.
+ * When the room goes wild (the same reaction many times in a few seconds), a big "x 24" shows
+ * in the middle for a moment, so everyone feels the crowd.
+ */
 export function useFloaters() {
-  const [items, setItems] = useState<{ id: number; e: string; drift: number }[]>([]);
+  const [items, setItems] = useState<{ id: number; e: string; drift: number; rot: number; size: number }[]>([]);
+  const [combo, setCombo] = useState<{ e: string; n: number; id: number } | null>(null);
   const next = useRef(0);
   const last = useRef(0);
+  const recent = useRef<{ e: string; at: number }[]>([]);
+  const comboAt = useRef(0);
+  const comboTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(comboTimer.current), []);
   const push = (e: string) => {
-    // A crowd tapping at once must not fill the screen or the phone's memory.
     const now = Date.now();
+    // Counted even when not drawn: the combo measures the crowd, the drawing protects the phone.
+    recent.current = [...recent.current.filter((r) => now - r.at < 3000), { e, at: now }].slice(-120);
+    const n = recent.current.filter((r) => r.e === e).length;
+    if (n >= 8 && (now - comboAt.current > 4000 || combo?.e === e)) {
+      if (now - comboAt.current > 4000) comboAt.current = now;
+      setCombo((c) => ({ e, n, id: c?.e === e ? c.id : now }));
+      window.clearTimeout(comboTimer.current);
+      comboTimer.current = window.setTimeout(() => setCombo(null), 1600);
+    }
+    // A crowd tapping at once must not fill the screen or the phone's memory.
     if (now - last.current < 90) return;
     last.current = now;
     const id = ++next.current;
-    setItems((x) => [...x.slice(-18), { id, e, drift: Math.round((Math.random() - 0.5) * 70) }]);
+    setItems((x) => [...x.slice(-18), { id, e, drift: Math.round((Math.random() - 0.5) * 70), rot: Math.round((Math.random() - 0.5) * 40), size: 0.85 + Math.random() * 0.5 }]);
     window.setTimeout(() => setItems((x) => x.filter((y) => y.id !== id)), 2500);
   };
   const layer = (
-    <div aria-hidden="true" className="pointer-events-none absolute bottom-24 right-3 z-10 h-[280px] w-16">
-      {items.map((f) => (
-        <span key={f.id} className="live-float absolute bottom-0 left-1/2 -ml-4 text-[30px]" style={{ ["--drift" as string]: `${f.drift}px` }}>
-          {f.e}
-        </span>
+    <>
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-24 right-3 z-10 h-[280px] w-16">
+        {items.map((f) => (
+          <span key={f.id} className="live-float absolute bottom-0 left-1/2 -ml-4 text-[30px]" style={{ ["--drift" as string]: `${f.drift}px`, ["--rot" as string]: `${f.rot}deg`, ["--s" as string]: f.size }}>
+            {f.e}
+          </span>
+        ))}
+      </div>
+      {combo && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[30%] z-10 flex justify-center">
+          <span key={combo.id} className="live-combo flex items-center gap-2 rounded-full bg-black/35 px-5 py-2 backdrop-blur-md">
+            <span className="text-[44px] leading-none">{combo.e}</span>
+            <span key={combo.n} className="live-combo-n font-display text-[30px] font-extrabold tabular-nums text-white [text-shadow:0_2px_10px_rgba(0,0,0,.5)]">×{combo.n}</span>
+          </span>
+        </div>
+      )}
+    </>
+  );
+  return { push, layer };
+}
+
+/**
+ * Double tap on the picture: a big heart where the finger was, like the photo and short video apps.
+ * Put `onClick` on the picture's element and `layer` inside it; `onHeart` sends the reaction.
+ */
+export function useDoubleTapHearts(onHeart: () => void) {
+  const [hearts, setHearts] = useState<{ id: number; x: number; y: number; rot: number }[]>([]);
+  const lastTap = useRef<{ t: number; x: number; y: number } | null>(null);
+  const next = useRef(0);
+  const onClick = (e: React.MouseEvent<HTMLElement>) => {
+    if ((e.target as HTMLElement).closest("button, a, input, [role=dialog]")) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - box.left;
+    const y = e.clientY - box.top;
+    const now = Date.now();
+    const prev = lastTap.current;
+    if (prev && now - prev.t < 320 && Math.hypot(prev.x - x, prev.y - y) < 60) {
+      lastTap.current = { t: now, x, y }; // a third quick tap makes another heart
+      const id = ++next.current;
+      setHearts((h) => [...h.slice(-5), { id, x, y, rot: Math.round((Math.random() - 0.5) * 40) }]);
+      window.setTimeout(() => setHearts((h) => h.filter((k) => k.id !== id)), 900);
+      onHeart();
+    } else lastTap.current = { t: now, x, y };
+  };
+  const layer = (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+      {hearts.map((h) => (
+        <svg key={h.id} viewBox="0 0 24 24" className="live-tap-heart absolute h-24 w-24 text-[#ff2e63] drop-shadow-[0_6px_20px_rgba(224,36,94,.55)]" style={{ left: h.x - 48, top: h.y - 48, ["--rot" as string]: `${h.rot}deg` }}>
+          <path fill="currentColor" d="M12 21.35 10.55 20C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z" />
+        </svg>
       ))}
     </div>
   );
-  return { push, layer };
+  return { onClick, layer };
 }
 
 /** Time since `from`, as 0:42 or 1:05:09, ticking. `until` freezes it (the live has ended). */

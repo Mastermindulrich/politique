@@ -92,7 +92,11 @@ const fr = {
     none: "Aucun", vivid: "Vif", warm: "Chaud", cool: "Froid", mono: "Noir et blanc", sepia: "Sépia", retro: "Rétro", drama: "Drame", soft: "Doux",
     blurLight: "Flou léger", blur: "Flou", studio: "Studio", flag: "Côte d'Ivoire", night: "Abidjan la nuit", sunset: "Coucher de soleil", office: "Bureau", photo: "Ma photo",
     puppy: "Chiot", hearts: "Cœurs", shades: "Lunettes", crown: "Couronne", civ: "Fierté ivoirienne", tears: "Larmes", party: "Fête", moustache: "Moustache", blush: "Joues roses", tongue: "Langue",
+    cinema: "Cinéma", cartoon: "Dessin", sketch: "Crayon", neon: "Néon", vhs: "Cassette", thermal: "Thermique", pixel: "Pixel",
+    bigEyes: "Grands yeux", bigHead: "Grosse tête", dragon: "Dragon", sash: "Écharpe",
   } as Record<string, string>,
+  fxHint: { mouth: "Ouvre la bouche", smile: "Souris", brows: "Lève les sourcils" } as Record<string, string>,
+  tabStyles: "Styles",
 };
 type Dict = typeof fr;
 const en: Dict = {
@@ -188,7 +192,11 @@ const en: Dict = {
     none: "None", vivid: "Vivid", warm: "Warm", cool: "Cool", mono: "Black & white", sepia: "Sepia", retro: "Retro", drama: "Drama", soft: "Soft",
     blurLight: "Light blur", blur: "Blur", studio: "Studio", flag: "Côte d'Ivoire", night: "Abidjan at night", sunset: "Sunset", office: "Office", photo: "My photo",
     puppy: "Puppy", hearts: "Hearts", shades: "Shades", crown: "Crown", civ: "Ivorian pride", tears: "Tears", party: "Party", moustache: "Moustache", blush: "Blush", tongue: "Tongue",
+    cinema: "Cinema", cartoon: "Cartoon", sketch: "Sketch", neon: "Neon", vhs: "VHS", thermal: "Thermal", pixel: "Pixel",
+    bigEyes: "Big eyes", bigHead: "Big head", dragon: "Dragon", sash: "Sash",
   } as Record<string, string>,
+  fxHint: { mouth: "Open your mouth", smile: "Smile", brows: "Raise your eyebrows" } as Record<string, string>,
+  tabStyles: "Styles",
 };
 export const callText = (lang: "fr" | "en") => (lang === "en" ? en : fr);
 export type CallDict = Dict;

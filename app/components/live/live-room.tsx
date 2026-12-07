@@ -1,11 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { hasEffects, NO_EFFECTS, savedEffects, type EffectsState, type EffectsStatus } from "@/lib/call-effects";
+import { callText } from "@/lib/call-i18n";
 import { haptic } from "@/lib/haptics";
 import { liveApi } from "@/lib/live-api";
-import { listenRequests, Publisher, Receiver, reopenMicrophone, Signals, switchCamera, openCamera, watchingSupported, type Facing, type Jwk, type Reception } from "@/lib/live-client";
+import { listenRequests, Publisher, Receiver, reopenMicrophone, Signals, streamFx, switchCamera, openCamera, watchingSupported, type Facing, type Jwk, type Reception } from "@/lib/live-client";
 import { onAir } from "@/lib/live-busy";
 import { liveText } from "@/lib/live-i18n";
 import type { LiveComment, LiveError, LivePerson, LiveState } from "@/lib/live-server";
@@ -16,7 +19,12 @@ import { ActionSheet, Sheet, useConfirm, useOverlayHistory, useScrollLock, type 
 import { Spinner } from "../ui/spinner";
 import { useToast } from "../ui/toast";
 import { LivePill } from "./live-card";
-import { addComments, CommentStream, REACTIONS, Tile, useClock, useFloaters, useInstance, useWakeLock } from "./room-parts";
+import { addComments, CommentStream, REACTIONS, Tile, useClock, useDoubleTapHearts, useFloaters, useInstance, useWakeLock } from "./room-parts";
+import { MoreIcons } from "../call/call-parts";
+
+// Only the people on screen open the effects: viewers never download them.
+const EffectsPanel = dynamic(() => import("../call/effects-panel").then((m) => m.EffectsPanel), { ssr: false });
+const loadFx = () => import("@/lib/live-effects").then((m) => m.liveFx);
 
 type Lang = "fr" | "en";
 /** What the streamer's phone brings into the room: its camera, already on its way to Cloudflare. */
@@ -106,6 +114,66 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   endedRef.current = ended;
   const onScreen = Boolean(local);
   const isHost = Boolean(kit);
+
+  // ----- Effects for the people on screen (the same as in calls and on the go-live screen) -----
+  const tc = callText(lang);
+  const [fxOpen, setFxOpen] = useState(false);
+  const [fx, setFx] = useState<EffectsState>(NO_EFFECTS);
+  const [fxStatus, setFxStatus] = useState<EffectsStatus>("idle");
+  const [viewTick, setViewTick] = useState(0);
+  const shownTrack = useRef<MediaStreamTrack | null>(null);
+  const fxBusy = useRef(false);
+  // The streamer's look from the go-live screen carries on here.
+  useEffect(() => {
+    if (!local) return;
+    const f = streamFx.get(local) as { current?: () => EffectsState | null; status?: EffectsStatus; subscribe?: (fn: () => void) => () => void } | undefined;
+    fxBusy.current = Boolean(f?.subscribe);
+    if (!f?.subscribe) return;
+    setFx(f.current?.() ?? NO_EFFECTS);
+    const on = () => {
+      setFxStatus(f.status ?? "idle");
+      const v = local.getVideoTracks()[0] ?? null;
+      if (v !== shownTrack.current) {
+        shownTrack.current = v;
+        setViewTick((n) => n + 1);
+      }
+    };
+    on();
+    return f.subscribe(on);
+  }, [local]);
+  // A track swapped inside the stream is not always picked up by the player: show a fresh stream of it.
+  const localView = useMemo(() => (local && viewTick ? new MediaStream(local.getVideoTracks()) : local), [local, viewTick]);
+  const applyFx = async (next: EffectsState) => {
+    const p = pub.current;
+    if (!p || !local) return;
+    setFx(next);
+    const liveFx = await loadFx();
+    const f = liveFx(local);
+    if (!fxBusy.current) {
+      // First use in this room: follow the picture and the status from now on.
+      fxBusy.current = true;
+      const on = () => {
+        setFxStatus(f.status);
+        const v = local.getVideoTracks()[0] ?? null;
+        if (v !== shownTrack.current) {
+          shownTrack.current = v;
+          setViewTick((n) => n + 1);
+        }
+      };
+      f.subscribe(on);
+    }
+    if (!(await f.apply(next, p.putVideo))) setFx(NO_EFFECTS);
+  };
+  const openFx = () => {
+    haptic("selection");
+    // A guest starts from the look they keep for calls.
+    if (!hasEffects(fx) && !streamFx.get(local!)) setFx(savedEffects());
+    setFxOpen(true);
+  };
+  useEffect(() => {
+    if (!onScreen || ended) setFxOpen(false);
+  }, [onScreen, ended]);
+
   const clock = useClock(Date.parse(state.startedAt) || null, endedAt);
   useWakeLock(!ended);
   useScrollLock(true);
@@ -314,19 +382,22 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     if (pub.current) pub.current.onLost = () => void heal();
   });
 
+  const rewatch = useRef<() => void>(() => {});
   // The phone took the camera or the microphone away (a phone call, another app, a cable pulled
   // out): open it again. A track we stop ourselves does not come through here.
   useEffect(() => {
     if (!local || ended) return;
     const height = kit?.maxHeight ?? 720;
     let busy = false;
+    // With an effect on, the camera sits behind the effects picture (lib/live-effects.ts): watched too.
+    const ours = (track: MediaStreamTrack) => local.getTracks().includes(track) || streamFx.get(local)?.raw() === track;
     const again = async (e: Event) => {
       const track = e.target as MediaStreamTrack;
-      if (busy || !pub.current || pub.current.stream !== local || !local.getTracks().includes(track)) return;
+      if (busy || !pub.current || pub.current.stream !== local || !ours(track)) return;
       busy = true;
       await sleep(600);
       const p = pub.current;
-      if (p && p.stream === local && local.getTracks().includes(track)) {
+      if (p && p.stream === local && ours(track)) {
         if (track.kind === "video") {
           const got = await switchCamera(local, facingRef.current, height, p.putVideo);
           if (got) setFacing(got);
@@ -337,12 +408,15 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
       busy = false;
     };
     const watched = new Set<MediaStreamTrack>();
-    const watchTracks = () =>
-      local.getTracks().forEach((x) => {
+    const watchTracks = () => {
+      const raw = streamFx.get(local)?.raw();
+      [...local.getTracks(), ...(raw ? [raw] : [])].forEach((x) => {
         if (watched.has(x)) return;
         watched.add(x);
         x.addEventListener("ended", again);
       });
+    };
+    rewatch.current = watchTracks;
     watchTracks();
     local.addEventListener("addtrack", watchTracks);
     return () => {
@@ -423,6 +497,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     floaters.push(emoji);
     signals.current?.react(emoji);
   };
+  const taps = useDoubleTapHearts(() => reactWith("❤️"));
 
   const unmuteAll = () => {
     // Inside the tap itself, so the browser accepts to play sound.
@@ -449,6 +524,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     const want: Facing = facing === "user" ? "environment" : "user";
     const got = await switchCamera(p.stream, want, kit?.maxHeight ?? 720, p.putVideo);
     flipping.current = false;
+    rewatch.current();
     if (got) setFacing(got);
     if (got !== want) toast({ text: t.camera, error: true });
   };
@@ -740,14 +816,14 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
       )}
       <div ref={slide} className="relative min-w-0 flex-1 will-change-transform" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd} onTouchCancel={onTouchEnd}>
         {/* Faces */}
-        <div ref={stage} className={`absolute inset-x-0 top-0 ${many ? "bottom-[40%] lg:bottom-0" : "bottom-0"}`}>
+        <div ref={stage} onClick={ended ? undefined : taps.onClick} className={`absolute inset-x-0 top-0 touch-manipulation ${many ? "bottom-[40%] lg:bottom-0" : "bottom-0"}`}>
           <div className={`grid h-full w-full gap-0.5 ${grid}`}>
             {faces.map((f, i) => {
               const mine = f.uid === myId && onScreen;
               return (
                 <div key={f.uid} className={`relative min-h-0 min-w-0 ${faces.length === 3 && i === 0 ? "row-span-2" : ""}`}>
                   <Tile
-                    stream={mine ? local : streams.get(f.uid) ?? null}
+                    stream={mine ? localView : streams.get(f.uid) ?? null}
                     person={f.person}
                     local={mine}
                     mirrored={mine && facing === "user"}
@@ -766,6 +842,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
               );
             })}
           </div>
+          {!ended && taps.layer}
         </div>
 
         {/* Top bar */}
@@ -877,9 +954,16 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
                   </button>
                 )
               )}
-              <button type="button" onClick={() => setPicker((p) => !p)} aria-pressed={picker} aria-label={t.react} className={`${round} bg-black/50`}>
-                <I.smile className="h-5 w-5" />
-              </button>
+              {onScreen ? (
+                // On screen, the effects take the place of the reactions picker (the heart stays).
+                <button type="button" onClick={openFx} aria-label={tc.effects} title={tc.effects} className={`${round} ${hasEffects(fx) ? "bg-white text-black" : "bg-black/50"}`}>
+                  <MoreIcons.sparkles className="h-5 w-5" />
+                </button>
+              ) : (
+                <button type="button" onClick={() => setPicker((p) => !p)} aria-pressed={picker} aria-label={t.react} className={`${round} bg-black/50`}>
+                  <I.smile className="h-5 w-5" />
+                </button>
+              )}
               <button type="button" onClick={() => reactWith("❤️")} aria-label="❤️" className={`${round} bg-[#e0245e]`}>
                 <I.heart className="h-5 w-5" />
               </button>
@@ -914,6 +998,28 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
         <CommentStream comments={comments} variant="panel" lang={lang} empty={t.noComments} onPick={canModerate ? setPicked : undefined} />
         {!ended && <div className="flex gap-2 border-t border-white/10 p-3">{composer(true)}</div>}
       </aside>
+
+      {fxOpen && local && (
+        <div className="absolute inset-0 z-[70]">
+          <EffectsPanel
+            t={tc}
+            stream={localView}
+            mirrored={facing === "user"}
+            state={fx}
+            status={fxStatus}
+            onChange={(n) => void applyFx(n)}
+            onPhoto={(file) => {
+              const p = pub.current;
+              if (!p || !local) return;
+              setFx((x) => ({ ...x, bg: "photo" }));
+              void loadFx().then((liveFx) => liveFx(local).photo(file, p.putVideo));
+            }}
+            onFlip={() => void flip()}
+            canFlip
+            onClose={() => setFxOpen(false)}
+          />
+        </div>
+      )}
 
       <ActionSheet open={menu} onClose={() => setMenu(false)} actions={menuActions} cancel={t.close} />
       <ActionSheet open={Boolean(picked)} onClose={() => setPicked(null)} actions={pickedActions} title={picked ? `${picked.user.display_name} : ${picked.text}` : undefined} cancel={t.close} />
