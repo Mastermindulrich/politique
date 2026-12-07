@@ -2,17 +2,30 @@
 
 import { useRef, useState } from "react";
 import type { CallDict } from "@/lib/call-i18n";
-import { BACKGROUNDS, BG_SWATCH, FACES, FILTERS, FILTER_CSS, type BgId, type EffectsState, type EffectsStatus, type FaceId, type FilterId } from "@/lib/call-effects";
+import { BACKGROUNDS, BG_SWATCH, FACES, FACE_TRIGGER, FILTERS, FILTER_CSS, isStyle, type BgId, type EffectsState, type EffectsStatus, type FaceId, type FilterId } from "@/lib/call-effects";
 import { MoreIcons } from "./call-parts";
 import { CallIcons } from "./call-parts";
 import { FitVideo } from "./fit-video";
 
 const FACE_ICON: Record<FaceId, string> = {
   none: "", puppy: "🐶", hearts: "😍", shades: "🕶️", crown: "👑", civ: "🇨🇮", tears: "😢", party: "🥳", moustache: "🥸", blush: "☺️", tongue: "😛",
+  bigEyes: "👀", bigHead: "🤯", dragon: "🐉", sash: "🎖️",
 };
+/** Little pictures of each style (the colour filters are previewed with CSS filters instead). */
+const STYLE_SWATCH: Partial<Record<FilterId, string>> = {
+  cinema: "linear-gradient(135deg,#f2a65a,#9c5b3a 45%,#1f5662)",
+  cartoon: "radial-gradient(circle at 36% 38%,#ffd23f 0 20%,#111 21% 25%,transparent 26%),linear-gradient(135deg,#3bceac,#ee4266)",
+  sketch: "repeating-linear-gradient(45deg,#bdbdbd 0 1.5px,#fafaf5 1.5px 5px)",
+  neon: "radial-gradient(circle,transparent 34%,#ff2bd6 36% 42%,transparent 44%),radial-gradient(circle,transparent 56%,#2bf3ff 58% 63%,transparent 65%),#0b0b18",
+  vhs: "repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px),linear-gradient(90deg,#ff004c,#7a5cff 50%,#00e5ff)",
+  thermal: "radial-gradient(circle at 50% 45%,#fff 0 9%,#ffd000 22%,#ff2a3c 45%,#6a00b8 70%,#0a0a40)",
+  pixel: "conic-gradient(#ffb36b 0 25%,#6a8dff 0 50%,#3dd68c 0 75%,#ff6f91 0) 0 0/50% 50%",
+};
+const COLOR_FILTERS = FILTERS.filter((f) => !isStyle(f));
+const STYLES: FilterId[] = ["none", ...FILTERS.filter(isStyle)];
 const SWATCH_PHOTO = "linear-gradient(135deg,#f6d365,#fda085 40%,#43a047)";
 
-type Tab = "filters" | "faces" | "bg";
+type Tab = "filters" | "styles" | "faces" | "bg";
 
 /**
  * The effects screen (WhatsApp-like): my camera large in the middle, the three families of effects
@@ -23,7 +36,7 @@ export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onP
   t: CallDict; stream: MediaStream | null; mirrored: boolean; state: EffectsState; status: EffectsStatus;
   onChange: (s: EffectsState) => void; onPhoto: (f: File) => void; onFlip: () => void; canFlip: boolean; onClose: () => void;
 }) {
-  const [tab, setTab] = useState<Tab>(state.face !== "none" ? "faces" : state.bg !== "none" ? "bg" : "filters");
+  const [tab, setTab] = useState<Tab>(state.face !== "none" ? "faces" : state.bg !== "none" ? "bg" : isStyle(state.filter) ? "styles" : "filters");
   const file = useRef<HTMLInputElement>(null);
   const trackId = stream?.getVideoTracks()[0]?.id;
 
@@ -35,13 +48,16 @@ export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onP
   );
 
   const items: { id: string; label: string; selected: boolean; onPick: () => void; face: React.ReactNode }[] =
-    tab === "filters"
-      ? FILTERS.map((f: FilterId) => ({
+    tab === "filters" || tab === "styles"
+      ? (tab === "filters" ? COLOR_FILTERS : STYLES).map((f: FilterId) => ({
           id: f,
           label: t.fx[f],
           selected: state.filter === f,
           onPick: () => set({ filter: f }),
-          face: f === "none" ? <MoreIcons.none className="h-7 w-7" /> : <span className="block h-full w-full rounded-full" style={{ background: "linear-gradient(135deg,#ffb36b,#ff6f91 35%,#6a8dff 70%,#3dd68c)", filter: FILTER_CSS[f] }} />,
+          face:
+            f === "none" ? <MoreIcons.none className="h-7 w-7" />
+            : STYLE_SWATCH[f] ? <span className="block h-full w-full rounded-full" style={{ background: STYLE_SWATCH[f] }} />
+            : <span className="block h-full w-full rounded-full" style={{ background: "linear-gradient(135deg,#ffb36b,#ff6f91 35%,#6a8dff 70%,#3dd68c)", filter: FILTER_CSS[f] }} />,
         }))
       : tab === "faces"
         ? FACES.map((f: FaceId) => ({ id: f, label: t.fx[f], selected: state.face === f, onPick: () => set({ face: f }), face: f === "none" ? <MoreIcons.none className="h-7 w-7" /> : <span className="text-[30px] leading-none">{FACE_ICON[f]}</span> }))
@@ -64,6 +80,11 @@ export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onP
           <MoreIcons.back className="h-6 w-6" />
         </button>
         <span className="flex-1" />
+        {canFlip && (
+          <button type="button" onClick={onFlip} aria-label={t.flip} title={t.flip} className="press flex h-11 w-11 items-center justify-center rounded-full bg-white/15 backdrop-blur-xl">
+            <CallIcons.flip className="h-5 w-5" />
+          </button>
+        )}
         <Toggle on={state.lowLight} label={t.lowLight} onClick={() => set({ lowLight: !state.lowLight })}><MoreIcons.bulb className="h-6 w-6" /></Toggle>
         <Toggle on={state.touch} label={t.touchUp} onClick={() => set({ touch: !state.touch })}><MoreIcons.wand className="h-6 w-6" /></Toggle>
       </div>
@@ -79,17 +100,22 @@ export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onP
             {t.effectsLoading}
           </p>
         )}
+        {status !== "loading" && status !== "error" && FACE_TRIGGER[state.face] && (
+          <p key={state.face} className="fx-hint absolute bottom-8 rounded-full bg-black/60 px-3.5 py-1.5 text-[13px] font-semibold">
+            {FACE_ICON[state.face]} {t.fxHint[FACE_TRIGGER[state.face]!]}
+          </p>
+        )}
         {status === "error" && <p className="absolute bottom-8 max-w-[80%] rounded-full bg-black/60 px-3.5 py-1.5 text-center text-[13px]">{t.effectsError}</p>}
       </div>
 
       <div className="relative">
-        <div className="flex snap-x gap-3 overflow-x-auto px-5 pb-3 pt-1 [scrollbar-width:none]" role="listbox" aria-label={tab === "filters" ? t.tabFilters : tab === "faces" ? t.tabFaces : t.tabBackgrounds}>
+        <div className="flex snap-x gap-3 overflow-x-auto px-5 pb-3 pt-1 [scrollbar-width:none]" role="listbox" aria-label={tab === "filters" ? t.tabFilters : tab === "styles" ? t.tabStyles : tab === "faces" ? t.tabFaces : t.tabBackgrounds}>
           {items.map((it) => (
-            <button key={it.id} type="button" role="option" aria-selected={it.selected} onClick={it.onPick} className="flex w-[68px] shrink-0 snap-center flex-col items-center gap-1.5">
+            <button key={it.id} type="button" role="option" aria-selected={it.selected} onClick={it.onPick} className="flex w-[72px] shrink-0 snap-center flex-col items-center gap-1.5">
               <span className={`flex h-[62px] w-[62px] items-center justify-center overflow-hidden rounded-full bg-white/10 p-[3px] transition ${it.selected ? "ring-[3px] ring-white" : "ring-1 ring-white/15"}`}>
                 {it.face}
               </span>
-              <span className={`w-full truncate text-center text-[11.5px] ${it.selected ? "font-semibold text-white" : "text-white/70"}`}>{it.label}</span>
+              <span className={`w-full truncate text-center text-[11px] ${it.selected ? "font-semibold text-white" : "text-white/70"}`}>{it.label}</span>
             </button>
           ))}
         </div>
@@ -107,17 +133,12 @@ export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onP
       </div>
 
       <div className="flex items-center justify-center gap-1 border-t border-white/10 bg-black/40 px-4 pb-[max(env(safe-area-inset-bottom),14px)] pt-3">
-        {([["filters", t.tabFilters], ["faces", t.tabFaces], ["bg", t.tabBackgrounds]] as [Tab, string][]).map(([id, label]) => (
-          <button key={id} type="button" onClick={() => setTab(id)} aria-pressed={tab === id} className={`relative px-4 py-2 text-[13px] font-semibold uppercase tracking-wide transition ${tab === id ? "text-[#F5B042]" : "text-white/80"}`}>
+        {([["filters", t.tabFilters], ["styles", t.tabStyles], ["faces", t.tabFaces], ["bg", t.tabBackgrounds]] as [Tab, string][]).map(([id, label]) => (
+          <button key={id} type="button" onClick={() => setTab(id)} aria-pressed={tab === id} className={`relative whitespace-nowrap px-2.5 py-2 text-[12.5px] font-semibold uppercase tracking-normal transition ${tab === id ? "text-[#F5B042]" : "text-white/80"}`}>
             {label}
             {tab === id && <span className="absolute bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#F5B042]" />}
           </button>
         ))}
-        {canFlip && (
-          <button type="button" onClick={onFlip} aria-label={t.flip} title={t.flip} className="press absolute right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
-            <CallIcons.flip className="h-5 w-5" />
-          </button>
-        )}
       </div>
     </div>
   );
