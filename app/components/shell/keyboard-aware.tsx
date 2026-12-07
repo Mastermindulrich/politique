@@ -49,6 +49,13 @@ export function KeyboardAware() {
     let native = 0;
     let inset = 0;
     let top = 0;
+    // Extra space added under the page while the keyboard is up (see `lift`).
+    let room = 0;
+    const setRoom = (px: number) => {
+      room = Math.max(0, Math.round(px));
+      if (room > 0) html.style.setProperty("--kb-room", `${room}px`);
+      else html.style.removeProperty("--kb-room");
+    };
 
     const measure = () => {
       const full = window.innerHeight;
@@ -61,6 +68,21 @@ export function KeyboardAware() {
       top = inset > 0 ? Math.max(0, Math.round(vvTop)) : 0;
       html.style.setProperty("--kb-inset", `${inset}px`);
       html.style.setProperty("--kb-top", `${top}px`);
+      if (inset === 0 && room > 0) setRoom(0);
+    };
+
+    // Scroll the page up by `delta`. A field near the very end of a page (the delete-account box at
+    // the bottom of Settings, a form's last field) could not rise: the page simply ended, and in the
+    // app the web view does not shrink for the keyboard, so there was nothing left to scroll. Make
+    // the missing space under the page first (body::after, globals.css), then scroll.
+    const lift = (delta: number) => {
+      const doc = document.scrollingElement ?? html;
+      const left = doc.scrollHeight - window.innerHeight - window.scrollY;
+      if (delta > left) {
+        setRoom(room + delta - left);
+        void doc.scrollHeight; // lay the new space out before scrolling into it
+      }
+      window.scrollBy(0, delta);
     };
 
     // The nearest box between the field and the page that scrolls by itself, and whether the field
@@ -80,7 +102,6 @@ export function KeyboardAware() {
       if (inset === 0) return;
       const field = document.activeElement;
       if (!editable(field) || field.closest(".chat-viewport")) return;
-      const box = (field.closest("[data-kb-reveal]") as HTMLElement | null) ?? field;
       const { scroller, fixed } = context(field);
 
       // The visible strip of the screen, in page coordinates.
@@ -94,6 +115,11 @@ export function KeyboardAware() {
         visTop += TOP_BARS;
       }
 
+      // A short form comes up whole, with its buttons (Cancel / Delete under the delete-account
+      // field); a long one would push the field to the top on every tap, so only the field rises.
+      const form = field.closest("form");
+      const fits = form && form.getBoundingClientRect().height <= visBottom - visTop - GAP;
+      const box = (field.closest("[data-kb-reveal]") as HTMLElement | null) ?? (fits ? form : field);
       const b = box.getBoundingClientRect();
       const f = field.getBoundingClientRect();
       // Lift the whole box clear of the keyboard, but never so far that the field's first line goes
@@ -102,8 +128,13 @@ export function KeyboardAware() {
       const delta = Math.min(b.bottom + GAP - visBottom, Math.max(0, f.top - visTop));
       if (delta < 2) return;
 
-      if (scroller) scroller.scrollTop += delta;
-      else if (!fixed) window.scrollBy(0, delta);
+      if (scroller) {
+        const before = scroller.scrollTop;
+        scroller.scrollTop += delta;
+        // A list that is itself partly under the keyboard, inside the page: the page makes up the rest.
+        const rest = delta - (scroller.scrollTop - before);
+        if (!fixed && rest > 1 && scroller.getBoundingClientRect().bottom > window.innerHeight - inset) lift(rest);
+      } else if (!fixed) lift(delta);
     };
 
     // The keyboard slides in over ~250 ms and Safari pans while it does: check again as it settles.
@@ -167,6 +198,7 @@ export function KeyboardAware() {
       window.removeEventListener("resize", onViewport);
       html.style.removeProperty("--kb-inset");
       html.style.removeProperty("--kb-top");
+      html.style.removeProperty("--kb-room");
     };
   }, []);
 

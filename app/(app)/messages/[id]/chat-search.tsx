@@ -96,7 +96,7 @@ export function ChatSearch({ conversationId, viewerId, lang, people }: {
       </button>
 
       {open && (
-        <div className="fade-in fixed inset-0 z-[75] flex flex-col bg-bg" role="dialog" aria-modal="true" aria-label={t.messages.search}>
+        <div className="kb-fit fade-in fixed inset-0 z-[75] flex flex-col bg-bg" role="dialog" aria-modal="true" aria-label={t.messages.search}>
           <div className="flex flex-none items-center gap-2 border-b border-line px-3 py-2" style={{ paddingTop: "max(env(safe-area-inset-top), 8px)" }}>
             <button
               type="button"
