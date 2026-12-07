@@ -68,16 +68,12 @@ export async function apply({ submit }) {
       violenceRealisticProlongedGraphicOrSadistic: "NONE",
       gambling: false, unrestrictedWebAccess: false, lootBox: false, advertising: false, ageAssurance: false, parentalControls: false,
       healthOrWellnessTopics: false, messagingAndChat: true, userGeneratedContent: true,
+      ...JSON.parse(readFileSync(here("./age-extra.json"), "utf8")),
     };
     await api(`/v1/ageRatingDeclarations/${appInfo}`, { method: "PATCH", body: { data: { type: "ageRatingDeclarations", id: appInfo, attributes } } });
   });
-  // Newer questions: try each alone so a wrong type does not block the rest.
-  for (const [k, v] of Object.entries(JSON.parse(readFileSync(here("./age-extra.json"), "utf8")))) {
-    await step(`age rating ${k}=${v}`, () => api(`/v1/ageRatingDeclarations/${appInfo}`, { method: "PATCH", body: { data: { type: "ageRatingDeclarations", id: appInfo, attributes: { [k]: v } } } }));
-  }
-
-  await step("price free", () => pricing());
-  await step("availability (all but China mainland)", () => availability());
+  await step("price free", async () => { try { await api(`/v1/apps/${APP_ID}/appPriceSchedule`); console.log("  already set"); } catch { await pricing(); } });
+  await step("availability (all but China mainland)", async () => { try { await api(`/v1/apps/${APP_ID}/appAvailabilityV2`); console.log("  already set"); } catch { await availability(); } });
 
   log("problems", problems);
   if (submit) {
