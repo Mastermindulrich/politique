@@ -4,12 +4,96 @@ import { useEffect, useRef, useState } from "react";
 import { useMediaEl } from "./use-media-el";
 
 /** Safari and the iPhone app (every browser on iPhone is WebKit). */
-function isWebKit() {
+export function isWebKit() {
   if (typeof navigator === "undefined") return false;
   const ua = navigator.userAgent;
   if (/iPhone|iPad|iPod/.test(ua)) return true;
   return /AppleWebKit/.test(ua) && !/Chrome|Chromium|CriOS|Android|Edg\//.test(ua);
 }
+
+/**
+ * Paints a live <video> onto a <canvas> that fills `frame`, frame by frame, when `on` is true.
+ * Used on WebKit, whose own video layer can stretch a portrait camera picture into a 4:3 band
+ * (see FitVideo). `posY` places a "cover" picture vertically (0 = top, 0.5 = centre).
+ */
+export function usePaintedVideo(
+  on: boolean,
+  videoRef: React.RefObject<HTMLVideoElement | null>,
+  frameRef: React.RefObject<HTMLElement | null>,
+  canvasRef: React.RefObject<HTMLCanvasElement | null>,
+  { fit, mirrored, posY = 0.5, onFail }: { fit: "cover" | "contain"; mirrored: boolean; posY?: number; onFail?: () => void },
+) {
+  const failRef = useRef(onFail);
+  failRef.current = onFail;
+  useEffect(() => {
+    if (!on) return;
+    const el = videoRef.current;
+    const frame = frameRef.current;
+    const cv = canvasRef.current;
+    if (!el || !frame || !cv) return;
+    const ctx = cv.getContext("2d", { alpha: false });
+    if (!ctx) {
+      failRef.current?.();
+      return;
+    }
+    let stop = false;
+    let raf = 0;
+    let vfc = 0;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const draw = () => {
+      const fw = frame.clientWidth;
+      const fh = frame.clientHeight;
+      const vw = el.videoWidth;
+      const vh = el.videoHeight;
+      if (!fw || !fh || !vw || !vh || el.readyState < 2) return;
+      const cw = Math.round(fw * dpr);
+      const ch = Math.round(fh * dpr);
+      if (cv.width !== cw || cv.height !== ch) {
+        cv.width = cw;
+        cv.height = ch;
+      }
+      const k = fit === "cover" ? Math.max(cw / vw, ch / vh) : Math.min(cw / vw, ch / vh);
+      const dw = vw * k;
+      const dh = vh * k;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, cw, ch);
+      if (mirrored) ctx.setTransform(-1, 0, 0, 1, cw, 0);
+      try {
+        ctx.drawImage(el, (cw - dw) / 2, (ch - dh) * posY, dw, dh);
+      } catch {
+        stop = true;
+        failRef.current?.();
+      }
+    };
+    const loop = () => {
+      if (stop) return;
+      draw();
+      if (typeof el.requestVideoFrameCallback === "function") vfc = el.requestVideoFrameCallback(loop);
+      else raf = requestAnimationFrame(loop);
+    };
+    loop();
+    // New frames can stop coming (camera off): still redraw when the frame changes size.
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(draw) : null;
+    ro?.observe(frame);
+    // requestVideoFrameCallback stops when the player is re-attached: restart it now and then.
+    const id = window.setInterval(() => {
+      if (stop || typeof el.requestVideoFrameCallback !== "function") return;
+      if (vfc) el.cancelVideoFrameCallback(vfc);
+      vfc = el.requestVideoFrameCallback(loop);
+    }, 1000);
+    return () => {
+      stop = true;
+      cancelAnimationFrame(raf);
+      if (vfc && typeof el.cancelVideoFrameCallback === "function") el.cancelVideoFrameCallback(vfc);
+      ro?.disconnect();
+      window.clearInterval(id);
+    };
+  }, [on, videoRef, frameRef, canvasRef, fit, mirrored, posY]);
+}
+
+/** Style that keeps a painted <video> decoding while invisible (the canvas shows the picture). */
+export const PAINT_SOURCE_STYLE: React.CSSProperties = { position: "absolute", left: 0, top: 0, width: 2, height: 2, opacity: 0.01, pointerEvents: "none" };
 
 /**
  * A call video that always fills its frame ("cover") or shows whole ("contain").
@@ -39,73 +123,7 @@ export function FitVideo({ stream, tick, fit = "cover", mirrored = false, classN
 
   useEffect(() => setPaint(isWebKit()), []);
 
-  // Painted mode (WebKit): draw each new frame onto the canvas.
-  useEffect(() => {
-    if (!paint) return;
-    const el = ref.current;
-    const frame = box.current;
-    const cv = canvas.current;
-    if (!el || !frame || !cv) return;
-    const ctx = cv.getContext("2d", { alpha: false });
-    if (!ctx) {
-      setPaint(false);
-      return;
-    }
-    let stop = false;
-    let raf = 0;
-    let vfc = 0;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const draw = () => {
-      const fw = frame.clientWidth;
-      const fh = frame.clientHeight;
-      const vw = el.videoWidth;
-      const vh = el.videoHeight;
-      if (!fw || !fh || !vw || !vh || el.readyState < 2) return;
-      const cw = Math.round(fw * dpr);
-      const ch = Math.round(fh * dpr);
-      if (cv.width !== cw || cv.height !== ch) {
-        cv.width = cw;
-        cv.height = ch;
-      }
-      const k = fit === "cover" ? Math.max(cw / vw, ch / vh) : Math.min(cw / vw, ch / vh);
-      const dw = vw * k;
-      const dh = vh * k;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.fillStyle = "#000";
-      ctx.fillRect(0, 0, cw, ch);
-      if (mirrored) ctx.setTransform(-1, 0, 0, 1, cw, 0);
-      try {
-        ctx.drawImage(el, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
-      } catch {
-        setPaint(false);
-        return;
-      }
-    };
-    const loop = () => {
-      if (stop) return;
-      draw();
-      if (typeof el.requestVideoFrameCallback === "function") vfc = el.requestVideoFrameCallback(loop);
-      else raf = requestAnimationFrame(loop);
-    };
-    loop();
-    // New frames can stop coming (camera off): still redraw when the frame changes size.
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(draw) : null;
-    ro?.observe(frame);
-    // requestVideoFrameCallback stops when the player is re-attached: restart it now and then.
-    const id = window.setInterval(() => {
-      if (typeof el.requestVideoFrameCallback === "function") {
-        if (vfc) el.cancelVideoFrameCallback(vfc);
-        vfc = el.requestVideoFrameCallback(loop);
-      }
-    }, 1000);
-    return () => {
-      stop = true;
-      cancelAnimationFrame(raf);
-      if (vfc && typeof el.cancelVideoFrameCallback === "function") el.cancelVideoFrameCallback(vfc);
-      ro?.disconnect();
-      window.clearInterval(id);
-    };
-  }, [paint, ref, fit, mirrored]);
+  usePaintedVideo(paint, ref, box, canvas, { fit, mirrored, onFail: () => setPaint(false) });
 
   // Plain mode: give the <video> the picture's exact proportions.
   useEffect(() => {
@@ -143,7 +161,7 @@ export function FitVideo({ stream, tick, fit = "cover", mirrored = false, classN
   }, [paint, ref, fit]);
 
   const style: React.CSSProperties = paint
-    ? { position: "absolute", left: 0, top: 0, width: 2, height: 2, opacity: 0.01, pointerEvents: "none" }
+    ? PAINT_SOURCE_STYLE
     : place
       ? { position: "absolute", left: "50%", top: "50%", width: place.w, height: place.h, maxWidth: "none", objectFit: "fill", transform: `translate(-50%, -50%)${mirrored ? " scaleX(-1)" : ""}` }
       : { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: fit, transform: mirrored ? "scaleX(-1)" : undefined };

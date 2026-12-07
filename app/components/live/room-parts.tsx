@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { LiveComment, LivePerson } from "@/lib/live-server";
+import { isWebKit, PAINT_SOURCE_STYLE, usePaintedVideo } from "../call/fit-video";
 import { Avatar } from "../ui/avatar";
 import { NameBadge } from "../ui/badge";
 import { Spinner } from "../ui/spinner";
@@ -259,6 +260,11 @@ export function Tile({
   const wrap = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState<"cover" | "contain">("cover");
   const [showing, setShowing] = useState(false);
+  // iPhone: the picture is painted on a canvas (WebKit's own video layer can stretch it, see FitVideo).
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [paint, setPaint] = useState(false);
+  useEffect(() => setPaint(isWebKit()), []);
+  usePaintedVideo(paint, video, wrap, canvas, { fit, mirrored: Boolean(mirrored), posY: fit === "cover" ? 0.35 : 0.5, onFail: () => setPaint(false) });
 
   useEffect(() => {
     const el = video.current;
@@ -325,8 +331,10 @@ export function Tile({
         muted={local}
         onLoadedMetadata={measure}
         onResize={measure}
-        className={`absolute inset-0 h-full w-full ${fit === "cover" ? "object-cover object-[50%_35%]" : "object-contain"} ${mirrored ? "-scale-x-100" : ""} ${showing ? "" : "opacity-0"}`}
+        style={paint ? PAINT_SOURCE_STYLE : undefined}
+        className={paint ? "" : `absolute inset-0 h-full w-full ${fit === "cover" ? "object-cover object-[50%_35%]" : "object-contain"} ${mirrored ? "-scale-x-100" : ""} ${showing ? "" : "opacity-0"}`}
       />
+      {paint && <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 block h-full w-full ${showing ? "" : "opacity-0"}`} />}
       {(label || badge) && (
         <div className="absolute bottom-1.5 left-1.5 flex max-w-[calc(100%-12px)] items-center gap-1 rounded-md bg-black/55 px-1.5 py-0.5 text-[12px] font-semibold text-white">
           {badge}

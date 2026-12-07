@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MoreIcons } from "@/app/components/call/call-parts";
 import { EffectsPanel } from "@/app/components/call/effects-panel";
+import { isWebKit, PAINT_SOURCE_STYLE, usePaintedVideo } from "@/app/components/call/fit-video";
 import { LiveRoom, type HostKit } from "@/app/components/live/live-room";
 import { useWakeLock } from "@/app/components/live/room-parts";
 import { I } from "@/app/components/ui/icons";
@@ -61,6 +62,12 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
   const busy = useRef(false);
   const [ready, setReady] = useState(false);
   const [facing, setFacing] = useState<Facing>("user");
+  // iPhone: the preview is painted on a canvas (WebKit's own video layer can stretch it, see FitVideo).
+  const stage = useRef<HTMLDivElement>(null);
+  const stageCanvas = useRef<HTMLCanvasElement>(null);
+  const [paint, setPaint] = useState(false);
+  useEffect(() => setPaint(isWebKit()), []);
+  usePaintedVideo(paint, video, stage, stageCanvas, { fit: "cover", mirrored: facing === "user", onFail: () => setPaint(false) });
   const [muted, setMuted] = useState(false);
   const [text, setText] = useState("");
   const [starting, setStarting] = useState(false);
@@ -220,7 +227,10 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
   const round = "tap flex h-11 w-11 items-center justify-center rounded-full";
   return (
     <div className="kb-fit fixed inset-0 z-[60] overflow-hidden bg-black text-white" role="region" aria-label={t.go}>
-      <video ref={video} autoPlay playsInline muted className={`absolute inset-0 h-full w-full object-cover ${facing === "user" ? "-scale-x-100" : ""}`} />
+      <div ref={stage} className="absolute inset-0">
+        <video ref={video} autoPlay playsInline muted style={paint ? PAINT_SOURCE_STYLE : undefined} className={paint ? "" : `absolute inset-0 h-full w-full object-cover ${facing === "user" ? "-scale-x-100" : ""}`} />
+        {paint && <canvas ref={stageCanvas} aria-hidden="true" className="absolute inset-0 block h-full w-full" />}
+      </div>
       {!ready && !error && (
         <p className="absolute inset-0 flex items-center justify-center"><Spinner /></p>
       )}
