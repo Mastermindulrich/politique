@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PharmacyRow, SourceNote } from "@/app/components/everyday";
 import { CommunePicker } from "../commune-picker";
 import { PharmacyImport } from "@/app/components/everyday-forms";
-import { Empty, PageHeader } from "@/app/components/shell/shell";
+import { PageHeader } from "@/app/components/shell/shell";
 import { communeById } from "@/lib/ci-geo";
 import { nearestCommunes } from "@/lib/commune-coords";
 import { pharmaciesNow } from "@/lib/data/everyday";
@@ -33,7 +33,8 @@ export default async function PharmaciesPage({ searchParams }: { searchParams: P
   // rather than the whole country's list.
   const near = cid && rows.length === 0 ? nearestCommunes(cid, all.map((p) => p.commune_id).filter((x): x is number => x !== null), 3) : [];
   const km = new Map(near.map((n) => [n.id, n.km]));
-  const fallback = cid !== null && rows.length === 0;
+  // Only when other towns have a list: with no list anywhere, the one line above says it all.
+  const fallback = cid !== null && rows.length === 0 && all.length > 0;
   if (fallback) rows = near.length ? all.filter((p) => p.commune_id !== null && km.has(p.commune_id)) : all;
   // Groups: one per zone of the list, the nearest town first when falling back.
   const groups = new Map<string, Pharmacy[]>();
@@ -57,7 +58,7 @@ export default async function PharmaciesPage({ searchParams }: { searchParams: P
             ? lastWeek
               ? fr ? `La liste de la nouvelle semaine n'est pas encore publiée. Voici celle du ${formatDate(week.starts_on, lang)} au ${formatDate(week.ends_on, lang)}, en vigueur jusqu'à samedi 8 h. Appelez avant de vous déplacer.` : `The new week's list is not out yet. Here is the one for ${formatDate(week.starts_on, lang)} to ${formatDate(week.ends_on, lang)}, in force until Saturday 8 AM. Call before you go.`
               : fr ? `Semaine du ${formatDate(week.starts_on, lang)} au ${formatDate(week.ends_on, lang)}, dans ${towns} villes et communes. Appelez avant de vous déplacer.` : `Week of ${formatDate(week.starts_on, lang)} to ${formatDate(week.ends_on, lang)}, in ${towns} towns. Call before you go.`
-            : fr ? "La liste de cette semaine n'est pas encore disponible." : "This week's list is not available yet."}
+            : fr ? "La liste de cette semaine n'est pas encore publiée. Revenez un peu plus tard : elle est relue deux fois par jour." : "This week's list is not published yet. Check back later: it is read twice a day."}
         </p>
         <CommunePicker action="/ma-commune/pharmacies" communeId={cid} lang={lang} />
         {fallback && (
@@ -68,9 +69,8 @@ export default async function PharmaciesPage({ searchParams }: { searchParams: P
           </p>
         )}
       </div>
-      {rows.length === 0 ? (
-        <Empty>{fr ? "Aucune pharmacie de garde enregistrée pour cette semaine." : "No on-duty pharmacy recorded for this week."}</Empty>
-      ) : (
+      {/* No rows only happens when no list is in at all, which the line at the top already says. */}
+      {rows.length === 0 ? null : (
         [...groups].map(([zone, list]) => (
           <section key={zone} className="border-b border-line">
             <h2 className="flex items-baseline justify-between gap-3 bg-paper/60 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">
