@@ -119,7 +119,7 @@ async function screenshots(locId, type, dir) {
     await sleep(5000);
   }
   const order = [...shots].sort((a, b) => a.attributes.fileName.localeCompare(b.attributes.fileName));
-  await api(`/v1/appScreenshotSets/${set.id}/relationships/appScreenshots`, { method: "PATCH", body: { data: order.map((x) => ({ type: "appScreenshots", id: x.id })) } });
+  if (order.some((x, i) => x.id !== shots[i].id)) await api(`/v1/appScreenshotSets/${set.id}/relationships/appScreenshots`, { method: "PATCH", body: { data: order.map((x) => ({ type: "appScreenshots", id: x.id })) } });
   if (shots.length !== files.length) throw new Error(`${shots.length} screenshots in the set, ${files.length} files`);
 }
 
