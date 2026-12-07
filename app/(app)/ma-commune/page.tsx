@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
 import Link from "next/link";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AlertCard, Tile, fcfa } from "@/app/components/everyday";
+import { WeatherCard, WeatherSkeleton } from "@/app/components/weather-card";
 import { OfficialCard, StatusChip } from "@/app/components/official-card";
 import { PageHeader } from "@/app/components/shell/shell";
 import { I } from "@/app/components/ui/icons";
@@ -100,6 +102,11 @@ export default async function MyCommunePage() {
           <h2 className="section-title">{fr ? "Aujourd'hui" : "Today"}</h2>
           <Link href={`/ma-commune/alertes${q}`} className="text-action text-[14px]">{fr ? "Toutes les alertes" : "All alerts"}</Link>
         </div>
+        {cid && (
+          <Suspense fallback={<WeatherSkeleton />}>
+            <WeatherCard communeId={cid} lang={lang} />
+          </Suspense>
+        )}
         {alerts.length > 0 ? (
           <div className="mt-3 space-y-2">{alerts.slice(0, 3).map((a) => <AlertCard key={a.id} a={a} lang={lang} compact />)}</div>
         ) : (
