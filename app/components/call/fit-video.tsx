@@ -3,15 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import { useMediaEl } from "./use-media-el";
 
+/** Safari and the iPhone app (every browser on iPhone is WebKit). */
+function isWebKit() {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) return true;
+  return /AppleWebKit/.test(ua) && !/Chrome|Chromium|CriOS|Android|Edg\//.test(ua);
+}
+
 /**
- * A call video that always fills its frame ("cover") or shows whole ("contain"), placed by us.
+ * A call video that always fills its frame ("cover") or shows whole ("contain").
  *
- * Safari framed call videos with CSS object-fit from a picture size it does not always update: when
- * the other phone changes its resolution mid-call (it does so by itself on a weaker network, or on
- * a camera switch or rotation), the picture could stay a small rectangle inside its black frame.
- * Here the video element itself is given the picture's exact proportions, computed from its real
- * size, and the picture is stretched to that element ("fill"), so there is no inner box left for
- * Safari to get wrong: at worst for an instant the proportions are a little off, never a black band.
+ * On iPhone, WebKit draws a <video> through its own picture layer, and that layer sizes the
+ * picture from the camera's unrotated proportions (landscape 4:3) while the frames themselves are
+ * portrait: the face came out stretched wide in a band with black above and below, or as a small
+ * rectangle, whatever CSS said. So on WebKit the picture is painted by us onto a <canvas>, frame by
+ * frame, at the proportions the video reports (videoWidth/videoHeight, which are right). The
+ * <video> only decodes, kept tiny and nearly transparent (the same trick as the effects engine).
+ * Elsewhere, and on WebKit if painting ever fails, the <video> is shown, sized by us ("fill").
  */
 export function FitVideo({ stream, tick, fit = "cover", mirrored = false, className = "", label, remote }: {
   stream: MediaStream | null;
@@ -24,9 +33,83 @@ export function FitVideo({ stream, tick, fit = "cover", mirrored = false, classN
 }) {
   const ref = useMediaEl<HTMLVideoElement>(stream, tick);
   const box = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [paint, setPaint] = useState(false);
   const [place, setPlace] = useState<{ w: number; h: number } | null>(null);
 
+  useEffect(() => setPaint(isWebKit()), []);
+
+  // Painted mode (WebKit): draw each new frame onto the canvas.
   useEffect(() => {
+    if (!paint) return;
+    const el = ref.current;
+    const frame = box.current;
+    const cv = canvas.current;
+    if (!el || !frame || !cv) return;
+    const ctx = cv.getContext("2d", { alpha: false });
+    if (!ctx) {
+      setPaint(false);
+      return;
+    }
+    let stop = false;
+    let raf = 0;
+    let vfc = 0;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const draw = () => {
+      const fw = frame.clientWidth;
+      const fh = frame.clientHeight;
+      const vw = el.videoWidth;
+      const vh = el.videoHeight;
+      if (!fw || !fh || !vw || !vh || el.readyState < 2) return;
+      const cw = Math.round(fw * dpr);
+      const ch = Math.round(fh * dpr);
+      if (cv.width !== cw || cv.height !== ch) {
+        cv.width = cw;
+        cv.height = ch;
+      }
+      const k = fit === "cover" ? Math.max(cw / vw, ch / vh) : Math.min(cw / vw, ch / vh);
+      const dw = vw * k;
+      const dh = vh * k;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, cw, ch);
+      if (mirrored) ctx.setTransform(-1, 0, 0, 1, cw, 0);
+      try {
+        ctx.drawImage(el, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      } catch {
+        setPaint(false);
+        return;
+      }
+    };
+    const loop = () => {
+      if (stop) return;
+      draw();
+      if (typeof el.requestVideoFrameCallback === "function") vfc = el.requestVideoFrameCallback(loop);
+      else raf = requestAnimationFrame(loop);
+    };
+    loop();
+    // New frames can stop coming (camera off): still redraw when the frame changes size.
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(draw) : null;
+    ro?.observe(frame);
+    // requestVideoFrameCallback stops when the player is re-attached: restart it now and then.
+    const id = window.setInterval(() => {
+      if (typeof el.requestVideoFrameCallback === "function") {
+        if (vfc) el.cancelVideoFrameCallback(vfc);
+        vfc = el.requestVideoFrameCallback(loop);
+      }
+    }, 1000);
+    return () => {
+      stop = true;
+      cancelAnimationFrame(raf);
+      if (vfc && typeof el.cancelVideoFrameCallback === "function") el.cancelVideoFrameCallback(vfc);
+      ro?.disconnect();
+      window.clearInterval(id);
+    };
+  }, [paint, ref, fit, mirrored]);
+
+  // Plain mode: give the <video> the picture's exact proportions.
+  useEffect(() => {
+    if (paint) return;
     const el = ref.current;
     const frame = box.current;
     if (!el || !frame) return;
@@ -51,18 +134,19 @@ export function FitVideo({ stream, tick, fit = "cover", mirrored = false, classN
     events.forEach((e) => el.addEventListener(e, measure));
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
     ro?.observe(frame);
-    // Safari does not always announce a new picture size: look again regularly (cheap: a few reads).
     const id = window.setInterval(measure, 500);
     return () => {
       events.forEach((e) => el.removeEventListener(e, measure));
       ro?.disconnect();
       window.clearInterval(id);
     };
-  }, [ref, fit]);
+  }, [paint, ref, fit]);
 
-  const style: React.CSSProperties = place
-    ? { position: "absolute", left: "50%", top: "50%", width: place.w, height: place.h, maxWidth: "none", objectFit: "fill", transform: `translate(-50%, -50%)${mirrored ? " scaleX(-1)" : ""}` }
-    : { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: fit, transform: mirrored ? "scaleX(-1)" : undefined };
+  const style: React.CSSProperties = paint
+    ? { position: "absolute", left: 0, top: 0, width: 2, height: 2, opacity: 0.01, pointerEvents: "none" }
+    : place
+      ? { position: "absolute", left: "50%", top: "50%", width: place.w, height: place.h, maxWidth: "none", objectFit: "fill", transform: `translate(-50%, -50%)${mirrored ? " scaleX(-1)" : ""}` }
+      : { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: fit, transform: mirrored ? "scaleX(-1)" : undefined };
 
   return (
     <div ref={box} className={`${/\b(absolute|fixed)\b/.test(className) ? "" : "relative"} overflow-hidden ${className}`}>
@@ -74,10 +158,19 @@ export function FitVideo({ stream, tick, fit = "cover", mirrored = false, classN
         disablePictureInPicture
         disableRemotePlayback
         x-webkit-airplay="deny"
-        aria-label={label}
+        aria-label={paint ? undefined : label}
+        aria-hidden={paint || undefined}
         data-remote={remote ? "" : undefined}
         style={style}
       />
+      {paint && (
+        <canvas
+          ref={canvas}
+          role="img"
+          aria-label={label}
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }}
+        />
+      )}
     </div>
   );
 }
