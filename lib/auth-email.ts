@@ -69,6 +69,14 @@ export async function sendCode(email: string, kind: "login" | "signup", lang: "f
   // The review account types its fixed code instead: nothing to send.
   if (review) return "sent";
 
+  // A member signing in gets the code in the language they chose for their account, whatever
+  // language the sign-in page happened to open in on this device.
+  if (kind === "login" && link.data.user?.id) {
+    const { data } = await admin.from("profiles").select("lang").eq("id", link.data.user.id).maybeSingle();
+    const chosen = (data as { lang?: string } | null)?.lang;
+    if (chosen === "en" || chosen === "fr") lang = chosen;
+  }
+
   // A mail service that does not answer must not leave the person on a spinning button.
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",

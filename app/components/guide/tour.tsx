@@ -2,7 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { setLanguage } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
+import { rememberLang } from "../lang-switch";
 import { isNativeApp } from "@/lib/native";
 import { afterActions } from "@/lib/nav-settle";
 import { I } from "../ui/icons";
@@ -438,8 +440,10 @@ function Fit({ w, h, room, children }: { w: number; h: number; room: number; chi
 }
 
 export default function Tour({ lang: start, name, auto, onClose }: { lang: "fr" | "en"; name: string; auto: boolean; onClose: (why: TourEnd, at: number, of: number) => void }) {
-  // Starts in the phone's language; the first card has a small FR / EN switch.
+  // Starts in the member's language. The first card's FR / EN switch changes the language of the
+  // whole app, not just the tour, so the choice stays everywhere afterwards.
   const [lang, setLang] = useState(start);
+  useEffect(() => setLang(start), [start]);
   const fr = lang === "fr";
   const router = useRouter();
   const app = useMemo(() => isNativeApp(), []);
@@ -741,9 +745,9 @@ export default function Tour({ lang: start, name, auto, onClose }: { lang: "fr" 
               <div className="relative h-[168px] overflow-hidden">
                 <Skyline className="absolute inset-0 h-full w-full" fit="xMidYMid slice" top={62} bottom={226} />
                 <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(4,11,8,.25) 0%, rgba(4,11,8,0) 40%, rgba(4,11,8,.6) 100%)" }} />
-                <div role="group" aria-label={fr ? "Langue de la visite" : "Tour language"} className="absolute right-3 top-3 flex rounded-full bg-black/35 p-0.5 text-[12px] font-bold text-white backdrop-blur">
+                <div role="group" aria-label={fr ? "Langue de l'application" : "App language"} className="absolute right-3 top-3 flex rounded-full bg-black/35 p-0.5 text-[12px] font-bold text-white backdrop-blur">
                   {(["fr", "en"] as const).map((l) => (
-                    <button key={l} type="button" aria-pressed={lang === l} onClick={() => { haptic("selection"); setLang(l); }} className={`rounded-full px-2.5 py-1 ${lang === l ? "bg-white text-ink" : ""}`}>
+                    <button key={l} type="button" aria-pressed={lang === l} onClick={() => { if (l === lang) return; haptic("selection"); setLang(l); rememberLang(l); void setLanguage(l).catch(() => null).then(() => router.refresh()); }} className={`rounded-full px-2.5 py-1 ${lang === l ? "bg-white text-ink" : ""}`}>
                       {l.toUpperCase()}
                     </button>
                   ))}
