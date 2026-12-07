@@ -63,10 +63,24 @@ export function searchStatic(q: string, lang: "fr" | "en", limit = 6): StaticRes
   }
   const docKeys = (id: string) => Object.values(DOC_LABEL).filter((d) => d.demarche === id).map((d) => `${d.fr} ${d.en}`).join(" ");
   // Matches the French and the English text, shows the reader's.
-  const dem = demarches
-    .filter((d) => { const e = demarcheIn(d, "en"); return matches(q, d.title, d.summary, d.organisme, d.theme, docKeys(d.id), e.title, e.summary); })
-    .slice(0, limit)
-    .map((d) => { const x = demarcheIn(d, lang); return { href: `/demarches/${d.id}`, title: x.title, hint: x.summary }; });
+  // Best first: the procedure named in the query ("passeport", "carte d'identité") before the ones
+  // that only mention it in their summary (the nationality certificate asks for an ID card too).
+  const ranked = demarches
+    .map((d, i) => {
+      const e = demarcheIn(d, "en");
+      if (!matches(q, d.title, d.summary, d.organisme, d.theme, docKeys(d.id), e.title, e.summary)) return null;
+      const score = matches(q, d.title) || matches(q, e.title) ? 2 : matches(q, docKeys(d.id)) ? 1 : 0;
+      return { d, i, score };
+    })
+    .filter((x): x is { d: (typeof demarches)[number]; i: number; score: number } => x !== null)
+    .sort((a, b) => b.score - a.score || a.i - b.i);
+  let dem = ranked.slice(0, limit).map(({ d }) => { const x = demarcheIn(d, lang); return { href: `/demarches/${d.id}`, title: x.title, hint: x.summary }; });
+  // The procedure the query names is the answer: it goes to the very top (the Services row), as
+  // the top hit of the big search engines does, unless a commune's pharmacies already lead.
+  if (ranked[0]?.score === 2 && dem[0] && !services[0]?.href.includes("pharmacies?commune=")) {
+    services = [dem[0], ...services].slice(0, 4);
+    dem = dem.slice(1);
+  }
   const lib = library
     .filter((e) => matches(q, e.title, e.short, e.reference, e.summary))
     .slice(0, limit)

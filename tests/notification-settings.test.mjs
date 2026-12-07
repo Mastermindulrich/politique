@@ -15,7 +15,7 @@ const dir = new URL("../supabase/migrations/", import.meta.url);
 
 await db.exec(`
   create schema auth; create schema storage;
-  create table auth.users (id uuid primary key default gen_random_uuid(), email text, phone text, raw_user_meta_data jsonb, last_sign_in_at timestamptz);
+  create table auth.users (id uuid primary key default gen_random_uuid(), email text, phone text, phone_confirmed_at timestamptz, raw_user_meta_data jsonb, last_sign_in_at timestamptz);
   create or replace function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('app.uid', true), '')::uuid $$;
   create or replace function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
   create or replace function auth.role() returns text language sql stable as $$ select auth.jwt() ->> 'role' $$;
@@ -87,14 +87,17 @@ await sql(`insert into price_notices (product, label, unit, price_fcfa, valid_fr
 assert((await count(yao, "price")) === 1, "gas still on for Yao");
 assert((await count(aya, "price")) === 1, "one price notification per batch");
 
-// Jobs: commune offers reach that commune, national ones reach those who want them, by kind.
+// Jobs: offers posted by a member (here Kofi) reach that commune, national ones reach those who
+// want them, by kind. Offers indexed from job boards (no author) never notify (0030).
 await prefs(yao, { prices_fuel: false, jobs_national: false });
 await prefs(aya, { jobs_kinds: ["concours"] });
-await sql(`insert into opportunities (kind, title, organisation, commune_id) values ('emploi', 'Agent de mairie', 'Mairie de Yopougon', ${YOPOUGON})`);
+await sql(`insert into opportunities (kind, title, organisation, commune_id) values ('emploi', 'Offre importée', 'Site d''emploi', ${YOPOUGON})`);
+assert((await count(yao, "opportunity")) === 0, "imported offer: nobody is notified");
+await sql(`insert into opportunities (kind, title, organisation, commune_id, author_id) values ('emploi', 'Agent de mairie', 'Mairie de Yopougon', ${YOPOUGON}, $1)`, [kof]);
 assert((await count(yao, "opportunity")) === 1 && (await count(awa, "opportunity")) === 0, "commune job: only that commune");
-await sql(`insert into opportunities (kind, title, organisation) values ('emploi', 'Comptable', 'Ministère')`);
+await sql(`insert into opportunities (kind, title, organisation, author_id) values ('emploi', 'Comptable', 'Ministère', $1)`, [kof]);
 assert((await count(awa, "opportunity")) === 1 && (await count(yao, "opportunity")) === 1 && (await count(aya, "opportunity")) === 0, "national job: national on, kind chosen");
-await sql(`insert into opportunities (kind, title, organisation) values ('concours', 'Concours ENA', 'Fonction publique')`);
+await sql(`insert into opportunities (kind, title, organisation, author_id) values ('concours', 'Concours ENA', 'Fonction publique', $1)`, [kof]);
 assert((await count(aya, "opportunity")) === 1, "Aya hears about exams");
 
 // Alerts: my communes, and only the important ones if that is my choice.

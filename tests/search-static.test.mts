@@ -1,6 +1,9 @@
 // Pure checks for the static part of the search bar. Run:
 // node --experimental-strip-types --import ./tests/alias-loader.mjs tests/search-static.test.mts
 const { searchStatic, communeInQuery } = await import("../lib/search-static.ts");
+const { demarches } = await import("../lib/demarches.ts");
+const { demarcheIn } = await import("../lib/demarches-en.ts");
+const demTitleEn = (id: string) => demarcheIn(demarches.find((d: { id: string }) => d.id === id)!, "en").title;
 let passed = 0;
 const ok = (c: unknown, m: string) => { if (!c) throw new Error("ASSERT " + m); passed++; };
 
@@ -17,4 +20,12 @@ ok(searchStatic("pharmacie", "fr").services[0]?.href === "/ma-commune/pharmacies
 ok(searchStatic("météo", "fr").services.some((s) => s.title === "Météo de ma commune"), "weather");
 ok(searchStatic("Bouaké", "fr").communes[0]?.title === "Bouaké", "commune alone still finds the commune");
 ok(!searchStatic("Bouaké", "fr").services.some((s) => s.href.includes("pharmacies?")), "commune alone is not a pharmacy search");
+const pass = searchStatic("passeport", "fr");
+ok(pass.services[0]?.href === "/demarches/passeport", `passport procedure is the top hit (${pass.services[0]?.href})`);
+ok(!pass.demarches.some((h) => h.href === "/demarches/passeport"), "top hit not listed twice");
+ok(pass.services.some((h) => h.href === "/demarches/rappels"), "reminders still offered");
+ok(searchStatic("carte d'identité", "fr").services[0]?.href === "/demarches/carte-identite", "ID card procedure first");
+ok(searchStatic("passport", "en").services[0]?.title === demTitleEn("passeport"), "English title in English");
+ok(searchStatic("pharmacie bouaké", "fr").services[0]?.href.includes("pharmacies?commune="), "pharmacy + commune still leads");
+ok(searchStatic("concours", "fr").services[0]?.href === "/demarches/emplois", "no procedure named: services unchanged");
 console.log(`search-static: ${passed} checks passed`);

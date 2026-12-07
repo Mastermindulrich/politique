@@ -41,6 +41,8 @@ export type PushPayload = {
 };
 export type CallInfo = { id: string; caller: string; video: boolean; first?: boolean; cancelOnly?: boolean };
 
+/** Safari / iPhone web push (web.push.apple.com). */
+export const isApple = (endpoint: string) => /^https:\/\/web\.push\.apple\.com\//.test(endpoint);
 const URGENT: NotifType[] = ["message", "reply", "mention", "quote", "official_post", "interpellation_answer", "moderation", "verification", "alert", "live"];
 
 /** Sends every subscription of a user one payload. Removes subscriptions the push service says are gone. */
@@ -83,7 +85,9 @@ async function sendTo(subs: Sub[], payload: PushPayload) {
         await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(payload), {
           // A ringing call is worthless a minute later; messages keep for a day.
           TTL: payload.type === "call" ? 60 : payload.type === "message" ? 60 * 60 * 24 : 60 * 60 * 12,
-          urgency: payload.type === "call" || URGENT.includes(payload.type) ? "high" : "normal",
+          // Apple's push service answers 400 BadUrgency to "Urgency: normal" (every Safari and
+          // iPhone home-screen subscriber lost prices, likes, follows...): it only takes "high" there.
+          urgency: payload.type === "call" || URGENT.includes(payload.type) || isApple(s.endpoint) ? "high" : "normal",
           topic: payload.tag.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 32) || undefined,
           timeout: 8000,
         });
@@ -91,7 +95,8 @@ async function sendTo(subs: Sub[], payload: PushPayload) {
       } catch (e) {
         const code = (e as { statusCode?: number }).statusCode;
         if (code === 404 || code === 410) gone.push(s.id);
-        else console.error("push failed", code, (e as Error).message);
+        // The push service's own reason (Apple: {"reason":"BadUrgency"}) says what to fix.
+        else console.error("push failed", code, (e as Error).message, String((e as { body?: unknown }).body ?? "").slice(0, 200), new URL(s.endpoint).host);
       }
     }),
   );
