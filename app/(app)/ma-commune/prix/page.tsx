@@ -31,6 +31,13 @@ export default async function PricesPage() {
   // instead of passing last month's prices off as this month's.
   const today = new Date().toISOString().slice(0, 10);
   const late = prices.find((p) => p.valid_to && p.valid_to < today);
+  // A notice for exactly one calendar month reads as the month ("décembre 2026").
+  const wholeMonth = (p: { valid_from: string; valid_to: string | null }) => {
+    if (!p.valid_to || !p.valid_from.endsWith("-01") || p.valid_to.slice(0, 7) !== p.valid_from.slice(0, 7)) return false;
+    const d = new Date(p.valid_to + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.getUTCDate() === 1;
+  };
   const monthName = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString(fr ? "fr-FR" : "en-GB", { month: "long", year: "numeric" });
 
   return (
@@ -58,7 +65,7 @@ export default async function PricesPage() {
                 <div className="flex items-center gap-3">
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-bold">{fr ? p.label : EN_PRODUCT[p.product] ?? p.label}</span>
-                  <span className="block text-[13px] text-muted">{fr ? p.unit : EN_UNIT[p.unit] ?? p.unit} · {p.valid_to ? (fr ? `du ${formatDate(p.valid_from, lang)} au ${formatDate(p.valid_to, lang)}` : `${formatDate(p.valid_from, lang)} to ${formatDate(p.valid_to, lang)}`) : `${fr ? "depuis le" : "since"} ${formatDate(p.valid_from, lang)}`}</span>
+                  <span className="block text-[13px] text-muted">{fr ? p.unit : EN_UNIT[p.unit] ?? p.unit} · {wholeMonth(p) ? monthName(p.valid_from) : p.valid_to ? (fr ? `du ${formatDate(p.valid_from, lang)} au ${formatDate(p.valid_to, lang)}` : `${formatDate(p.valid_from, lang)} to ${formatDate(p.valid_to, lang)}`) : `${fr ? "depuis le" : "since"} ${formatDate(p.valid_from, lang)}`}</span>
                 </span>
                 <span className="text-right">
                   <span className="block font-display text-[19px] font-bold tabular-nums">{fcfa(p.price_fcfa, lang)}</span>
@@ -72,7 +79,13 @@ export default async function PricesPage() {
                 {/* A year of this price, once there is more than one month to show. */}
                 {(() => {
                   const steps = priceSteps(history, p.product);
-                  return steps.length > 1 || (steps[0] && steps[0].from !== steps[0].to) ? <PriceTrend steps={steps} lang={lang} unit={fr ? p.unit : EN_UNIT[p.unit] ?? p.unit} /> : null;
+                  if (steps.length > 1) return <PriceTrend steps={steps} lang={lang} unit={fr ? p.unit : EN_UNIT[p.unit] ?? p.unit} />;
+                  // One price all year: a flat line says less than a sentence.
+                  if (steps[0] && steps[0].from !== steps[0].to) {
+                    const since = new Date(`${steps[0].from}-01T12:00:00Z`).toLocaleDateString(fr ? "fr-FR" : "en-GB", { month: "long", year: "numeric" });
+                    return <p className="mt-1 text-[12.5px] text-muted">{fr ? `Même prix depuis ${since} au moins.` : `Same price since at least ${since}.`}</p>;
+                  }
+                  return null;
                 })()}
               </li>
             );

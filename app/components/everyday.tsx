@@ -68,23 +68,29 @@ export function PharmacyRow({ p, lang, showZone = true }: { p: Pharmacy; lang: L
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-bold leading-snug">{pharmacyName(p.name)}</span>
-        {(showZone || p.place) && <span className="block text-[13px] leading-snug text-muted">{[showZone ? pharmacyName(p.zone) : null, p.place].filter(Boolean).join(" · ")}</span>}
+        {(showZone || p.place || p.phone) && (
+          <span className="block text-[13px] leading-snug text-muted">
+            {[showZone ? pharmacyName(p.zone) : null, p.place].filter(Boolean).join(" · ")}
+            {(showZone || p.place) && p.phone ? " · " : ""}
+            {p.phone && <span className="tabular-nums">{p.phone}</span>}
+          </span>
+        )}
       </span>
-      {/* The lists give no address: the maps app finds the pharmacy by its name and town. */}
+      {/* Two round actions so the name keeps the width: directions (the lists give no address,
+          the maps app finds the pharmacy by name and town) and call. */}
       <a
         href={directionsHref(p)}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-ghost btn-sm flex-none px-2.5"
+        className="tap flex h-11 w-11 flex-none items-center justify-center rounded-full border border-line text-ink active:opacity-60"
         aria-label={`${lang === "fr" ? "Itinéraire vers" : "Directions to"} ${pharmacyName(p.name)}`}
         title={lang === "fr" ? "Itinéraire" : "Directions"}
       >
-        <I.pin className="h-4 w-4" />
+        <I.pin className="h-5 w-5" />
       </a>
       {p.phone && (
-        <a href={telHref(p.phone)} className="btn-soft btn-sm flex-none whitespace-nowrap" aria-label={`${lang === "fr" ? "Appeler" : "Call"} ${pharmacyName(p.name)}`}>
-          <I.phone className="h-4 w-4" />
-          <span className="tabular-nums">{p.phone}</span>
+        <a href={telHref(p.phone)} className="tap flex h-11 w-11 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep active:opacity-60" aria-label={`${lang === "fr" ? "Appeler" : "Call"} ${pharmacyName(p.name)}, ${p.phone}`} title={lang === "fr" ? "Appeler" : "Call"}>
+          <I.phone className="h-5 w-5" />
         </a>
       )}
     </li>
