@@ -1,0 +1,712 @@
+<!-- Excerpt of https://www.pharmacies-de-garde.ci/liste-des-pharmacies-de-garde-a-linterieur-votre-permanence/ read 2026-12-07 -->
+<h2 class="elementskit-section-subtitle  ">
+						Liste des pharmacies de garde à l'intérieur : du  Samedi 05 Décembre au Vendredi 11 Décembre 2026
+					</h2><h1 class="ekit-heading--title elementskit-section-title ">Liste des Pharmacies de Garde à l'intérieur aujourd'hui : Votre permanence de la semaine de 20h à 8h et les Week-Ends</h1></div></div>				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-7e7baec e-flex e-con-boxed e-con e-parent" data-id="7e7baec" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-e0dfc90 elementor-widget elementor-widget-html" data-id="e0dfc90" data-element_type="widget" data-e-type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<script>
+(function () {
+  "use strict";
+
+  /* ==========================================================================
+     1. RÉGLAGES  —  la seule partie à modifier
+     ========================================================================== */
+  var CONFIG = {
+    tables:         'table.tablepress',   // '#tablepress-12' pour n'en cibler qu'une
+    column:         0,                    // index de colonne OU nom d'en-tête
+
+    titleTag:       'h2',
+    title:          'Trouver une ville',
+    placeholder:    'Tapez le nom de votre ville…',
+    hint:           'Saisissez les premières lettres d’une ville pour filtrer le tableau.',
+    resetLabel:     'Réinitialiser',
+
+    minChars:       1,     // nb de caractères avant d'afficher les villes
+    maxSuggestions: 12,    // au-delà, on invite à préciser la recherche
+    showCounts:     true,  // BOUAKÉ (3)
+    debounce:       150,   // ms avant de redessiner le tableau
+
+    urlParam:       'ville',              // lien partageable ?ville=BOUAKE ; '' = désactivé
+    exclude:        ['', '-', 'N/A']      // valeurs ignorées
+  };
+
+  /* ==========================================================================
+     2. Utilitaires
+     ========================================================================== */
+  var STATE     = {};
+  var hooked    = false;
+  var built     = 0;
+  var decoderEl = null;
+
+  // HTML -> texte brut (décode &nbsp;, &amp;… et retire les balises)
+  function decode(raw) {
+    if (raw === null || raw === undefined) return '';
+    var s = String(raw);
+    if (s.indexOf('<') !== -1 || s.indexOf('&') !== -1) {
+      if (!decoderEl) decoderEl = document.createElement('div');
+      decoderEl.innerHTML = s.replace(/<br\s*\/?>/gi, ' ');
+      s = decoderEl.textContent || decoderEl.innerText || '';
+    }
+    return s.replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  // Clé de comparaison : sans accents, sans casse -> « Bouaké » === « BOUAKE »
+  function normalize(raw) {
+    var s = decode(raw);
+    if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036F]/g, '');
+    return s.replace(/[\u2018\u2019\u02BC]/g, "'").toUpperCase();
+  }
+
+  function ready(fn) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fn, { once: true });
+    } else {
+      fn();
+    }
+  }
+
+  function el(tag, className, text) {
+    var n = document.createElement(tag);
+    if (className) n.className = className;
+    if (text !== undefined) n.textContent = text;   // jamais d'injection HTML
+    return n;
+  }
+
+  /* ==========================================================================
+     3. Filtre global DataTables (enregistré une seule fois)
+     ========================================================================== */
+  // DataTables 1.x / 2.x : settings.nTable  —  DataTables 3.x : settings.table
+  function tableNodeOf($, settings) {
+    if (!settings) return null;
+    if (settings.nTable && settings.nTable.nodeType === 1) return settings.nTable;
+    if (settings.table  && settings.table.nodeType  === 1) return settings.table;
+    try { return new $.fn.dataTable.Api(settings).table().node(); } catch (e) { return null; }
+  }
+
+  function hookSearch($) {
+    if (hooked) return;
+    hooked = true;
+    $.fn.dataTable.ext.search.push(function (settings, data) {
+      if (settings._tpvId === undefined) {
+        var node = tableNodeOf($, settings);
+        settings._tpvId = node ? node.id : '';
+      }
+      var st = STATE[settings._tpvId];
+      if (!st) return true;
+      var cell = normalize(data[st.col]);
+      if (st.value) return cell === st.value;                 // ville choisie : égalité stricte
+      if (st.query) return cell.indexOf(st.query) !== -1;     // saisie : « contient »
+      return true;
+    });
+  }
+
+  /* ==========================================================================
+     4. Styles (injectés une seule fois)
+     ========================================================================== */
+  function injectStyles() {
+    if (document.getElementById('tpv-styles')) return;
+    var css = ''
+      + '.tpv{--tpv-bg:#f1f1f1;--tpv-bg-hover:#e2e2e2;--tpv-bg-active:#1f2937;'
+      +      '--tpv-fg:#1f2937;--tpv-fg-active:#fff;--tpv-radius:6px;margin:0 0 18px}'
+      + '.tpv__head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}'
+      + '.tpv__title{margin:0 0 2px;line-height:1.2;flex:1 1 100%}'
+      + '.tpv__field{position:relative;flex:1 1 240px;max-width:360px}'
+      + '.tpv__input{width:100%;box-sizing:border-box;padding:9px 12px;font:inherit;'
+      +   'font-size:.95em;border:1px solid #c9c9c9;border-radius:var(--tpv-radius);'
+      +   'background:#fff;color:#1f2937}'
+      + '.tpv__input:focus{outline:2px solid var(--tpv-bg-active);outline-offset:1px;border-color:transparent}'
+      + '.tpv__reset{appearance:none;background:none;border:0;padding:4px 6px;cursor:pointer;'
+      +   'font:inherit;font-size:.85em;text-decoration:underline;color:inherit;flex:0 0 auto}'
+      + '.tpv__reset[hidden]{display:none}'
+      + '.tpv__list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}'
+      + '.tpv__list:empty{display:none}'
+      + '.tpv__btn{appearance:none;border:0;cursor:pointer;font:inherit;font-size:.9em;'
+      +   'line-height:1.2;padding:6px 12px;border-radius:var(--tpv-radius);'
+      +   'background:var(--tpv-bg);color:var(--tpv-fg);white-space:nowrap;'
+      +   'transition:background .15s ease,color .15s ease}'
+      + '.tpv__btn:hover{background:var(--tpv-bg-hover)}'
+      + '.tpv__btn:focus-visible{outline:2px solid var(--tpv-bg-active);outline-offset:2px}'
+      + '.tpv__btn[aria-pressed="true"]{background:var(--tpv-bg-active);color:var(--tpv-fg-active)}'
+      + '.tpv__count{opacity:.65;font-size:.85em;margin-left:.35em}'
+      + '.tpv__note,.tpv__hint,.tpv__status{margin:0;font-size:.85em;opacity:.7}'
+      + '.tpv__note[hidden],.tpv__hint[hidden]{display:none}'
+      + '.tpv__foot{margin-top:4px}'
+      + '@media (prefers-reduced-motion:reduce){.tpv__btn{transition:none}}';
+    var style = el('style');
+    style.id = 'tpv-styles';
+    style.textContent = css;
+    document.head.appendChild(style);
+  }
+
+  /* ==========================================================================
+     5. Construction pour une table
+     ========================================================================== */
+  function build($, table) {
+    var $table = $(table);
+    if ($table.data('tpvDone')) return;               // jamais deux fois
+    if (!$.fn.dataTable.isDataTable(table)) return;   // ne JAMAIS créer un DataTable
+    $table.data('tpvDone', true);
+
+    var index = ++built;
+    if (!table.id) table.id = 'tpv-table-' + index;
+    var dt = $table.DataTable();
+
+    /* ---- Colonne ciblée ---- */
+    var col = CONFIG.column;
+    if (typeof col === 'string') {
+      var wanted = normalize(col), found = -1;
+      dt.columns().every(function (i) {
+        if (found === -1 && normalize($(this.header()).text()) === wanted) found = i;
+      });
+      if (found === -1) {
+        console.warn('[TPV] Colonne « ' + col + ' » introuvable dans #' + table.id);
+        return;
+      }
+      col = found;
+    }
+    if (!dt.columns().count() || col >= dt.columns().count()) return;
+
+    /* ---- Villes réellement présentes dans la colonne ---- */
+    var excluded = {};
+    (CONFIG.exclude || []).forEach(function (v) { excluded[normalize(v)] = true; });
+
+    var seen = {}, values = [];
+    dt.column(col, { search: 'none', order: 'index', page: 'all' }).data().each(function (raw) {
+      var key = normalize(raw);
+      if (!key || excluded[key]) return;
+      if (seen[key]) { seen[key].count++; return; }
+      seen[key] = { key: key, label: decode(raw), count: 1 };
+      values.push(seen[key]);
+    });
+    if (!values.length) return;
+
+    STATE[table.id] = { col: col, value: '', query: '' };
+    try { dt.settings()[0]._tpvId = table.id; } catch (e) { /* ignore */ }
+
+    /* ---- Interface ---- */
+    var root = el('div', 'tpv');
+
+    var head = el('div', 'tpv__head');
+    if (CONFIG.title) head.appendChild(el(CONFIG.titleTag || 'h2', 'tpv__title', CONFIG.title));
+
+    var field = el('div', 'tpv__field');
+    var input = el('input', 'tpv__input');
+    input.type = 'search';
+    input.placeholder = CONFIG.placeholder;
+    input.autocomplete = 'off';
+    input.setAttribute('aria-label', CONFIG.placeholder);
+    field.appendChild(input);
+    head.appendChild(field);
+
+    var reset = el('button', 'tpv__reset', CONFIG.resetLabel);
+    reset.type = 'button';
+    reset.hidden = true;
+    head.appendChild(reset);
+    root.appendChild(head);
+
+    var list = el('div', 'tpv__list');
+    list.setAttribute('role', 'group');
+    list.setAttribute('aria-label', 'Villes correspondantes');
+    root.appendChild(list);
+
+    var note = el('p', 'tpv__note');   // « + N autres villes » / « aucune ville »
+    note.hidden = true;
+    root.appendChild(note);
+
+    var hint = el('p', 'tpv__hint', CONFIG.hint);
+    root.appendChild(hint);
+
+    var foot   = el('div', 'tpv__foot');
+    var status = el('p', 'tpv__status');
+    status.setAttribute('aria-live', 'polite');
+    foot.appendChild(status);
+    root.appendChild(foot);
+
+    /* ---- Suggestions ---- */
+    var uiQuery = '';   // ce qui pilote la liste affichée (≠ filtre du tableau)
+
+    function makeBtn(v) {
+      var b = el('button', 'tpv__btn');
+      b.type = 'button';
+      b.dataset.key = v.key;
+      b.setAttribute('aria-pressed', STATE[table.id].value === v.key ? 'true' : 'false');
+      b.appendChild(document.createTextNode(v.label));
+      if (CONFIG.showCounts) {
+        b.appendChild(document.createTextNode(' '));
+        b.appendChild(el('span', 'tpv__count', '(' + v.count + ')'));
+      }
+      b.addEventListener('click', function () { select(v.key); });
+      return b;
+    }
+
+    function renderSuggestions() {
+      list.innerHTML = '';
+      note.hidden = true;
+
+      if (!uiQuery || uiQuery.length < CONFIG.minChars) {
+        hint.hidden = false;                       // rien tant qu'on n'a pas tapé
+        return;
+      }
+      hint.hidden = true;
+
+      var matches = values.filter(function (v) { return v.key.indexOf(uiQuery) !== -1; });
+      if (!matches.length) {
+        note.hidden = false;
+        note.textContent = 'Aucune ville ne correspond à « ' + decode(input.value) + ' ».';
+        return;
+      }
+
+      // les villes qui COMMENCENT par la saisie d'abord, puis l'ordre alphabétique
+      matches.sort(function (a, b) {
+        var pa = a.key.indexOf(uiQuery) === 0 ? 0 : 1;
+        var pb = b.key.indexOf(uiQuery) === 0 ? 0 : 1;
+        return pa - pb || a.label.localeCompare(b.label, 'fr');
+      });
+
+      var shown = matches.slice(0, CONFIG.maxSuggestions);
+      var frag  = document.createDocumentFragment();
+      shown.forEach(function (v) { frag.appendChild(makeBtn(v)); });
+      list.appendChild(frag);
+
+      if (matches.length > shown.length) {
+        note.hidden = false;
+        note.textContent = '+ ' + (matches.length - shown.length)
+          + ' autres villes — précisez votre recherche.';
+      }
+    }
+
+    function paint() {
+      var v = STATE[table.id].value;
+      Array.prototype.forEach.call(list.children, function (b) {
+        b.setAttribute('aria-pressed', b.dataset.key === v ? 'true' : 'false');
+      });
+      reset.hidden = !STATE[table.id].value && !STATE[table.id].query;
+    }
+
+    /* ---- Filtrage ---- */
+    var timer;
+
+    function select(key, silent) {                 // clic sur une ville : égalité stricte
+      var st = STATE[table.id];
+      clearTimeout(timer);
+      st.value = key;
+      st.query = '';
+      if (seen[key]) { input.value = seen[key].label; uiQuery = key; }
+      renderSuggestions();
+      paint();
+      dt.draw();
+      if (!silent) syncUrl(key);
+    }
+
+    function runSearch(q) {                        // saisie libre : « contient »
+      var st = STATE[table.id];
+      if (st.value) { st.value = ''; syncUrl(''); }
+      st.query = q.length >= CONFIG.minChars ? q : '';
+      paint();
+      dt.draw();
+    }
+
+    function clearAll() {
+      var st = STATE[table.id];
+      clearTimeout(timer);
+      st.value = '';
+      st.query = '';
+      input.value = '';
+      uiQuery = '';
+      renderSuggestions();
+      paint();
+      dt.draw();
+      syncUrl('');
+      input.focus();
+    }
+
+    reset.addEventListener('click', clearAll);
+
+    input.addEventListener('input', function () {
+      uiQuery = normalize(input.value);
+      renderSuggestions();                          // les villes suivent immédiatement
+      clearTimeout(timer);                          // le tableau avec un court délai
+      timer = setTimeout(function () { runSearch(uiQuery); }, CONFIG.debounce);
+    });
+
+    /* ---- Clavier : Entrée valide, Flèche bas descend, Échap efface ---- */
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); clearAll(); return; }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (list.children.length === 1) list.children[0].click();
+        else { clearTimeout(timer); runSearch(uiQuery); }
+        return;
+      }
+      if (e.key === 'ArrowDown' && list.children.length) {
+        e.preventDefault();
+        list.children[0].focus();
+      }
+    });
+
+    list.addEventListener('keydown', function (e) {
+      var items = Array.prototype.slice.call(list.children);
+      var i = items.indexOf(document.activeElement);
+      if (i === -1) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault(); items[(i + 1) % items.length].focus();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (i === 0) input.focus(); else items[i - 1].focus();
+      } else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+      else if (e.key === 'End')    { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); clearAll(); }
+    });
+
+    /* ---- Lien partageable ---- */
+    var param = CONFIG.urlParam
+      ? (index <= 1 ? CONFIG.urlParam : CONFIG.urlParam + '-' + index)
+      : '';
+
+    function syncUrl(key) {
+      if (!param || !window.history || !history.replaceState) return;
+      try {
+        var url = new URL(window.location.href);
+        if (key) url.searchParams.set(param, seen[key] ? seen[key].label : key);
+        else url.searchParams.delete(param);
+        history.replaceState(null, '', url.toString());
+      } catch (e) { /* URL non supportée : on ignore */ }
+    }
+
+    /* ---- Compteur de résultats ---- */
+    function updateStatus() {
+      var info = dt.page.info();
+      status.textContent = info.recordsDisplay === info.recordsTotal
+        ? info.recordsTotal + ' ligne' + (info.recordsTotal > 1 ? 's' : '')
+        : info.recordsDisplay + ' / ' + info.recordsTotal + ' lignes';
+    }
+    dt.on('draw', updateStatus);
+
+    /* ---- Insertion au-dessus de la table (hors wrapper DataTables) ---- */
+    var anchor = $table.closest('.tablepress-table-wrapper');
+    if (!anchor.length) anchor = $table.closest('.dataTables_wrapper, .dt-container');
+    if (!anchor.length) anchor = $table;
+    anchor.first().before(root);
+
+    renderSuggestions();
+    paint();
+    updateStatus();
+
+    /* ---- Ville initiale depuis l'URL ---- */
+    var initial = '';
+    try {
+      initial = normalize(new URLSearchParams(window.location.search).get(param) || '');
+    } catch (e) { /* ignore */ }
+    if (initial && seen[initial]) select(initial, true);
+
+    /* ---- Nettoyage si la table est détruite ---- */
+    $table.one('destroy.dt', function () {
+      dt.off('draw', updateStatus);
+      clearTimeout(timer);
+      delete STATE[table.id];
+      $table.removeData('tpvDone');
+      root.remove();
+    });
+  }
+
+  /* ==========================================================================
+     6. Démarrage — sur événement DataTables, jamais en setInterval
+     ========================================================================== */
+  ready(function () {
+    var $ = window.jQuery;
+    if (!$ || !$.fn || !$.fn.dataTable) {
+      console.warn('[TPV] jQuery ou DataTables indisponible : recherche non chargée.');
+      return;
+    }
+
+    hookSearch($);
+    injectStyles();
+
+    // a) tables déjà initialisées quand ce script s'exécute
+    $(CONFIG.tables).each(function () { build($, this); });
+
+    // b) tables initialisées plus tard (l'événement remonte jusqu'à document)
+    $(document).on('init.dt', function (e, settings) {
+      var node = tableNodeOf($, settings);
+      if (node && $(node).is(CONFIG.tables)) build($, node);
+    });
+
+    // c) diagnostic si DataTables n'est jamais activé sur la table
+    setTimeout(function () {
+      $(CONFIG.tables).each(function () {
+        if (!$(this).data('tpvDone')) {
+          console.warn('[TPV] #' + this.id + ' : DataTables inactif. ' +
+            'Coche « Utiliser DataTables » dans les options de cette table TablePress.');
+        }
+      });
+    }, 6000);
+  });
+})();
+</script>				</div>
+				</div>
+				<div class="elementor-element elementor-element-edf9674 elementor-widget elementor-widget-shortcode" data-id="edf9674" data-element_type="widget" data-e-type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="shortcode.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-shortcode">
+<table id="tablepress-233" class="tablepress tablepress-id-233">
+<thead>
+<tr class="row-1">
+	<th class="column-1"><strong>VILLE DE CÔTE D'IVOIRE</strong></th><th class="column-2"><strong>PHARMACIE DE GARDE</strong></th><th class="column-3"><strong>NOM DU MEDECIN ET CONTACT</strong></th>
+</tr>
+</thead>
+<tbody class="row-striping row-hover">
+<tr class="row-2">
+	<td class="column-1">ABENGOUROU</td><td class="column-2">PHARMACIE DE L'INDENIE</td><td class="column-3">M. KOFFI JOSEPH - TEL. 27 35 91 36 04</td>
+</tr>
+<tr class="row-3">
+	<td class="column-1">ABENGOUROU</td><td class="column-2">PHARMACIE MOYA</td><td class="column-3">M. WASSA AUGUSTE - TEL. 07 58 09 47 08</td>
+</tr>
+<tr class="row-4">
+	<td class="column-1">ABENGOUROU</td><td class="column-2">PHARMACIE PRUNELLE MARIE</td><td class="column-3">M. KONAN YAO IGOR FULGENCE. - TEL. 27 35 91 35 45</td>
+</tr>
+<tr class="row-5">
+	<td class="column-1">ABOISSO</td><td class="column-2">PHARMACIE GRACE MARIE CHRIST</td><td class="column-3">M. YEO NANHOUA - TEL. 27 33 80 01 51</td>
+</tr>
+<tr class="row-6">
+	<td class="column-1">ADIAKE</td><td class="column-2">PHARMACIE DE LA GARE</td><td class="column-3">MME TRAORE FATY EPSE KOUYATE - TEL. 05 55 44 02 04</td>
+</tr>
+<tr class="row-7">
+	<td class="column-1">ADZOPE</td><td class="column-2">PHARMACIE EUREKA</td><td class="column-3">M. TOKPA LAURENT - TEL. 01 02 19 56 19</td>
+</tr>
+<tr class="row-8">
+	<td class="column-1">ADZOPE</td><td class="column-2">PHARMACIE LOUISE-ANTOINE</td><td class="column-3">MME LOHOUES SONAN MARIE-MICHELLE - TEL. 07 77 95 47 51</td>
+</tr>
+<tr class="row-9">
+	<td class="column-1">AGBOVILLE</td><td class="column-2">PHARMACIE MOAYE</td><td class="column-3">M.AKE SIMPLICE - TEL. 07 78 33 40 88</td>
+</tr>
+<tr class="row-10">
+	<td class="column-1">AGBOVILLE</td><td class="column-2">PHARMACIE SINI-KENEYA</td><td class="column-3">M. ALLOUE SIMON PIERRE - TEL. 07 58 09 46 03</td>
+</tr>
+<tr class="row-11">
+	<td class="column-1">AGNIBILEKRO</td><td class="column-2">PHARMACIE MAI</td><td class="column-3">M. KOUASSI EUGENE - TEL. 27 35 91 00 30</td>
+</tr>
+<tr class="row-12">
+	<td class="column-1">BAYOTA</td><td class="column-2">PHARMACIE APPY-MOYA</td><td class="column-3">MME KACOU LEGBE FLORENTINE - TEL. 07 02 77 69 63</td>
+</tr>
+<tr class="row-13">
+	<td class="column-1">BONOUA</td><td class="column-2">PHARMACIE EDEN</td><td class="column-3">MME ELLO KONAN STEPHANE ADJOUA - TEL. 07 58 09 46 67</td>
+</tr>
+<tr class="row-14">
+	<td class="column-1">BOUAFLE</td><td class="column-2">PHARMACIE FELY</td><td class="column-3">MME KPAN MANNOU FRANCOISE - TEL. 01 51 42 22 58</td>
+</tr>
+<tr class="row-15">
+	<td class="column-1">BOUAFLE</td><td class="column-2">PHARMACIE DE L'ALLIANCE (NLLE)</td><td class="column-3">M. KOUADIO NGUESSAN PASCAL - TEL 07 07 08 79 57</td>
+</tr>
+<tr class="row-16">
+	<td class="column-1">BOUAKE</td><td class="column-2">PHARMACIE AYATHA</td><td class="column-3">M. COULIBALY MAMADOU - TEL. 27 31 60 01 65</td>
+</tr>
+<tr class="row-17">
+	<td class="column-1">BOUAKE</td><td class="column-2">PHARMACIE BELLEVILLE (GDE)</td><td class="column-3">M. ATIN ERIC ALAIN - TEL 07 57 76 92 64</td>
+</tr>
+<tr class="row-18">
+	<td class="column-1">BOUAKE</td><td class="column-2">PHARMACIE ESPOIR</td><td class="column-3">M.SORO FOUNGNIGUE- TEL. 07 49 21 95 63</td>
+</tr>
+<tr class="row-19">
+	<td class="column-1">BOUAKE</td><td class="column-2">PHARMACIE DE LA GRANDE MOSQUEE</td><td class="column-3">M. FOFANA MAMADOU YASSINE - TEL. 01 72 17 04 13</td>
+</tr>
+<tr class="row-20">
+	<td class="column-1">BOUAKE</td><td class="column-2">PHARMACIE M'BOUAFOUE</td><td class="column-3">M. ADOU JEAN-YVES - TEL. 07 06 76 76 65</td>
+</tr>
+<tr class="row-21">
+	<td class="column-1">BOUAKE</td><td class="column-2">PHARMACIE STE MADELEINE NIMBO 18 LGTS</td><td class="column-3">M.GNINIBOU SERY- TEL. 07 57 14 38 20</td>
+</tr>
+<tr class="row-22">
+	<td class="column-1">BOUAKE</td><td class="column-2">PHARMACIE STE MARIE N'GATTAKRO</td><td class="column-3">M. SILUE LANZENY- TEL. 27 31 63 16 17</td>
+</tr>
+<tr class="row-23">
+	<td class="column-1">BOUAKE</td><td class="column-2">PHARMACIE VICTOR TENENA</td><td class="column-3">M. YEO TENENA BENJAMIN - TEL. 07 57 14 38 40</td>
+</tr>
+<tr class="row-24">
+	<td class="column-1">DABOU</td><td class="column-2">PHARMACIE FEZAN</td><td class="column-3">MME NENIN YOUAN LOU - TEL. 27 23 57 23 52</td>
+</tr>
+<tr class="row-25">
+	<td class="column-1">DABOU</td><td class="column-2">PHARMACIE DES LAGUNES</td><td class="column-3">M. N'DIAYE ZOUBAYROU - TEL. 27 23 57 21 45</td>
+</tr>
+<tr class="row-26">
+	<td class="column-1">DANANE</td><td class="column-2">PHARMACIE DU PONT DE LIANES</td><td class="column-3">M. DRO SIENI ALBERT - TEL. 07 09 61 00 00</td>
+</tr>
+<tr class="row-27">
+	<td class="column-1">DALOA</td><td class="column-2">PHARMACIE DU PARVIS</td><td class="column-3">M. AMANI KOFFI ALBERT - TEL. 27 32 78 70 57</td>
+</tr>
+<tr class="row-28">
+	<td class="column-1">DALOA</td><td class="column-2">PHARMACIE FATIMA ORLY</td><td class="column-3">MME ALLOU YABA RENEE EPSE DIE - TEL. 07 00 11 00 25</td>
+</tr>
+<tr class="row-29">
+	<td class="column-1">DALOA</td><td class="column-2">PHARMACIE DES ANTILOPES</td><td class="column-3">M. BAMBA INZA - TEL. 27 32 78 80 48</td>
+</tr>
+<tr class="row-30">
+	<td class="column-1">DALOA</td><td class="column-2">PHARMACIE FLOREL( NOUVELLE)</td><td class="column-3">M. KRA YAO FERDINAND - TEL. 27 32 78 05 32</td>
+</tr>
+<tr class="row-31">
+	<td class="column-1">DALOA</td><td class="column-2">PHARMACIE PALOMA</td><td class="column-3">M. TAPE LEGREHOUAN - TEL. 05 44 04 44 16</td>
+</tr>
+<tr class="row-32">
+	<td class="column-1">DIEGONEFLA</td><td class="column-2">PHARMACIE MAIRIE (GRANDE)</td><td class="column-3">M. KONATE ISSIAKA - TEL. 07 23 01 50 81</td>
+</tr>
+<tr class="row-33">
+	<td class="column-1">DIVO</td><td class="column-2">PHARMACIE SAINTE MARIE</td><td class="column-3">M. SERI GUY GHADOUT - TEL. 27 32 76 09 32</td>
+</tr>
+<tr class="row-34">
+	<td class="column-1">DIVO</td><td class="column-2">PHARMACIE AHOUKOUA</td><td class="column-3">M. TRA BI VANIE ALAIN - TEL. 01 49 52 74 20</td>
+</tr>
+<tr class="row-35">
+	<td class="column-1">DIVO</td><td class="column-2">PHARMACIE DU DIALOGUE</td><td class="column-3">M. AHOUTY JEROME. - TEL. 27 32 76 31 77</td>
+</tr>
+<tr class="row-36">
+	<td class="column-1">DIVO</td><td class="column-2">PHARMACIE KAMELIA LA GRACE</td><td class="column-3">M. JEAN JONAS KOUADIO- TEL. 27 35 96 81 58</td>
+</tr>
+<tr class="row-37">
+	<td class="column-1">DIVO</td><td class="column-2">PHARMACIE MODERNE DE BRIBORE</td><td class="column-3">M. TANOH ERIC KOUAME - TEL. 07 57 84 84 76</td>
+</tr>
+<tr class="row-38">
+	<td class="column-1">DUEKOUE</td><td class="column-2">PHARMACIE DE DUEKOUE (GRANDE)</td><td class="column-3">MME COULIBALY LEILA - TEL. 27 33 70 31 05</td>
+</tr>
+<tr class="row-39">
+	<td class="column-1">DUEKOUE</td><td class="column-2">PHARMACIE DIVINE GRACE</td><td class="column-3">MME GBAN CARMEL - TEL. 27 33 70 21 79</td>
+</tr>
+<tr class="row-40">
+	<td class="column-1">GAGNOA</td><td class="column-2">PHARMACIE LAFIA</td><td class="column-3">M.TOURE TESSE HAMED - TEL 27 32 77 25 20</td>
+</tr>
+<tr class="row-41">
+	<td class="column-1">GAGNOA</td><td class="column-2">PHARMACIE PRINCIPALE</td><td class="column-3">M. DIABI MAMADOU - TEL. 27 32 77 23 16</td>
+</tr>
+<tr class="row-42">
+	<td class="column-1">GAGNOA</td><td class="column-2">PHARMACIE DE GARAHIO</td><td class="column-3">M. YEBOUE HENRI LEONCE - TEL. 32 77 10 56</td>
+</tr>
+<tr class="row-43">
+	<td class="column-1">GAGNOA</td><td class="column-2">PHARMACIE DIOULABOUGOU SANTE</td><td class="column-3">M. ADJALOU BROU FELIX - TEL. 27 32 77 16 35</td>
+</tr>
+<tr class="row-44">
+	<td class="column-1">GAGNOA</td><td class="column-2">PHARMACIE MANUELLA</td><td class="column-3">M. TRAZIE BI GOSSE - TEL. 05 75 41 56 31</td>
+</tr>
+<tr class="row-45">
+	<td class="column-1">GRAND-BASSAM</td><td class="column-2">PHARMACIE DU LITTORAL</td><td class="column-3">M KONE NAMARO - TEL. 27 21 30 10 64</td>
+</tr>
+<tr class="row-46">
+	<td class="column-1">GRAND-BASSAM</td><td class="column-2">PHARMACIE ELOÏTE</td><td class="column-3">M. AKA JACQUES - TEL. 07 07 32 95 98</td>
+</tr>
+<tr class="row-47">
+	<td class="column-1">GRAND-BASSAM</td><td class="column-2">PHARMACIE JLOG</td><td class="column-3">M. LOROUGNON - TEL. 07 76 35 35 36</td>
+</tr>
+<tr class="row-48">
+	<td class="column-1">GRAND-BASSAM</td><td class="column-2">PHARMACIE LEANA</td><td class="column-3">M. BALLEY PATRICK JUSTIN - TEL. 07 97 01 84 64</td>
+</tr>
+<tr class="row-49">
+	<td class="column-1">GUIGLO</td><td class="column-2">PHARMACIE AURIS DE GUIGLO</td><td class="column-3">M. YAO KONAN S. PATRICK - TEL. 07 01 00 70 10</td>
+</tr>
+<tr class="row-50">
+	<td class="column-1">HIRE</td><td class="column-2">PHARMACIE MAIRIE DE HIRE</td><td class="column-3">M. BOKA OWO FIRMIN - TEL. 07 10 57 83 78</td>
+</tr>
+<tr class="row-51">
+	<td class="column-1">ISSIA</td><td class="column-2">PHARMACIE DIVINE GRACE</td><td class="column-3">M. AFFOUMOU GNANGORAN BLAISE- TEL. 27 34 77 82 20</td>
+</tr>
+<tr class="row-52">
+	<td class="column-1">ISSIA</td><td class="column-2">PHARMACIE NOTRE DAME DE LA DELIVRANCE</td><td class="column-3">M.KOUAME DJEMIS ANGE NOGUES - TEL. 27 33 74 46 06</td>
+</tr>
+<tr class="row-53">
+	<td class="column-1">KATIOLA</td><td class="column-2">PHARMACIE KAKOUMANI</td><td class="column-3">M. LAKOUN TOURE - TEL. 07 68 95 86 54</td>
+</tr>
+<tr class="row-54">
+	<td class="column-1">KORHOGO</td><td class="column-2">PHARMACIE DU NORD</td><td class="column-3">M. KONE MOULAYE IDRISSA- TEL. 27 36 86 02 74</td>
+</tr>
+<tr class="row-55">
+	<td class="column-1">KORHOGO</td><td class="column-2">PHARMACIE PALAIS DE JUSTICE</td><td class="column-3">M. KOSSA VINCENT DE PAUL-TEL. 27 36 85 37 55</td>
+</tr>
+<tr class="row-56">
+	<td class="column-1">KORHOGO</td><td class="column-2">PHARMACIE MONGAHA</td><td class="column-3">M. DJE KARAMOKO - TEL 25 36 00 58 16</td>
+</tr>
+<tr class="row-57">
+	<td class="column-1">KORHOGO</td><td class="column-2">PHARMACIE SOBA</td><td class="column-3">M. COULIBALY GNINLMA-TEL. 27 36 86 37 39</td>
+</tr>
+<tr class="row-58">
+	<td class="column-1">KORHOGO</td><td class="column-2">PHARMACIE FOTAMANA</td><td class="column-3">M. OKOU SOSTHENE- TEL. 07 04 64 93 82</td>
+</tr>
+<tr class="row-59">
+	<td class="column-1">MAN</td><td class="column-2">PHARMACIE DES CASCADES</td><td class="column-3">M. YAPO SERGE - TEL. 27 24 57 77 10</td>
+</tr>
+<tr class="row-60">
+	<td class="column-1">MAN</td><td class="column-2">PHARMACIE LYMANYA</td><td class="column-3">M DOSSO VATAKI - TEL. 27 33 73 03 69</td>
+</tr>
+<tr class="row-61">
+	<td class="column-1">MAN</td><td class="column-2">PHARMACIE LA COLOMBE(NVLLE)</td><td class="column-3">MME MIAN TIA YOBOUA - TEL. 01 33 78 07 49</td>
+</tr>
+<tr class="row-62">
+	<td class="column-1">MAN</td><td class="column-2">PHARMACIE DI GEORGES</td><td class="column-3">M. KONAN KOUADIO GEORGES - TEL. 07 48 92 70 00</td>
+</tr>
+<tr class="row-63">
+	<td class="column-1">ODIENNE</td><td class="column-2">PHARMACIE DU ROND POINT</td><td class="column-3">M. KOUASSI KOUAME MARTIN - TEL. 07 07 49 89 10</td>
+</tr>
+<tr class="row-64">
+	<td class="column-1">SAN PEDRO</td><td class="column-2">PHARMACIE BEATITUDES</td><td class="column-3">M N'GOM ARUNA - TEL 27 34 71 31 87</td>
+</tr>
+<tr class="row-65">
+	<td class="column-1">SAN PEDRO</td><td class="column-2">PHARMACIE NITORO</td><td class="column-3">M. KOUASSI YANN ABDOUL - TEL. 27 34 71 39 11</td>
+</tr>
+<tr class="row-66">
+	<td class="column-1">SAN PEDRO</td><td class="column-2">PHARMACIE DU BIEN ETRE</td><td class="column-3">M. YAO CHARLES ALEXIS - TEL. 27 34 71 31 31</td>
+</tr>
+<tr class="row-67">
+	<td class="column-1">SAN PEDRO</td><td class="column-2">PHARMACIE MAYOKA</td><td class="column-3">M. ZERE GUY SERGE - TEL.21 50 06 98 40</td>
+</tr>
+<tr class="row-68">
+	<td class="column-1">SAN PEDRO</td><td class="column-2">PHARMACIE DU GRAND MARCHE</td><td class="column-3">M. OCHO YACINTH - TEL. 27 34 71 55 55</td>
+</tr>
+<tr class="row-69">
+	<td class="column-1">SAN PEDRO</td><td class="column-2">PHARMACIE MADOU</td><td class="column-3">MME DOBRE KEKE ODETTE - TEL. 27 34 71 15 51</td>
+</tr>
+<tr class="row-70">
+	<td class="column-1">SINFRA</td><td class="column-2">PHARMACIE NOUVELLE DE SINFRA</td><td class="column-3">M. ABO KOUADIO JEAN MARIE TEL. 07 79 44 54 76</td>
+</tr>
+<tr class="row-71">
+	<td class="column-1">SONGON + KM 17</td><td class="column-2">PHARMACIE NOTRE DAME DE LA PAIX</td><td class="column-3">MME MIAN ANE BENIE JULIETTE - TEL. 07 58 17 62 25</td>
+</tr>
+<tr class="row-72">
+	<td class="column-1">SONGON + KM 17</td><td class="column-2">PHARMACIE ELIORA</td><td class="column-3">MME SAUGONE CARINE EPSE LATTA - TEL. 01 03 79 39 05</td>
+</tr>
+<tr class="row-73">
+	<td class="column-1">SOUBRE</td><td class="column-2">PHARMACIE DE LA GARE SARL</td><td class="column-3">M. BOHOUSSOU GERMAIN - TEL. 27 34 72 28 77</td>
+</tr>
+<tr class="row-74">
+	<td class="column-1">SOUBRE</td><td class="column-2">PHARMACIE DE LA MAIRIE DE SOUBRE</td><td class="column-3">M.TAH BI TAH RIGOBERT- TEL. 27 34 72 30 75</td>
+</tr>
+<tr class="row-75">
+	<td class="column-1">TIASSALE</td><td class="column-2">PHARMACIE AYA VALENTINE</td><td class="column-3">M. AKPO JOSEPH - TEL. 27 23 57 50 91</td>
+</tr>
+<tr class="row-76">
+	<td class="column-1">YAMOUSSOUKRO</td><td class="column-2">PHARMACIE DE YAMOUSSOUKRO</td><td class="column-3">MME AGBASSI MARIE ANTOINETTE - TEL. 07 49 37 99 42</td>
+</tr>
+<tr class="row-77">
+	<td class="column-1">YAMOUSSOUKRO</td><td class="column-2">PHARMACIE ERGINAL</td><td class="column-3">M. EHORA TEHOA - TEL. 07 57 14 38 36</td>
+</tr>
+<tr class="row-78">
+	<td class="column-1">YAMOUSSOUKRO</td><td class="column-2">PHARMACIE NOTRE DAME DE FATIMA</td><td class="column-3">MME AMOUSSOU TRA TIEBI H. PATRICIA - TEL. 07 57 17 07 00</td>
+</tr>
+<tr class="row-79">
+	<td class="column-1">YAMOUSSOUKRO</td><td class="column-2">PHARMACIE SANS FRONTIERES</td><td class="column-3">MME AMANDE APO RAYMONDE EPSE KOUAKOU-TEL. 07 84 88 73 54</td>
+</tr>
+<tr class="row-80">
+	<td class="column-1">YAMOUSSOUKRO</td><td class="column-2">PHARMACIE STE FAMILLE</td><td class="column-3">M. NDA KACOU - TEL. 01 41 63 92 08</td>
+</tr>
+<tr class="row-81">
+	<td class="column-1">YAMOUSSOUKRO</td><td class="column-2">PHARMACIE LES JASMINS</td><td class="column-3">MME MANOUAN-CARVALHO KHARINE MARIE - TEL. 27 21 76 42 42</td>
+</tr>
+<tr class="row-82">
+	<td class="column-1">AZAGUIE</td><td class="column-2">PHARMACIE REINE DES ANGES</td><td class="column-3">M KOFFI CHRISTIAN - TEL 05 06 82 55 75</td>
+</tr>
+<tr class="row-83">
+	<td class="column-1">BONDOUKOU</td><td class="column-2">PHARMACIE NOUVELLE</td><td class="column-3">M. AGOH ROLAND - TEL 27 35 91 52 61</td>
+</tr>
+<tr class="row-84">
+	<td class="column-1">BONDOUKOU</td><td class="column-2">PHARMACIE BONDOUKOU- MARCHE</td><td class="column-3">M. OUATTARA AUGUSTE - TEL. 27 35 90 57 89</td>
+</tr>
+</tbody>
+</table>

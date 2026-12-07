@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { communeById } from "@/lib/ci-geo";
-import { ALERT_LABEL, LEVEL_LABEL, telHref, type CommuneAlert, type Pharmacy } from "@/lib/everyday";
+import { ALERT_LABEL, LEVEL_LABEL, directionsHref, pharmacyName, telHref, type CommuneAlert, type Pharmacy } from "@/lib/everyday";
 import { formatDate } from "@/lib/i18n";
 import { I } from "./ui/icons";
 
@@ -67,11 +67,22 @@ export function PharmacyRow({ p, lang, showZone = true }: { p: Pharmacy; lang: L
         </svg>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-bold leading-snug">{p.name}</span>
-        {(showZone || p.place) && <span className="block text-[13px] leading-snug text-muted">{[showZone ? p.zone : null, p.place].filter(Boolean).join(" · ")}</span>}
+        <span className="block text-[15px] font-bold leading-snug">{pharmacyName(p.name)}</span>
+        {(showZone || p.place) && <span className="block text-[13px] leading-snug text-muted">{[showZone ? pharmacyName(p.zone) : null, p.place].filter(Boolean).join(" · ")}</span>}
       </span>
+      {/* The lists give no address: the maps app finds the pharmacy by its name and town. */}
+      <a
+        href={directionsHref(p)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn-ghost btn-sm flex-none px-2.5"
+        aria-label={`${lang === "fr" ? "Itinéraire vers" : "Directions to"} ${pharmacyName(p.name)}`}
+        title={lang === "fr" ? "Itinéraire" : "Directions"}
+      >
+        <I.pin className="h-4 w-4" />
+      </a>
       {p.phone && (
-        <a href={telHref(p.phone)} className="btn-soft btn-sm flex-none whitespace-nowrap" aria-label={`${lang === "fr" ? "Appeler" : "Call"} ${p.name}`}>
+        <a href={telHref(p.phone)} className="btn-soft btn-sm flex-none whitespace-nowrap" aria-label={`${lang === "fr" ? "Appeler" : "Call"} ${pharmacyName(p.name)}`}>
           <I.phone className="h-4 w-4" />
           <span className="tabular-nums">{p.phone}</span>
         </a>

@@ -9,7 +9,7 @@ export const maxDuration = 60;
 
 /**
  * Once a day (vercel.json, 07:00 Abidjan): document reminders, then this week's on-duty
- * pharmacies when they are not loaded yet, then the Notes de contexte scores. Vercel sends "Authorization: Bearer CRON_SECRET".
+ * pharmacies (Abidjan and the interior) when they are not loaded yet, then the Notes de contexte scores. Vercel sends "Authorization: Bearer CRON_SECRET".
  */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET || "";
@@ -24,9 +24,7 @@ export async function GET(req: Request) {
   out.reminders = reminders.error ? reminders.error.message : reminders.data;
 
   if (process.env.PHARMACY_AUTO_IMPORT !== "off") {
-    const today = new Date().toISOString().slice(0, 10);
-    const { count } = await svc.from("pharmacies_garde").select("id", { count: "exact", head: true }).lte("starts_on", today).gte("ends_on", today);
-    out.pharmacies = count ? `already ${count}` : await fetchPharmacyWeek().catch((e: unknown) => ({ ok: false, error: String(e) }));
+    out.pharmacies = await fetchPharmacyWeek({ onlyMissing: true }).catch((e: unknown) => ({ ok: false, error: String(e) }));
   }
   const purge = await svc.rpc("purge_web_vitals");
   out.vitals = purge.error ? purge.error.message : "purged";

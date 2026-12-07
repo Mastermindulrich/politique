@@ -4,8 +4,9 @@ import { CommunePicker } from "../commune-picker";
 import { PharmacyImport } from "@/app/components/everyday-forms";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
 import { communeById } from "@/lib/ci-geo";
+import { nearestCommunes } from "@/lib/commune-coords";
 import { pharmaciesNow } from "@/lib/data/everyday";
-import { PHARMACY_SOURCE, type Pharmacy } from "@/lib/everyday";
+import { PHARMACY_SOURCE, pharmacyName, type Pharmacy } from "@/lib/everyday";
 import { formatDate } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer, getViewerPrivate } from "@/lib/supabase/server";
@@ -26,32 +27,56 @@ export default async function PharmaciesPage({ searchParams }: { searchParams: P
   const asked = commune === "" ? null : commune && communeById.has(Number(commune)) ? Number(commune) : undefined;
   const cid = asked === undefined ? priv?.vote_commune_id ?? null : asked;
   const supabase = await createClient();
-  let rows = await pharmaciesNow(supabase, cid);
+  const all = await pharmaciesNow(supabase, null);
+  let rows = cid ? all.filter((p) => p.commune_id === cid) : all;
+  // A town with no list of its own: the nearest towns that have one, with how far they are,
+  // rather than the whole country's list.
+  const near = cid && rows.length === 0 ? nearestCommunes(cid, all.map((p) => p.commune_id).filter((x): x is number => x !== null), 3) : [];
+  const km = new Map(near.map((n) => [n.id, n.km]));
   const fallback = cid !== null && rows.length === 0;
-  if (fallback) rows = await pharmaciesNow(supabase, null);
+  if (fallback) rows = near.length ? all.filter((p) => p.commune_id !== null && km.has(p.commune_id)) : all;
+  // Groups: one per zone of the list, the nearest town first when falling back.
   const groups = new Map<string, Pharmacy[]>();
-  for (const p of rows) groups.set(p.zone, [...(groups.get(p.zone) ?? []), p]);
-  const week = rows[0];
+  const ordered = near.length ? [...rows].sort((a, b) => (km.get(a.commune_id!) ?? 0) - (km.get(b.commune_id!) ?? 0)) : rows;
+  for (const p of ordered) groups.set(p.zone, [...(groups.get(p.zone) ?? []), p]);
+  const zoneKm = (zone: string) => { const c = groups.get(zone)?.[0]?.commune_id; return c ? km.get(c) : undefined; };
+  const week = rows[0] ?? all[0];
+  const today = new Date().toISOString().slice(0, 10);
+  // Until the new week's list is out, last week's is shown: it still runs until Saturday 8 AM.
+  const lastWeek = Boolean(week && week.ends_on < today);
+  const towns = new Set(all.map((p) => p.commune_id).filter(Boolean)).size;
   const mod = Boolean(viewer && (viewer.is_moderator || viewer.is_admin || viewer.is_owner));
+  const name = cid ? communeById.get(cid)?.name : undefined;
 
   return (
     <>
-      <PageHeader title={fr ? "Pharmacies de garde" : "On-duty pharmacies"} subtitle={cid ? communeById.get(cid)?.name : undefined} back="/ma-commune" />
+      <PageHeader title={fr ? "Pharmacies de garde" : "On-duty pharmacies"} subtitle={name} back="/ma-commune" />
       <div className="space-y-3 border-b border-line px-4 py-3.5">
         <p className="text-[14px] leading-relaxed text-muted">
           {week
-            ? fr ? `Semaine du ${formatDate(week.starts_on, lang)} au ${formatDate(week.ends_on, lang)}. Appelez avant de vous déplacer.` : `Week of ${formatDate(week.starts_on, lang)} to ${formatDate(week.ends_on, lang)}. Call before you go.`
+            ? lastWeek
+              ? fr ? `La liste de la nouvelle semaine n'est pas encore publiée. Voici celle du ${formatDate(week.starts_on, lang)} au ${formatDate(week.ends_on, lang)}, en vigueur jusqu'à samedi 8 h. Appelez avant de vous déplacer.` : `The new week's list is not out yet. Here is the one for ${formatDate(week.starts_on, lang)} to ${formatDate(week.ends_on, lang)}, in force until Saturday 8 AM. Call before you go.`
+              : fr ? `Semaine du ${formatDate(week.starts_on, lang)} au ${formatDate(week.ends_on, lang)}, dans ${towns} villes et communes. Appelez avant de vous déplacer.` : `Week of ${formatDate(week.starts_on, lang)} to ${formatDate(week.ends_on, lang)}, in ${towns} towns. Call before you go.`
             : fr ? "La liste de cette semaine n'est pas encore disponible." : "This week's list is not available yet."}
         </p>
         <CommunePicker action="/ma-commune/pharmacies" communeId={cid} lang={lang} />
-        {fallback && <p className="text-[13px] text-orange">{fr ? "Aucune pharmacie de garde trouvée pour cette commune cette semaine. Voici toute la liste." : "No on-duty pharmacy found for this commune this week. Here is the whole list."}</p>}
+        {fallback && (
+          <p className="text-[13px] text-orange">
+            {near.length
+              ? fr ? `Pas de pharmacie de garde publiée pour ${name} cette semaine. Voici les plus proches.` : `No on-duty pharmacy listed for ${name} this week. Here are the nearest.`
+              : fr ? "Aucune pharmacie de garde trouvée pour cette commune cette semaine. Voici toute la liste." : "No on-duty pharmacy found for this commune this week. Here is the whole list."}
+          </p>
+        )}
       </div>
       {rows.length === 0 ? (
         <Empty>{fr ? "Aucune pharmacie de garde enregistrée pour cette semaine." : "No on-duty pharmacy recorded for this week."}</Empty>
       ) : (
         [...groups].map(([zone, list]) => (
           <section key={zone} className="border-b border-line">
-            <h2 className="bg-paper/60 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">{zone}</h2>
+            <h2 className="flex items-baseline justify-between gap-3 bg-paper/60 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">
+              <span>{pharmacyName(zone)}</span>
+              {zoneKm(zone) !== undefined && <span className="flex-none normal-case tracking-normal tabular-nums">{fr ? `à ${Math.round(zoneKm(zone)!)} km` : `${Math.round(zoneKm(zone)!)} km away`}</span>}
+            </h2>
             <ul className="divide-y divide-line">{list.map((p) => <PharmacyRow key={p.id} p={p} lang={lang} showZone={false} />)}</ul>
           </section>
         ))
@@ -59,7 +84,7 @@ export default async function PharmaciesPage({ searchParams }: { searchParams: P
       <SourceNote>
         {fr ? "Source : " : "Source: "}
         <a href={week?.source_url ?? PHARMACY_SOURCE.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-green-deep hover:underline">{week?.source_label ?? PHARMACY_SOURCE.label}</a>
-        {fr ? ". La garde va du samedi 8 h au samedi suivant 8 h. Une erreur ? Signalez-la depuis Ma commune." : ". The duty runs Saturday 8 AM to the next Saturday 8 AM. Spotted an error? Report it from My commune."}
+        {fr ? ", listes d'Abidjan et de l'intérieur, relues chaque jour. La garde va du samedi 8 h au samedi suivant 8 h. Distances à vol d'oiseau entre centres-villes. Une erreur ? Signalez-la depuis Ma commune." : ", Abidjan and interior lists, read every day. The duty runs Saturday 8 AM to the next Saturday 8 AM. Distances are straight lines between town centres. Spotted an error? Report it from My commune."}
       </SourceNote>
       {mod && <div className="border-t border-line px-4 py-4"><PharmacyImport lang={lang} /></div>}
     </>

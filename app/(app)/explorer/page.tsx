@@ -16,7 +16,7 @@ import { loadCommune } from "@/lib/feed-actions";
 import { plural, t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Official, Profile } from "@/lib/types";
-import { OPPORTUNITY_LABEL, type OpportunityKind } from "@/lib/everyday";
+import { OPPORTUNITY_LABEL, pharmacyName, type OpportunityKind } from "@/lib/everyday";
 import { searchStatic, type Hit } from "@/lib/search-static";
 import { CityPicker } from "./city-picker";
 import { Pills } from "./pills";
@@ -123,7 +123,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       all && like.length >= 3 ? supabase.from("opportunities").select("id, title, organisation, kind").or(`deadline.is.null,deadline.gte.${today}`).or(`title.ilike.%${like}%,organisation.ilike.%${like}%`).limit(5) : Promise.resolve({ data: [] }),
     ]);
     const found = all ? searchStatic(q, lang) : { services: [], demarches: [], library: [], communes: [], numbers: [] };
-    const pharm = ((pharmRes.data ?? []) as { id: string; name: string; zone: string; phone: string | null; commune_id: number | null }[]).map((p) => ({ href: `/ma-commune/pharmacies?commune=${p.commune_id ?? ""}`, title: p.name, hint: `${p.zone}${p.phone ? ` · ${p.phone}` : ""}` }));
+    const pharm = ((pharmRes.data ?? []) as { id: string; name: string; zone: string; phone: string | null; commune_id: number | null }[]).map((p) => ({ href: `/ma-commune/pharmacies?commune=${p.commune_id ?? ""}`, title: pharmacyName(p.name), hint: `${pharmacyName(p.zone)}${p.phone ? ` · ${p.phone}` : ""}` }));
     const jobs = ((jobsRes.data ?? []) as { id: string; title: string; organisation: string; kind: OpportunityKind }[]).map((o) => ({ href: `/demarches/emplois?q=${encodeURIComponent(o.title.slice(0, 60))}`, title: o.title, hint: `${OPPORTUNITY_LABEL[o.kind]?.[lang] ?? ""} · ${o.organisation}` }));
     const anyStatic = Object.values(found).some((l) => l.length) || pharm.length > 0 || jobs.length > 0;
     const fr = lang === "fr";
