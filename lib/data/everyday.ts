@@ -56,7 +56,7 @@ export async function currentPrices(supabase: SupabaseClient): Promise<PriceNoti
     seen.add(r.product);
     out.push({ ...r, price_fcfa: Number(r.price_fcfa) });
   }
-  const order = ["super", "gasoil", "petrole", "butane_6", "butane_12"];
+  const order = ["super", "gasoil", "petrole", "butane_6", "butane_12", "butane_15", "butane_17", "butane_25", "butane_28"];
   return out.sort((a, b) => (order.indexOf(a.product) + 1 || 99) - (order.indexOf(b.product) + 1 || 99));
 }
 
