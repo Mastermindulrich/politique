@@ -2,14 +2,19 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { MoreIcons } from "@/app/components/call/call-parts";
+import { EffectsPanel } from "@/app/components/call/effects-panel";
 import { LiveRoom, type HostKit } from "@/app/components/live/live-room";
 import { useWakeLock } from "@/app/components/live/room-parts";
 import { I } from "@/app/components/ui/icons";
 import { Spinner } from "@/app/components/ui/spinner";
 import { useScrollLock } from "@/app/components/ui/sheet";
+import { hasEffects, savedEffects, NO_EFFECTS, type EffectsState } from "@/lib/call-effects";
+import { callText } from "@/lib/call-i18n";
 import { haptic } from "@/lib/haptics";
 import { liveApi } from "@/lib/live-api";
-import { livesSupported, openCamera, Publisher, switchCamera, type Facing, type Jwk } from "@/lib/live-client";
+import { livesSupported, openCamera, Publisher, streamFx, switchCamera, type Facing, type Jwk } from "@/lib/live-client";
+import { liveFx } from "@/lib/live-effects";
 import { liveText } from "@/lib/live-i18n";
 import type { LiveError, LivePerson, LiveState } from "@/lib/live-server";
 
@@ -66,12 +71,45 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
   useWakeLock(!air);
   useScrollLock(!air);
 
+  // Effects (filters, styles, face effects, backgrounds), the same as in calls: the look picked last
+  // time comes back on its own, and viewers see exactly what the preview shows.
+  const tc = callText(lang);
+  const [fxOpen, setFxOpen] = useState(false);
+  const [fx, setFx] = useState<EffectsState>(NO_EFFECTS);
+  const [, setFxTick] = useState(0);
+  const fxOn = hasEffects(fx);
+  const shownTrack = useRef<MediaStreamTrack | null>(null);
+  const refresh = () => {
+    const s = cam.current;
+    // A track swapped inside the stream is not always picked up by the player: give it the stream again.
+    const v = s?.getVideoTracks()[0] ?? null;
+    if (s && video.current && v !== shownTrack.current) {
+      shownTrack.current = v;
+      video.current.srcObject = null;
+      video.current.srcObject = s;
+      void video.current.play().catch(() => undefined);
+    }
+    setFxTick((n) => n + 1);
+  };
+  const applyFx = async (next: EffectsState) => {
+    const s = cam.current;
+    if (!s) return;
+    setFx(next);
+    const f = liveFx(s);
+    // Not possible on this phone: the plain camera goes on, and the panel says so.
+    if (!(await f.apply(next))) setFx(NO_EFFECTS);
+  };
+
   const show = (s: MediaStream) => {
     cam.current = s;
     if (video.current) video.current.srcObject = s;
     setNoCamera(false);
     setError(null);
     setReady(true);
+    const f = liveFx(s);
+    f.subscribe(refresh);
+    const saved = savedEffects();
+    if (hasEffects(saved)) void applyFx(saved);
   };
 
   // Camera on as soon as the screen opens, so the streamer sees themselves before going live.
@@ -92,7 +130,10 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
     return () => {
       gone.current = true;
       // Left before going live: the camera light goes off. On air, the room owns the camera.
-      if (!handed.current) cam.current?.getTracks().forEach((x) => x.stop());
+      if (!handed.current && cam.current) {
+        streamFx.get(cam.current)?.stop();
+        cam.current.getTracks().forEach((x) => x.stop());
+      }
       cam.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -196,9 +237,34 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
             <button type="button" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? t.unmute : t.mute} className={`${round} ${muted ? "bg-white text-black" : "bg-black/40"}`}>
               <I.mic className="h-5 w-5" />
             </button>
+            <button type="button" onClick={() => (haptic("selection"), setFxOpen(true))} disabled={starting} aria-label={tc.effects} title={tc.effects} className={`${round} ${fxOn ? "bg-white text-black" : "bg-black/40"}`}>
+              <MoreIcons.sparkles className="h-5 w-5" />
+            </button>
           </div>
         )}
       </div>
+
+      {fxOpen && cam.current && (
+        <div className="absolute inset-0 z-50">
+          <EffectsPanel
+            t={tc}
+            stream={cam.current}
+            mirrored={facing === "user"}
+            state={fx}
+            status={liveFx(cam.current).status}
+            onChange={(n) => void applyFx(n)}
+            onPhoto={(file) => {
+              const s = cam.current;
+              if (!s) return;
+              setFx((x) => ({ ...x, bg: "photo" }));
+              void liveFx(s).photo(file);
+            }}
+            onFlip={() => void flip()}
+            canFlip
+            onClose={() => setFxOpen(false)}
+          />
+        </div>
+      )}
 
       {/* Pinned to the top of the keyboard while one is open (--kb-inset, set by KeyboardAware): an
           absolute block ignores the .kb-fit padding, so the title field stayed under the keyboard. */}

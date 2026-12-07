@@ -20,6 +20,7 @@ import { I } from "./ui/icons";
 import { useLivesOn } from "./live/lives-flag";
 import { REPLY_POLICIES, replyPolicyLabel, type ReplyPolicy } from "@/lib/reply-policy";
 import { useSafeTransition } from "@/lib/safe-transition";
+import { getPostDraft, postDraftKey, setPostDraft } from "@/lib/post-drafts";
 
 const MAX = 500;
 const IMAGE_MAX = 15 * 1024 * 1024;
@@ -80,6 +81,39 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
     const pos = mention.start + handle.length + 2;
     requestAnimationFrame(() => { el.focus(); el.setSelectionRange(pos, pos); });
   };
+
+  // What was being written here last time comes back (lib/post-drafts.ts), and is kept as it changes.
+  const draftKey = postDraftKey(parentId, quotedId);
+  const restoredDraft = useRef(false);
+  useEffect(() => {
+    const saved = getPostDraft(draftKey);
+    if (saved) {
+      setText((cur) => cur || saved);
+      // The box grows to the restored words, as it does while typing.
+      requestAnimationFrame(() => {
+        const el = areaRef.current;
+        if (!el) return;
+        el.style.height = "auto";
+        el.style.height = Math.min(el.scrollHeight, 320) + "px";
+      });
+    }
+    restoredDraft.current = true;
+  }, [draftKey]);
+  // Published from another box holding the same draft (the computer's home box and the Publier
+  // window): this one empties too, so the same words are not posted twice.
+  useEffect(() => {
+    const done = (e: Event) => {
+      const d = (e as CustomEvent<{ key: string; text: string }>).detail;
+      if (d?.key === draftKey) setText((cur) => (cur.trim() === d.text.trim() ? "" : cur));
+    };
+    window.addEventListener("politique:posted", done);
+    return () => window.removeEventListener("politique:posted", done);
+  }, [draftKey]);
+  useEffect(() => {
+    if (!restoredDraft.current) return;
+    const id = window.setTimeout(() => setPostDraft(draftKey, text), 250);
+    return () => window.clearTimeout(id);
+  }, [text, draftKey]);
 
   // The card for the first link in the text, fetched once the person pauses typing.
   const [link, setLink] = useState<{ preview: LinkPreview; sig: string } | null>(null);
@@ -181,6 +215,8 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
       }
       setLink(null);
       setNoCard(null);
+      setPostDraft(draftKey, "");
+      window.dispatchEvent(new CustomEvent("politique:posted", { detail: { key: draftKey, text } }));
       setText("");
       setMedia([]);
       setPoll(null);

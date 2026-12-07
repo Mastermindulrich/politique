@@ -1399,12 +1399,29 @@ html.glass-lite .fab-glass {
 @keyframes live-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 .live-dot { animation: live-blink 1.2s ease-in-out infinite; }
 @keyframes live-float {
-  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
-  12% { opacity: 1; transform: translate(0, -20px) scale(1.1); }
-  100% { transform: translate(var(--drift, 0px), -260px) scale(0.9); opacity: 0; }
+  0% { transform: translate(0, 0) scale(calc(var(--s, 1) * 0.6)) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; transform: translate(0, -20px) scale(calc(var(--s, 1) * 1.15)) rotate(calc(var(--rot, 0deg) * -0.5)); }
+  100% { transform: translate(var(--drift, 0px), -260px) scale(calc(var(--s, 1) * 0.9)) rotate(var(--rot, 0deg)); opacity: 0; }
 }
+/* Double tap: a heart pops where the finger was. */
+@keyframes live-tap-heart {
+  0% { transform: scale(0.2) rotate(var(--rot, 0deg)); opacity: 0; }
+  18% { transform: scale(1.25) rotate(var(--rot, 0deg)); opacity: 1; }
+  32% { transform: scale(0.95) rotate(var(--rot, 0deg)); }
+  70% { transform: scale(1) rotate(var(--rot, 0deg)) translateY(-6px); opacity: 1; }
+  100% { transform: scale(1.1) rotate(var(--rot, 0deg)) translateY(-40px); opacity: 0; }
+}
+.live-tap-heart { animation: live-tap-heart 0.9s cubic-bezier(.2,.8,.2,1) forwards; }
+/* The crowd's "x 24" in the middle of the picture. */
+@keyframes live-combo { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+.live-combo { animation: live-combo .35s ease-out forwards; }
+@keyframes live-combo-n { 0% { transform: scale(1.5); } 100% { transform: scale(1); } }
+.live-combo-n { display: inline-block; animation: live-combo-n .25s ease-out; }
 .live-float { animation: live-float 2.4s ease-out forwards; }
-@media (prefers-reduced-motion: reduce) { .live-dot, .live-float { animation: none; } }
+/* Effects screen: "open your mouth" for the dragon, shown clearly then kept faint. */
+@keyframes fx-hint { 0% { opacity: 0; transform: translateY(6px) scale(.96); } 10%, 70% { opacity: 1; transform: none; } 100% { opacity: .55; } }
+.fx-hint { animation: fx-hint 4s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .live-dot, .live-float, .fx-hint, .live-combo-n { animation: none; } .live-tap-heart { animation-duration: 0.01s; animation-delay: .8s; } .live-combo { animation: none; } }
 
 /* The home screen's top bar on phones (accueil/home-bar.tsx): it slides up out of the way while the
    feed is read downwards and comes back on the way up. In the apps the status bar strip stays

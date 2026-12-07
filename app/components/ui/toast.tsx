@@ -52,11 +52,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           >
             <div
               role="status"
-              className={`pointer-events-auto flex max-w-[92vw] items-center gap-3 rounded-full px-4 py-2.5 text-[14px] font-semibold ${
+              className={`pointer-events-auto flex max-w-[92vw] items-center gap-3 rounded-[22px] px-4 py-2.5 text-[14px] font-semibold leading-snug ${
                 toast.error ? "bg-[#E5484D] text-white shadow-[0_8px_30px_-8px_rgba(0,0,0,0.5)]" : "glass-thick glass-float text-ink"
               }`}
             >
-              <span className="truncate">{toast.text}</span>
+              {/* Two lines at most: a long message used to be cut to "Votre session a expiré. Re…". */}
+              <span className="line-clamp-2 min-w-0">{toast.text}</span>
               {toast.action && (
                 <Link
                   href={toast.action.href}

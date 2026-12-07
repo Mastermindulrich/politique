@@ -8,7 +8,7 @@ import { useToast } from "@/app/components/ui/toast";
  * What went wrong when a server action did not answer: the phone lost its connection, the site was
  * updated since the page was opened (the action's id is gone), or the server failed.
  */
-export type Failure = "offline" | "updated" | "server";
+export type Failure = "offline" | "updated" | "server" | "signedOut";
 
 export function failureOf(e: unknown): Failure {
   const msg = e instanceof Error ? `${e.name} ${e.message}` : String(e);
@@ -23,12 +23,16 @@ const copy = {
     offline: "Pas de connexion. Rien n'est perdu, réessayez.",
     updated: "POLITIQUE vient d'être mis à jour.",
     server: "Ça n'a pas marché. Réessayez dans un instant.",
+    signedOut: "Session expirée. Votre texte reste ici.",
+    signIn: "Se reconnecter",
     reload: "Recharger",
   },
   en: {
     offline: "No connection. Nothing is lost, try again.",
     updated: "POLITIQUE was just updated.",
     server: "That didn't work. Try again in a moment.",
+    signedOut: "Session expired. Your text stays here.",
+    signIn: "Sign in again",
     reload: "Reload",
   },
 };
@@ -40,6 +44,28 @@ function lang(): "fr" | "en" {
 /** The words for a failure, in the page's language. */
 export function failureText(f: Failure): string {
   return copy[lang()][f];
+}
+
+/**
+ * A server failure can be a session that ended (signed out on another device, or expired while the
+ * phone slept): every action then fails the same way, and "try again" would never work. Asks the
+ * auth server, without waiting more than a few seconds; unsure means "server".
+ */
+async function sessionEnded(): Promise<boolean> {
+  try {
+    const { browserClient } = await import("@/lib/supabase/lazy");
+    const supabase = await browserClient();
+    const check = supabase.auth.getUser().then((r: { data: { user: unknown }; error: { message?: string } | null }) => !r.data.user && Boolean(r.error) && !/fetch|network/i.test(r.error?.message ?? ""));
+    return await Promise.race([check, new Promise<boolean>((r) => setTimeout(() => r(false), 4000))]);
+  } catch {
+    return false;
+  }
+}
+
+/** Where to sign in again and come back to this same page. */
+function signInHref(): string {
+  const here = `${location.pathname}${location.search}`;
+  return `/connexion?next=${encodeURIComponent(here)}`;
 }
 
 /**
@@ -62,7 +88,8 @@ export function useSafeTransition(): [
           await fn();
         } catch (e) {
           unstable_rethrow(e);
-          const f = failureOf(e);
+          let f = failureOf(e);
+          if (f === "server" && (await sessionEnded())) f = "signedOut";
           console.error("[action]", e);
           try {
             onFail?.(f);
@@ -70,8 +97,9 @@ export function useSafeTransition(): [
           toast({
             text: failureText(f),
             error: true,
-            ms: f === "updated" ? 8000 : 4000,
+            ms: f === "updated" || f === "signedOut" ? 8000 : 4000,
             ...(f === "updated" ? { reload: copy[lang()].reload } : {}),
+            ...(f === "signedOut" ? { action: { label: copy[lang()].signIn, href: signInHref() } } : {}),
           });
         }
       });

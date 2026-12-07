@@ -29,12 +29,19 @@ export function CodeStep({ email, lang, onDone, onResend, onBack, signup }: { em
     return () => window.clearTimeout(id);
   }, [left]);
 
+  // One check at a time: the phone's autofill submits by itself, and a tap on Enter right after
+  // used to send the same code twice, the second one then answering "invalid code" (a code works once).
+  const busy = useRef(false);
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy.current || pending) return;
     if (code.length < CODE_MIN) return setError(fr ? "Tapez tous les chiffres du code reçu." : "Type every digit of the code you received.");
+    busy.current = true;
     start(async () => {
       setError(null);
-      const r = await verifyCode(email, code, signup);
+      const r = await verifyCode(email, code, signup).catch((err) => { busy.current = false; throw err; });
+      // Signed in: stays busy while the next page opens.
+      if (!r.ok) busy.current = false;
       if (!r.ok) return setError(r.error === "rate" ? (fr ? "Trop de tentatives. Patientez quelques minutes avant de réessayer." : "Too many attempts. Wait a few minutes before trying again.") : t.auth.invalidCode);
       onDone();
     });

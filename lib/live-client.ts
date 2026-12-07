@@ -73,11 +73,29 @@ export async function openCamera(facing: Facing, maxHeight: 720 | 1080, withAudi
 }
 
 /**
+ * Effects on a stream that is sent (lib/live-effects.ts): the stream then carries the effects'
+ * picture, and the camera's own track sits behind it. Kept here as a small hook so that viewers
+ * never load the effects code: only a phone that turned an effect on has an entry.
+ */
+export type StreamFx = {
+  /** An effect is on: the stream's video track is the effects picture, not the camera. */
+  active(): boolean;
+  /** The camera's own track (behind the effects). */
+  raw(): MediaStreamTrack | null;
+  /** Opens another camera behind the effects; the picture sent stays the same track. */
+  switchTo(to: Facing, maxHeight: 720 | 1080, put?: (t: MediaStreamTrack) => Promise<void>): Promise<Facing | null>;
+  stop(): void;
+};
+export const streamFx = new WeakMap<MediaStream, StreamFx>();
+
+/**
  * Changes the camera of a stream that is already showing (front to back, or the same one again
  * after the phone took it away). `put` hands the new picture to whoever is sending it.
  * Answers which camera the stream ends up with, or null when no camera could be opened at all.
  */
 export async function switchCamera(stream: MediaStream, to: Facing, maxHeight: 720 | 1080, put?: (t: MediaStreamTrack) => Promise<void>): Promise<Facing | null> {
+  const fx = streamFx.get(stream);
+  if (fx?.active()) return fx.switchTo(to, maxHeight, put);
   const old = stream.getVideoTracks()[0];
   const other: Facing = to === "user" ? "environment" : "user";
   const open = (f: Facing) => openCamera(f, maxHeight, false).then((s) => s.getVideoTracks()[0] ?? null, () => null);
@@ -262,6 +280,7 @@ export class Publisher {
   stop() {
     this.stopped = true;
     this.drop();
+    streamFx.get(this.stream)?.stop();
     this.stream.getTracks().forEach((t) => t.stop());
   }
 }

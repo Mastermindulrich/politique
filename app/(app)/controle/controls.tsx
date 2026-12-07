@@ -140,7 +140,7 @@ export function MemberActions({ id, handle, role, verified, suspended, owner, la
         {owner && (
           <label className="flex items-center gap-2 text-[13px] text-muted">
             {tr(lang, "Rôle", "Role")}
-            <select className="select h-9 w-auto py-0 text-[14px]" disabled={pending} value={role} onChange={(e) => run(() => setRole(id, e.target.value as typeof role))}>
+            <select className="select h-9 w-auto py-0 text-[16px] sm:text-[14px]" disabled={pending} value={role} onChange={(e) => run(() => setRole(id, e.target.value as typeof role))}>
               <option value="member">{tr(lang, "Membre", "Member")}</option>
               <option value="moderator">{tr(lang, "Modérateur", "Moderator")}</option>
               <option value="admin">{tr(lang, "Administrateur", "Admin")}</option>
@@ -159,13 +159,13 @@ export function MemberActions({ id, handle, role, verified, suspended, owner, la
             <button type="button" className="btn-dark btn-sm" disabled={pending} onClick={() => run(() => sanction(id, null))}>{tr(lang, "Lever la sanction", "Lift sanction")}</button>
           ) : (
             <>
-              <select className="select h-9 w-auto py-0 text-[14px]" value={days} onChange={(e) => setDays(e.target.value)} aria-label={tr(lang, "Durée", "Duration")}>
+              <select className="select h-9 w-auto py-0 text-[16px] sm:text-[14px]" value={days} onChange={(e) => setDays(e.target.value)} aria-label={tr(lang, "Durée", "Duration")}>
                 <option value="1">{tr(lang, "1 jour", "1 day")}</option>
                 <option value="7">{tr(lang, "7 jours", "7 days")}</option>
                 <option value="30">{tr(lang, "30 jours", "30 days")}</option>
                 <option value="ban">{tr(lang, "Définitivement", "Permanently")}</option>
               </select>
-              <input className="input h-9 min-w-[160px] flex-1 text-[14px]" maxLength={300} placeholder={tr(lang, "Motif (facultatif)", "Reason (optional)")} value={reason} onChange={(e) => setReason(e.target.value)} />
+              <input className="input h-9 min-w-[160px] flex-1 text-[16px] sm:text-[14px]" maxLength={300} placeholder={tr(lang, "Motif (facultatif)", "Reason (optional)")} value={reason} onChange={(e) => setReason(e.target.value)} />
               <button type="button" className="btn-ghost btn-sm text-orange" disabled={pending} onClick={() => run(() => sanction(id, days === "ban" ? "ban" : Number(days), reason), () => setReason(""))}>
                 {days === "ban" ? tr(lang, "Bannir", "Ban") : tr(lang, "Suspendre", "Suspend")}
               </button>
@@ -182,7 +182,7 @@ export function MemberActions({ id, handle, role, verified, suspended, owner, la
                 `Permanently delete @${handle}'s POLITIQUE account, posts and messages? Type the handle to confirm.`)}
             </p>
             <div className="flex flex-wrap items-center gap-2">
-              <input className="input h-9 w-auto text-[14px]" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={handle} aria-label={tr(lang, "Nom d'utilisateur", "Handle")} />
+              <input className="input h-9 w-auto text-[16px] sm:text-[14px]" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={handle} aria-label={tr(lang, "Nom d'utilisateur", "Handle")} />
               <button type="button" className="btn-dark btn-sm" disabled={pending || confirm.replace(/^@/, "").toLowerCase() !== handle} onClick={() => run(() => removeMember(id, confirm))}>{tr(lang, "Supprimer", "Delete")}</button>
               <button type="button" className="btn-ghost btn-sm" onClick={() => { setRemoving(false); setConfirm(""); }}>{tr(lang, "Annuler", "Cancel")}</button>
             </div>
