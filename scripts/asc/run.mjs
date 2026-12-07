@@ -9,6 +9,7 @@ import { read } from "./read.mjs";
 const mode = readFileSync(new URL("./mode.txt", import.meta.url), "utf8").trim().split(/\s+/)[0];
 console.log(`mode: ${mode}`);
 if (mode === "read") await read();
+else if (mode === "contact") await import("./contact.mjs");
 else if (["apply", "check", "submit"].includes(mode)) {
   const { apply } = await import("./apply.mjs");
   await apply({ submit: mode === "submit", check: mode === "check" });
