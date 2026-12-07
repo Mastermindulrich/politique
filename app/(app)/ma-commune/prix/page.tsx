@@ -1,5 +1,15 @@
 import type { Metadata } from "next";
 import { SourceNote, fcfa } from "@/app/components/everyday";
+
+const MONTHS: Record<string, string> = { janvier: "January", "février": "February", mars: "March", avril: "April", mai: "May", juin: "June", juillet: "July", "août": "August", septembre: "September", octobre: "October", novembre: "November", "décembre": "December" };
+
+/** "Arrêté du ministère des Mines, du Pétrole et de l'Énergie, 30 novembre 2026", for English readers. */
+function priceSource(label: string, lang: "fr" | "en") {
+  if (lang !== "en" || !label) return label;
+  return label
+    .replace(/^Arrêtés? (?:interministériels? )?du ministère des Mines, du Pétrole et de l'Énergie/, "Order of the Ministry of Mines, Petroleum and Energy")
+    .replace(/(\d{1,2})(?:er)? (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) (\d{4})/g, (_, d, m, y) => `${d} ${MONTHS[m]} ${y}`);
+}
 import { PriceTrend, priceSteps } from "@/app/components/price-trend";
 import { PriceForm } from "@/app/components/everyday-forms";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
@@ -95,7 +105,7 @@ export default async function PricesPage() {
       {prices[0] && (
         <SourceNote>
           {fr ? "Source : " : "Source: "}
-          {prices[0].source_url ? <a href={prices[0].source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-green-deep hover:underline">{prices[0].source_label}</a> : prices[0].source_label}
+          {prices[0].source_url ? <a href={prices[0].source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-green-deep hover:underline">{priceSource(prices[0].source_label, lang)}</a> : priceSource(prices[0].source_label, lang)}
         </SourceNote>
       )}
       {mod && <div className="border-t border-line px-4 py-4"><PriceForm lang={lang} /></div>}

@@ -73,7 +73,7 @@ export async function loadDetails(db: Db, rows: Row[]): Promise<Map<string, Deta
     });
   }
   for (const p of (reports.data ?? []) as { id: string; title: string; status: keyof typeof REPORT_STATUS; kind: string }[]) {
-    out.set(p.id, { text: (l) => `${p.title} : ${(REPORT_STATUS[p.status] ?? REPORT_STATUS.nouvelle)[l]}`, href: p.kind === "signalement" ? "/idees?type=signalement" : "/idees" });
+    out.set(p.id, { text: (l) => `${p.title}${l === "fr" ? " : " : ": "}${(REPORT_STATUS[p.status] ?? REPORT_STATUS.nouvelle)[l]}`, href: p.kind === "signalement" ? "/idees?type=signalement" : "/idees" });
   }
 
   // Pharmacies: how many are on duty this week in that commune, and until when.

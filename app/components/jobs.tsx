@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { communes } from "@/lib/ci-geo";
-import { APPLICATION_LABEL, JOB_REPORT_LABEL, JOB_REPORT_REASONS, OPPORTUNITY_KINDS, OPPORTUNITY_LABEL, type ApplicationStatus, type JobReportReason } from "@/lib/everyday";
+import { communes, placeName } from "@/lib/ci-geo";
+import { APPLICATION_LABEL, contractLabel, JOB_REPORT_LABEL, JOB_REPORT_REASONS, OPPORTUNITY_KINDS, OPPORTUNITY_LABEL, type ApplicationStatus, type JobReportReason } from "@/lib/everyday";
 import { publishOpportunity } from "@/lib/everyday-actions";
 import { haptic } from "@/lib/haptics";
 import { applyToOpportunity, cvLink, reportOpportunity, saveOpportunity, setApplicationStatus, setOpportunityOpen, withdrawApplication } from "@/lib/jobs-actions";
@@ -327,7 +327,7 @@ export function PostJobForm({ lang, organisation }: { lang: Lang; organisation: 
         <legend className="section-title mb-2">{fr ? "Le poste" : "The position"}</legend>
         <div className="grid grid-cols-2 gap-2">
           <label><span className="label">Type</span><select className="select" value={f.kind} onChange={set("kind")}>{OPPORTUNITY_KINDS.map((k) => <option key={k} value={k}>{OPPORTUNITY_LABEL[k][lang]}</option>)}</select></label>
-          {["emploi", "stage"].includes(f.kind) && <label><span className="label">{fr ? "Contrat" : "Contract"}</span><select className="select" value={f.contract} onChange={set("contract")}>{CONTRACTS.map((c) => <option key={c}>{c}</option>)}</select></label>}
+          {["emploi", "stage"].includes(f.kind) && <label><span className="label">{fr ? "Contrat" : "Contract"}</span><select className="select" value={f.contract} onChange={set("contract")}>{CONTRACTS.map((c) => <option key={c} value={c}>{contractLabel(c, lang)}</option>)}</select></label>}
         </div>
         <label><span className="label">{fr ? "Intitulé" : "Title"}</span><input className="input" required minLength={5} maxLength={160} value={f.title} onChange={set("title")} placeholder={fr ? "Ex. : Comptable, Chauffeur-livreur" : "E.g. Accountant, Delivery driver"} /></label>
         <label><span className="label">{fr ? "Employeur ou organisme" : "Employer or organisation"}</span><input className="input" required minLength={2} maxLength={160} value={f.organisation} onChange={set("organisation")} /></label>
@@ -335,7 +335,7 @@ export function PostJobForm({ lang, organisation }: { lang: Lang; organisation: 
           <label><span className="label">{fr ? "Commune" : "Commune"}</span>
             <select className="select" value={commune} onChange={(e) => setCommune(e.target.value ? Number(e.target.value) : "")}>
               <option value="">{fr ? "Tout le pays" : "Whole country"}</option>
-              {sorted.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              {sorted.map((c) => <option key={c.id} value={c.id}>{placeName(c.name, lang)}</option>)}
             </select>
           </label>
           <label><span className="label">{fr ? "Quartier, lieu" : "Area, place"}</span><input className="input" maxLength={160} value={f.place} onChange={set("place")} /></label>

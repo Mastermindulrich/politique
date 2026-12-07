@@ -7,7 +7,7 @@ import { I } from "@/app/components/ui/icons";
 import { Chevron, Group, GroupNote, GroupTitle, LinkRow, PanelIntro, SwitchRow } from "./ui";
 import { chime } from "@/app/components/notify/notification-center";
 import { haptic } from "@/lib/haptics";
-import { communeById, communes } from "@/lib/ci-geo";
+import { communeById, communes, placeName } from "@/lib/ci-geo";
 import { OPPORTUNITY_KINDS, OPPORTUNITY_LABEL } from "@/lib/everyday";
 import {
   CATEGORY_GROUPS,
@@ -875,7 +875,7 @@ export function CommuneSettings({ lang, initial, voteCommuneId }: { lang: Lang; 
             >
               <option value="">{t.add}</option>
               {sorted.filter((c) => c.id !== voteCommuneId && !extra.includes(c.id)).map((c) => (
-                <option key={c.id} value={c.id}>{c.name}</option>
+                <option key={c.id} value={c.id}>{placeName(c.name, lang)}</option>
               ))}
             </select>
           </label>

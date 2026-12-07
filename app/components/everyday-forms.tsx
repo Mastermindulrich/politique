@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { communes } from "@/lib/ci-geo";
+import { communes, placeName } from "@/lib/ci-geo";
 import {
   ALERT_KINDS, ALERT_LABEL, ALERT_LEVELS, DOC_LABEL, DOC_TYPES, LEVEL_LABEL, 
   REPORT_CATEGORIES, REPORT_LABEL, type DocType, type ReportCategory,
@@ -24,7 +24,7 @@ function CommuneSelect({ value, onChange, lang, allowNone = false, required = tr
   return (
     <select className="select" required={required && !allowNone} value={value} onChange={(e) => onChange(e.target.value ? Number(e.target.value) : "")}>
       <option value="" disabled={!allowNone}>{allowNone ? (lang === "fr" ? "Toute la Côte d'Ivoire" : "Whole country") : "—"}</option>
-      {sorted.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+      {sorted.map((c) => <option key={c.id} value={c.id}>{placeName(c.name, lang)}</option>)}
     </select>
   );
 }

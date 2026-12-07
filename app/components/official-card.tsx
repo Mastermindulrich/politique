@@ -5,6 +5,7 @@ import { t as dict } from "@/lib/i18n";
 import type { Official } from "@/lib/types";
 import { Avatar } from "./ui/avatar";
 import { NameBadge } from "./ui/badge";
+import { officialTitle, officialNote } from "@/lib/official-title";
 
 export function OfficialCard({ o, lang, highlight = false }: { o: Official; lang: "fr" | "en"; highlight?: boolean }) {
   const t = dict(lang);
@@ -17,10 +18,10 @@ export function OfficialCard({ o, lang, highlight = false }: { o: Official; lang
           {o.profile && <NameBadge p={{ ...o.profile, account_type: "elu" }} size={17} lang={lang} />}
         </span>
         <span className="block truncate text-[14px] text-muted">
-          {o.title ?? `${t.officials.mandates[o.mandate]} · ${officialPlace(o, geo)}`}
+          {officialTitle(o.title, lang) ?? `${t.officials.mandates[o.mandate]} · ${officialPlace(o, geo)}`}
           {o.party ? ` · ${o.party}` : ""}
         </span>
-        {o.role && <span className="block truncate text-[13px] font-semibold text-ink/80">{o.role}</span>}
+        {o.role && <span className="block truncate text-[13px] font-semibold text-ink/80">{officialTitle(o.role, lang)}</span>}
         <span className={`mt-1 inline-flex items-center gap-1.5 text-[12px] font-semibold ${o.profile_id ? "text-green-deep" : "text-muted"}`}><span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${o.profile_id ? "bg-green" : "bg-line"}`} />{o.profile_id ? t.myOfficials.claimed : t.myOfficials.unclaimed}</span>
       </span>
       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px] flex-none text-muted/70" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="m9 5 7 7-7 7" /></svg>

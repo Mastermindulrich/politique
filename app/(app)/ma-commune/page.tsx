@@ -8,7 +8,7 @@ import { WeatherCard, WeatherSkeleton } from "@/app/components/weather-card";
 import { OfficialCard, StatusChip } from "@/app/components/official-card";
 import { PageHeader } from "@/app/components/shell/shell";
 import { I } from "@/app/components/ui/icons";
-import { communeById, communeLabel, departmentById, regionById } from "@/lib/ci-geo";
+import { communeById, communeLabel, departmentById, placeName, regionById } from "@/lib/ci-geo";
 import { nearestCommunes } from "@/lib/commune-coords";
 import { communeSlug } from "@/lib/communes";
 import { activeAlerts, currentPrices, openOpportunities, pharmaciesNow } from "@/lib/data/everyday";
@@ -38,13 +38,13 @@ export default async function MyCommunePage() {
   const supabase = await createClient();
   const priv = await getMyPrivate();
   const cid = priv?.vote_commune_id ?? null;
-  const place = communeLabel(cid);
+  const place = communeLabel(cid, lang);
   const placeText = place
     ? `${place.commune} · ${place.region}`
     : priv?.vote_department_id
-      ? departmentById.get(priv.vote_department_id)?.name
+      ? placeName(departmentById.get(priv.vote_department_id)?.name ?? "", lang)
       : priv?.vote_region_id
-        ? regionById.get(priv.vote_region_id)?.name
+        ? placeName(regionById.get(priv.vote_region_id)?.name ?? "", lang)
         : null;
 
   // The match happens inside the database function; nothing about the place leaves this request.

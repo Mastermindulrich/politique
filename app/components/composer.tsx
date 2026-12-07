@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { createPost } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { previewLink } from "@/lib/social-actions";
-import { communes } from "@/lib/ci-geo";
+import { communes, placeName } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
 import { errorText } from "@/lib/i18n-social";
 import { prepareImage } from "@/lib/image-shrink";
@@ -355,7 +355,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
           <select className="select h-10" value={communeId ?? ""} onChange={(e) => setCommuneId(e.target.value ? Number(e.target.value) : null)}>
             <option value="">{t.composer.noLocation}</option>
             {communes.map((c) => (
-              <option key={c.id} value={c.id}>{c.name}</option>
+              <option key={c.id} value={c.id}>{placeName(c.name, lang)}</option>
             ))}
           </select>
         </label>

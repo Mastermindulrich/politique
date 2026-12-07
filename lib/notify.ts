@@ -261,7 +261,7 @@ export function describe(n: NotifContext): { title: string; body: string } {
     case "opportunity":
       return { title: n.detailTitle || c[n.type], body: n.detail ? clip(n.detail, 180) : "" };
     case "context_note":
-      return { title: n.lang === "fr" ? "Note de contexte" : "Context note", body: quote ? `${c.context_note} : « ${quote} »` : c.context_note };
+      return { title: n.lang === "fr" ? "Note de contexte" : "Context note", body: quote ? (n.lang === "fr" ? `${c.context_note} : « ${quote} »` : `${c.context_note}: “${quote}”`) : c.context_note };
     case "message_reaction":
       return { title: who, body: n.detail ? clip(`${c.message_reaction} ${n.detail}`, 180) : c.message_reaction };
     case "application_update":

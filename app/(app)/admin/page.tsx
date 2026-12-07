@@ -12,6 +12,7 @@ import { social } from "@/lib/i18n-social";
 import { BarometerForm, OfficialForm, VerificationActions } from "./admin-forms";
 import { BlockedTerms } from "./blocked-terms";
 import { ReportQueue } from "./report-queue";
+import { officialTitle, officialNote } from "@/lib/official-title";
 
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
@@ -89,7 +90,7 @@ async function Verifications({ supabase, lang }: { supabase: Client; lang: "fr" 
             </p>
             <p className="mt-2 text-[15px] font-semibold">{r.full_name}</p>
             {u && <p className="text-[14px] text-muted"><Link href={`/u/${u.handle}`} className="hover:underline">@{u.handle}</Link> · {u.display_name}</p>}
-            {o && <p className="mt-1 text-[14px]"><Link href={`/elus/${o.id}`} className="font-semibold text-green-deep hover:underline">{o.full_name}</Link> · {o.title || t.officials.mandates[o.mandate]}</p>}
+            {o && <p className="mt-1 text-[14px]"><Link href={`/elus/${o.id}`} className="font-semibold text-green-deep hover:underline">{o.full_name}</Link> · {officialTitle(o.title, lang) || t.officials.mandates[o.mandate]}</p>}
             {r.organisation && <p className="mt-1 text-[14px]">{r.organisation}</p>}
             <p className="mt-2 flex flex-wrap gap-3 text-[14px]">
               <span className="text-muted">{t.admin.documents} :</span>
@@ -123,7 +124,7 @@ async function Officials({ supabase, lang }: { supabase: Client; lang: "fr" | "e
               <span className="min-w-0">
                 <Link href={`/elus/${o.id}`} className="font-semibold hover:underline">{o.full_name}</Link>
                 <span className="block truncate text-muted">
-                  {o.title || t.officials.mandates[o.mandate]}
+                  {officialTitle(o.title, lang) || t.officials.mandates[o.mandate]}
                   {" · "}
                   {communeById.get(o.commune_id ?? 0)?.name ?? departmentById.get(o.department_id ?? 0)?.name ?? regionById.get(o.region_id ?? 0)?.name ?? "Côte d'Ivoire"}
                   {o.party ? ` · ${o.party}` : ""}

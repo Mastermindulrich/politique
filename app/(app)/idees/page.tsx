@@ -6,7 +6,7 @@ import { PropositionStatus, PropositionVote } from "@/app/components/civic";
 import { ReportIdeaForm } from "@/app/components/everyday-forms";
 import { StatusChip } from "@/app/components/official-card";
 import { Empty, PageHeader, Tabs } from "@/app/components/shell/shell";
-import { communeById, communes } from "@/lib/ci-geo";
+import { communeById, communes, placeName } from "@/lib/ci-geo";
 import { fetchAuthors } from "@/lib/data/people";
 import { REPORT_LABEL, REPORT_STATUS, type ReportCategory } from "@/lib/everyday";
 import { t as dict, timeAgo } from "@/lib/i18n";
@@ -75,7 +75,7 @@ export default async function IdeasPage({ searchParams }: { searchParams: Promis
           label={t.explore.chooseCity}
           communeId={communeId}
           kind={tab === "tout" ? undefined : tab}
-          communes={[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => ({ id: c.id, name: c.name }))}
+          communes={[...communes].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => ({ id: c.id, name: placeName(c.name, lang) }))}
         />
       </div>
       <div className="border-b border-line px-4 py-3">

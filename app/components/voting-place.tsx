@@ -1,6 +1,6 @@
 "use client";
 
-import { communes, departments, regions } from "@/lib/ci-geo";
+import { communes, departments, placeName, regions } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
 import { I } from "./ui/icons";
 
@@ -54,7 +54,7 @@ export function VotingPlaceFields({ value, onChange, lang, showNotice = true }: 
         <select className="select" required value={value.vote_region_id ?? ""} onChange={(e) => setRegion(e.target.value ? Number(e.target.value) : null)}>
           <option value="" disabled>—</option>
           {sorted.map((r) => (
-            <option key={r.id} value={r.id}>{r.name}</option>
+            <option key={r.id} value={r.id}>{placeName(r.name, lang)}</option>
           ))}
         </select>
       </label>
@@ -63,7 +63,7 @@ export function VotingPlaceFields({ value, onChange, lang, showNotice = true }: 
         <select className="select" required disabled={!deps.length} value={value.vote_department_id ?? ""} onChange={(e) => setDepartment(e.target.value ? Number(e.target.value) : null)}>
           <option value="" disabled>—</option>
           {deps.map((d) => (
-            <option key={d.id} value={d.id}>{d.name}</option>
+            <option key={d.id} value={d.id}>{placeName(d.name, lang)}</option>
           ))}
         </select>
       </label>
@@ -73,7 +73,7 @@ export function VotingPlaceFields({ value, onChange, lang, showNotice = true }: 
           <select className="select" value={value.vote_commune_id ?? ""} onChange={(e) => onChange({ ...value, vote_commune_id: e.target.value ? Number(e.target.value) : null })}>
             <option value="">—</option>
             {coms.map((c) => (
-              <option key={c.id} value={c.id}>{c.name}</option>
+              <option key={c.id} value={c.id}>{placeName(c.name, lang)}</option>
             ))}
           </select>
         </label>

@@ -17,6 +17,7 @@ import { formatCount, plural, t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Official, Profile } from "@/lib/types";
 import { ProfileActions } from "./profile-actions";
+import { officialTitle, officialNote } from "@/lib/official-title";
 
 type Tab = "posts" | "replies" | "media" | "likes";
 
@@ -133,7 +134,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
             <Link key={o.id} href={`/elus/${o.id}`} className="mt-3 flex items-center gap-3 rounded-2xl border border-green/30 bg-green-soft px-4 py-3 hover:opacity-90">
               <I.landmark className="h-5 w-5 flex-none text-green-deep" />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-bold text-green-deep">{o.title ?? t.officials.mandates[o.mandate]}</span>
+                <span className="block truncate text-[15px] font-bold text-green-deep">{officialTitle(o.title, lang) ?? t.officials.mandates[o.mandate]}</span>
                 <span className="block text-[13px] text-muted">{o.profile_id === profile.id ? t.profile.officialPage : lang === "fr" ? "Titulaire de la fonction" : "Holder of this office"} · {t.officials.interpellations}, {t.officials.promises.toLowerCase()}, {t.officials.permanences.toLowerCase()}</span>
               </span>
               <span className="text-[13px] font-semibold text-green-deep">{t.profile.interpellate} →</span>

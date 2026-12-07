@@ -502,7 +502,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
                 <span className="text-muted">@{post.quoted.author.handle} · {timeAgo(post.quoted.created_at, lang)}</span>
               </div>
               <p className="mt-1 line-clamp-4 whitespace-pre-wrap text-[14px] leading-snug">{post.quoted.text}</p>
-              {post.quoted.media.length > 0 && <div className="mt-1 text-[13px] text-muted">{post.quoted.media.length} média{post.quoted.media.length > 1 ? "s" : ""}</div>}
+              {post.quoted.media.length > 0 && <div className="mt-1 text-[13px] text-muted">{post.quoted.media.length} {lang === "fr" ? `média${post.quoted.media.length > 1 ? "s" : ""}` : post.quoted.media.length > 1 ? "items" : "item"}</div>}
             </Link>
           )}
 

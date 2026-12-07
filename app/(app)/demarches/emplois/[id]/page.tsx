@@ -10,6 +10,10 @@ import { formatDate } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import { DeadlineChip, jobPlace } from "../browser";
+import { contractLabel } from "@/lib/everyday";
+
+const APPLY_HOW_EN: Record<string, string> = { "Candidature en ligne sur Emploi.ci : bouton « Postuler », CV en PDF ou Word. Aucun frais à payer.": "Apply online on Emploi.ci with the “Postuler” (Apply) button, CV in PDF or Word. There is nothing to pay." };
+const CLOSED_REASON_EN: Record<string, string> = { "N'apparaît plus sur le site source": "It no longer appears on the source website", "Date limite dépassée": "The deadline has passed", "Fermée par la modération": "Closed by moderators", "Fermée par l'employeur": "Closed by the employer", "Signalée fermée par plusieurs membres": "Reported as filled by several members" };
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
@@ -71,7 +75,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         {!open && (
           <p className="mb-4 flex items-start gap-2 rounded-2xl bg-orange-soft px-3.5 py-3 text-[14px] font-semibold leading-snug text-orange">
             <I.alert className="mt-0.5 h-[18px] w-[18px] flex-none" />
-            {fr ? "Cette offre est fermée." : "This offer is closed."}{o.closed_reason ? ` ${o.closed_reason}.` : ""}
+            {fr ? "Cette offre est fermée." : "This offer is closed."}{o.closed_reason ? ` ${fr ? o.closed_reason : CLOSED_REASON_EN[o.closed_reason] ?? o.closed_reason}.` : ""}
           </p>
         )}
         <p className="text-[13px] font-semibold text-muted">{jobPlace(o, fr)} · {postedAgo(o, lang)}</p>
@@ -83,7 +87,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         </p>
 
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3.5 rounded-[22px] border border-line/70 p-4">
-          <Fact label={fr ? "Contrat" : "Contract"} value={o.contract} />
+          <Fact label={fr ? "Contrat" : "Contract"} value={o.contract ? contractLabel(o.contract, lang) : o.contract} />
           <Fact label={fr ? "Salaire" : "Pay"} value={o.salary} />
           <Fact label={fr ? "Études" : "Education"} value={o.education} />
           <Fact label={fr ? "Expérience" : "Experience"} value={o.experience} />
@@ -102,7 +106,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         <section className="mt-5">
           <h2 className="section-title">{fr ? "Comment postuler" : "How to apply"}</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-ink/90">
-            {o.apply_how
+            {(o.apply_how && (fr ? o.apply_how : APPLY_HOW_EN[o.apply_how] ?? o.apply_how))
               ?? (o.in_app_apply ? (fr ? "Directement ici : quelques mots, votre numéro et votre CV. L'employeur vous répond dans POLITIQUE." : "Right here: a few words, your number and your CV. The employer answers you in POLITIQUE.")
                 : o.url ? (fr ? "En ligne, sur la page de l'employeur." : "Online, on the employer's page.")
                   : fr ? "En contactant l'employeur avec les coordonnées ci-dessous." : "By contacting the employer with the details below.")}

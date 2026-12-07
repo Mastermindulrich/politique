@@ -8,6 +8,7 @@ import { getLang } from "@/lib/lang";
 import { CATEGORY_LABEL, EDITION_NOTICE, articleLabel, builtEditions, library, libraryById, ordinal, sectionLabel, type Edition } from "@/lib/library";
 import { getViewer } from "@/lib/supabase/server";
 import { GoToArticle, JumpLink } from "./goto";
+import { EDITION_NOTICE_EN, libraryIn } from "@/lib/library-en";
 
 // Edition texts, loaded only for the page that shows them.
 const loadEdition = (id: string) => import(`@/data/library/${id}.json`) as Promise<{ default: unknown }>;
@@ -18,19 +19,22 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const e = libraryById.get(id);
-  if (!e) return { title: "Bibliothèque" };
-  return { title: `${e.title} · Bibliothèque`, description: `${e.reference}. ${e.summary}` };
+  const lang = await getLang();
+  const found = libraryById.get(id);
+  if (!found) return { title: lang === "fr" ? "Bibliothèque" : "Library" };
+  const e = libraryIn(found, lang);
+  return { title: `${e.title} · ${lang === "fr" ? "Bibliothèque" : "Library"}`, description: `${e.reference}. ${e.summary}` };
 }
 
 const cap = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
 
 export default async function LibraryBook({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const entry = libraryById.get(id);
-  if (!entry) notFound();
+  const found = libraryById.get(id);
+  if (!found) notFound();
   const viewer = await getViewer();
   const lang = viewer?.lang ?? (await getLang());
+  const entry = libraryIn(found, lang);
   const fr = lang === "fr";
   const built = (builtEditions.editions as Record<string, { pages: number; bytes: number; articles: number }>)[id];
   const edition = built && entry.edition ? ((await loadEdition(id)).default as Edition) : null;
@@ -135,7 +139,7 @@ export default async function LibraryBook({ params }: { params: Promise<{ id: st
           <Link href="/bibliotheque" className="text-action">{fr ? "Retour à la bibliothèque" : "Back to the library"}</Link>
         </p>
       )}
-      <p className="border-t border-line px-4 py-5 text-[12px] leading-relaxed text-muted">{EDITION_NOTICE}</p>
+      <p className="border-t border-line px-4 py-5 text-[12px] leading-relaxed text-muted">{fr ? EDITION_NOTICE : EDITION_NOTICE_EN}</p>
     </>
   );
 }
