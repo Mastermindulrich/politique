@@ -5,7 +5,8 @@ import { I } from "@/app/components/ui/icons";
 import { communeLabel } from "@/lib/ci-geo";
 import { communeSlug } from "@/lib/communes";
 import { getMyPrivate } from "@/lib/data/people";
-import { AT_THE_MAIRIE, MODE_LABEL, PORTALS, THEMES, THEME_ORDER, demarcheById, demarches } from "@/lib/demarches";
+import { AT_THE_MAIRIE, MODE_LABEL, PORTALS, THEMES, THEME_ORDER, demarches as demarchesFr } from "@/lib/demarches";
+import { PORTALS_EN, demarcheIn } from "@/lib/demarches-en";
 import { getLang } from "@/lib/lang";
 import { getViewer } from "@/lib/supabase/server";
 import { AnchorPills } from "./anchors";
@@ -28,6 +29,8 @@ export default async function DemarchesPage() {
   const viewer = await getViewer();
   const lang = viewer?.lang ?? (await getLang());
   const fr = lang === "fr";
+  const demarches = demarchesFr.map((d) => demarcheIn(d, lang));
+  const demarcheById = new Map(demarches.map((d) => [d.id, d]));
   const online = demarches.filter((d) => d.mode !== "office").length;
   const priv = viewer ? await getMyPrivate() : null;
   const place = communeLabel(priv?.vote_commune_id);
@@ -41,7 +44,7 @@ export default async function DemarchesPage() {
         <p className="mt-2 text-[15px] leading-relaxed text-muted">
           {fr
             ? `${online} démarches sur ${demarches.length} se font déjà en ligne, au moins en partie. Chaque fiche renvoie au site officiel et dit quoi apporter.`
-            : `${online} of ${demarches.length} procedures can already be done online, at least in part. Each page links to the official site and says what to bring. They are given in French, the language of the administration.`}
+            : `${online} of ${demarches.length} procedures can already be done online, at least in part. Each page links to the official site and says what to bring.`}
         </p>
       </section>
 
@@ -167,7 +170,7 @@ export default async function DemarchesPage() {
                 <I.globe className="h-5 w-5 flex-none text-green-deep" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-bold">{p.l} ↗</span>
-                  <span className="block text-[13px] leading-snug text-muted">{p.d}</span>
+                  <span className="block text-[13px] leading-snug text-muted">{fr ? p.d : PORTALS_EN[p.l] ?? p.d}</span>
                 </span>
               </a>
             </li>

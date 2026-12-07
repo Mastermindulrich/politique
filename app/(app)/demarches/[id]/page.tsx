@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/app/components/shell/shell";
 import { I } from "@/app/components/ui/icons";
 import { THEMES, demarcheById, demarches } from "@/lib/demarches";
+import { demarcheIn } from "@/lib/demarches-en";
 import { getLang } from "@/lib/lang";
 import { getViewer } from "@/lib/supabase/server";
 import { ModeBadge, ThemeIcon } from "../ui";
@@ -18,17 +19,20 @@ const checkedEn = (d: string) => d.replace(/^(\d{1,2})(?:er)? (\S+) (\d{4})$/, (
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const d = demarcheById.get(id);
-  if (!d) return { title: "Démarches" };
-  return { title: `${d.title} · Démarches`, description: d.summary };
+  const raw = demarcheById.get(id);
+  const fr = (await getLang()) === "fr";
+  if (!raw) return { title: fr ? "Démarches" : "Procedures" };
+  const d = demarcheIn(raw, fr ? "fr" : "en");
+  return { title: `${d.title} · ${fr ? "Démarches" : "Procedures"}`, description: d.summary };
 }
 
 export default async function DemarchePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const d = demarcheById.get(id);
-  if (!d) notFound();
+  const raw = demarcheById.get(id);
+  if (!raw) notFound();
   const viewer = await getViewer();
   const lang = viewer?.lang ?? (await getLang());
+  const d = demarcheIn(raw, lang);
   const fr = lang === "fr";
   const facts = [
     { k: fr ? "Coût" : "Cost", v: d.cost },
@@ -48,8 +52,6 @@ export default async function DemarchePage({ params }: { params: Promise<{ id: s
         <h1 className="mt-1.5 font-display text-[26px] font-bold leading-tight">{d.title}</h1>
         <div className="mt-2"><ModeBadge mode={d.mode} lang={lang} /></div>
         <p className="mt-3 text-[15px] leading-relaxed">{d.summary}</p>
-        {/* The interface is in English but the procedure is not: say why, so it does not look like an oversight. */}
-        {!fr && <p className="mt-2 text-[13px] leading-relaxed text-muted">Procedures are given in French, the language of the administration and of the official sites they link to.</p>}
 
         <a href={d.url} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 flex w-full items-center justify-center gap-2">
           <I.globe className="h-5 w-5" />

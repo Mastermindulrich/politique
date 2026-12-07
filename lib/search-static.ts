@@ -5,6 +5,7 @@
 import { communes } from "@/lib/ci-geo";
 import { communeSlug, showcaseById } from "@/lib/communes";
 import { demarches } from "@/lib/demarches";
+import { demarcheIn } from "@/lib/demarches-en";
 import { DOC_LABEL, USEFUL_NUMBERS } from "@/lib/everyday";
 import { library } from "@/lib/library";
 
@@ -61,10 +62,11 @@ export function searchStatic(q: string, lang: "fr" | "en", limit = 6): StaticRes
     services = [hit, ...services.filter((h) => h.href !== "/ma-commune/pharmacies")].slice(0, 4);
   }
   const docKeys = (id: string) => Object.values(DOC_LABEL).filter((d) => d.demarche === id).map((d) => `${d.fr} ${d.en}`).join(" ");
+  // Matches the French and the English text, shows the reader's.
   const dem = demarches
-    .filter((d) => matches(q, d.title, d.summary, d.organisme, d.theme, docKeys(d.id)))
+    .filter((d) => { const e = demarcheIn(d, "en"); return matches(q, d.title, d.summary, d.organisme, d.theme, docKeys(d.id), e.title, e.summary); })
     .slice(0, limit)
-    .map((d) => ({ href: `/demarches/${d.id}`, title: d.title, hint: d.summary }));
+    .map((d) => { const x = demarcheIn(d, lang); return { href: `/demarches/${d.id}`, title: x.title, hint: x.summary }; });
   const lib = library
     .filter((e) => matches(q, e.title, e.short, e.reference, e.summary))
     .slice(0, limit)
