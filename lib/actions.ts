@@ -19,6 +19,9 @@ import type { DmMedia, Media } from "@/lib/types";
 
 type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
 
+/** An id from the page is checked before it reaches a query (a filter string, above all). */
+const isId = (v: unknown): v is string => typeof v === "string" && z.string().uuid().safeParse(v).success;
+
 async function viewerOrFail() {
   const viewer = await getViewer();
   if (!viewer) throw new Error("unauthenticated");
@@ -94,6 +97,7 @@ export async function deletePost(id: string): Promise<Result> {
 
 async function toggle(table: "likes" | "reposts" | "bookmarks", postId: string, on: boolean): Promise<Result> {
   const viewer = await viewerOrFail();
+  if (!isId(postId)) return { ok: false, error: "invalid" };
   const supabase = await createClient();
   const { error } = on
     ? await supabase.from(table).insert({ user_id: viewer.id, post_id: postId })
@@ -113,6 +117,7 @@ export async function toggleBookmark(postId: string, on: boolean): Promise<Resul
 
 export async function votePoll(postId: string, optionIdx: number): Promise<Result> {
   const viewer = await viewerOrFail();
+  if (!isId(postId) || !Number.isInteger(optionIdx) || optionIdx < 0 || optionIdx > 3) return { ok: false, error: "invalid" };
   const supabase = await createClient();
   const { error } = await supabase.from("poll_votes").insert({ post_id: postId, user_id: viewer.id, option_idx: optionIdx });
   if (error) return { ok: false, error: error.message };
@@ -120,9 +125,10 @@ export async function votePoll(postId: string, optionIdx: number): Promise<Resul
 }
 
 export async function recordViews(ids: string[]) {
-  if (!ids.length) return;
+  const valid = Array.isArray(ids) ? ids.filter(isId).slice(0, 50) : [];
+  if (!valid.length) return;
   const supabase = await createClient();
-  await supabase.rpc("record_views", { ids: ids.slice(0, 50) });
+  await supabase.rpc("record_views", { ids: valid });
 }
 
 // ---------------------------------------------------------------------------
@@ -130,6 +136,7 @@ export async function recordViews(ids: string[]) {
 // ---------------------------------------------------------------------------
 export async function toggleFollow(userId: string, on: boolean): Promise<Result> {
   const viewer = await viewerOrFail();
+  if (!isId(userId) || userId === viewer.id) return { ok: false, error: "invalid" };
   const supabase = await createClient();
   const { error } = on
     ? await supabase.from("follows").insert({ follower_id: viewer.id, followee_id: userId })
@@ -139,6 +146,7 @@ export async function toggleFollow(userId: string, on: boolean): Promise<Result>
 }
 export async function toggleBlock(userId: string, on: boolean): Promise<Result> {
   const viewer = await viewerOrFail();
+  if (!isId(userId) || userId === viewer.id) return { ok: false, error: "invalid" };
   const supabase = await createClient();
   if (on) {
     await supabase.from("follows").delete().or(`and(follower_id.eq.${viewer.id},followee_id.eq.${userId}),and(follower_id.eq.${userId},followee_id.eq.${viewer.id})`);
@@ -151,6 +159,7 @@ export async function toggleBlock(userId: string, on: boolean): Promise<Result> 
 }
 export async function toggleMute(userId: string, on: boolean): Promise<Result> {
   const viewer = await viewerOrFail();
+  if (!isId(userId) || userId === viewer.id) return { ok: false, error: "invalid" };
   const supabase = await createClient();
   const { error } = on
     ? await supabase.from("mutes").insert({ muter_id: viewer.id, muted_id: userId })
@@ -200,7 +209,7 @@ export async function updateProfile(input: z.infer<typeof profileSchema>): Promi
   const photos: [string | null | undefined, string | null][] = [[parsed.data.avatar_url, viewer.avatar_url], [parsed.data.banner_url, viewer.banner_url]];
   if (photos.some(([u, now]) => u && u !== now && !isSiteMedia(u, viewer.id))) return { ok: false, error: "invalid" };
   const website = cleanWebsite(parsed.data.website);
-  if (website === false) return { ok: false, error: "invalid" };
+  if (website === false) return { ok: false, error: "invalid_website" };
   const supabase = await createClient();
   const { error } = await supabase.from("profiles").update({ ...parsed.data, website }).eq("id", viewer.id);
   if (error) return { ok: false, error: error.message.includes("profiles_handle_key") ? "handle_taken" : error.message.includes("reserved_name") ? "reserved_name" : error.message.includes("invalid_name") ? "invalid_name" : error.message };

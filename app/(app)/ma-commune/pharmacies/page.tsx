@@ -44,10 +44,11 @@ export default async function PharmaciesPage({ searchParams }: { searchParams: P
             : fr ? "La liste de cette semaine n'est pas encore disponible." : "This week's list is not available yet."}
         </p>
         <CommunePicker action="/ma-commune/pharmacies" communeId={cid} lang={lang} />
-        {fallback && <p className="text-[13px] text-orange">{fr ? "Aucune pharmacie de garde trouvée pour cette commune cette semaine. Voici toute la liste." : "No on-duty pharmacy found for this commune this week. Here is the whole list."}</p>}
+        {/* Only when the whole list has something to show: with no list at all this week, the line above says it once. */}
+        {fallback && rows.length > 0 && <p className="text-[13px] text-orange">{fr ? "Aucune pharmacie de garde trouvée pour cette commune cette semaine. Voici toute la liste." : "No on-duty pharmacy found for this commune this week. Here is the whole list."}</p>}
       </div>
       {rows.length === 0 ? (
-        <Empty>{fr ? "Aucune pharmacie de garde enregistrée pour cette semaine." : "No on-duty pharmacy recorded for this week."}</Empty>
+        <Empty>{fr ? "Revenez un peu plus tard : la liste apparaîtra ici dès sa publication." : "Check back a little later: the list appears here as soon as it is published."}</Empty>
       ) : (
         [...groups].map(([zone, list]) => (
           <section key={zone} className="border-b border-line">

@@ -21,13 +21,15 @@ export function OfflineStrip() {
   }, []);
   if (!offline) return null;
   const fr = document.documentElement.lang !== "en";
+  // Only the apps keep copies of pages (public/sw.js); on the website "last saved version" was not true.
+  const app = document.documentElement.classList.contains("in-app");
   return (
     <div
       role="status"
       className="glass-float fade-in pointer-events-none fixed left-1/2 z-[90] -translate-x-1/2 rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-ink"
       style={{ top: "calc(env(safe-area-inset-top) + 6px)" }}
     >
-      {fr ? "Hors ligne · dernière version enregistrée" : "Offline · last saved version"}
+      {app ? (fr ? "Hors ligne · dernière version enregistrée" : "Offline · last saved version") : fr ? "Hors ligne · pas de connexion" : "Offline · no connection"}
     </div>
   );
 }

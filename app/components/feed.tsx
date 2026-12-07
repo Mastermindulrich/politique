@@ -98,7 +98,7 @@ export function Feed({ initial, viewerId, lang, lowData, isModerator, showReason
     const unseen = posts.map((p) => p.id).filter((id) => !seen.current.has(id));
     if (!unseen.length) return;
     unseen.forEach((id) => seen.current.add(id));
-    const timer = setTimeout(() => void recordViews(unseen), 1500);
+    const timer = setTimeout(() => void recordViews(unseen).catch(() => undefined), 1500);
     return () => clearTimeout(timer);
   }, [posts]);
 

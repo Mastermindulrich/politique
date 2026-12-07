@@ -6,11 +6,13 @@ import { haptic } from "@/lib/haptics";
 import type { Poll } from "@/lib/types";
 import type { Dict } from "@/lib/i18n";
 import { useSafeTransition } from "@/lib/safe-transition";
+import { useToast } from "../ui/toast";
 
 export function PollCard({ poll, voted, canVote, t, lang }: { poll: Poll; voted: number | null; canVote: boolean; t: Dict["post"]; lang: "fr" | "en" }) {
   const [choice, setChoice] = useState<number | null>(voted);
   const [counts, setCounts] = useState<number[]>(poll.counts);
   const [pending, start] = useSafeTransition();
+  const toast = useToast();
   const ended = new Date(poll.ends_at).getTime() < Date.now();
   const total = counts.reduce((a, b) => a + b, 0);
   const showResults = choice !== null || ended || !canVote;
@@ -37,6 +39,7 @@ export function PollCard({ poll, voted, canVote, t, lang }: { poll: Poll; voted:
         haptic("error");
         setChoice(null);
         setCounts(poll.counts);
+        toast({ text: lang === "fr" ? "Votre vote n'a pas été enregistré. Réessayez." : "Your vote was not saved. Try again.", error: true });
       }
     }, () => {
       setChoice(null);

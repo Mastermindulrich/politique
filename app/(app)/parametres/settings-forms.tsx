@@ -185,7 +185,7 @@ export function ProfileForm({ viewer, lang }: { viewer: Profile; lang: Lang }) {
             : "This commune shows on your profile. It is unrelated to your voting place, which stays private."}
         </span>
       </label>
-      <SaveRow pending={pending || uploading} state={state} label={t.settings.save} lang={lang} errors={{ handle_taken: t.auth.handleTaken, handle_shape: lang === "fr" ? "Nom d'utilisateur : de 3 à 20 caractères, lettres, chiffres ou _." : "Handle: 3 to 20 characters, letters, digits or _.", reserved_name: lang === "fr" ? "Ce nom est réservé à POLITIQUE et à son équipe." : "This name is reserved for POLITIQUE and its team.", invalid_name: nameHelp(lang), upload: lang === "fr" ? "Image refusée (JPG, PNG ou WebP, 5 Mo max)." : "Image rejected (JPG, PNG or WebP, 5 MB max)." }} />
+      <SaveRow pending={pending || uploading} state={state} label={t.settings.save} lang={lang} errors={{ invalid_website: lang === "fr" ? "Adresse du site invalide. Exemple : www.monsite.ci" : "Invalid website address. Example: www.mysite.ci", handle_taken: t.auth.handleTaken, handle_shape: lang === "fr" ? "Nom d'utilisateur : de 3 à 20 caractères, lettres, chiffres ou _." : "Handle: 3 to 20 characters, letters, digits or _.", reserved_name: lang === "fr" ? "Ce nom est réservé à POLITIQUE et à son équipe." : "This name is reserved for POLITIQUE and its team.", invalid_name: nameHelp(lang), upload: lang === "fr" ? "Image refusée (JPG, PNG ou WebP, 5 Mo max)." : "Image rejected (JPG, PNG or WebP, 5 MB max)." }} />
     </form>
   );
 }

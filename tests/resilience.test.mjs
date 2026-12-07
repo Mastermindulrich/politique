@@ -1,0 +1,87 @@
+// Forced failures: what happens when the network drops, the session ends or a tap repeats.
+// Run: node --experimental-strip-types --test tests/resilience.test.mjs
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+function* files(dir) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) {
+      if (name === "node_modules" || name.startsWith(".")) continue;
+      yield* files(p);
+    } else if (/\.tsx?$/.test(name)) yield p;
+  }
+}
+
+// A server action called without waiting for it ("void action()") rejects when the phone is offline
+// or the site was just updated. Without a catch that is an unhandled rejection on every such call.
+test("fire-and-forget server actions in the browser always catch", () => {
+  const bad = [];
+  for (const root of ["app", "lib"]) {
+    for (const f of files(root)) {
+      const src = readFileSync(f, "utf8");
+      if (!src.startsWith('"use client"')) continue;
+      const names = [...src.matchAll(/import \{([^}]*)\} from "@\/lib\/[a-z-]*actions"/g)]
+        .flatMap((m) => m[1].split(","))
+        .map((x) => x.trim().replace(/^type\s+.*/, "").replace(/\s+as\s+.*/, ""))
+        .filter(Boolean);
+      const lines = src.split("\n");
+      lines.forEach((line, i) => {
+        for (const n of names) {
+          if (!new RegExp(`\\bvoid ${n}\\(`).test(line)) continue;
+          const around = lines.slice(i, i + 14).join("\n");
+          if (!/\.catch\(/.test(around)) bad.push(`${f}:${i + 1}  ${line.trim()}`);
+        }
+      });
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test("an action that fails because the session ended says so, with a way to sign in again", () => {
+  const src = readFileSync("lib/safe-transition.ts", "utf8");
+  assert.match(src, /"signedOut"/);
+  assert.match(src, /sessionEnded\(\)/);
+  assert.match(src, /\/connexion\?next=/);
+});
+
+test("a direct message that cannot leave stays on screen with a retry, and goes when back online", () => {
+  const src = readFileSync("app/(app)/messages/[id]/chat.tsx", "utf8");
+  assert.match(src, /Non envoyé · Réessayer/);
+  assert.match(src, /addEventListener\("online", again\)/);
+  // Two messages sent in the same millisecond keep two names.
+  assert.doesNotMatch(src, /id: `tmp-\$\{Date\.now\(\)\}`/);
+  // An "ok" already on screen does not swallow the "ok" being sent.
+  assert.match(src, /const fresh = rows\.filter\(\(r\) => !byId\.has\(r\.id\)\)/);
+});
+
+test("ids from the page are checked before they reach a query", () => {
+  const src = readFileSync("lib/actions.ts", "utf8");
+  for (const fn of ["toggleFollow", "toggleBlock", "toggleMute"]) {
+    const body = src.slice(src.indexOf(`export async function ${fn}(`), src.indexOf(`export async function ${fn}(`) + 400);
+    assert.match(body, /isId\(userId\)/, fn);
+  }
+  assert.match(src.slice(src.indexOf("async function toggle("), src.indexOf("async function toggle(") + 300), /isId\(postId\)/);
+});
+
+test("post drafts are kept per place and forgotten once published", async () => {
+  const mem = new Map();
+  globalThis.window = globalThis;
+  globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  const { getPostDraft, setPostDraft, postDraftKey } = await import("../lib/post-drafts.ts");
+  assert.equal(postDraftKey(null, null), "post");
+  assert.equal(postDraftKey("a", null), "reply:a");
+  assert.equal(postDraftKey(null, "b"), "quote:b");
+  setPostDraft("post", "Bonjour Cocody");
+  setPostDraft("reply:a", "Merci");
+  assert.equal(getPostDraft("post"), "Bonjour Cocody");
+  assert.equal(getPostDraft("reply:a"), "Merci");
+  setPostDraft("post", "");
+  assert.equal(getPostDraft("post"), "");
+  assert.equal(getPostDraft("reply:a"), "Merci");
+  // A broken store never breaks the box.
+  mem.set("post-drafts", "{not json");
+  assert.equal(getPostDraft("post"), "");
+});

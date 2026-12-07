@@ -411,7 +411,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
         }
         if (me.peerDevice && sig.f !== me.peerDevice) return;
         if (!me.peerDevice && (sig.k === "decline" || sig.k === "busy")) {
-          void endRing(call.id, call.conversationId, false);
+          void endRing(call.id, call.conversationId, false).catch(() => undefined);
           finish(sig.k === "decline" ? "declined" : "busy", false);
           return;
         }
@@ -432,7 +432,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
         patch({ remoteMic: d.mic !== false, remoteCam: Boolean(d.cam), remoteScreen: Boolean(d.screen) });
       } else if (sig.k === "upgrade") {
         const gid = String((sig.d as { gid?: unknown })?.gid ?? "");
-        if (/^[0-9a-f-]{36}$/i.test(gid)) void groupIce().then((r) => r && r.ok && moveToGroupRef.current(gid, r.ice));
+        if (/^[0-9a-f-]{36}$/i.test(gid)) void groupIce().then((r) => r && r.ok && moveToGroupRef.current(gid, r.ice)).catch(() => undefined);
       } else if (sig.k === "react") {
         const e = String((sig.d as { e?: unknown })?.e ?? "").slice(0, 16);
         if (e) showReaction(e, false);
@@ -466,7 +466,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     if (phase() !== "outgoing") {
       // Hung up while we were setting up.
       stream.getTracks().forEach((t) => t.stop());
-      void endRing(r.callId, conversationId, true);
+      void endRing(r.callId, conversationId, true).catch(() => undefined);
       return;
     }
     callRef.current = { id: r.callId, conversationId, video, role: "caller", ice: r.ice };
@@ -484,12 +484,12 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     // Ring again every 4 s; every 8 s the notification is sent again too, so a locked phone keeps buzzing.
     let rings = 0;
     every(() => {
-      if (!s.peerDevice && session.current === s) void ringAgain(r.callId, conversationId, video, ++rings % 2 === 0);
+      if (!s.peerDevice && session.current === s) void ringAgain(r.callId, conversationId, video, ++rings % 2 === 0).catch(() => undefined);
     }, RING_EVERY);
     later(() => {
       if (session.current === s && !s.peerDevice) {
         s.send("cancel");
-        void endRing(r.callId, conversationId, true);
+        void endRing(r.callId, conversationId, true).catch(() => undefined);
         finish("noAnswer", false);
       }
     }, RING_TIMEOUT);
@@ -615,7 +615,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     const s = session.current;
     if (call?.role === "caller" && s && !s.peerDevice) {
       s.send("cancel");
-      void endRing(call.id, call.conversationId, true);
+      void endRing(call.id, call.conversationId, true).catch(() => undefined);
       return finish("ended", false);
     }
     finish("ended", true);
@@ -827,7 +827,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     every(() => {
       if (group.current !== g || (viewRef.current.phase as Phase) !== "outgoing") return;
       const joined = g.members().map((m) => m.peer.id);
-      void ringGroupAgain(r.callId, conversationId, video, joined, ++rings % 2 === 0);
+      void ringGroupAgain(r.callId, conversationId, video, joined, ++rings % 2 === 0).catch(() => undefined);
     }, RING_EVERY);
     later(() => {
       if (group.current === g && !g.members().length) finish("noAnswer", false);

@@ -202,7 +202,7 @@ export function PharmacyImport({ lang }: { lang: Lang }) {
       <div className="mt-3 flex flex-col gap-3">
         <button type="button" className="btn-primary btn-sm self-start" disabled={pending} onClick={() => go("fetch")}>{fr ? "Importer la liste d'Abidjan de la semaine" : "Import this week's Abidjan list"}</button>
         <p className="text-[12px] text-muted">{fr ? "Ou collez une liste : 1re ligne « début ; fin » (AAAA-MM-JJ), puis une pharmacie par ligne « zone ; nom ; téléphone »." : "Or paste a list: first line \"start ; end\" (YYYY-MM-DD), then one pharmacy per line \"zone ; name ; phone\"."}</p>
-        <textarea className="textarea font-mono text-[12px]" rows={5} value={paste} onChange={(e) => setPaste(e.target.value)} />
+        <textarea className="textarea font-mono text-[16px] sm:text-[12px]" rows={5} value={paste} onChange={(e) => setPaste(e.target.value)} />
         <div className="grid gap-2 sm:grid-cols-2">
           <input className="input" placeholder={fr ? "Source (ex. : Ordre des pharmaciens, Bouaké)" : "Source"} value={label} onChange={(e) => setLabel(e.target.value)} />
           <input className="input" placeholder="https://…" value={url} onChange={(e) => setUrl(e.target.value)} />

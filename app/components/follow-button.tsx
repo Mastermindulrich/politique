@@ -7,6 +7,7 @@ import { toggleFollow } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
 import { useSafeTransition } from "@/lib/safe-transition";
+import { useToast } from "./ui/toast";
 
 export function FollowButton({ userId, initial, lang, signedIn, size = "sm" }: { userId: string; initial: boolean; lang: "fr" | "en"; signedIn: boolean; size?: "sm" | "md" }) {
   const t = dict(lang);
@@ -14,6 +15,7 @@ export function FollowButton({ userId, initial, lang, signedIn, size = "sm" }: {
   const [on, setOn] = useState(initial);
   const [hover, setHover] = useState(false);
   const [, start] = useSafeTransition();
+  const toast = useToast();
   return (
     <button
       type="button"
@@ -31,7 +33,12 @@ export function FollowButton({ userId, initial, lang, signedIn, size = "sm" }: {
         setOn(next);
         start(async () => {
           const r = await toggleFollow(userId, next);
-          if (!r.ok) setOn(!next);
+          if (!r.ok) {
+            // Refused (a block, a limit): the button goes back and says so instead of flipping back in silence.
+            setOn(!next);
+            haptic("error");
+            toast({ text: t.common.error, error: true });
+          }
         }, () => setOn(!next));
       }}
       className={`${on ? "btn-ghost" : "btn-dark"} ${size === "sm" ? "btn-sm" : "h-10 px-5"} flex-none ${on && hover ? "!border-orange !text-orange" : ""}`}
