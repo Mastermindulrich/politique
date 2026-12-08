@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { hasEffects, NO_EFFECTS, savedEffects, type EffectsState, type EffectsStatus } from "@/lib/call-effects";
+import { hasEffects, NO_EFFECTS, type EffectsState, type EffectsStatus } from "@/lib/call-effects";
 import { callText } from "@/lib/call-i18n";
 import { haptic } from "@/lib/haptics";
 import { liveApi } from "@/lib/live-api";
@@ -166,8 +166,6 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   };
   const openFx = () => {
     haptic("selection");
-    // A guest starts from the look they keep for calls.
-    if (!hasEffects(fx) && !streamFx.get(local!)) setFx(savedEffects());
     setFxOpen(true);
   };
   useEffect(() => {

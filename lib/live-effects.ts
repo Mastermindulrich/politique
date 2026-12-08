@@ -1,6 +1,6 @@
 "use client";
 
-import { EffectsEngine, hasEffects, NO_EFFECTS, saveEffects, type EffectsState, type EffectsStatus } from "@/lib/call-effects";
+import { EffectsEngine, hasEffects, NO_EFFECTS, type EffectsState, type EffectsStatus } from "@/lib/call-effects";
 import { openCamera, streamFx, type Facing, type StreamFx } from "@/lib/live-client";
 
 /**
@@ -96,7 +96,6 @@ class LiveFx implements StreamFx {
   async apply(next: EffectsState, put?: (t: MediaStreamTrack) => Promise<void>): Promise<boolean> {
     this.state = next;
     this.put = put;
-    saveEffects(next);
     this.sync();
     const cam = this.cam;
     if (!cam || cam.readyState !== "live") return false;

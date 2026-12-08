@@ -10,7 +10,7 @@ import { useWakeLock } from "@/app/components/live/room-parts";
 import { I } from "@/app/components/ui/icons";
 import { Spinner } from "@/app/components/ui/spinner";
 import { useScrollLock } from "@/app/components/ui/sheet";
-import { hasEffects, savedEffects, NO_EFFECTS, type EffectsState } from "@/lib/call-effects";
+import { hasEffects, NO_EFFECTS, type EffectsState } from "@/lib/call-effects";
 import { callText } from "@/lib/call-i18n";
 import { haptic } from "@/lib/haptics";
 import { liveApi } from "@/lib/live-api";
@@ -115,8 +115,7 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
     setReady(true);
     const f = liveFx(s);
     f.subscribe(refresh);
-    const saved = savedEffects();
-    if (hasEffects(saved)) void applyFx(saved);
+    // Every live starts with the plain camera: the look of an earlier call or live is not brought back.
   };
 
   // Camera on as soon as the screen opens, so the streamer sees themselves before going live.

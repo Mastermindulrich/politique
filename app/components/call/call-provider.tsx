@@ -9,7 +9,7 @@ import { AUDIO_CONSTRAINTS, CallSession, VIDEO_CONSTRAINTS, callsSupported, newD
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { flushTrace, trace } from "@/lib/call-trace";
 import { endNativeCall, initNativeCalls, takePendingAnswer } from "@/lib/native-call";
-import { EffectsEngine, hasEffects, saveEffects, savedEffects, NO_EFFECTS, type EffectsState, type EffectsStatus } from "@/lib/call-effects";
+import { EffectsEngine, forgetSavedEffects, hasEffects, NO_EFFECTS, type EffectsState, type EffectsStatus } from "@/lib/call-effects";
 import { callAudio, type AudioRoute } from "@/lib/call-audio";
 import type { FloatingReaction } from "./call-parts";
 import { CallScreen } from "./call-screen";
@@ -119,8 +119,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   useEffect(() => {
     deviceId.current = newDeviceId();
     setSupported(callsSupported());
-    effectsRef.current = savedEffects();
-    setEffects(effectsRef.current);
+    forgetSavedEffects();
     // Phones only allow sound after a tap. Unlock it on the first tap anywhere in the app,
     // so a call that arrives later can actually ring.
     const unlock = () => {
@@ -198,6 +197,10 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     screenTrack.current?.stop();
     screenTrack.current = null;
     fx.current?.stop();
+    fx.current?.forgetPhoto();
+    // Effects and background last for this call only: the next call starts with the plain camera.
+    effectsRef.current = NO_EFFECTS;
+    setEffects(NO_EFFECTS);
     setAudio(null);
     remote.current = null;
     setStreams({ local: null, remote: null });
@@ -241,7 +244,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       s = await navigator.mediaDevices.getUserMedia(constraints);
       setAudioMode("call");
     }
-    // The camera goes through the effects the member picked last time (if any) before it is sent.
+    // The camera goes through the effects picked during this call (if any) before it is sent.
     const cam = s.getVideoTracks()[0] ?? null;
     rawCam.current = cam;
     s.getTracks().forEach(watchTrack);
@@ -923,7 +926,6 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   async function applyEffects(next: EffectsState) {
     effectsRef.current = next;
     setEffects(next);
-    saveEffects(next);
     const cam = rawCam.current;
     if (!cam || viewRef.current.sharing) return;
     const sending = local.current?.getVideoTracks()[0];

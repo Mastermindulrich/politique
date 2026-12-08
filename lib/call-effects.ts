@@ -38,28 +38,16 @@ export const FACES: FaceId[] = ["none", "bigEyes", "bigHead", "dragon", "puppy",
 /** Face effects that answer the face: shown with a hint ("open your mouth", "smile"...). */
 export const FACE_TRIGGER: Partial<Record<FaceId, "mouth" | "smile" | "brows">> = { dragon: "mouth", hearts: "smile", party: "brows", puppy: "mouth", tongue: "mouth" };
 
-const SAVE_KEY = "pq-call-effects-v1";
-/** The look a member chose stays for the next call (face effects excepted: those are a joke of the moment). */
-export function savedEffects(): EffectsState {
+/**
+ * A look lasts for one call (or one live) only: every call starts plain. Earlier versions kept the
+ * last look in this key; it is wiped so nobody finds an old background coming back.
+ */
+const OLD_SAVE_KEY = "pq-call-effects-v1";
+export function forgetSavedEffects() {
   try {
-    const s = JSON.parse(localStorage.getItem(SAVE_KEY) || "null") as Partial<EffectsState> | null;
-    if (!s) return NO_EFFECTS;
-    return {
-      filter: FILTERS.includes(s.filter as FilterId) ? (s.filter as FilterId) : "none",
-      bg: BACKGROUNDS.includes(s.bg as BgId) && s.bg !== "photo" ? (s.bg as BgId) : "none",
-      face: "none",
-      touch: Boolean(s.touch),
-      lowLight: Boolean(s.lowLight),
-    };
+    localStorage.removeItem(OLD_SAVE_KEY);
   } catch {
-    return NO_EFFECTS;
-  }
-}
-export function saveEffects(s: EffectsState) {
-  try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ ...s, face: "none" }));
-  } catch {
-    // private mode: nothing kept
+    // private mode: nothing was kept
   }
 }
 
@@ -614,6 +602,12 @@ export class EffectsEngine {
   /** Back from another app or the lock screen: the hidden player may have been paused. */
   resume() {
     if (this.running && this.video?.paused) void this.video.play().catch(() => {});
+  }
+
+  /** End of a call: the member's own background photo is not kept for the next one. */
+  forgetPhoto() {
+    this.photo?.close();
+    this.photo = null;
   }
 
   stop() {
