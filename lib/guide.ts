@@ -30,8 +30,12 @@ export const WHATS_NEW_KEY = `guide-whats-new:${WHATS_NEW.id}`;
 /**
  * v2 (2026-12-06, Ulrich): the tour gained lives, tab swipes and the new home bar, so it is offered
  * again to every account, with the same rules (three openings, "Ne plus afficher" stops it).
+ *
+ * v3 (2026-12-08, Ulrich): the tour gained the jobs step (Emplois et concours), so it is offered
+ * again to every account with the counts reset: three openings again, even for members who
+ * finished it or picked "Ne plus afficher" on v2.
  */
-export const TOUR_KEY = "guide-tour-v2";
+export const TOUR_KEY = "guide-tour-v3";
 /** How many openings of the app offer a guide by itself before it stops asking. */
 export const AUTO_OPENINGS = 3;
 /** Back in the app after this long counts as a new opening, even if iOS kept the app alive. */
