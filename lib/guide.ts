@@ -36,6 +36,32 @@ export const WHATS_NEW_KEY = `guide-whats-new:${WHATS_NEW.id}`;
  * finished it or picked "Ne plus afficher" on v2.
  */
 export const TOUR_KEY = "guide-tour-v3";
+/**
+ * The tour follows the account, not the phone (Ulrich, 2026-12-08: "after the first login for any
+ * account I want the tour to kick in with the same rules, including the review account"). Each
+ * account gets its own three openings on each device: `${TOUR_KEY}:${account id}`.
+ *
+ * Accounts that existed before this change keep what the device remembered for the tour (finished,
+ * "Ne plus afficher", openings used), so nobody already done with it is asked again.
+ */
+export const TOUR_PER_ACCOUNT_SINCE = Date.parse("2026-12-09T00:00:00Z");
+
+export function accountTourKey(id: string, createdAt: string | null | undefined): string {
+  const key = `${TOUR_KEY}:${id}`;
+  try {
+    if (localStorage.getItem(key) === null) {
+      const legacy = localStorage.getItem(TOUR_KEY);
+      const created = createdAt ? Date.parse(createdAt) : NaN;
+      // A new account starts fresh, even on a phone where someone else finished the tour.
+      if (legacy && Number.isFinite(created) && created < TOUR_PER_ACCOUNT_SINCE) localStorage.setItem(key, legacy);
+    }
+  } catch {}
+  return key;
+}
+
+/** The screens a guide may open on by itself: home, and "Ma commune", where a new account lands. */
+export const GUIDE_SCREENS = ["/accueil", "/ma-commune"];
+
 /** How many openings of the app offer a guide by itself before it stops asking. */
 export const AUTO_OPENINGS = 3;
 /** Back in the app after this long counts as a new opening, even if iOS kept the app alive. */
@@ -104,25 +130,27 @@ export function guideDone(key: string, how: GuideEnd) {
 }
 
 const SESSION = "guide-opening";
+/** Per account: signing in to another account is a first opening for that account. */
+const session = (account?: string) => (account ? `${SESSION}:${account}` : SESSION);
 
 /** One guide at most opens by itself per opening of the app. */
-export function openingUsed(): boolean {
+export function openingUsed(account?: string): boolean {
   try {
-    return Boolean(sessionStorage.getItem(SESSION));
+    return Boolean(sessionStorage.getItem(session(account)));
   } catch {
     return true;
   }
 }
 
-export function takeOpening() {
+export function takeOpening(account?: string) {
   try {
-    sessionStorage.setItem(SESSION, String(Date.now()));
+    sessionStorage.setItem(session(account), String(Date.now()));
   } catch {}
 }
 
-export function newOpening() {
+export function newOpening(account?: string) {
   try {
-    sessionStorage.removeItem(SESSION);
+    sessionStorage.removeItem(session(account));
   } catch {}
 }
 
@@ -135,19 +163,19 @@ export const REVIEW_REPLAYS = 4;
 const REVIEW_LEFT = "guide-review-left";
 
 /** True when this page load follows a review sign-in and the guides were put back. */
-export function replayForReviewer(): boolean {
+export function replayForReviewer(tourKey: string = TOUR_KEY, account?: string): boolean {
   try {
     if (!/(?:^|; )guide-review=1(?:;|$)/.test(document.cookie)) return false;
     document.cookie = "guide-review=; path=/; max-age=0; samesite=lax";
-    const tour = read(TOUR_KEY);
+    const tour = read(tourKey);
     if (!tour || tour.done === "never") return false;
     const left = Number(localStorage.getItem(REVIEW_LEFT) ?? REVIEW_REPLAYS);
     if (!(left > 0)) return false;
     localStorage.setItem(REVIEW_LEFT, String(left - 1));
-    write(TOUR_KEY, { shown: 0 });
+    write(tourKey, { shown: 0 });
     const news = read(WHATS_NEW_KEY);
     if (news && news.done !== "never") write(WHATS_NEW_KEY, { shown: 0 });
-    newOpening();
+    newOpening(account);
     return true;
   } catch {
     return false;

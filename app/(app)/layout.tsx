@@ -81,7 +81,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <Shell viewer={viewer} lang={lang}>{children}</Shell>
           </LivesFlag>
           <AppSetup viewerId={viewer.id} lang={lang} />
-          <Guides lang={lang} name={viewer.display_name.trim().split(/\s+/)[0] ?? ""} />
+          <Guides key={viewer.id} lang={lang} name={viewer.display_name.trim().split(/\s+/)[0] ?? ""} account={viewer.id} createdAt={viewer.created_at ?? null} />
           <ActivityPing />
           <DebugConsole owner={Boolean(viewer.is_owner)} />
         </CallProvider>

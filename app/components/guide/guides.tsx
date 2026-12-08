@@ -9,10 +9,11 @@ import {
   OPEN_TOUR,
   OPEN_WHATS_NEW,
   SETUP_DONE,
+  GUIDE_SCREENS,
   SETUP_KEY,
-  TOUR_KEY,
   WHATS_NEW,
   WHATS_NEW_KEY,
+  accountTourKey,
   clearTourPlace,
   guideDone,
   guideDue,
@@ -76,12 +77,14 @@ function covered(): boolean {
  * Decides when a guide opens by itself, and shows it (see lib/guide.ts for the rules). Mounted
  * once for signed-in members, next to the first-launch setup screen.
  */
-export function Guides({ lang, name }: { lang: "fr" | "en"; name: string }) {
+export function Guides({ lang, name, account, createdAt }: { lang: "fr" | "en"; name: string; account: string; createdAt: string | null }) {
   // The member's own language, like every other screen (Ulrich, 2026-12-07: once chosen, a
   // language stays everywhere until the member changes it).
   const pathname = usePathname();
   const calls = useCalls();
   const [open, setOpen] = useState<Open | null>(null);
+  // Each account has its own tour record on this device (lib/guide.ts accountTourKey).
+  const [tourKey] = useState(() => (typeof window === "undefined" ? "" : accountTourKey(account, createdAt)));
   const state = useRef({ open: false, path: pathname, busy: false });
   state.current.open = Boolean(open);
   state.current.path = pathname;
@@ -108,8 +111,8 @@ export function Guides({ lang, name }: { lang: "fr" | "en"; name: string }) {
   // By itself: once per opening of the app, on the home screen, when nothing else is in the way.
   const consider = useCallback(async () => {
     const s = state.current;
-    const clear = () => !s.open && !s.busy && s.path === "/accueil" && !document.hidden && !covered();
-    if (!clear() || openingUsed()) return;
+    const clear = () => !s.open && !s.busy && GUIDE_SCREENS.includes(s.path) && !document.hidden && !covered();
+    if (!clear() || openingUsed(account)) return;
     const native = isNativeApp();
     // The setup screen comes first on a new install, and tells us when it is done.
     if (native) {
@@ -120,18 +123,21 @@ export function Guides({ lang, name }: { lang: "fr" | "en"; name: string }) {
       }
     }
     let which: Which | null = null;
-    if (native && guideDue(WHATS_NEW_KEY) && (await appBuild()) >= WHATS_NEW.minBuild) which = "news";
-    if (!which && guideDue(TOUR_KEY)) which = "tour";
-    if (!which || !clear() || openingUsed()) return;
-    takeOpening();
-    const key = which === "news" ? WHATS_NEW_KEY : TOUR_KEY;
+    // An account's first opening is the tour's: a new account (or a new install) is welcomed with
+    // the tour, the stories wait for a later opening.
+    const firstForAccount = guideUntouched(tourKey);
+    if (native && !firstForAccount && guideDue(WHATS_NEW_KEY) && (await appBuild()) >= WHATS_NEW.minBuild) which = "news";
+    if (!which && guideDue(tourKey)) which = "tour";
+    if (!which || !clear() || openingUsed(account)) return;
+    takeOpening(account);
+    const key = which === "news" ? WHATS_NEW_KEY : tourKey;
     reportNative("guide", { guide: which, event: "auto", opening: guideShown(key) });
     setOpen({ which, auto: true });
-  }, []);
+  }, [account, tourKey]);
 
   useEffect(() => {
     // The review account just signed in: both guides are offered again (lib/guide.ts).
-    replayForReviewer();
+    replayForReviewer(tourKey, account);
     // A phone that has never been set up is a new install: nothing is "new" for it, so the
     // stories are put away and the tour does the welcoming.
     try {
@@ -148,20 +154,20 @@ export function Guides({ lang, name }: { lang: "fr" | "en"; name: string }) {
       if (document.hidden) return void (hiddenAt = Date.now());
       // Back after a long while counts as a new opening, even if the phone kept the app alive.
       if (hiddenAt && Date.now() - hiddenAt > NEW_OPENING_AFTER) {
-        newOpening();
+        newOpening(account);
         soon(900);
       }
     };
     window.addEventListener(SETUP_DONE, onSetup);
     document.addEventListener("visibilitychange", onVis);
     // The home screen paints and settles first; the guide is not what the app opens on.
-    if (pathname === "/accueil") soon(1500);
+    if (GUIDE_SCREENS.includes(pathname)) soon(1500);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener(SETUP_DONE, onSetup);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [consider, pathname]);
+  }, [account, tourKey, consider, pathname]);
 
   // A call wins over a guide: the guide steps aside and stays available.
   useEffect(() => {
@@ -174,7 +180,7 @@ export function Guides({ lang, name }: { lang: "fr" | "en"; name: string }) {
   if (!open) return null;
 
   const finish = (which: Which, auto: boolean) => (why: "done" | "skip" | "never", at: number, of?: number) => {
-    const key = which === "news" ? WHATS_NEW_KEY : TOUR_KEY;
+    const key = which === "news" ? WHATS_NEW_KEY : tourKey;
     // Reaching the end, or "Ne plus afficher", settles it. "Passer" leaves it for the next opening.
     if (why === "done") guideDone(key, "end");
     else if (why === "never") guideDone(key, "never");
