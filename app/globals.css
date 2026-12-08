@@ -994,6 +994,7 @@ html .kb-fit > [role="dialog"]:not(.sheet-full) {
   bottom: var(--tabbar-bottom);
 }
 .tabbar-track {
+  transform-origin: 50% 100%;
   touch-action: none;
   height: var(--tabbar-h);
 }
