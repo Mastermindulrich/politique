@@ -63,6 +63,9 @@ class MainViewController: CAPBridgeViewController {
         // Capacitor keeps the web view from rubber-banding (scrollView.bounces = false), so the top
         // and bottom bars never detach from the screen edges. That also means a UIRefreshControl
         // could never fire here: pull-to-refresh is drawn by the page (app/components/shell/in-app.tsx).
+        // The keyboard can be pulled down with the finger, as in Messages; the page also drops it on a
+        // scroll or a tap outside the field (app/components/shell/keyboard-aware.tsx).
+        web.scrollView.keyboardDismissMode = .interactive
     }
 
     override open func viewDidAppear(_ animated: Bool) {

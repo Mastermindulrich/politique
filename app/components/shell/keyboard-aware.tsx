@@ -20,6 +20,12 @@ import { useEffect } from "react";
  *    scrolls; in a sheet, the sheet's own list. Never scrollIntoView: on iPhone it scrolls the whole
  *    page, fixed layers included (see the phone layout notes).
  * The conversation screen has its own, finer handling (ChatViewport) and is left alone.
+ *
+ * And the keyboard is easy to put away, as in any iPhone app: a vertical drag of the page (up or
+ * down, towards the keyboard included) or a tap anywhere that is not a field or a control closes it.
+ * Inside the iPhone app the keyboard itself can also be pulled down (MainViewController.swift).
+ * Once the member moves the page, nothing scrolls it back to the field any more: the page never
+ * fights the finger.
  */
 
 type KeyboardInfo = { keyboardHeight?: number };
@@ -36,6 +42,9 @@ function editable(t: Element | null): t is HTMLElement {
   if (t.tagName === "TEXTAREA" || t.isContentEditable) return true;
   return t instanceof HTMLInputElement && TYPING.has(t.type);
 }
+
+/** Taps on these keep the keyboard: another field, a button (Send, Next), a link, a menu. */
+const KEEPS = "input, textarea, select, button, a, label, [contenteditable], [role=button], [role=option], [role=listbox], [role=menuitem], [data-kb-keep]";
 
 /** Space kept between the field and the keyboard, and below the sticky bars at the top. */
 const GAP = 12;
@@ -97,9 +106,11 @@ export function KeyboardAware() {
       return { scroller, fixed: false };
     };
 
+    // The member has moved the page since the field took focus: leave the page where they put it.
+    let handsOn = false;
     const reveal = () => {
       measure();
-      if (inset === 0) return;
+      if (inset === 0 || handsOn) return;
       const field = document.activeElement;
       if (!editable(field) || field.closest(".chat-viewport")) return;
       const { scroller, fixed } = context(field);
@@ -146,7 +157,46 @@ export function KeyboardAware() {
     };
 
     const onFocusIn = (e: FocusEvent) => {
-      if (editable(e.target as Element)) settle();
+      if (!editable(e.target as Element)) return;
+      handsOn = false;
+      settle();
+    };
+
+    // Putting the keyboard away. Only with a keyboard up and a field focused, never in a conversation
+    // (ChatViewport has its own rules), and never for a touch that starts in the field itself (moving
+    // the caret, selecting text, scrolling a long comment).
+    let touch: { x: number; y: number; target: Element; moved: boolean } | null = null;
+    const typing = () => {
+      const f = document.activeElement;
+      return editable(f) && !f.closest(".chat-viewport") && (inset > 0 || html.classList.contains("kb-open")) ? f : null;
+    };
+    const drop = () => {
+      const f = typing();
+      if (f) f.blur();
+    };
+    const onTouchStart = (e: TouchEvent) => {
+      const f = typing();
+      const t = e.touches[0];
+      const target = e.target instanceof Element ? e.target : null;
+      touch = f && t && target && e.touches.length === 1 && !f.contains(target) && !target.closest(".chat-viewport") ? { x: t.clientX, y: t.clientY, target, moved: false } : null;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!touch || !t || touch.moved) return;
+      const dx = t.clientX - touch.x;
+      const dy = t.clientY - touch.y;
+      if (Math.hypot(dx, dy) < 10) return;
+      touch.moved = true;
+      handsOn = true;
+      // Up or down, the page is being read, not typed into. A sideways swipe (tabs) is left alone.
+      if (Math.abs(dy) > Math.abs(dx)) drop();
+    };
+    const onTouchEnd = () => {
+      const t = touch;
+      touch = null;
+      if (!t || t.moved) return;
+      if (t.target.closest(KEEPS)) return;
+      drop();
     };
     // A box that grows as you type (a long comment) must keep growing upwards, not under the keyboard.
     const onInput = (e: Event) => {
@@ -160,6 +210,9 @@ export function KeyboardAware() {
     measure();
     document.addEventListener("focusin", onFocusIn);
     document.addEventListener("input", onInput);
+    document.addEventListener("touchstart", onTouchStart, { passive: true, capture: true });
+    document.addEventListener("touchmove", onTouchMove, { passive: true, capture: true });
+    document.addEventListener("touchend", onTouchEnd, { passive: true, capture: true });
     vv?.addEventListener("resize", onViewport);
     window.addEventListener("resize", onViewport);
 
@@ -194,6 +247,9 @@ export function KeyboardAware() {
       timers.forEach((id) => window.clearTimeout(id));
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("input", onInput);
+      document.removeEventListener("touchstart", onTouchStart, { capture: true });
+      document.removeEventListener("touchmove", onTouchMove, { capture: true });
+      document.removeEventListener("touchend", onTouchEnd, { capture: true });
       vv?.removeEventListener("resize", onViewport);
       window.removeEventListener("resize", onViewport);
       html.style.removeProperty("--kb-inset");
