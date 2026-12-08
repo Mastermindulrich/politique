@@ -511,12 +511,18 @@ export default function Tour({ lang: start, name, auto, onClose }: { lang: "fr" 
     setFinger((f) => ({ ...f, down: false }));
   }, []);
 
-  /** Goes to another screen the way a member would: the tab, the side menu, or the picture's menu. */
+  /**
+   * Goes to another screen the way a member would: the tab, a link on the screen itself (the Jobs
+   * card on Procedures), or the picture's menu.
+   */
   const travel = useCallback(
     async (path: string, alive: () => boolean) => {
-      const direct = visible(`${mark(`tab${path}`)}, ${mark(`nav${path}`)}`);
-      if (direct) await tapOn(direct, alive);
-      else {
+      const direct = visible(`${mark(`tab${path}`)}, ${mark(`nav${path}`)}`) ?? visible(`main a[href="${path}"]`);
+      let tapped = false;
+      if (direct) {
+        await tapOn(direct, alive);
+        tapped = true;
+      } else {
         const menu = visible(mark("tab-menu"));
         if (menu) {
           await tapOn(menu, alive);
@@ -525,22 +531,40 @@ export default function Tour({ lang: start, name, auto, onClose }: { lang: "fr" 
             // The sheet finishes rising before the finger aims at one of its rows.
             await sleep(460);
             const settled = visible(mark(`menu${path}`));
-            if (settled && alive()) await tapOn(settled, alive);
+            if (settled && alive()) {
+              await tapOn(settled, alive);
+              tapped = true;
+            }
+          }
+          if (!tapped && alive()) {
+            // Not in the menu: close it, and wait until it has taken its own step out of the
+            // history. It does so with history.back(), which would undo a change of screen
+            // started before it: the tour then waited 10 s on the same screen (jobs step).
+            document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+            await until(() => ((history.state as { overlay?: number } | null)?.overlay ? null : true), 1500, alive);
+            await sleep(160);
           }
         }
       }
-      // The tap normally does it. If the screen has not changed after a moment, change it plainly.
+      // The tap normally does it. If the screen has not changed after a moment, change it plainly,
+      // and ask again now and then: a change of screen can get lost in the router (lib/nav-settle.ts).
       const t0 = performance.now();
-      let pushed = false;
+      let asked = 0;
+      let lastAsk = tapped ? t0 : t0 - 10_000;
       while (alive() && window.location.pathname !== path) {
-        const waited = performance.now() - t0;
-        if (!pushed && waited > 1800) {
-          pushed = true;
-          // A menu left open would cover the next screen: Escape closes it.
-          document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-          afterActions(() => alive() && router.replace(path, { scroll: false }), 900);
+        const now = performance.now();
+        if (now - t0 > 10_000) break;
+        if (asked < 3 && now - lastAsk > (tapped && !asked ? 1800 : 2500)) {
+          asked++;
+          lastAsk = now;
+          if ((history.state as { overlay?: number } | null)?.overlay) {
+            // A menu left open would cover the next screen: Escape closes it, then we ask.
+            document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+            await sleep(400);
+            if (!alive()) break;
+          }
+          afterActions(() => alive() && window.location.pathname !== path && router.replace(path, { scroll: false }), 900);
         }
-        if (waited > 10_000) break;
         await sleep(60);
       }
       setFinger((f) => ({ ...f, show: false }));
