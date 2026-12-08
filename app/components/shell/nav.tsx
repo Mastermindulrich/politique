@@ -407,7 +407,7 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
   return (
     <div
       ref={track}
-      className="tabbar-track glass glass-clear glass-float relative flex items-stretch rounded-full p-[5px]"
+      className="tabbar-track tabbar-glass glass-float relative flex items-stretch rounded-full p-[5px]"
       onPointerDown={(e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
         const r = track.current!.getBoundingClientRect();
@@ -462,6 +462,8 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
         }
       }}
     >
+      <span aria-hidden="true" className="lens-body" />
+      <span aria-hidden="true" className="lens-rim" />
       <span
         ref={lens}
         aria-hidden="true"

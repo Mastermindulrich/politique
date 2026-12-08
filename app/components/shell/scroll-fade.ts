@@ -25,8 +25,9 @@ const SETTLE_MS = 140;
  * putting itself back where it was) does not move it. Half faded when the page stops, it finishes
  * the way the finger was going. Mostly faded, it lets taps through to the page.
  *
- * Painted straight on the element from the scroll handler, no React render. Opacity goes on the
- * glass element itself, never on an ancestor: an ancestor's opacity kills a child's backdrop blur.
+ * Painted straight on the element from the scroll handler, no React render. The element gets
+ * --fade (0..1), which each glass layer reads as its own opacity (globals.css .tabbar-glass):
+ * opacity on the bar itself would switch off the blur of the glass layers inside it.
  */
 export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: string) {
   useEffect(() => {
@@ -52,15 +53,15 @@ export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: str
     let timer = 0;
 
     const paint = (glide: boolean) => {
-      el.style.transition = glide && !still.matches ? "opacity .3s cubic-bezier(.2,.8,.2,1), transform .3s cubic-bezier(.2,.8,.2,1)" : "none";
+      el.style.transition = glide && !still.matches ? "--fade .3s cubic-bezier(.2,.8,.2,1), transform .3s cubic-bezier(.2,.8,.2,1)" : "none";
       if (p <= 0) {
-        el.style.opacity = "";
+        el.style.removeProperty("--fade");
         el.style.transform = "";
         el.style.pointerEvents = "";
         delete el.dataset.faded;
         return;
       }
-      el.style.opacity = (1 - p).toFixed(3);
+      el.style.setProperty("--fade", (1 - p).toFixed(3));
       // A touch smaller as it goes, so it reads as stepping back rather than switching off.
       el.style.transform = `scale(${(1 - 0.06 * p).toFixed(4)})`;
       el.style.pointerEvents = p > 0.6 ? "none" : "";
