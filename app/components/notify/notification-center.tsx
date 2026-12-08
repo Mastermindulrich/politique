@@ -32,7 +32,11 @@ function delivered(conversationId?: string | null) {
     lastDelivered = Date.now();
   }
   void browserClient()
-    .then((supabase) => supabase.rpc("mark_delivered", conversationId ? { cid: conversationId } : {}))
+    .then(async (supabase) => {
+      // After a session ends in an open tab the call would go out as a visitor and be refused.
+      if (!(await supabase.auth.getSession()).data.session) return;
+      await supabase.rpc("mark_delivered", conversationId ? { cid: conversationId } : {});
+    })
     .catch(() => {});
 }
 const MAX_TOASTS = 3;
