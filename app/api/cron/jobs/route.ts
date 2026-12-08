@@ -16,6 +16,13 @@ export async function GET(req: Request) {
   const wanted = Buffer.from(secret);
   if (!secret || given.length !== wanted.length || !timingSafeEqual(given, wanted)) return new NextResponse("forbidden", { status: 403 });
   if (process.env.JOBS_AUTO_IMPORT === "off") return NextResponse.json({ ok: true, jobs: "off" });
-  const jobs = await importEmploiCi().catch((e: unknown) => ({ ok: false, error: String(e) }));
+  const jobs = await importEmploiCi().catch((e: unknown) => ({ ok: false as const, error: String(e) }));
+  // A failed reading (the board refusing us, a page we can't read) must show in the runtime errors,
+  // or nobody sees that the list stopped being refreshed.
+  if (!jobs.ok) {
+    console.error("cron jobs: Emploi.ci reading failed:", jobs.error);
+    return NextResponse.json({ ok: false, jobs }, { status: 502 });
+  }
+  console.log("cron jobs:", JSON.stringify(jobs));
   return NextResponse.json({ ok: true, jobs });
 }
