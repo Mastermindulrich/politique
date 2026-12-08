@@ -7,6 +7,7 @@ import { haptic } from "@/lib/haptics";
 import { rememberLang } from "../lang-switch";
 import { isNativeApp } from "@/lib/native";
 import { afterActions } from "@/lib/nav-settle";
+import { saveTourPlace } from "@/lib/guide";
 import { I } from "../ui/icons";
 import { AppIcon, Confetti, Emoji, FINGER, FingerDot, Skyline, type Finger } from "./sim";
 import { CallScene, LiveScene, WidgetScene, type SceneProps } from "./scenes";
@@ -453,7 +454,7 @@ function Fit({ w, h, room, children }: { w: number; h: number; room: number; chi
   );
 }
 
-export default function Tour({ lang: start, name, auto, onClose }: { lang: "fr" | "en"; name: string; auto: boolean; onClose: (why: TourEnd, at: number, of: number) => void }) {
+export default function Tour({ lang: start, name, auto, from = 0, onClose }: { lang: "fr" | "en"; name: string; auto: boolean; from?: number; onClose: (why: TourEnd, at: number, of: number) => void }) {
   // Starts in the member's language. The first card's FR / EN switch changes the language of the
   // whole app, not just the tour, so the choice stays everywhere afterwards.
   const [lang, setLang] = useState(start);
@@ -579,6 +580,8 @@ export default function Tour({ lang: start, name, auto, onClose }: { lang: "fr" 
       const L = live.current;
       const step = steps[to];
       if (!step) return;
+      // Where we are heading is kept first: a page reload on the way resumes there.
+      saveTourPlace(to, auto);
       const my = ++L.run;
       const alive = () => my === L.run;
       const moved = Boolean(step.path && window.location.pathname !== step.path);
@@ -609,7 +612,7 @@ export default function Tour({ lang: start, name, auto, onClose }: { lang: "fr" 
       setTrip(null);
       setAt(to);
     },
-    [names, steps, travel],
+    [auto, names, steps, travel],
   );
 
   const close = useCallback(
@@ -686,7 +689,7 @@ export default function Tour({ lang: start, name, auto, onClose }: { lang: "fr" 
     const html = document.documentElement;
     html.classList.add("guide-open");
     setView({ w: window.innerWidth, h: window.innerHeight });
-    void go(0);
+    void go(Math.min(Math.max(0, from), steps.length - 1));
     const L = live.current;
     return () => {
       L.run++;

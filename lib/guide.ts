@@ -153,3 +153,42 @@ export function replayForReviewer(): boolean {
     return false;
   }
 }
+
+/**
+ * Where the tour is, for this tab only (sessionStorage), so a page that reloads in the middle of
+ * it does not end it. That happens: when the site is updated while a member is touring, the next
+ * change of screen comes back from the new version and Next.js loads the whole page again (the
+ * old screens' code is gone). The tour then opens again by itself at the same step. Kept for
+ * TOUR_RESUME_FOR, and cleared as soon as the tour closes in any way.
+ */
+const TOUR_RESUME = "guide-tour-resume";
+export const TOUR_RESUME_FOR = 15 * 60_000;
+export type TourResume = { at: number; auto: boolean; t: number };
+
+export function saveTourPlace(at: number, auto: boolean) {
+  try {
+    sessionStorage.setItem(TOUR_RESUME, JSON.stringify({ at, auto, t: Date.now() } satisfies TourResume));
+  } catch {}
+}
+
+export function clearTourPlace() {
+  try {
+    sessionStorage.removeItem(TOUR_RESUME);
+  } catch {}
+}
+
+/** The step a tour that was cut short by a page reload was on, if it was recent. */
+export function tourPlace(): TourResume | null {
+  try {
+    const raw = sessionStorage.getItem(TOUR_RESUME);
+    if (!raw) return null;
+    const s = JSON.parse(raw) as TourResume;
+    if (!Number.isInteger(s.at) || s.at < 0 || !(Date.now() - s.t < TOUR_RESUME_FOR)) {
+      sessionStorage.removeItem(TOUR_RESUME);
+      return null;
+    }
+    return { at: s.at, auto: Boolean(s.auto), t: s.t };
+  } catch {
+    return null;
+  }
+}

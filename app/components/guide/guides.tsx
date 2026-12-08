@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { isNativeApp, reportNative } from "@/lib/native";
 import {
   NEW_OPENING_AFTER,
@@ -13,6 +13,7 @@ import {
   TOUR_KEY,
   WHATS_NEW,
   WHATS_NEW_KEY,
+  clearTourPlace,
   guideDone,
   guideDue,
   guideShown,
@@ -21,6 +22,7 @@ import {
   openingUsed,
   replayForReviewer,
   takeOpening,
+  tourPlace,
 } from "@/lib/guide";
 import { useCalls } from "../call/call-provider";
 
@@ -29,7 +31,26 @@ const WhatsNew = dynamic(() => import("./whats-new"), { ssr: false });
 const Tour = dynamic(() => import("./tour"), { ssr: false });
 
 type Which = "news" | "tour";
-type Open = { which: Which; auto: boolean };
+type Open = { which: Which; auto: boolean; from?: number };
+
+/**
+ * A guide that breaks closes quietly instead of taking the page down with it (app/error.tsx would
+ * replace the whole screen). When it broke because its code was replaced by a site update, the page
+ * is loaded again once, and the tour picks up at the same step (lib/guide.ts tourPlace).
+ */
+class Quiet extends Component<{ children: ReactNode; onFail: (stale: boolean) => void }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(error: Error) {
+    console.error(error);
+    this.props.onFail(/ChunkLoadError|Loading chunk|Loading CSS chunk|dynamically imported module/i.test(`${error?.name} ${error?.message}`));
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 /** The app's own build number, from the native shell. Boxed: a Capacitor plugin is a thenable. */
 async function appBuild(): Promise<number> {
@@ -65,6 +86,12 @@ export function Guides({ lang, name }: { lang: "fr" | "en"; name: string }) {
   state.current.open = Boolean(open);
   state.current.path = pathname;
   state.current.busy = calls.busy;
+
+  // A tour cut short by a page reload (a site update while touring) comes back at the same step.
+  useEffect(() => {
+    const p = tourPlace();
+    if (p) setOpen({ which: "tour", auto: p.auto, from: p.at });
+  }, []);
 
   // Asked for by hand: Paramètres > Aide, and the last story ("Faire la visite guidée").
   useEffect(() => {
@@ -138,7 +165,10 @@ export function Guides({ lang, name }: { lang: "fr" | "en"; name: string }) {
 
   // A call wins over a guide: the guide steps aside and stays available.
   useEffect(() => {
-    if (calls.busy) setOpen(null);
+    if (calls.busy) {
+      clearTourPlace();
+      setOpen(null);
+    }
   }, [calls.busy]);
 
   if (!open) return null;
@@ -148,12 +178,30 @@ export function Guides({ lang, name }: { lang: "fr" | "en"; name: string }) {
     // Reaching the end, or "Ne plus afficher", settles it. "Passer" leaves it for the next opening.
     if (why === "done") guideDone(key, "end");
     else if (why === "never") guideDone(key, "never");
+    if (which === "tour") clearTourPlace();
     reportNative("guide", { guide: which, event: why, at, of, auto });
+    setOpen(null);
+  };
+
+  const failed = (which: Which) => (stale: boolean) => {
+    reportNative("guide", { guide: which, event: stale ? "stale-reload" : "error" });
+    if (stale) {
+      try {
+        const key = "pq-guide-reloaded";
+        if (Date.now() - Number(sessionStorage.getItem(key) || 0) > 60_000) {
+          sessionStorage.setItem(key, String(Date.now()));
+          window.location.reload();
+          return;
+        }
+      } catch {}
+    }
+    clearTourPlace();
     setOpen(null);
   };
 
   if (open.which === "news") {
     return (
+      <Quiet key="news" onFail={failed("news")}>
       <WhatsNew
         lang={lang}
         name={name}
@@ -165,7 +213,12 @@ export function Guides({ lang, name }: { lang: "fr" | "en"; name: string }) {
           setOpen({ which: "tour", auto: false });
         }}
       />
+      </Quiet>
     );
   }
-  return <Tour lang={lang} name={name} auto={open.auto} onClose={finish("tour", open.auto)} />;
+  return (
+    <Quiet key="tour" onFail={failed("tour")}>
+      <Tour lang={lang} name={name} auto={open.auto} from={open.from} onClose={finish("tour", open.auto)} />
+    </Quiet>
+  );
 }
