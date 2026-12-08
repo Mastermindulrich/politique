@@ -647,8 +647,7 @@ export default function Tour({ lang: start, name, auto, onClose }: { lang: "fr" 
           height = b - t;
         }
       }
-      h.style.top = `${top}px`;
-      h.style.left = `${left}px`;
+      h.style.transform = `translate3d(${left}px, ${top}px, 0)`;
       h.style.width = `${width}px`;
       h.style.height = `${height}px`;
       // Round things (the publish button, a picture) get a round light.

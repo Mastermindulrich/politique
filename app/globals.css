@@ -1293,7 +1293,9 @@ html.glass-lite .fab-glass {
 /* The tour. The screen is dimmed by the shadow of a "hole" that sits over what is being explained
    and glides from one thing to the next; once it has arrived it follows its target frame by frame
    (is-tracking), so a page that is still loading or scrolling cannot leave it behind. */
-.gx-hole { position: fixed; z-index: 91; border-radius: 18px; box-shadow: 0 0 0 200vmax rgba(4,11,8,.74); pointer-events: none; transition: top .55s cubic-bezier(.2,.8,.2,1), left .55s cubic-bezier(.2,.8,.2,1), width .55s cubic-bezier(.2,.8,.2,1), height .55s cubic-bezier(.2,.8,.2,1), border-radius .4s, box-shadow .45s; }
+/* It sits at 0,0 and moves by transform: a light gliding across the screen is not a layout shift
+   (top/left moves counted as one: every new member's first visit reported CLS 1.0). */
+.gx-hole { position: fixed; top: 0; left: 0; z-index: 91; border-radius: 18px; box-shadow: 0 0 0 200vmax rgba(4,11,8,.74); pointer-events: none; will-change: transform; transition: transform .55s cubic-bezier(.2,.8,.2,1), width .55s cubic-bezier(.2,.8,.2,1), height .55s cubic-bezier(.2,.8,.2,1), border-radius .4s, box-shadow .45s; }
 .gx-hole.is-tracking { transition: border-radius .4s, box-shadow .45s; }
 /* On the way to another screen the dim lifts, so the menus being tapped and the screen arriving are seen. */
 .gx-hole.is-trip { box-shadow: 0 0 0 200vmax rgba(4,11,8,.34); }
