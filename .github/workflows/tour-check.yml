@@ -1,0 +1,53 @@
+# Walks the guided tour in a real browser on every pull request that touches the site: every step
+# must advance, Back must work across screens, and a reload in the middle (what a site update does
+# to a member who is touring) must bring the tour back at the same step. See tests/e2e/tour.e2e.cjs.
+# Runs against the local stand-in for Supabase (scripts/dev-backend.mjs): no secrets, no real data.
+name: Tour check
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["app/**", "lib/**", "public/**", "tests/e2e/**", "package.json", "package-lock.json", ".github/workflows/tour-check.yml"]
+
+concurrency:
+  group: tour-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: dev-anon
+      SUPABASE_SERVICE_ROLE_KEY: dev-service
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Playwright and its browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Local backend
+        run: |
+          node scripts/dev-backend.mjs > /tmp/backend.log 2>&1 &
+          for i in $(seq 1 90); do curl -s -o /dev/null http://localhost:54321 && break; sleep 1; done
+          timeout 180 bash -c 'until grep -q "seeded demo data" /tmp/backend.log; do sleep 1; done'
+      - run: npm run build
+      - name: Site
+        run: |
+          npx next start -p 3100 > /tmp/site.log 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:3100 && break; sleep 1; done
+      - name: Walk the tour
+        run: node tests/e2e/tour.e2e.cjs
+      - name: Logs
+        if: failure()
+        run: tail -n 80 /tmp/backend.log /tmp/site.log
