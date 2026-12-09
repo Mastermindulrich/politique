@@ -30,6 +30,9 @@ const config: CapacitorConfig = {
   android: {
     allowMixedContent: false,
     captureInput: true,
+    // "PolitiqueAndroid/2": this build draws its own notifications, follows the back gesture and
+    // has the app's shell plugin (the site reads it: lib/native.ts, app/components/shell).
+    appendUserAgent: "PolitiqueApp/1.0 PolitiqueAndroid/2",
   },
   ios: {
     contentInset: "never",
@@ -40,6 +43,9 @@ const config: CapacitorConfig = {
     limitsNavigationsToAppBoundDomains: true,
   },
   plugins: {
+    // Back is handled by the app itself on Android (MainActivity.java): it asks the page first,
+    // and on the first screen leaves it to Android, which shows the home screen behind the app.
+    App: { disableBackButtonHandler: true },
     SystemBars: { insetsHandling: "native", initialViewportFitValueHint: "cover" },
     SplashScreen: {
       // The page hides the splash as soon as it is painted (app/components/shell/in-app.tsx);

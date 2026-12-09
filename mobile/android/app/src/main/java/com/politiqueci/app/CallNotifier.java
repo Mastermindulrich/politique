@@ -6,6 +6,7 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.media.AudioAttributes;
 import android.media.RingtoneManager;
 import android.net.Uri;
@@ -13,6 +14,8 @@ import android.os.Build;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.app.Person;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.drawable.IconCompat;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Map;
@@ -52,11 +55,10 @@ public final class CallNotifier {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager nm = ctx.getSystemService(NotificationManager.class);
         if (nm == null) return;
-        // The channel shows in the phone's notification settings, so it is named in the phone's
-        // language: English when the phone is in English, French for everything else.
-        boolean en = "en".equals(java.util.Locale.getDefault().getLanguage());
-        String name = en ? "Calls" : "Appels";
-        String about = en ? "Incoming voice and video calls" : "Appels audio et vidéo entrants";
+        // The channel shows in the phone's notification settings: named in the member's language on
+        // POLITIQUE, or the phone's before anyone has signed in (Shared.lang).
+        String name = Shared.text(ctx, R.string.ch_calls);
+        String about = Shared.text(ctx, R.string.ch_calls_about);
         NotificationChannel existing = nm.getNotificationChannel(CHANNEL);
         if (existing != null) {
             // A channel that exists keeps its sound and importance; its name and description may follow the language.
@@ -110,10 +112,14 @@ public final class CallNotifier {
         Intent declineIntent = new Intent(ctx, CallActionReceiver.class).setAction(ACTION_DECLINE).putExtra("call_id", callId);
         PendingIntent decline = PendingIntent.getBroadcast(ctx, id + 2, declineIntent, piFlags());
 
-        Person person = new Person.Builder().setName(caller).setImportant(true).build();
+        Person.Builder who = new Person.Builder().setName(caller).setImportant(true);
+        // The caller's photo on the ringing screen, when it arrives quickly; the ring never waits long for it.
+        Bitmap face = Shared.circle(Shared.photo(d.get("avatar"), 256, 2500), 192);
+        if (face != null) who.setIcon(IconCompat.createWithBitmap(face));
+        Person person = who.build();
         NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_politique)
-            .setColor(0xFFF07C00)
+            .setColor(ContextCompat.getColor(ctx, R.color.notificationAccent))
             .setContentTitle(title)
             .setContentText(body)
             .setCategory(NotificationCompat.CATEGORY_CALL)
@@ -150,9 +156,13 @@ public final class CallNotifier {
     /** The page to open for a call, on the same site the app is showing. */
     static String target(String serverUrl, String path, String callId, boolean answer) {
         Uri base = Uri.parse(serverUrl);
-        String origin = base.getScheme() + "://" + base.getAuthority();
-        String p = path != null && path.startsWith("/") ? path : "/messages";
+        return base.getScheme() + "://" + base.getAuthority() + path(path, callId, answer);
+    }
+
+    /** The same page as a path of the site: the conversation, with the call to ring or pick up. */
+    static String path(String path, String callId, boolean answer) {
+        String p = path != null && path.startsWith("/") && !path.startsWith("//") ? path : "/messages";
         String sep = p.contains("?") ? "&" : "?";
-        return origin + p + sep + "call=" + Uri.encode(callId) + (answer ? "&answer=1" : "");
+        return p + sep + "call=" + Uri.encode(callId) + (answer ? "&answer=1" : "");
     }
 }
