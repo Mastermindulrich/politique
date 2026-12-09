@@ -22,7 +22,7 @@ export default async function GroupInfoPage({ params }: { params: Promise<{ id: 
   if (!c.is_group) redirect(`/messages/${id}`);
   const [photos, media] = await Promise.all([signGroupPhotos(supabase, [c]), fetchSharedMedia(supabase, id)]);
   const g = groupWords(viewer.lang);
-  const me = c.members.find((m) => m.user_id === viewer.id) as (typeof c.members)[number] & { muted?: boolean; muted_until?: string | null };
+  const me = data.me;
   const others = c.members.filter((m) => m.user_id !== viewer.id);
   const title = c.title ?? (others.map((o) => o.profile.display_name).join(", ") || social(viewer.lang).messages.emptyGroup);
   return (
@@ -45,6 +45,7 @@ export default async function GroupInfoPage({ params }: { params: Promise<{ id: 
         }}
         members={c.members.map((m) => ({ ...m.profile, role: m.role ?? "member", joined_at: m.joined_at ?? null }))}
         mute={{ muted: isMuted(me), until: isMuted(me) ? me?.muted_until ?? null : null }}
+        left={Boolean(c.left_at)}
         media={media.items.map((i) => ({ id: `${i.message_id}:${i.a.path}`, url: media.urls[i.a.path] ?? null, kind: i.a.type, name: i.a.name ?? "" }))}
       />
     </>

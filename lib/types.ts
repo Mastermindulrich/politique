@@ -282,6 +282,8 @@ export type Conversation = {
   muted_until?: string | null;
   /** A short-lived link to the group's photo. */
   photo_url?: string | null;
+  /** When the viewer left this group or was removed from it: they read it up to then (0033). */
+  left_at?: string | null;
 };
 
 /** One photo or file sent in a direct message (private bucket "politique-dm"). */

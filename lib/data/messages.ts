@@ -15,6 +15,8 @@ type Member = {
   pinned_at?: string | null;
   archived_at?: string | null;
   marked_unread?: boolean;
+  /** Left the group or was removed (0033): reads it up to then, no longer a member. */
+  left_at?: string | null;
 };
 
 export async function fetchConversations(supabase: SupabaseClient, viewerId: string): Promise<Conversation[]> {
@@ -26,7 +28,8 @@ export async function fetchConversations(supabase: SupabaseClient, viewerId: str
   const [convRes, memRes] = await Promise.all([
     // A one-to-one conversation shows up with its first message; a group as soon as it exists.
     supabase.from("conversations").select("*").in("id", ids).or("last_message_at.not.is.null,is_group.eq.true").order("last_message_at", { ascending: false, nullsFirst: true }).limit(50),
-    supabase.from("conversation_members").select("conversation_id, user_id, last_read_at, read_receipt_at, muted, muted_until, pinned_at, archived_at, marked_unread").in("conversation_id", ids),
+    supabase.from("conversation_members").select("conversation_id, user_id, last_read_at, read_receipt_at, muted, muted_until, pinned_at, archived_at, marked_unread, left_at").in("conversation_id", ids)
+      .then((r: { data: unknown; error: unknown }) => (r.error ? supabase.from("conversation_members").select("conversation_id, user_id, last_read_at, read_receipt_at, muted, muted_until, pinned_at, archived_at, marked_unread").in("conversation_id", ids) : r)),
   ]);
   if (convRes.error) throw new Error(`conversations: ${convRes.error.message}`);
   const convs = (convRes.data ?? []) as Omit<Conversation, "members">[];
@@ -40,12 +43,18 @@ export async function fetchConversations(supabase: SupabaseClient, viewerId: str
   const rows = convs.map((c, i) => {
     // The viewer's own view of this conversation: pinned, archived, muted, unread again.
     const me = members.find((m) => m.conversation_id === c.id && m.user_id === viewerId);
+    const last = (lasts[i].data as Conversation["last_message"]) ?? null;
+    const left = me?.left_at ?? null;
     return {
       ...c,
+      // A group the viewer has left is dated by the last thing they could read in it.
+      last_message_at: left ? last?.created_at ?? left : c.last_message_at,
+      left_at: left,
       members: members
-        .filter((m) => m.conversation_id === c.id)
+        // Who is in it today, and the viewer (their read mark keeps the unread dot right).
+        .filter((m) => m.conversation_id === c.id && (!m.left_at || m.user_id === viewerId))
         .map((m) => ({ user_id: m.user_id, last_read_at: m.last_read_at, read_receipt_at: m.read_receipt_at ?? null, profile: authors.get(m.user_id) ?? { id: m.user_id, handle: "compte", display_name: "Compte", avatar_url: null, verified: false, account_type: "citoyen" as const } })),
-      last_message: (lasts[i].data as Conversation["last_message"]) ?? null,
+      last_message: last,
       pinned_at: me?.pinned_at ?? null,
       archived_at: me?.archived_at ?? null,
       marked_unread: Boolean(me?.marked_unread),
@@ -114,6 +123,8 @@ export async function markDelivered(supabase: SupabaseClient, conversationId?: s
  * 0032, delivered_at with 0026: without them, the rest.
  */
 async function conversationMembers(supabase: SupabaseClient, id: string) {
+  const history = await supabase.from("conversation_members").select("conversation_id, user_id, last_read_at, read_receipt_at, delivered_at, role, joined_at, muted, muted_until, left_at").eq("conversation_id", id);
+  if (!history.error) return history;
   const groups = await supabase.from("conversation_members").select("conversation_id, user_id, last_read_at, read_receipt_at, delivered_at, role, joined_at, muted, muted_until").eq("conversation_id", id);
   if (!groups.error) return groups;
   const full = await supabase.from("conversation_members").select("conversation_id, user_id, last_read_at, read_receipt_at, delivered_at").eq("conversation_id", id);
@@ -130,12 +141,17 @@ export async function fetchConversation(supabase: SupabaseClient, id: string, vi
   if (convRes.error && convRes.error.code !== "22P02") throw new Error(`conversation: ${convRes.error.message}`);
   if (msgRes.error) throw new Error(`messages: ${msgRes.error.message}`);
   if (!convRes.data) return null;
-  const members = (memRes.data ?? []) as { user_id: string; last_read_at: string | null; read_receipt_at: string | null; delivered_at?: string | null; role?: "admin" | "member"; joined_at?: string; muted?: boolean; muted_until?: string | null }[];
-  if (!members.some((m) => m.user_id === viewerId)) return null;
+  const rows = (memRes.data ?? []) as { user_id: string; last_read_at: string | null; read_receipt_at: string | null; delivered_at?: string | null; role?: "admin" | "member"; joined_at?: string; muted?: boolean; muted_until?: string | null; left_at?: string | null }[];
+  // The viewer's own row, there too after they left a group (they read it up to then).
+  const me = rows.find((m) => m.user_id === viewerId);
+  if (!me) return null;
+  const members = rows.filter((m) => !m.left_at);
   const authors = await fetchAuthors(supabase, members.map((m) => m.user_id));
   return {
+    me,
     conversation: {
       ...(convRes.data as Omit<Conversation, "members">),
+      left_at: me.left_at ?? null,
       members: members.map((m) => ({ ...m, profile: authors.get(m.user_id)! })).filter((m) => m.profile),
     } as Conversation,
     messages: ((msgRes.data ?? []) as Message[]).reverse(),

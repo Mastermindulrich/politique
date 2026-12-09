@@ -315,7 +315,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     }
     // How far the others have read. Read here rather than only over Realtime: whether this table
     // is published is not something the chat should depend on for a tick.
-    void supabaseBrowser().from("conversation_members").select("user_id, read_receipt_at, delivered_at").eq("conversation_id", conversationId).then(({ data: mem }: { data: { user_id: string; read_receipt_at: string | null; delivered_at: string | null }[] | null }) => {
+    void supabaseBrowser().from("conversation_members").select("user_id, read_receipt_at, delivered_at").eq("conversation_id", conversationId).is("left_at", null).then(({ data: mem }: { data: { user_id: string; read_receipt_at: string | null; delivered_at: string | null }[] | null }) => {
       if (!mem) return;
       const others = mem.filter((m) => m.user_id !== viewerId);
       setReads(Object.fromEntries(others.map((m) => [m.user_id, m.read_receipt_at])));
@@ -358,9 +358,16 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       .on("postgres_changes", { event: "INSERT", schema: "politique", table: "message_reactions", filter: `conversation_id=eq.${conversationId}` }, onReactionRow)
       .on("postgres_changes", { event: "UPDATE", schema: "politique", table: "message_reactions", filter: `conversation_id=eq.${conversationId}` }, onReactionRow)
       // How far another member has read, when they let it be shown.
-      .on("postgres_changes", { event: "UPDATE", schema: "politique", table: "conversation_members", filter: `conversation_id=eq.${conversationId}` }, (payload: { new: { user_id?: string; read_receipt_at?: string | null; delivered_at?: string | null } }) => {
+      .on("postgres_changes", { event: "UPDATE", schema: "politique", table: "conversation_members", filter: `conversation_id=eq.${conversationId}` }, (payload: { new: { user_id?: string; read_receipt_at?: string | null; delivered_at?: string | null; left_at?: string | null } }) => {
         const r = payload.new;
         if (!r?.user_id || r.user_id === viewerId) return;
+        // Someone who left no longer counts for the ticks (0033).
+        if (r.left_at) {
+          const drop = <T,>(cur: Record<string, T>) => { const next = { ...cur }; delete next[r.user_id!]; return next; };
+          setReads(drop);
+          setDelivered(drop);
+          return;
+        }
         setReads((cur) => ({ ...cur, [r.user_id!]: r.read_receipt_at ?? null }));
         if ("delivered_at" in r) setDelivered((cur) => ({ ...cur, [r.user_id!]: r.delivered_at ?? null }));
       })

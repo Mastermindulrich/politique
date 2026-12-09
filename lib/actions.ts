@@ -626,7 +626,8 @@ export async function forwardTargets(): Promise<Result<{ items: { id: string; ti
   return {
     ok: true,
     data: {
-      items: convs.map((c) => {
+      // Only where the viewer can still write.
+      items: convs.filter((c) => !c.left_at).map((c) => {
         const others = c.members.filter((m) => m.user_id !== viewer.id);
         return { id: c.id, title: c.title ?? (others.map((o) => o.profile.display_name).join(", ") || "—"), group: c.is_group };
       }),

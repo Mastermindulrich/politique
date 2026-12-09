@@ -27,7 +27,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
   const [urls, reactions, photos] = await Promise.all([signAttachments(supabase, data.messages), fetchReactions(supabase, id, data.messages), signGroupPhotos(supabase, [data.conversation])]);
   // How far the viewer had read before this visit: the chat opens on the first message they had
   // not seen, so it has to be read before it is overwritten below.
-  const me = data.conversation.members.find((m) => m.user_id === viewer.id);
+  const me = data.me;
   const lastReadAt = me?.last_read_at ?? null;
   const reads = Object.fromEntries(
     data.conversation.members.filter((m) => m.user_id !== viewer.id).map((m) => [m.user_id, m.read_receipt_at ?? null]),
@@ -46,8 +46,10 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
   const title = data.conversation.title ?? (others.map((o) => o.profile.display_name).join(", ") || (group ? s.messages.emptyGroup : g.deletedAccount));
   const photo = data.conversation.photo_path ? photos[data.conversation.photo_path] ?? null : null;
   const admin = me?.role === "admin";
+  // Left the group or removed from it: read only, up to then, as on WhatsApp (0033).
+  const left = Boolean(data.conversation.left_at);
   // Under the group's name, who is in it, as on WhatsApp: "Awa, Yao, Vous".
-  const names = [...others.map((o) => o.profile.display_name.split(" ")[0]), g.you].join(", ");
+  const names = left ? g.notMemberShort : [...others.map((o) => o.profile.display_name.split(" ")[0]), g.you].join(", ");
   // A group whose admins keep the floor: the message box gives way to a line saying so.
   const canSend = !group || !data.conversation.send_admins_only || admin;
 
@@ -90,7 +92,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
         <div className="ml-auto flex flex-none items-center gap-1">
           <ChatSearch conversationId={id} viewerId={viewer.id} lang={viewer.lang} people={data.conversation.members.map((m) => m.profile)} />
           {!group && others.length === 1 && other && <CallButtons conversationId={id} peer={{ id: other.id, display_name: other.display_name, handle: other.handle, avatar_url: other.avatar_url }} lang={viewer.lang} />}
-          {group && others.length > 0 && <GroupCallButtons conversationId={id} title={data.conversation.title ?? null} lang={viewer.lang} />}
+          {group && !left && others.length > 0 && <GroupCallButtons conversationId={id} title={data.conversation.title ?? null} lang={viewer.lang} />}
         </div>
       </div>
       <Chat
@@ -107,8 +109,8 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
         receipts={receipts}
         initialDelivered={delivered}
         isGroup={group}
-        canSend={canSend && (group || Boolean(other))}
-        closedNote={!canSend ? g.onlyAdminsSend : !group && !other ? g.deletedHint : null}
+        canSend={!left && canSend && (group || Boolean(other))}
+        closedNote={left ? g.notMember : !canSend ? g.onlyAdminsSend : !group && !other ? g.deletedHint : null}
       />
     </ChatViewport>
   );

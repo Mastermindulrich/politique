@@ -98,7 +98,9 @@ await as(awa, () => sql(`select set_group_admin($1, $2, true)`, [g, yao]));
 assert((await role(g, yao)) === "admin", "an admin names another");
 await fails(() => as(yao, () => sql(`select remove_group_member($1, $2)`, [g, awa])), "removing the group's creator");
 await as(yao, () => sql(`select remove_group_member($1, $2)`, [g, aya]));
-assert((await role(g, aya)) === null && (await lines(g)).at(-1).e === "removed", "an admin removes a member, with a line");
+const leftAt = async (cid, uid) => (await one(`select left_at from conversation_members where conversation_id = $1 and user_id = $2`, [cid, uid]))?.left_at ?? null;
+assert((await leftAt(g, aya)) !== null && (await lines(g)).at(-1).e === "removed", "an admin removes a member, with a line");
+const ayaNotes = await notes(aya, g);
 await fails(() => as(aya, () => sql(`insert into messages (conversation_id, sender_id, text) values ($1, $2, 'Hé')`, [g, aya])), "someone removed writing");
 
 // --- Mentions and timed mute --------------------------------------------------------------
@@ -113,13 +115,49 @@ before = await notes(kof, g);
 await as(awa, () => sql(`insert into messages (conversation_id, sender_id, text) values ($1, $2, 'Et maintenant ?')`, [g, awa]));
 assert((await notes(kof, g)) === before + 1, "a mute whose time is up no longer counts");
 
-// --- Leaving: someone stays in charge, an empty group goes --------------------------------
+// --- Reading from joining until leaving (0033) --------------------------------------------
+const seen = async (uid, cid) => (await as(uid, () => sql(`select text, kind, meta from messages where conversation_id = $1 order by created_at, id`, [cid]))).rows;
+const ayaSees = await seen(aya, g);
+assert(ayaSees.some((m) => m.text === "Réunion samedi"), "someone removed still reads what came before");
+assert(ayaSees.at(-1).kind === "system" && ayaSees.at(-1).meta.e === "removed", "down to the line that says they were removed");
+assert(!ayaSees.some((m) => m.text === "Tout le monde ?"), "but nothing written after");
+assert(await as(aya, () => one(`select title from conversations where id = $1`, [g])), "the group stays in their list");
+assert((await notes(aya, g)) === ayaNotes, "and they were not notified of what followed");
+const ayaRow = await one(`select cm.last_read_at, c.last_message_at from conversation_members cm join conversations c on c.id = cm.conversation_id where cm.conversation_id = $1 and cm.user_id = $2`, [g, aya]);
+assert(String(ayaRow.last_read_at) === String(ayaRow.last_message_at), "nothing after they left counts as unread");
+const firstMsg = (await one(`select id from messages where conversation_id = $1 and text = 'Réunion samedi'`, [g])).id;
+await fails(() => as(aya, () => sql(`select set_message_reaction($1, '👍')`, [firstMsg])), "someone removed reacting");
+await fails(() => as(aya, () => sql(`select update_group_info($1, 'title', 'X')`, [g])), "someone removed renaming");
+await as(aya, () => sql(`select delete_message($1, false)`, [firstMsg]));
+assert(!(await seen(aya, g)).some((m) => m.text === "Réunion samedi"), "someone removed can still delete a message for themselves");
+// Kofi joined after "Réunion samedi": he reads from the moment he was added.
+const kofSees = await seen(kof, g);
+assert(kofSees[0].kind === "system" && kofSees[0].meta.e === "added", "someone added reads from the line that adds them");
+assert(!kofSees.some((m) => m.meta?.e === "created"), "and nothing from before");
+// Added back: reads again from now on, and is a member again.
+await as(awa, () => sql(`select add_group_members($1, $2)`, [g, [aya]]));
+assert((await leftAt(g, aya)) === null, "someone added back is a member again");
+await as(aya, () => sql(`insert into messages (conversation_id, sender_id, text) values ($1, $2, 'Me revoilà')`, [g, aya]));
+assert(!(await seen(aya, g)).some((m) => m.text === "Et maintenant ?"), "and does not read what was said while away");
+
+// --- Leaving: someone stays in charge, the group stays read only, then goes ------------------
 await as(awa, () => sql(`select leave_conversation($1)`, [g]));
 await as(yao, () => sql(`select leave_conversation($1)`, [g]));
-assert((await role(g, kof)) === "admin", "the last admin leaving hands the group on");
+assert((await role(g, kof)) === "admin" || (await role(g, aya)) === "admin", "the last admin leaving hands the group on");
 assert((await lines(g)).at(-1).e === "left", "leaving has its line");
+assert((await seen(awa, g)).some((m) => m.text === "Me revoilà"), "someone who left reads up to the moment they left");
+await as(kof, () => sql(`insert into messages (conversation_id, sender_id, text) values ($1, $2, 'Plus que nous')`, [g, kof]));
+assert(!(await seen(awa, g)).some((m) => m.text === "Plus que nous"), "and nothing after");
+await fails(() => as(awa, () => sql(`insert into messages (conversation_id, sender_id, text) values ($1, $2, 'Hé')`, [g, awa])), "someone who left writing");
+await fails(() => as(awa, () => sql(`select add_group_members($1, $2)`, [g, [awa]])), "someone who left adding themselves back");
+await fails(() => as(kof, () => sql(`select forget_conversation($1)`, [g])), "a member deleting the group without leaving");
+await as(awa, () => sql(`select forget_conversation($1)`, [g]));
+assert(!(await as(awa, () => one(`select 1 x from conversations where id = $1`, [g]))), "someone who left deletes it from their list");
 await as(kof, () => sql(`select leave_conversation($1)`, [g]));
-assert(!(await one(`select 1 x from conversations where id = $1`, [g])), "a group everyone left goes away");
+await as(aya, () => sql(`select leave_conversation($1)`, [g]));
+assert(await one(`select 1 x from conversations where id = $1`, [g]), "a group everyone left stays for those who still read it");
+for (const u of [yao, kof, aya]) await as(u, () => sql(`select forget_conversation($1)`, [g]));
+assert(!(await one(`select 1 x from conversations where id = $1`, [g])), "and goes once nobody keeps it");
 
 // --- Account deletion (Ulrich's "New group") ----------------------------------------------
 const dm1 = (await as(zie, () => one(`select get_or_create_dm($1) id`, [awa]))).id;

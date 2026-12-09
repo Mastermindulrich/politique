@@ -16,6 +16,7 @@ export default async function AddMembersPage({ params }: { params: Promise<{ id:
   if (!viewer) redirect("/connexion?stale=1");
   const data = await fetchConversation(await createClient(), id, viewer.id);
   if (!data || !data.conversation.is_group) notFound();
+  if (data.conversation.left_at) redirect(`/messages/${id}/infos`);
   return (
     <>
       <PageHeader title={groupWords(viewer.lang).addTitle} back={`/messages/${id}/infos`} />

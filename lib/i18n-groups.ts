@@ -22,9 +22,12 @@ const fr = {
   everyone: "Tous les membres", adminsOnly: "Admins seulement",
   addMember: "Ajouter des membres", admin: "Admin", creator: "Créateur",
   message: (n: string) => `Écrire à ${n}`, viewProfile: "Voir le profil", makeAdmin: "Nommer admin du groupe", dismissAdmin: "Retirer des admins", remove: (n: string) => `Retirer ${n}`,
-  removeConfirm: (n: string) => `Retirer ${n} du groupe ?`, removeHint: "Cette personne ne verra plus les messages du groupe.",
-  leave: "Quitter le groupe", leaveConfirm: "Quitter ce groupe ?", leaveHint: "Vous ne verrez plus ses messages. Si vous êtes le seul admin, le membre le plus ancien le devient.",
-  leaveLast: "Vous êtes le dernier membre : le groupe sera supprimé.",
+  removeConfirm: (n: string) => `Retirer ${n} du groupe ?`, removeHint: "Cette personne gardera ce qui a été écrit jusqu'ici, mais ne verra plus les nouveaux messages.",
+  leave: "Quitter le groupe", leaveConfirm: "Quitter ce groupe ?", leaveHint: "Vous gardez ce qui a été écrit jusqu'ici, sans voir les nouveaux messages. Si vous êtes le seul admin, le membre le plus ancien le devient.",
+  leaveLast: "Vous êtes le dernier membre. Vous gardez ce qui a été écrit jusqu'ici.",
+  notMember: "Vous ne pouvez plus envoyer de messages à ce groupe, car vous n'en faites plus partie.",
+  notMemberShort: "Vous ne faites plus partie de ce groupe",
+  forget: "Supprimer le groupe", forgetConfirm: "Supprimer ce groupe ?", forgetHint: "Le groupe et ses messages disparaîtront de votre liste. C'est définitif.",
   onlyAdminsSend: "Seuls les admins peuvent envoyer des messages.",
   add: (n: number) => `Ajouter (${n})`, addTitle: "Ajouter des membres", already: "Déjà dans le groupe", full: "Un groupe compte 50 membres au maximum.",
   deletedAccount: "Compte supprimé", deletedHint: "Ce compte a été supprimé. Ses messages ont disparu avec lui.",
@@ -54,9 +57,12 @@ const en: typeof fr = {
   everyone: "All members", adminsOnly: "Only admins",
   addMember: "Add members", admin: "Admin", creator: "Creator",
   message: (n: string) => `Message ${n}`, viewProfile: "View profile", makeAdmin: "Make group admin", dismissAdmin: "Dismiss as admin", remove: (n: string) => `Remove ${n}`,
-  removeConfirm: (n: string) => `Remove ${n} from the group?`, removeHint: "They will no longer see the group's messages.",
-  leave: "Leave group", leaveConfirm: "Leave this group?", leaveHint: "You will no longer see its messages. If you are the only admin, the longest-standing member becomes admin.",
-  leaveLast: "You are the last member: the group will be deleted.",
+  removeConfirm: (n: string) => `Remove ${n} from the group?`, removeHint: "They keep what was written so far, but won't see new messages.",
+  leave: "Leave group", leaveConfirm: "Leave this group?", leaveHint: "You keep what was written so far, without seeing new messages. If you are the only admin, the longest-standing member becomes admin.",
+  leaveLast: "You are the last member. You keep what was written so far.",
+  notMember: "You can't send messages to this group because you're no longer a member.",
+  notMemberShort: "You're no longer a member of this group",
+  forget: "Delete group", forgetConfirm: "Delete this group?", forgetHint: "The group and its messages will leave your list. This can't be undone.",
   onlyAdminsSend: "Only admins can send messages.",
   add: (n: number) => `Add (${n})`, addTitle: "Add members", already: "Already in the group", full: "A group has 50 members at most.",
   deletedAccount: "Deleted account", deletedHint: "This account was deleted. Its messages went with it.",
@@ -93,8 +99,10 @@ export function eventText(ev: GroupEvent | null | undefined, actor: string | nul
     case "created":
       return fr ? `${who} ${you ? "avez" : "a"} créé le groupe${v ? ` « ${v} »` : ""}` : `${who} created the group${v ? ` "${v}"` : ""}`;
     case "added":
+      if (fr && !you && names.length === 1 && names[0] === "vous") return `${who} vous a ajouté`;
       return fr ? `${who} ${you ? "avez" : "a"} ajouté ${list(names, lang)}` : `${who} added ${list(names, lang)}`;
     case "removed":
+      if (fr && !you && names.length === 1 && names[0] === "vous") return `${who} vous a retiré`;
       return fr ? `${who} ${you ? "avez" : "a"} retiré ${list(names, lang)}` : `${who} removed ${list(names, lang)}`;
     case "left":
       return fr ? `${who} ${you ? "avez" : "a"} quitté le groupe` : `${who} left`;

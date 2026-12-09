@@ -17,7 +17,7 @@ import { prepare, upload } from "@/lib/dm-upload";
 import { groupWords } from "@/lib/i18n-groups";
 import { errorText } from "@/lib/i18n-social";
 import { useSafeTransition } from "@/lib/safe-transition";
-import { leaveConversation, muteConversation, removeGroupMember, setGroupAdmin, setGroupSettings, updateGroupInfo } from "@/lib/social-actions";
+import { forgetConversation, leaveConversation, muteConversation, removeGroupMember, setGroupAdmin, setGroupSettings, updateGroupInfo } from "@/lib/social-actions";
 import type { FeedPost } from "@/lib/types";
 
 type Member = FeedPost["author"] & { role: "admin" | "member"; joined_at: string | null };
@@ -35,13 +35,15 @@ type Group = {
 };
 type Media = { id: string; url: string | null; kind: "image" | "file"; name: string };
 
-export function GroupInfo({ lang, viewerId, conversation: c, members, mute, media }: {
+export function GroupInfo({ lang, viewerId, conversation: c, members, mute, media, left = false }: {
   lang: "fr" | "en";
   viewerId: string;
   conversation: Group;
   members: Member[];
   mute: { muted: boolean; until: string | null };
   media: Media[];
+  /** The viewer left this group or was removed: they read it, and only that (0033). */
+  left?: boolean;
 }) {
   const g = groupWords(lang);
   const router = useRouter();
@@ -50,9 +52,9 @@ export function GroupInfo({ lang, viewerId, conversation: c, members, mute, medi
   const calls = useCalls();
   const [pending, start] = useSafeTransition();
   const me = members.find((m) => m.id === viewerId);
-  const admin = me?.role === "admin";
-  const canEdit = admin || !c.infoAdminsOnly;
-  const canAdd = admin || !c.addAdminsOnly;
+  const admin = !left && me?.role === "admin";
+  const canEdit = !left && (admin || !c.infoAdminsOnly);
+  const canAdd = !left && (admin || !c.addAdminsOnly);
   const [editing, setEditing] = useState<null | "title" | "description">(null);
   const [draft, setDraft] = useState("");
   const [sheet, setSheet] = useState<null | "photo" | "mute" | "info" | "send" | "add">(null);
@@ -107,6 +109,16 @@ export function GroupInfo({ lang, viewerId, conversation: c, members, mute, medi
     if (!ok) return;
     start(async () => {
       const r = await leaveConversation(c.id);
+      if (!r.ok) return fail(r.error);
+      router.replace("/messages");
+    });
+  }
+
+  async function forget() {
+    const ok = await ask({ title: g.forgetConfirm, body: g.forgetHint, confirm: g.forget, cancel: g.cancel, danger: true });
+    if (!ok) return;
+    start(async () => {
+      const r = await forgetConversation(c.id);
       if (!r.ok) return fail(r.error);
       router.replace("/messages");
     });
@@ -171,14 +183,14 @@ export function GroupInfo({ lang, viewerId, conversation: c, members, mute, medi
         <button type="button" disabled={!canEdit} onClick={() => { setDraft(c.named ? c.title : ""); setEditing("title"); }} className="mt-4 max-w-full text-center disabled:cursor-default">
           <h1 className="font-display text-[22px] font-bold leading-tight [overflow-wrap:anywhere]">{c.title}</h1>
         </button>
-        <p className="mt-1 text-[14px] text-muted">{g.group} · {g.members(members.length)}</p>
+        <p className="mt-1 text-[14px] text-muted">{left ? g.notMemberShort : `${g.group} · ${g.members(members.length)}`}</p>
       </section>
 
       {/* Call everyone, find people to add */}
       <div className="mx-3 mt-2 grid grid-cols-3 gap-2 sm:mx-4">
         {[
-          { label: g.audio, icon: <CallIcons.phoneOutline className="h-[22px] w-[22px]" />, on: () => calls.callGroup(c.id, false, c.named ? c.title : null), show: calls.enabled },
-          { label: g.video, icon: <CallIcons.video className="h-6 w-6" />, on: () => calls.callGroup(c.id, true, c.named ? c.title : null), show: calls.enabled },
+          { label: g.audio, icon: <CallIcons.phoneOutline className="h-[22px] w-[22px]" />, on: () => calls.callGroup(c.id, false, c.named ? c.title : null), show: calls.enabled && !left },
+          { label: g.video, icon: <CallIcons.video className="h-6 w-6" />, on: () => calls.callGroup(c.id, true, c.named ? c.title : null), show: calls.enabled && !left },
           { label: g.addMember, icon: <PlusPerson />, on: () => router.push(`/messages/${c.id}/ajouter`), show: canAdd },
         ].filter((x) => x.show).map((x) => (
           <button key={x.label} type="button" onClick={x.on} disabled={calls.busy && x.label !== g.addMember} className="flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-2xl bg-paper/70 text-[13px] font-semibold text-green-deep ring-1 ring-line/60 transition active:scale-95 disabled:opacity-40">
@@ -209,7 +221,7 @@ export function GroupInfo({ lang, viewerId, conversation: c, members, mute, medi
       </div>
 
       {/* Notifications */}
-      <div className={card}>
+      {!left && <div className={card}>
         <button type="button" onClick={() => setSheet("mute")} className={row}>
           <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><BellIcon off={mute.muted} /></span>
           <span className="min-w-0 flex-1">
@@ -218,7 +230,7 @@ export function GroupInfo({ lang, viewerId, conversation: c, members, mute, medi
           </span>
           {chevron}
         </button>
-      </div>
+      </div>}
 
       {/* Photos and files */}
       <div className={card}>
@@ -282,12 +294,19 @@ export function GroupInfo({ lang, viewerId, conversation: c, members, mute, medi
         </ul>
       </div>
 
-      {/* Leave */}
+      {/* Leave, or, once out of it, delete it from the list */}
       <div className={card}>
-        <button type="button" onClick={() => void leave()} disabled={pending} className={`${row} text-[#E5484D]`}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" /><path d="m10 16-4-4 4-4" /><path d="M6 12h10" /></svg>
-          <span className="text-[15px] font-semibold">{g.leave}</span>
-        </button>
+        {left ? (
+          <button type="button" onClick={() => void forget()} disabled={pending} className={`${row} text-[#E5484D]`}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16" /><path d="M9 7V4h6v3" /><path d="M6 7l1 13h10l1-13" /></svg>
+            <span className="text-[15px] font-semibold">{g.forget}</span>
+          </button>
+        ) : (
+          <button type="button" onClick={() => void leave()} disabled={pending} className={`${row} text-[#E5484D]`}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" /><path d="m10 16-4-4 4-4" /><path d="M6 12h10" /></svg>
+            <span className="text-[15px] font-semibold">{g.leave}</span>
+          </button>
+        )}
       </div>
 
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) setCropping(f); }} />

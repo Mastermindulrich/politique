@@ -133,6 +133,17 @@ export async function leaveConversation(conversationId: string): Promise<Result>
   return { ok: true };
 }
 
+/** Deleting a group one has left from one's list, for good (0033). */
+export async function forgetConversation(conversationId: string): Promise<Result> {
+  await viewerOrFail();
+  if (!UUID.test(conversationId)) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("forget_conversation", { cid: conversationId });
+  if (error) return { ok: false, error: error.message };
+  revalidatePath("/messages");
+  return { ok: true };
+}
+
 // ---------------------------------------------------------------------------
 // Group info, members and admins (migration 0032). The database decides who may (admins, the
 // group's own settings) and writes the line that tells the group.
