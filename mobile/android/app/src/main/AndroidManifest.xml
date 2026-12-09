@@ -61,12 +61,32 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="com.politiqueci.app" android:host="auth" />
             </intent-filter>
+            <!-- Conversations as people in the share sheet of other apps (res/xml/shortcuts.xml). -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
 
         <!--
+            A conversation in a bubble over other apps (BubbleActivity.java): the app's own screen,
+            started on that conversation. Android asks a bubble's screen to be resizable and
+            embeddable, and opens one per conversation (documentLaunchMode). Only the phone itself
+            may start it, from the conversation's notification.
+        -->
+        <activity
+            android:name=".BubbleActivity"
+            android:label="@string/title_activity_main"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|fontScale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:windowSoftInputMode="adjustResize"
+            android:allowEmbedded="true"
+            android:resizeableActivity="true"
+            android:documentLaunchMode="always"
+            android:exported="false" />
+
+        <!--
             "POLITIQUE" in other apps' share sheet (ShareActivity.java): text, a link or up to four
-            photos become a post. Its own task and no trace in the recent apps: it is a sheet over
-            the app the member is sharing from.
+            photos become a post, or a private message when the member picked one of their
+            conversations in the share sheet. Its own task and no trace in the recent apps: it is a
+            sheet over the app the member is sharing from.
         -->
         <activity
             android:name=".ShareActivity"

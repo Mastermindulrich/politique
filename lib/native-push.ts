@@ -204,6 +204,8 @@ export function fcmDataMessage(token: string, m: NativeMessage) {
   }
   if (m.image) data.image = m.image;
   if (m.group) data.group = "1";
+  // Conversation bubbles (BubbleActivity.java) can be switched off for everyone from the server.
+  if (m.type === "message" && process.env.FCM_BUBBLES === "off") data.bubble = "0";
   return { token, data, android: fcmDelivery(m) };
 }
 

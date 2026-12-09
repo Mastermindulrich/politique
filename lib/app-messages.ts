@@ -2,7 +2,9 @@ import type { Db as SupabaseClient } from "@/lib/supabase/schema";
 
 /**
  * Replying to a message, or marking a conversation read, straight from a phone notification, with
- * the app closed (app/api/app/reply and app/api/app/read). The phone's native code calls them with
+ * the app closed (app/api/app/reply and app/api/app/read), and sending what another app shares
+ * straight into a conversation on Android (app/api/app/conversations and app/api/app/send). The
+ * phone's native code calls them with
  * the app's device token (lib/app-token.ts), so the server writes with the service role: the
  * rules the database applies to a member writing for themselves (messages_insert and its
  * restrictive policies) are checked here first, one by one.
@@ -95,4 +97,59 @@ export async function badgeFor(db: SupabaseClient, uid: string): Promise<number 
     if (c?.last_message_at && (!r.last_read_at || Date.parse(r.last_read_at) < Date.parse(c.last_message_at))) unread++;
   }
   return unread;
+}
+
+/** A conversation the phone can offer in its share sheet. */
+export type ShareTarget = { id: string; name: string; avatar: string | null; group: boolean };
+
+/**
+ * The conversations the member used last and may write in: what Android shows as people in its
+ * share sheet (mobile/android, Conversations.java). Archived ones, groups the member left or may
+ * not write in, and people blocked either way are left out; canSend still decides at sending time.
+ */
+export async function recentConversations(db: SupabaseClient, uid: string, max = 6): Promise<ShareTarget[]> {
+  type Conv = { id: string; is_group: boolean; title: string | null; last_message_at: string | null; send_admins_only?: boolean | null };
+  const { data: mine } = await db.from("conversation_members").select("conversation_id, role").eq("user_id", uid).is("left_at", null).is("archived_at", null).limit(300);
+  const role = new Map(((mine ?? []) as { conversation_id: string; role?: string | null }[]).map((m) => [m.conversation_id, m.role ?? "member"]));
+  if (!role.size) return [];
+  const { data: found } = await db
+    .from("conversations")
+    .select("id, is_group, title, last_message_at, send_admins_only")
+    .in("id", Array.from(role.keys()))
+    .not("last_message_at", "is", null)
+    .order("last_message_at", { ascending: false })
+    .limit(max * 3);
+  const convs = ((found ?? []) as Conv[])
+    .filter((c) => c.last_message_at && !(c.is_group && c.send_admins_only && role.get(c.id) !== "admin"))
+    .sort((x, y) => Date.parse(y.last_message_at!) - Date.parse(x.last_message_at!))
+    .slice(0, max * 2);
+  if (!convs.length) return [];
+
+  const direct = convs.filter((c) => !c.is_group).map((c) => c.id);
+  const other = new Map<string, string>();
+  const people = new Map<string, { display_name: string; avatar_url: string | null }>();
+  const blocked = new Set<string>();
+  if (direct.length) {
+    const { data: members } = await db.from("conversation_members").select("conversation_id, user_id").in("conversation_id", direct).neq("user_id", uid);
+    for (const m of (members ?? []) as { conversation_id: string; user_id: string }[]) other.set(m.conversation_id, m.user_id);
+    const ids = Array.from(new Set(other.values()));
+    if (ids.length) {
+      const list = ids.join(",");
+      const [profiles, blocks] = await Promise.all([
+        db.from("profiles").select("id, display_name, avatar_url").in("id", ids),
+        db.from("blocks").select("blocker_id, blocked_id").or(`and(blocker_id.eq.${uid},blocked_id.in.(${list})),and(blocked_id.eq.${uid},blocker_id.in.(${list}))`),
+      ]);
+      for (const p of (profiles.data ?? []) as { id: string; display_name: string; avatar_url: string | null }[]) people.set(p.id, p);
+      for (const b of (blocks.data ?? []) as { blocker_id: string; blocked_id: string }[]) blocked.add(b.blocker_id === uid ? b.blocked_id : b.blocker_id);
+    }
+  }
+  return convs
+    .flatMap((c): ShareTarget[] => {
+      if (c.is_group) return c.title?.trim() ? [{ id: c.id, name: c.title.trim().slice(0, 60), avatar: null, group: true }] : [];
+      const who = other.get(c.id);
+      const p = who && !blocked.has(who) ? people.get(who) : undefined;
+      // A conversation whose other member closed their account has nobody to send to.
+      return p ? [{ id: c.id, name: p.display_name.slice(0, 60), avatar: p.avatar_url?.startsWith("https://") ? p.avatar_url : null, group: false }] : [];
+    })
+    .slice(0, max);
 }

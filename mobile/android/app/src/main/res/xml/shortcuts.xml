@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Sharing straight into a conversation. Android lists the member's recent conversations as people
+    in every app's share sheet (the shortcuts of Conversations.java carry the category below) and
+    opens ShareActivity addressed to the one that is tapped. The same kinds of content as the
+    "POLITIQUE" entry of the share sheet (AndroidManifest.xml): a text or a link, and photos.
+    The app icon's long-press menu is written from code (Shortcuts.java), not here.
+-->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <share-target android:targetClass="com.politiqueci.app.ShareActivity">
+        <data android:mimeType="text/plain" />
+        <category android:name="com.politiqueci.app.category.CONVERSATION" />
+    </share-target>
+    <share-target android:targetClass="com.politiqueci.app.ShareActivity">
+        <data android:mimeType="image/*" />
+        <category android:name="com.politiqueci.app.category.CONVERSATION" />
+    </share-target>
+</shortcuts>

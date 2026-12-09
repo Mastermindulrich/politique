@@ -16,7 +16,6 @@ import androidx.core.app.Person;
 import androidx.core.app.RemoteInput;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.LocusIdCompat;
-import androidx.core.content.pm.ShortcutInfoCompat;
 import androidx.core.content.pm.ShortcutManagerCompat;
 import androidx.core.graphics.drawable.IconCompat;
 import java.util.Map;
@@ -29,6 +28,8 @@ import java.util.Map;
  * - a private message is a real Android conversation: the sender's photo, the last messages of the
  *   conversation stacked in one notification, "Reply" typed straight from the banner and "Mark as
  *   read", and a place in the phone's Conversations section;
+ * - the member can keep a conversation as a bubble over other apps (BubbleActivity): Android
+ *   offers it on the notification, per person, on Android 11 and later;
  * - a notification about a post shows the post's photo when it is expanded;
  * - the sender sees the second tick as soon as the message reaches the phone.
  *
@@ -42,7 +43,6 @@ final class Notifier {
     static final String ACTION_REPLY = "com.politiqueci.app.REPLY";
     static final String ACTION_READ = "com.politiqueci.app.MARK_READ";
     static final String KEY_REPLY = "reply";
-    private static final String CONV_PREFIX = "conv-";
 
     private Notifier() {}
 
@@ -64,15 +64,17 @@ final class Notifier {
         nm.createNotificationChannel(general);
     }
 
+    /** The conversation a notification's tag ("conv-<id>") stands for. */
     static String conversationOf(String tag) {
-        if (tag == null || !tag.startsWith(CONV_PREFIX)) return null;
-        String id = tag.substring(CONV_PREFIX.length());
-        return id.matches("[0-9a-fA-F-]{36}") ? id : null;
+        return Conversations.idOf(tag);
     }
 
     private static int flags(boolean mutable) {
-        // The reply action carries the typed text back: Android needs that one intent to be mutable.
-        return PendingIntent.FLAG_UPDATE_CURRENT | (mutable && Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : PendingIntent.FLAG_IMMUTABLE);
+        // The reply action carries the typed text back, and Android completes a bubble's intent:
+        // those must stay mutable. Before Android 12 that is what an intent is when nothing is said;
+        // from 12 on it has to be said.
+        if (mutable) return PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
+        return PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
     }
 
     private static NotificationCompat.Builder base(Context ctx, String channel, String url, String type, String tag) {
@@ -150,16 +152,43 @@ final class Notifier {
         }
         style.addMessage(text, System.currentTimeMillis(), sender);
 
-        String shortcut = conversationShortcut(ctx, conversation, group ? title : senderName, group ? null : sender, face, url);
+        // A group keeps the picture Android already has for it; the sender's face is not the group's.
+        Bitmap icon = group ? Conversations.face(ctx, conversation) : face;
+        if (icon == null) icon = Shared.initial(title, 192, ContextCompat.getColor(ctx, R.color.notificationAccent), 0xFFFFFFFF);
+        String shortcut = Conversations.push(ctx, conversation, group ? title : senderName, group ? null : sender, icon, 0);
         NotificationCompat.Builder b = base(ctx, CH_MESSAGES, url, "message", tag)
             .setStyle(style)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setLargeIcon(group ? null : face)
             .addPerson(sender);
-        if (shortcut != null) b.setShortcutId(shortcut).setLocusId(new LocusIdCompat(shortcut));
+        if (shortcut != null) {
+            b.setShortcutId(shortcut).setLocusId(new LocusIdCompat(shortcut));
+            // The server can switch bubbles off for everyone (FCM_BUBBLES=off sends bubble "0").
+            if (Build.VERSION.SDK_INT >= 30 && !"0".equals(d.get("bubble"))) bubble(ctx, b, conversation, tag, icon);
+        }
         if (Shared.signedIn(ctx)) addActions(ctx, b, conversation, tag);
+        // The conversation's bubble is open on it: the message appears there, without ringing again.
+        if (BubbleActivity.showing(conversation)) b.setOnlyAlertOnce(true);
         number(b, d);
         return b.build();
+    }
+
+    /**
+     * Lets Android show this conversation as a bubble when the member asks for it (never by
+     * itself). The circle shows the person's photo; opening it starts BubbleActivity on the
+     * conversation.
+     */
+    private static void bubble(Context ctx, NotificationCompat.Builder b, String conversation, String tag, Bitmap face) {
+        try {
+            Intent open = new Intent(Intent.ACTION_VIEW, Shared.page(Conversations.path(conversation)), ctx, BubbleActivity.class);
+            // Android fills in details of its own when it opens a bubble: this intent must stay mutable.
+            PendingIntent screen = PendingIntent.getActivity(ctx, tag.hashCode(), open, flags(true));
+            Bitmap circle = Shared.adaptive(face, ContextCompat.getColor(ctx, R.color.notificationAccent));
+            if (circle == null) return;
+            b.setBubbleMetadata(new NotificationCompat.BubbleMetadata.Builder(screen, IconCompat.createWithAdaptiveBitmap(circle)).setDesiredHeight(640).build());
+        } catch (Exception ignored) {
+            // No bubble on this phone: the notification is complete without it.
+        }
     }
 
     static void addActions(Context ctx, NotificationCompat.Builder b, String conversation, String tag) {
@@ -203,31 +232,6 @@ final class Notifier {
         return null;
     }
 
-    /**
-     * Android files a notification under "Conversations" (with the person's photo, priority and
-     * bubbles settings per person) only when it points at a long-lived shortcut for that person.
-     * These shortcuts stay out of the app icon's long-press menu where the phone allows it.
-     */
-    private static String conversationShortcut(Context ctx, String conversation, String label, Person person, Bitmap face, String url) {
-        String id = CONV_PREFIX + conversation;
-        try {
-            ShortcutInfoCompat.Builder s = new ShortcutInfoCompat.Builder(ctx, id)
-                .setShortLabel(label.isEmpty() ? "POLITIQUE" : label)
-                .setLongLived(true)
-                .setIsConversation()
-                .setRank(20)
-                .setLocusId(new LocusIdCompat(id))
-                .setIcon(IconCompat.createWithBitmap(face))
-                .setIntent(Shared.open(ctx, url).setAction(Intent.ACTION_VIEW));
-            if (person != null) s.setPerson(person);
-            if (Build.VERSION.SDK_INT >= 33) s.setExcludedFromSurfaces(ShortcutInfoCompat.SURFACE_LAUNCHER);
-            ShortcutManagerCompat.pushDynamicShortcut(ctx, s.build());
-            return id;
-        } catch (Exception e) {
-            return null;
-        }
-    }
-
     /** Everything else: a reply, a mention, an alert of the commune... with the post's photo when there is one. */
     private static Notification activity(Context ctx, Map<String, String> d, String title, String body, String url, String type, String tag) {
         NotificationCompat.Builder b = base(ctx, CH_GENERAL, url, type, tag).setContentTitle(title).setContentText(body).setCategory(category(type));
@@ -266,12 +270,8 @@ final class Notifier {
     static void clearAll(Context ctx) {
         try {
             NotificationManagerCompat.from(ctx).cancelAll();
+            Conversations.clear(ctx);
             ShortcutManagerCompat.removeAllDynamicShortcuts(ctx);
-            if (Build.VERSION.SDK_INT >= 30) {
-                java.util.List<String> ids = new java.util.ArrayList<>();
-                for (ShortcutInfoCompat s : ShortcutManagerCompat.getShortcuts(ctx, ShortcutManagerCompat.FLAG_MATCH_CACHED)) if (s.getId().startsWith(CONV_PREFIX)) ids.add(s.getId());
-                if (!ids.isEmpty()) ShortcutManagerCompat.removeLongLivedShortcuts(ctx, ids);
-            }
         } catch (Exception ignored) {
             // Nothing to clear.
         }

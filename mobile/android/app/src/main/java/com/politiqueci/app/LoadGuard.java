@@ -24,11 +24,13 @@ import com.getcapacitor.BridgeWebViewClient;
 final class LoadGuard extends BridgeWebViewClient {
 
     private final Bridge bridge;
+    private final Runnable onPageStarted;
     private final Runnable onRendererGone;
 
-    LoadGuard(Bridge bridge, Runnable onRendererGone) {
+    LoadGuard(Bridge bridge, Runnable onPageStarted, Runnable onRendererGone) {
         super(bridge);
         this.bridge = bridge;
+        this.onPageStarted = onPageStarted;
         this.onRendererGone = onRendererGone;
     }
 
@@ -36,8 +38,7 @@ final class LoadGuard extends BridgeWebViewClient {
     public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
         super.onPageStarted(view, url, favicon);
         // A fresh page has not said yet whether it is the first screen: back is the app's until it does.
-        MainActivity a = MainActivity.current();
-        if (a != null) a.pageStarted();
+        onPageStarted.run();
     }
 
     @Override

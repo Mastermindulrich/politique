@@ -254,6 +254,9 @@ public class PolitiqueShellPlugin extends Plugin {
             Widgets.redraw(ctx);
         }
         WidgetJob.refreshNow(ctx);
+        // Signed in (or another account): the phone's share sheet gets this account's conversations.
+        if (changed && token != null && !token.isEmpty()) Conversations.forget(ctx);
+        Conversations.syncIfStale(ctx);
         call.resolve(new JSObject().put("changed", changed));
     }
 
@@ -286,6 +289,11 @@ public class PolitiqueShellPlugin extends Plugin {
         String name = call.getString("name", "");
         String path = call.getString("url", "/messages");
         MainActivity a = main();
+        if (a != null && a.bubble()) {
+            // A bubble shows one conversation; calls belong to the app itself.
+            call.resolve(new JSObject().put("background", false));
+            return;
+        }
         if (a != null) a.runOnUiThread(() -> a.callState(active, video));
         boolean kept = true;
         if (active) kept = CallService.start(getContext(), name, video, path);

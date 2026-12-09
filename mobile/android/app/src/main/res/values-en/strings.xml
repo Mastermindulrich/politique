@@ -61,6 +61,13 @@
     <string name="share_content">This text can\'t be posted as it is.</string>
     <string name="share_rate">Too many posts at once. Try again in a minute.</string>
     <string name="share_failed">Couldn\'t post. Try again.</string>
+    <string name="share_send">Send</string>
+    <string name="share_private">🔒 Private message</string>
+    <string name="share_private_to">🔒 Private message to %1$s</string>
+    <string name="share_sent">Message sent</string>
+    <string name="share_msg_refused">You can\'t write in this conversation.</string>
+    <string name="share_msg_rate">Too many messages at once. Try again in a minute.</string>
+    <string name="share_msg_failed">Message not sent. Try again.</string>
     <string name="widget_commune_name">My commune</string>
     <string name="widget_commune_about">Alerts, on-duty pharmacies, official prices, your officials and your deadlines, page by page.</string>
     <string name="widget_pharmacy_name">On-duty pharmacy</string>

@@ -6,7 +6,7 @@ import { androidShell } from "@/lib/android-shell";
 import { backLayers, closeTopLayer, watchBackLayers } from "@/lib/back";
 import { haptic } from "@/lib/haptics";
 import { settle } from "@/lib/html-settle";
-import { androidBuild, isNativeApp } from "@/lib/native";
+import { androidBuild, inBubble, isNativeApp } from "@/lib/native";
 import { backTarget, goBack } from "./back-button";
 
 /**
@@ -79,6 +79,12 @@ const picturesOn = () => edgeBackOn() || androidBackOn();
 
 /** Where back leaves the app instead of going anywhere: the home tab, and a visitor's first screen. */
 const EXITS = new Set(["/accueil", "/rejoindre", "/"]);
+/**
+ * In a conversation's bubble (lib/native.ts, inBubble) the conversation it was opened on is the
+ * first screen: back from it folds the bubble.
+ */
+const BUBBLE_HOME = typeof window !== "undefined" && inBubble() ? window.location.pathname : null;
+const isExit = (path: string) => EXITS.has(path) || path === BUBBLE_HOME;
 /** The bar's other tabs: back from one of them goes to the home tab, as in any Android app. */
 const HOME_TABS = new Set(["/explorer", "/ma-commune", "/messages"]);
 
@@ -89,7 +95,7 @@ type Router = { back: () => void; replace: (href: string) => void };
 function backPlan(router: Router): BackPlan {
   if (backLayers() > 0) return { kind: "layer" };
   const path = window.location.pathname;
-  if (EXITS.has(path)) return { kind: "exit" };
+  if (isExit(path)) return { kind: "exit" };
   if (HOME_TABS.has(path)) return { kind: "page", behind: "/accueil", go: () => router.replace("/accueil") };
   return { kind: "page", behind: behindHere(), go: () => goBack(router) };
 }
@@ -642,7 +648,7 @@ export function EdgeBack() {
     // screen shows behind the app while the finger moves. The app is told each time that changes.
     let told: boolean | null = null;
     const tell = () => {
-      const root = backLayers() === 0 && EXITS.has(window.location.pathname);
+      const root = backLayers() === 0 && isExit(window.location.pathname);
       if (root === told) return;
       told = root;
       void androidShell().then((a) => a?.shell.backState({ root }).catch(() => {}));
