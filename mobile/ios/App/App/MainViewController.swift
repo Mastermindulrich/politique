@@ -36,6 +36,9 @@ class MainViewController: CAPBridgeViewController {
         let shell = PolitiqueShellPlugin()
         shell.onTheme = { [weak self] dark in self?.paint(dark: dark) }
         bridge?.registerPluginInstance(shell)
+        // Capacitor just made its router the notification delegate: reply/read stay native, the
+        // rest (taps, banners while open) goes on to it.
+        if let router = bridge?.notificationRouter { NotificationActions.shared.adopt(router) }
 
         guard let web = webView else { return }
         if let capacitor = web.navigationDelegate as? (NSObject & WKNavigationDelegate), let bridge = bridge {
