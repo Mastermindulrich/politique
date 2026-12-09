@@ -46,8 +46,12 @@ jobs:
         run: |
           npx next start -p 3100 > /tmp/site.log 2>&1 &
           for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:3100 && break; sleep 1; done
+      - name: Tour record per account
+        run: node --experimental-strip-types --import ./tests/alias-loader.mjs --test tests/guide-accounts.test.mts
       - name: Walk the tour
         run: node tests/e2e/tour.e2e.cjs
+      - name: Tour after each account's first sign-in
+        run: node tests/e2e/tour-accounts.e2e.cjs
       - name: Logs
         if: failure()
         run: tail -n 80 /tmp/backend.log /tmp/site.log
