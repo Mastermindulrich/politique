@@ -10,14 +10,14 @@ import { Avatar } from "@/app/components/ui/avatar";
 import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
 import { communeById, communes, placeName } from "@/lib/ci-geo";
-import { coverTone, photoUrl, showcaseById, showcases } from "@/lib/communes";
+import { communePlace, communeSlug, coverTone, photoUrl, showcaseById, showcases } from "@/lib/communes";
 import { fetchByCommune, searchPosts } from "@/lib/data/posts";
 import { loadCommune } from "@/lib/feed-actions";
 import { plural, t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Official, Profile } from "@/lib/types";
 import { OPPORTUNITY_LABEL, pharmacyName, type OpportunityKind } from "@/lib/everyday";
-import { searchStatic, type Hit } from "@/lib/search-static";
+import { communeInQuery, searchStatic, type Hit } from "@/lib/search-static";
 import { CityPicker } from "./city-picker";
 import { Pills } from "./pills";
 import { officialTitle, officialNote } from "@/lib/official-title";
@@ -116,18 +116,22 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
     // A tab asks only for its own kind of result, and more of it; "All" asks for a little of each.
     const all = !focus;
     const none = Promise.resolve({ data: [] });
-    const [people, posts, officials, pharmRes, jobsRes] = await Promise.all([
+    // Only a commune's name ("Bouaké"): its card first, with its own officials (mayor, deputy).
+    const named = all ? communeInQuery(q) : null;
+    const placeId = named && !named.rest ? named.id : null;
+    const [people, posts, officials, pharmRes, jobsRes, placeOfficials] = await Promise.all([
       all || focus === "personnes" ? supabase.rpc("search_profiles", { q, lim: all ? 10 : 30 }) : none,
       all || focus === "posts" ? searchPosts(supabase, q, viewer?.id ?? null) : Promise.resolve([]),
       all || focus === "elus" ? supabase.from("officials").select("*").or(`full_name.ilike.%${like}%,title.ilike.%${like}%,party.ilike.%${like}%`).limit(all ? 5 : 30) : none,
       // One search bar for everything: this week's pharmacies and open offers too.
       all && like.length >= 3 ? supabase.from("pharmacies_garde").select("id, name, zone, phone, commune_id").lte("starts_on", today).gte("ends_on", new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)).or(`name.ilike.%${like}%,zone.ilike.%${like}%`).limit(6) : Promise.resolve({ data: [] }),
       all && like.length >= 3 ? supabase.from("opportunities").select("id, title, organisation, kind").eq("status", "open").or(`deadline.is.null,deadline.gte.${today}`).or(`title.ilike.%${like}%,organisation.ilike.%${like}%`).limit(5) : Promise.resolve({ data: [] }),
+      placeId ? supabase.from("officials").select("*").eq("commune_id", placeId).limit(4) : none,
     ]);
-    const found = all ? searchStatic(q, lang) : { services: [], demarches: [], library: [], communes: [], numbers: [] };
+    const found = all ? searchStatic(q, lang) : { services: [], demarches: [], library: [], communes: [], numbers: [], place: null };
     const pharm = ((pharmRes.data ?? []) as { id: string; name: string; zone: string; phone: string | null; commune_id: number | null }[]).map((p) => ({ href: `/ma-commune/pharmacies?commune=${p.commune_id ?? ""}`, title: pharmacyName(p.name), hint: `${pharmacyName(p.zone)}${p.phone ? ` · ${p.phone}` : ""}` }));
     const jobs = ((jobsRes.data ?? []) as { id: string; title: string; organisation: string; kind: OpportunityKind }[]).map((o) => ({ href: `/demarches/emplois/${o.id}`, title: o.title, hint: `${OPPORTUNITY_LABEL[o.kind]?.[lang] ?? ""} · ${o.organisation}` }));
-    const anyStatic = Object.values(found).some((l) => l.length) || pharm.length > 0 || jobs.length > 0;
+    const anyStatic = Boolean(found.place) || [found.services, found.demarches, found.library, found.communes, found.numbers].some((l) => l.length) || pharm.length > 0 || jobs.length > 0;
     const fr = lang === "fr";
     const profiles = (people.data ?? []) as Profile[];
     // So the button says "Abonné" for the accounts the viewer already follows.
@@ -136,11 +140,48 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       const { data: f } = await supabase.from("follows").select("followee_id").eq("follower_id", viewer.id).in("followee_id", profiles.map((p) => p.id));
       for (const r of (f ?? []) as { followee_id: string }[]) followed.add(r.followee_id);
     }
-    const offs = (officials.data ?? []) as Official[];
+    const local = (placeOfficials.data ?? []) as Official[];
+    const offs = [...local, ...((officials.data ?? []) as Official[]).filter((o) => !local.some((l) => l.id === o.id))].slice(0, all ? 6 : 30);
+    const placeShow = found.place ? showcaseById.get(found.place.id) : undefined;
+    const placeAt = found.place ? communePlace(found.place.id) : null;
+    const placeWhere = placeAt ? [placeAt.department !== found.place?.name ? placeAt.department : "", placeName(placeAt.region, lang)].filter(Boolean).join(" · ") : "";
     return (
       <>
         {header}
         {all && <LiveRail viewer={viewer} lang={lang} q={q} />}
+        {found.place && (
+          <section className="border-b border-line px-4 py-3" aria-label={found.place.name}>
+            <Link href={`/decouvertes/${placeShow?.slug ?? communeSlug(found.place.id)}`} className="tap block">
+              <span className="relative flex h-[132px] items-end overflow-hidden rounded-2xl" style={{ background: coverTone(placeShow?.district ?? placeWhere) }}>
+                {placeShow?.photos[0] && !viewer?.low_data && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={photoUrl(placeShow.photos[0], 500)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                )}
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                <span className="relative p-3 text-white">
+                  <span className="block text-[12px] font-semibold uppercase tracking-[0.08em] text-white/85">{placeWhere || "Commune"}</span>
+                  <span className="block font-display text-[21px] font-bold leading-tight">{found.place.name}</span>
+                  <span className="line-clamp-1 text-[13px] text-white/90">{placeShow ? taglineIn(placeShow.slug, placeShow.tagline, lang) : fr ? "Découvrir la commune" : "Discover the commune"}</span>
+                </span>
+              </span>
+            </Link>
+            <div className="mt-2.5 grid grid-cols-3 gap-2">
+              {[
+                { href: `/ma-commune/pharmacies?commune=${found.place.id}`, label: fr ? "Pharmacies" : "Pharmacies", icon: "cross" as const },
+                { href: `/explorer?ville=${found.place.id}`, label: fr ? "Ce qui s'y dit" : "What people say", icon: "reply" as const },
+                { href: `/decouvertes/${placeShow?.slug ?? communeSlug(found.place.id)}`, label: fr ? "Découvrir" : "Discover", icon: "pin" as const },
+              ].map((c) => {
+                const Icon = I[c.icon];
+                return (
+                  <Link key={c.href} href={c.href} className="tap flex flex-col items-center gap-1 rounded-xl border border-line px-1 py-2 text-center text-[13px] font-semibold leading-tight">
+                    <Icon className="h-5 w-5 text-green-deep" />
+                    {c.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
         <HitSection title={fr ? "Services" : "Services"} hits={found.services} icon="sparkle" />
         {offs.length > 0 && (
           <section className="border-b border-line">
