@@ -2,8 +2,11 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { androidShell } from "@/lib/android-shell";
+import { backLayers, closeTopLayer, watchBackLayers } from "@/lib/back";
 import { haptic } from "@/lib/haptics";
 import { settle } from "@/lib/html-settle";
+import { androidBuild, isNativeApp } from "@/lib/native";
 import { backTarget, goBack } from "./back-button";
 
 /**
@@ -34,6 +37,15 @@ import { backTarget, goBack } from "./back-button";
  * back arrow names (the conversations list for a conversation) is fetched while it is open and its
  * first screen kept as the picture. Grey rows only stand in if that page could not be fetched
  * (no network).
+ *
+ * Android has its own back gesture (a swipe from either edge, or the back button) and the app
+ * hands it to this file through `window.PolitiqueBack` (mobile/android MainActivity.java, from the
+ * second shell version on). The same pictures serve it, drawn the Android way: the screen being
+ * left shrinks under the finger with round corners, the screen it goes back to shows behind, and
+ * letting go either finishes the move or puts the screen back. One gesture, one step: an open
+ * sheet, the photo viewer, the full-screen call or the stories close first (lib/back.ts); one of
+ * the bar's other tabs goes back to the home tab; and on the home tab the gesture is left to
+ * Android, which shows the phone's home screen behind the app and leaves it.
  */
 
 /** How far in from the left edge a touch has to start to be a swipe back. */
@@ -56,6 +68,42 @@ export function edgeBackOn(): boolean {
   if (typeof window === "undefined") return false;
   return (window as unknown as { PolitiqueEdgeBack?: boolean }).PolitiqueEdgeBack === true;
 }
+
+/** The Android app, from the shell version that hands its back gesture to the page. */
+export function androidBackOn(): boolean {
+  return typeof window !== "undefined" && isNativeApp() && androidBuild() >= 2;
+}
+
+/** Either way back needs the pictures of the screens left. */
+const picturesOn = () => edgeBackOn() || androidBackOn();
+
+/** Where back leaves the app instead of going anywhere: the home tab, and a visitor's first screen. */
+const EXITS = new Set(["/accueil", "/rejoindre", "/"]);
+/** The bar's other tabs: back from one of them goes to the home tab, as in any Android app. */
+const HOME_TABS = new Set(["/explorer", "/ma-commune", "/messages"]);
+
+type BackPlan = { kind: "exit" } | { kind: "layer" } | { kind: "page"; behind: string; go: () => void };
+type Router = { back: () => void; replace: (href: string) => void };
+
+/** What one back does from here. */
+function backPlan(router: Router): BackPlan {
+  if (backLayers() > 0) return { kind: "layer" };
+  const path = window.location.pathname;
+  if (EXITS.has(path)) return { kind: "exit" };
+  if (HOME_TABS.has(path)) return { kind: "page", behind: "/accueil", go: () => router.replace("/accueil") };
+  return { kind: "page", behind: behindHere(), go: () => goBack(router) };
+}
+
+/** What the Android app calls (MainActivity.java, listenBack). */
+type PolitiqueBack = {
+  /** The gesture began: `edge` 0 from the left, 1 from the right; `y` where the finger is. */
+  start: (edge: number, y: number) => void;
+  /** `p` from 0 to 1 as the finger travels. */
+  progress: (p: number, y: number) => void;
+  cancel: () => void;
+  /** Go back. true: done here. "exit": leave the app. Anything else: the web view's own back. */
+  commit: () => true | "exit" | null;
+};
 
 /**
  * A copy of `node` holding only what shows on screen. What is above keeps its place as an empty box
@@ -121,7 +169,7 @@ function picture(): HTMLElement | null {
 
 /** Keeps a picture of the screen being left, under its address. */
 export function remember(href = here()) {
-  if (!edgeBackOn()) return;
+  if (!picturesOn()) return;
   // Not while a swipe's own pictures are on screen, or of a page under a sheet.
   if (document.querySelector(".edge-layer:not(.edge-shelf)") || document.documentElement.classList.contains("overlay-open")) return;
   const box = picture();
@@ -258,6 +306,7 @@ export function EdgeBack() {
   const router = useRouter();
   const pathname = usePathname();
   const landed = useRef<(() => void) | null>(null);
+  const rootCheck = useRef<(() => void) | null>(null);
 
   // Each screen remembers the one it was opened from, whichever way it was opened (a link, a
   // notification, a button that navigates), unless it was reached by going back.
@@ -269,7 +318,7 @@ export function EdgeBack() {
     wentBack.current = false;
     last.current = now;
     landed.current?.();
-    if (!edgeBackOn()) return;
+    if (!picturesOn()) return;
     // The screen's picture is taken once it has settled, and the page behind it is fetched if
     // this visit has never shown it.
     const t1 = window.setTimeout(() => remember(), 700);
@@ -291,9 +340,9 @@ export function EdgeBack() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
+  // The pictures are kept up to date for both ways back (the iPhone's edge swipe, Android's gesture).
   useEffect(() => {
-    if (!edgeBackOn()) return;
-    document.documentElement.classList.add("edge-back");
+    if (!picturesOn()) return;
 
     // Every way forward that starts with a tap on a link: the screen is pictured as it is left.
     const onClick = (e: MouseEvent) => {
@@ -308,8 +357,6 @@ export function EdgeBack() {
     };
     document.addEventListener("click", onClick, true);
 
-    let s: Swipe | null = null;
-
     // The picture follows the screen: after a scroll stops and after the page changes (new
     // messages, a list that loaded), never while a finger is on the glass or a swipe is running.
     let refresh = 0;
@@ -317,9 +364,10 @@ export function EdgeBack() {
     const soon = (ms: number) => {
       window.clearTimeout(refresh);
       refresh = window.setTimeout(() => {
-        if (s || document.querySelector(".edge-layer:not(.edge-shelf)") || document.documentElement.classList.contains("overlay-open")) return soon(600);
-        // At most every second and a half: a busy page (a call, a typing indicator) costs little.
-        const wait = lastShot + 1500 - Date.now();
+        if (swiping || document.querySelector(".edge-layer:not(.edge-shelf)") || document.documentElement.classList.contains("overlay-open")) return soon(600);
+        // At most every second and a half (three on Android, where modest phones are the rule): a
+        // busy page (a call, a typing indicator) costs little.
+        const wait = lastShot + (edgeBackOn() ? 1500 : 3000) - Date.now();
         if (wait > 0) return soon(wait);
         lastShot = Date.now();
         remember();
@@ -332,11 +380,20 @@ export function EdgeBack() {
       soon(800);
     });
     watch.observe(document.body, { childList: true, subtree: true, characterData: true });
-
-
-    const clean = () => {
-      for (const el of document.querySelectorAll(".edge-layer:not(.edge-shelf)")) el.remove();
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("scroll", onScroll, { capture: true });
+      watch.disconnect();
+      window.clearTimeout(refresh);
     };
+  }, []);
+
+  // iPhone: the swipe from the left edge.
+  useEffect(() => {
+    if (!edgeBackOn()) return;
+    document.documentElement.classList.add("edge-back");
+
+    let s: Swipe | null = null;
 
     const paint = (dx: number) => {
       if (!s?.front || !s.back) return;
@@ -367,14 +424,9 @@ export function EdgeBack() {
       return true;
     };
 
-    const glide = (el: HTMLElement | null, to: string, ms: number) => {
-      if (!el) return;
-      el.style.transition = `transform ${ms}ms cubic-bezier(.2,.8,.2,1), opacity ${ms}ms ease`;
-      el.style.transform = to;
-    };
-
     const onStart = (e: TouchEvent) => {
       s = null;
+      swiping = false;
       if (e.touches.length !== 1) return;
       const p = e.touches[0];
       if (p.clientX > EDGE) return;
@@ -407,6 +459,7 @@ export function EdgeBack() {
           s = null;
           return;
         }
+        swiping = true;
       }
       e.stopPropagation();
       if (e.cancelable) e.preventDefault();
@@ -419,6 +472,7 @@ export function EdgeBack() {
     const onEnd = (e: TouchEvent) => {
       const sw = s;
       s = null;
+      swiping = false;
       if (!sw || sw.lock !== "x") return;
       e.stopPropagation();
       const last = sw.trail[sw.trail.length - 1];
@@ -441,25 +495,7 @@ export function EdgeBack() {
         sw.shade.style.transition = `opacity ${ms}ms ease`;
         sw.shade.style.opacity = "0";
       }
-      // The picture stays until the real screen is drawn under it, then fades.
-      let gone = false;
-      const done = () => {
-        if (gone) return;
-        gone = true;
-        landed.current = null;
-        const back = sw.back;
-        sw.front?.remove();
-        if (!back) return clean();
-        back.style.transition = "opacity .14s ease";
-        back.style.opacity = "0";
-        window.setTimeout(clean, 160);
-      };
-      window.setTimeout(() => {
-        landed.current = () => requestAnimationFrame(() => requestAnimationFrame(() => window.setTimeout(done, 40)));
-        goBack(router);
-      }, ms);
-      // Never left over a page that did not change (an address the app could not leave).
-      window.setTimeout(done, ms + 2500);
+      land(sw.front, sw.back, landed, () => goBack(router), ms);
     };
 
     window.addEventListener("touchstart", onStart, { capture: true, passive: true });
@@ -467,10 +503,6 @@ export function EdgeBack() {
     window.addEventListener("touchend", onEnd, { capture: true, passive: true });
     window.addEventListener("touchcancel", onEnd, { capture: true, passive: true });
     return () => {
-      document.removeEventListener("click", onClick, true);
-      window.removeEventListener("scroll", onScroll, { capture: true });
-      watch.disconnect();
-      window.clearTimeout(refresh);
       window.removeEventListener("touchstart", onStart, { capture: true });
       window.removeEventListener("touchmove", onMove, { capture: true });
       window.removeEventListener("touchend", onEnd, { capture: true });
@@ -479,7 +511,196 @@ export function EdgeBack() {
     };
   }, [router]);
 
+  // Android: the phone's back gesture and back button (see the top of this file).
+  useEffect(() => {
+    if (!androidBackOn()) return;
+    type Live = { plan: BackPlan; front: HTMLElement | null; back: HTMLElement | null; shade: HTMLElement | null; panel: HTMLElement | null; dir: 1 | -1; y0: number; w: number; h: number; dy: number };
+    let g: Live | null = null;
+
+    // Android's own curve for this gesture: quick at first, then it eases to a stop.
+    const ease = (p: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);
+
+    const paint = (p: number, y: number) => {
+      if (!g) return;
+      const t = ease(p);
+      if (g.panel) {
+        // A sheet steps back a little under the gesture, from its foot.
+        g.panel.style.transform = `scale(${(1 - 0.08 * t).toFixed(4)})`;
+        return;
+      }
+      if (!g.front) return;
+      // Shrinks to nine tenths and drifts toward the side the finger moves to, far enough to show
+      // a strip of the screen behind; it also follows the finger up and down a little.
+      const dx = g.dir * (Math.max(0, g.w * 0.05 - 8) + g.w * 0.06) * t;
+      g.dy = Math.max(-1, Math.min(1, (y - g.y0) / g.h)) * Math.max(0, g.h * 0.05 - 8) * t;
+      g.front.style.transform = `translate3d(${dx.toFixed(1)}px,${g.dy.toFixed(1)}px,0) scale(${(1 - 0.1 * t).toFixed(4)})`;
+      g.front.style.borderRadius = `${(28 * t).toFixed(1)}px`;
+      if (g.shade) g.shade.style.opacity = (0.42 - 0.22 * t).toFixed(3);
+    };
+
+    const api: PolitiqueBack = {
+      start(edge, y) {
+        clean();
+        swiping = false;
+        g = null;
+        const plan = backPlan(router);
+        const live: Live = { plan, front: null, back: null, shade: null, panel: null, dir: edge === 1 ? -1 : 1, y0: y, w: window.innerWidth, h: window.innerHeight, dy: 0 };
+        g = live;
+        if (plan.kind === "layer") {
+          const panels = document.querySelectorAll<HTMLElement>('[role="dialog"].sheet-rise');
+          const panel = panels[panels.length - 1];
+          if (!panel) return;
+          // A CSS animation that has finished still wins over anything set on the element.
+          panel.style.animation = "none";
+          panel.style.transition = "none";
+          panel.style.transformOrigin = "50% 100%";
+          live.panel = panel;
+          return;
+        }
+        if (plan.kind !== "page") return;
+        const front = picture();
+        if (!front) return;
+        keepScrolls(front);
+        const pic = plan.behind ? pictures.get(plan.behind) : undefined;
+        const behind = pic ? (pic.box.cloneNode(true) as HTMLElement) : stand_in();
+        live.back = layer(2147483600, behind);
+        restoreScrolls(behind);
+        const shade = document.createElement("div");
+        shade.className = "edge-shade";
+        shade.style.opacity = "0.42";
+        live.back.appendChild(shade);
+        live.shade = shade;
+        live.front = layer(2147483601, front);
+        live.front.classList.add("edge-front", "back-shrink");
+        restoreScrolls(front);
+        swiping = true;
+      },
+      progress(p, y) {
+        paint(p, y);
+      },
+      cancel() {
+        const live = g;
+        g = null;
+        swiping = false;
+        if (!live) return;
+        if (live.panel) {
+          live.panel.style.transition = "transform .2s cubic-bezier(.2,.8,.2,1)";
+          live.panel.style.transform = "";
+          return;
+        }
+        if (!live.front) return;
+        const ms = 200;
+        glide(live.front, "translate3d(0,0,0) scale(1)", ms);
+        live.front.style.transition += `, border-radius ${ms}ms ease`;
+        live.front.style.borderRadius = "0px";
+        if (live.shade) {
+          live.shade.style.transition = `opacity ${ms}ms ease`;
+          live.shade.style.opacity = "0.42";
+        }
+        window.setTimeout(clean, ms + 30);
+      },
+      commit() {
+        const live = g;
+        g = null;
+        swiping = false;
+        // The back button, or a flick too quick to be followed: there was no gesture to draw.
+        const plan = live?.plan ?? backPlan(router);
+        if (plan.kind === "layer") {
+          const panel = live?.panel;
+          // Should the layer on top turn out not to be that sheet, the sheet takes its place again.
+          if (panel) window.setTimeout(() => panel.isConnected && !panel.style.transform.includes("translate") && (panel.style.transform = ""), 400);
+          if (closeTopLayer()) return true;
+          // Nothing closed after all: the screen itself goes back.
+          const page = backPlan(router);
+          if (page.kind === "exit") return "exit";
+          if (page.kind === "page") page.go();
+          return true;
+        }
+        if (plan.kind === "exit") {
+          clean();
+          return "exit";
+        }
+        if (!live?.front || !live.back) {
+          clean();
+          plan.go();
+          return true;
+        }
+        // The shrunk screen leaves by the side it was drifting to; the one behind takes the light.
+        const ms = 210;
+        glide(live.front, `translate3d(${live.dir * live.w}px,${live.dy.toFixed(1)}px,0) scale(.9)`, ms);
+        if (live.shade) {
+          live.shade.style.transition = `opacity ${ms}ms ease`;
+          live.shade.style.opacity = "0";
+        }
+        land(live.front, live.back, landed, plan.go, ms);
+        return true;
+      },
+    };
+    (window as unknown as { PolitiqueBack?: PolitiqueBack }).PolitiqueBack = api;
+
+    // On the app's first screen with nothing open, the gesture is Android's: the phone's home
+    // screen shows behind the app while the finger moves. The app is told each time that changes.
+    let told: boolean | null = null;
+    const tell = () => {
+      const root = backLayers() === 0 && EXITS.has(window.location.pathname);
+      if (root === told) return;
+      told = root;
+      void androidShell().then((a) => a?.shell.backState({ root }).catch(() => {}));
+    };
+    rootCheck.current = tell;
+    tell();
+    const off = watchBackLayers(tell);
+    return () => {
+      off();
+      rootCheck.current = null;
+      delete (window as unknown as { PolitiqueBack?: PolitiqueBack }).PolitiqueBack;
+      clean();
+    };
+  }, [router]);
+
+  // Each new screen: is this the one back leaves the app from?
+  useEffect(() => {
+    rootCheck.current?.();
+  }, [pathname]);
+
   return null;
+}
+
+/** True while a way back is being drawn: the pictures are not retaken under it. */
+let swiping = false;
+
+function clean() {
+  for (const el of document.querySelectorAll(".edge-layer:not(.edge-shelf)")) el.remove();
+}
+
+function glide(el: HTMLElement | null, to: string, ms: number) {
+  if (!el) return;
+  el.style.transition = `transform ${ms}ms cubic-bezier(.2,.8,.2,1), opacity ${ms}ms ease`;
+  el.style.transform = to;
+}
+
+/**
+ * The move back itself, once the pictures have finished sliding: `go` changes the screen, and the
+ * picture of the screen behind stays until the real one is drawn under it, then fades.
+ */
+function land(front: HTMLElement | null, back: HTMLElement | null, landed: React.MutableRefObject<(() => void) | null>, go: () => void, ms: number) {
+  let gone = false;
+  const done = () => {
+    if (gone) return;
+    gone = true;
+    landed.current = null;
+    front?.remove();
+    if (!back) return clean();
+    back.style.transition = "opacity .14s ease";
+    back.style.opacity = "0";
+    window.setTimeout(clean, 160);
+  };
+  window.setTimeout(() => {
+    landed.current = () => requestAnimationFrame(() => requestAnimationFrame(() => window.setTimeout(done, 40)));
+    go();
+  }, ms);
+  // Never left over a page that did not change (an address the app could not leave).
+  window.setTimeout(done, ms + 2500);
 }
 
 function canGoBack() {

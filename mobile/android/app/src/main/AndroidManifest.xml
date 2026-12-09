@@ -4,30 +4,55 @@
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        tools:targetApi="s"
+        tools:targetApi="36"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
         android:theme="@style/AppTheme">
+        <!--
+            The one screen (MainActivity.java).
+            adjustResize: the page gets shorter when the keyboard opens, so the field being typed in stays visible.
+            supportsPictureInPicture: a video call shrinks to a floating window when the member leaves the app.
+            enableOnBackInvokedCallback (above): the back gesture follows the finger (Android 13 and later).
+        -->
         <activity
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|fontScale|smallestScreenSize|screenLayout|uiMode|navigation|density"
             android:name=".MainActivity"
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:supportsPictureInPicture="true"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- politique-ci.com links open in the app (App Links). Verified once
-                 public/.well-known/assetlinks.json carries the Play signing key's fingerprint. -->
+            <!--
+                politique-ci.com links open in the app (App Links), like on iPhone. Android checks
+                https://www.politique-ci.com/.well-known/assetlinks.json, which the site answers from
+                ANDROID_CERT_SHA256 (app/.well-known/assetlinks.json/route.ts); until that is set,
+                links keep opening in the browser.
+                /api/ and /auth/start are not pages: Android 15 and later keep them in the browser
+                (the two "allow=false" groups); earlier versions hand them over and MainActivity
+                sends them back to the browser.
+            -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="www.politique-ci.com" />
+                <uri-relative-filter-group android:allow="false">
+                    <data android:pathPrefix="/api/" />
+                </uri-relative-filter-group>
+                <uri-relative-filter-group android:allow="false">
+                    <data android:pathPrefix="/auth/start" />
+                </uri-relative-filter-group>
+                <uri-relative-filter-group android:allow="true">
+                    <data android:pathPrefix="/" />
+                </uri-relative-filter-group>
             </intent-filter>
             <!-- Back from "Continue with Google / Apple" (PolitiqueAuthPlugin). -->
             <intent-filter>
@@ -38,7 +63,40 @@
             </intent-filter>
         </activity>
 
-        <!-- Incoming calls ring natively: our Firebase service replaces the push plugin's one. -->
+        <!--
+            "POLITIQUE" in other apps' share sheet (ShareActivity.java): text, a link or up to four
+            photos become a post. Its own task and no trace in the recent apps: it is a sheet over
+            the app the member is sharing from.
+        -->
+        <activity
+            android:name=".ShareActivity"
+            android:label="@string/app_name"
+            android:theme="@style/ShareTheme"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:noHistory="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize|stateVisible"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- Our Firebase service replaces the push plugin's: calls ring natively and notifications
+             are drawn by the app (CallMessagingService.java, CallNotifier.java, Notifier.java). -->
         <service android:name="com.capacitorjs.plugins.pushnotifications.MessagingService" tools:node="remove" />
         <service android:name=".CallMessagingService" android:exported="false">
             <intent-filter>
@@ -46,8 +104,69 @@
             </intent-filter>
         </service>
         <receiver android:name=".CallActionReceiver" android:exported="false" />
+        <!-- "Reply" and "Mark as read" on a message notification. -->
+        <receiver android:name=".NotifyActionReceiver" android:exported="false" />
 
-        <!-- Push: small status-bar icon, accent color and default channel (channels are created by the site, see lib/native.ts). -->
+        <!-- Keeps the microphone during a call when the member leaves the app (CallService.java).
+             Google Play asks what a "microphone" foreground service is for: voice and video calls. -->
+        <service android:name=".CallService" android:exported="false" android:foregroundServiceType="microphone" />
+
+        <!-- Home-screen widgets (Widgets.java), refreshed by WidgetJob. -->
+        <receiver android:name=".Widgets$Commune" android:exported="false" android:label="@string/widget_commune_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_commune" />
+        </receiver>
+        <receiver android:name=".Widgets$Pharmacy" android:exported="false" android:label="@string/widget_pharmacy_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_pharmacy" />
+        </receiver>
+        <receiver android:name=".Widgets$Messages" android:exported="false" android:label="@string/widget_messages_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_messages" />
+        </receiver>
+        <receiver android:name=".Widgets$Papers" android:exported="false" android:label="@string/widget_papers_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_papers" />
+        </receiver>
+        <receiver android:name=".Widgets$Alerts" android:exported="false" android:label="@string/widget_alerts_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_alerts" />
+        </receiver>
+        <service android:name=".WidgetJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Quick Settings tiles (PostTile.java, MessagesTile.java). Only the system may bind them. -->
+        <service
+            android:name=".PostTile"
+            android:exported="true"
+            android:icon="@drawable/ic_w_post"
+            android:label="@string/sc_post"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".MessagesTile"
+            android:exported="true"
+            android:icon="@drawable/ic_w_chat"
+            android:label="@string/sc_messages"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Notifications the phone shows by itself (app force-stopped, older format): small icon, colour, channel. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_stat_politique"
@@ -77,8 +196,19 @@
     <!-- Ringing call screen over the lock screen. -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- "Appareil photo" in posts and messages: the WebView opens the camera only when these are declared. -->
+    <!-- "Appareil photo" in posts and messages, and calls: the web view opens the camera and the
+         microphone only when these are declared. MODIFY_AUDIO_SETTINGS goes with the microphone:
+         without it the web view refuses the microphone outright. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- The call keeps its microphone when the member switches to another app (CallService). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- Screen off against the ear during a voice call. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
 </manifest>

@@ -79,3 +79,45 @@ assert.deepEqual(m.voipPayload(ring), { type: "call", call_id: "c1", caller: "Aw
 assert.equal(m.voipPayload({ ...ring, call: { ...ring.call, ringing: false } }).type, "call_cancel");
 
 console.log("native push: all checks passed");
+
+// Android builds that draw their own notifications ("native2"): everything travels as data,
+// with no "notification" part, so the app's own service always receives it.
+{
+  const rich = { ...msg, rich: true, sender: { id: "u1", name: "Awa Koné", avatar: "https://cdn.example/a.jpg" }, image: null, group: true };
+  const d = m.fcmDataMessage("tok1", rich);
+  assert.equal(d.notification, undefined, "data only");
+  assert.equal(d.android.notification, undefined, "nothing for Android to draw by itself");
+  assert.deepEqual(d.data, { type: "message", url: "/messages/1", tag: "conv-1", title: "Awa", body: "Bonjour", badge: "3", sender_id: "u1", sender_name: "Awa Koné", sender_avatar: "https://cdn.example/a.jpg", group: "1" });
+  assert.ok(Object.values(d.data).every((v) => typeof v === "string"), "FCM data values are strings");
+  assert.equal(d.android.priority, "high");
+  assert.equal(d.android.collapse_key, "conv-1");
+  // No sender, no badge, a post photo: only the keys that say something.
+  const plain = m.fcmDataMessage("tok1", { ...msg, type: "reply", tag: "n1", badge: undefined, rich: true, image: "https://cdn.example/p.jpg" });
+  assert.deepEqual(Object.keys(plain.data).sort(), ["body", "image", "tag", "title", "type", "url"]);
+
+  calls.length = 0;
+  await m.sendNative("https://native.invalid/android/tok1", rich);
+  assert.equal(JSON.parse(calls.at(-1).init.body).message.notification, undefined, "a rich device gets data");
+  // Older builds, and every build while the switch is off, keep Android's own notification.
+  calls.length = 0;
+  await m.sendNative("https://native.invalid/android/tok1", { ...rich, rich: false });
+  assert.ok(JSON.parse(calls.at(-1).init.body).message.notification, "an older build gets a notification");
+  process.env.FCM_RICH = "off";
+  calls.length = 0;
+  await m.sendNative("https://native.invalid/android/tok1", rich);
+  assert.ok(JSON.parse(calls.at(-1).init.body).message.notification, "FCM_RICH=off falls back");
+  delete process.env.FCM_RICH;
+  // A post photo also reaches the older builds, in Android's own notification.
+  assert.equal(m.fcmNotificationMessage("tok1", { ...msg, image: "https://cdn.example/p.jpg" }).android.notification.image, "https://cdn.example/p.jpg");
+  // The caller's photo rides along with the ring.
+  assert.equal(m.fcmCallMessage("tok1", { ...ring, call: { ...ring.call, avatar: "https://cdn.example/a.jpg" } }).data.avatar, "https://cdn.example/a.jpg");
+  assert.equal("avatar" in m.fcmCallMessage("tok1", ring).data, false);
+  // A missed call on a rich device: stop ringing, then the notification as data.
+  calls.length = 0;
+  await m.sendNative("https://native.invalid/android/tok1", { ...ring, rich: true, type: "message", call: { ...ring.call, ringing: false } });
+  const two = calls.filter((x) => x.url.includes("messages:send")).map((x) => JSON.parse(x.init.body).message);
+  assert.equal(two.length, 2);
+  assert.equal(two[0].data.type, "call_cancel");
+  assert.equal(two[1].notification, undefined);
+  assert.equal(two[1].data.title, "Awa");
+}

@@ -85,6 +85,18 @@ async function fetchToken(): Promise<string | null> {
   });
 }
 
+/**
+ * Android builds from version 2 on draw their own notifications (conversation with photo, reply,
+ * mark as read: mobile/android/.../Notifier.java) and say so here with "native2"; the server then
+ * sends them data instead of a ready-made notification (lib/native-push.ts). Version 1 builds and
+ * iPhones stay "native".
+ */
+export const androidBuild = () => {
+  if (typeof navigator === "undefined") return 0;
+  const m = /PolitiqueAndroid\/(\d+)/.exec(navigator.userAgent);
+  return m ? Number(m[1]) : 0;
+};
+
 async function saveToken(platform: Platform, token: string) {
   const endpoint = `${NATIVE_HOST}${platform}/${token}`;
   const r = await fetch("/api/push/subscribe", {
@@ -93,7 +105,7 @@ async function saveToken(platform: Platform, token: string) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       endpoint,
-      keys: { p256dh: platform, auth: "native" },
+      keys: { p256dh: platform, auth: platform === "android" && androidBuild() >= 2 ? "native2" : "native" },
     }),
   });
   if (r.ok) store.set(TOKEN_KEY, endpoint);
@@ -294,13 +306,16 @@ export async function initNative(navigate: (path: string) => void, onReceived?: 
     navigate(url);
   });
   const received = await P.addListener("pushNotificationReceived", (n) => {
-    const d = (n.data ?? {}) as { url?: unknown; type?: unknown; tag?: unknown; aps?: { alert?: { title?: string; body?: string } } };
+    // `title` and `body` inside the data: an Android build that draws its own notifications gets
+    // everything as data, and while the app is open the message comes here instead.
+    const d = (n.data ?? {}) as { url?: unknown; type?: unknown; tag?: unknown; title?: unknown; body?: unknown; aps?: { alert?: { title?: string; body?: string } } };
+    const text = (v: unknown) => (typeof v === "string" ? v : "");
     const url = typeof d.url === "string" && d.url.startsWith("/") ? d.url : null;
     // Calls ring through CallKit or the Android call screen, never as a banner.
     if (!url || d.type === "call" || d.type === "call_cancel") return;
     onReceived?.({
-      title: n.title || d.aps?.alert?.title || "POLITIQUE",
-      body: n.body || d.aps?.alert?.body || "",
+      title: n.title || d.aps?.alert?.title || text(d.title) || "POLITIQUE",
+      body: n.body || d.aps?.alert?.body || text(d.body),
       url,
       type: typeof d.type === "string" ? d.type : "",
       tag: typeof d.tag === "string" ? d.tag : url,

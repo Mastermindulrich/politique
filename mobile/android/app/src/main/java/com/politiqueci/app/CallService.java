@@ -1,0 +1,174 @@
+package com.politiqueci.app;
+
+import android.Manifest;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ServiceInfo;
+import android.media.AudioManager;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.PowerManager;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.Person;
+import androidx.core.app.ServiceCompat;
+import androidx.core.content.ContextCompat;
+
+/**
+ * Keeps a call alive when the member leaves POLITIQUE for another app or locks the phone.
+ *
+ * Android cuts the microphone of an app that is no longer on screen unless it runs a visible
+ * "foreground service": that is the ongoing-call notification with its timer and "Hang up", the
+ * same one phone and chat apps show. The page starts it when a call begins and stops it when the
+ * call ends (PolitiqueShell.callState, app/components/call/call-provider.tsx).
+ *
+ * It also turns the screen off against the ear during a voice call on the earpiece.
+ */
+public class CallService extends Service {
+
+    static final String ACTION_HANGUP = "com.politiqueci.app.HANG_UP";
+    private static final String CHANNEL = "ongoing_call";
+    private static final int ID = 0x70C411;
+
+    private static CallService running;
+
+    private PowerManager.WakeLock nearEar;
+    private boolean video;
+    private long since;
+
+    /** True when the call will keep its microphone in the background. */
+    static boolean start(Context ctx, String name, boolean video, String path) {
+        CallService s = running;
+        if (s != null) {
+            s.show(name, video, path);
+            return true;
+        }
+        // Android refuses a microphone service to an app that has no microphone permission yet.
+        if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return false;
+        try {
+            ctx.startService(new Intent(ctx, CallService.class).putExtra("name", name).putExtra("video", video).putExtra("url", path));
+            return true;
+        } catch (Exception e) {
+            // The app is not on screen right now: Android does not let a service start. The next report from the page tries again.
+            return false;
+        }
+    }
+
+    static void stop(Context ctx) {
+        if (running == null) return;
+        try {
+            ctx.stopService(new Intent(ctx, CallService.class));
+        } catch (Exception ignored) {
+            // Already gone.
+        }
+    }
+
+    /** The sound moved (loudspeaker, earpiece, headset): the screen-off-near-the-ear rule follows. */
+    static void routeChanged(Context ctx) {
+        CallService s = running;
+        if (s != null) s.proximity();
+    }
+
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        if (intent == null) {
+            // Restarted by Android without the page: there is no call any more.
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        if (since == 0) since = System.currentTimeMillis();
+        running = this;
+        show(intent.getStringExtra("name"), intent.getBooleanExtra("video", false), intent.getStringExtra("url"));
+        return START_NOT_STICKY;
+    }
+
+    private void show(String name, boolean video, String path) {
+        this.video = video;
+        Context text = Shared.localized(this);
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationManager nm = getSystemService(NotificationManager.class);
+            if (nm != null) {
+                NotificationChannel ch = new NotificationChannel(CHANNEL, text.getString(R.string.ch_ongoing), NotificationManager.IMPORTANCE_LOW);
+                ch.setDescription(text.getString(R.string.ch_ongoing_about));
+                ch.setShowBadge(false);
+                nm.createNotificationChannel(ch);
+            }
+        }
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
+        PendingIntent open = PendingIntent.getActivity(this, 41, new Intent(this, MainActivity.class).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags);
+        PendingIntent hangUp = PendingIntent.getBroadcast(this, 42, new Intent(this, CallActionReceiver.class).setAction(ACTION_HANGUP), flags);
+        Person person = new Person.Builder().setName(name == null || name.trim().isEmpty() ? "POLITIQUE" : name.trim()).setImportant(true).build();
+        Notification n = new NotificationCompat.Builder(this, CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_politique)
+            .setColor(ContextCompat.getColor(this, R.color.notificationAccent))
+            .setContentText(text.getString(video ? R.string.call_ongoing_video : R.string.call_ongoing_voice))
+            .setCategory(NotificationCompat.CATEGORY_CALL)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(true)
+            .setWhen(since)
+            .setUsesChronometer(true)
+            .setContentIntent(open)
+            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+            .setStyle(NotificationCompat.CallStyle.forOngoingCall(person, hangUp).setIsVideo(video))
+            .build();
+        try {
+            ServiceCompat.startForeground(this, ID, n, Build.VERSION.SDK_INT >= 30 ? ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE : 0);
+        } catch (Exception e) {
+            // Refused (the microphone permission was taken back mid-call): the call goes on while the app is on screen.
+            stopSelf();
+            return;
+        }
+        proximity();
+    }
+
+    /** Screen off against the ear: only for a voice call heard in the earpiece. */
+    private void proximity() {
+        AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+        boolean want = !video && am != null && PolitiqueShellPlugin.onEarpiece(am);
+        try {
+            if (want) {
+                if (nearEar == null) {
+                    PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+                    if (pm == null || !pm.isWakeLockLevelSupported(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK)) return;
+                    nearEar = pm.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "politique:call");
+                    nearEar.setReferenceCounted(false);
+                }
+                if (!nearEar.isHeld()) nearEar.acquire(4 * 60 * 60 * 1000L);
+            } else if (nearEar != null && nearEar.isHeld()) {
+                nearEar.release();
+            }
+        } catch (Exception ignored) {
+            // A phone without the sensor.
+        }
+    }
+
+    /** The app was swiped away from the recent apps: the page, and the call with it, are gone. */
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        stopSelf();
+        super.onTaskRemoved(rootIntent);
+    }
+
+    @Override
+    public void onDestroy() {
+        if (running == this) running = null;
+        try {
+            if (nearEar != null && nearEar.isHeld()) nearEar.release();
+        } catch (Exception ignored) {
+            // Already released.
+        }
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
+        super.onDestroy();
+    }
+
+    @Override
+    public IBinder onBind(Intent intent) {
+        return null;
+    }
+}

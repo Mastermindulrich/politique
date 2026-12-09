@@ -1,7 +1,123 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">POLITIQUE</string>
-    <string name="title_activity_main">POLITIQUE</string>
-    <string name="package_name">com.politiqueci.app</string>
-    <string name="custom_url_scheme">com.politiqueci.app</string>
+    <string name="app_name" translatable="false">POLITIQUE</string>
+    <string name="title_activity_main" translatable="false">POLITIQUE</string>
+    <string name="package_name" translatable="false">com.politiqueci.app</string>
+    <string name="custom_url_scheme" translatable="false">com.politiqueci.app</string>
+    <!-- Everything below is French here and English in values-en: English when the phone (or, where the
+         code asks, the member's POLITIQUE account) is in English, French for everyone else. -->
+    <string name="you">Vous</string>
+    <string name="ch_calls">Appels</string>
+    <string name="ch_calls_about">Appels audio et vidéo entrants</string>
+    <string name="ch_ongoing">Appel en cours</string>
+    <string name="ch_ongoing_about">Affiché pendant un appel, avec le bouton pour raccrocher</string>
+    <string name="ch_messages">Messages</string>
+    <string name="ch_messages_about">Messages privés</string>
+    <string name="ch_general">Activité</string>
+    <string name="ch_general_about">Réponses, mentions, élus suivis</string>
+    <string name="call_ongoing_voice">Appel audio en cours</string>
+    <string name="call_ongoing_video">Appel vidéo en cours</string>
+    <string name="reply">Répondre</string>
+    <string name="reply_hint">Message</string>
+    <string name="mark_read">Marquer comme lu</string>
+    <string name="reply_failed">Non envoyé. Ouvrez POLITIQUE pour réessayer.</string>
+    <string name="sc_post">Publier</string>
+    <string name="sc_post_long">Publier sur POLITIQUE</string>
+    <string name="sc_messages">Messages</string>
+    <string name="sc_search">Rechercher</string>
+    <string name="sc_commune">Ma commune</string>
+    <string name="w_until">jusqu\'au %1$s</string>
+    <string name="w_expired">expiré</string>
+    <string name="w_expires_today">expire aujourd\'hui</string>
+    <string name="w_signed_out">Connectez-vous dans l\'app</string>
+    <string name="w_signed_out_sub">Ce widget affichera votre commune.</string>
+    <string name="w_offline">Pas de connexion</string>
+    <string name="w_offline_sub">Le widget se mettra à jour tout seul.</string>
+    <string name="w_no_commune">Choisissez votre commune</string>
+    <string name="w_no_commune_sub">Dans Paramètres, lieu de vote.</string>
+    <string name="w_on_duty">De garde</string>
+    <string name="w_alerts">Alertes</string>
+    <string name="w_papers">Mes papiers</string>
+    <string name="w_pharmacies">Pharmacies de garde</string>
+    <string name="w_pharmacies_none">La liste de la semaine n\'est pas encore publiée.</string>
+    <string name="w_call">Appeler</string>
+    <string name="w_alerts_none">Aucune alerte en cours</string>
+    <string name="w_alerts_empty">Coupures, inondations, routes fermées : elles s\'affichent ici dès qu\'elles sont publiées.</string>
+    <string name="w_papers_none">Ajoutez vos papiers</string>
+    <string name="w_papers_none_sub">CNI, passeport, permis : le widget compte les jours avant leur expiration.</string>
+    <string name="w_nothing_new">Rien de nouveau</string>
+    <string name="w_prices">Prix officiels</string>
+    <string name="w_prices_none">Pas de prix publié pour le moment.</string>
+    <string name="w_officials">Vos élus</string>
+    <string name="w_officials_none">Vos élus n\'ont rien publié récemment. Leurs annonces s\'afficheront ici.</string>
+    <string name="w_deadlines">Échéances</string>
+    <string name="w_prev">Page précédente</string>
+    <string name="w_next">Page suivante</string>
+    <string name="share_cancel">Annuler</string>
+    <string name="share_public">🌍 Public</string>
+    <string name="share_hint">Quoi de neuf dans votre commune ?</string>
+    <string name="share_signed_out">Connectez-vous d\'abord dans l\'app POLITIQUE.</string>
+    <string name="share_open">Ouvrir POLITIQUE</string>
+    <string name="share_remove">Retirer la photo</string>
+    <string name="share_done">Publié sur POLITIQUE</string>
+    <string name="share_offline">Pas de connexion. Réessayez.</string>
+    <string name="share_sign_in_again">Ouvrez POLITIQUE pour vous reconnecter.</string>
+    <string name="share_refused">Publication impossible pour le moment.</string>
+    <string name="share_duplicate">Vous venez de publier ce texte.</string>
+    <string name="share_content">Ce texte ne peut pas être publié tel quel.</string>
+    <string name="share_rate">Trop de publications d\'un coup. Réessayez dans une minute.</string>
+    <string name="share_failed">Échec de la publication. Réessayez.</string>
+    <string name="widget_commune_name">Ma commune</string>
+    <string name="widget_commune_about">Alertes, pharmacies de garde, prix officiels, vos élus et vos échéances, page par page.</string>
+    <string name="widget_pharmacy_name">Pharmacie de garde</string>
+    <string name="widget_pharmacy_about">La pharmacie de garde de votre commune, avec le bouton pour l\'appeler.</string>
+    <string name="widget_messages_name">Messages</string>
+    <string name="widget_messages_about">Vos conversations non lues et qui vous a écrit.</string>
+    <string name="widget_papers_name">Mes papiers</string>
+    <string name="widget_papers_about">Les jours restants avant l\'expiration de votre prochain document.</string>
+    <string name="widget_alerts_name">Alertes de ma commune</string>
+    <string name="widget_alerts_about">Coupures, inondations, routes fermées dans votre commune.</string>
+    <string name="sample_place">Cocody  ·  1/6</string>
+    <string name="sample_row1">✓ Aucune alerte en cours</string>
+    <string name="sample_row2">✚ Pharmacie Sainte Famille</string>
+    <string name="sample_row2_sub">De garde · jusqu\'au ven. 11</string>
+    <string name="sample_row3">Passeport</string>
+    <string name="sample_row3_sub">expire dans 23 jours</string>
+    <string name="sample_pharmacy">Pharmacie Sainte Famille</string>
+    <string name="sample_zone">Cocody - Riviera
+jusqu\'au ven. 11</string>
+    <string name="sample_more">+2 autres</string>
+    <string name="sample_count">3</string>
+    <string name="sample_unread">messages non lus</string>
+    <string name="sample_notifs">5 notifications</string>
+    <plurals name="w_expires_in">
+        <item quantity="one">expire dans %d jour</item>
+        <item quantity="many">expire dans %d jours</item>
+        <item quantity="other">expire dans %d jours</item>
+    </plurals>
+    <plurals name="w_more">
+        <item quantity="one">+%d autre</item>
+        <item quantity="many">+%d autres</item>
+        <item quantity="other">+%d autres</item>
+    </plurals>
+    <plurals name="w_unread">
+        <item quantity="one">message non lu</item>
+        <item quantity="many">messages non lus</item>
+        <item quantity="other">messages non lus</item>
+    </plurals>
+    <plurals name="w_unread_messages">
+        <item quantity="one">%d message non lu</item>
+        <item quantity="many">%d messages non lus</item>
+        <item quantity="other">%d messages non lus</item>
+    </plurals>
+    <plurals name="w_unread_short">
+        <item quantity="one">%d non lu</item>
+        <item quantity="many">%d non lus</item>
+        <item quantity="other">%d non lus</item>
+    </plurals>
+    <plurals name="w_notifications">
+        <item quantity="one">%d notification</item>
+        <item quantity="many">%d notifications</item>
+        <item quantity="other">%d notifications</item>
+    </plurals>
 </resources>

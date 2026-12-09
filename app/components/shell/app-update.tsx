@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { nativePlatform } from "@/lib/native";
+import { androidShell } from "@/lib/android-shell";
+import { androidBuild, nativePlatform } from "@/lib/native";
 
 /**
  * "Update required" for the iPhone and Android apps (Ulrich, 2026-12-05).
@@ -12,7 +13,8 @@ import { nativePlatform } from "@/lib/native";
  * build for the owner's count and answers whether it is below the minimum set in the control center
  * (Réglages du site > Version des applications). Below it, this screen covers everything and cannot
  * be closed; its button opens the App Store (TestFlight while the address set in the control center
- * is a TestFlight one, and the text follows) or the Play Store.
+ * is a TestFlight one, and the text follows) or, on Android, Google Play's own update sheet over the
+ * app (builds that have it; the Play Store page otherwise).
  *
  * Does nothing on the website. If the check cannot reach the server, the app keeps working.
  */
@@ -100,7 +102,7 @@ export function AppUpdateGate() {
         const a = (await r.json()) as { required?: boolean; url?: string; min?: number; deviceToken?: string | null; lang?: string | null };
         // The widgets and the share sheet act with this token (lib/app-token.ts); null = signed out,
         // and the phone forgets it. Builds before the widgets answer "not implemented": ignored.
-        if (platform === "ios" && a.deviceToken !== undefined) {
+        if ((platform === "ios" || androidBuild() >= 2) && a.deviceToken !== undefined) {
           void p.shell.setDeviceToken({ token: a.deviceToken ?? "", lang: a.lang ?? undefined }).catch(() => {});
         }
         setGate(a.required && a.url ? { url: a.url, min: a.min ?? 0, version: info.version, build, platform } : null);
@@ -151,7 +153,26 @@ export function AppUpdateGate() {
       <p className="mt-3 max-w-[340px] text-[15px] text-muted">{c.body}</p>
       <p className="mt-2 max-w-[340px] text-[14px] text-muted">{gate.platform === "ios" ? (/testflight/i.test(gate.url) ? c.iosBeta : c.ios) : c.android}</p>
       {/* data-native-link: the phone itself opens TestFlight or the store, not the in-app browser sheet. */}
-      <a href={gate.url} data-native-link className="btn-primary mt-8 w-full max-w-[320px] justify-center text-[16px]">
+      <a
+        href={gate.url}
+        data-native-link
+        className="btn-primary mt-8 w-full max-w-[320px] justify-center text-[16px]"
+        onClick={(e) => {
+          if (gate.platform !== "android" || androidBuild() < 2) return;
+          // Google Play downloads and installs the update without leaving the app. Where it has
+          // none to offer (an app not installed from Play), the store page opens as before.
+          e.preventDefault();
+          const page = () => {
+            window.location.href = gate.url;
+          };
+          void androidShell()
+            .then((a) => (a ? a.shell.update() : { started: false }))
+            .then((r) => {
+              if (!r.started) page();
+            })
+            .catch(page);
+        }}
+      >
         {c.button}
       </a>
       <p className="mt-6 text-[12px] text-muted">

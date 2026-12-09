@@ -1,0 +1,359 @@
+package com.politiqueci.app;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Matrix;
+import android.media.ExifInterface;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * "POLITIQUE" in the share sheet of other apps: a link, a text or up to four photos become a post,
+ * from a sheet over the app the member is in, without opening POLITIQUE.
+ *
+ * The post is sent with the device token to /api/app/share (app/api/app/share/route.ts), which
+ * applies the same rules as posting from the app. Photos are drawn again as JPEG before they leave
+ * the phone, at most 2048 pixels on the long side: their location and other hidden data stay behind.
+ * The iPhone twin is mobile/ios/App/PolitiqueShare/ShareViewController.swift.
+ */
+public class ShareActivity extends Activity {
+
+    private static final int MAX_TEXT = 1000;
+    private static final int MAX_PHOTOS = 4;
+    private static final int MAX_SIDE = 2048;
+
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final List<Bitmap> photos = new ArrayList<>();
+    private android.content.Context text;
+    private EditText input;
+    private TextView post;
+    private TextView count;
+    private TextView error;
+    private View progress;
+    private LinearLayout strip;
+    private boolean busy;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        text = Shared.localized(this);
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE | WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+        setContentView(R.layout.activity_share);
+
+        View scrim = findViewById(R.id.share_scrim);
+        final View sheet = findViewById(R.id.share_sheet);
+        input = findViewById(R.id.share_text);
+        post = findViewById(R.id.share_post);
+        count = findViewById(R.id.share_count);
+        error = findViewById(R.id.share_error);
+        progress = findViewById(R.id.share_progress);
+        strip = findViewById(R.id.share_photos);
+        TextView cancel = findViewById(R.id.share_cancel);
+        TextView audience = findViewById(R.id.share_public);
+
+        // The sheet sits above the keyboard and the navigation bar, whichever is taller.
+        final int pad = sheet.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(scrim, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            v.setPadding(bars.left, bars.top, bars.right, 0);
+            sheet.setPadding(sheet.getPaddingLeft(), sheet.getPaddingTop(), sheet.getPaddingRight(), pad + Math.max(bars.bottom, ime.bottom));
+            return WindowInsetsCompat.CONSUMED;
+        });
+
+        cancel.setText(text.getString(R.string.share_cancel));
+        post.setText(text.getString(R.string.sc_post));
+        audience.setText(text.getString(R.string.share_public));
+        input.setHint(text.getString(R.string.share_hint));
+        scrim.setOnClickListener(v -> close());
+        sheet.setOnClickListener(v -> {}); // taps on the sheet do not fall through to the scrim
+        cancel.setOnClickListener(v -> close());
+        post.setOnClickListener(v -> publish());
+
+        if (!Shared.signedIn(this)) {
+            // Nobody is signed in to the app on this phone: say so, and offer to open it.
+            input.setVisibility(View.GONE);
+            strip.setVisibility(View.GONE);
+            count.setVisibility(View.GONE);
+            audience.setVisibility(View.GONE);
+            error.setVisibility(View.VISIBLE);
+            error.setTextColor(input.getCurrentTextColor());
+            error.setText(text.getString(R.string.share_signed_out));
+            post.setText(text.getString(R.string.share_open));
+            post.setOnClickListener(v -> {
+                startActivity(Shared.open(this, "/accueil"));
+                finish();
+            });
+            getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
+        } else {
+            input.addTextChangedListener(
+                new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int a, int b, int c) {}
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        refresh();
+                    }
+                }
+            );
+            read(getIntent());
+            input.requestFocus();
+        }
+        refresh();
+
+        // Up from the bottom edge, like every Android sheet.
+        sheet.post(() -> {
+            sheet.setTranslationY(sheet.getHeight());
+            sheet.animate().translationY(0).setDuration(220).setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f)).start();
+        });
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // What was shared
+    // ---------------------------------------------------------------------------------------
+
+    private void read(Intent intent) {
+        if (intent == null) return;
+        Set<String> parts = new LinkedHashSet<>(); // the same link often comes twice (as subject and as text)
+        CharSequence subject = intent.getCharSequenceExtra(Intent.EXTRA_SUBJECT);
+        CharSequence body = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
+        if (subject != null && subject.toString().trim().length() > 0 && (body == null || !body.toString().contains(subject))) parts.add(subject.toString().trim());
+        if (body != null && body.toString().trim().length() > 0) parts.add(body.toString().trim());
+        String joined = String.join("\n", parts);
+        if (joined.length() > MAX_TEXT) joined = joined.substring(0, MAX_TEXT);
+        input.setText(joined);
+        input.setSelection(input.length());
+
+        final List<Uri> uris = new ArrayList<>();
+        if (Intent.ACTION_SEND_MULTIPLE.equals(intent.getAction())) {
+            @SuppressWarnings("deprecation")
+            ArrayList<Uri> many = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
+            if (many != null) uris.addAll(many);
+        } else {
+            @SuppressWarnings("deprecation")
+            Uri one = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+            if (one != null) uris.add(one);
+        }
+        if (uris.isEmpty()) return;
+        Shared.IO.execute(() -> {
+            final List<Bitmap> loaded = new ArrayList<>();
+            for (Uri u : uris) {
+                if (loaded.size() >= MAX_PHOTOS) break;
+                // Only what another app hands over through Android's sharing; never a path into this app's own files.
+                if (u == null || !"content".equals(u.getScheme())) continue;
+                Bitmap b = load(u);
+                if (b != null) loaded.add(b);
+            }
+            main.post(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                photos.addAll(loaded);
+                drawPhotos();
+                refresh();
+            });
+        });
+    }
+
+    /** The photo, upright, at most MAX_SIDE on its long side. */
+    private Bitmap load(Uri uri) {
+        try {
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+                BitmapFactory.decodeStream(in, null, bounds);
+            }
+            int side = Math.max(bounds.outWidth, bounds.outHeight);
+            if (side <= 0) return null;
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inSampleSize = Math.max(1, Integer.highestOneBit(Math.max(1, side / MAX_SIDE)));
+            Bitmap raw;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+                raw = BitmapFactory.decodeStream(in, null, o);
+            }
+            if (raw == null) return null;
+            int turn = 0;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+                if (in != null) {
+                    int orientation = new ExifInterface(in).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+                    turn = orientation == ExifInterface.ORIENTATION_ROTATE_90 ? 90 : orientation == ExifInterface.ORIENTATION_ROTATE_180 ? 180 : orientation == ExifInterface.ORIENTATION_ROTATE_270 ? 270 : 0;
+                }
+            } catch (Exception ignored) {
+                // No orientation recorded.
+            }
+            float k = Math.min(1f, (float) MAX_SIDE / Math.max(raw.getWidth(), raw.getHeight()));
+            if (turn == 0 && k >= 1f) return raw;
+            Matrix m = new Matrix();
+            m.postScale(k, k);
+            m.postRotate(turn);
+            return Bitmap.createBitmap(raw, 0, 0, raw.getWidth(), raw.getHeight(), m, true);
+        } catch (Exception | OutOfMemoryError e) {
+            return null;
+        }
+    }
+
+    private int dp(float v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
+    }
+
+    private void drawPhotos() {
+        strip.removeAllViews();
+        strip.setVisibility(photos.isEmpty() ? View.GONE : View.VISIBLE);
+        for (final Bitmap b : photos) {
+            FrameLayout cell = new FrameLayout(this);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(76), dp(76));
+            lp.setMarginEnd(dp(8));
+            ImageView image = new ImageView(this);
+            image.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            image.setImageBitmap(b);
+            image.setBackgroundResource(R.drawable.share_photo_bg);
+            image.setClipToOutline(true);
+            cell.addView(image, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            TextView remove = new TextView(this);
+            remove.setText("✕");
+            remove.setTextSize(12);
+            remove.setTextColor(0xFFFFFFFF);
+            remove.setGravity(Gravity.CENTER);
+            remove.setBackgroundResource(R.drawable.share_remove_bg);
+            remove.setContentDescription(text.getString(R.string.share_remove));
+            FrameLayout.LayoutParams rp = new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.TOP | Gravity.END);
+            rp.setMargins(0, dp(4), dp(4), 0);
+            remove.setOnClickListener(v -> {
+                if (busy) return;
+                photos.remove(b);
+                drawPhotos();
+                refresh();
+            });
+            cell.addView(remove, rp);
+            strip.addView(cell, lp);
+        }
+    }
+
+    private void refresh() {
+        int n = input.length();
+        count.setText(n + "/" + MAX_TEXT);
+        count.setTextColor(n > MAX_TEXT ? 0xFFD92D20 : getColor(R.color.w_ink2));
+        boolean can = Shared.signedIn(this) ? !busy && n <= MAX_TEXT && (input.getText().toString().trim().length() > 0 || !photos.isEmpty()) : true;
+        post.setEnabled(can);
+        post.setAlpha(can ? 1f : 0.45f);
+    }
+
+    private void close() {
+        if (busy) return;
+        finish();
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Publish
+    // ---------------------------------------------------------------------------------------
+
+    private void publish() {
+        if (busy) return;
+        busy = true;
+        error.setVisibility(View.GONE);
+        progress.setVisibility(View.VISIBLE);
+        input.setEnabled(false);
+        refresh();
+        final String body = input.getText().toString().trim();
+        final List<Bitmap> send = new ArrayList<>(photos);
+        Shared.IO.execute(() -> {
+            final int code = upload(body, send);
+            main.post(() -> done(code));
+        });
+    }
+
+    /** The HTTP status, or 0 when the site could not be reached. */
+    private int upload(String body, List<Bitmap> send) {
+        HttpURLConnection c = null;
+        try {
+            c = Shared.request(this, "/api/app/share", "POST", 60000);
+            if (c == null) return 401;
+            String boundary = "pq-" + UUID.randomUUID();
+            c.setDoOutput(true);
+            c.setChunkedStreamingMode(64 * 1024);
+            c.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + boundary);
+            try (OutputStream out = c.getOutputStream()) {
+                field(out, boundary, "text", body.length() > MAX_TEXT ? body.substring(0, MAX_TEXT) : body);
+                for (int i = 0; i < send.size(); i++) {
+                    Bitmap b = send.get(i);
+                    ByteArrayOutputStream jpeg = new ByteArrayOutputStream();
+                    if (!b.compress(Bitmap.CompressFormat.JPEG, 90, jpeg)) continue;
+                    field(out, boundary, "w" + i, String.valueOf(b.getWidth()));
+                    field(out, boundary, "h" + i, String.valueOf(b.getHeight()));
+                    out.write(("--" + boundary + "\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"photo" + i + ".jpg\"\r\nContent-Type: image/jpeg\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+                    jpeg.writeTo(out);
+                    out.write("\r\n".getBytes(StandardCharsets.UTF_8));
+                }
+                out.write(("--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));
+            }
+            return c.getResponseCode();
+        } catch (Exception | OutOfMemoryError e) {
+            return 0;
+        } finally {
+            if (c != null) c.disconnect();
+        }
+    }
+
+    private static void field(OutputStream out, String boundary, String name, String value) throws java.io.IOException {
+        out.write(("--" + boundary + "\r\nContent-Disposition: form-data; name=\"" + name + "\"\r\n\r\n" + value + "\r\n").getBytes(StandardCharsets.UTF_8));
+    }
+
+    private void done(int code) {
+        if (isFinishing() || isDestroyed()) return;
+        busy = false;
+        progress.setVisibility(View.GONE);
+        if (code == 200) {
+            post.performHapticFeedback(Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY);
+            Toast.makeText(this, text.getString(R.string.share_done), Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+        input.setEnabled(true);
+        int why = code == 0 ? R.string.share_offline
+            : code == 401 ? R.string.share_sign_in_again
+            : code == 403 ? R.string.share_refused
+            : code == 409 ? R.string.share_duplicate
+            : code == 422 ? R.string.share_content
+            : code == 429 ? R.string.share_rate
+            : R.string.share_failed;
+        error.setText(text.getString(why));
+        error.setVisibility(View.VISIBLE);
+        post.performHapticFeedback(Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.REJECT : HapticFeedbackConstants.LONG_PRESS);
+        refresh();
+    }
+}

@@ -1,0 +1,38 @@
+"use client";
+
+import { androidBuild, isNativeApp } from "@/lib/native";
+
+/**
+ * The Android app's own plugin (mobile/android/.../PolitiqueShellPlugin.java), from the second
+ * version of the Android shell on (user agent "PolitiqueAndroid/2"). The first Android builds do
+ * not have it: every caller gets null there and leaves things as they were.
+ *
+ * The iPhone has a plugin of the same name with the methods the two share (setTheme, haptic,
+ * setDeviceToken, requestReview, openSettings, callAudio); the ones below that it lacks are Android's.
+ */
+export type AndroidShell = {
+  setTheme(o: { dark: boolean }): Promise<void>;
+  setDeviceToken(o: { token: string; lang?: string }): Promise<{ changed?: boolean }>;
+  /** Google Play's own update sheet, over the app. `started` false: no update there, open the store page. */
+  update(): Promise<{ started: boolean }>;
+  openSettings(o: { page: "notifications" | "fullscreen" | "" }): Promise<{ opened: boolean }>;
+  /** What this phone allows: notifications, calls over the lock screen, running in the background. */
+  info(): Promise<{ sdk: number; notifications: boolean; fullScreen: boolean; batteryUnrestricted: boolean; maker: string }>;
+  /** True on the app's first screen with nothing open: back then leaves the app, drawn by Android itself. */
+  backState(o: { root: boolean }): Promise<void>;
+  /**
+   * A call is on (or over). Android then keeps the microphone alive behind other apps, shows the
+   * call in the status bar with a hang-up button, and lets a video call float in a small window.
+   * `background` false: the phone refused, the call only lasts while the app is on screen.
+   */
+  callState(o: { active: boolean; video?: boolean; name?: string; url?: string }): Promise<{ background: boolean }>;
+};
+
+// Boxed: a Capacitor plugin proxy is "thenable", so a promise must never resolve to it directly.
+let box: Promise<{ shell: AndroidShell } | null> | null = null;
+
+export function androidShell(): Promise<{ shell: AndroidShell } | null> {
+  if (typeof window === "undefined" || !isNativeApp() || androidBuild() < 2) return Promise.resolve(null);
+  box ??= import("@capacitor/core").then(({ registerPlugin }) => ({ shell: registerPlugin<AndroidShell>("PolitiqueShell") })).catch(() => null);
+  return box;
+}

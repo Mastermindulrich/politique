@@ -4,4 +4,22 @@
     <color name="colorPrimaryDark">#16181C</color>
     <color name="colorAccent">#F07C00</color>
     <color name="notificationAccent">#F07C00</color>
+
+    <!-- The page's own background (app/globals.css), behind the web view while it loads. -->
+    <color name="page_bg">#FFFFFF</color>
+    <!-- Launch screen (same as the iPhone app's). -->
+    <color name="splash_bg">#16181C</color>
+
+    <!-- Widgets, the share sheet and shortcut icons. These are the brand's colours; on Android 12
+         and later values-v31 replaces them with the colours the phone draws from the wallpaper. -->
+    <color name="w_bg">#FFFFFF</color>
+    <color name="w_ink">#16181C</color>
+    <color name="w_ink2">#5C636E</color>
+    <color name="w_accent">#0A7A4A</color>
+    <color name="w_pill">#E1F3EA</color>
+    <color name="w_on_pill">#0A5C39</color>
+    <color name="w_on_accent">#FFFFFF</color>
+    <color name="w_ripple">#1F000000</color>
+    <color name="w_scrim">#99000000</color>
+    <color name="w_error">#C4291C</color>
 </resources>

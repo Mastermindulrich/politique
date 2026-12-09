@@ -21,10 +21,46 @@ What is native:
     `https://native.invalid/ios-voip/<token>`; it is used for calls only (one push to ring, one to
     stop). It uses the same APNs key as normal push (topic `com.politiqueci.app.voip`).
   - When the app is already on screen, the page rings by itself and the native screen is skipped.
-- Icon, splash screen, status bar, Android back button, notification channels
-  ("Messages" and "Activité"), tap on a notification opens the right page.
+- Icon, splash screen, status bar, notification channels ("Messages" and "Activité"), tap on a
+  notification opens the right page.
 - Links to other sites open in the phone's browser; `www/offline.html` shows when there is no
   connection.
+- The iPhone's own features (widgets, share sheet, Siri, notification photos) are in
+  `ios/`; Android's are listed below.
+
+## Android: what the shell adds
+
+The second version of the Android shell says so in its user agent (`PolitiqueAndroid/2`); the site
+switches each feature on only for builds that have it (`lib/native.ts`, `lib/android-shell.ts`).
+All of it is Java in `android/app/src/main/java/com/politiqueci/app/`, with no extra library
+beyond Google Play's review and update sheets.
+
+| What the member sees | Where |
+|---|---|
+| Notifications drawn by the app: a conversation with the sender's photo, **Répondre** and **Marquer comme lu** on the banner, post photos, one stack per conversation | `Notifier.java`, `NotifyActionReceiver.java`; the server sends data-only messages to devices registered as `native2` (`lib/native-push.ts`), and `/api/app/reply`, `/api/app/read`, `/api/app/delivered` are the ones the iPhone uses |
+| Calls ring full screen with the caller's photo; an answered call lives on behind other apps with a hang-up button in the status bar, the screen goes dark against the ear, a video call floats in a small window | `CallNotifier.java`, `CallService.java` (foreground service, type microphone), `MainActivity` (picture-in-picture) |
+| Back gesture: the screen shrinks under the finger and shows the one behind it; on the home tab Android shows the phone's home screen | `MainActivity.listenBack` hands the gesture to `window.PolitiqueBack` (`app/components/shell/edge-back.tsx`) |
+| Five home-screen widgets (Ma commune with pages, pharmacy on duty, messages, papers, alerts), sized by the launcher, in the wallpaper's colours on Android 12+ | `Widgets.java`, `WidgetData.java`, `WidgetJob.java` (refresh every 30 min, only with a network) |
+| Quick Settings tiles "Publier" and "Messages"; long-press on the icon for Publier, Messages, Rechercher, Ma commune | `PostTile.java`, `MessagesTile.java`, `Shortcuts.java` |
+| "Share" from Photos, Chrome or any app publishes to POLITIQUE without opening it | `ShareActivity.java` to `/api/app/share` |
+| Edge to edge on every Android version, system bars follow the page's light or dark look, themed (monochrome) icon, animated splash | `MainActivity.paint`, `res/drawable*/`, `res/values*/` |
+| A link to politique-ci.com tapped anywhere opens the app (not `/api/`, not the sign-in hand-off) | manifest App Links filter + `/.well-known/assetlinks.json` on the site (env `ANDROID_CERT_SHA256`) |
+| No connection: the app's own screen, and "Réessayer" returns to the page that failed | `LoadGuard.java`, `www/offline.html` |
+| Update required: Google Play's update sheet over the app | `PolitiqueShellPlugin.update` |
+| Settings > Notifications tells the member what the phone holds back (notifications off, calls not allowed on the lock screen, a battery saver that closes apps) with the button to fix it | `PolitiqueShellPlugin.info`, `openSettings` |
+
+One door for everything that opens the app from outside (widgets, tiles, shortcuts, notifications,
+links): an `ACTION_VIEW` intent on `https://www.politique-ci.com/<path>` to `MainActivity`
+(`Shared.open`). A closed app starts directly on that page; a running one gets `appUrlOpen` and
+the site navigates.
+
+Kept out on purpose: a per-app language in Android's settings (the language is chosen in
+POLITIQUE and follows the account), bubbles, sharing straight into one conversation, one-tap
+Google sign-in (needs Google Cloud setup by the owner), and a location permission (the site never
+asks where the phone is).
+
+A switch to fall back on: the Vercel variable `FCM_RICH=off` makes the server send every Android
+phone the older, system-drawn notification again.
 
 App id (both stores): `com.politiqueci.app`.
 

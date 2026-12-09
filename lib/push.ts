@@ -37,6 +37,8 @@ export type PushPayload = {
   /** Who it is from, and a photo to show (native apps only). */
   sender?: { id: string; name: string; avatar: string | null };
   image?: string | null;
+  /** A message in a group conversation. */
+  group?: boolean;
   /** Calls only: lets the apps ring natively (and stop). `first` is the first ring of the call. */
   call?: CallInfo & { ringing: boolean };
 };
@@ -75,7 +77,10 @@ async function sendTo(subs: Sub[], payload: PushPayload) {
           badge: payload.unread,
           sender: payload.sender,
           image: payload.image,
-          call,
+          group: payload.group,
+          // Android builds that draw their own notifications say so when they register (lib/native.ts).
+          rich: s.auth === "native2",
+          call: call ? { ...call, avatar: payload.icon?.startsWith("https://") ? payload.icon : null } : undefined,
         });
         if (r === "ok") used.push(s.id);
         else if (r === "gone") gone.push(s.id);
@@ -194,6 +199,7 @@ export async function dispatchNotifications(ids: string[]) {
       sender: a ? { id: r.actor_id!, name: a.display_name, avatar: a.avatar_url } : undefined,
       // A DM photo stays private (its link is signed); only a post's public photo is shown.
       image: r.post_id && (previews.get(r.user_id) ?? DEFAULT_PREFS.previews) ? postPhoto.get(r.post_id) ?? null : null,
+      group: r.type === "message" && Boolean(r.ref_id && groups.has(r.ref_id)),
     });
     sent += res.sent;
     removed += res.removed;

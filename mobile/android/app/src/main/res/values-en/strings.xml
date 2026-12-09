@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you">You</string>
+    <string name="ch_calls">Calls</string>
+    <string name="ch_calls_about">Incoming voice and video calls</string>
+    <string name="ch_ongoing">Ongoing call</string>
+    <string name="ch_ongoing_about">Shown during a call, with the button to hang up</string>
+    <string name="ch_messages">Messages</string>
+    <string name="ch_messages_about">Direct messages</string>
+    <string name="ch_general">Activity</string>
+    <string name="ch_general_about">Replies, mentions, followed officials</string>
+    <string name="call_ongoing_voice">Voice call in progress</string>
+    <string name="call_ongoing_video">Video call in progress</string>
+    <string name="reply">Reply</string>
+    <string name="reply_hint">Message</string>
+    <string name="mark_read">Mark as read</string>
+    <string name="reply_failed">Not sent. Open POLITIQUE to try again.</string>
+    <string name="sc_post">Post</string>
+    <string name="sc_post_long">Post on POLITIQUE</string>
+    <string name="sc_messages">Messages</string>
+    <string name="sc_search">Search</string>
+    <string name="sc_commune">My commune</string>
+    <string name="w_until">until %1$s</string>
+    <string name="w_expired">expired</string>
+    <string name="w_expires_today">expires today</string>
+    <string name="w_signed_out">Sign in to the app</string>
+    <string name="w_signed_out_sub">This widget will show your commune.</string>
+    <string name="w_offline">No connection</string>
+    <string name="w_offline_sub">The widget updates by itself.</string>
+    <string name="w_no_commune">Choose your commune</string>
+    <string name="w_no_commune_sub">In Settings, voting place.</string>
+    <string name="w_on_duty">On duty</string>
+    <string name="w_alerts">Alerts</string>
+    <string name="w_papers">My documents</string>
+    <string name="w_pharmacies">On-duty pharmacies</string>
+    <string name="w_pharmacies_none">This week\'s list is not out yet.</string>
+    <string name="w_call">Call</string>
+    <string name="w_alerts_none">No alert right now</string>
+    <string name="w_alerts_empty">Outages, floods, closed roads show up here as soon as they are published.</string>
+    <string name="w_papers_none">Add your documents</string>
+    <string name="w_papers_none_sub">ID, passport, licence: the widget counts the days before they expire.</string>
+    <string name="w_nothing_new">Nothing new</string>
+    <string name="w_prices">Official prices</string>
+    <string name="w_prices_none">No price published yet.</string>
+    <string name="w_officials">Your officials</string>
+    <string name="w_officials_none">Your officials haven\'t posted lately. Their news will show here.</string>
+    <string name="w_deadlines">Deadlines</string>
+    <string name="w_prev">Previous page</string>
+    <string name="w_next">Next page</string>
+    <string name="share_cancel">Cancel</string>
+    <string name="share_public">🌍 Public</string>
+    <string name="share_hint">What\'s happening in your commune?</string>
+    <string name="share_signed_out">Sign in to the POLITIQUE app first.</string>
+    <string name="share_open">Open POLITIQUE</string>
+    <string name="share_remove">Remove photo</string>
+    <string name="share_done">Posted on POLITIQUE</string>
+    <string name="share_offline">No connection. Try again.</string>
+    <string name="share_sign_in_again">Open POLITIQUE to sign in again.</string>
+    <string name="share_refused">Posting isn\'t possible right now.</string>
+    <string name="share_duplicate">You just posted this text.</string>
+    <string name="share_content">This text can\'t be posted as it is.</string>
+    <string name="share_rate">Too many posts at once. Try again in a minute.</string>
+    <string name="share_failed">Couldn\'t post. Try again.</string>
+    <string name="widget_commune_name">My commune</string>
+    <string name="widget_commune_about">Alerts, on-duty pharmacies, official prices, your officials and your deadlines, page by page.</string>
+    <string name="widget_pharmacy_name">On-duty pharmacy</string>
+    <string name="widget_pharmacy_about">Your commune\'s on-duty pharmacy, with a button to call it.</string>
+    <string name="widget_messages_name">Messages</string>
+    <string name="widget_messages_about">Your unread conversations and who wrote to you.</string>
+    <string name="widget_papers_name">My documents</string>
+    <string name="widget_papers_about">The days left before your next document expires.</string>
+    <string name="widget_alerts_name">My commune\'s alerts</string>
+    <string name="widget_alerts_about">Outages, floods and closed roads in your commune.</string>
+    <string name="sample_place">Cocody  ·  1/6</string>
+    <string name="sample_row1">✓ No alert right now</string>
+    <string name="sample_row2">✚ Pharmacie Sainte Famille</string>
+    <string name="sample_row2_sub">On duty · until Fri 11</string>
+    <string name="sample_row3">Passport</string>
+    <string name="sample_row3_sub">expires in 23 days</string>
+    <string name="sample_pharmacy">Pharmacie Sainte Famille</string>
+    <string name="sample_zone">Cocody - Riviera
+until Fri 11</string>
+    <string name="sample_more">+2 more</string>
+    <string name="sample_count">3</string>
+    <string name="sample_unread">unread messages</string>
+    <string name="sample_notifs">5 notifications</string>
+    <plurals name="w_expires_in">
+        <item quantity="one">expires in %d day</item>
+        <item quantity="other">expires in %d days</item>
+    </plurals>
+    <plurals name="w_more">
+        <item quantity="one">+%d more</item>
+        <item quantity="other">+%d more</item>
+    </plurals>
+    <plurals name="w_unread">
+        <item quantity="one">unread message</item>
+        <item quantity="other">unread messages</item>
+    </plurals>
+    <plurals name="w_unread_messages">
+        <item quantity="one">%d unread message</item>
+        <item quantity="other">%d unread messages</item>
+    </plurals>
+    <plurals name="w_unread_short">
+        <item quantity="one">%d unread</item>
+        <item quantity="other">%d unread</item>
+    </plurals>
+    <plurals name="w_notifications">
+        <item quantity="one">%d notification</item>
+        <item quantity="other">%d notifications</item>
+    </plurals>
+</resources>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- POLITIQUE's mark (lib/brand.ts, markSvg). If the mark changes there, redraw this file with the same numbers. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="288dp" android:height="288dp" android:viewportWidth="1024" android:viewportHeight="1024">
+            <group android:pivotX="512" android:pivotY="520" android:scaleX="0.62" android:scaleY="0.62">
+                <path android:name="stand" android:fillColor="#FFFFFF" android:pathData="M460,640h104a28,28 0 0 1 28,28v44a28,28 0 0 1 -28,28h-104a28,28 0 0 1 -28,-28v-44a28,28 0 0 1 28,-28z" />
+                <group android:name="row0" android:pivotX="512" android:pivotY="690" android:scaleX="0.86" android:scaleY="0.86">
+                    <path android:name="r0o" android:fillColor="#F07C00" android:fillAlpha="0.25" android:pathData="M302.0,690.0a34,34 0 1,0 68,0a34,34 0 1,0 -68,0zM353.5,565.5a34,34 0 1,0 68,0a34,34 0 1,0 -68,0z" />
+                    <path android:name="r0w" android:fillColor="#FFFFFF" android:fillAlpha="0.25" android:pathData="M478.0,514.0a34,34 0 1,0 68,0a34,34 0 1,0 -68,0z" />
+                    <path android:name="r0g" android:fillColor="#0A7A4A" android:fillAlpha="0.25" android:pathData="M602.5,565.5a34,34 0 1,0 68,0a34,34 0 1,0 -68,0zM654.0,690.0a34,34 0 1,0 68,0a34,34 0 1,0 -68,0z" />
+                </group>
+                <group android:name="row1" android:pivotX="512" android:pivotY="690" android:scaleX="0.86" android:scaleY="0.86">
+                    <path android:name="r1o" android:fillColor="#F07C00" android:fillAlpha="0.25" android:pathData="M212.0,690.0a34,34 0 1,0 68,0a34,34 0 1,0 -68,0zM247.6,557.0a34,34 0 1,0 68,0a34,34 0 1,0 -68,0zM345.0,459.6a34,34 0 1,0 68,0a34,34 0 1,0 -68,0z" />
+                    <path android:name="r1w" android:fillColor="#FFFFFF" android:fillAlpha="0.25" android:pathData="M478.0,424.0a34,34 0 1,0 68,0a34,34 0 1,0 -68,0z" />
+                    <path android:name="r1g" android:fillColor="#0A7A4A" android:fillAlpha="0.25" android:pathData="M611.0,459.6a34,34 0 1,0 68,0a34,34 0 1,0 -68,0zM708.4,557.0a34,34 0 1,0 68,0a34,34 0 1,0 -68,0zM744.0,690.0a34,34 0 1,0 68,0a34,34 0 1,0 -68,0z" />
+                </group>
+                <group android:name="row2" android:pivotX="512" android:pivotY="690" android:scaleX="0.86" android:scaleY="0.86">
+                    <path android:name="r2o" android:fillColor="#F07C00" android:fillAlpha="0.25" android:pathData="M122.0,690.0a34,34 0 1,0 68,0a34,34 0 1,0 -68,0zM149.1,553.8a34,34 0 1,0 68,0a34,34 0 1,0 -68,0zM226.3,438.3a34,34 0 1,0 68,0a34,34 0 1,0 -68,0z" />
+                    <path android:name="r2w" android:fillColor="#FFFFFF" android:fillAlpha="0.25" android:pathData="M341.8,361.1a34,34 0 1,0 68,0a34,34 0 1,0 -68,0zM478.0,334.0a34,34 0 1,0 68,0a34,34 0 1,0 -68,0zM614.2,361.1a34,34 0 1,0 68,0a34,34 0 1,0 -68,0z" />
+                    <path android:name="r2g" android:fillColor="#0A7A4A" android:fillAlpha="0.25" android:pathData="M729.7,438.3a34,34 0 1,0 68,0a34,34 0 1,0 -68,0zM806.9,553.8a34,34 0 1,0 68,0a34,34 0 1,0 -68,0zM834.0,690.0a34,34 0 1,0 68,0a34,34 0 1,0 -68,0z" />
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="r0o">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:startOffset="90" android:duration="260" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="r0w">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:startOffset="90" android:duration="260" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="r0g">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:startOffset="90" android:duration="260" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="r1o">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:startOffset="200" android:duration="260" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="r1w">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:startOffset="200" android:duration="260" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="r1g">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:startOffset="200" android:duration="260" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="r2o">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:startOffset="310" android:duration="260" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="r2w">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:startOffset="310" android:duration="260" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="r2g">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0.25" android:valueTo="1" android:startOffset="310" android:duration="260" android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="row0">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleX" android:valueFrom="0.86" android:valueTo="1" android:startOffset="90" android:duration="380" android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="0.86" android:valueTo="1" android:startOffset="90" android:duration="380" android:interpolator="@android:interpolator/fast_out_slow_in" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="row1">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleX" android:valueFrom="0.86" android:valueTo="1" android:startOffset="200" android:duration="380" android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="0.86" android:valueTo="1" android:startOffset="200" android:duration="380" android:interpolator="@android:interpolator/fast_out_slow_in" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="row2">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleX" android:valueFrom="0.86" android:valueTo="1" android:startOffset="310" android:duration="380" android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="0.86" android:valueTo="1" android:startOffset="310" android:duration="380" android:interpolator="@android:interpolator/fast_out_slow_in" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

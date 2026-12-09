@@ -10,6 +10,7 @@ import type { CallDict } from "@/lib/call-i18n";
 import type { CallStats } from "@/lib/call-session";
 import type { EffectsState, EffectsStatus } from "@/lib/call-effects";
 import { hasEffects } from "@/lib/call-effects";
+import { useBack } from "@/lib/back";
 import { haptic } from "@/lib/haptics";
 import type { CallView } from "./call-provider";
 import { Bars, CallIcons, MORE_REACTIONS, MoreIcons, QUICK_REACTIONS, ReactionsLayer, useCallQuality, useDragToCorner, type Corner, type FloatingReaction } from "./call-parts";
@@ -139,6 +140,30 @@ export function CallScreen(p: CallScreenProps) {
   const [poke, setPoke] = useState(0);
 
   const live = view.phase === "active" || view.phase === "connecting" || view.phase === "outgoing";
+  // Android's back gesture on the full call screen: an open panel closes, then the call shrinks to
+  // its small window and the app is usable again. It never hangs up, and never moves the page behind.
+  useBack(!mini, () => {
+    if (sheet) setSheet(null);
+    else if (live) setMini(true);
+    return true;
+  });
+  // Android: the app became a small floating window over another app (a video call, on leaving the
+  // app). It shows the call alone, full size, without buttons (globals.css, html.pip-window).
+  useEffect(() => {
+    const onPip = (e: Event) => {
+      const on = Boolean((e as Event & { active?: boolean }).active);
+      document.documentElement.classList.toggle("pip-window", on);
+      if (on) {
+        setMini(false);
+        setSheet(null);
+      }
+    };
+    window.addEventListener("politique:pip", onPip);
+    return () => {
+      window.removeEventListener("politique:pip", onPip);
+      document.documentElement.classList.remove("pip-window");
+    };
+  }, []);
   const peer = view.peer;
   const group = view.group;
   const [floatOk, setFloatOk] = useState(false);
@@ -293,7 +318,7 @@ export function CallScreen(p: CallScreenProps) {
             <>
               {/* ---------- top: minimize, who, status, chat ---------- */}
               <div
-                className={`relative z-10 transition-opacity duration-300 ${shown ? "opacity-100" : "pointer-events-none opacity-0"} ${videoMode ? "bg-gradient-to-b from-black/55 to-transparent pb-10" : "flex flex-1 flex-col"}`}
+                className={`call-chrome relative z-10 transition-opacity duration-300 ${shown ? "opacity-100" : "pointer-events-none opacity-0"} ${videoMode ? "bg-gradient-to-b from-black/55 to-transparent pb-10" : "flex flex-1 flex-col"}`}
               >
                 <div className="flex items-start justify-between px-4 pt-[max(env(safe-area-inset-top),14px)]">
                   {live ? (
@@ -341,7 +366,7 @@ export function CallScreen(p: CallScreenProps) {
                 <div
                   ref={tileRef}
                   data-keep
-                  className={`call-vclip absolute z-20 ${CORNER_TILE[tileCorner]} aspect-[3/4] w-[108px] touch-none select-none overflow-hidden rounded-[20px] bg-black shadow-[0_10px_30px_rgba(0,0,0,.45)] ring-1 ring-white/20 sm:w-[136px]`}
+                  className={`call-chrome call-vclip absolute z-20 ${CORNER_TILE[tileCorner]} aspect-[3/4] w-[108px] touch-none select-none overflow-hidden rounded-[20px] bg-black shadow-[0_10px_30px_rgba(0,0,0,.45)] ring-1 ring-white/20 sm:w-[136px]`}
                 >
                   {smallLocal && <FitVideo stream={local} tick={localTick} label={t.you} mirrored={mirrorLocal} className={tileVideo} />}
                   {smallRemote && <FitVideo remote stream={remote} tick={remoteTick} className={tileVideo} />}
@@ -399,7 +424,7 @@ export function CallScreen(p: CallScreenProps) {
                       {p.canShare && (
                         <MenuRow icon={<MoreIcons.screen className="h-5 w-5" />} label={view.sharing ? t.stopShare : t.shareScreen} onClick={() => { setSheet(null); p.onShare(); }} />
                       )}
-                      {p.audio && (
+                      {p.audio?.micMode && (
                         <MenuRow icon={<MoreIcons.micMode className="h-5 w-5" />} label={t.micMode} sub={t.micModes[p.audio.micMode]} onClick={() => { setSheet(null); p.onMicModes(); }} />
                       )}
                       {p.audio?.external && (
@@ -449,7 +474,7 @@ export function CallScreen(p: CallScreenProps) {
               )}
 
               {/* ---------- bottom controls ---------- */}
-              <div className={`relative z-20 px-4 pb-[max(env(safe-area-inset-bottom),20px)] pt-6 transition-opacity duration-300 ${shown || sheet ? "opacity-100" : "pointer-events-none opacity-0"} ${videoMode ? "" : "bg-gradient-to-t from-black/50 to-transparent"}`}>
+              <div className={`call-chrome relative z-20 px-4 pb-[max(env(safe-area-inset-bottom),20px)] pt-6 transition-opacity duration-300 ${shown || sheet ? "opacity-100" : "pointer-events-none opacity-0"} ${videoMode ? "" : "bg-gradient-to-t from-black/50 to-transparent"}`}>
                 {view.phase === "incoming" ? (
                   <div className="flex items-start justify-around pb-4">
                     <Big label={t.decline} onClick={p.onDecline} tone="red"><CallIcons.hangup className="h-8 w-8" /></Big>
