@@ -15,9 +15,14 @@ export type AndroidShell = {
   setDeviceToken(o: { token: string; lang?: string }): Promise<{ changed?: boolean }>;
   /** Google Play's own update sheet, over the app. `started` false: no update there, open the store page. */
   update(): Promise<{ started: boolean }>;
-  openSettings(o: { page: "notifications" | "fullscreen" | "" }): Promise<{ opened: boolean }>;
-  /** What this phone allows: notifications, calls over the lock screen, running in the background. */
-  info(): Promise<{ sdk: number; notifications: boolean; fullScreen: boolean; batteryUnrestricted: boolean; maker: string }>;
+  /** "autostart": the phone maker's own auto-start screen (Tecno, Infinix, itel, Xiaomi, Oppo, Vivo, Huawei). */
+  openSettings(o: { page: "notifications" | "fullscreen" | "autostart" | "" }): Promise<{ opened: boolean }>;
+  /**
+   * What this phone allows: notifications, calls over the lock screen, running in the background.
+   * `autostart` (later builds): the maker has an auto-start screen; Android cannot say whether
+   * the switch on it is on. `startMs`: process created to first page loading, on this launch.
+   */
+  info(): Promise<{ sdk: number; notifications: boolean; fullScreen: boolean; batteryUnrestricted: boolean; maker: string; model?: string; autostart?: boolean; lowRam?: boolean; startMs?: number; webview?: string }>;
   /** True on the app's first screen with nothing open: back then leaves the app, drawn by Android itself. */
   backState(o: { root: boolean }): Promise<void>;
   /**

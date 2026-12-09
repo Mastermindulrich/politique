@@ -136,3 +136,61 @@ test("the reply typed on a notification reaches the app on every Android version
   assert.match(flags, /if \(mutable\) return PendingIntent\.FLAG_UPDATE_CURRENT \| \(Build\.VERSION\.SDK_INT >= 31 \? PendingIntent\.FLAG_MUTABLE : 0\);/);
   assert.match(notifier, /PendingIntent\.getBroadcast\(ctx, tag\.hashCode\(\), reply, flags\(true\)\)/);
 });
+
+test("cold start: the engine only starts for a screen, everything ahead can be turned off from the site", () => {
+  const java = (f: string) => read(`mobile/android/app/src/main/java/com/politiqueci/app/${f}.java`);
+  const manifest = read("mobile/android/app/src/main/AndroidManifest.xml");
+  const start = java("Start");
+  // The application class exists and is the one Android runs first.
+  assert.match(manifest, /<application\s+android:name="\.PolitiqueApp"/);
+  assert.match(java("PolitiqueApp"), /Start\.early\(this\)/);
+  // A notification, a widget refresh or a job create the process too: no engine for them.
+  const early = start.slice(start.indexOf("static void early"), start.indexOf("private static boolean launching"));
+  assert.match(early, /"off"\.equals\(mode\(app\)\) \|\| !launching\(\)\) return;/);
+  assert.match(start, /importance == ActivityManager\.RunningAppProcessInfo\.IMPORTANCE_FOREGROUND/);
+  // Every call into the web view is behind its own feature check, and inside a try.
+  for (const feature of ["MULTI_PROFILE", "ADD_QUIC_HINTS_V1", "PRECONNECT", "WARM_UP_RENDERER_PROCESS", "PROFILE_URL_PREFETCH", "DOWNLOAD_FAVICONS_ENABLED", "HTTP_CACHE_MANAGER"]) {
+    assert.ok(start.includes(`WebViewFeature.isFeatureSupported(WebViewFeature.${feature})`), feature);
+  }
+  assert.equal((start.match(/catch \(Throwable t\)/g) ?? []).length >= 3, true);
+  // The page is only fetched ahead for a signed-in member, in full mode, and never against Data Saver.
+  assert.match(start, /url == null \|\| !"full"\.equals\(mode\) \|\| !Shared\.signedIn\(ctx\) \|\| savingData\(ctx\)\) return;/);
+  // The bridge is built after the fetch has begun, and a bubble does none of it.
+  const main = java("MainActivity");
+  assert.ok(main.indexOf("Start.ahead(this") > 0 && main.indexOf("Start.ahead(this") < main.indexOf("super.onCreate(savedInstanceState);"));
+  assert.match(main, /if \(!bubble\(\)\) Start\.ahead\(/);
+  // The switch: the server names the mode, the page hands it to the app, the app keeps it.
+  assert.match(read("app/api/app/open/route.ts"), /process\.env\.ANDROID_START === "off" \? "off" : process\.env\.ANDROID_START === "lite" \? "lite" : "full"/);
+  assert.match(read("app/components/shell/app-update.tsx"), /p\.shell\.tune\?\.\(\{ start: a\.start, warm: db, quic: db \}\)/);
+  assert.match(java("PolitiqueShellPlugin"), /public void tune\(PluginCall call\)/);
+  // The versions Capacitor and the app compile against are one and the same.
+  assert.match(read("mobile/android/variables.gradle"), /androidxWebkitVersion = '1\.18\.\d+'/);
+  assert.match(read("mobile/android/app/build.gradle"), /androidx\.webkit:webkit:\$androidxWebkitVersion/);
+});
+
+test("auto-start: every maker's screen the app may open is declared, and the page offers it", () => {
+  const makers = read("mobile/android/app/src/main/java/com/politiqueci/app/Makers.java");
+  const manifest = read("mobile/android/app/src/main/AndroidManifest.xml");
+  const declared = new Set([...manifest.matchAll(/<package android:name="([^"]+)" \/>/g)].map((m) => m[1]));
+  const used = new Set([...makers.matchAll(/\{ "([a-z.]+)", "[A-Za-z.]+" \}/g)].map((m) => m[1]));
+  assert.ok(used.size >= 6);
+  // Android 11+ hides other apps: one that is not declared would never be found.
+  for (const pkg of used) assert.ok(declared.has(pkg), pkg);
+  assert.ok(used.has("com.transsion.phonemaster"), "Tecno, Infinix and itel");
+  const plugin = read("mobile/android/app/src/main/java/com/politiqueci/app/PolitiqueShellPlugin.java");
+  assert.match(plugin, /"autostart"\.equals\(page\) && Makers\.autoStart\(ctx\) != null/);
+  assert.match(plugin, /out\.put\("autostart", Makers\.autoStart\(ctx\) != null\)/);
+  const settings = read("app/(app)/parametres/notification-settings.tsx");
+  assert.match(settings, /info\.autostart && !autostartDone/);
+  assert.match(settings, /page: "autostart"/);
+});
+
+test("photos are picked with Android's photo picker, other files with the usual chooser", async () => {
+  const chrome = read("mobile/android/app/src/main/java/com/politiqueci/app/MediaChrome.java");
+  // The camera, a document, an old phone, a second request while one is open: Capacitor's chooser.
+  assert.match(chrome, /type == null \|\| waiting != null \|\| !PickVisualMedia\.isPhotoPickerAvailable\(bridge\.getContext\(\)\)\) \{\s*return super\.onShowFileChooser/);
+  assert.match(chrome, /params\.isCaptureEnabled\(\) \? null : media\(/);
+  // The web view is always answered, also when nothing was picked.
+  assert.match(chrome, /if \(callback != null\) callback\.onReceiveValue\(picked\);/);
+  assert.match(read("mobile/android/app/src/main/java/com/politiqueci/app/MainActivity.java"), /web\.setWebChromeClient\(new MediaChrome\(bridge\)\)/);
+});

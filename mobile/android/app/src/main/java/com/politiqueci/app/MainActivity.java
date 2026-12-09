@@ -101,6 +101,8 @@ public class MainActivity extends BridgeActivity {
         // clear of them itself, with the same safe-area rules as on iPhone). Android 15 and later
         // do this by themselves; this makes earlier versions look the same.
         EdgeToEdge.enable(this);
+        // While Capacitor builds its bridge, the page it will load is already on its way (Start.java).
+        if (!bubble()) Start.ahead(this, savedInstanceState == null ? Shared.SITE + (start == null ? "/accueil" : start) : null);
         super.onCreate(savedInstanceState);
         if (!bubble()) current = new WeakReference<>(this);
         if (bridge == null) return; // No web view on this phone: Capacitor shows its own message.
@@ -111,6 +113,13 @@ public class MainActivity extends BridgeActivity {
         // The page has its own pull-to-refresh; the stretch of a native list would fight it.
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.getSettings().setTextZoom(textZoom(getResources().getConfiguration()));
+        Start.tuned(this, web.getSettings());
+        // "Add a photo" opens Android's photo picker; everything else stays Capacitor's (MediaChrome.java).
+        try {
+            web.setWebChromeClient(new MediaChrome(bridge));
+        } catch (RuntimeException e) {
+            // Capacitor's own chooser stays in place.
+        }
         paint(night(getResources().getConfiguration()));
         listenBack();
 
@@ -410,6 +419,7 @@ public class MainActivity extends BridgeActivity {
 
     /** A new page is loading: until it reports its own state, back is the app's again. */
     void pageStarted() {
+        Start.pageStarted();
         if (back != null) back.setEnabled(true);
     }
 

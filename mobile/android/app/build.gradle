@@ -55,6 +55,8 @@ dependencies {
     // Edge-to-edge and the predictive back gesture (MainActivity); the versions Capacitor itself uses.
     implementation "androidx.activity:activity:$androidxActivityVersion"
     implementation "androidx.core:core:$androidxCoreVersion"
+    // Early engine start, page fetched ahead, HTTP/3 and cache size (Start.java); the version Capacitor is given too.
+    implementation "androidx.webkit:webkit:$androidxWebkitVersion"
     // Google Play's in-app rating card and in-app update screen (PolitiqueShellPlugin).
     implementation "com.google.android.play:review:2.0.2"
     implementation "com.google.android.play:app-update:2.1.0"
