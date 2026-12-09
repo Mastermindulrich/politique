@@ -9,6 +9,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Incoming calls: register for VoIP pushes and CallKit as early as possible (a VoIP push can launch the app).
         CallManager.shared.start()
+        // Reply and mark as read from a message notification, also when iOS wakes the app for it.
+        NotificationActions.shared.install()
         return true
     }
 

@@ -41,7 +41,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
            let c = URLComponents(url: web, resolvingAgainstBaseURL: false) {
             return c
         }
-        if let url = options.notificationResponse?.notification.request.content.userInfo["url"] as? String,
+        if let response = options.notificationResponse,
+           response.actionIdentifier == UNNotificationDefaultActionIdentifier,
+           let url = response.notification.request.content.userInfo["url"] as? String,
            url.hasPrefix("/"), !url.hasPrefix("//"),
            let c = URLComponents(string: url) {
             return c

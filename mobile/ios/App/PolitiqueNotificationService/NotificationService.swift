@@ -4,7 +4,8 @@ import UserNotifications
 /// Runs for each notification that carries a photo ("mutable-content", lib/native-push.ts on the
 /// site), before iOS shows it:
 ///  - a message: shown as a Communication Notification, with the sender's round photo in place of
-///    the app icon, the way Messages and WhatsApp show theirs;
+///    the app icon, the way Messages and WhatsApp show theirs (a group's name above in a group),
+///    with "Répondre" and "Marquer comme lu";
 ///  - anything else with a photo (a post's photo, or the person's): the photo is attached.
 /// A message also tells the site it has reached this phone, even with the app closed: the
 /// sender's second tick (app/api/app/delivered, with the device token from the shared keychain).
@@ -34,6 +35,11 @@ class NotificationService: UNNotificationServiceExtension {
             let avatarURL = (sender?["avatar"] as? String).flatMap(URL.init(string:))
             let avatar = await Self.download(avatarURL)
 
+            if type == "message" {
+                // "Répondre" and "Marquer comme lu" (mobile/ios/App/App/NotificationActions.swift),
+                // also when the site's payload did not name the category.
+                content.categoryIdentifier = "message"
+            }
             if let sender = sender, let id = sender["id"] as? String, let name = sender["name"] as? String,
                type == "message" {
                 let person = INPerson(
@@ -44,11 +50,22 @@ class NotificationService: UNNotificationServiceExtension {
                     contactIdentifier: nil,
                     customIdentifier: id
                 )
+                // A group comes titled with the group and "Awa : text" (lib/push.ts): shown as a
+                // group conversation, the group's name above, the sender's photo and name beside it.
+                let first = name.split(separator: " ").first.map(String.init) ?? name
+                let prefix = "\(first) : "
+                let group = content.body.hasPrefix(prefix) && !content.title.isEmpty && content.title != name
+                if group { content.body = String(content.body.dropFirst(prefix.count)) }
+                let me = INPerson(
+                    personHandle: INPersonHandle(value: "me", type: .unknown),
+                    nameComponents: nil, displayName: nil, image: nil,
+                    contactIdentifier: nil, customIdentifier: nil, isMe: true
+                )
                 let intent = INSendMessageIntent(
-                    recipients: nil,
+                    recipients: group ? [me, person] : nil,
                     outgoingMessageType: .outgoingMessageText,
                     content: content.body,
-                    speakableGroupName: nil,
+                    speakableGroupName: group ? INSpeakableString(spokenPhrase: content.title) : nil,
                     conversationIdentifier: content.threadIdentifier,
                     serviceName: nil,
                     sender: person,

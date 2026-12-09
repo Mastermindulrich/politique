@@ -40,6 +40,7 @@
 		D51819982D4E206D94772186 /* PolitiqueShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ABAFA7084FA796BA5D3E72C /* PolitiqueShared.swift */; };
 		DDAC86C3B836FED361358CF6 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 4F5152ED0AEAA39E096B5247 /* InfoPlist.strings */; };
 		E9BCC01BCE8871710A2268BC /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CDDC93DBBF20398AA3C161C /* NotificationService.swift */; };
+		F57D04B97E6BBF79AA9BA55E /* NotificationActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CBD38B4DD18AB38174DB22D /* NotificationActions.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -99,6 +100,7 @@
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
 		54F1D696C7E1159527DB1708 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		5CBD38B4DD18AB38174DB22D /* NotificationActions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationActions.swift; sourceTree = "<group>"; };
 		5CDDC93DBBF20398AA3C161C /* NotificationService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		86EF1302246E2FEAF9371535 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		903B6E165CDC3D54814C42CE /* WidgetData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetData.swift; sourceTree = "<group>"; };
@@ -214,6 +216,7 @@
 				059886A3D09F3A13B95C61D6 /* AppShortcuts.swift */,
 				15C29539B0BB70E9C51A524C /* PrivacyInfo.xcprivacy */,
 				4F5152ED0AEAA39E096B5247 /* InfoPlist.strings */,
+				5CBD38B4DD18AB38174DB22D /* NotificationActions.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -451,6 +454,7 @@
 				A1C0DE0000000000000000B5 /* PolitiqueAuthPlugin.swift in Sources */,
 				8E9E91492D65A82957F0F76D /* AppShortcuts.swift in Sources */,
 				D51819982D4E206D94772186 /* PolitiqueShared.swift in Sources */,
+				F57D04B97E6BBF79AA9BA55E /* NotificationActions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -247,6 +247,9 @@ export async function sendApns(token: string, m: NativeMessage): Promise<NativeR
         // (like X or Facebook). apns-collapse-id above still makes a newer push replace an older one.
         "thread-id": m.type === "message" ? m.tag : m.type === "call" || m.call ? "calls" : "activity",
         "interruption-level": TIME_SENSITIVE.has(m.type) ? "time-sensitive" : "active",
+        // A message gets "Répondre" and "Marquer comme lu" (the app registers the category:
+        // mobile/ios/App/App/NotificationActions.swift; they call /api/app/reply and /api/app/read).
+        ...(m.type === "message" ? { category: "message" } : {}),
         ...(typeof m.badge === "number" ? { badge: m.badge } : {}),
         // Lets the app's notification extension add the sender's photo (or the post's photo)
         // before iOS shows it. Without a photo nothing is changed, so nothing is asked.
