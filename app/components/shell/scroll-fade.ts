@@ -75,6 +75,8 @@ export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: str
     let told = 0;
 
     const paint = (glide: boolean) => {
+      // The iPhone app's native glass bar (native-tab-bar.ts) fades along with this one.
+      el.dispatchEvent(new CustomEvent("tabbar-fade", { detail: { p, glide } }));
       el.style.transition = glide && !still.matches ? "--fade .3s cubic-bezier(.2,.8,.2,1), transform .3s cubic-bezier(.2,.8,.2,1)" : "none";
       if (p <= 0) {
         el.style.removeProperty("--fade");

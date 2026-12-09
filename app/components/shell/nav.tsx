@@ -11,6 +11,7 @@ import { t as dict } from "@/lib/i18n";
 import { site } from "@/lib/content";
 import { useUnread } from "@/lib/unread-store";
 import { useScrollFade } from "./scroll-fade";
+import { useNativeTabBar, type NativeCell } from "./native-tab-bar";
 import { Composer } from "../composer";
 import { LangSwitch } from "../lang-switch";
 import { Avatar } from "../ui/avatar";
@@ -257,6 +258,8 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
                     on: menuOn,
                     open: menu,
                     pick: () => setMenu(true),
+                    avatar,
+                    badge: pathname !== "/notifications" ? unread.notifications : 0,
                     node: (
                       <span className="relative">
                         <Avatar src={avatar} name={name || handle || "?"} size={30} className={menuOn ? "ring-2 ring-green ring-offset-2 ring-offset-transparent" : "ring-1 ring-black/5"} />
@@ -318,7 +321,11 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
 
 
 /** The last cell of the phone bar when signed in: the reader's picture, which opens the menu. */
-type Extra = { label: string; on: boolean; open: boolean; pick: () => void; node: React.ReactNode };
+type Extra = { label: string; on: boolean; open: boolean; pick: () => void; node: React.ReactNode; avatar?: string | null; badge?: number };
+
+// SF Symbols for the iPhone app's native glass bar (native-tab-bar.ts).
+const SYMBOL: Partial<Record<string, string>> = { home: "house", search: "magnifyingglass", landmark: "building.columns", mail: "envelope", bell: "bell" };
+const count = (n?: number) => (n ? (n > 99 ? "99+" : String(n)) : "");
 
 /**
  * The glass capsule of the phone tab bar. A lens sits under the current tab and slides to the one
@@ -348,6 +355,18 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
   const shown = pending ?? current;
   // The screen has caught up with the tap: forget the tap.
   useEffect(() => setPending(null), [pathname]);
+
+  // In the iPhone app on iOS 26+, Apple's own glass draws this bar; this one stays as its guide.
+  const cellsFor: NativeCell[] = [
+    ...list.map((it, i) => ({ symbol: SYMBOL[it.icon] ?? "circle", on: i === shown, big: it.big, badge: count(it.badge) || (it.dot ? "•" : ""), label: it.label })),
+    ...(extra
+      ? [{ symbol: "avatar", on: extra.on, badge: count(extra.badge), avatar: extra.avatar ? new URL(extra.avatar, typeof location === "undefined" ? "https://www.politique-ci.com" : location.href).href : "", label: extra.label }]
+      : []),
+  ];
+  useNativeTabBar(track, cellsFor, (i) => {
+    haptic("selection");
+    go(i);
+  }, Boolean(extra));
 
   const prev = useRef(shown);
   useEffect(() => {
