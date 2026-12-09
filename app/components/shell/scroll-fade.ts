@@ -37,13 +37,34 @@ export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: str
     const phone = window.matchMedia("(max-width: 639px)");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const maxY = () => Math.max(0, html.scrollHeight - window.innerHeight);
+    // What scrolls: the page itself, or a box that fills most of the screen and scrolls on its own
+    // (a page can hold its list in one). The last one the member moved is followed.
+    let box: HTMLElement | null = null;
+    const top = () => (box ? box.scrollTop : window.scrollY);
+    // The page's length, from whichever of <html> and <body> reports more: one of them can report
+    // only the screen's height, and a page read as short never lets the bar go.
+    const maxY = () =>
+      box ? box.scrollHeight - box.clientHeight : Math.max(0, Math.max(html.scrollHeight, document.body.scrollHeight) - window.innerHeight);
     // iOS rubber band: past either end the page bounces back, which is not the member scrolling up.
-    const at = () => Math.min(Math.max(window.scrollY, 0), maxY());
-    const locked = () =>
-      !phone.matches ||
-      maxY() < SHORT ||
-      ["kb-open", "overlay-open", "chat-open", "guide-open"].some((c) => html.classList.contains(c));
+    const at = () => Math.min(Math.max(top(), 0), Math.max(maxY(), 0));
+    // A class on <html> only counts when what it stands for is really on screen: a class left
+    // behind by a screen that is gone must never pin the bar for good.
+    const covered = () => {
+      const c = html.classList;
+      if (c.contains("kb-open") && document.activeElement && document.activeElement !== document.body) return true;
+      if (c.contains("overlay-open") && document.body.style.position === "fixed") return true;
+      if (c.contains("chat-open") && document.querySelector(".chat-viewport")) return true;
+      if (c.contains("guide-open") && document.querySelector(".gx-hole")) return true;
+      return false;
+    };
+    const locked = () => !phone.matches || maxY() < SHORT || covered();
+    const pageBox = (t: EventTarget | null): HTMLElement | null | undefined => {
+      if (t === document || t === html || t === document.body) return null;
+      if (!(t instanceof HTMLElement)) return undefined;
+      if (t.closest('[role="dialog"], .chat-viewport, .edge-layer, .tab-shots, .sheet-glass')) return undefined;
+      if (t.clientHeight < window.innerHeight * 0.6 || t.scrollHeight - t.clientHeight < SHORT) return undefined;
+      return /(auto|scroll)/.test(getComputedStyle(t).overflowY) ? t : undefined;
+    };
 
     let p = 0; // 0 = there, 1 = gone
     let lastY = at();
@@ -51,6 +72,7 @@ export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: str
     let dir = 0;
     let touching = false;
     let timer = 0;
+    let told = 0;
 
     const paint = (glide: boolean) => {
       el.style.transition = glide && !still.matches ? "--fade .3s cubic-bezier(.2,.8,.2,1), transform .3s cubic-bezier(.2,.8,.2,1)" : "none";
@@ -84,7 +106,14 @@ export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: str
       paint(true);
     };
 
-    const onScroll = () => {
+    const onScroll = (e: Event) => {
+      const b = pageBox(e.target);
+      if (b === undefined) return;
+      if (b !== box) {
+        box = b;
+        lastY = at();
+        return;
+      }
       const y = at();
       const dy = y - lastY;
       lastY = y;
@@ -93,9 +122,20 @@ export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: str
       lastAt = now;
       window.clearTimeout(timer);
       timer = window.setTimeout(settle, SETTLE_MS);
-      if (locked() || y <= TOP) return show();
+      if (locked() || y <= TOP) {
+        // For the owner's on-phone console (/controle): why the bar stayed, at most every 2 s.
+        if (now - told > 2000 && y > TOP) {
+          told = now;
+          const c = html.classList;
+          console.info("[tabbar] kept", { phone: phone.matches, maxY: maxY(), y, box: box?.className.slice(0, 40) ?? "page", kb: c.contains("kb-open"), overlay: c.contains("overlay-open"), chat: c.contains("chat-open"), guide: c.contains("guide-open") });
+        }
+        return show();
+      }
       // A big jump out of nowhere is the page placing itself (a tab coming back to where it was).
-      if (!touching && gap > 150 && Math.abs(dy) > 120) return;
+      if (!touching && gap > 150 && Math.abs(dy) > 120) {
+        console.info("[tabbar] jump ignored", { dy, gap: Math.round(gap) });
+        return;
+      }
       if (dy) dir = Math.sign(dy);
       const n = Math.min(1, Math.max(0, p + dy / FADE));
       if (n === p) return;
@@ -108,7 +148,7 @@ export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: str
       touching = true;
       window.clearTimeout(timer);
       const f = e.touches[0];
-      tap = e.touches.length === 1 && f ? { x: f.clientX, y: f.clientY, t: performance.now(), sy: window.scrollY } : null;
+      tap = e.touches.length === 1 && f ? { x: f.clientX, y: f.clientY, t: performance.now(), sy: top() } : null;
     };
     const onTouchMove = (e: TouchEvent) => {
       const f = e.touches[0];
@@ -117,7 +157,7 @@ export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: str
     const onTouchEnd = (e: TouchEvent) => {
       // Gone, or on its way: a tap anywhere on the screen brings it all the way back. The tap still
       // does what it does on the page; it is not swallowed.
-      if (e.type === "touchend" && tap && p > 0 && performance.now() - tap.t < 500 && Math.abs(window.scrollY - tap.sy) < 4) {
+      if (e.type === "touchend" && tap && p > 0 && performance.now() - tap.t < 500 && Math.abs(top() - tap.sy) < 4) {
         tap = null;
         touching = false;
         return show();
@@ -144,7 +184,8 @@ export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: str
     });
     size.observe(document.body);
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    // Captured on the document: scrolls of boxes inside the page do not bubble.
+    document.addEventListener("scroll", onScroll, { passive: true, capture: true });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
@@ -156,7 +197,7 @@ export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: str
       window.clearTimeout(timer);
       classes.disconnect();
       size.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("scroll", onScroll, { capture: true });
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onTouchEnd);
