@@ -781,6 +781,12 @@ html.in-app :is(img, a) {
   -webkit-user-drag: none;
 }
 
+/* iPhone app, iOS 26+: Apple's own glass bar is drawn over this one (native-tab-bar.ts). The page's
+   bar stays in place, invisible, so it keeps its size, its rules and the spot the page checks. */
+html.native-tabbar .tabbar-track {
+  opacity: 0 !important;
+}
+
 /* While the keyboard is up, the bars at the bottom of the screen step out of the way. */
 html.kb-open .hide-with-keyboard {
   display: none;
