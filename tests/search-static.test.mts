@@ -18,7 +18,11 @@ ok(r.services[0]?.title === "Pharmacies de garde à San-Pédro", r.services[0]?.
 ok(searchStatic("pharmacy Yamoussoukro", "en").services[0]?.title === "On-duty pharmacies in Yamoussoukro", "English");
 ok(searchStatic("pharmacie", "fr").services[0]?.href === "/ma-commune/pharmacies", "plain pharmacy search");
 ok(searchStatic("météo", "fr").services.some((s) => s.title === "Météo de ma commune"), "weather");
-ok(searchStatic("Bouaké", "fr").communes[0]?.title === "Bouaké", "commune alone still finds the commune");
+ok(searchStatic("Bouaké", "fr").place?.name === "Bouaké", "commune alone gets the commune's card");
+ok(!searchStatic("Bouaké", "fr").communes.some((c) => c.title === "Bouaké"), "card commune not listed twice");
+ok(searchStatic("grand bassam", "fr").place?.name === "Grand-Bassam", "card for a hyphenated name typed with a space");
+ok(searchStatic("pharmacie bouaké", "fr").place === null, "commune + other words: no card");
+ok(searchStatic("passeport", "fr").place === null, "no commune: no card");
 ok(!searchStatic("Bouaké", "fr").services.some((s) => s.href.includes("pharmacies?")), "commune alone is not a pharmacy search");
 const pass = searchStatic("passeport", "fr");
 ok(pass.services[0]?.href === "/demarches/passeport", `passport procedure is the top hit (${pass.services[0]?.href})`);

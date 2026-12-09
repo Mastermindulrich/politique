@@ -11,7 +11,8 @@ import { library } from "@/lib/library";
 import { taglineIn } from "@/lib/communes-en";
 
 export type Hit = { href: string; title: string; hint: string; external?: boolean };
-export type StaticResults = { services: Hit[]; demarches: Hit[]; library: Hit[]; communes: Hit[]; numbers: Hit[] };
+/** `place`: the query is only a commune's name ("Yamoussoukro"), answered with that commune's card first. */
+export type StaticResults = { services: Hit[]; demarches: Hit[]; library: Hit[]; communes: Hit[]; numbers: Hit[]; place: { id: number; name: string } | null };
 
 export const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
@@ -86,12 +87,15 @@ export function searchStatic(q: string, lang: "fr" | "en", limit = 6): StaticRes
     .filter((e) => matches(q, e.title, e.short, e.reference, e.summary))
     .slice(0, limit)
     .map((e) => ({ href: `/bibliotheque/${e.id}`, title: e.title, hint: e.reference }));
+  // A query that is only a commune's name gets that commune's card at the top (as the big search
+  // engines answer a place name), so it is not listed again below.
+  const only = place && !place.rest ? { id: place.id, name: place.name } : null;
   const comm = communes
-    .filter((c) => matches(q, c.name))
+    .filter((c) => matches(q, c.name) && c.id !== only?.id)
     .slice(0, limit)
     .map((c) => ({ href: `/decouvertes/${communeSlug(c.id)}`, title: c.name, hint: (showcaseById.get(c.id) && taglineIn(showcaseById.get(c.id)!.slug, showcaseById.get(c.id)!.tagline, lang)) || (lang === "fr" ? "Découvrir la commune" : "Discover the commune") }));
   const nums = USEFUL_NUMBERS.filter((n) => matches(q, n.name.fr, n.name.en, n.what.fr, n.what.en, n.numbers.join(" ")))
     .slice(0, limit)
     .map((n) => ({ href: "/ma-commune/numeros", title: `${n.name[lang]} · ${n.numbers.join(", ")}`, hint: n.what[lang] }));
-  return { services, demarches: dem, library: lib, communes: comm, numbers: nums };
+  return { services, demarches: dem, library: lib, communes: comm, numbers: nums, place: only };
 }
