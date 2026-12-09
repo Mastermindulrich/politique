@@ -1507,6 +1507,18 @@ html.glass-lite .fab-glass {
   transition: none !important;
 }
 
+/* Android's back gesture (same file): the screen leaving shrinks under the finger, with round
+   corners, and the screen it returns to is already there behind it. */
+.edge-front.back-shrink {
+  box-shadow: 0 12px 44px rgb(0 0 0 / 0.32);
+  transform-origin: 50% 50%;
+}
+/* Android: the app as a small floating window over other apps during a video call
+   (mobile/android MainActivity, picture-in-picture). Only the call's picture, no buttons. */
+html.pip-window .call-chrome {
+  display: none !important;
+}
+
 /* Lives (0028): the blinking dot of "EN DIRECT", and hearts floating up in the room. */
 @keyframes live-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 .live-dot { animation: live-blink 1.2s ease-in-out infinite; }

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { setLanguage } from "@/lib/actions";
+import { useBack } from "@/lib/back";
 import { haptic } from "@/lib/haptics";
 import { rememberLang } from "../lang-switch";
 import { isNativeApp } from "@/lib/native";
@@ -622,6 +623,11 @@ export default function Tour({ lang: start, name, auto, from = 0, onClose }: { l
     },
     [onClose, steps.length],
   );
+  // Android's back gesture leaves the tour, like "Plus tard".
+  useBack(true, () => {
+    close("skip");
+    return true;
+  });
 
   const next = useCallback(() => {
     haptic("selection");

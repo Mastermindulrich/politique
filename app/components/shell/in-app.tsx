@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { haptic } from "@/lib/haptics";
-import { listenAppLinks } from "@/lib/native";
+import { androidBuild, listenAppLinks } from "@/lib/native";
 
 type BrowserPlugin = {
   open: (o: {
@@ -78,6 +78,7 @@ function editable(t: EventTarget | null) {
  *  - pull down at the top of a page to reload its data (drawn here: the apps turn off the web
  *    view's rubber band so the bars never detach, which also silences the native spinner)
  *  - a politique-ci.com link tapped in another app opens that page here
+ * Android's back gesture is answered in edge-back.tsx.
  */
 export function InAppShell() {
   const router = useRouter();
@@ -135,7 +136,9 @@ export function InAppShell() {
     const ready: Promise<{ browser: BrowserPlugin } | null> = import("@capacitor/core")
       .then(({ registerPlugin }) => {
         statusBar = registerPlugin<StatusBarPlugin>("StatusBar");
-        if (ios) shell = registerPlugin<ShellPlugin>("PolitiqueShell");
+        // The app's own plugin: every iPhone build, and Android from its second shell version on
+        // (there it paints the system bars and the area behind the page: MainActivity.paint).
+        if (ios || androidBuild() >= 2) shell = registerPlugin<ShellPlugin>("PolitiqueShell");
         // Painted, in the real typeface: the splash can go once the fonts are in (or after 1.5 s, so
         // a slow network never holds it; it goes by itself after 3 s anyway, mobile/capacitor.config.ts).
         const splash = registerPlugin<SplashPlugin>("SplashScreen");
@@ -245,10 +248,25 @@ export function InAppShell() {
     document.addEventListener("pointercancel", onFocusOut);
     // The keyboard going down is the surest sign of all.
     const vv = window.visualViewport;
+    // Android closes the keyboard on the back gesture and leaves the field focused, so focus says
+    // nothing there. The page itself gets shorter while the keyboard is up (the app resizes the web
+    // view), so its height against the tallest it has been at this width is the sign.
+    const tall = { w: window.innerWidth, h: window.innerHeight };
     const onViewport = () => {
+      if (!ios) {
+        if (window.innerWidth !== tall.w) {
+          tall.w = window.innerWidth;
+          tall.h = window.innerHeight;
+        } else tall.h = Math.max(tall.h, window.innerHeight);
+        const up = tall.h - window.innerHeight > 140;
+        if (up && editable(document.activeElement)) html.classList.add("kb-open");
+        else if (!up) html.classList.remove("kb-open");
+        return;
+      }
       if (vv && vv.height > window.innerHeight * 0.85) settle();
     };
     vv?.addEventListener("resize", onViewport);
+    if (!ios) window.addEventListener("resize", onViewport);
 
     return () => {
       document.removeEventListener("focusin", onFocusIn);
@@ -256,6 +274,7 @@ export function InAppShell() {
       document.removeEventListener("pointerup", onFocusOut);
       document.removeEventListener("pointercancel", onFocusOut);
       vv?.removeEventListener("resize", onViewport);
+      window.removeEventListener("resize", onViewport);
       html.classList.remove("kb-open");
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("submit", onSubmit, true);

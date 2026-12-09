@@ -11,6 +11,7 @@ import { flushTrace, trace } from "@/lib/call-trace";
 import { endNativeCall, initNativeCalls, takePendingAnswer } from "@/lib/native-call";
 import { EffectsEngine, forgetSavedEffects, hasEffects, NO_EFFECTS, type EffectsState, type EffectsStatus } from "@/lib/call-effects";
 import { callAudio, type AudioRoute } from "@/lib/call-audio";
+import { androidShell } from "@/lib/android-shell";
 import type { FloatingReaction } from "./call-parts";
 import { CallScreen } from "./call-screen";
 import { playHangupTone, setAudioMode, startRingback, startRingtone, unlockAudio } from "./tones";
@@ -703,6 +704,28 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     if (view.phase !== "active") return;
     void callAudio("speaker", viewRef.current.video).then((r) => r && setAudio(r));
   }, [view.phase]);
+  // Android app: while a call is on, the phone keeps it alive behind other apps (the microphone
+  // would otherwise be cut after a minute), shows it in the status bar with a hang-up button, keeps
+  // the screen on and lets a video call float in a small window (mobile/android CallService).
+  const onCall = view.phase === "outgoing" || view.phase === "connecting" || view.phase === "active";
+  const callName = view.group ? view.group.title || "" : view.peer?.display_name ?? "";
+  useEffect(() => {
+    let stale = false;
+    void androidShell().then((a) => {
+      if (!a || stale) return;
+      const url = view.conversationId ? `/messages/${view.conversationId}` : "/messages";
+      void a.shell.callState(onCall ? { active: true, video: view.video && (view.camOn || view.remoteCam), name: callName, url } : { active: false }).catch(() => {});
+    });
+    return () => {
+      stale = true;
+    };
+  }, [onCall, view.video, view.camOn, view.remoteCam, view.conversationId, callName]);
+  // "Raccrocher" on that status-bar notification, pressed while the app is behind another one.
+  useEffect(() => {
+    const onHangup = () => endRef.current();
+    window.addEventListener("politique:hangup", onHangup);
+    return () => window.removeEventListener("politique:hangup", onHangup);
+  }, []);
   const readStats = useCallback(async () => (group.current ? await group.current.stats() : (await session.current?.stats()) ?? null), []);
 
   const toggleCam = useCallback(() => void setCamera(!viewRef.current.camOn), [setCamera]);

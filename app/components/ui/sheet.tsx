@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { pushBackLayer } from "@/lib/back";
 import { haptic } from "@/lib/haptics";
 
 /* ------------------------------------------------------------------ *
@@ -104,6 +105,8 @@ export function useOverlayHistory(open: boolean, close: () => void) {
     } catch {
       ours = false;
     }
+    // Android's back gesture asks what is open (lib/back.ts): this layer closes by a step back.
+    const offBack = ours ? pushBackLayer(null) : () => {};
     const onPop = () => {
       // Only the layer on top answers; the ones underneath wait for their own gesture.
       if (stack[stack.length - 1] !== me) return;
@@ -134,6 +137,7 @@ export function useOverlayHistory(open: boolean, close: () => void) {
     return () => {
       window.removeEventListener("popstate", onPop);
       document.removeEventListener("click", onClick, true);
+      offBack();
       const at = stack.lastIndexOf(me);
       if (at >= 0) stack.splice(at, 1);
       // Closed by a tap, staying on this page: take our own step out of the history again.

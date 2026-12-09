@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { useBack } from "@/lib/back";
 import { haptic } from "@/lib/haptics";
 import { useScrollLock } from "../ui/sheet";
 import { guidePhoto } from "@/lib/guide-photos";
@@ -178,6 +179,11 @@ export default function WhatsNew({ lang, name, auto, onClose, onTour }: { lang: 
   const [len, setLen] = useState<{ i: number; ms: number } | null>(null);
   // The page behind holds still, and its own gestures (pull to refresh) rest.
   useScrollLock(true);
+  // Android's back gesture closes the stories, like the cross.
+  useBack(true, () => {
+    onClose("skip", i, list.length);
+    return true;
+  });
   const [dir, setDir] = useState<1 | -1>(1);
   const [held, setHeld] = useState(false);
   const [hidden, setHidden] = useState(false);

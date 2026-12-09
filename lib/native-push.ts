@@ -16,6 +16,12 @@ import http2 from "node:http2";
  * iPhones also store a VoIP token (https://native.invalid/ios-voip/<token>) used only for incoming
  * calls: it wakes the app and CallKit rings like a phone call (mobile/ios/App/App/CallManager.swift).
  * Android rings from a data-only FCM message (mobile/android/.../CallNotifier.java).
+ *
+ * Android builds from version 2 on (registered with auth "native2", see lib/native.ts) draw their
+ * notifications themselves from data-only messages (mobile/android/.../Notifier.java): conversations
+ * with the sender's photo, reply and "mark as read", post photos. Older builds keep Android's own
+ * "notification" part.
+ *   FCM_RICH             "off" sends every Android phone the older kind again (a switch to fall back on)
  */
 
 export const NATIVE_PREFIX = "https://native.invalid/";
@@ -33,8 +39,12 @@ export type NativeMessage = {
   sender?: { id: string; name: string; avatar: string | null };
   /** A photo to show in the notification (the post's first photo). */
   image?: string | null;
+  /** A message in a group conversation (the title is the group, `sender` who wrote). */
+  group?: boolean;
+  /** Android only: this build draws notifications itself (see the header). */
+  rich?: boolean;
   /** Incoming call (ringing) or its end (caller gave up, nobody answered). */
-  call?: { id: string; caller: string; video: boolean; ringing: boolean; cancelOnly?: boolean };
+  call?: { id: string; caller: string; video: boolean; ringing: boolean; cancelOnly?: boolean; avatar?: string | null };
 };
 
 export type NativePlatform = "android" | "ios" | "ios-voip";
@@ -113,7 +123,8 @@ export function fcmCallMessage(token: string, m: NativeMessage) {
   if (!c.ringing) return { token, data: { type: "call_cancel", call_id: c.id }, android: { priority: "high", ttl: "60s" } };
   return {
     token,
-    data: { type: "call", call_id: c.id, url: m.url, caller: c.caller, title: m.title, body: m.body, video: c.video ? "1" : "0" },
+    // `avatar`: the caller's photo on the Android call screen (CallNotifier.java); older builds ignore it.
+    data: { type: "call", call_id: c.id, url: m.url, caller: c.caller, title: m.title, body: m.body, video: c.video ? "1" : "0", ...(c.avatar ? { avatar: c.avatar } : {}) },
     android: { priority: "high", ttl: `${m.ttlSeconds}s` },
   };
 }
@@ -149,14 +160,23 @@ export async function sendFcm(token: string, m: NativeMessage): Promise<NativeRe
     const r = await fcmPost(fcmCallMessage(token, m));
     if (r === "gone" || m.call.cancelOnly) return r;
   }
-  return fcmPost({
+  return fcmPost(m.rich && process.env.FCM_RICH !== "off" ? fcmDataMessage(token, m) : fcmNotificationMessage(token, m));
+}
+
+const fcmDelivery = (m: NativeMessage) => ({
+  priority: m.urgent ? "high" : "normal",
+  ttl: `${m.ttlSeconds}s`,
+  collapse_key: m.tag.slice(0, 64),
+});
+
+/** Shown by Android itself: builds that do not draw their own notifications. */
+export function fcmNotificationMessage(token: string, m: NativeMessage) {
+  return {
     token,
     notification: { title: m.title, body: m.body },
     data: { url: m.url, type: m.type, tag: m.tag },
     android: {
-      priority: m.urgent ? "high" : "normal",
-      ttl: `${m.ttlSeconds}s`,
-      collapse_key: m.tag.slice(0, 64),
+      ...fcmDelivery(m),
       notification: {
         tag: m.tag,
         channel_id: m.type === "message" ? "messages" : "general",
@@ -164,9 +184,27 @@ export async function sendFcm(token: string, m: NativeMessage): Promise<NativeRe
         color: "#F07C00",
         default_sound: true,
         notification_count: m.badge,
+        ...(m.image ? { image: m.image } : {}),
       },
     },
-  });
+  };
+}
+
+/**
+ * Drawn by the app (Notifier.java reads exactly these keys). FCM data values are strings, and a key
+ * with nothing to say is left out.
+ */
+export function fcmDataMessage(token: string, m: NativeMessage) {
+  const data: Record<string, string> = { type: m.type, url: m.url, tag: m.tag, title: m.title, body: m.body };
+  if (typeof m.badge === "number") data.badge = String(m.badge);
+  if (m.sender) {
+    data.sender_id = m.sender.id;
+    data.sender_name = m.sender.name;
+    if (m.sender.avatar) data.sender_avatar = m.sender.avatar;
+  }
+  if (m.image) data.image = m.image;
+  if (m.group) data.group = "1";
+  return { token, data, android: fcmDelivery(m) };
 }
 
 // ---------------------------------------------------------------------------
