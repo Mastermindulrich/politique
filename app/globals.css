@@ -1004,6 +1004,10 @@ html .kb-fit > [role="dialog"]:not(.sheet-full) {
   touch-action: none;
   height: var(--tabbar-h);
 }
+/* Tab names are Android's (see "Android" below); the glass capsule shows icons only. */
+.tab-label {
+  display: none;
+}
 /* ------------------------------------------------------------------ *
  * The tab bar's own glass (iOS 27 tab bars): clear in the middle, so the page reads through it
  * almost untouched, and thick at the rim, where the glass bends the light: the edge blurs,
@@ -1252,6 +1256,204 @@ html.glass-lite .fab-glass {
   background-color: rgb(10 122 74);
 }
 
+/* ------------------------------------------------------------------ *
+ * Android (html.android, set before first paint in app/layout.tsx for every Android phone, in the
+ * app or in a browser). An Android phone gets Android's own bar, not the iPhone's glass capsule:
+ * Google's navigation bar as redrawn for Material 3 Expressive (the measurements are the ones in
+ * material-components-android, docs/components/BottomNavigation.md):
+ *   - docked to the bottom edge and as wide as the screen, 64dp tall above the gesture area, in
+ *     one flat tone of the surface (no glass, no blur, no shadow)
+ *   - each tab is a 24dp icon over its name; the current one sits in a 56 x 32dp pill that grows
+ *     out from its centre
+ *   - reading down a page the bar slides off the bottom edge and comes back on the way up
+ *     (shell/scroll-fade.ts moves it with the finger)
+ * The colours are Material's roles worked out from the brand green.
+ * ------------------------------------------------------------------ */
+html.android {
+  --m3-surface-container: 236 240 235;
+  --m3-surface-low: 245 248 244;
+  --m3-on-surface-variant: 64 73 67;
+  --m3-secondary-container: 196 236 211;
+  --m3-on-secondary-container: 6 78 48;
+  --m3-state: 22 24 28;
+  --tabbar-h: calc(64px + env(safe-area-inset-bottom));
+  --tabbar-bottom: 0px;
+}
+html.android[data-theme="dark"] {
+  --m3-surface-container: 27 32 29;
+  --m3-surface-low: 23 28 25;
+  --m3-on-surface-variant: 191 201 193;
+  --m3-secondary-container: 26 77 54;
+  --m3-on-secondary-container: 190 240 211;
+  --m3-state: 240 238 234;
+}
+@media (prefers-color-scheme: dark) {
+  html.android[data-theme="system"] {
+    --m3-surface-container: 27 32 29;
+    --m3-surface-low: 23 28 25;
+    --m3-on-surface-variant: 191 201 193;
+    --m3-secondary-container: 26 77 54;
+    --m3-on-secondary-container: 190 240 211;
+    --m3-state: 240 238 234;
+  }
+}
+html.android .tabbar {
+  padding-inline: 0;
+}
+html.android .tabbar > div {
+  max-width: none;
+}
+html.android .tabbar-track {
+  border-radius: 0;
+  padding: 0 4px env(safe-area-inset-bottom);
+  background-color: rgb(var(--m3-surface-container));
+  box-shadow: none;
+  transform-origin: 50% 100%;
+}
+html.android .tabbar-track::after,
+html.android .tabbar-track > .lens-body,
+html.android .tabbar-track > .lens-rim,
+html.android .tabbar-track > .tab-lens {
+  display: none;
+}
+html.android .tab-cell {
+  justify-content: flex-start;
+  gap: 4px;
+  padding-top: 6px;
+  color: rgb(var(--m3-on-surface-variant));
+}
+html.android .tab-cell:active {
+  transform: none;
+}
+html.android .tab-cell[data-on] {
+  color: rgb(var(--green-deep));
+}
+html.android .tab-icon {
+  position: relative;
+  isolation: isolate;
+  width: 56px;
+  height: 32px;
+  flex: none;
+  border-radius: 9999px;
+}
+/* The pill under the current tab: it grows out sideways from the centre of the icon. */
+html.android .tab-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: rgb(var(--m3-secondary-container));
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition:
+    transform 0.38s cubic-bezier(0.2, 1.3, 0.4, 1),
+    opacity 0.12s linear;
+}
+html.android .tab-cell[data-on] .tab-icon::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+/* Under the finger: Material's state layer, in the pill's own shape. */
+html.android .tab-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: rgb(var(--m3-state) / 0.1);
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+html.android .tab-cell:active .tab-icon::after {
+  opacity: 1;
+  transition-duration: 0s;
+}
+html.android .tab-cell[data-on] .tab-icon {
+  color: rgb(var(--m3-on-secondary-container));
+}
+html.android .tab-icon svg {
+  width: 24px;
+  height: 24px;
+  filter: none;
+}
+html.android .tab-icon .pop {
+  top: -2px;
+  right: 6px;
+  --tw-ring-color: rgb(var(--m3-surface-container));
+}
+html.android .tab-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A name too long for a fifth of a narrow screen has a shorter form ("Ma commune", "Commune"). */
+html.android .tab-label-short {
+  display: none;
+}
+@media (max-width: 399px) {
+  html.android .tab-label-full {
+    display: none;
+  }
+  html.android .tab-label-short {
+    display: inline;
+  }
+}
+/* Six tabs (a visitor who has not signed in) leave no room for names: icons alone, centred. */
+html.android .tabbar-track[data-cells="6"] .tab-label {
+  display: none;
+}
+html.android .tabbar-track[data-cells="6"] .tab-cell {
+  justify-content: center;
+  padding-top: 0;
+}
+/* The member's picture, last in the bar, opens the menu: the same pill, a picture the icon's size. */
+html.android .tab-cell-menu .tab-icon > span > :first-child {
+  width: 26px !important;
+  height: 26px !important;
+  box-shadow: none;
+  font-size: 10px !important;
+}
+html.android .tab-cell-menu .tab-icon > span > span:first-child {
+  background-color: rgb(var(--m3-secondary-container));
+  color: rgb(var(--m3-on-secondary-container));
+}
+html.android .tab-cell-menu[data-on] .tab-icon > span > span:first-child {
+  background-color: rgb(var(--m3-surface-container));
+}
+html.android .tab-cell-menu .tab-icon .pop {
+  top: -6px;
+  right: -15px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.android .tab-icon::before {
+    transition: opacity 0.12s linear;
+    transform: none;
+  }
+}
+/* The button to post, Android's way: a floating action button, 56dp with 16dp corners, in the
+   brand green, lifted by Material's shadow and not by glass. */
+html.android .fab-glass {
+  border-radius: 16px;
+  background-color: rgb(10 122 74);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.3),
+    0 4px 8px 3px rgb(0 0 0 / 0.15);
+}
+html.android .fab-glass::after {
+  display: none;
+}
+html.android .fab-glass:active {
+  background-color: rgb(8 100 61);
+}
+
 /* Glass sheets (app/components/ui/sheet.tsx) float just above the home indicator on phones.
    Thinner than a menu: a sheet is large, and the page it came from should stay in sight. */
 .sheet-glass {
@@ -1263,6 +1465,29 @@ html.glass-lite .fab-glass {
   .sheet-glass {
     margin-bottom: 0;
     padding-bottom: 10px;
+  }
+}
+/* Android: Material's bottom sheet. It is part of the bottom edge, as wide as the screen, with
+   28dp top corners, a flat surface tone and the short drag handle; it does not float as glass. */
+@media (max-width: 639px) {
+  html.android .sheet-glass {
+    width: 100%;
+    margin-bottom: 0;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 10px);
+    border-radius: 28px 28px 0 0;
+    background-color: rgb(var(--m3-surface-low));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 -1px 3px rgb(0 0 0 / 0.12);
+  }
+  html.android .sheet-glass::after {
+    display: none;
+  }
+  html.android .sheet-glass .sheet-grip {
+    width: 32px;
+    height: 4px;
+    margin-block: 6px 4px;
+    background-color: rgb(var(--m3-on-surface-variant) / 0.4);
   }
 }
 

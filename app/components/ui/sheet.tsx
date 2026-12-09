@@ -426,7 +426,7 @@ export function Sheet({ open, onClose, children, label, bare, full, className = 
       >
         {!bare && (
           <div className={`sticky top-0 z-[1] flex justify-center pb-1 pt-2.5 ${full ? "bg-card" : ""}`}>
-            <span aria-hidden="true" className="h-[5px] w-10 rounded-full bg-ink/20" />
+            <span aria-hidden="true" className="sheet-grip h-[5px] w-10 rounded-full bg-ink/20" />
           </div>
         )}
         {children}
