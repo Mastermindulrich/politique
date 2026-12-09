@@ -47,13 +47,13 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         toast &&
         createPortal(
           <div
-            className="toast-pop pointer-events-none fixed inset-x-0 z-[80] flex justify-center px-4"
+            className="toast-wrap toast-pop pointer-events-none fixed inset-x-0 z-[80] flex justify-center px-4"
             style={{ bottom: "calc(env(safe-area-inset-bottom) + 76px)" }}
           >
             <div
               role="status"
-              className={`pointer-events-auto flex max-w-[92vw] items-center gap-3 rounded-[22px] px-4 py-2.5 text-[14px] font-semibold leading-snug ${
-                toast.error ? "bg-[#E5484D] text-white shadow-[0_8px_30px_-8px_rgba(0,0,0,0.5)]" : "glass-thick glass-float text-ink"
+              className={`toast-strip pointer-events-auto flex max-w-[92vw] items-center gap-3 rounded-[22px] px-4 py-2.5 text-[14px] font-semibold leading-snug ${
+                toast.error ? "toast-error bg-[#E5484D] text-white shadow-[0_8px_30px_-8px_rgba(0,0,0,0.5)]" : "glass-thick glass-float text-ink"
               }`}
             >
               {/* Two lines at most: a long message used to be cut to "Votre session a expiré. Re…". */}

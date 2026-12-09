@@ -61,6 +61,16 @@ function set(next: Prefs, save = true) {
   }, 400);
 }
 
+/**
+ * Whether this is one of the phone apps, known only once the page is alive on the phone. The
+ * server never knows, so the first paint must match what it sent: reading isNativeApp() straight
+ * into the markup made React throw the whole settings screen away and draw it again in the apps.
+ */
+const noStore = () => () => {};
+function useInApp(): boolean {
+  return useSyncExternalStore(noStore, isNativeApp, () => false);
+}
+
 function usePrefs(initial: Prefs): [Prefs, (fn: (p: Prefs) => Prefs) => void] {
   if (current === null) current = initial;
   const prefs = useSyncExternalStore(subscribe, () => current ?? initial, () => initial);
@@ -436,6 +446,7 @@ export function NotificationSettings({ lang, initial, voteCommuneId }: { lang: L
   const t = copy[lang];
   const labels = CATEGORY_LABELS[lang];
   const [prefs, update] = usePrefs(initial);
+  const inApp = useInApp();
   const toast = useToast();
   const [now, setNow] = useState(() => Date.now());
 
@@ -560,7 +571,7 @@ export function NotificationSettings({ lang, initial, voteCommuneId }: { lang: L
             if (v) chime("message");
           }}
         />
-        {isNativeApp() && (
+        {inApp && (
           <button type="button" onClick={() => { haptic("light"); openAppSetup(); }} className="tap-row flex min-h-[56px] w-full items-center gap-3 px-4 py-3 text-left active:scale-100">
             <span className="min-w-0 flex-1">
               <span className="block text-[15px] font-semibold">{t.rerun}</span>
@@ -575,6 +586,7 @@ export function NotificationSettings({ lang, initial, voteCommuneId }: { lang: L
 }
 
 function DeviceCard({ t }: { t: T }) {
+  const inApp = useInApp();
   const [device, setDevice] = useState<PushState | null>(null);
   const [busy, setBusy] = useState(false);
   const toast = useToast();
@@ -642,8 +654,8 @@ function DeviceCard({ t }: { t: T }) {
           </div>
         )}
         {/* Inside the app: why this phone does or does not receive anything. */}
-        {isNativeApp() && <AndroidPhoneCheck t={t} />}
-        {isNativeApp() && <DeviceCheck t={t} />}
+        {inApp && <AndroidPhoneCheck t={t} />}
+        {inApp && <DeviceCheck t={t} />}
       </div>
     </Group>
   );

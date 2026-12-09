@@ -68,8 +68,13 @@ notifications but stops offering bubbles; `ANDROID_START=lite` stops fetching th
 cold start and `ANDROID_START=off` stops everything `Start.java` does (the app learns it at its
 next launch and applies it from the one after).
 
-On Android the phone bar, the button to post and sheets are drawn the Android way (Material 3
-Expressive) by the site itself: `html.android` in `app/globals.css`, for the app and for browsers.
+On Android everything that sits above a page is drawn the Android way (Material 3 Expressive) by
+the site itself: `html.android` in `app/globals.css`, for the app and for browsers. That covers
+the phone bar, the button to post, bottom sheets (no "Cancel" row), top bars (flat, tinted once
+the page scrolls under them), menus, confirmations (a dialog in the middle of the screen),
+switches, chips, the short message at the bottom (a snackbar) and what a press looks like. Nothing
+there uses blur. A component keeps its iPhone markup and only carries a class name the Android
+rules hang on (`tests/android-app.test.mts` checks each one is still there).
 
 While the app is on screen the page shows its own banner for a new message; a bubble or the share
 sheet on screen does not count as the app (`MainActivity.onScreen`), so the phone still notifies.

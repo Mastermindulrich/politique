@@ -194,3 +194,45 @@ test("photos are picked with Android's photo picker, other files with the usual 
   assert.match(chrome, /if \(callback != null\) callback\.onReceiveValue\(picked\);/);
   assert.match(read("mobile/android/app/src/main/java/com/politiqueci/app/MainActivity.java"), /web\.setWebChromeClient\(new MediaChrome\(bridge\)\)/);
 });
+
+test("Android's look: no glass, and each piece keeps the hook its Material style hangs on", () => {
+  const css = read("app/globals.css");
+  // Set before first paint, so an Android phone never shows the iPhone's glass first.
+  assert.match(read("app/layout.tsx"), /\/Android\/\.test\(n\.userAgent\)\)d\.classList\.add\('android'\)/);
+  // Every glass surface loses its blur and its rim of light on Android.
+  const tokens = css.match(/html\.android \{\s*--glass: var\(--m3-surface-container-high\);[^}]*\}/)?.[0] ?? "";
+  for (const t of ["--glass-filter: none", "--glass-thick-filter: none", "--clear-filter: none", "--glass-hi-a: 0", "--bar-a: 1"]) assert.ok(tokens.includes(t), t);
+  // Each colour role exists in the light theme, the dark theme and "follow the phone".
+  for (const role of ["--m3-surface-container-high", "--m3-outline", "--m3-inverse-surface", "--m3-inverse-primary", "--m3-error"]) {
+    assert.equal(css.split(`${role}:`).length - 1, 3, role);
+  }
+  // A class the stylesheet styles for Android must still be on the component it is for.
+  const hooks: [string, string, string][] = [
+    ["app/components/ui/toast.tsx", "toast-strip", "html.android .toast-strip {"],
+    ["app/components/ui/toast.tsx", "toast-wrap", "html.android .toast-wrap {"],
+    ["app/components/ui/sheet.tsx", "sheet-dialog", "html.android .sheet-glass.sheet-dialog {"],
+    ["app/components/ui/sheet.tsx", "sheet-cancel", "html.android .sheet-glass .sheet-cancel {"],
+    ["app/components/ui/sheet.tsx", "sheet-grip-row", "html.android .sheet-dialog > .sheet-grip-row {"],
+    ["app/components/ui/sheet.tsx", "confirm-actions", "html.android .confirm-actions {"],
+    ["app/(app)/parametres/ui.tsx", "switch-thumb", "html.android .switch .switch-thumb {"],
+    ["app/components/shell/app-setup.tsx", "switch-thumb", "html.android .switch {"],
+    ["app/(app)/controle/controls.tsx", "switch-thumb", 'html.android button.switch[aria-checked="true"] .switch-thumb {'],
+    ["app/components/shell/offline-strip.tsx", "offline-strip", "html.android .offline-strip {"],
+    ["app/(app)/messages/[id]/chat.tsx", "chat-field", "html.android .chat-field {"],
+  ];
+  for (const [file, cls, rule] of hooks) {
+    assert.match(read(file), new RegExp(`className=[^>]*\\b${cls}\\b`), `${file}: ${cls}`);
+    assert.ok(css.includes(rule), rule);
+  }
+  // The confirmation closes as a dialog (fade), not as a sheet sliding off the bottom.
+  assert.match(read("app/components/ui/sheet.tsx"), /classList\.contains\("sheet-dialog"\) && document\.documentElement\.classList\.contains\("android"\)/);
+});
+
+test("the settings screen does not read the app flag while it is first drawn", () => {
+  const settings = read("app/(app)/parametres/notification-settings.tsx");
+  // isNativeApp() is false on the server and true in the apps: in the markup it made React draw
+  // the whole screen twice. It may only be called from handlers, effects and useInApp().
+  const inMarkup = settings.split("\n").filter((l) => /\{isNativeApp\(\) &&/.test(l));
+  assert.deepEqual(inMarkup, []);
+  assert.match(settings, /useSyncExternalStore\(noStore, isNativeApp, \(\) => false\)/);
+});

@@ -161,5 +161,7 @@ export function useNativeTabBar(track: React.RefObject<HTMLElement | null>, cell
   }, [enabled, track]);
 
   // New tab, new badge, new picture: the native bar follows at the next frame.
-  useEffect(() => sync.current(), [key]);
+  useEffect(() => {
+    sync.current();
+  }, [key]);
 }
