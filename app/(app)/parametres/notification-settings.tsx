@@ -23,6 +23,7 @@ import {
   type Prefs,
 } from "@/lib/notify";
 import { sendTestNotification, updateNotificationPrefs } from "@/lib/notify-actions";
+import { androidShell } from "@/lib/android-shell";
 import { isNativeApp, pushDiagnostics, type PushAttempt } from "@/lib/native";
 import { disablePush, enablePush, pushState, type PushState } from "@/lib/push-client";
 
@@ -132,6 +133,11 @@ const copy = {
     checkNever: "Jamais tenté",
     checkYes: "Oui",
     checkNo: "Non",
+    phoneOff: "Les notifications sont coupées pour POLITIQUE dans les réglages du téléphone.",
+    phoneLock: "Les appels ne peuvent pas s'afficher sur l'écran verrouillé. Sans cette autorisation, un appel entrant n'est qu'une notification.",
+    phoneBattery: "Ce téléphone ferme les applications en arrière-plan pour économiser la batterie. Pour recevoir appels et messages quand POLITIQUE est fermée, choisissez Batterie, puis « Sans restriction », et autorisez le démarrage automatique si le téléphone le propose.",
+    phoneFix: "Ouvrir les réglages",
+    phoneAllow: "Autoriser",
     // A category's screen
     allow: "Autoriser",
     allowHelp: "Dans la liste des notifications et sur la pastille.",
@@ -239,6 +245,11 @@ const copy = {
     checkNever: "Never attempted",
     checkYes: "Yes",
     checkNo: "No",
+    phoneOff: "Notifications are turned off for POLITIQUE in the phone's settings.",
+    phoneLock: "Calls cannot show on the lock screen. Without this permission an incoming call is only a notification.",
+    phoneBattery: "This phone closes apps in the background to save battery. To get calls and messages while POLITIQUE is closed, choose Battery, then “Unrestricted”, and allow auto-start if the phone offers it.",
+    phoneFix: "Open settings",
+    phoneAllow: "Allow",
     allow: "Allow",
     allowHelp: "In the notifications list and on the badge.",
     pushRow: "On my devices' screens",
@@ -625,6 +636,7 @@ function DeviceCard({ t }: { t: T }) {
           </div>
         )}
         {/* Inside the app: why this phone does or does not receive anything. */}
+        {isNativeApp() && <AndroidPhoneCheck t={t} />}
         {isNativeApp() && <DeviceCheck t={t} />}
       </div>
     </Group>
@@ -922,3 +934,50 @@ function DeviceCheck({ t }: { t: T }) {
   );
 }
 
+
+/** Phone makers whose battery savers close apps in the background, calls and messages included. */
+const STRICT_MAKERS = /xiaomi|redmi|poco|tecno|infinix|itel|oppo|realme|vivo|huawei|honor|oneplus/i;
+
+/**
+ * Android only: what the phone itself holds back, each with the button that opens the right page
+ * of its settings (PolitiqueShell.info and openSettings, mobile/android). Nothing is shown when
+ * all is well, on iPhone, or in an Android build from before this check. It is read again each time
+ * the app comes back to the front, so a line goes as soon as its setting is changed.
+ */
+function AndroidPhoneCheck({ t }: { t: T }) {
+  const [info, setInfo] = useState<{ notifications: boolean; fullScreen: boolean; batteryUnrestricted: boolean; maker: string } | null>(null);
+  useEffect(() => {
+    let gone = false;
+    const read = () =>
+      void androidShell()
+        .then((a) => a?.shell.info())
+        .then((i) => !gone && i && setInfo(i))
+        .catch(() => {});
+    const onShow = () => document.visibilityState === "visible" && read();
+    read();
+    document.addEventListener("visibilitychange", onShow);
+    return () => {
+      gone = true;
+      document.removeEventListener("visibilitychange", onShow);
+    };
+  }, []);
+  if (!info) return null;
+  const open = (page: "notifications" | "fullscreen" | "") => void androidShell().then((a) => a?.shell.openSettings({ page }).catch(() => {}));
+  const rows: { text: string; label: string; page: "notifications" | "fullscreen" | "" }[] = [];
+  if (!info.notifications) rows.push({ text: t.phoneOff, label: t.phoneFix, page: "notifications" });
+  if (!info.fullScreen) rows.push({ text: t.phoneLock, label: t.phoneAllow, page: "fullscreen" });
+  if (!info.batteryUnrestricted && STRICT_MAKERS.test(info.maker)) rows.push({ text: t.phoneBattery, label: t.phoneFix, page: "" });
+  if (!rows.length) return null;
+  return (
+    <div className="mt-4 flex flex-col gap-3">
+      {rows.map((r) => (
+        <div key={r.page || "battery"} className="rounded-xl bg-orange/10 p-3">
+          <p className="text-[14px] leading-snug">{r.text}</p>
+          <button type="button" className="btn-ghost btn-sm mt-2" onClick={() => open(r.page)}>
+            {r.label}
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}

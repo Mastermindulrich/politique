@@ -1,6 +1,7 @@
 # Builds the POLITIQUE Android and iOS apps (folder mobile/).
 #
-# Every run uploads an installable Android test app (APK) as a build artifact.
+# Every run keeps an installable Android test app (APK) as a build artifact of the run. Nothing is
+# ever sent to Google Play from here: the owner uploads the bundle himself, or gives his OK first.
 # With the optional secrets below it also produces store-ready builds:
 #   GOOGLE_SERVICES_JSON          optional: overrides the committed mobile/android/app/google-services.json
 #   ANDROID_KEYSTORE_BASE64       upload keystore (base64), plus
@@ -99,6 +100,18 @@ jobs:
             echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
             echo "path=$RUNNER_TEMP/upload.jks" >> "$GITHUB_OUTPUT"
           fi
+      - name: Upload key fingerprint
+        # Public by nature (it is in every signed app). Android App Links need it:
+        # ANDROID_CERT_SHA256 on the site's host (app/.well-known/assetlinks.json), next to
+        # Google Play's own app signing key once the app is on Play.
+        if: steps.keystore.outputs.path != ''
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ steps.keystore.outputs.path }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          keytool -list -v -keystore "$ANDROID_KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" 2>/dev/null \
+            | grep -m1 "SHA256:" | sed 's/^[[:space:]]*/Upload key /' || echo "::warning::Could not read the upload key fingerprint."
       - name: Play Store bundle (AAB)
         if: steps.keystore.outputs.path != ''
         working-directory: mobile/android
