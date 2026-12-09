@@ -44,3 +44,95 @@ test("the page answers the names the Android app calls", () => {
   const shell = read("lib/android-shell.ts");
   for (const [, name] of shell.matchAll(/^  (\w+)\(o?/gm)) assert.match(plugin, new RegExp(`public void ${name}\\(PluginCall`), `PolitiqueShellPlugin.${name}`);
 });
+
+// ---- Sharing straight into a conversation, and bubbles ----
+
+const ME = "11111111-1111-4111-8111-111111111111";
+const AWA = "22222222-2222-4222-8222-222222222222";
+const KOFFI = "33333333-3333-4333-8333-333333333333";
+const GONE = "44444444-4444-4444-8444-444444444444";
+const conv = (n: number) => `${String(n).repeat(8)}-0000-4000-8000-000000000000`;
+
+/** A service-role client that answers each table from a function and records the filters it was given. */
+function fakeDb(tables: Record<string, (filters: unknown[][]) => unknown>) {
+  const log: { table: string; filters: unknown[][] }[] = [];
+  const from = (table: string) => {
+    const q = { table, filters: [] as unknown[][] };
+    const b: Record<string, unknown> = {};
+    for (const op of ["eq", "neq", "is", "in", "not", "or"]) b[op] = (...a: unknown[]) => (q.filters.push([op, ...a]), b);
+    for (const op of ["select", "limit", "order"]) b[op] = () => b;
+    b.then = (ok: (v: unknown) => unknown, ko: (e: unknown) => unknown) => {
+      log.push(q);
+      return Promise.resolve({ data: tables[table]?.(q.filters) ?? [], error: null }).then(ok, ko);
+    };
+    return b;
+  };
+  return { log, from };
+}
+
+test("share sheet people: latest first, only where the member may write", async () => {
+  const { recentConversations } = await import("../lib/app-messages.ts");
+  const c = (n: number, at: string, over: Record<string, unknown> = {}) => ({ id: conv(n), is_group: false, title: null, last_message_at: at, send_admins_only: false, ...over });
+  const mineRows = [1, 2, 3, 4, 5].map((n) => ({ conversation_id: conv(n), role: "member" }));
+  const db = fakeDb({
+    conversation_members: (f) =>
+      f.some((x) => x[0] === "neq") ? [{ conversation_id: conv(1), user_id: AWA }, { conversation_id: conv(2), user_id: KOFFI }, { conversation_id: conv(5), user_id: GONE }] : mineRows,
+    conversations: () => [
+      c(1, "2026-12-09T10:00:00Z"),
+      c(2, "2026-12-09T12:00:00Z"),
+      c(3, "2026-12-09T11:00:00Z", { is_group: true, title: " Quartier Riviera " }),
+      c(4, "2026-12-09T13:00:00Z", { is_group: true, title: "Annonces", send_admins_only: true }),
+      c(5, "2026-12-09T14:00:00Z"),
+    ],
+    profiles: () => [{ id: AWA, display_name: "Awa", avatar_url: "https://x.example/a.jpg" }, { id: KOFFI, display_name: "Koffi", avatar_url: "javascript:alert(1)" }],
+    blocks: () => [],
+  });
+  const list = await recentConversations(db as never, ME);
+  // The admins-only group and the conversation whose other member is gone are left out.
+  assert.deepEqual(list, [
+    { id: conv(2), name: "Koffi", avatar: null, group: false },
+    { id: conv(3), name: "Quartier Riviera", avatar: null, group: true },
+    { id: conv(1), name: "Awa", avatar: "https://x.example/a.jpg", group: false },
+  ]);
+  const mine = db.log.find((q) => q.table === "conversation_members")!;
+  assert.ok(mine.filters.some((f) => f[0] === "eq" && f[1] === "user_id" && f[2] === ME), "only the member's own conversations");
+  assert.ok(mine.filters.some((f) => f[0] === "is" && f[1] === "left_at") && mine.filters.some((f) => f[0] === "is" && f[1] === "archived_at"), "not left, not archived");
+
+  const blocked = fakeDb({
+    conversation_members: (f) => (f.some((x) => x[0] === "neq") ? [{ conversation_id: conv(1), user_id: AWA }] : [mineRows[0]]),
+    conversations: () => [c(1, "2026-12-09T10:00:00Z")],
+    profiles: () => [{ id: AWA, display_name: "Awa", avatar_url: null }],
+    blocks: () => [{ blocker_id: AWA, blocked_id: ME }],
+  });
+  assert.deepEqual(await recentConversations(blocked as never, ME), []);
+});
+
+test("the share target, the bubble and the site agree on their names", () => {
+  const java = (f: string) => read(`mobile/android/app/src/main/java/com/politiqueci/app/${f}.java`);
+  const manifest = read("mobile/android/app/src/main/AndroidManifest.xml");
+  const shortcuts = read("mobile/android/app/src/main/res/xml/shortcuts.xml");
+  const category = /CATEGORY = "([^"]+)"/.exec(java("Conversations"))![1];
+  assert.equal([...shortcuts.matchAll(/<category android:name="([^"]+)"/g)].every((m) => m[1] === category), true);
+  assert.match(shortcuts, /targetClass="com\.politiqueci\.app\.ShareActivity"/);
+  assert.match(manifest, /android\.app\.shortcuts" android:resource="@xml\/shortcuts"/);
+  // What the phone calls on the site exists there.
+  assert.ok(java("Conversations").includes('"/api/app/conversations"') && read("app/api/app/conversations/route.ts").includes("recentConversations"));
+  assert.ok(java("ShareActivity").includes('"/api/app/send"') && read("app/api/app/send/route.ts").includes('form.get("conversation")'));
+  // A bubble: declared the way Android requires, and recognised by the site.
+  const bubble = /<activity\s+android:name="\.BubbleActivity"[^>]*>/.exec(manifest)![0];
+  for (const need of ['allowEmbedded="true"', 'resizeableActivity="true"', 'documentLaunchMode="always"', 'exported="false"']) assert.ok(bubble.includes(need), need);
+  const agent = /USER_AGENT = "([^"]+)"/.exec(java("BubbleActivity"))![1];
+  assert.match(agent, /^PolitiqueBubble\/\d+$/);
+  assert.ok(read("lib/native.ts").includes("PolitiqueBubble\\/") && read("app/(app)/layout.tsx").includes("PolitiqueBubble\\/"));
+  // A bubble lives as long as its notification: the page must not remove it from inside the bubble.
+  assert.match(read("lib/native.ts"), /clearDelivered[^{]*\{\s*if \(!nativePlatform\(\) \|\| inBubble\(\)\) return;/);
+});
+
+test("the reply typed on a notification reaches the app on every Android version", () => {
+  // The intent that carries typed text back must be mutable; marking it immutable on Android 11
+  // and earlier delivers an empty reply.
+  const notifier = read("mobile/android/app/src/main/java/com/politiqueci/app/Notifier.java");
+  const flags = notifier.slice(notifier.indexOf("private static int flags(boolean mutable)"), notifier.indexOf("private static NotificationCompat.Builder base"));
+  assert.match(flags, /if \(mutable\) return PendingIntent\.FLAG_UPDATE_CURRENT \| \(Build\.VERSION\.SDK_INT >= 31 \? PendingIntent\.FLAG_MUTABLE : 0\);/);
+  assert.match(notifier, /PendingIntent\.getBroadcast\(ctx, tag\.hashCode\(\), reply, flags\(true\)\)/);
+});

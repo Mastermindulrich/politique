@@ -97,6 +97,15 @@ export const androidBuild = () => {
   return m ? Number(m[1]) : 0;
 };
 
+/**
+ * True inside a conversation's bubble on Android (mobile/android/.../BubbleActivity.java): the
+ * app's page floating over another app, for one conversation. The full app's extras stay out of
+ * it (calls, tours: app/(app)/layout.tsx), back folds it (edge-back.tsx), and it never removes
+ * notifications: Android closes a bubble whose notification is removed.
+ */
+export const BUBBLE_AGENT = /PolitiqueBubble\//;
+export const inBubble = () => typeof navigator !== "undefined" && BUBBLE_AGENT.test(navigator.userAgent);
+
 async function saveToken(platform: Platform, token: string) {
   const endpoint = `${NATIVE_HOST}${platform}/${token}`;
   const r = await fetch("/api/push/subscribe", {
@@ -359,12 +368,12 @@ export async function setNativeBadge(count: number) {
     shellBadge ??= import("@capacitor/core").then(({ registerPlugin }) => ({ shell: registerPlugin<ShellBadge>("PolitiqueShell") })).catch(() => null);
     await (await shellBadge)?.shell.setBadge({ count: Math.max(0, count) }).catch(() => {});
   }
-  if (count === 0) await ((await pushPlugin()).P).removeAllDeliveredNotifications().catch(() => {});
+  if (count === 0 && !inBubble()) await ((await pushPlugin()).P).removeAllDeliveredNotifications().catch(() => {});
 }
 
 /** Removes the delivered notifications that point at a page now read (a conversation, the list). */
 export async function clearDelivered(match: (url: string, type: string) => boolean) {
-  if (!nativePlatform()) return;
+  if (!nativePlatform() || inBubble()) return;
   try {
     const P = (await pushPlugin()).P;
     const { notifications } = await P.getDeliveredNotifications();

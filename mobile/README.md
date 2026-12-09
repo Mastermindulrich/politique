@@ -43,6 +43,8 @@ beyond Google Play's review and update sheets.
 | Five home-screen widgets (Ma commune with pages, pharmacy on duty, messages, papers, alerts), sized by the launcher, in the wallpaper's colours on Android 12+ | `Widgets.java`, `WidgetData.java`, `WidgetJob.java` (refresh every 30 min, only with a network) |
 | Quick Settings tiles "Publier" and "Messages"; long-press on the icon for Publier, Messages, Rechercher, Ma commune | `PostTile.java`, `MessagesTile.java`, `Shortcuts.java` |
 | "Share" from Photos, Chrome or any app publishes to POLITIQUE without opening it | `ShareActivity.java` to `/api/app/share` |
+| The member's recent conversations appear as people in every app's share sheet; tapping one sends the text, link or photos straight into that conversation | `Conversations.java` (one long-lived shortcut per conversation, from `/api/app/conversations` and from each message notification), `res/xml/shortcuts.xml`, `ShareActivity.java` to `/api/app/send` |
+| A conversation can float as a bubble over other apps (Android 11+, when the member asks for it on the notification) | `Notifier.bubble`, `BubbleActivity.java`: the app's own screen started on the conversation; the site sees `PolitiqueBubble/1` in the user agent (`inBubble` in `lib/native.ts`) and leaves out calls and tours, back folds the bubble |
 | Edge to edge on every Android version, system bars follow the page's light or dark look, themed (monochrome) icon, animated splash | `MainActivity.paint`, `res/drawable*/`, `res/values*/` |
 | A link to politique-ci.com tapped anywhere opens the app (not `/api/`, not the sign-in hand-off) | manifest App Links filter + `/.well-known/assetlinks.json` on the site (env `ANDROID_CERT_SHA256`) |
 | No connection: the app's own screen, and "Réessayer" returns to the page that failed | `LoadGuard.java`, `www/offline.html` |
@@ -55,12 +57,15 @@ links): an `ACTION_VIEW` intent on `https://www.politique-ci.com/<path>` to `Mai
 the site navigates.
 
 Kept out on purpose: a per-app language in Android's settings (the language is chosen in
-POLITIQUE and follows the account), bubbles, sharing straight into one conversation, one-tap
-Google sign-in (needs Google Cloud setup by the owner), and a location permission (the site never
-asks where the phone is).
+POLITIQUE and follows the account), one-tap Google sign-in (needs Google Cloud setup by the
+owner), and a location permission (the site never asks where the phone is).
 
-A switch to fall back on: the Vercel variable `FCM_RICH=off` makes the server send every Android
-phone the older, system-drawn notification again.
+Two switches to fall back on, both Vercel variables: `FCM_RICH=off` makes the server send every
+Android phone the older, system-drawn notification again; `FCM_BUBBLES=off` keeps the app-drawn
+notifications but stops offering bubbles.
+
+While the app is on screen the page shows its own banner for a new message; a bubble or the share
+sheet on screen does not count as the app (`MainActivity.onScreen`), so the phone still notifies.
 
 App id (both stores): `com.politiqueci.app`.
 

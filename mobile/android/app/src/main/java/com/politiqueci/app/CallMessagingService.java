@@ -1,6 +1,5 @@
 package com.politiqueci.app;
 
-import android.app.ActivityManager;
 import androidx.annotation.NonNull;
 import com.capacitorjs.plugins.pushnotifications.MessagingService;
 import com.google.firebase.messaging.RemoteMessage;
@@ -23,7 +22,7 @@ public class CallMessagingService extends MessagingService {
         String type = data.get("type");
         if ("call".equals(type)) {
             // The app is on screen: the page rings by itself.
-            if (!inForeground()) CallNotifier.ring(this, data);
+            if (!MainActivity.onScreen()) CallNotifier.ring(this, data);
             return;
         }
         if ("call_cancel".equals(type)) {
@@ -32,16 +31,10 @@ public class CallMessagingService extends MessagingService {
         }
         // Data only, with a title: one of ours to draw. (A message that carries Android's own
         // "notification" part was already shown by the phone when the app is in the background.)
-        if (message.getNotification() == null && data.get("title") != null && !inForeground()) {
+        if (message.getNotification() == null && data.get("title") != null && !MainActivity.onScreen()) {
             Notifier.show(this, data);
             return;
         }
         super.onMessageReceived(message);
-    }
-
-    private static boolean inForeground() {
-        ActivityManager.RunningAppProcessInfo info = new ActivityManager.RunningAppProcessInfo();
-        ActivityManager.getMyMemoryState(info);
-        return info.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND;
     }
 }

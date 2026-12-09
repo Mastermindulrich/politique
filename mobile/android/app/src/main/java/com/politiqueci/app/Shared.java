@@ -329,6 +329,26 @@ final class Shared {
         }
     }
 
+    /**
+     * A round picture as Android wants the icon of a bubble: a square a third larger than the
+     * picture, which the phone then cuts to its own shape (the middle two thirds stay visible).
+     */
+    static Bitmap adaptive(Bitmap round, int background) {
+        if (round == null) return null;
+        try {
+            int size = 324;
+            int inner = 216;
+            Bitmap out = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(out);
+            canvas.drawColor(background);
+            float pad = (size - inner) / 2f;
+            canvas.drawBitmap(round, null, new android.graphics.RectF(pad, pad, pad + inner, pad + inner), new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG));
+            return out;
+        } catch (OutOfMemoryError e) {
+            return null;
+        }
+    }
+
     /** The first letter of a name on a round coloured disc, when there is no photo. */
     static Bitmap initial(String name, int size, int background, int ink) {
         Bitmap out = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);

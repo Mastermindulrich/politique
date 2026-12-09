@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getLang } from "@/lib/lang";
 import { Shell } from "../components/shell/shell";
@@ -35,6 +36,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     );
   }
   const lang = viewer?.lang ?? (await getLang());
+  // A conversation's bubble on Android (lib/native.ts, inBubble) is the app's page for that one
+  // conversation: no calls from it, no first-launch screen, no tour.
+  const bubble = /PolitiqueBubble\//.test((await headers()).get("user-agent") ?? "");
   const staff = Boolean(viewer?.is_admin || viewer?.is_owner);
   if (settings.maintenance && !staff) {
     return (
@@ -76,12 +80,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       {viewer && <PrefsSync theme={viewer.theme} lang={viewer.lang} />}
       <WebVitals />
       {viewer ? (
-        <CallProvider viewerId={viewer.id} me={{ id: viewer.id, display_name: viewer.display_name, handle: viewer.handle, avatar_url: viewer.avatar_url }} inbox={inboxTopic(viewer.id)} enabled={callsConfigured() && allowed(settings, "messages", staff)} lang={lang}>
+        <CallProvider viewerId={viewer.id} me={{ id: viewer.id, display_name: viewer.display_name, handle: viewer.handle, avatar_url: viewer.avatar_url }} inbox={inboxTopic(viewer.id)} enabled={!bubble && callsConfigured() && allowed(settings, "messages", staff)} lang={lang}>
           <LivesFlag on={livesConfigured() && allowed(settings, "lives", staff) && allowed(settings, "posting", staff)}>
             <Shell viewer={viewer} lang={lang}>{children}</Shell>
           </LivesFlag>
-          <AppSetup viewerId={viewer.id} lang={lang} />
-          <Guides key={viewer.id} lang={lang} name={viewer.display_name.trim().split(/\s+/)[0] ?? ""} account={viewer.id} createdAt={viewer.created_at ?? null} />
+          {!bubble && <AppSetup viewerId={viewer.id} lang={lang} />}
+          {!bubble && <Guides key={viewer.id} lang={lang} name={viewer.display_name.trim().split(/\s+/)[0] ?? ""} account={viewer.id} createdAt={viewer.created_at ?? null} />}
           <ActivityPing />
           <DebugConsole owner={Boolean(viewer.is_owner)} />
         </CallProvider>

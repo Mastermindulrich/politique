@@ -67,6 +67,13 @@
     <string name="share_content">Ce texte ne peut pas être publié tel quel.</string>
     <string name="share_rate">Trop de publications d\'un coup. Réessayez dans une minute.</string>
     <string name="share_failed">Échec de la publication. Réessayez.</string>
+    <string name="share_send">Envoyer</string>
+    <string name="share_private">🔒 Message privé</string>
+    <string name="share_private_to">🔒 Message privé à %1$s</string>
+    <string name="share_sent">Message envoyé</string>
+    <string name="share_msg_refused">Vous ne pouvez pas écrire dans cette conversation.</string>
+    <string name="share_msg_rate">Trop de messages d\'un coup. Réessayez dans une minute.</string>
+    <string name="share_msg_failed">Message non envoyé. Réessayez.</string>
     <string name="widget_commune_name">Ma commune</string>
     <string name="widget_commune_about">Alertes, pharmacies de garde, prix officiels, vos élus et vos échéances, page par page.</string>
     <string name="widget_pharmacy_name">Pharmacie de garde</string>

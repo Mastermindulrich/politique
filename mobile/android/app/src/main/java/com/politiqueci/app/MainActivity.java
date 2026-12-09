@@ -43,6 +43,9 @@ import org.json.JSONObject;
  * - A page that cannot load shows the bundled "no connection" screen and comes back by itself
  *   (LoadGuard).
  * - Calls: over the lock screen while ringing, picture-in-picture for video calls.
+ *
+ * BubbleActivity is this same screen inside a conversation's bubble; what differs is marked with
+ * bubble() below.
  */
 public class MainActivity extends BridgeActivity {
 
@@ -51,6 +54,8 @@ public class MainActivity extends BridgeActivity {
     static final int PAGE_DARK = 0xFF0E0F11;
 
     private static WeakReference<MainActivity> current = new WeakReference<>(null);
+    /** How many full screens of the app are showing (0 or 1; a bubble does not count). */
+    private static int showing;
 
     /** False while Capacitor builds the bridge: it replays the launch intent, which onCreate handles itself. */
     private boolean ready;
@@ -60,6 +65,20 @@ public class MainActivity extends BridgeActivity {
 
     static MainActivity current() {
         return current.get();
+    }
+
+    /**
+     * True while the app itself is on screen: the page then shows its own banner for a new message
+     * and rings by itself. A bubble or the share sheet on screen is not the app: notifications are
+     * still drawn by the phone then.
+     */
+    static boolean onScreen() {
+        return showing > 0;
+    }
+
+    /** True in BubbleActivity: one conversation floating over other apps. */
+    boolean bubble() {
+        return false;
     }
 
     // ---------------------------------------------------------------------------------------
@@ -73,29 +92,51 @@ public class MainActivity extends BridgeActivity {
 
         Intent launch = getIntent();
         // Android restoring the app after it was put away: the page it had comes back, not the old link.
-        String start = savedInstanceState == null ? startPath(launch) : null;
-        if (start != null) config = configStartingAt(start);
+        String start = savedInstanceState == null || bubble() ? startPath(launch) : null;
+        // A bubble tells the site what it is (lib/native.ts, inBubble), on every start.
+        if (bubble()) config = configStartingAt(start == null ? "/messages" : start, " " + BubbleActivity.USER_AGENT);
+        else if (start != null) config = configStartingAt(start, "");
 
         // The page draws behind the status and navigation bars on every Android version (it keeps
         // clear of them itself, with the same safe-area rules as on iPhone). Android 15 and later
         // do this by themselves; this makes earlier versions look the same.
         EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
-        current = new WeakReference<>(this);
+        if (!bubble()) current = new WeakReference<>(this);
         if (bridge == null) return; // No web view on this phone: Capacitor shows its own message.
         ready = true;
 
         WebView web = bridge.getWebView();
-        bridge.setWebViewClient(new LoadGuard(bridge, this::rendererGone));
+        bridge.setWebViewClient(new LoadGuard(bridge, this::pageStarted, this::rendererGone));
         // The page has its own pull-to-refresh; the stretch of a native list would fight it.
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.getSettings().setTextZoom(textZoom(getResources().getConfiguration()));
         paint(night(getResources().getConfiguration()));
         listenBack();
 
+        if (bubble()) return;
         if (savedInstanceState == null) afterLaunch(launch);
         Shortcuts.refresh(this);
         WidgetJob.schedule(this);
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        if (!bubble()) showing++;
+    }
+
+    @Override
+    public void onStop() {
+        if (!bubble()) showing = Math.max(0, showing - 1);
+        super.onStop();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // The people Android offers in its share sheet: this account's latest conversations.
+        if (!bubble()) Conversations.syncIfStale(this);
     }
 
     /** The page a closed app should start on for this intent, or null for the home feed. */
@@ -122,9 +163,10 @@ public class MainActivity extends BridgeActivity {
 
     /**
      * Capacitor's settings with the first page replaced. The App plugin then reports the same link
-     * as "launch URL", and the page sees it is already there (lib/native.ts).
+     * as "launch URL", and the page sees it is already there (lib/native.ts). agentSuffix is added
+     * to what the web view calls itself ("" for none).
      */
-    private CapConfig configStartingAt(String path) {
+    private CapConfig configStartingAt(String path, String agentSuffix) {
         try (InputStream in = getAssets().open("capacitor.config.json")) {
             JSONObject json = new JSONObject(new String(Shared.readAll(in, 1024 * 1024), StandardCharsets.UTF_8));
             JSONObject server = json.optJSONObject("server");
@@ -132,6 +174,13 @@ public class MainActivity extends BridgeActivity {
             Uri home = Uri.parse(server.optString("url", Shared.SITE));
             if (home.getScheme() == null || home.getAuthority() == null) return null;
             server.put("url", home.getScheme() + "://" + home.getAuthority() + path);
+            if (!agentSuffix.isEmpty()) {
+                JSONObject phone = json.optJSONObject("android");
+                String agent = phone == null ? "" : phone.optString("appendUserAgent", "");
+                if (agent.isEmpty()) agent = json.optString("appendUserAgent", Shared.USER_AGENT);
+                if (phone == null) json.put("android", phone = new JSONObject());
+                phone.put("appendUserAgent", agent + agentSuffix);
+            }
             // This way of loading the settings does not see that the build is a test build.
             if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
                 JSONObject android = json.optJSONObject("android");
@@ -312,7 +361,7 @@ public class MainActivity extends BridgeActivity {
                     String url = web.getUrl();
                     if (url == null || !Shared.siteLink(Uri.parse(url))) {
                         // The "no connection" screen: nothing behind it worth going back to.
-                        moveTaskToBack(true);
+                        leave();
                         return;
                     }
                     web.evaluateJavascript(
@@ -320,12 +369,25 @@ public class MainActivity extends BridgeActivity {
                         answer -> {
                             if ("true".equals(answer)) return;
                             if (!"\"exit\"".equals(answer) && web.canGoBack()) web.goBack();
-                            else moveTaskToBack(true);
+                            else leave();
                         }
                     );
                 }
             };
         getOnBackPressedDispatcher().addCallback(this, back);
+    }
+
+    /** Nothing left to go back to: the app steps aside. (A bubble folds back into its circle instead.) */
+    void leave() {
+        moveTaskToBack(true);
+    }
+
+    /** Android's own answer to back, as if the app had not asked for it. */
+    void systemBack() {
+        if (back == null) return;
+        back.setEnabled(false);
+        getOnBackPressedDispatcher().onBackPressed();
+        back.setEnabled(true);
     }
 
     /** A length from Android (pixels) in the page's unit. */
@@ -377,6 +439,7 @@ public class MainActivity extends BridgeActivity {
      * must stop showing over the lock screen: a locked phone shows nothing of POLITIQUE again.
      */
     void callState(boolean active, boolean video) {
+        if (bubble()) return;
         videoCall = active && video;
         if (active) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -441,8 +504,8 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onDestroy() {
         if (current.get() == this) current = new WeakReference<>(null);
-        // The page is gone, and the call with it.
-        CallService.stop(this);
+        // The page is gone, and the call with it. (A bubble never holds a call.)
+        if (!bubble()) CallService.stop(this);
         super.onDestroy();
     }
 }

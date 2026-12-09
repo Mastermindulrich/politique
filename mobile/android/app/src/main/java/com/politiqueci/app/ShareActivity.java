@@ -24,6 +24,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.core.content.pm.ShortcutManagerCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -43,6 +44,10 @@ import java.util.UUID;
  * "POLITIQUE" in the share sheet of other apps: a link, a text or up to four photos become a post,
  * from a sheet over the app the member is in, without opening POLITIQUE.
  *
+ * Android also lists the member's recent conversations in that share sheet, as people
+ * (Conversations.java, res/xml/shortcuts.xml). Tapping one opens this same sheet addressed to that
+ * conversation: what is shared is then sent as a private message (/api/app/send), never posted.
+ *
  * The post is sent with the device token to /api/app/share (app/api/app/share/route.ts), which
  * applies the same rules as posting from the app. Photos are drawn again as JPEG before they leave
  * the phone, at most 2048 pixels on the long side: their location and other hidden data stay behind.
@@ -51,6 +56,7 @@ import java.util.UUID;
 public class ShareActivity extends Activity {
 
     private static final int MAX_TEXT = 1000;
+    private static final int MAX_MESSAGE = 4000;
     private static final int MAX_PHOTOS = 4;
     private static final int MAX_SIDE = 2048;
 
@@ -64,6 +70,9 @@ public class ShareActivity extends Activity {
     private View progress;
     private LinearLayout strip;
     private boolean busy;
+    /** The conversation this sheet sends into, or null when it publishes a post. */
+    private String conversation;
+    private int maxText = MAX_TEXT;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -94,10 +103,27 @@ public class ShareActivity extends Activity {
             return WindowInsetsCompat.CONSUMED;
         });
 
+        // Opened from a person in the share sheet: Android names the conversation's shortcut.
+        conversation = Conversations.idOf(getIntent() == null ? null : getIntent().getStringExtra(ShortcutManagerCompat.EXTRA_SHORTCUT_ID));
         cancel.setText(text.getString(R.string.share_cancel));
-        post.setText(text.getString(R.string.sc_post));
-        audience.setText(text.getString(R.string.share_public));
-        input.setHint(text.getString(R.string.share_hint));
+        if (conversation != null) {
+            maxText = MAX_MESSAGE;
+            String name = Conversations.label(this, conversation);
+            post.setText(text.getString(R.string.share_send));
+            audience.setText(name == null ? text.getString(R.string.share_private) : text.getString(R.string.share_private_to, name));
+            input.setHint(text.getString(R.string.reply_hint));
+            if (name != null) ((TextView) findViewById(R.id.share_title)).setText(name);
+            Bitmap face = Conversations.face(this, conversation);
+            ImageView faceView = findViewById(R.id.share_face);
+            if (face != null) {
+                faceView.setImageBitmap(face);
+                faceView.setVisibility(View.VISIBLE);
+            }
+        } else {
+            post.setText(text.getString(R.string.sc_post));
+            audience.setText(text.getString(R.string.share_public));
+            input.setHint(text.getString(R.string.share_hint));
+        }
         scrim.setOnClickListener(v -> close());
         sheet.setOnClickListener(v -> {}); // taps on the sheet do not fall through to the scrim
         cancel.setOnClickListener(v -> close());
@@ -109,6 +135,8 @@ public class ShareActivity extends Activity {
             strip.setVisibility(View.GONE);
             count.setVisibility(View.GONE);
             audience.setVisibility(View.GONE);
+            findViewById(R.id.share_face).setVisibility(View.GONE);
+            ((TextView) findViewById(R.id.share_title)).setText(text.getString(R.string.app_name));
             error.setVisibility(View.VISIBLE);
             error.setTextColor(input.getCurrentTextColor());
             error.setText(text.getString(R.string.share_signed_out));
@@ -157,7 +185,7 @@ public class ShareActivity extends Activity {
         if (subject != null && subject.toString().trim().length() > 0 && (body == null || !body.toString().contains(subject))) parts.add(subject.toString().trim());
         if (body != null && body.toString().trim().length() > 0) parts.add(body.toString().trim());
         String joined = String.join("\n", parts);
-        if (joined.length() > MAX_TEXT) joined = joined.substring(0, MAX_TEXT);
+        if (joined.length() > maxText) joined = joined.substring(0, maxText);
         input.setText(joined);
         input.setSelection(input.length());
 
@@ -266,9 +294,9 @@ public class ShareActivity extends Activity {
 
     private void refresh() {
         int n = input.length();
-        count.setText(n + "/" + MAX_TEXT);
-        count.setTextColor(n > MAX_TEXT ? 0xFFD92D20 : getColor(R.color.w_ink2));
-        boolean can = Shared.signedIn(this) ? !busy && n <= MAX_TEXT && (input.getText().toString().trim().length() > 0 || !photos.isEmpty()) : true;
+        count.setText(n + "/" + maxText);
+        count.setTextColor(n > maxText ? 0xFFD92D20 : getColor(R.color.w_ink2));
+        boolean can = Shared.signedIn(this) ? !busy && n <= maxText && (input.getText().toString().trim().length() > 0 || !photos.isEmpty()) : true;
         post.setEnabled(can);
         post.setAlpha(can ? 1f : 0.45f);
     }
@@ -301,14 +329,15 @@ public class ShareActivity extends Activity {
     private int upload(String body, List<Bitmap> send) {
         HttpURLConnection c = null;
         try {
-            c = Shared.request(this, "/api/app/share", "POST", 60000);
+            c = Shared.request(this, conversation != null ? "/api/app/send" : "/api/app/share", "POST", 60000);
             if (c == null) return 401;
             String boundary = "pq-" + UUID.randomUUID();
             c.setDoOutput(true);
             c.setChunkedStreamingMode(64 * 1024);
             c.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + boundary);
             try (OutputStream out = c.getOutputStream()) {
-                field(out, boundary, "text", body.length() > MAX_TEXT ? body.substring(0, MAX_TEXT) : body);
+                if (conversation != null) field(out, boundary, "conversation", conversation);
+                field(out, boundary, "text", body.length() > maxText ? body.substring(0, maxText) : body);
                 for (int i = 0; i < send.size(); i++) {
                     Bitmap b = send.get(i);
                     ByteArrayOutputStream jpeg = new ByteArrayOutputStream();
@@ -339,17 +368,20 @@ public class ShareActivity extends Activity {
         progress.setVisibility(View.GONE);
         if (code == 200) {
             post.performHapticFeedback(Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY);
-            Toast.makeText(this, text.getString(R.string.share_done), Toast.LENGTH_SHORT).show();
+            if (conversation != null) Conversations.used(this, conversation);
+            Toast.makeText(this, text.getString(conversation != null ? R.string.share_sent : R.string.share_done), Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
         input.setEnabled(true);
+        boolean message = conversation != null;
         int why = code == 0 ? R.string.share_offline
             : code == 401 ? R.string.share_sign_in_again
-            : code == 403 ? R.string.share_refused
+            : code == 403 ? (message ? R.string.share_msg_refused : R.string.share_refused)
             : code == 409 ? R.string.share_duplicate
             : code == 422 ? R.string.share_content
-            : code == 429 ? R.string.share_rate
+            : code == 429 ? (message ? R.string.share_msg_rate : R.string.share_rate)
+            : message ? R.string.share_msg_failed
             : R.string.share_failed;
         error.setText(text.getString(why));
         error.setVisibility(View.VISIBLE);
