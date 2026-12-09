@@ -6,17 +6,23 @@ import { Avatar } from "@/app/components/ui/avatar";
 import { VerifiedBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
 import { startConversation } from "@/lib/actions";
-import { createGroup, searchPeople } from "@/lib/social-actions";
+import { addGroupMembers, createGroup, searchPeople } from "@/lib/social-actions";
+import { groupWords } from "@/lib/i18n-groups";
 import { t as dict } from "@/lib/i18n";
 import { errorText, social } from "@/lib/i18n-social";
 import { useSafeTransition } from "@/lib/safe-transition";
 
 type Person = Awaited<ReturnType<typeof searchPeople>>[number];
 
-/** Pick one person to write to, or several to start a group. */
-export function PeoplePicker({ lang }: { lang: "fr" | "en" }) {
+/**
+ * Pick one person to write to, or several to start a group. With `addTo`, pick people to add to
+ * an existing group: those already in it are marked and can't be picked.
+ */
+export function PeoplePicker({ lang, addTo }: { lang: "fr" | "en"; addTo?: { conversationId: string; members: string[] } }) {
   const t = dict(lang);
   const s = social(lang);
+  const g = groupWords(lang);
+  const inGroup = (id: string) => Boolean(addTo?.members.includes(id));
   const router = useRouter();
   const [q, setQ] = useState("");
   const [results, setResults] = useState<Person[] | null>(null);
@@ -37,14 +43,20 @@ export function PeoplePicker({ lang }: { lang: "fr" | "en" }) {
 
   const isPicked = (id: string) => picked.some((p) => p.id === id);
   function toggle(p: Person) {
+    if (inGroup(p.id)) return;
     setError(null);
-    setPicked((x) => (x.some((y) => y.id === p.id) ? x.filter((y) => y.id !== p.id) : x.length >= 49 ? x : [...x, p]));
+    setPicked((x) => (x.some((y) => y.id === p.id) ? x.filter((y) => y.id !== p.id) : x.length >= 49 - (addTo ? addTo.members.length - 1 : 0) ? x : [...x, p]));
     setQ("");
   }
   function go() {
     if (!picked.length || pending) return;
     setError(null);
     start(async () => {
+      if (addTo) {
+        const r = await addGroupMembers(addTo.conversationId, picked.map((p) => p.id));
+        if (!r.ok) return setError(errorText(r.error, lang, t.common.error));
+        return router.replace(`/messages/${addTo.conversationId}/infos`);
+      }
       const r = picked.length === 1 ? await startConversation(picked[0].id) : await createGroup(title.trim(), picked.map((p) => p.id));
       if (!r.ok) return setError(errorText(r.error, lang, t.common.error));
       router.replace(`/messages/${r.data!.id}`);
@@ -66,7 +78,7 @@ export function PeoplePicker({ lang }: { lang: "fr" | "en" }) {
         <input id="people-q" autoFocus autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={s.messages.searchPeople} className="min-w-[8rem] flex-1 bg-transparent py-1 text-[16px] focus:outline-none" />
       </div>
 
-      {picked.length > 1 && (
+      {!addTo && picked.length > 1 && (
         <label className="mt-3 block">
           <span className="sr-only">{s.messages.groupName}</span>
           <input className="input" value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} placeholder={s.messages.groupName} />
@@ -77,23 +89,23 @@ export function PeoplePicker({ lang }: { lang: "fr" | "en" }) {
 
       {picked.length > 0 && (
         <button type="button" onClick={go} disabled={pending} className="btn-primary mt-3 w-full">
-          {pending ? t.common.loading : picked.length === 1 ? s.messages.start : `${s.messages.createGroup} (${picked.length + 1})`}
+          {pending ? t.common.loading : addTo ? g.add(picked.length) : picked.length === 1 ? s.messages.start : `${s.messages.createGroup} (${picked.length + 1})`}
         </button>
       )}
 
-      {results === null && picked.length === 0 && <p className="px-2 py-10 text-center text-[15px] text-muted">{s.messages.pickHint}</p>}
+      {results === null && picked.length === 0 && !addTo && <p className="px-2 py-10 text-center text-[15px] text-muted">{s.messages.pickHint}</p>}
       {results && results.length === 0 && <p className="px-2 py-8 text-center text-[15px] text-muted">{s.messages.noResult}</p>}
       {results && results.length > 0 && (
         <ul className="-mx-4 mt-3 border-t border-line">
           {results.map((p) => (
             <li key={p.id}>
-              <button type="button" onClick={() => toggle(p)} aria-pressed={isPicked(p.id)} className="tap-row flex min-h-[44px] w-full items-center gap-3 border-b border-line px-4 py-3 text-left active:scale-100">
+              <button type="button" onClick={() => toggle(p)} aria-pressed={isPicked(p.id)} disabled={inGroup(p.id)} className="tap-row disabled:opacity-55 flex min-h-[44px] w-full items-center gap-3 border-b border-line px-4 py-3 text-left active:scale-100">
                 <Avatar src={p.avatar_url} name={p.display_name} size={44} />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1 text-[15px] font-bold"><span className="truncate">{p.display_name}</span>{p.verified && <VerifiedBadge type={p.account_type} size={16} title={lang === "en" ? "Verified account" : "Compte vérifié"} />}</span>
-                  <span className="block truncate text-[14px] text-muted">@{p.handle}</span>
+                  <span className="block truncate text-[14px] text-muted">{inGroup(p.id) ? g.already : `@${p.handle}`}</span>
                 </span>
-                <span className={`flex h-6 w-6 flex-none items-center justify-center rounded-full border ${isPicked(p.id) ? "border-green bg-green text-white" : "border-line"}`}>{isPicked(p.id) && <I.check className="h-4 w-4" />}</span>
+                <span className={`flex h-6 w-6 flex-none items-center justify-center rounded-full border ${isPicked(p.id) || inGroup(p.id) ? "border-green bg-green text-white" : "border-line"}`}>{(isPicked(p.id) || inGroup(p.id)) && <I.check className="h-4 w-4" />}</span>
               </button>
             </li>
           ))}

@@ -38,6 +38,9 @@ const fr = {
     blocked: "Vous ne pouvez pas écrire à cette personne.",
     not_allowed: "Cette action n'est pas disponible pour le moment.",
     too_big: "Image trop lourde (8 Mo au maximum).",
+    admins_only: "Seuls les admins du groupe peuvent faire cela.",
+    creator: "La personne qui a créé le groupe ne peut pas en être retirée.",
+    group_full: "Un groupe compte 50 membres au maximum.",
   },
 };
 
@@ -75,6 +78,9 @@ const en: typeof fr = {
     blocked: "You cannot write to this person.",
     not_allowed: "This action is not available right now.",
     too_big: "Image too large (8 MB at most).",
+    admins_only: "Only the group's admins can do that.",
+    creator: "The person who created the group can't be removed from it.",
+    group_full: "A group has 50 members at most.",
   },
 };
 

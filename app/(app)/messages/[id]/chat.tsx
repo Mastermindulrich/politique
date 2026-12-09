@@ -31,6 +31,10 @@ import { Quote } from "./quote";
 import { ForwardSheet } from "./forward-sheet";
 import { revealMessage } from "./chat-search";
 import { useSafeTransition } from "@/lib/safe-transition";
+import { eventActor, eventText, groupWords, mentionedIds } from "@/lib/i18n-groups";
+import { MentionText } from "./mention-text";
+import { Avatar } from "@/app/components/ui/avatar";
+import { MessageInfo } from "./message-info";
 
 type Props = {
   conversationId: string;
@@ -49,6 +53,12 @@ type Props = {
   receipts: boolean;
   /** How far each other member's phone or browser has received the conversation (migration 0026). */
   initialDelivered: Record<string, string | null>;
+  /** A group conversation, whatever its size today (a group of two is still a group). */
+  isGroup?: boolean;
+  /** False when the viewer may not write here (admins-only group, deleted account). */
+  canSend?: boolean;
+  /** What stands in for the message box when the viewer may not write. */
+  closedNote?: string | null;
 };
 
 /** An attachment waiting in the tray above the message box. */
@@ -149,7 +159,7 @@ function KeyboardIcon() {
   );
 }
 
-export function Chat({ conversationId, viewerId, lang, initial, initialUrls, initialReactions, gifs, members, lastReadAt, initialReads, receipts, initialDelivered }: Props) {
+export function Chat({ conversationId, viewerId, lang, initial, initialUrls, initialReactions, gifs, members, lastReadAt, initialReads, receipts, initialDelivered, isGroup: groupProp, canSend: mayWrite = true, closedNote = null }: Props) {
   const t = dict(lang);
   const [messages, setMessages] = useState(initial);
   const [urls, setUrls] = useState<Record<string, string>>(initialUrls);
@@ -185,6 +195,9 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const [behind, setBehind] = useState(0);
   const atBottomRef = useRef(true);
   const router = useRouter();
+  // The live channel is set up once; it refreshes through this, never through a stale router.
+  const refreshRef = useRef(() => router.refresh());
+  refreshRef.current = () => router.refresh();
   const ask = useConfirm();
   // The reply arrow shown beside a message being pulled to the right, and the heart of a double tap.
   const hintRef = useRef<HTMLSpanElement>(null);
@@ -202,7 +215,20 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const channelRef = useRef<ReturnType<ReturnType<typeof supabaseBrowser>["channel"]> | null>(null);
   const lastTyping = useRef(0);
   const byId = new Map(members.map((m) => [m.id, m]));
-  const isGroup = members.length > 2;
+  const isGroup = groupProp ?? members.length > 2;
+  const g = groupWords(lang);
+  // The message whose "Info" (read by, delivered to) is open.
+  const [infoFor, setInfoFor] = useState<Message | null>(null);
+  // "@ya" being typed in a group: the members it could be, above the message box.
+  const [mentionQ, setMentionQ] = useState<string | null>(null);
+  const handles = new Set(isGroup ? members.map((m) => m.handle.toLowerCase()) : []);
+  const mentionable = mentionQ === null ? [] : members
+    .filter((m) => m.id !== viewerId)
+    .filter((m) => {
+      const q = mentionQ.toLowerCase();
+      return !q || m.handle.toLowerCase().startsWith(q) || m.display_name.toLowerCase().split(/\s+/).some((w) => w.startsWith(q));
+    })
+    .slice(0, 6);
 
   // The camera choice only makes sense on phones and tablets; a desktop shows the file picker anyway.
   useEffect(() => {
@@ -348,6 +374,9 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       })
       .on("postgres_changes", { event: "INSERT", schema: "politique", table: "messages", filter: `conversation_id=eq.${conversationId}` }, (payload: { new: Message }) => {
         const row = payload.new;
+        // A line saying the group changed (name, photo, members, admins): the header and the
+        // members follow, from the server.
+        if (row.kind === "system") refreshRef.current();
         // The viewer's own message is already on screen: the stored row brings the server's time.
         setMessages((m) => (m.some((x) => x.id === row.id) ? m.map((x) => (x.id === row.id ? { ...x, ...row } : x)) : mergeMessages(m, [row])));
         const missing = pathsToSign(row.media);
@@ -643,7 +672,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   function deliver(tmp: Message, refused?: () => void) {
     setUnsent((u) => { if (!(tmp.id in u)) return u; const n = { ...u }; delete n[tmp.id]; return n; });
     start(async () => {
-      const r = await sendMessage(conversationId, tmp.text, (tmp.media ?? []) as DmMedia[], tmp.reply_to ?? null).catch(() => ({ ok: false as const, error: "network" }));
+      const r = await sendMessage(conversationId, tmp.text, (tmp.media ?? []) as DmMedia[], tmp.reply_to ?? null, tmp.mentions ?? []).catch(() => ({ ok: false as const, error: "network" }));
       if (!r.ok) {
         haptic("error");
         if (r.error === "network") {
@@ -705,7 +734,12 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       return next;
     });
     const quoted = replyTo;
-    const tmp: Message = { id: nextTmpId(), conversation_id: conversationId, sender_id: viewerId, text: body, media, created_at: new Date().toISOString(), deleted_at: null, reply_to: quoted?.id ?? null };
+    const tmp: Message = {
+      id: nextTmpId(), conversation_id: conversationId, sender_id: viewerId, text: body, media, created_at: new Date().toISOString(), deleted_at: null, reply_to: quoted?.id ?? null,
+      // In a group, the members whose @handle is in the text: they are told even if they muted it.
+      mentions: isGroup ? mentionedIds(body, members.filter((m) => m.id !== viewerId)) : [],
+    };
+    setMentionQ(null);
     setMessages((m) => [...m, tmp]);
     setText("");
     setReplyTo(null);
@@ -1055,7 +1089,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   // Messages from the same person within 5 minutes form one group: tight spacing,
   // joined corners, one timestamp under the last one, like iMessage and X.
   const sameGroup = (a?: Message, b?: Message) =>
-    Boolean(a && b && a.sender_id === b.sender_id && fmtDay(a.created_at) === fmtDay(b.created_at) && Math.abs(Date.parse(b.created_at) - Date.parse(a.created_at)) < 5 * 60_000);
+    Boolean(a && b && a.kind !== "system" && b.kind !== "system" && a.sender_id === b.sender_id && fmtDay(a.created_at) === fmtDay(b.created_at) && Math.abs(Date.parse(b.created_at) - Date.parse(a.created_at)) < 5 * 60_000);
   return (
     <>
       {/* The list runs the full height, under the floating header and message box (Liquid Glass):
@@ -1084,6 +1118,17 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
             const corner = mine
               ? `${first ? "" : "rounded-tr-lg"} ${last ? "rounded-br-md" : "rounded-br-lg"}`
               : `${first ? "" : "rounded-tl-lg"} ${last ? "rounded-bl-md" : "rounded-bl-lg"}`;
+            if (m.kind === "system") {
+              // What happened in the group, centred between the messages, as on WhatsApp.
+              return (
+                <li key={m.id} className="flex flex-col">
+                  {showDay && <span className="my-4 self-center rounded-full bg-paper px-3 py-1 text-[12px] font-semibold text-muted">{fmtDay(m.created_at)}</span>}
+                  <span className="my-2 max-w-[86%] self-center rounded-2xl bg-paper/90 px-3 py-1.5 text-center text-[12.5px] font-medium leading-snug text-muted">
+                    {eventText(m.meta, eventActor(m.meta, m.sender_id, viewerId, (id) => byId.get(id)?.display_name, lang), lang, viewerId, m.sender_id)}
+                  </span>
+                </li>
+              );
+            }
             return (
               <li key={m.id} className={`flex flex-col ${showDay ? "" : first ? "mt-3" : "mt-0.5"}`}>
                 {showDay && (
@@ -1123,7 +1168,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                     {m.text && (jumbo ? (
                       <p className={`${touch ? "" : "selectable "}max-w-full px-1 text-[46px] leading-[1.15] [overflow-wrap:anywhere]`}>{m.text.trim()}</p>
                     ) : (
-                      <p className={`${touch ? "" : "selectable "}max-w-full whitespace-pre-wrap [overflow-wrap:anywhere] rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}>{m.text}</p>
+                      <p className={`${touch ? "" : "selectable "}max-w-full whitespace-pre-wrap [overflow-wrap:anywhere] rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}><MentionText text={m.text} handles={handles} mine={mine} /></p>
                     ))}
                     {/* On a computer: a smiley beside the message on hover opens the reactions. */}
                     {!touch && !pending && (
@@ -1275,6 +1320,41 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
         <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} />
         <input ref={fileRef} type="file" multiple hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} />
 
+        {/* Mentioning someone in a group: the members matching what follows "@", one tap to put them in. */}
+        {mayWrite && mentionable.length > 0 && !recording && (
+          <ul role="listbox" aria-label={g.mentionHint} className="glass-thick glass-float mb-2 max-h-[232px] overflow-y-auto rounded-2xl py-1">
+            {mentionable.map((p) => (
+              <li key={p.id}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected="false"
+                  onPointerDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    const el = areaRef.current;
+                    const caret = el?.selectionStart ?? text.length;
+                    const before = text.slice(0, caret).replace(/@([A-Za-z0-9_\u00C0-\u017F]{0,30})$/, `@${p.handle} `);
+                    const next = before + text.slice(caret);
+                    setText(next);
+                    setMentionQ(null);
+                    requestAnimationFrame(() => { el?.focus(); el?.setSelectionRange(before.length, before.length); });
+                  }}
+                  className="flex min-h-[48px] w-full items-center gap-3 px-3 py-1.5 text-left active:bg-line/40"
+                >
+                  <Avatar src={p.avatar_url} name={p.display_name} size={32} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[14.5px] font-semibold">{p.display_name}</span>
+                    <span className="block truncate text-[12.5px] text-muted">@{p.handle}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {!mayWrite ? (
+          <p className="glass-thick mb-1 rounded-2xl px-4 py-3 text-center text-[14px] font-medium text-muted">{closedNote}</p>
+        ) : (
         <form
           className="flex items-end gap-2"
           onSubmit={(e) => {
@@ -1307,6 +1387,12 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                 maxLength={4000}
                 onChange={(e) => {
                   setText(e.target.value);
+                  // "@" then letters, just before the caret, in a group: offer its members.
+                  if (isGroup) {
+                    const before = e.target.value.slice(0, e.target.selectionStart ?? e.target.value.length);
+                    const m = /(?:^|\s)@([A-Za-z0-9_\u00C0-\u017F]{0,30})$/.exec(before);
+                    setMentionQ(m ? m[1] : null);
+                  }
                   // Grow with the text up to six lines, then scroll inside.
                   e.target.style.height = "auto";
                   e.target.style.height = Math.min(e.target.scrollHeight, 148) + "px";
@@ -1363,6 +1449,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
             </div>
           )}
         </form>
+        )}
       </div>
 
       {menuFor && (() => {
@@ -1381,6 +1468,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
             onClose={() => setMenuFor(null)}
             onReply={msg && !msg.id.startsWith("tmp-") ? () => startReply(msg) : undefined}
             onForward={msg && !msg.id.startsWith("tmp-") ? () => setForwardFor(msg.id) : undefined}
+            onInfo={msg && mineMsg && others.length > 0 ? () => setInfoFor(msg) : undefined}
             onEdit={msg && mineMsg && msg.text && Date.now() - Date.parse(msg.created_at) < EDIT_WINDOW ? () => startEdit(msg) : undefined}
             onDelete={msg && !msg.id.startsWith("tmp-") ? () => setDeleting(msg) : undefined}
             onReport={theirs ? () => setReportFor(menuFor) : undefined}
@@ -1427,6 +1515,17 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
         }
       />
       {forwardFor && <ForwardSheet messageId={forwardFor} conversationId={conversationId} lang={lang} onClose={() => setForwardFor(null)} />}
+      {infoFor && (
+        <MessageInfo
+          at={infoFor.created_at}
+          people={members.filter((m) => m.id !== viewerId)}
+          reads={reads}
+          delivered={delivered}
+          receipts={receipts}
+          lang={lang}
+          onClose={() => setInfoFor(null)}
+        />
+      )}
       {reportFor && <ReportDialog messageId={reportFor} t={t} onClose={() => setReportFor(null)} />}
       {detailsFor && (
         <ReactionDetails

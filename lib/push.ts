@@ -1,6 +1,7 @@
 import webpush from "web-push";
 import { createServiceClient } from "@/lib/supabase/server";
 import { messagePreview } from "@/lib/dm-media";
+import { eventText, type GroupEvent } from "@/lib/i18n-groups";
 import { apnsConfigured, fcmConfigured, NATIVE_PREFIX, sendNative } from "@/lib/native-push";
 import { loadDetails } from "@/lib/notify-detail";
 import { DEFAULT_PREFS, callsRing, describe, hrefFor, toPrefs, type Lang, type NotifType, type Prefs } from "@/lib/notify";
@@ -119,18 +120,21 @@ export async function dispatchNotifications(ids: string[]) {
   const convIds = Array.from(new Set(list.filter((r) => r.type === "message" && r.ref_id).map((r) => r.ref_id as string)));
   const detail = await loadDetails(svc, list);
 
-  const [subsRes, recipRes, actorRes, postRes, prefRes, msgRes, unreadRes, convRes] = await Promise.all([
+  const [subsRes, recipRes, actorRes, postRes, prefRes, msgRes, unreadRes, convRes, groupRes] = await Promise.all([
     svc.from("push_subscriptions").select("id, user_id, endpoint, p256dh, auth").in("user_id", users),
     svc.from("profiles").select("id, lang").in("id", users),
     actors.length ? svc.from("profiles").select("id, display_name, handle, avatar_url").in("id", actors) : Promise.resolve({ data: [] }),
     postIds.length ? svc.from("posts").select("id, text, media").in("id", postIds) : Promise.resolve({ data: [] }),
     svc.from("notification_prefs").select("user_id, previews").in("user_id", users),
     // The newest message per conversation is the one that just arrived.
-    convIds.length ? svc.from("messages").select("conversation_id, sender_id, text, media, created_at").in("conversation_id", convIds).is("deleted_at", null).order("created_at", { ascending: false }).limit(convIds.length * 5) : Promise.resolve({ data: [] }),
+    convIds.length ? svc.from("messages").select("conversation_id, sender_id, text, media, created_at, kind, meta").in("conversation_id", convIds).is("deleted_at", null).order("created_at", { ascending: false }).limit(convIds.length * 5) : Promise.resolve({ data: [] }),
     svc.from("notifications").select("user_id").in("user_id", users).is("read_at", null).neq("type", "message").limit(5000),
     // Unread conversations, counted like unread_counts() so the app icon matches the badges in the app.
     svc.from("conversation_members").select("user_id, last_read_at, conversations!inner(last_message_at)").in("user_id", users).not("conversations.last_message_at", "is", null).limit(5000),
+    // Groups: the notification is titled with the group, and says who wrote (WhatsApp's way).
+    convIds.length ? svc.from("conversations").select("id, is_group, title").in("id", convIds).eq("is_group", true) : Promise.resolve({ data: [] }),
   ]);
+  const groups = new Map(((groupRes.data ?? []) as { id: string; title: string | null }[]).map((c) => [c.id, c.title]));
 
   const subs = (subsRes.data ?? []) as Sub[];
   const lang = new Map(((recipRes.data ?? []) as { id: string; lang: Lang }[]).map((p) => [p.id, p.lang]));
@@ -138,7 +142,7 @@ export async function dispatchNotifications(ids: string[]) {
   const post = new Map(((postRes.data ?? []) as { id: string; text: string }[]).map((p) => [p.id, p.text]));
   const postPhoto = new Map(((postRes.data ?? []) as { id: string; media: { type: string; url: string }[] | null }[]).map((p) => [p.id, (p.media ?? []).find((m) => m.type === "image")?.url ?? null]));
   const previews = new Map(((prefRes.data ?? []) as { user_id: string; previews: boolean }[]).map((p) => [p.user_id, p.previews]));
-  const msgs = (msgRes.data ?? []) as { conversation_id: string; sender_id: string; text: string; media: unknown }[];
+  const msgs = (msgRes.data ?? []) as { conversation_id: string; sender_id: string; text: string; media: unknown; kind?: string; meta?: GroupEvent | null }[];
   const unread = new Map<string, number>();
   for (const r of (unreadRes.data ?? []) as { user_id: string }[]) unread.set(r.user_id, (unread.get(r.user_id) ?? 0) + 1);
   type ConvRow = { user_id: string; last_read_at: string | null; conversations: { last_message_at: string | null } | { last_message_at: string | null }[] | null };
@@ -156,7 +160,7 @@ export async function dispatchNotifications(ids: string[]) {
     const l = lang.get(r.user_id) ?? "fr";
     const showPreview = previews.get(r.user_id) ?? DEFAULT_PREFS.previews;
     const d = r.ref_id ? detail.get(r.ref_id) : undefined;
-    const { title, body } = describe({
+    const described = describe({
       type: r.type,
       actorName: a?.display_name ?? null,
       postText: r.post_id ? post.get(r.post_id) : null,
@@ -166,6 +170,15 @@ export async function dispatchNotifications(ids: string[]) {
       detail: d ? (!showPreview && d.private ? d.private(l) : d.text(l)) : null,
       detailTitle: d?.title?.(l) ?? null,
     });
+    let { title, body } = described;
+    // A group: "Les voisins" over "Awa : On se voit samedi", or "Awa added you".
+    if (r.type === "message" && r.ref_id && groups.has(r.ref_id)) {
+      const name = a?.display_name ?? "";
+      title = groups.get(r.ref_id) || (l === "en" ? "Group" : "Groupe");
+      body = msg?.kind === "system"
+        ? eventText(msg.meta, name, l, r.user_id, msg.sender_id)
+        : `${name.split(" ")[0]} : ${body}`;
+    }
     const res = await sendTo(mine, {
       title,
       body,

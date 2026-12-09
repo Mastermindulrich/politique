@@ -557,7 +557,7 @@ const dmGif = z.object({
   title: z.string().max(140).optional(),
 });
 
-export async function sendMessage(conversationId: string, text: string, media: DmMedia[] = [], replyTo?: string | null): Promise<Result<{ id: string }>> {
+export async function sendMessage(conversationId: string, text: string, media: DmMedia[] = [], replyTo?: string | null, mentions: string[] = []): Promise<Result<{ id: string }>> {
   const viewer = await viewerOrFail();
   // Photos and files (up to 10), or exactly one sticker or one GIF.
   const parsed = z.union([z.array(dmAttachment).max(DM_MAX_FILES), z.tuple([dmSticker]), z.tuple([dmGif])]).safeParse(media);
@@ -577,6 +577,12 @@ export async function sendMessage(conversationId: string, text: string, media: D
       // Only a message of this same conversation can be quoted, so an id from elsewhere
       // cannot be used to pull text into a conversation it does not belong to.
       reply_to: replyTo && z.string().uuid().safeParse(replyTo).success ? replyTo : null,
+      // The members this message @mentions (a group): told even if they muted it. Only sent when
+      // there are some, so a plain message never depends on the column (migration 0032).
+      ...(() => {
+        const ids = z.array(z.string().uuid()).max(50).safeParse(Array.from(new Set(mentions)));
+        return ids.success && ids.data.length ? { mentions: ids.data } : {};
+      })(),
     })
     .select("id")
     .single();
@@ -663,7 +669,8 @@ export async function setConversationFlags(
   if (flags.pinned !== undefined) patch.pinned_at = flags.pinned ? now : null;
   if (flags.archived !== undefined) patch.archived_at = flags.archived ? now : null;
   if (flags.markedUnread !== undefined) patch.marked_unread = flags.markedUnread;
-  if (flags.muted !== undefined) patch.muted = flags.muted;
+  // Muting from the list is for good; a timer left from an earlier timed mute goes (0032).
+  if (flags.muted !== undefined) Object.assign(patch, { muted: flags.muted, muted_until: null });
   if (!Object.keys(patch).length) return { ok: true };
   const supabase = await createClient();
   const { error } = await supabase.from("conversation_members").update(patch).eq("conversation_id", conversationId).eq("user_id", viewer.id);

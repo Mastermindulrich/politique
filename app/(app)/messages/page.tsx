@@ -9,6 +9,7 @@ import { NameBadge } from "@/app/components/ui/badge";
 import { fetchConversations } from "@/lib/data/messages";
 import { t as dict, timeAgo } from "@/lib/i18n";
 import { social } from "@/lib/i18n-social";
+import { eventActor, eventText, groupWords } from "@/lib/i18n-groups";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import { KeepFresh } from "./keep-fresh";
 import { ConversationList } from "./list";
@@ -21,6 +22,7 @@ export default async function MessagesPage() {
   const lang = viewer.lang;
   const t = dict(lang);
   const s = social(lang);
+  const g = groupWords(lang);
   const conversations = await fetchConversations(await createClient(), viewer.id);
   return (
     <>
@@ -42,14 +44,22 @@ export default async function MessagesPage() {
             const me = c.members.find((m) => m.user_id === viewer.id);
             const others = c.members.filter((m) => m.user_id !== viewer.id);
             const other = others[0]?.profile;
+            const last = c.last_message;
+            const lastBy = last ? c.members.find((m) => m.user_id === last.sender_id)?.profile : undefined;
+            // In a group, whose message it was: "Awa : ..." (WhatsApp's "Awa: ...").
+            const by = !last || last.kind === "system" ? "" : last.sender_id === viewer.id ? `${t.messages.you} : ` : c.is_group && lastBy ? `${lastBy.display_name.split(" ")[0]} : ` : "";
             return {
               id: c.id,
               href: `/messages/${c.id}`,
-              title: c.title ?? (others.map((o) => o.profile.display_name).join(", ") || s.messages.emptyGroup),
+              // A one-to-one conversation whose other person deleted their account says so; a group
+              // without a name goes by its members' names.
+              title: c.title ?? (others.map((o) => o.profile.display_name).join(", ") || (c.is_group ? s.messages.emptyGroup : g.deletedAccount)),
               preview:
-                (c.last_message?.sender_id === viewer.id ? `${t.messages.you} : ` : "") +
-                (c.last_message
-                  ? messagePreview(c.last_message.text, c.last_message.media, lang)
+                by +
+                (last
+                  ? last.kind === "system"
+                    ? eventText(last.meta, eventActor(last.meta, last.sender_id, viewer.id, () => lastBy?.display_name, lang), lang, viewer.id, last.sender_id)
+                    : messagePreview(last.text, last.media, lang)
                   : c.is_group
                     ? `${c.members.length} ${s.messages.members}`
                     : ""),
@@ -60,7 +70,7 @@ export default async function MessagesPage() {
               pinned: Boolean(c.pinned_at),
               archived: Boolean(c.archived_at),
               muted: Boolean(c.muted),
-              avatar: <GroupAvatar people={c.is_group ? others.map((o) => o.profile) : other ? [other] : []} size={52} />,
+              avatar: <GroupAvatar photo={c.photo_url} group={c.is_group} people={c.is_group ? others.map((o) => o.profile) : other ? [other] : []} size={52} />,
               badge: !c.is_group && other ? <NameBadge p={other} size={16} lang={lang} /> : null,
             };
           })}

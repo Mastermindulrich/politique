@@ -255,13 +255,33 @@ export type Conversation = {
   is_group: boolean;
   title: string | null;
   last_message_at: string | null;
-  members: { user_id: string; last_read_at: string | null; read_receipt_at?: string | null; delivered_at?: string | null; profile: FeedPost["author"] }[];
-  last_message?: Pick<Message, "text" | "sender_id" | "created_at" | "media"> | null;
+  created_by?: string | null;
+  created_at?: string;
+  /** Group info and settings (migration 0032). */
+  description?: string | null;
+  photo_path?: string | null;
+  info_admins_only?: boolean;
+  send_admins_only?: boolean;
+  add_admins_only?: boolean;
+  members: {
+    user_id: string;
+    last_read_at: string | null;
+    read_receipt_at?: string | null;
+    delivered_at?: string | null;
+    role?: "admin" | "member";
+    joined_at?: string;
+    profile: FeedPost["author"];
+  }[];
+  last_message?: Pick<Message, "text" | "sender_id" | "created_at" | "media" | "kind" | "meta"> | null;
   /** The viewer's own view of this conversation: kept per member, not shared. */
   pinned_at?: string | null;
   archived_at?: string | null;
   marked_unread?: boolean;
   muted?: boolean;
+  /** When a timed mute ends (null: for good). */
+  muted_until?: string | null;
+  /** A short-lived link to the group's photo. */
+  photo_url?: string | null;
 };
 
 /** One photo or file sent in a direct message (private bucket "politique-dm"). */
@@ -306,6 +326,11 @@ export type Message = {
   reply_to?: string | null;
   /** When the sender last changed its text (migration 0026); shown as "modifié". */
   edited_at?: string | null;
+  /** 'system': a line saying what happened in a group, written by the database (migration 0032). */
+  kind?: "text" | "system";
+  meta?: { e: string; u?: string[]; n?: string[]; v?: string | null } | null;
+  /** The members this message @mentions: told even when they muted the group. */
+  mentions?: string[] | null;
 };
 
 export type Report = {

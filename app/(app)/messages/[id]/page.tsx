@@ -4,12 +4,12 @@ import { notFound, redirect } from "next/navigation";
 import { Avatar } from "@/app/components/ui/avatar";
 import { GroupAvatar } from "@/app/components/ui/group-avatar";
 import { NameBadge } from "@/app/components/ui/badge";
-import { fetchConversation, fetchReactions, markRead, signAttachments } from "@/lib/data/messages";
+import { fetchConversation, fetchReactions, markRead, signAttachments, signGroupPhotos } from "@/lib/data/messages";
+import { groupWords } from "@/lib/i18n-groups";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import { CallButtons, GroupCallButtons } from "@/app/components/call/call-buttons";
 import { social } from "@/lib/i18n-social";
 import { Chat } from "./chat";
-import { LeaveGroup } from "./leave-group";
 import { BackButton } from "@/app/components/shell/back-button";
 import { ChatViewport } from "./chat-viewport";
 import { ChatSearch } from "./chat-search";
@@ -24,7 +24,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
   const supabase = await createClient();
   const data = await fetchConversation(supabase, id, viewer.id);
   if (!data) notFound();
-  const [urls, reactions] = await Promise.all([signAttachments(supabase, data.messages), fetchReactions(supabase, id, data.messages)]);
+  const [urls, reactions, photos] = await Promise.all([signAttachments(supabase, data.messages), fetchReactions(supabase, id, data.messages), signGroupPhotos(supabase, [data.conversation])]);
   // How far the viewer had read before this visit: the chat opens on the first message they had
   // not seen, so it has to be read before it is overwritten below.
   const me = data.conversation.members.find((m) => m.user_id === viewer.id);
@@ -42,7 +42,14 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
   const other = others[0]?.profile;
   const group = data.conversation.is_group;
   const s = social(viewer.lang);
-  const title = data.conversation.title ?? (others.map((o) => o.profile.display_name).join(", ") || s.messages.emptyGroup);
+  const g = groupWords(viewer.lang);
+  const title = data.conversation.title ?? (others.map((o) => o.profile.display_name).join(", ") || (group ? s.messages.emptyGroup : g.deletedAccount));
+  const photo = data.conversation.photo_path ? photos[data.conversation.photo_path] ?? null : null;
+  const admin = me?.role === "admin";
+  // Under the group's name, who is in it, as on WhatsApp: "Awa, Yao, Vous".
+  const names = [...others.map((o) => o.profile.display_name.split(" ")[0]), g.you].join(", ");
+  // A group whose admins keep the floor: the message box gives way to a line saying so.
+  const canSend = !group || !data.conversation.send_admins_only || admin;
 
   return (
     <ChatViewport>
@@ -53,11 +60,21 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>
         </BackButton>
         {group && (
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <GroupAvatar people={others.map((o) => o.profile)} size={38} />
+          // The group's name opens its info page: members, admins, photo, settings, leaving.
+          <Link href={`/messages/${id}/infos`} aria-label={g.info} className="flex min-w-0 flex-1 items-center gap-3">
+            <GroupAvatar photo={photo} group people={others.map((o) => o.profile)} size={38} />
             <span className="min-w-0">
               <span className="block truncate text-[15px] font-bold">{title}</span>
-              <span className="block truncate text-[13px] text-muted">{data.conversation.members.length} {s.messages.members}</span>
+              <span className="block truncate text-[13px] text-muted">{names}</span>
+            </span>
+          </Link>
+        )}
+        {!group && !other && (
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <GroupAvatar people={[]} size={38} />
+            <span className="min-w-0">
+              <span className="block truncate text-[15px] font-bold">{title}</span>
+              <span className="block truncate text-[13px] text-muted">{g.deletedHint}</span>
             </span>
           </div>
         )}
@@ -74,7 +91,6 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
           <ChatSearch conversationId={id} viewerId={viewer.id} lang={viewer.lang} people={data.conversation.members.map((m) => m.profile)} />
           {!group && others.length === 1 && other && <CallButtons conversationId={id} peer={{ id: other.id, display_name: other.display_name, handle: other.handle, avatar_url: other.avatar_url }} lang={viewer.lang} />}
           {group && others.length > 0 && <GroupCallButtons conversationId={id} title={data.conversation.title ?? null} lang={viewer.lang} />}
-          {group && <LeaveGroup conversationId={id} lang={viewer.lang} />}
         </div>
       </div>
       <Chat
@@ -90,6 +106,9 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
         initialReads={reads}
         receipts={receipts}
         initialDelivered={delivered}
+        isGroup={group}
+        canSend={canSend && (group || Boolean(other))}
+        closedNote={!canSend ? g.onlyAdminsSend : !group && !other ? g.deletedHint : null}
       />
     </ChatViewport>
   );

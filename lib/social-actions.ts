@@ -133,6 +133,88 @@ export async function leaveConversation(conversationId: string): Promise<Result>
   return { ok: true };
 }
 
+// ---------------------------------------------------------------------------
+// Group info, members and admins (migration 0032). The database decides who may (admins, the
+// group's own settings) and writes the line that tells the group.
+// ---------------------------------------------------------------------------
+function groupDone(conversationId: string) {
+  revalidatePath(`/messages/${conversationId}`);
+  revalidatePath(`/messages/${conversationId}/infos`);
+  revalidatePath("/messages");
+}
+
+export async function addGroupMembers(conversationId: string, memberIds: string[]): Promise<Result<{ added: number }>> {
+  await viewerOrFail();
+  const s = z.object({ id: z.string().uuid(), memberIds: z.array(z.string().uuid()).min(1).max(49) }).safeParse({ id: conversationId, memberIds });
+  if (!s.success) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("add_group_members", { cid: s.data.id, member_ids: s.data.memberIds });
+  if (error) return { ok: false, error: error.message };
+  groupDone(conversationId);
+  return { ok: true, data: { added: Number(data ?? 0) } };
+}
+
+export async function removeGroupMember(conversationId: string, userId: string): Promise<Result> {
+  await viewerOrFail();
+  if (!UUID.test(conversationId) || !UUID.test(userId)) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("remove_group_member", { cid: conversationId, who: userId });
+  if (error) return { ok: false, error: error.message };
+  groupDone(conversationId);
+  return { ok: true };
+}
+
+export async function setGroupAdmin(conversationId: string, userId: string, make: boolean): Promise<Result> {
+  await viewerOrFail();
+  if (!UUID.test(conversationId) || !UUID.test(userId)) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_group_admin", { cid: conversationId, who: userId, make: Boolean(make) });
+  if (error) return { ok: false, error: error.message };
+  groupDone(conversationId);
+  return { ok: true };
+}
+
+/** The group's name, description or photo (a path the member uploaded to the group's folder). */
+export async function updateGroupInfo(conversationId: string, field: "title" | "description" | "photo", value: string): Promise<Result> {
+  await viewerOrFail();
+  const s = z.object({ id: z.string().uuid(), field: z.enum(["title", "description", "photo"]), value: z.string().max(500) }).safeParse({ id: conversationId, field, value });
+  if (!s.success) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("update_group_info", { cid: s.data.id, field: s.data.field, value: s.data.value });
+  if (error) return { ok: false, error: error.message };
+  groupDone(conversationId);
+  return { ok: true };
+}
+
+export async function setGroupSettings(conversationId: string, settings: { info?: boolean; send?: boolean; add?: boolean }): Promise<Result> {
+  await viewerOrFail();
+  if (!UUID.test(conversationId)) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_group_settings", {
+    cid: conversationId,
+    info_admins: typeof settings.info === "boolean" ? settings.info : null,
+    send_admins: typeof settings.send === "boolean" ? settings.send : null,
+    add_admins: typeof settings.add === "boolean" ? settings.add : null,
+  });
+  if (error) return { ok: false, error: error.message };
+  groupDone(conversationId);
+  return { ok: true };
+}
+
+/** Mute a conversation for some hours (8, a week) or for good (null), or turn it back on (0). */
+export async function muteConversation(conversationId: string, hours: number | null): Promise<Result> {
+  const viewer = await viewerOrFail();
+  if (!UUID.test(conversationId) || (hours !== null && (!Number.isFinite(hours) || hours < 0 || hours > 24 * 366))) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const patch = hours === 0
+    ? { muted: false, muted_until: null }
+    : { muted: true, muted_until: hours ? new Date(Date.now() + hours * 3_600_000).toISOString() : null };
+  const { error } = await supabase.from("conversation_members").update(patch).eq("conversation_id", conversationId).eq("user_id", viewer.id);
+  if (error) return { ok: false, error: error.message };
+  groupDone(conversationId);
+  return { ok: true };
+}
+
 /** People search for the "new message" picker. */
 export async function searchPeople(q: string) {
   const viewer = await viewerOrFail();
