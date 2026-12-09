@@ -10,6 +10,7 @@ import { Sheet, useConfirm, useScrollLock } from "../ui/sheet";
 import { t as dict } from "@/lib/i18n";
 import { site } from "@/lib/content";
 import { useUnread } from "@/lib/unread-store";
+import { useScrollFade } from "./scroll-fade";
 import { Composer } from "../composer";
 import { LangSwitch } from "../lang-switch";
 import { Avatar } from "../ui/avatar";
@@ -339,6 +340,8 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
   const drag = useRef<{ id: number; x0: number; left: number; w: number; on: boolean; at: number; moved: boolean } | null>(null);
   const swallowClick = useRef(false);
   const cells = list.length + (extra ? 1 : 0);
+  // Reading down a page, the bar fades away where it floats and comes back on the way up.
+  useScrollFade(track, pathname);
 
   const tab = list.findIndex((it) => active(pathname, it));
   const current = tab >= 0 ? tab : extra?.on ? list.length : -1;
@@ -404,7 +407,7 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
   return (
     <div
       ref={track}
-      className="tabbar-track glass glass-clear glass-float relative flex items-stretch rounded-full p-[5px]"
+      className="tabbar-track tabbar-glass glass-float relative flex items-stretch rounded-full p-[5px]"
       onPointerDown={(e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
         const r = track.current!.getBoundingClientRect();
@@ -459,6 +462,8 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
         }
       }}
     >
+      <span aria-hidden="true" className="lens-body" />
+      <span aria-hidden="true" className="lens-rim" />
       <span
         ref={lens}
         aria-hidden="true"

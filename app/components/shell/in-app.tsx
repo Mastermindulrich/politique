@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { haptic } from "@/lib/haptics";
 import { listenAppLinks } from "@/lib/native";
@@ -59,6 +59,15 @@ function hideIndicator(el: HTMLElement) {
   el.style.setProperty("--p", "0");
 }
 
+// Only fields that actually bring up a keyboard count. A checkbox or a file button takes focus
+// without one, and hiding the bars for those would look like a glitch.
+const TYPING = new Set(["text", "search", "email", "tel", "url", "password", "number", ""]);
+function editable(t: EventTarget | null) {
+  if (!(t instanceof HTMLElement)) return false;
+  if (t.tagName === "TEXTAREA" || t.isContentEditable) return true;
+  return t instanceof HTMLInputElement && TYPING.has(t.type);
+}
+
 /**
  * Native behaviour for the iPhone and Android apps (html.in-app, see app/layout.tsx). Does nothing
  * on the website. Native plugins are reached through the bridge, so the site ships no plugin code.
@@ -77,6 +86,19 @@ export function InAppShell() {
   const [refreshing, startRefresh] = useTransition();
   // A reload the member asked for by pulling, and when it started (the spinner shows at least 600 ms).
   const pull = useRef({ active: false, since: 0 });
+  const pathname = usePathname();
+
+  // A field that leaves the page with the keyboard up sends no focusout. That is exactly what the
+  // sign-up code does: six digits typed, the form is gone, Ma commune opens, and the tab bar stayed
+  // hidden as if the keyboard were still there. Every new screen checks again.
+  useEffect(() => {
+    const html = document.documentElement;
+    if (!html.classList.contains("kb-open")) return;
+    const id = window.setTimeout(() => {
+      if (!editable(document.activeElement)) html.classList.remove("kb-open");
+    }, 80);
+    return () => window.clearTimeout(id);
+  }, [pathname]);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -205,14 +227,6 @@ export function InAppShell() {
 
     // While the keyboard is up, the tab bar and the compose button step out of the way instead of
     // floating over the keyboard, the way they do in every chat app.
-    // Only fields that actually bring up a keyboard count. A checkbox or a file button takes focus
-    // without one, and hiding the bars for those would look like a glitch.
-    const TYPING = new Set(["text", "search", "email", "tel", "url", "password", "number", ""]);
-    const editable = (t: EventTarget | null) => {
-      if (!(t instanceof HTMLElement)) return false;
-      if (t.tagName === "TEXTAREA" || t.isContentEditable) return true;
-      return t instanceof HTMLInputElement && TYPING.has(t.type);
-    };
     const settle = () => {
       if (editable(document.activeElement)) html.classList.add("kb-open");
       else html.classList.remove("kb-open");
@@ -226,11 +240,22 @@ export function InAppShell() {
     document.addEventListener("focusin", onFocusIn);
     document.addEventListener("focusout", onFocusOut);
     document.addEventListener("pointerup", onFocusOut);
+    // A scroll ends in pointercancel, not pointerup: it must check too, or a member who only
+    // scrolls never gets the bar back.
+    document.addEventListener("pointercancel", onFocusOut);
+    // The keyboard going down is the surest sign of all.
+    const vv = window.visualViewport;
+    const onViewport = () => {
+      if (vv && vv.height > window.innerHeight * 0.85) settle();
+    };
+    vv?.addEventListener("resize", onViewport);
 
     return () => {
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("focusout", onFocusOut);
       document.removeEventListener("pointerup", onFocusOut);
+      document.removeEventListener("pointercancel", onFocusOut);
+      vv?.removeEventListener("resize", onViewport);
       html.classList.remove("kb-open");
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("submit", onSubmit, true);

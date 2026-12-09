@@ -994,8 +994,111 @@ html .kb-fit > [role="dialog"]:not(.sheet-full) {
   bottom: var(--tabbar-bottom);
 }
 .tabbar-track {
+  transform-origin: 50% 100%;
   touch-action: none;
   height: var(--tabbar-h);
+}
+/* ------------------------------------------------------------------ *
+ * The tab bar's own glass (iOS 27 tab bars): clear in the middle, so the page reads through it
+ * almost untouched, and thick at the rim, where the glass bends the light: the edge blurs,
+ * brightens and saturates what passes under it, like looking through the curved side of a lens.
+ * Two layers side by side, never nested (a backdrop blur inside another one sees nothing):
+ * .lens-body the clear pane, .lens-rim the bevel, masked to a soft band along the edge.
+ * Faded on scroll through --fade on each layer (shell/scroll-fade.ts), never by opacity on the
+ * bar itself: that would switch both blurs off mid-fade.
+ * ------------------------------------------------------------------ */
+@property --fade {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+:root {
+  --tb-a: 0.2;
+  --tb-filter: blur(2px) saturate(200%) brightness(1.06);
+  --tb-rim-filter: blur(12px) saturate(240%) brightness(1.22) contrast(1.06);
+  --tb-halo: 255 255 255;
+}
+[data-theme="dark"] {
+  --tb-a: 0.3;
+  --tb-filter: blur(2px) saturate(180%) brightness(0.78);
+  --tb-rim-filter: blur(12px) saturate(200%) brightness(0.92) contrast(1.08);
+  --tb-halo: 20 22 26;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    --tb-a: 0.3;
+    --tb-filter: blur(2px) saturate(180%) brightness(0.78);
+    --tb-rim-filter: blur(12px) saturate(200%) brightness(0.92) contrast(1.08);
+    --tb-halo: 20 22 26;
+  }
+}
+.tabbar-glass {
+  border-radius: 9999px;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / calc(var(--glass-edge-a) * var(--fade))),
+    0 10px 30px -10px rgb(0 0 0 / calc(var(--glass-shadow-a) * var(--fade)));
+}
+.tabbar-glass > :not(.tab-lens),
+.tabbar-glass > .tab-lens > span,
+.tabbar-glass::after {
+  opacity: var(--fade);
+}
+.lens-body,
+.lens-rim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.lens-body {
+  background-color: rgb(var(--glass) / var(--tb-a));
+  -webkit-backdrop-filter: var(--tb-filter);
+  backdrop-filter: var(--tb-filter);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--glass-hi) / var(--glass-hi-a)),
+    inset 0 -0.5px 0 rgb(var(--glass-hi) / calc(var(--glass-hi-a) * 0.4));
+}
+.lens-rim {
+  -webkit-backdrop-filter: var(--tb-rim-filter);
+  backdrop-filter: var(--tb-rim-filter);
+  /* A soft band: thick along the curved ends, thinner along the top and bottom. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0, transparent 13px, transparent calc(100% - 13px), #000 100%),
+    linear-gradient(to right, #000 0, transparent 30px, transparent calc(100% - 30px), #000 100%);
+  mask-image:
+    linear-gradient(to bottom, #000 0, transparent 13px, transparent calc(100% - 13px), #000 100%),
+    linear-gradient(to right, #000 0, transparent 30px, transparent calc(100% - 30px), #000 100%);
+}
+/* Over a busy picture the icons keep a faint halo of the glass colour, so they always read. */
+.tabbar-glass svg {
+  filter: drop-shadow(0 0 5px rgb(var(--tb-halo) / 0.75));
+}
+html.glass-lite .lens-body {
+  background-color: rgb(var(--glass) / 0.96);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html.glass-lite .lens-rim {
+  display: none;
+}
+html.glass-lite .tabbar-glass svg {
+  filter: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .lens-body {
+    background-color: rgb(var(--glass) / 0.97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .lens-rim {
+    display: none;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lens-body {
+    background-color: rgb(var(--glass) / 0.97);
+  }
 }
 .tab-lens {
   position: absolute;
