@@ -67,7 +67,7 @@ const BlockIcon = () => (
  * The message is named by its id, not by a rectangle measured once: the keyboard closing or the
  * list growing moves the bubble, and a remembered rectangle would leave the bar behind.
  */
-export function ReactionMenu({ messageId, mine, current, text, lang, onPick, onClose, onReply, onForward, onEdit, onDelete, onReport, onBlock }: {
+export function ReactionMenu({ messageId, mine, current, text, lang, onPick, onClose, onReply, onForward, onEdit, onDelete, onReport, onBlock, onInfo }: {
   messageId: string;
   mine: boolean;
   current: string | null;
@@ -87,6 +87,8 @@ export function ReactionMenu({ messageId, mine, current, text, lang, onPick, onC
   onReport?: () => void;
   /** Someone else's message in a one-to-one chat: block the sender. */
   onBlock?: () => void;
+  /** Your own message: who has read it, who has it, who doesn't yet (WhatsApp's "Info"). */
+  onInfo?: () => void;
 }) {
   const t = dict(lang).messages;
   const p = dict(lang).profile;
@@ -220,6 +222,7 @@ export function ReactionMenu({ messageId, mine, current, text, lang, onPick, onC
       },
     });
   }
+  if (onInfo) actions.push({ label: lang === "fr" ? "Infos" : "Info", icon: <InfoIcon />, onSelect: onInfo });
   if (onEdit) actions.push({ label: t.edit, icon: <EditIcon />, onSelect: onEdit });
   if (onReport) actions.push({ label: p.report, icon: <ReportIcon />, onSelect: onReport });
   if (onBlock) actions.push({ label: p.block, icon: <BlockIcon />, danger: true, onSelect: onBlock });
@@ -303,5 +306,13 @@ export function ReactionDetails({ items, viewerId, people, lang, onRemove, onClo
         })}
       </ul>
     </Sheet>
+  );
+}
+
+function InfoIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="9" /><path d="M12 11v5.5" /><path d="M12 7.6v.1" />
+    </svg>
   );
 }

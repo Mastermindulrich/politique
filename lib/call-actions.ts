@@ -33,7 +33,7 @@ async function check(conversationId: string, ringing = false) {
   if (viewer.suspended_until && new Date(viewer.suspended_until) > new Date()) return { ok: false, error: "forbidden" } as Fail;
   // Row level security only lets members read a conversation's member list.
   const supabase = await createClient();
-  const { data } = await supabase.from("conversation_members").select("user_id").eq("conversation_id", conversationId);
+  const { data } = await supabase.from("conversation_members").select("user_id").eq("conversation_id", conversationId).is("left_at", null);
   const ids = ((data ?? []) as { user_id: string }[]).map((r) => r.user_id);
   if (ids.length !== 2 || !ids.includes(viewer.id)) return { ok: false, error: "forbidden" } as Fail;
   const otherId = ids.find((x) => x !== viewer.id)!;
@@ -228,7 +228,7 @@ async function groupMembers(conversationId: string) {
   const { data: conv } = await supabase.from("conversations").select("id, is_group, title").eq("id", conversationId).maybeSingle();
   const c = conv as { id: string; is_group: boolean; title: string | null } | null;
   if (!c || !c.is_group) return { ok: false, error: "forbidden" } as Fail;
-  const { data } = await supabase.from("conversation_members").select("user_id").eq("conversation_id", conversationId);
+  const { data } = await supabase.from("conversation_members").select("user_id").eq("conversation_id", conversationId).is("left_at", null);
   const ids = ((data ?? []) as { user_id: string }[]).map((r) => r.user_id);
   if (!ids.includes(g.me.id)) return { ok: false, error: "forbidden" } as Fail;
   const others = ids.filter((x) => x !== g.me.id).slice(0, 64);
@@ -331,7 +331,7 @@ export async function inviteToCall(callId: string, userId: string, video: boolea
   let conv: string | null = null;
   if (conversationId && UUID.test(conversationId)) {
     const supabase = await createClient();
-    const { data } = await supabase.from("conversation_members").select("user_id").eq("conversation_id", conversationId).eq("user_id", g.me.id).maybeSingle();
+    const { data } = await supabase.from("conversation_members").select("user_id").eq("conversation_id", conversationId).eq("user_id", g.me.id).is("left_at", null).maybeSingle();
     if (data) conv = conversationId;
   }
   const ring: GroupRing = { title: title ? title.slice(0, 60) : null, size: Math.max(2, Math.min(GROUP_MAX, Math.round(size) || 2)) };
