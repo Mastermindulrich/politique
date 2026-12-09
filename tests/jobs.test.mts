@@ -1,7 +1,7 @@
 // Run: node --experimental-strip-types --import ./tests/alias-loader.mjs tests/jobs.test.mts
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { cleanExcerpt, emploiCiPages, excerpt, kindFor, parseEmploiCiList, placeFor, splitTitle } from "../lib/jobs-source.ts";
+import { cleanExcerpt, emploiCiPages, excerpt, kindFor, parseEducarriereList, parseEmploiCiList, placeFor, placeInText, sameOfferKey, splitTitle, tidyTitle } from "../lib/jobs-source.ts";
 import { contactEmail, contactPhone, daysLeft, postedAgo } from "../lib/everyday.ts";
 
 const html = readFileSync(new URL("./fixtures/emploici-list.html", import.meta.url), "utf8");
@@ -84,5 +84,34 @@ ok("a contact line gives a number to call or an address to write to", () => {
   assert.equal(contactPhone("+225 27 22 40 00 00"), "+2252722400000");
   assert.equal(contactPhone("recrutement@exemple.ci"), null);
   assert.equal(contactEmail("Écrire à recrutement@exemple.ci avant le 15"), "recrutement@exemple.ci");
+});
+
+const edu = parseEducarriereList(readFileSync(new URL("./fixtures/educarriere-list.html", import.meta.url), "utf8"));
+ok("Educarriere: every card read with id, link, employer, dates", () => {
+  assert.equal(edu.length, 5);
+  const j = edu.find((x) => x.external_id === "educarriere:159647")!;
+  assert.equal(j.url, "https://emploi.educarriere.ci/offre-159647-operateur-unite-de-recyclage-d-huile-h-f.html");
+  assert.equal(j.title, "Opérateur unité de recyclage d'huile (H/F)");
+  assert.equal(j.organisation, "Tropica Industries SARL");
+  assert.equal(j.contract, "CDD");
+  assert.equal(j.published_on, "2026-12-09");
+  assert.equal(j.deadline, "2026-12-26");
+  assert.equal(j.kind, "emploi");
+});
+ok("Educarriere: internships, places as communes, our own short line", () => {
+  assert.equal(edu.filter((j) => j.kind === "stage").length, 1);
+  const cocody = placeInText("Cocody riviera 4");
+  assert.ok(cocody.commune_id && !cocody.areas);
+  assert.equal(placeInText("Abidjan Cocody palmarès").commune_id, cocody.commune_id);
+  assert.equal(placeInText("Abidjan").areas!.length, 13);
+  const ci = placeInText("CI");
+  assert.equal(ci.commune_id, null); assert.equal(ci.areas, null);
+  assert.ok(placeInText("Abidjan, Zone Industrielle de Yopougon").commune_id);
+  for (const j of edu) assert.match(j.description, /Educarriere/);
+});
+ok("titles: shouting and lost brackets tidied; same offer on two boards matches", () => {
+  assert.equal(tidyTitle("RESPONSABLE STOCKS PRODUITS FINIS"), "Responsable stocks produits finis");
+  assert.equal(tidyTitle("Chef de Projet (H/F"), "Chef de Projet (H/F)");
+  assert.equal(sameOfferKey("COMPTABLE Sénior", "Kam Agri"), sameOfferKey("Comptable senior", "KAM AGRI"));
 });
 console.log(`${n} checks passed`);

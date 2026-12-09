@@ -13,6 +13,15 @@ export const EMPLOI_CI = {
   applyHow: "Candidature en ligne sur Emploi.ci : bouton « Postuler », CV en PDF ou Word. Aucun frais à payer.",
 } as const;
 
+// Educarriere (emploi.educarriere.ci, 2026-12-09): no robots.txt, so nothing is restricted; we keep the
+// same index rules as for Emploi.ci. Its cards carry title, employer, place, contract, date and deadline,
+// but no excerpt, so the description is a line of ours.
+export const EDUCARRIERE = {
+  label: "Educarriere",
+  list: "https://emploi.educarriere.ci/page/all",
+  applyHow: "Candidature sur Educarriere : ouvrir l'offre et suivre la procédure donnée par l'employeur. Aucun frais à payer.",
+} as const;
+
 export type ImportedJob = {
   external_id: string;
   kind: "emploi" | "stage";
@@ -28,6 +37,8 @@ export type ImportedJob = {
   commune_id: number | null;
   areas: number[] | null;
   published_on: string | null;
+  /** Closing date when the board shows one (Educarriere does on every card). */
+  deadline?: string | null;
 };
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", eacute: "é", egrave: "è", agrave: "à", ccedil: "ç", ocirc: "ô", ecirc: "ê", hellip: "…" };
@@ -160,3 +171,86 @@ export function emploiCiPages(html: string) {
   const nums = [...html.matchAll(/recherche-jobs-cote-ivoire\?page=(\d+)/g)].map((m) => Number(m[1]));
   return nums.length ? Math.max(...nums) + 1 : 1;
 }
+
+/** "COMPTABLE SENIOR (H/F" as "Comptable senior (H/F)": boards shout and sometimes lose a bracket. */
+export function tidyTitle(raw: string) {
+  let t = raw.replace(/\s+/g, " ").trim();
+  if (!/[a-zà-ÿ]/.test(t)) t = t.toLowerCase().replace(/\b(h\/f|f\/h)\b/g, (m) => m.toUpperCase());
+  const open = (t.match(/\(/g) ?? []).length - (t.match(/\)/g) ?? []).length;
+  if (open > 0) t += ")".repeat(open);
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+/**
+ * A free-text place ("Cocody riviera 4", "Abidjan, Zone Industrielle de Yopougon", "BONOUA", "CI") as our
+ * communes: the first commune named wins; Abidjan alone is its 13 communes; nothing known is the whole country.
+ */
+/** Abidjan neighbourhoods the boards name instead of the commune. */
+const QUARTERS: Record<string, string> = {
+  angre: "cocody", riviera: "cocody", "deux-plateaux": "cocody", "2-plateaux": "cocody", palmeraie: "cocody", "saint-jean": "cocody",
+  "zone-4": "marcory", bietry: "marcory", vridi: "port-bouet", niangon: "yopougon", siporex: "yopougon", "williamsville": "adjame",
+};
+
+export function placeInText(raw: string | null): Pick<ImportedJob, "place" | "commune_id" | "areas"> {
+  const place = raw ? raw.replace(/\s+/g, " ").trim().slice(0, 160) || null : null;
+  if (!place) return { place: null, commune_id: null, areas: null };
+  const words = slugify(place).split("-").filter(Boolean);
+  const quarter = words.map((w, i) => QUARTERS[`${w}-${words[i + 1]}`] ?? QUARTERS[w]).find(Boolean);
+  if (quarter) { const id = BY_SLUG.get(quarter); if (id) return { place, commune_id: id, areas: null }; }
+  let abidjan = false;
+  for (let i = 0; i < words.length; i++) {
+    for (const k of [`${words[i]}-${words[i + 1]}-${words[i + 2]}`, `${words[i]}-${words[i + 1]}`, words[i]]) {
+      if (k.includes("undefined")) continue;
+      if (k === "abidjan") { abidjan = true; continue; }
+      const id = BY_SLUG.get(ALIASES[k] ?? k);
+      if (id) return { place, commune_id: id, areas: null };
+    }
+  }
+  return abidjan ? { place, commune_id: null, areas: [...ABIDJAN] } : { place, commune_id: null, areas: null };
+}
+
+const frDate = (s: string | undefined) => {
+  const m = s?.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
+};
+
+/** Every offer card ("ej-card") of an Educarriere listing page. Featured tiles at the top are left out. */
+export function parseEducarriereList(html: string): ImportedJob[] {
+  const out: ImportedJob[] = [];
+  for (const card of html.split(/<div class="ej-card"/).slice(1)) {
+    const link = card.match(/<a href="(https:\/\/emploi\.educarriere\.ci\/offre-(\d+)-[^"]+\.html)"[^>]*class="ej-poste"[^>]*>([\s\S]*?)<\/a>/);
+    if (!link) continue;
+    const [, url, id, rawTitle] = link;
+    const title = tidyTitle(text(rawTitle).replace(/\\+/g, "").replace(/\.\.\.$/, "…")).slice(0, 160);
+    if (title.length < 3) continue;
+    // The board stores some names with escaped quotes ("COTE D\\\\'IVOIRE").
+    const organisation = text(card.match(/class="ej-societe"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "").replace(/\\+/g, "").slice(0, 160) || "Employeur non précisé";
+    const where = text(card.match(/fa-map-marker[^>]*><\/i>([\s\S]*?)<\/span>/)?.[1] ?? "") || null;
+    const tag = text(card.match(/class="ej-tag[^"]*"[^>]*>([\s\S]*?)<\/span>/)?.[1] ?? "");
+    const contract = tag.replace(/^Emploi\s*/i, "").trim() || null;
+    const published = frDate(card.match(/Publié le\s*([\d/]+)/)?.[1]);
+    const deadline = frDate(card.match(/class="ej-expire[^"]*"[\s\S]*?(\d{2}\/\d{2}\/\d{4})/)?.[1]);
+    const placed = placeInText(where);
+    const kind = /^stage/i.test(tag) ? "stage" : kindFor(title, contract);
+    if (placed.place && /\b(france|canada|belgique|maroc|tunisie|s[ée]n[ée]gal|cameroun|gabon|dubai|qatar)\b/i.test(placed.place) && !placed.commune_id && !placed.areas) continue;
+    out.push({
+      external_id: `educarriere:${id}`,
+      kind,
+      title,
+      organisation,
+      source_url: url,
+      url,
+      description: excerpt(`${organisation} ${kind === "stage" ? "propose un stage" : "recrute"} : ${title}${placed.place && placed.place !== "CI" ? `, ${placed.place}` : ""}. Missions, profil demandé et façon de postuler : voir l'annonce sur Educarriere.`, 300),
+      education: null,
+      experience: null,
+      contract: contract ? contract.slice(0, 80) : null,
+      ...placed,
+      published_on: published,
+      deadline,
+    });
+  }
+  return out;
+}
+
+/** Same offer posted on two boards: same title and employer, case and accents aside. */
+export const sameOfferKey = (title: string, organisation: string) => `${slugify(title)}|${slugify(organisation)}`;

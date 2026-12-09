@@ -12,7 +12,7 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 import { DeadlineChip, jobPlace } from "../browser";
 import { contractLabel } from "@/lib/everyday";
 
-const APPLY_HOW_EN: Record<string, string> = { "Candidature en ligne sur Emploi.ci : bouton « Postuler », CV en PDF ou Word. Aucun frais à payer.": "Apply online on Emploi.ci with the “Postuler” (Apply) button, CV in PDF or Word. There is nothing to pay." };
+const APPLY_HOW_EN: Record<string, string> = { "Candidature en ligne sur Emploi.ci : bouton « Postuler », CV en PDF ou Word. Aucun frais à payer.": "Apply online on Emploi.ci with the “Postuler” (Apply) button, CV in PDF or Word. There is nothing to pay.", "Candidature sur Educarriere : ouvrir l'offre et suivre la procédure donnée par l'employeur. Aucun frais à payer.": "Apply on Educarriere: open the offer and follow the employer's instructions. There is nothing to pay." };
 const CLOSED_REASON_EN: Record<string, string> = { "N'apparaît plus sur le site source": "It no longer appears on the source website", "Date limite dépassée": "The deadline has passed", "Fermée par la modération": "Closed by moderators", "Fermée par l'employeur": "Closed by the employer", "Signalée fermée par plusieurs membres": "Reported as filled by several members" };
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
