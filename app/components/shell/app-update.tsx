@@ -20,7 +20,11 @@ import { androidBuild, nativePlatform } from "@/lib/native";
  */
 
 type AppInfo = { version: string; build: string };
-type ShellPlugin = { setDeviceToken: (o: { token: string; lang?: string }) => Promise<void> };
+type ShellPlugin = {
+  setDeviceToken: (o: { token: string; lang?: string }) => Promise<void>;
+  /** Android, from the build with Start.java on; earlier ones answer "not implemented", which is ignored. */
+  tune?: (o: { start: string; warm: string[]; quic: string[] }) => Promise<void>;
+};
 type AppPlugin = {
   getInfo: () => Promise<AppInfo>;
   addListener: (e: "appStateChange", cb: (s: { isActive: boolean }) => void) => Promise<{ remove: () => void }>;
@@ -99,11 +103,22 @@ export function AppUpdateGate() {
           body: JSON.stringify({ platform, build, version: info.version, install: installId() }),
         });
         if (!r.ok || stopped) return;
-        const a = (await r.json()) as { required?: boolean; url?: string; min?: number; deviceToken?: string | null; lang?: string | null };
+        const a = (await r.json()) as { required?: boolean; url?: string; min?: number; deviceToken?: string | null; lang?: string | null; start?: string };
         // The widgets and the share sheet act with this token (lib/app-token.ts); null = signed out,
         // and the phone forgets it. Builds before the widgets answer "not implemented": ignored.
         if ((platform === "ios" || androidBuild() >= 2) && a.deviceToken !== undefined) {
           void p.shell.setDeviceToken({ token: a.deviceToken ?? "", lang: a.lang ?? undefined }).catch(() => {});
+        }
+        // Android's next cold starts: what to do ahead, and the host to connect to early. The
+        // database host answers over HTTP/3 (Cloudflare); the site's own host does not yet.
+        if (platform === "android" && androidBuild() >= 2 && a.start) {
+          let db: string[] = [];
+          try {
+            db = [new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").origin].filter((o) => o.startsWith("https://"));
+          } catch {}
+          try {
+            void p.shell.tune?.({ start: a.start, warm: db, quic: db })?.catch(() => {});
+          } catch {}
         }
         setGate(a.required && a.url ? { url: a.url, min: a.min ?? 0, version: info.version, build, platform } : null);
       } catch {

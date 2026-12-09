@@ -35,6 +35,8 @@ type Item = {
   dot?: boolean;
   /** Phone bar: drawn a little larger than its neighbours. */
   big?: boolean;
+  /** Android's bar, which names its tabs: a shorter name for narrow screens. */
+  short?: string;
   /** Phone bar: tapped while already open with a search or a filter on, it goes back to its front page. */
   fresh?: boolean;
 };
@@ -212,7 +214,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
         // picture that opens it.
         { href: "/accueil", label: t.home, icon: "home", match: ["/accueil"] },
         { href: "/explorer", label: t.explore, icon: "search", match: ["/explorer", "/t/"], fresh: true },
-        { href: "/ma-commune", label: lang === "fr" ? "Ma commune" : "My commune", icon: "landmark", match: ["/ma-commune", "/mes-elus", "/elus", "/interpellations", "/barometre", "/idees"], big: true },
+        { href: "/ma-commune", label: lang === "fr" ? "Ma commune" : "My commune", icon: "landmark", match: ["/ma-commune", "/mes-elus", "/elus", "/interpellations", "/barometre", "/idees"], big: true, short: "Commune" },
         { href: "/messages", label: t.messages, icon: "mail", badge: unread.messages },
       ]
     : [
@@ -255,6 +257,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
               signedIn
                 ? {
                     label: unread.notifications ? `${t.more}, ${unread.notifications} ${t.notifications.toLowerCase()}` : t.more,
+                    short: t.more,
                     on: menuOn,
                     open: menu,
                     pick: () => setMenu(true),
@@ -321,7 +324,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
 
 
 /** The last cell of the phone bar when signed in: the reader's picture, which opens the menu. */
-type Extra = { label: string; on: boolean; open: boolean; pick: () => void; node: React.ReactNode; avatar?: string | null; badge?: number };
+type Extra = { label: string; short: string; on: boolean; open: boolean; pick: () => void; node: React.ReactNode; avatar?: string | null; badge?: number };
 
 // SF Symbols for the iPhone app's native glass bar (native-tab-bar.ts).
 const SYMBOL: Partial<Record<string, string>> = { home: "house", search: "magnifyingglass", landmark: "building.columns", mail: "envelope", bell: "bell" };
@@ -427,8 +430,11 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
     <div
       ref={track}
       className="tabbar-track tabbar-glass glass-float relative flex items-stretch rounded-full p-[5px]"
+      data-cells={cells}
       onPointerDown={(e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
+        // Android's bar has no lens to carry along it: a tab is tapped (globals.css, "Android").
+        if (document.documentElement.classList.contains("android")) return;
         const r = track.current!.getBoundingClientRect();
         drag.current = { id: e.pointerId, x0: e.clientX, left: r.left + 5, w: (r.width - 10) / cells, on: false, at: shown, moved: false };
       }}
@@ -504,10 +510,21 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
             }
             rememberScroll(pathname);
             setPending(i);
-          }} className={`relative z-[1] flex min-w-0 flex-1 flex-col items-center justify-center transition-colors duration-200 ${on ? "text-green-deep" : "text-ink/80"}`}>
-            <span className="relative flex h-10 w-12 items-center justify-center">
+          }} data-on={on ? "" : undefined} className={`tab-cell relative z-[1] flex min-w-0 flex-1 flex-col items-center justify-center transition-colors duration-200 ${on ? "text-green-deep" : "text-ink/80"}`}>
+            <span className="tab-icon relative flex h-10 w-12 items-center justify-center">
               <Icon className={it.big ? "h-[32px] w-[32px]" : "h-[25px] w-[25px]"} filled={on} />
               <Badge n={it.badge} dot={it.dot} small />
+            </span>
+            {/* Android's bar names each tab under its icon; the iPhone's glass capsule does not. */}
+            <span aria-hidden="true" className="tab-label">
+              {it.short ? (
+                <>
+                  <span className="tab-label-full">{it.label}</span>
+                  <span className="tab-label-short">{it.short}</span>
+                </>
+              ) : (
+                it.label
+              )}
             </span>
           </Link>
         );
@@ -523,9 +540,11 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
             haptic("selection");
             extra.pick();
           }}
-          className="relative z-[1] flex min-w-0 flex-1 items-center justify-center active:scale-[0.92]"
+          data-on={extra.on ? "" : undefined}
+          className="tab-cell tab-cell-menu relative z-[1] flex min-w-0 flex-1 flex-col items-center justify-center active:scale-[0.92]"
         >
-          {extra.node}
+          <span className="tab-icon flex items-center justify-center">{extra.node}</span>
+          <span aria-hidden="true" className="tab-label">{extra.short}</span>
         </button>
       )}
     </div>

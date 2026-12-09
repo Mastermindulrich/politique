@@ -61,6 +61,16 @@ function set(next: Prefs, save = true) {
   }, 400);
 }
 
+/**
+ * Whether this is one of the phone apps, known only once the page is alive on the phone. The
+ * server never knows, so the first paint must match what it sent: reading isNativeApp() straight
+ * into the markup made React throw the whole settings screen away and draw it again in the apps.
+ */
+const noStore = () => () => {};
+function useInApp(): boolean {
+  return useSyncExternalStore(noStore, isNativeApp, () => false);
+}
+
 function usePrefs(initial: Prefs): [Prefs, (fn: (p: Prefs) => Prefs) => void] {
   if (current === null) current = initial;
   const prefs = useSyncExternalStore(subscribe, () => current ?? initial, () => initial);
@@ -137,6 +147,9 @@ const copy = {
     phoneLock: "Les appels ne peuvent pas s'afficher sur l'écran verrouillé. Sans cette autorisation, un appel entrant n'est qu'une notification.",
     phoneBattery: "Ce téléphone ferme les applications en arrière-plan pour économiser la batterie. Pour recevoir appels et messages quand POLITIQUE est fermée, choisissez Batterie, puis « Sans restriction », et autorisez le démarrage automatique si le téléphone le propose.",
     phoneFix: "Ouvrir les réglages",
+    phoneAutostart: "Sur ce téléphone, une application doit aussi être autorisée à démarrer seule. Sans cela, appels et messages n'arrivent que lorsque vous ouvrez POLITIQUE. Activez POLITIQUE dans la liste « Démarrage automatique ».",
+    phoneAutostartOpen: "Ouvrir le démarrage automatique",
+    phoneAutostartDone: "C'est fait",
     phoneAllow: "Autoriser",
     // A category's screen
     allow: "Autoriser",
@@ -249,6 +262,9 @@ const copy = {
     phoneLock: "Calls cannot show on the lock screen. Without this permission an incoming call is only a notification.",
     phoneBattery: "This phone closes apps in the background to save battery. To get calls and messages while POLITIQUE is closed, choose Battery, then “Unrestricted”, and allow auto-start if the phone offers it.",
     phoneFix: "Open settings",
+    phoneAutostart: "On this phone, an app must also be allowed to start by itself. Without it, calls and messages only arrive when you open POLITIQUE. Switch POLITIQUE on in the “Auto-start” list.",
+    phoneAutostartOpen: "Open auto-start",
+    phoneAutostartDone: "Done",
     phoneAllow: "Allow",
     allow: "Allow",
     allowHelp: "In the notifications list and on the badge.",
@@ -430,6 +446,7 @@ export function NotificationSettings({ lang, initial, voteCommuneId }: { lang: L
   const t = copy[lang];
   const labels = CATEGORY_LABELS[lang];
   const [prefs, update] = usePrefs(initial);
+  const inApp = useInApp();
   const toast = useToast();
   const [now, setNow] = useState(() => Date.now());
 
@@ -554,7 +571,7 @@ export function NotificationSettings({ lang, initial, voteCommuneId }: { lang: L
             if (v) chime("message");
           }}
         />
-        {isNativeApp() && (
+        {inApp && (
           <button type="button" onClick={() => { haptic("light"); openAppSetup(); }} className="tap-row flex min-h-[56px] w-full items-center gap-3 px-4 py-3 text-left active:scale-100">
             <span className="min-w-0 flex-1">
               <span className="block text-[15px] font-semibold">{t.rerun}</span>
@@ -569,6 +586,7 @@ export function NotificationSettings({ lang, initial, voteCommuneId }: { lang: L
 }
 
 function DeviceCard({ t }: { t: T }) {
+  const inApp = useInApp();
   const [device, setDevice] = useState<PushState | null>(null);
   const [busy, setBusy] = useState(false);
   const toast = useToast();
@@ -636,8 +654,8 @@ function DeviceCard({ t }: { t: T }) {
           </div>
         )}
         {/* Inside the app: why this phone does or does not receive anything. */}
-        {isNativeApp() && <AndroidPhoneCheck t={t} />}
-        {isNativeApp() && <DeviceCheck t={t} />}
+        {inApp && <AndroidPhoneCheck t={t} />}
+        {inApp && <DeviceCheck t={t} />}
       </div>
     </Group>
   );
@@ -935,6 +953,9 @@ function DeviceCheck({ t }: { t: T }) {
 }
 
 
+/** The member said auto-start is on (nothing on the phone can confirm it). */
+const AUTOSTART_DONE = "android-autostart-done";
+
 /** Phone makers whose battery savers close apps in the background, calls and messages included. */
 const STRICT_MAKERS = /xiaomi|redmi|poco|tecno|infinix|itel|oppo|realme|vivo|huawei|honor|oneplus/i;
 
@@ -945,7 +966,14 @@ const STRICT_MAKERS = /xiaomi|redmi|poco|tecno|infinix|itel|oppo|realme|vivo|hua
  * the app comes back to the front, so a line goes as soon as its setting is changed.
  */
 function AndroidPhoneCheck({ t }: { t: T }) {
-  const [info, setInfo] = useState<{ notifications: boolean; fullScreen: boolean; batteryUnrestricted: boolean; maker: string } | null>(null);
+  const [info, setInfo] = useState<{ notifications: boolean; fullScreen: boolean; batteryUnrestricted: boolean; maker: string; autostart?: boolean } | null>(null);
+  // Android cannot tell whether auto-start is on: the line stays until the member says it is done.
+  const [autostartDone, setAutostartDone] = useState(true);
+  useEffect(() => {
+    try {
+      setAutostartDone(localStorage.getItem(AUTOSTART_DONE) === "1");
+    } catch {}
+  }, []);
   useEffect(() => {
     let gone = false;
     const read = () =>
@@ -962,11 +990,12 @@ function AndroidPhoneCheck({ t }: { t: T }) {
     };
   }, []);
   if (!info) return null;
-  const open = (page: "notifications" | "fullscreen" | "") => void androidShell().then((a) => a?.shell.openSettings({ page }).catch(() => {}));
-  const rows: { text: string; label: string; page: "notifications" | "fullscreen" | "" }[] = [];
+  const open = (page: "notifications" | "fullscreen" | "autostart" | "") => void androidShell().then((a) => a?.shell.openSettings({ page }).catch(() => {}));
+  const rows: { text: string; label: string; page: "notifications" | "fullscreen" | "autostart" | "" }[] = [];
   if (!info.notifications) rows.push({ text: t.phoneOff, label: t.phoneFix, page: "notifications" });
   if (!info.fullScreen) rows.push({ text: t.phoneLock, label: t.phoneAllow, page: "fullscreen" });
   if (!info.batteryUnrestricted && STRICT_MAKERS.test(info.maker)) rows.push({ text: t.phoneBattery, label: t.phoneFix, page: "" });
+  if (info.autostart && !autostartDone) rows.push({ text: t.phoneAutostart, label: t.phoneAutostartOpen, page: "autostart" });
   if (!rows.length) return null;
   return (
     <div className="mt-4 flex flex-col gap-3">
@@ -976,6 +1005,20 @@ function AndroidPhoneCheck({ t }: { t: T }) {
           <button type="button" className="btn-ghost btn-sm mt-2" onClick={() => open(r.page)}>
             {r.label}
           </button>
+          {r.page === "autostart" && (
+            <button
+              type="button"
+              className="btn-ghost btn-sm ml-2 mt-2"
+              onClick={() => {
+                try {
+                  localStorage.setItem(AUTOSTART_DONE, "1");
+                } catch {}
+                setAutostartDone(true);
+              }}
+            >
+              {t.phoneAutostartDone}
+            </button>
+          )}
         </div>
       ))}
     </div>

@@ -136,3 +136,103 @@ test("the reply typed on a notification reaches the app on every Android version
   assert.match(flags, /if \(mutable\) return PendingIntent\.FLAG_UPDATE_CURRENT \| \(Build\.VERSION\.SDK_INT >= 31 \? PendingIntent\.FLAG_MUTABLE : 0\);/);
   assert.match(notifier, /PendingIntent\.getBroadcast\(ctx, tag\.hashCode\(\), reply, flags\(true\)\)/);
 });
+
+test("cold start: the engine only starts for a screen, everything ahead can be turned off from the site", () => {
+  const java = (f: string) => read(`mobile/android/app/src/main/java/com/politiqueci/app/${f}.java`);
+  const manifest = read("mobile/android/app/src/main/AndroidManifest.xml");
+  const start = java("Start");
+  // The application class exists and is the one Android runs first.
+  assert.match(manifest, /<application\s+android:name="\.PolitiqueApp"/);
+  assert.match(java("PolitiqueApp"), /Start\.early\(this\)/);
+  // A notification, a widget refresh or a job create the process too: no engine for them.
+  const early = start.slice(start.indexOf("static void early"), start.indexOf("private static boolean launching"));
+  assert.match(early, /"off"\.equals\(mode\(app\)\) \|\| !launching\(\)\) return;/);
+  assert.match(start, /importance == ActivityManager\.RunningAppProcessInfo\.IMPORTANCE_FOREGROUND/);
+  // Every call into the web view is behind its own feature check, and inside a try.
+  for (const feature of ["MULTI_PROFILE", "ADD_QUIC_HINTS_V1", "PRECONNECT", "WARM_UP_RENDERER_PROCESS", "PROFILE_URL_PREFETCH", "DOWNLOAD_FAVICONS_ENABLED", "HTTP_CACHE_MANAGER"]) {
+    assert.ok(start.includes(`WebViewFeature.isFeatureSupported(WebViewFeature.${feature})`), feature);
+  }
+  assert.equal((start.match(/catch \(Throwable t\)/g) ?? []).length >= 3, true);
+  // The page is only fetched ahead for a signed-in member, in full mode, and never against Data Saver.
+  assert.match(start, /url == null \|\| !"full"\.equals\(mode\) \|\| !Shared\.signedIn\(ctx\) \|\| savingData\(ctx\)\) return;/);
+  // The bridge is built after the fetch has begun, and a bubble does none of it.
+  const main = java("MainActivity");
+  assert.ok(main.indexOf("Start.ahead(this") > 0 && main.indexOf("Start.ahead(this") < main.indexOf("super.onCreate(savedInstanceState);"));
+  assert.match(main, /if \(!bubble\(\)\) Start\.ahead\(/);
+  // The switch: the server names the mode, the page hands it to the app, the app keeps it.
+  assert.match(read("app/api/app/open/route.ts"), /process\.env\.ANDROID_START === "off" \? "off" : process\.env\.ANDROID_START === "lite" \? "lite" : "full"/);
+  assert.match(read("app/components/shell/app-update.tsx"), /p\.shell\.tune\?\.\(\{ start: a\.start, warm: db, quic: db \}\)/);
+  assert.match(java("PolitiqueShellPlugin"), /public void tune\(PluginCall call\)/);
+  // The versions Capacitor and the app compile against are one and the same.
+  assert.match(read("mobile/android/variables.gradle"), /androidxWebkitVersion = '1\.18\.\d+'/);
+  assert.match(read("mobile/android/app/build.gradle"), /androidx\.webkit:webkit:\$androidxWebkitVersion/);
+});
+
+test("auto-start: every maker's screen the app may open is declared, and the page offers it", () => {
+  const makers = read("mobile/android/app/src/main/java/com/politiqueci/app/Makers.java");
+  const manifest = read("mobile/android/app/src/main/AndroidManifest.xml");
+  const declared = new Set([...manifest.matchAll(/<package android:name="([^"]+)" \/>/g)].map((m) => m[1]));
+  const used = new Set([...makers.matchAll(/\{ "([a-z.]+)", "[A-Za-z.]+" \}/g)].map((m) => m[1]));
+  assert.ok(used.size >= 6);
+  // Android 11+ hides other apps: one that is not declared would never be found.
+  for (const pkg of used) assert.ok(declared.has(pkg), pkg);
+  assert.ok(used.has("com.transsion.phonemaster"), "Tecno, Infinix and itel");
+  const plugin = read("mobile/android/app/src/main/java/com/politiqueci/app/PolitiqueShellPlugin.java");
+  assert.match(plugin, /"autostart"\.equals\(page\) && Makers\.autoStart\(ctx\) != null/);
+  assert.match(plugin, /out\.put\("autostart", Makers\.autoStart\(ctx\) != null\)/);
+  const settings = read("app/(app)/parametres/notification-settings.tsx");
+  assert.match(settings, /info\.autostart && !autostartDone/);
+  assert.match(settings, /page: "autostart"/);
+});
+
+test("photos are picked with Android's photo picker, other files with the usual chooser", async () => {
+  const chrome = read("mobile/android/app/src/main/java/com/politiqueci/app/MediaChrome.java");
+  // The camera, a document, an old phone, a second request while one is open: Capacitor's chooser.
+  assert.match(chrome, /type == null \|\| waiting != null \|\| !PickVisualMedia\.isPhotoPickerAvailable\(bridge\.getContext\(\)\)\) \{\s*return super\.onShowFileChooser/);
+  assert.match(chrome, /params\.isCaptureEnabled\(\) \? null : media\(/);
+  // The web view is always answered, also when nothing was picked.
+  assert.match(chrome, /if \(callback != null\) callback\.onReceiveValue\(picked\);/);
+  assert.match(read("mobile/android/app/src/main/java/com/politiqueci/app/MainActivity.java"), /web\.setWebChromeClient\(new MediaChrome\(bridge\)\)/);
+});
+
+test("Android's look: no glass, and each piece keeps the hook its Material style hangs on", () => {
+  const css = read("app/globals.css");
+  // Set before first paint, so an Android phone never shows the iPhone's glass first.
+  assert.match(read("app/layout.tsx"), /\/Android\/\.test\(n\.userAgent\)\)d\.classList\.add\('android'\)/);
+  // Every glass surface loses its blur and its rim of light on Android.
+  const tokens = css.match(/html\.android \{\s*--glass: var\(--m3-surface-container-high\);[^}]*\}/)?.[0] ?? "";
+  for (const t of ["--glass-filter: none", "--glass-thick-filter: none", "--clear-filter: none", "--glass-hi-a: 0", "--bar-a: 1"]) assert.ok(tokens.includes(t), t);
+  // Each colour role exists in the light theme, the dark theme and "follow the phone".
+  for (const role of ["--m3-surface-container-high", "--m3-outline", "--m3-inverse-surface", "--m3-inverse-primary", "--m3-error"]) {
+    assert.equal(css.split(`${role}:`).length - 1, 3, role);
+  }
+  // A class the stylesheet styles for Android must still be on the component it is for.
+  const hooks: [string, string, string][] = [
+    ["app/components/ui/toast.tsx", "toast-strip", "html.android .toast-strip {"],
+    ["app/components/ui/toast.tsx", "toast-wrap", "html.android .toast-wrap {"],
+    ["app/components/ui/sheet.tsx", "sheet-dialog", "html.android .sheet-glass.sheet-dialog {"],
+    ["app/components/ui/sheet.tsx", "sheet-cancel", "html.android .sheet-glass .sheet-cancel {"],
+    ["app/components/ui/sheet.tsx", "sheet-grip-row", "html.android .sheet-dialog > .sheet-grip-row {"],
+    ["app/components/ui/sheet.tsx", "confirm-actions", "html.android .confirm-actions {"],
+    ["app/(app)/parametres/ui.tsx", "switch-thumb", "html.android .switch .switch-thumb {"],
+    ["app/components/shell/app-setup.tsx", "switch-thumb", "html.android .switch {"],
+    ["app/(app)/controle/controls.tsx", "switch-thumb", 'html.android button.switch[aria-checked="true"] .switch-thumb {'],
+    ["app/components/shell/offline-strip.tsx", "offline-strip", "html.android .offline-strip {"],
+    ["app/(app)/messages/[id]/chat.tsx", "chat-field", "html.android .chat-field {"],
+  ];
+  for (const [file, cls, rule] of hooks) {
+    assert.match(read(file), new RegExp(`className=[^>]*\\b${cls}\\b`), `${file}: ${cls}`);
+    assert.ok(css.includes(rule), rule);
+  }
+  // The confirmation closes as a dialog (fade), not as a sheet sliding off the bottom.
+  assert.match(read("app/components/ui/sheet.tsx"), /classList\.contains\("sheet-dialog"\) && document\.documentElement\.classList\.contains\("android"\)/);
+});
+
+test("the settings screen does not read the app flag while it is first drawn", () => {
+  const settings = read("app/(app)/parametres/notification-settings.tsx");
+  // isNativeApp() is false on the server and true in the apps: in the markup it made React draw
+  // the whole screen twice. It may only be called from handlers, effects and useInApp().
+  const inMarkup = settings.split("\n").filter((l) => /\{isNativeApp\(\) &&/.test(l));
+  assert.deepEqual(inMarkup, []);
+  assert.match(settings, /useSyncExternalStore\(noStore, isNativeApp, \(\) => false\)/);
+});

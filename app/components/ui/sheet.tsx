@@ -360,7 +360,9 @@ export function Sheet({ open, onClose, children, label, bare, full, className = 
       // A finished CSS animation still wins over anything set on the element: let go of it first.
       el.style.animation = "none";
       let ms: number;
-      if (window.matchMedia("(min-width: 640px)").matches) {
+      // Android draws a confirmation as a dialog in the middle of the screen at every width.
+      const dialog = el.classList.contains("sheet-dialog") && document.documentElement.classList.contains("android");
+      if (dialog || window.matchMedia("(min-width: 640px)").matches) {
         // On a wide screen the sheet is a dialog in the middle: it steps back and fades.
         ms = 170;
         el.style.transition = `transform ${ms}ms ease, opacity ${ms}ms ease`;
@@ -425,8 +427,8 @@ export function Sheet({ open, onClose, children, label, bare, full, className = 
         } ${className}`}
       >
         {!bare && (
-          <div className={`sticky top-0 z-[1] flex justify-center pb-1 pt-2.5 ${full ? "bg-card" : ""}`}>
-            <span aria-hidden="true" className="h-[5px] w-10 rounded-full bg-ink/20" />
+          <div className={`sheet-grip-row sticky top-0 z-[1] flex justify-center pb-1 pt-2.5 ${full ? "bg-card" : ""}`}>
+            <span aria-hidden="true" className="sheet-grip h-[5px] w-10 rounded-full bg-ink/20" />
           </div>
         )}
         {children}
@@ -488,7 +490,8 @@ export function ActionSheet({
           </button>
         ))}
       </div>
-      <div className="px-2 pb-1">
+      {/* Android's bottom sheets have no "Cancel": the back gesture, the veil or a pull down close them. */}
+      <div className="sheet-cancel px-2 pb-1">
         <button type="button" onClick={onClose} className="tap-row h-[52px] w-full rounded-2xl bg-paper text-[16px] font-bold text-ink active:scale-100">
           {cancel}
         </button>
@@ -533,18 +536,21 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
   return (
     <ConfirmContext.Provider value={ask}>
       {children}
-      <Sheet open={Boolean(state)} onClose={() => answer(false)} label={state?.o.title}>
+      {/* On Android this is Material's dialog (globals.css, "sheet-dialog"): in the middle of the
+          screen, text at the start, the two answers as words at the end of the last line. */}
+      <Sheet open={Boolean(state)} onClose={() => answer(false)} label={state?.o.title} className="sheet-dialog">
         {state && (
-          <div className="px-5 pb-2 pt-2">
-            <h2 className="text-center text-[19px] font-bold tracking-[-0.01em]">{state.o.title}</h2>
-            {state.o.body && <p className="mt-2 text-center text-[15px] leading-relaxed text-muted">{state.o.body}</p>}
-            <div className="mt-5 space-y-2">
+          <div className="confirm-body px-5 pb-2 pt-2">
+            <h2 className="confirm-title text-center text-[19px] font-bold tracking-[-0.01em]">{state.o.title}</h2>
+            {state.o.body && <p className="confirm-text mt-2 text-center text-[15px] leading-relaxed text-muted">{state.o.body}</p>}
+            <div className="confirm-actions mt-5 space-y-2">
               <button
                 type="button"
                 onClick={() => {
                   haptic(state.o.danger ? "warning" : "medium");
                   answer(true);
                 }}
+                data-danger={state.o.danger ? "" : undefined}
                 className={`btn w-full active:scale-[0.98] ${state.o.danger ? "bg-[#E5484D] text-white" : "btn-primary"}`}
               >
                 {state.o.confirm}

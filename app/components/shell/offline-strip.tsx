@@ -26,7 +26,7 @@ export function OfflineStrip() {
   return (
     <div
       role="status"
-      className="glass-float fade-in pointer-events-none fixed left-1/2 z-[90] -translate-x-1/2 rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-ink"
+      className="offline-strip glass-float fade-in pointer-events-none fixed left-1/2 z-[90] -translate-x-1/2 rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-ink"
       style={{ top: "calc(env(safe-area-inset-top) + 6px)" }}
     >
       {app ? (fr ? "Hors ligne · dernière version enregistrée" : "Offline · last saved version") : fr ? "Hors ligne · pas de connexion" : "Offline · no connection"}

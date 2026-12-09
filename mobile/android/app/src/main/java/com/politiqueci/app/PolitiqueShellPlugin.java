@@ -1,8 +1,10 @@
 package com.politiqueci.app;
 
+import android.app.ActivityManager;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.net.Uri;
@@ -14,6 +16,8 @@ import android.provider.Settings;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import androidx.core.app.NotificationManagerCompat;
+import androidx.webkit.WebViewCompat;
+import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -26,6 +30,7 @@ import com.google.android.play.core.install.model.AppUpdateType;
 import com.google.android.play.core.install.model.UpdateAvailability;
 import com.google.android.play.core.review.ReviewManager;
 import com.google.android.play.core.review.ReviewManagerFactory;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -194,6 +199,9 @@ public class PolitiqueShellPlugin extends Plugin {
             i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, ctx.getPackageName());
         } else if ("fullscreen".equals(page) && Build.VERSION.SDK_INT >= 34) {
             i = new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.fromParts("package", ctx.getPackageName(), null));
+        } else if ("autostart".equals(page) && Makers.autoStart(ctx) != null) {
+            // The maker's own screen (Tecno, Infinix, itel, Xiaomi, Oppo, Vivo, Huawei): Makers.java.
+            i = Makers.autoStart(ctx);
         } else {
             i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", ctx.getPackageName(), null));
         }
@@ -227,7 +235,40 @@ public class PolitiqueShellPlugin extends Plugin {
         PowerManager pm = (PowerManager) ctx.getSystemService(Context.POWER_SERVICE);
         out.put("batteryUnrestricted", pm != null && pm.isIgnoringBatteryOptimizations(ctx.getPackageName()));
         out.put("maker", Build.MANUFACTURER);
+        out.put("model", Build.MODEL);
+        // The maker has an "auto-start" screen: Android cannot say whether the switch on it is on.
+        out.put("autostart", Makers.autoStart(ctx) != null);
+        ActivityManager am = (ActivityManager) ctx.getSystemService(Context.ACTIVITY_SERVICE);
+        out.put("lowRam", am != null && am.isLowRamDevice());
+        // From the process being created to the first page starting to load, in milliseconds.
+        out.put("startMs", Start.startMs());
+        try {
+            PackageInfo engine = WebViewCompat.getCurrentWebViewPackage(ctx);
+            out.put("webview", engine == null ? "" : engine.versionName);
+        } catch (RuntimeException e) {
+            out.put("webview", "");
+        }
         call.resolve(out);
+    }
+
+    /**
+     * What the site wants for the next cold starts (Start.java): `start` is "full", "lite" or
+     * "off"; `warm` the origins to connect to ahead, `quic` those that speak HTTP/3.
+     */
+    @PluginMethod
+    public void tune(PluginCall call) {
+        Start.tune(getContext(), call.getString("start", ""), strings(call.getArray("warm", null)), strings(call.getArray("quic", null)));
+        call.resolve();
+    }
+
+    private static List<String> strings(JSArray array) {
+        if (array == null) return null;
+        List<String> out = new ArrayList<>();
+        for (int i = 0; i < array.length() && i < 8; i++) {
+            String s = array.optString(i, "");
+            if (!s.isEmpty()) out.add(s);
+        }
+        return out;
     }
 
     // ---------------------------------------------------------------------------------------

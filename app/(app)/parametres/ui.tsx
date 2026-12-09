@@ -29,7 +29,7 @@ export function GroupNote({ children }: { children: React.ReactNode }) {
  */
 export function Switch({ checked, onChange, label, disabled = false }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
   return (
-    <span className="relative inline-flex h-7 w-12 flex-none items-center">
+    <span className="switch relative inline-flex h-7 w-12 flex-none items-center">
       <input
         type="checkbox"
         role="switch"
@@ -44,7 +44,7 @@ export function Switch({ checked, onChange, label, disabled = false }: { checked
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-0.5 h-6 w-6 translate-x-0.5 rounded-full bg-white shadow transition-transform duration-150 peer-checked:translate-x-[22px] peer-disabled:opacity-40"
+        className="switch-thumb pointer-events-none absolute top-0.5 h-6 w-6 translate-x-0.5 rounded-full bg-white shadow transition-transform duration-150 peer-checked:translate-x-[22px] peer-disabled:opacity-40"
       />
     </span>
   );

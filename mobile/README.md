@@ -49,7 +49,9 @@ beyond Google Play's review and update sheets.
 | A link to politique-ci.com tapped anywhere opens the app (not `/api/`, not the sign-in hand-off) | manifest App Links filter + `/.well-known/assetlinks.json` on the site (env `ANDROID_CERT_SHA256`) |
 | No connection: the app's own screen, and "Réessayer" returns to the page that failed | `LoadGuard.java`, `www/offline.html` |
 | Update required: Google Play's update sheet over the app | `PolitiqueShellPlugin.update` |
-| Settings > Notifications tells the member what the phone holds back (notifications off, calls not allowed on the lock screen, a battery saver that closes apps) with the button to fix it | `PolitiqueShellPlugin.info`, `openSettings` |
+| Settings > Notifications tells the member what the phone holds back (notifications off, calls not allowed on the lock screen, a battery saver that closes apps, the maker's "auto-start" switch on Tecno, Infinix, itel, Xiaomi, Oppo, Vivo, Huawei) with the button that opens the right screen | `PolitiqueShellPlugin.info`, `openSettings`, `Makers.java` |
+| A cold start does its waiting side by side: the web view's engine starts while Android creates the screen, the page to show is fetched while the bridge is built, the database host is reached over HTTP/3, and up to 120 MB of the site stays on the phone | `PolitiqueApp.java`, `Start.java` (AndroidX WebKit 1.18); each call is checked against what the phone's web view has, and the lot falls back to a plain start |
+| "Add a photo" opens Android's photo picker (recent photos and albums, no permission asked) | `MediaChrome.java`; documents and the camera keep Capacitor's chooser |
 
 One door for everything that opens the app from outside (widgets, tiles, shortcuts, notifications,
 links): an `ACTION_VIEW` intent on `https://www.politique-ci.com/<path>` to `MainActivity`
@@ -60,9 +62,19 @@ Kept out on purpose: a per-app language in Android's settings (the language is c
 POLITIQUE and follows the account), one-tap Google sign-in (needs Google Cloud setup by the
 owner), and a location permission (the site never asks where the phone is).
 
-Two switches to fall back on, both Vercel variables: `FCM_RICH=off` makes the server send every
+Three switches to fall back on, all Vercel variables: `FCM_RICH=off` makes the server send every
 Android phone the older, system-drawn notification again; `FCM_BUBBLES=off` keeps the app-drawn
-notifications but stops offering bubbles.
+notifications but stops offering bubbles; `ANDROID_START=lite` stops fetching the page ahead of a
+cold start and `ANDROID_START=off` stops everything `Start.java` does (the app learns it at its
+next launch and applies it from the one after).
+
+On Android everything that sits above a page is drawn the Android way (Material 3 Expressive) by
+the site itself: `html.android` in `app/globals.css`, for the app and for browsers. That covers
+the phone bar, the button to post, bottom sheets (no "Cancel" row), top bars (flat, tinted once
+the page scrolls under them), menus, confirmations (a dialog in the middle of the screen),
+switches, chips, the short message at the bottom (a snackbar) and what a press looks like. Nothing
+there uses blur. A component keeps its iPhone markup and only carries a class name the Android
+rules hang on (`tests/android-app.test.mts` checks each one is still there).
 
 While the app is on screen the page shows its own banner for a new message; a bubble or the share
 sheet on screen does not count as the app (`MainActivity.onScreen`), so the phone still notifies.

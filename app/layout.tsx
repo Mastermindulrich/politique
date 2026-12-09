@@ -58,8 +58,11 @@ export const metadata: Metadata = {
 // Android phones with 4 GB of memory or less, or 4 cores or fewer, and anyone on Data Saver get
 // `glass-lite`: the Liquid Glass shapes without the live blur, which those graphics chips pay for
 // on every frame of a scroll (see globals.css, "Glass fallbacks").
+// Every Android phone, in the app or in a browser, gets `android`: the phone bar and the button to
+// post are drawn the way Android draws them (Material 3 Expressive; globals.css, "Android"), not as
+// the iPhone's glass capsule.
 const prefs =
-  "(function(){try{var c=document.cookie,d=document.documentElement;if(/PolitiqueApp/.test(navigator.userAgent))d.classList.add('in-app');var n=navigator,m=n.deviceMemory,h=n.hardwareConcurrency,k=n.connection;if((/Android/.test(n.userAgent)&&((m&&m<=4)||(h&&h<=4)))||(k&&k.saveData))d.classList.add('glass-lite');var t=c.match(/(?:^|; )theme=(light|dark|system)/),l=c.match(/(?:^|; )lang=(fr|en)/);if(t)d.setAttribute('data-theme',t[1]);if(l)d.lang=l[1];else if(/PolitiqueApp/.test(n.userAgent)&&/^en/i.test(n.language||'')){d.lang='en';document.cookie='lang=en; path=/; max-age=31536000; samesite=lax'}}catch(e){}})()";
+  "(function(){try{var c=document.cookie,d=document.documentElement;if(/PolitiqueApp/.test(navigator.userAgent))d.classList.add('in-app');var n=navigator,m=n.deviceMemory,h=n.hardwareConcurrency,k=n.connection;if(/Android/.test(n.userAgent))d.classList.add('android');if((/Android/.test(n.userAgent)&&((m&&m<=4)||(h&&h<=4)))||(k&&k.saveData))d.classList.add('glass-lite');var t=c.match(/(?:^|; )theme=(light|dark|system)/),l=c.match(/(?:^|; )lang=(fr|en)/);if(t)d.setAttribute('data-theme',t[1]);if(l)d.lang=l[1];else if(/PolitiqueApp/.test(n.userAgent)&&/^en/i.test(n.language||'')){d.lang='en';document.cookie='lang=en; path=/; max-age=31536000; samesite=lax'}}catch(e){}})()";
 
 // Page translation (Safari, Chrome, Google Translate) swaps the text React wrote for its own
 // nodes. When React later adds or removes a node next to that text, the browser throws and

@@ -85,7 +85,7 @@ const copy = {
 
 function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
-    <span className="relative inline-flex h-7 w-12 flex-none items-center">
+    <span className="switch relative inline-flex h-7 w-12 flex-none items-center">
       <input
         type="checkbox"
         role="switch"
@@ -97,7 +97,7 @@ function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: 
         }}
         className="peer absolute inset-0 m-0 h-full w-full cursor-pointer appearance-none rounded-full bg-line transition-colors duration-150 checked:bg-green"
       />
-      <span aria-hidden="true" className="pointer-events-none absolute top-0.5 h-6 w-6 translate-x-0.5 rounded-full bg-white shadow transition-transform duration-150 peer-checked:translate-x-[22px]" />
+      <span aria-hidden="true" className="switch-thumb pointer-events-none absolute top-0.5 h-6 w-6 translate-x-0.5 rounded-full bg-white shadow transition-transform duration-150 peer-checked:translate-x-[22px]" />
     </span>
   );
 }

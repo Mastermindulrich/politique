@@ -51,5 +51,9 @@ export async function POST(req: NextRequest) {
     deviceToken: viewer ? issueAppToken(viewer.id) : null,
     // The member's language, for the share sheet and the widgets' empty states (not the phone's).
     lang: viewer?.lang ?? null,
+    // Android: how much the app does ahead of a cold start (mobile/android Start.java). "full" by
+    // default; the Vercel variable ANDROID_START can turn it down to "lite" (no page fetched ahead)
+    // or "off" for every installed app, without a new build.
+    ...(platform === "android" ? { start: process.env.ANDROID_START === "off" ? "off" : process.env.ANDROID_START === "lite" ? "lite" : "full" } : {}),
   });
 }

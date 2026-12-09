@@ -55,9 +55,9 @@ export function Switch({ k, on, title, body, disabled, danger, lang }: { k: stri
         aria-label={title}
         disabled={disabled || pending}
         onClick={flip}
-        className={`relative mt-1 h-7 w-12 flex-none rounded-full transition-colors disabled:opacity-50 ${value ? (danger ? "bg-orange" : "bg-green") : "bg-line"}`}
+        className={`switch relative mt-1 h-7 w-12 flex-none rounded-full transition-colors disabled:opacity-50 ${value ? (danger ? "bg-orange" : "bg-green") : "bg-line"}`}
       >
-        <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${value ? "left-6" : "left-1"}`} />
+        <span className={`switch-thumb absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${value ? "left-6" : "left-1"}`} />
       </button>
     </div>
   );

@@ -1373,7 +1373,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
             <VoicePanel voice={voice} lang={lang} onCancel={() => { voice.cancel(); signal("stop"); }} onSend={async () => void sendVoice(await voice.stop())} />
           ) : (
             // One pill, like X: attach on the left, the text, then the mic, or send once there is something to send.
-            <div className="glass glass-float flex min-h-[46px] min-w-0 flex-1 items-end rounded-[24px] pl-1 pr-1 transition-shadow focus-within:ring-2 focus-within:ring-green/35">
+            <div className="chat-field glass glass-float flex min-h-[46px] min-w-0 flex-1 items-end rounded-[24px] pl-1 pr-1 transition-shadow focus-within:ring-2 focus-within:ring-green/35">
               <button
                 type="button"
                 aria-label={menu ? t.messages.attachClose : t.messages.attach}

@@ -36,6 +36,9 @@ export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: str
     const html = document.documentElement;
     const phone = window.matchMedia("(max-width: 639px)");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Android's bar is docked to the bottom edge and slides off it, as Material's navigation bar
+    // does; the iPhone's floating capsule fades where it is.
+    const docked = html.classList.contains("android");
 
     // What scrolls: the page itself, or a box that fills most of the screen and scrolls on its own
     // (a page can hold its list in one). The last one the member moved is followed.
@@ -85,9 +88,13 @@ export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: str
         delete el.dataset.faded;
         return;
       }
-      el.style.setProperty("--fade", (1 - p).toFixed(3));
-      // A touch smaller as it goes, so it reads as stepping back rather than switching off.
-      el.style.transform = `scale(${(1 - 0.06 * p).toFixed(4)})`;
+      if (docked) {
+        el.style.transform = `translate3d(0,${(p * 100).toFixed(2)}%,0)`;
+      } else {
+        el.style.setProperty("--fade", (1 - p).toFixed(3));
+        // A touch smaller as it goes, so it reads as stepping back rather than switching off.
+        el.style.transform = `scale(${(1 - 0.06 * p).toFixed(4)})`;
+      }
       el.style.pointerEvents = p > 0.6 ? "none" : "";
       if (p >= 1) el.dataset.faded = "";
       else delete el.dataset.faded;
