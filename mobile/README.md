@@ -35,8 +35,12 @@ GitHub Actions (`.github/workflows/mobile.yml`) builds on every change to `mobil
 - **Android test app**: download `politique-android-test-apk` from the run's Artifacts,
   copy it to an Android phone and open it (allow "install unknown apps").
 - **Play Store bundle** (`.aab`): built when the keystore secrets exist.
-- **iPhone**: compiled for the simulator on every change; signed and uploaded to
-  TestFlight once the Apple secrets exist (below).
+- **iPhone**: compiled for the simulator on every change, including merges to main.
+  Nothing is uploaded to TestFlight automatically: **only the owner decides when a new build
+  goes out.** After his OK, run "Mobile apps" by hand (Actions → Mobile apps → Run workflow,
+  branch `main`, tick "Upload to TestFlight"), or from a session:
+  `gh api -X POST repos/Mastermindulrich/politique/actions/workflows/mobile.yml/dispatches -f ref=main -f 'inputs[upload_testflight]=true'`.
+  Google Play is never uploaded by CI; the signed `.aab` is only kept as a run artifact.
 
 Locally: `npm ci && npx cap sync`, then `npx cap open android` (Android Studio) or
 `npx cap open ios` (Xcode, Mac only). Regenerate icons and splash from `assets/` with
@@ -66,8 +70,8 @@ Locally: `npm ci && npx cap sync`, then `npx cap open android` (Android Studio) 
    **App Store Connect API key** with the **Admin** role (Users and Access → Integrations →
    App Store Connect API). Add GitHub secrets `APPSTORE_API_KEY_ID`, `APPSTORE_API_ISSUER_ID`,
    `APPSTORE_API_KEY_P8` (the downloaded `.p8` content) and `APPLE_TEAM_ID`. From then on,
-   every change to `mobile/` merged to main (or a manual run of "Mobile apps") signs the
-   iPhone app and uploads it to TestFlight.
+   a manual run of "Mobile apps" with "Upload to TestFlight" ticked signs the iPhone app and
+   uploads it to TestFlight (merges to main never upload).
 5. TestFlight → create an external testing group with a **public link** and share it with
    the first users (they install Apple's TestFlight app, then POLITIQUE).
 

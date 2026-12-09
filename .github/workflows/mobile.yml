@@ -7,8 +7,11 @@
 #   ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
 #                                 -> signed .aab for Google Play
 #   APPSTORE_API_KEY_ID, APPSTORE_API_ISSUER_ID, APPSTORE_API_KEY_P8
-#                                 -> signed iPhone build uploaded to TestFlight
-#                                    (on main, or when run by hand)
+#                                 -> signed iPhone build uploaded to TestFlight, ONLY when the
+#                                    workflow is run by hand with "Upload to TestFlight" ticked
+#                                    (upload_testflight=true). Owner rule: no new build reaches
+#                                    TestFlight or a store without Ulrich's OK, so merges to main
+#                                    only build and check.
 #   APPLE_TEAM_ID                 optional: the Apple Developer team (defaults to POLITIQUE's)
 # Without the Apple secrets, the iOS job only checks that the app compiles.
 #
@@ -18,16 +21,21 @@ name: Mobile apps
 
 on:
   workflow_dispatch:
+    inputs:
+      upload_testflight:
+        description: "Upload the iPhone build to TestFlight (only after the owner's OK)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["mobile/**", ".github/workflows/mobile.yml"]
   pull_request:
     paths: ["mobile/**", ".github/workflows/mobile.yml"]
 
-# Superseded pull-request builds are cancelled; a store upload (main, or run by hand) always finishes.
+# Superseded check builds are cancelled; a TestFlight upload (run by hand) always finishes.
 concurrency:
-  group: mobile-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: mobile-${{ github.ref }}-${{ github.event.inputs.upload_testflight == 'true' && 'upload' || 'check' }}
+  cancel-in-progress: ${{ github.event.inputs.upload_testflight != 'true' }}
 
 env:
   # CFBundleShortVersionString on iOS, versionName on Android. Bump by hand for each store release.
@@ -136,7 +144,8 @@ jobs:
 
       - name: Apple API key
         id: apple
-        if: github.event_name != 'pull_request'
+        # Never on a push or pull request: only a manual run with upload_testflight ticked uploads.
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.upload_testflight == 'true'
         env:
           KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
           ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
@@ -144,8 +153,8 @@ jobs:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID || '8MAGM65JVY' }}
         run: |
           if [ -z "$KEY_ID" ] && [ -z "$KEY_P8" ]; then
-            echo "No App Store Connect key yet: skipping TestFlight."
-            exit 0
+            echo "::error::Upload to TestFlight was asked, but the App Store Connect secrets are missing."
+            exit 1
           fi
           # Fail here, in seconds, rather than after a ten-minute archive.
           for v in KEY_ID ISSUER_ID KEY_P8 TEAM_ID; do
