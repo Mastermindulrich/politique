@@ -1,0 +1,148 @@
+#!/usr/bin/env bash
+# Smoke test of the Android test app on an emulator (the "android-emulator" job of
+# .github/workflows/mobile.yml). It is the only time the app is seen running before a real phone:
+# install, launch, the site on screen, a politique-ci.com link, a text shared from another app,
+# back on the first screen, dark mode, and what the app declares to Android.
+#
+# usage: emulator-smoke.sh <app-debug.apk> <output folder>
+# Everything it sees goes to the output folder (screenshots, device log, dumps), kept as the
+# run's artifact. It fails on a crash, an ANR, an app that does not start, or a page that is not
+# the site.
+set -u
+APK="$1"
+OUT="$2"
+PKG=com.politiqueci.app
+mkdir -p "$OUT"
+# aapt2 from the runner's Android SDK, when there is one.
+BT=$(ls -d "${ANDROID_HOME:-/nonexistent}"/build-tools/* 2>/dev/null | sort -V | tail -1)
+[ -n "$BT" ] && PATH="$PATH:$BT"
+FAILS=0
+note() { echo "$*" | tee -a "$OUT/summary.txt"; }
+fail() { note "FAIL: $*"; FAILS=$((FAILS + 1)); }
+shot() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null || true; }
+pid() { adb shell pidof "$PKG" 2>/dev/null | tr -d '\r'; }
+
+# What the page in the web view shows: the debug build allows Chrome's remote debugging, which
+# lists the page's address and title.
+page() {
+  local p
+  p=$(pid)
+  [ -z "$p" ] && { echo "{}"; return; }
+  adb forward --remove-all >/dev/null 2>&1
+  adb forward tcp:9222 "localabstract:webview_devtools_remote_$p" >/dev/null 2>&1 || { echo "{}"; return; }
+  curl -s --max-time 5 http://127.0.0.1:9222/json || echo "{}"
+}
+
+# Waits until the page's address contains $1 (up to $2 seconds). Prints the last answer.
+wait_page() {
+  local want="$1" limit="$2" i json=""
+  for i in $(seq 1 "$limit"); do
+    json=$(page)
+    if echo "$json" | grep -q "\"url\": *\"[^\"]*$want"; then echo "$json"; return 0; fi
+    sleep 1
+  done
+  echo "$json"
+  return 1
+}
+
+adb logcat -c
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global animator_duration_scale 0
+
+note "== Device"
+note "$(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r')), $(adb shell wm size | tr -d '\r'), $(adb shell wm density | tr -d '\r' | head -1)"
+
+note "== Install"
+adb install -r -g "$APK" > "$OUT/install.txt" 2>&1 || fail "install: $(tail -1 "$OUT/install.txt")"
+# What the APK asks of the phone (compare with the Play Console answers in the project files).
+if command -v aapt2 >/dev/null; then aapt2 dump permissions "$APK" > "$OUT/permissions.txt" 2>&1; fi
+adb shell dumpsys package "$PKG" > "$OUT/package.txt"
+note "versionName $(grep -m1 versionName "$OUT/package.txt" | sed 's/.*versionName=//') targetSdk $(grep -m1 -o 'targetSdk=[0-9]*' "$OUT/package.txt")"
+
+note "== Cold start"
+START=$(adb shell am start -W -n "$PKG/.MainActivity" 2>&1 | tr -d '\r')
+echo "$START" > "$OUT/start.txt"
+note "$(echo "$START" | grep -E 'Status|TotalTime|WaitTime' | tr '\n' ' ')"
+echo "$START" | grep -q "Status: ok" || fail "the app did not start"
+sleep 3
+shot 01-launch
+# On a freshly booted emulator the network can come up after the app: then the "no connection"
+# page shows first and must bring the site back by itself (mobile/www/offline.html).
+JSON=$(wait_page "www.politique-ci.com" 60) || fail "the site did not load in the web view (still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+echo "$JSON" > "$OUT/page-launch.json"
+note "page: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
+sleep 6
+shot 02-site
+[ -n "$(pid)" ] || fail "the app stopped after launch"
+
+note "== Link https://www.politique-ci.com/explorer"
+adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/explorer" "$PKG" > "$OUT/link.txt" 2>&1
+# A visitor is sent to /rejoindre?next=/explorer: the link reached the app either way.
+JSON=$(wait_page "explorer" 30) || fail "the link did not open /explorer in the app"
+note "page: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
+sleep 3
+shot 03-link-explorer
+
+note "== Shortcut from the app icon: Publier"
+adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/accueil?publier=1" -n "$PKG/.MainActivity" > /dev/null 2>&1
+sleep 5
+shot 04-publier
+
+note "== Back"
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+shot 05-after-back
+for i in 1 2 3 4; do adb shell input keyevent KEYCODE_BACK; sleep 1; done
+sleep 2
+[ -n "$(pid)" ] || fail "the app process ended after back on the first screen (it should only step aside)"
+shot 06-back-to-home-screen
+
+note "== Text shared from another app"
+# The emulator's own dialogs (a launcher "not responding") would sit on top of the sheet.
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
+# adb joins the arguments into one remote command line: the text is quoted for that shell too.
+adb shell am start -W -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "'Test du partage https://www.politique-ci.com'" -n "$PKG/.ShareActivity" > "$OUT/share.txt" 2>&1
+sleep 3
+shot 07-share-sheet
+note "$(grep -E 'Status|Activity|Error|Warning' "$OUT/share.txt" | tr '\n' ' ')"
+FOCUS=$(adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' | head -2)
+note "focus: $FOCUS"
+echo "$FOCUS" | grep -q ShareActivity || fail "the share sheet is not on screen"
+adb shell input keyevent KEYCODE_BACK
+sleep 1
+
+note "== Dark mode"
+adb shell cmd uimode night yes > /dev/null 2>&1
+adb shell am start -W -n "$PKG/.MainActivity" > /dev/null 2>&1
+sleep 6
+shot 08-dark
+adb shell cmd uimode night no > /dev/null 2>&1
+
+note "== Bigger text (130 %)"
+adb shell settings put system font_scale 1.3
+sleep 4
+shot 09-font-130
+adb shell settings put system font_scale 1.0
+
+note "== What the app declares"
+adb shell cmd shortcut get-shortcuts --user 0 "$PKG" > "$OUT/shortcuts.txt" 2>&1 || true
+note "shortcuts: $(grep -o 'id=[a-z-]*' "$OUT/shortcuts.txt" | tr '\n' ' ')"
+adb shell dumpsys notification --noredact > "$OUT/notifications.txt" 2>&1 || true
+# Only this app's channels (they are created at the first notification or permission answer).
+note "notification channels: $(awk "/AppSettings: $PKG /{on=1;next} /AppSettings: /{on=0} on" "$OUT/notifications.txt" | grep -o "mId='[a-z_]*'" | sort -u | tr '\n' ' ')"
+adb shell cmd package query-activities --components -a android.intent.action.SEND -t text/plain > "$OUT/share-targets.txt" 2>&1 || true
+grep -q "$PKG/.ShareActivity" "$OUT/share-targets.txt" || fail "POLITIQUE is not offered in the share sheet for text"
+adb shell pm get-app-links "$PKG" > "$OUT/app-links.txt" 2>&1 || true
+note "app links: $(grep -E 'www.politique-ci.com' "$OUT/app-links.txt" | tr -s ' ' | head -1)"
+grep -E "^ +[A-Za-z.]+/[A-Za-z.$]+ filter|exported=true" "$OUT/package.txt" > "$OUT/components.txt" || true
+
+note "== Device log"
+adb logcat -d > "$OUT/logcat.txt"
+grep -E "FATAL EXCEPTION|AndroidRuntime" -A 12 "$OUT/logcat.txt" | grep -B2 -A12 "$PKG" > "$OUT/crashes.txt" || true
+grep -E "ANR in $PKG" "$OUT/logcat.txt" >> "$OUT/crashes.txt" || true
+if [ -s "$OUT/crashes.txt" ]; then fail "crash or ANR (crashes.txt)"; head -30 "$OUT/crashes.txt"; fi
+note "web view console errors: $(grep -c 'chromium.*Uncaught' "$OUT/logcat.txt")"
+
+note "== $FAILS problem(s)"
+exit $((FAILS > 0))

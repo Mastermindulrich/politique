@@ -97,6 +97,11 @@ jusqu\'au ven. 11</string>
     <string name="sample_count">3</string>
     <string name="sample_unread">messages non lus</string>
     <string name="sample_notifs">5 notifications</string>
+    <plurals name="share_photo_skipped">
+        <item quantity="one">%d photo n\'a pas pu être ouverte.</item>
+        <item quantity="many">%d photos n\'ont pas pu être ouvertes.</item>
+        <item quantity="other">%d photos n\'ont pas pu être ouvertes.</item>
+    </plurals>
     <plurals name="w_expires_in">
         <item quantity="one">expire dans %d jour</item>
         <item quantity="many">expire dans %d jours</item>

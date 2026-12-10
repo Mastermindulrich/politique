@@ -202,24 +202,65 @@ public class ShareActivity extends Activity {
         if (uris.isEmpty()) return;
         Shared.IO.execute(() -> {
             final List<Bitmap> loaded = new ArrayList<>();
+            int unread = 0;
             for (Uri u : uris) {
                 if (loaded.size() >= MAX_PHOTOS) break;
                 // Only what another app hands over through Android's sharing; never a path into this app's own files.
                 if (u == null || !"content".equals(u.getScheme())) continue;
                 Bitmap b = load(u);
                 if (b != null) loaded.add(b);
+                else unread++;
             }
+            final int skipped = unread;
             main.post(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 photos.addAll(loaded);
                 drawPhotos();
                 refresh();
+                // A photo that could not be opened is said, not silently left out of the post.
+                if (skipped > 0) {
+                    error.setText(text.getResources().getQuantityString(R.plurals.share_photo_skipped, skipped, skipped));
+                    error.setVisibility(View.VISIBLE);
+                }
             });
         });
     }
 
-    /** The photo, upright, at most MAX_SIDE on its long side. */
+    /**
+     * The photo, upright, at most MAX_SIDE on its long side.
+     *
+     * Android 9 and later decode it straight at that size (ImageDecoder, which also turns it
+     * upright): a 50-megapixel photo never sits whole in memory. Decoding it first at a power of two
+     * and shrinking it after needed up to 50 MB for one photo, more than a 2 GB phone gives an app,
+     * and the photo was then silently left out of the post.
+     */
     private Bitmap load(Uri uri) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            Bitmap b = decodeSized(uri);
+            if (b != null) return b;
+        }
+        return loadLegacy(uri);
+    }
+
+    @androidx.annotation.RequiresApi(28)
+    private Bitmap decodeSized(Uri uri) {
+        try {
+            android.graphics.ImageDecoder.Source source = android.graphics.ImageDecoder.createSource(getContentResolver(), uri);
+            return android.graphics.ImageDecoder.decodeBitmap(source, (decoder, info, src) -> {
+                int w = info.getSize().getWidth();
+                int h = info.getSize().getHeight();
+                float k = Math.min(1f, (float) MAX_SIDE / Math.max(1, Math.max(w, h)));
+                if (k < 1f) decoder.setTargetSize(Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k)));
+                // Drawn again as a JPEG before it leaves: a software bitmap the encoder can read.
+                decoder.setAllocator(android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE);
+                decoder.setMemorySizePolicy(android.graphics.ImageDecoder.MEMORY_POLICY_LOW_RAM);
+            });
+        } catch (Exception | OutOfMemoryError e) {
+            return null;
+        }
+    }
+
+    private Bitmap loadLegacy(Uri uri) {
         try {
             BitmapFactory.Options bounds = new BitmapFactory.Options();
             bounds.inJustDecodeBounds = true;
