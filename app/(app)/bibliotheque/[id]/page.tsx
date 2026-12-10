@@ -9,6 +9,8 @@ import { CATEGORY_LABEL, EDITION_NOTICE, articleLabel, builtEditions, library, l
 import { getViewer } from "@/lib/supabase/server";
 import { GoToArticle, JumpLink } from "./goto";
 import { EDITION_NOTICE_EN, libraryIn } from "@/lib/library-en";
+import { JsonLd } from "@/app/components/json-ld";
+import { breadcrumbLd } from "@/lib/structured-data";
 
 // Edition texts, loaded only for the page that shows them.
 const loadEdition = (id: string) => import(`@/data/library/${id}.json`) as Promise<{ default: unknown }>;
@@ -45,6 +47,7 @@ export default async function LibraryBook({ params }: { params: Promise<{ id: st
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "POLITIQUE", path: "/" }, { name: fr ? "Bibliothèque" : "Library", path: "/bibliotheque" }, { name: entry.short, path: `/bibliotheque/${id}` }])} />
       <PageHeader title={entry.short} subtitle={fr ? "Bibliothèque" : "Library"} back="/bibliotheque" />
       <section className="border-b border-line px-4 pb-5 pt-4">
         <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-orange">{CATEGORY_LABEL[entry.category][lang]}</p>
