@@ -236,3 +236,39 @@ test("the settings screen does not read the app flag while it is first drawn", (
   assert.deepEqual(inMarkup, []);
   assert.match(settings, /useSyncExternalStore\(noStore, isNativeApp, \(\) => false\)/);
 });
+
+test("every address the native code calls is a route of the site, with the method it uses", () => {
+  const dir = "mobile/android/app/src/main/java/com/politiqueci/app";
+  const java = ["Conversations", "Notifier", "NotifyActionReceiver", "ShareActivity", "WidgetData"].map((f) => read(`${dir}/${f}.java`)).join("\n");
+  const calls = [...java.matchAll(/Shared\.(get|postJson)\([^"]*"(\/api\/app\/[a-z-]+)"/g)].map(([, how, path]) => [path, how === "get" ? "GET" : "POST"]);
+  // The share sheet sends with its own request (multipart), to one of two addresses.
+  calls.push(["/api/app/send", "POST"], ["/api/app/share", "POST"]);
+  assert.ok(calls.length >= 7, "the calls were found");
+  for (const [path, method] of calls) {
+    const route = read(`app${path}/route.ts`);
+    assert.match(route, new RegExp(`export (async )?function ${method}\\b`), `${method} ${path}`);
+    // Each one checks the device token the app sends.
+    assert.match(route, /appTokenUser\(/, `${path} reads the device token`);
+  }
+});
+
+test("Android's back gesture closes what covers the screen before it leaves the screen", () => {
+  // The phone's composer and the menus of the side bar: a back layer (lib/back.ts) while open.
+  const nav = read("app/components/shell/nav.tsx");
+  const dialog = nav.slice(nav.indexOf("function useDialog"), nav.indexOf("export function NavLinks"));
+  assert.match(dialog, /useBack\(open, \(\) => \{\s*close\(\);\s*return true;\s*\}\)/);
+  assert.match(nav.slice(nav.indexOf("export function ComposeFab")), /useDialog\(open, \(\) => setOpen\(false\)\)/);
+  // The photo cropper (profile photo, group photo) cancels instead of leaving the screen under it.
+  assert.match(read("app/components/ui/image-cropper.tsx"), /useBack\(true, \(\) => \{\s*onCancel\(\);\s*return true;\s*\}\)/);
+});
+
+test("the emulator smoke test runs the test app the android job builds", () => {
+  const wf = read(".github/workflows/mobile.yml");
+  const job = wf.slice(wf.indexOf("  android-emulator:"), wf.indexOf("\n  ios:"));
+  assert.match(job, /needs: android/);
+  assert.match(job, /name: politique-android-test-apk/);
+  assert.match(job, /bash mobile\/android\/smoke\/emulator-smoke\.sh apk\/app-debug\.apk smoke/);
+  const script = read("mobile/android/smoke/emulator-smoke.sh");
+  // It never signs in, sends, posts or uploads: it only opens and looks.
+  assert.doesNotMatch(script, /--es android\.intent\.extra\.TEXT[^\n]*\n[^\n]*input tap|curl -s[^\n]*-X POST|play\.google|upload/i);
+});

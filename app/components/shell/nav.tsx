@@ -7,6 +7,7 @@ import { haptic } from "@/lib/haptics";
 import { signOutAndLeave } from "@/lib/sign-out";
 import { warmRoute, whenAnswered } from "@/lib/nav-settle";
 import { Sheet, useConfirm, useScrollLock } from "../ui/sheet";
+import { useBack } from "@/lib/back";
 import { t as dict } from "@/lib/i18n";
 import { site } from "@/lib/content";
 import { useUnread } from "@/lib/unread-store";
@@ -125,6 +126,12 @@ function Badge({ n, small = false, dot = false }: { n?: number; small?: boolean;
  */
 function useDialog(open: boolean, close: () => void) {
   useScrollLock(open);
+  // Android's back gesture closes the composer or the menu first (lib/back.ts), like a sheet:
+  // without it, back sent the app to the background, or changed the screen behind the composer.
+  useBack(open, () => {
+    close();
+    return true;
+  });
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();

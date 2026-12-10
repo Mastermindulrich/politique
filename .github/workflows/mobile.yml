@@ -133,6 +133,43 @@ jobs:
           path: mobile/android/app/build/outputs/bundle/release/app-release.aab
           retention-days: 30
 
+  # The test app on an Android emulator: the only look at the app running before a real phone.
+  # Install, cold start, the site in the web view, a politique-ci.com link, the Publier shortcut,
+  # back, a text shared from another app, dark mode, 130 % text, and what the app declares
+  # (shortcuts, notification channels, share targets, app links). Screenshots, the device log and
+  # the dumps are kept as the artifact "android-emulator-smoke". Nothing is sent anywhere.
+  android-emulator:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: politique-android-test-apk
+          path: apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Smoke test (Android 15, Pixel 6 screen)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash mobile/android/smoke/emulator-smoke.sh apk/app-debug.apk smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-emulator-smoke
+          path: smoke
+          retention-days: 14
+
   ios:
     # App Store Connect only accepts apps built with the iOS 26 SDK: macos-26 ships Xcode 26 as default.
     runs-on: macos-26

@@ -88,6 +88,11 @@ GitHub Actions (`.github/workflows/mobile.yml`) builds on every change to `mobil
 - **Android test app**: download `politique-android-test-apk` from the run's Artifacts,
   copy it to an Android phone and open it (allow "install unknown apps").
 - **Play Store bundle** (`.aab`): built when the keystore secrets exist.
+- **Emulator smoke test** (job `android-emulator`, after the build): the test app on an Android 15
+  emulator: install, cold start, the site in the web view, a politique-ci.com link, the Publier
+  shortcut, back, a text shared from another app, dark mode, 130 % text, and what the app declares
+  (`mobile/android/smoke/emulator-smoke.sh`). Screenshots, device log and dumps: artifact
+  `android-emulator-smoke`. It fails on a crash, an ANR, or a page that is not the site.
 - **iPhone**: compiled for the simulator on every change, including merges to main.
   Nothing is uploaded to TestFlight automatically: **only the owner decides when a new build
   goes out.** After his OK, run "Mobile apps" by hand (Actions → Mobile apps → Run workflow,

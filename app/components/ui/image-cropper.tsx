@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { haptic } from "@/lib/haptics";
+import { useBack } from "@/lib/back";
 
 type Kind = "avatar" | "banner";
 const SHAPE: Record<Kind, { ratio: number; width: number; height: number }> = {
@@ -61,6 +62,11 @@ async function keepFrameCovered(inst: Instance) {
  * cannot crop.
  */
 export function ImageCropper({ file, kind, lang, onDone, onCancel }: { file: File; kind: Kind; lang: "fr" | "en"; onDone: (out: File) => void; onCancel: () => void }) {
+  // Android's back gesture cancels the crop and stays on the screen underneath (lib/back.ts).
+  useBack(true, () => {
+    onCancel();
+    return true;
+  });
   const l = L[lang];
   const box = useRef<HTMLDivElement>(null);
   const inst = useRef<Instance | null>(null);
