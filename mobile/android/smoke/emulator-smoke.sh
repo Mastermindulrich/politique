@@ -70,7 +70,16 @@ sleep 3
 shot 01-launch
 # On a freshly booted emulator the network can come up after the app: then the "no connection"
 # page shows first and must bring the site back by itself (mobile/www/offline.html).
-JSON=$(wait_page "www.politique-ci.com" 60) || fail "the site did not load in the web view (still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+# Its quiet probe backs off (2 s doubling to 30 s, 8 s per try when the name does not resolve), so a
+# network that comes up late can take up to about 90 s to be noticed: wait 120 s, and say how long.
+T0=$(date +%s)
+JSON=$(wait_page "www.politique-ci.com" 120) || {
+  fail "the site did not load in the web view (still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+  # What the emulator's network was doing, in the job's log (artifacts are not always readable).
+  note "network: $(adb shell ping -c 1 -W 3 www.politique-ci.com 2>&1 | tr -d '\r' | head -2 | tr '\n' ' ')"
+  adb logcat -d | grep -iE "chromium|LoadGuard|net::ERR|offline" | tail -20 | tee -a "$OUT/summary.txt"
+}
+note "site on screen after $(( $(date +%s) - T0 )) s"
 echo "$JSON" > "$OUT/page-launch.json"
 note "page: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
 sleep 6
