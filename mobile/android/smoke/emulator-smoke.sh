@@ -78,7 +78,8 @@ shot 02-site
 
 note "== Link https://www.politique-ci.com/explorer"
 adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/explorer" "$PKG" > "$OUT/link.txt" 2>&1
-JSON=$(wait_page "/explorer" 30) || fail "the link did not open /explorer in the app"
+# A visitor is sent to /rejoindre?next=/explorer: the link reached the app either way.
+JSON=$(wait_page "explorer" 30) || fail "the link did not open /explorer in the app"
 note "page: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
 sleep 3
 shot 03-link-explorer
@@ -98,7 +99,10 @@ sleep 2
 shot 06-back-to-home-screen
 
 note "== Text shared from another app"
-adb shell am start -W -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "Test du partage https://www.politique-ci.com" -n "$PKG/.ShareActivity" > "$OUT/share.txt" 2>&1
+# The emulator's own dialogs (a launcher "not responding") would sit on top of the sheet.
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
+# adb joins the arguments into one remote command line: the text is quoted for that shell too.
+adb shell am start -W -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "'Test du partage https://www.politique-ci.com'" -n "$PKG/.ShareActivity" > "$OUT/share.txt" 2>&1
 sleep 3
 shot 07-share-sheet
 note "$(grep -E 'Status|Activity|Error|Warning' "$OUT/share.txt" | tr '\n' ' ')"
