@@ -840,7 +840,7 @@ export default function Tour({ lang: start, name, auto, from = 0, onClose }: { l
                 <div className="mt-4 grid w-full gap-2">
                   {[
                     { icon: "plus" as const, label: fr ? "Publier un message" : "Write a post", run: () => window.dispatchEvent(new Event("politique:compose")) },
-                    { icon: "landmark" as const, label: fr ? "Interpeller un de mes élus" : "Ask one of my officials", run: () => router.push("/mes-elus") },
+                    { icon: "landmark" as const, label: fr ? "Interpeller un de mes élus" : "Ask one of my officials", run: () => router.push("/ma-commune#elus") },
                     { icon: "alert" as const, label: fr ? "Signaler un problème dans ma commune" : "Report a problem in my commune", run: () => router.push("/idees?type=signalement&nouveau=1") },
                   ].map((x, k) => {
                     const Icon = I[x.icon];
