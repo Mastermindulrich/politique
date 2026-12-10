@@ -32,7 +32,8 @@ async function getProfile(handle: string) {
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle } = await params;
   const p = await getProfile(decodeURIComponent(handle)).catch(() => null);
-  if (!p) return { title: (await getLang()) === "fr" ? "Profil" : "Profile" };
+  // A handle nobody has (or had) answers "this profile does not exist": keep it out of search engines.
+  if (!p) return { title: (await getLang()) === "fr" ? "Profil" : "Profile", robots: { index: false, follow: true } };
   return { title: `${p.display_name} (@${p.handle})`, description: p.bio ?? undefined };
 }
 
