@@ -10,7 +10,16 @@ import { useEffect, useState } from "react";
 export function OfflineStrip() {
   const [offline, setOffline] = useState(false);
   useEffect(() => {
-    const set = () => setOffline(!navigator.onLine);
+    // The offline screen of public/sw.js reads the language from here, so it matches the site's.
+    const remember = () => {
+      if (typeof caches === "undefined") return;
+      const lang = document.documentElement.lang === "en" ? "en" : "fr";
+      void caches.open("pq-meta-v1").then((c) => c.put("/__lang", new Response(lang))).catch(() => {});
+    };
+    const set = () => {
+      setOffline(!navigator.onLine);
+      remember();
+    };
     set();
     window.addEventListener("online", set);
     window.addEventListener("offline", set);

@@ -85,3 +85,20 @@ test("post drafts are kept per place and forgotten once published", async () => 
   mem.set("post-drafts", "{not json");
   assert.equal(getPostDraft("post"), "");
 });
+
+test("pages that only send elsewhere do it before rendering (no #310 flash on a direct visit)", async () => {
+  const { default: config } = await import("../next.config.js");
+  const list = await config.redirects();
+  assert.ok(list.some((r) => r.source === "/mes-elus" && r.destination === "/ma-commune"));
+  const tour = readFileSync("app/components/guide/tour.tsx", "utf8");
+  assert.ok(!tour.includes('router.push("/mes-elus")'), "the tour goes straight to Ma commune");
+  assert.match(readFileSync("app/(app)/ma-commune/page.tsx", "utf8"), /id="elus"/);
+});
+
+test("the offline screen speaks the site's language, not only the phone's", () => {
+  const sw = readFileSync("public/sw.js", "utf8");
+  assert.match(sw, /meta: "pq-meta-v1"/);
+  assert.match(sw, /async function offlinePage[\s\S]*await chosenLang\(\)/);
+  const strip = readFileSync("app/components/shell/offline-strip.tsx", "utf8");
+  assert.match(strip, /caches\.open\("pq-meta-v1"\)[\s\S]*"\/__lang"/);
+});
