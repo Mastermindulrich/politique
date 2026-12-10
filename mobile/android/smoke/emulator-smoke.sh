@@ -67,7 +67,9 @@ note "$(echo "$START" | grep -E 'Status|TotalTime|WaitTime' | tr '\n' ' ')"
 echo "$START" | grep -q "Status: ok" || fail "the app did not start"
 sleep 3
 shot 01-launch
-JSON=$(wait_page "politique-ci.com" 45) || fail "the site did not load in the web view"
+# On a freshly booted emulator the network can come up after the app: then the "no connection"
+# page shows first and must bring the site back by itself (mobile/www/offline.html).
+JSON=$(wait_page "www.politique-ci.com" 60) || fail "the site did not load in the web view (still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
 echo "$JSON" > "$OUT/page-launch.json"
 note "page: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
 sleep 6
@@ -99,7 +101,10 @@ note "== Text shared from another app"
 adb shell am start -W -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "Test du partage https://www.politique-ci.com" -n "$PKG/.ShareActivity" > "$OUT/share.txt" 2>&1
 sleep 3
 shot 07-share-sheet
-adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -2 | tee -a "$OUT/summary.txt" | grep -q ShareActivity || fail "the share sheet is not on screen"
+note "$(grep -E 'Status|Activity|Error|Warning' "$OUT/share.txt" | tr '\n' ' ')"
+FOCUS=$(adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' | head -2)
+note "focus: $FOCUS"
+echo "$FOCUS" | grep -q ShareActivity || fail "the share sheet is not on screen"
 adb shell input keyevent KEYCODE_BACK
 sleep 1
 
@@ -120,7 +125,8 @@ note "== What the app declares"
 adb shell cmd shortcut get-shortcuts --user 0 "$PKG" > "$OUT/shortcuts.txt" 2>&1 || true
 note "shortcuts: $(grep -o 'id=[a-z-]*' "$OUT/shortcuts.txt" | tr '\n' ' ')"
 adb shell dumpsys notification --noredact > "$OUT/notifications.txt" 2>&1 || true
-note "notification channels: $(grep -o "mId='[a-z_]*'" "$OUT/notifications.txt" | sort -u | tr '\n' ' ')"
+# Only this app's channels (they are created at the first notification or permission answer).
+note "notification channels: $(awk "/AppSettings: $PKG /{on=1;next} /AppSettings: /{on=0} on" "$OUT/notifications.txt" | grep -o "mId='[a-z_]*'" | sort -u | tr '\n' ' ')"
 adb shell cmd package query-activities --components -a android.intent.action.SEND -t text/plain > "$OUT/share-targets.txt" 2>&1 || true
 grep -q "$PKG/.ShareActivity" "$OUT/share-targets.txt" || fail "POLITIQUE is not offered in the share sheet for text"
 adb shell pm get-app-links "$PKG" > "$OUT/app-links.txt" 2>&1 || true

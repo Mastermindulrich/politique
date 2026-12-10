@@ -45,6 +45,42 @@
   }
   document.getElementById("r").addEventListener("click", retry);
   window.addEventListener("online", retry);
+  // The phone often believes it is online while the site cannot be reached (a slow or saturated
+  // network, a name that does not resolve, a Wi-Fi asking to sign in): "online" never fires then.
+  // So the site is asked quietly, sooner at first then less often, and the page it was going to
+  // comes back by itself as soon as it answers, without a tap and without flashing an error.
+  var wait = 2000;
+  var timer = 0;
+  function probe() {
+    clearTimeout(timer);
+    if (busy) return;
+    if (document.visibilityState === "hidden") return;
+    var done = false;
+    var give = setTimeout(function () {
+      if (!done) { done = true; later(); }
+    }, 8000);
+    fetch("https://www.politique-ci.com/icons/icon-192.png?probe=" + Date.now(), { mode: "no-cors", cache: "no-store" })
+      .then(function () {
+        if (done) return;
+        done = true;
+        clearTimeout(give);
+        retry();
+      })
+      .catch(function () {
+        if (done) return;
+        done = true;
+        clearTimeout(give);
+        later();
+      });
+  }
+  function later() {
+    timer = setTimeout(probe, wait);
+    wait = Math.min(wait * 2, 30000);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") { wait = 2000; probe(); }
+  });
+  later();
 </script>
 </body>
 </html>

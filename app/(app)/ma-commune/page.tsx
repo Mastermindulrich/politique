@@ -195,7 +195,7 @@ export default async function MyCommunePage() {
             })}
           </ul>
         )}
-        <div className="flex gap-2 px-4 pb-4 pt-1">
+        <div className="flex flex-wrap gap-2 px-4 pb-4 pt-1">
           <Link href={`/idees${q}${q ? "&" : "?"}type=signalement&nouveau=1`} data-tour="commune-report" className="btn-soft btn-sm"><I.alert className="h-4 w-4" />{fr ? "Signaler" : "Report"}</Link>
           <Link href={`/idees${q}${q ? "&" : "?"}type=idee&nouveau=1`} className="btn-ghost btn-sm"><I.bulb className="h-4 w-4" />{fr ? "Proposer une idée" : "Propose an idea"}</Link>
         </div>

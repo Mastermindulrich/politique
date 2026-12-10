@@ -272,3 +272,14 @@ test("the emulator smoke test runs the test app the android job builds", () => {
   // It never signs in, sends, posts or uploads: it only opens and looks.
   assert.doesNotMatch(script, /--es android\.intent\.extra\.TEXT[^\n]*\n[^\n]*input tap|curl -s[^\n]*-X POST|play\.google|upload/i);
 });
+
+test("the no-connection page comes back by itself, even when the phone believes it is online", () => {
+  const page = read("mobile/www/offline.html");
+  // Tapped, or the phone says it is online again...
+  assert.match(page, /addEventListener\("online", retry\)/);
+  // ...or the site answers a quiet probe, asked sooner at first then at most every 30 s.
+  assert.match(page, /fetch\("https:\/\/www\.politique-ci\.com\/icons\/icon-192\.png\?probe=/);
+  assert.match(page, /mode: "no-cors", cache: "no-store"/);
+  assert.match(page, /wait = Math\.min\(wait \* 2, 30000\)/);
+  assert.ok(read("public/icons/icon-192.png").length > 0);
+});

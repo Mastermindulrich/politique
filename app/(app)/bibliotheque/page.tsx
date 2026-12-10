@@ -64,7 +64,7 @@ export default async function LibraryPage() {
         <h2 className="section-title">{fr ? "Lois et codes" : "Laws and codes"}</h2>
         <p className="mt-1 text-[14px] leading-snug text-muted">{fr ? "Chaque texte renvoie à sa source ; les éditions POLITIQUE se lisent en ligne et se téléchargent, une par une ou toutes ensemble." : "Each text links its source; POLITIQUE editions can be read online and downloaded, one by one or all together."}</p>
         {editions.length > 0 && (
-          <a href="/bibliotheque/politique-bibliotheque.zip" download className="btn-primary mt-3 inline-flex items-center gap-2">
+          <a href="/bibliotheque/politique-bibliotheque.zip" download className="btn-primary mt-3 inline-flex !h-auto min-h-12 max-w-full items-center gap-2 whitespace-normal py-2.5 text-left">
             <I.download className="h-[18px] w-[18px]" />
             {fr ? "Tout télécharger" : "Download everything"} <span className="font-normal opacity-80">· ZIP, {fileSize(builtEditions.archive.bytes, lang)}</span>
           </a>
@@ -103,7 +103,7 @@ export default async function LibraryPage() {
                               <a href={`/bibliotheque/${e.id}.pdf`} download className="btn-ghost btn-sm inline-flex items-center gap-1.5"><I.download className="h-4 w-4" />PDF · {fileSize(b.bytes, lang)}</a>
                             </>
                           ) : (
-                            <span className="chip bg-paper text-muted">{fr ? "Édition POLITIQUE en préparation" : "POLITIQUE edition in preparation"}</span>
+                            <span className="chip whitespace-normal bg-paper text-muted">{fr ? "Édition POLITIQUE en préparation" : "POLITIQUE edition in preparation"}</span>
                           )}
                           <a href={e.officialUrl} target="_blank" rel="noopener noreferrer" className="text-action text-[13px]">{e.transcription ? (fr ? "Source du texte" : "Text source") : fr ? "Texte officiel" : "Official text"} ↗</a>
                         </div>
