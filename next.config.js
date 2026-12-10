@@ -86,6 +86,10 @@ module.exports = {
     return [
       { source: "/bibliotheque/demarches", destination: "/demarches", permanent: true },
       { source: "/bibliotheque/demarches/:id", destination: "/demarches/:id", permanent: true },
+      // "Mes élus" became the officials of "Ma commune". Sent on before any page renders: the page's
+      // own redirect() ran after the loading screen had streamed, and on a direct visit (old link,
+      // bookmark, notification) React stopped on "Application error" for a moment (#310).
+      { source: "/mes-elus", destination: "/ma-commune", permanent: false },
     ];
   },
   // Security headers everywhere (above). The service worker must always be fresh so fixes to

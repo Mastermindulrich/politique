@@ -130,7 +130,7 @@ export default async function MyCommunePage() {
       </section>
 
       {/* The elected officials for where the member votes. */}
-      <section data-tour="commune-elus" className="border-b border-line">
+      <section id="elus" data-tour="commune-elus" className="scroll-mt-16 border-b border-line">
         <div className="flex items-baseline justify-between px-4 pt-4">
           <h2 className="section-title">{t.myOfficials.title}</h2>
           <Link href="/elus" className="text-action text-[14px]">{fr ? "Tous les élus" : "All officials"}</Link>

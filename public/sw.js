@@ -104,7 +104,7 @@ self.addEventListener("pushsubscriptionchange", (event) => {
  *  - everything else (data, server actions, auth, realtime) goes to the network untouched.
  * Signing out empties the page copies (the page asks with {kind:"forget"}).
  * ------------------------------------------------------------------------------------------- */
-var CACHES = { static: "pq-static-v1", pages: "pq-pages-v1", media: "pq-media-v1" };
+var CACHES = { static: "pq-static-v1", pages: "pq-pages-v1", media: "pq-media-v1", meta: "pq-meta-v1" };
 const IN_APP = /PolitiqueApp\//.test(self.navigator.userAgent);
 const PAGE_WAIT = 4000;
 const MAX_PAGES = 60;
@@ -168,13 +168,27 @@ async function page(event) {
 }
 
 /**
+ * The language the member reads the site in, as the page last told it (OfflineStrip saves
+ * document.documentElement.lang in CACHES.meta): a French account on an English phone gets the
+ * offline screen in French. Before any page has said it: the phone's language, as before.
+ */
+async function chosenLang() {
+  try {
+    const saved = await caches.match("/__lang", { cacheName: CACHES.meta });
+    const v = saved ? (await saved.text()).trim() : "";
+    if (v === "en" || v === "fr") return v;
+  } catch {}
+  return /^en\b/i.test((self.navigator && self.navigator.language) || "") ? "en" : "fr";
+}
+
+/**
  * The screen shown when a page is opened with no network and no copy of it is kept (the site, or a
  * page the app never opened): instead of the browser's own error page or a blank white screen in
  * the app, a POLITIQUE screen that says what happened and opens the page by itself once the
  * connection is back. Nothing here is cached; it exists only inside this file.
  */
-function offlinePage(url) {
-  const en = /^en\b/i.test((self.navigator && self.navigator.language) || "");
+async function offlinePage(url) {
+  const en = (await chosenLang()) === "en";
   const t = en
     ? { title: "No connection", body: "This page needs the internet. It will open by itself as soon as the connection is back.", retry: "Try again", back: "Back" }
     : { title: "Pas de connexion", body: "Cette page a besoin d'internet. Elle s'ouvrira d'elle-même dès le retour de la connexion.", retry: "Réessayer", back: "Retour" };
