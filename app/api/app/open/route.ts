@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { issueAppToken } from "@/lib/app-token";
 import { clientNetwork, withinLimits } from "@/lib/rate-limit";
 import { getSettings } from "@/lib/settings";
+import { isTestDevice } from "@/lib/test-device";
 import { createServiceClient, getViewer } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +30,8 @@ export async function POST(req: NextRequest) {
   console.log(`app-open ${platform} ${version} (${build}) u=${viewer ? viewer.id.slice(0, 8) : "anon"}`);
   // Open to visitors (the update screen must work signed out): the answer is always given, but one
   // network address cannot write install rows without end.
-  if (install && (await withinLimits(["app-open", await clientNetwork(req), 120, 600]))) {
+  // An emulator (CI smoke test) gets the same answer but is not counted as an install.
+  if (install && !isTestDevice(req.headers.get("user-agent")) && (await withinLimits(["app-open", await clientNetwork(req), 120, 600]))) {
     const db = createServiceClient();
     if (db) {
       const row: Record<string, unknown> = { install_id: install, platform, version, build, last_seen: new Date().toISOString() };

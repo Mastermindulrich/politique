@@ -2,6 +2,7 @@ package com.politiqueci.app;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.ProviderInfo;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
@@ -206,7 +207,7 @@ public class ShareActivity extends Activity {
             for (Uri u : uris) {
                 if (loaded.size() >= MAX_PHOTOS) break;
                 // Only what another app hands over through Android's sharing; never a path into this app's own files.
-                if (u == null || !"content".equals(u.getScheme())) continue;
+                if (u == null || !"content".equals(u.getScheme()) || ours(u)) continue;
                 Bitmap b = load(u);
                 if (b != null) loaded.add(b);
                 else unread++;
@@ -224,6 +225,23 @@ public class ShareActivity extends Activity {
                 }
             });
         });
+    }
+
+    /**
+     * A content:// address served by this app itself (its FileProvider, Capacitor's or any library's).
+     * The share sheet is open to every app, and this app may read its own providers: another app
+     * could otherwise slip one of POLITIQUE's private files into a post. Only what the sharing app
+     * itself hands over is accepted.
+     */
+    private boolean ours(Uri uri) {
+        String authority = uri.getAuthority();
+        if (authority == null) return true;
+        try {
+            ProviderInfo p = getPackageManager().resolveContentProvider(authority, 0);
+            return p == null ? authority.startsWith(getPackageName()) : getPackageName().equals(p.packageName);
+        } catch (RuntimeException e) {
+            return true;
+        }
     }
 
     /**
