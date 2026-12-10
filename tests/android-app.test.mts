@@ -302,3 +302,18 @@ test("the CI emulator is not counted as an Android install, real phones are", as
   assert.ok(!isTestDevice(null));
   assert.match(read("app/api/app/open/route.ts"), /install && !isTestDevice\(req\.headers\.get\("user-agent"\)\)/);
 });
+
+test("the row under a post keeps Share on screen on 360 px phones and with bigger text", () => {
+  const card = read("app/components/post/post-card.tsx");
+  const css = read("app/globals.css");
+  // The row measures itself, and the passive view count gives way first.
+  assert.match(card, /className=\{`post-actions /);
+  assert.match(card, /className="post-views pointer-events-none/);
+  assert.match(css, /\.post-actions \{ container-type: inline-size; \}/);
+  const narrow = css.slice(css.indexOf("@container (max-width: calc(200px + 9em))"));
+  assert.ok(narrow.length > 0 && /^[^@]*\.post-actions > \.post-views \{ display: none; \}/.test(narrow.slice(1)));
+  // The round icons do not grow with the text (px, not rem).
+  const row = card.slice(card.indexOf("Each control is 44 px tall"), card.indexOf("{replying && viewerId"));
+  assert.ok(!/h-8 w-8/.test(row));
+  assert.equal(row.split("h-[32px] w-[32px] flex-none").length - 1, 6);
+});
