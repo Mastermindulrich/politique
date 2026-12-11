@@ -283,3 +283,37 @@ test("the no-connection page comes back by itself, even when the phone believes 
   assert.match(page, /wait = Math\.min\(wait \* 2, 30000\)/);
   assert.ok(read("public/icons/icon-192.png").length > 0);
 });
+
+test("the share sheet only takes photos the sharing app hands over, never one of this app's own files", () => {
+  const share = read("mobile/android/app/src/main/java/com/politiqueci/app/ShareActivity.java");
+  // Every shared address goes through the check before it is opened.
+  assert.match(share, /!"content"\.equals\(u\.getScheme\(\)\) \|\| ours\(u\)\) continue;/);
+  assert.match(share, /resolveContentProvider\(authority, 0\)/);
+  assert.match(share, /getPackageName\(\)\.equals\(p\.packageName\)/);
+  // The app does serve its own files to others (camera photos, the web view's cache): the reason the check exists.
+  assert.match(read("mobile/android/app/src/main/AndroidManifest.xml"), /androidx\.core\.content\.FileProvider/);
+});
+
+test("the CI emulator is not counted as an Android install, real phones are", async () => {
+  const { isTestDevice } = await import("../lib/test-device.ts");
+  const wv = (model: string) => `Mozilla/5.0 (Linux; Android 15; ${model} Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 PolitiqueApp/1.0 PolitiqueAndroid/2`;
+  for (const m of ["sdk_gphone64_x86_64", "Android SDK built for x86", "sdk_gphone_x86_64", "generic_x86_64"]) assert.ok(isTestDevice(wv(m)), m);
+  for (const m of ["TECNO KI5q", "Infinix X6525", "itel A665L", "SM-A155F", "Pixel 7", "Redmi Note 13"]) assert.ok(!isTestDevice(wv(m)), m);
+  assert.ok(!isTestDevice(null));
+  assert.match(read("app/api/app/open/route.ts"), /install && !isTestDevice\(req\.headers\.get\("user-agent"\)\)/);
+});
+
+test("the row under a post keeps Share on screen on 360 px phones and with bigger text", () => {
+  const card = read("app/components/post/post-card.tsx");
+  const css = read("app/globals.css");
+  // The row measures itself, and the passive view count gives way first.
+  assert.match(card, /className=\{`post-actions /);
+  assert.match(card, /className="post-views pointer-events-none/);
+  assert.match(css, /\.post-actions \{ container-type: inline-size; \}/);
+  const narrow = css.slice(css.indexOf("@container (max-width: calc(200px + 9em))"));
+  assert.ok(narrow.length > 0 && /^[^@]*\.post-actions > \.post-views \{ display: none; \}/.test(narrow.slice(1)));
+  // The round icons do not grow with the text (px, not rem).
+  const row = card.slice(card.indexOf("Each control is 44 px tall"), card.indexOf("{replying && viewerId"));
+  assert.ok(!/h-8 w-8/.test(row));
+  assert.equal(row.split("h-[32px] w-[32px] flex-none").length - 1, 6);
+});

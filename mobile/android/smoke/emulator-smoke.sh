@@ -2,7 +2,8 @@
 # Smoke test of the Android test app on an emulator (the "android-emulator" job of
 # .github/workflows/mobile.yml). It is the only time the app is seen running before a real phone:
 # install, launch, the site on screen, a politique-ci.com link, a text shared from another app,
-# back on the first screen, dark mode, and what the app declares to Android.
+# back on the first screen, dark mode, bigger text, turned sideways, killed in the background for
+# lack of memory, and what the app declares to Android.
 #
 # usage: emulator-smoke.sh <app-debug.apk> <output folder>
 # Everything it sees goes to the output folder (screenshots, device log, dumps), kept as the
@@ -69,7 +70,16 @@ sleep 3
 shot 01-launch
 # On a freshly booted emulator the network can come up after the app: then the "no connection"
 # page shows first and must bring the site back by itself (mobile/www/offline.html).
-JSON=$(wait_page "www.politique-ci.com" 60) || fail "the site did not load in the web view (still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+# Its quiet probe backs off (2 s doubling to 30 s, 8 s per try when the name does not resolve), so a
+# network that comes up late can take up to about 90 s to be noticed: wait 120 s, and say how long.
+T0=$(date +%s)
+JSON=$(wait_page "www.politique-ci.com" 120) || {
+  fail "the site did not load in the web view (still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+  # What the emulator's network was doing, in the job's log (artifacts are not always readable).
+  note "network: $(adb shell ping -c 1 -W 3 www.politique-ci.com 2>&1 | tr -d '\r' | head -2 | tr '\n' ' ')"
+  adb logcat -d | grep -iE "chromium|LoadGuard|net::ERR|offline" | tail -20 | tee -a "$OUT/summary.txt"
+}
+note "site on screen after $(( $(date +%s) - T0 )) s"
 echo "$JSON" > "$OUT/page-launch.json"
 note "page: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
 sleep 6
@@ -124,6 +134,45 @@ adb shell settings put system font_scale 1.3
 sleep 4
 shot 09-font-130
 adb shell settings put system font_scale 1.0
+
+note "== Turned sideways"
+# The app handles rotation itself (configChanges): same process, same page, no reload.
+adb shell am start -W -n "$PKG/.MainActivity" > /dev/null 2>&1
+sleep 3
+BEFORE_PID=$(pid)
+BEFORE_URL=$(page | grep -m1 '"url"' | tr -d ' ,')
+adb shell settings put system accelerometer_rotation 0
+adb shell settings put system user_rotation 1
+sleep 4
+shot 10-landscape
+[ "$(pid)" = "$BEFORE_PID" ] || fail "the app restarted when the phone was turned sideways"
+AFTER_URL=$(page | grep -m1 '"url"' | tr -d ' ,')
+[ "$AFTER_URL" = "$BEFORE_URL" ] || fail "the page changed when the phone was turned sideways ($BEFORE_URL -> $AFTER_URL)"
+adb shell settings put system user_rotation 0
+sleep 2
+
+note "== Low memory"
+# What a 2 GB Tecno or Itel does to an app in the background: memory pressure, then the process killed.
+adb shell input keyevent KEYCODE_HOME
+sleep 1
+adb shell am send-trim-memory "$PKG" RUNNING_CRITICAL > /dev/null 2>&1 || true
+adb shell am send-trim-memory "$PKG" COMPLETE > /dev/null 2>&1 || true
+sleep 2
+adb shell am kill "$PKG" > /dev/null 2>&1 || true
+sleep 2
+[ -z "$(pid)" ] || note "(the process survived am kill)"
+START=$(adb shell am start -W -n "$PKG/.MainActivity" 2>&1 | tr -d '\r')
+note "restart after kill: $(echo "$START" | grep -E 'Status|TotalTime' | tr '\n' ' ')"
+echo "$START" | grep -q "Status: ok" || fail "the app did not come back after Android killed it in the background"
+JSON=$(wait_page "www.politique-ci.com" 30) || fail "the site did not come back after Android killed the app"
+sleep 3
+shot 11-after-kill
+
+note "== What the site sees"
+# The site leaves emulators out of the install count (lib/test-device.ts): this model must match there.
+MODEL=$(adb shell getprop ro.product.model | tr -d '\r')
+note "model: $MODEL"
+echo "$MODEL" | grep -qiE "sdk_gphone|Android SDK built for|generic_x86|google_sdk|Emulator|gphone64_" || fail "the emulator's model ($MODEL) is not one lib/test-device.ts leaves out of the install count"
 
 note "== What the app declares"
 adb shell cmd shortcut get-shortcuts --user 0 "$PKG" > "$OUT/shortcuts.txt" 2>&1 || true
