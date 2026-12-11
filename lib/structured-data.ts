@@ -3,6 +3,7 @@
 // BreadcrumbList shows "politique-ci.com › Démarches › Passeport" instead of a bare URL;
 // HowTo describes a procedure's documents and steps.
 // Only public, fixed content goes here (procedures, library texts), never members' data.
+import type { Showcase } from "./communes";
 import type { Demarche } from "./demarches";
 import { site } from "./content";
 
@@ -53,6 +54,24 @@ export function demarcheLd(d: Demarche, lang: "fr" | "en"): Ld {
   if (d.pieces?.length) ld.supply = d.pieces.map((name) => ({ "@type": "HowToSupply", name }));
   if (d.steps?.length) ld.step = d.steps.map((text, i) => ({ "@type": "HowToStep", position: i + 1, text }));
   else ld.step = [{ "@type": "HowToStep", position: 1, text: d.where || d.urlLabel, url: d.url }];
+  return ld;
+}
+
+/**
+ * A commune's showcase page: a place people can visit, with where it is (district, region,
+ * coordinates) and the cover photo. Only the editorial content, never the town hall's own posts.
+ */
+export function placeLd(s: Pick<Showcase, "name" | "slug" | "tagline" | "region" | "district" | "coords">, image?: string): Ld {
+  const ld: Ld = {
+    "@context": "https://schema.org",
+    "@type": "TouristDestination",
+    name: s.name,
+    description: s.tagline,
+    url: abs(`/decouvertes/${s.slug}`),
+    address: { "@type": "PostalAddress", addressLocality: s.name, addressRegion: s.region || s.district, addressCountry: "CI" },
+  };
+  if (s.coords) ld.geo = { "@type": "GeoCoordinates", latitude: s.coords.lat, longitude: s.coords.lon };
+  if (image?.startsWith("https://")) ld.image = image;
   return ld;
 }
 

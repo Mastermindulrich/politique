@@ -12,6 +12,8 @@ import { formatDate } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Official } from "@/lib/types";
+import { JsonLd } from "@/app/components/json-ld";
+import { breadcrumbLd, placeLd } from "@/lib/structured-data";
 import { JumpLink, MapLink, ShareLink } from "./links";
 import { productIn, taglineIn } from "@/lib/communes-en";
 
@@ -66,6 +68,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
 
   return (
     <>
+      <JsonLd data={[breadcrumbLd([{ name: "POLITIQUE", path: "/" }, { name: fr ? "Découvertes" : "Discover", path: "/decouvertes" }, { name: s.name, path: `/decouvertes/${s.slug}` }]), placeLd(s, cover ? photoUrl(cover, 960) : undefined)]} />
       <PageHeader title={s.name} subtitle={fr ? "Découvertes" : "Discoveries"} back="/decouvertes" />
 
       {/* Cover */}

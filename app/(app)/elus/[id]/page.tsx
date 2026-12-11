@@ -19,6 +19,8 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Interpellation, Official, Permanence, Promise_ } from "@/lib/types";
 // The pill row is shared with the other browse pages, where it lives.
 import { Pills } from "@/app/(app)/explorer/pills";
+import { JsonLd } from "@/app/components/json-ld";
+import { breadcrumbLd } from "@/lib/structured-data";
 import { officialNote, officialSource, officialTitle } from "@/lib/official-title";
 
 type Tab = "interpellations" | "promesses" | "permanences" | "posts";
@@ -216,6 +218,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "POLITIQUE", path: "/" }, { name: lang === "fr" ? "Élus" : "Officials", path: "/elus" }, { name: o.full_name, path: `/elus/${id}` }])} />
       <PageHeader title={o.full_name} subtitle={officialTitle(o.title, lang) ?? t.officials.mandates[o.mandate]} back="/elus" />
       <div className="border-b border-line px-4 py-4">
         <div className="flex items-start gap-4">
