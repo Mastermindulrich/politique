@@ -317,3 +317,25 @@ test("the row under a post keeps Share on screen on 360 px phones and with bigge
   assert.ok(!/h-8 w-8/.test(row));
   assert.equal(row.split("h-[32px] w-[32px] flex-none").length - 1, 6);
 });
+
+test("the shell runs a Capacitor whose file route cannot hand the page the phone's files", () => {
+  // Capacitor 8.6.3 (2026-11-25) confines /_capacitor_file_ to the app's own origin and to shared
+  // storage; before it, a script on the page could read the app's private data, its device token included.
+  const pkg = JSON.parse(read("mobile/package.json")) as { dependencies: Record<string, string>; devDependencies: Record<string, string> };
+  const lock = JSON.parse(read("mobile/package-lock.json")) as { packages: Record<string, { version: string }> };
+  const atLeast = (v: string, min: number[]) => {
+    const n = v.replace(/^[^\d]*/, "").split(".").map(Number);
+    for (let i = 0; i < min.length; i++) if (n[i] !== min[i]) return n[i] > min[i];
+    return true;
+  };
+  for (const name of ["@capacitor/android", "@capacitor/ios", "@capacitor/core", "@capacitor/cli"]) {
+    const wanted = pkg.dependencies[name] ?? pkg.devDependencies[name];
+    assert.ok(wanted && atLeast(wanted, [8, 6, 3]), `${name} ${wanted} in mobile/package.json`);
+    assert.ok(atLeast(lock.packages[`node_modules/${name}`].version, [8, 6, 3]), `${name} in mobile/package-lock.json`);
+  }
+  const spm = read("mobile/ios/App/CapApp-SPM/Package.swift").match(/capacitor-swift-pm\.git", exact: "([\d.]+)"/);
+  assert.ok(spm && atLeast(spm[1], [8, 6, 3]), "capacitor-swift-pm in Package.swift");
+  // The emulator smoke test tries the route from inside the running page.
+  assert.match(read("mobile/android/smoke/page-checks.mjs"), /_capacitor_file_\/data\/data\/com\.politiqueci\.app\/shared_prefs/);
+  assert.match(read("mobile/android/smoke/emulator-smoke.sh"), /page-checks\.mjs/);
+});

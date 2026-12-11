@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Smoke test of the Android test app on an emulator (the "android-emulator" job of
 # .github/workflows/mobile.yml). It is the only time the app is seen running before a real phone:
-# install, launch, the site on screen, a politique-ci.com link, a text shared from another app,
+# install, launch, the site on screen and what runs inside it, a politique-ci.com link, a text shared from another app,
 # back on the first screen, dark mode, bigger text, turned sideways, killed in the background for
 # lack of memory, and what the app declares to Android.
 #
@@ -70,21 +70,54 @@ sleep 3
 shot 01-launch
 # On a freshly booted emulator the network can come up after the app: then the "no connection"
 # page shows first and must bring the site back by itself (mobile/www/offline.html).
-# Its quiet probe backs off (2 s doubling to 30 s, 8 s per try when the name does not resolve), so a
-# network that comes up late can take up to about 90 s to be noticed: wait 120 s, and say how long.
+# Its quiet probe backs off (2 s doubling to 30 s, 8 s per try when the name does not resolve), so
+# the site must be back at most 60 s after the phone's network works. The network itself is
+# watched (a ping every 5 s), so a runner whose emulator has no network for minutes is told apart
+# from an app that does not come back: it fails either way, with the reason. At most 240 s.
 T0=$(date +%s)
-JSON=$(wait_page "www.politique-ci.com" 120) || {
-  fail "the site did not load in the web view (still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
-  # What the emulator's network was doing, in the job's log (artifacts are not always readable).
-  note "network: $(adb shell ping -c 1 -W 3 www.politique-ci.com 2>&1 | tr -d '\r' | head -2 | tr '\n' ' ')"
-  adb logcat -d | grep -iE "chromium|LoadGuard|net::ERR|offline" | tail -20 | tee -a "$OUT/summary.txt"
-}
-note "site on screen after $(( $(date +%s) - T0 )) s"
+NET_UP=""
+JSON=""
+SITE=""
+while :; do
+  NOW=$(( $(date +%s) - T0 ))
+  JSON=$(page)
+  if echo "$JSON" | grep -q '"url": *"[^"]*www.politique-ci.com'; then SITE=$NOW; break; fi
+  if [ -z "$NET_UP" ] && [ $((NOW % 5)) -lt 2 ] && adb shell ping -c 1 -W 2 www.politique-ci.com > /dev/null 2>&1; then
+    NET_UP=$NOW
+    note "network works after $NET_UP s"
+  fi
+  if [ -n "$NET_UP" ] && [ $((NOW - NET_UP)) -gt 60 ]; then
+    fail "the site did not come back within 60 s of the network working (still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+    break
+  fi
+  if [ "$NOW" -gt 240 ]; then
+    fail "the emulator had no network for 240 s (runner problem, not the app; still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+    break
+  fi
+  sleep 1
+done
+if [ -z "$SITE" ]; then
+  # What the web view and the offline page did, in the job's log (artifacts are not always readable).
+  adb logcat -d | grep -vE "StrictMode|Cronet" | grep -iE "chromium|LoadGuard|net::ERR|offline|Capacitor" | tail -25 | tee -a "$OUT/summary.txt"
+fi
+note "site on screen after ${SITE:-never} s"
 echo "$JSON" > "$OUT/page-launch.json"
 note "page: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
 sleep 6
 shot 02-site
 [ -n "$(pid)" ] || fail "the app stopped after launch"
+
+note "== Inside the page"
+# The site's view of the app (user agent, bridge, back gesture), the page's width, and that
+# Capacitor's file route hands the page none of the phone's files (page-checks.mjs).
+page > "$OUT/page-devtools.json"
+if command -v node >/dev/null; then
+  node "$(dirname "$0")/page-checks.mjs" "$OUT/page-devtools.json" > "$OUT/page-checks.txt" 2>&1
+  cat "$OUT/page-checks.txt" | tee -a "$OUT/summary.txt"
+  grep -q "^FAIL" "$OUT/page-checks.txt" && fail "inside the page: $(grep -c '^FAIL' "$OUT/page-checks.txt") check(s)"
+else
+  note "(no node on this machine: page checks skipped)"
+fi
 
 note "== Link https://www.politique-ci.com/explorer"
 adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/explorer" "$PKG" > "$OUT/link.txt" 2>&1
