@@ -8,6 +8,8 @@ import { demarcheIn } from "@/lib/demarches-en";
 import { getLang } from "@/lib/lang";
 import { getViewer } from "@/lib/supabase/server";
 import { ModeBadge, ThemeIcon } from "../ui";
+import { JsonLd } from "@/app/components/json-ld";
+import { breadcrumbLd, demarcheLd } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return demarches.map((d) => ({ id: d.id }));
@@ -43,6 +45,7 @@ export default async function DemarchePage({ params }: { params: Promise<{ id: s
 
   return (
     <>
+      <JsonLd data={[breadcrumbLd([{ name: "POLITIQUE", path: "/" }, { name: fr ? "Démarches" : "Procedures", path: "/demarches" }, { name: d.title, path: `/demarches/${d.id}` }]), demarcheLd(d, lang)]} />
       <PageHeader title={fr ? "Démarche" : "Procedure"} back="/demarches" />
       <article className="px-4 pb-6 pt-4">
         <Link href={`/demarches#${d.theme}`} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-orange">
