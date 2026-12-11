@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Smoke test of the Android test app on an emulator (the "android-emulator" job of
 # .github/workflows/mobile.yml). It is the only time the app is seen running before a real phone:
-# install, launch, the site on screen and what runs inside it, a politique-ci.com link, a text shared from another app,
+# install, launch, the site on screen and what runs inside it, a politique-ci.com link, the connection
+# lost and back (the site must return by itself), a text shared from another app,
 # back on the first screen, dark mode, bigger text, turned sideways, killed in the background for
 # lack of memory, and what the app declares to Android.
 #
@@ -34,6 +35,10 @@ page() {
   curl -s --max-time 5 http://127.0.0.1:9222/json || echo "{}"
 }
 
+# Whether the phone's own default connection reaches the internet (Android "validated" it). The
+# emulator answers no ping (no ICMP through its virtual router), so Android's own check is asked.
+net_ok() { adb shell dumpsys connectivity 2>/dev/null | tr -d '\r' | grep -qE "NetworkAgentInfo.*Capabilities: [A-Z_&]*VALIDATED"; }
+
 # Waits until the page's address contains $1 (up to $2 seconds). Prints the last answer.
 wait_page() {
   local want="$1" limit="$2" i json=""
@@ -47,12 +52,20 @@ wait_page() {
 }
 
 adb logcat -c
+adb logcat -b crash -c 2>/dev/null || true
+# The screen stays on: a page whose screen went dark is "hidden" and stops trying to reconnect,
+# which is what a phone does too, but not what is being tested here.
+adb shell svc power stayon true >/dev/null 2>&1 || true
+adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
 
 note "== Device"
 note "$(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r')), $(adb shell wm size | tr -d '\r'), $(adb shell wm density | tr -d '\r' | head -1)"
+
+adb shell dumpsys connectivity > "$OUT/connectivity-start.txt" 2>&1 || true
+note "connection validated at start: $(net_ok && echo yes || echo no) ($(grep -c NetworkAgentInfo "$OUT/connectivity-start.txt") network line(s))"
 
 note "== Install"
 adb install -r -g "$APK" > "$OUT/install.txt" 2>&1 || fail "install: $(tail -1 "$OUT/install.txt")"
@@ -69,11 +82,10 @@ echo "$START" | grep -q "Status: ok" || fail "the app did not start"
 sleep 3
 shot 01-launch
 # On a freshly booted emulator the network can come up after the app: then the "no connection"
-# page shows first and must bring the site back by itself (mobile/www/offline.html).
-# Its quiet probe backs off (2 s doubling to 30 s, 8 s per try when the name does not resolve), so
-# the site must be back at most 60 s after the phone's network works. The network itself is
-# watched (a ping every 5 s), so a runner whose emulator has no network for minutes is told apart
-# from an app that does not come back: it fails either way, with the reason. At most 240 s.
+# page shows first and must bring the site back by itself (mobile/www/offline.html, and the app
+# itself when Android says the connection works again: Reconnect.java). The site must be back at
+# most 45 s after the phone's connection is validated. A runner whose emulator has no connection for
+# minutes is told apart from an app that does not come back: it fails either way, with the reason.
 T0=$(date +%s)
 NET_UP=""
 JSON=""
@@ -82,23 +94,24 @@ while :; do
   NOW=$(( $(date +%s) - T0 ))
   JSON=$(page)
   if echo "$JSON" | grep -q '"url": *"[^"]*www.politique-ci.com'; then SITE=$NOW; break; fi
-  if [ -z "$NET_UP" ] && [ $((NOW % 5)) -lt 2 ] && adb shell ping -c 1 -W 2 www.politique-ci.com > /dev/null 2>&1; then
+  if [ -z "$NET_UP" ] && [ $((NOW % 5)) -lt 2 ] && net_ok; then
     NET_UP=$NOW
-    note "network works after $NET_UP s"
+    note "network works after $NET_UP s (page: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
   fi
-  if [ -n "$NET_UP" ] && [ $((NOW - NET_UP)) -gt 60 ]; then
-    fail "the site did not come back within 60 s of the network working (still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+  if [ -n "$NET_UP" ] && [ $((NOW - NET_UP)) -gt 45 ]; then
+    fail "the site did not come back within 45 s of the phone's connection working (still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
     break
   fi
   if [ "$NOW" -gt 240 ]; then
-    fail "the emulator had no network for 240 s (runner problem, not the app; still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+    fail "the emulator had no working connection for 240 s (runner problem, not the app; still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
     break
   fi
   sleep 1
 done
 if [ -z "$SITE" ]; then
-  # What the web view and the offline page did, in the job's log (artifacts are not always readable).
-  adb logcat -d | grep -vE "StrictMode|Cronet" | grep -iE "chromium|LoadGuard|net::ERR|offline|Capacitor" | tail -25 | tee -a "$OUT/summary.txt"
+  # What the web view, the offline page and the phone did, in the job's log (artifacts are not always readable).
+  note "screen: $(adb shell dumpsys power | tr -d '\r' | grep -m1 -oE 'mWakefulness=[A-Za-z]+')"
+  adb logcat -d | grep -vE "StrictMode|Cronet" | grep -iE "chromium|LoadGuard|PolitiqueReconnect|net::ERR|offline|Capacitor" | tail -25 | tee -a "$OUT/summary.txt"
 fi
 note "site on screen after ${SITE:-never} s"
 echo "$JSON" > "$OUT/page-launch.json"
@@ -126,6 +139,38 @@ JSON=$(wait_page "explorer" 30) || fail "the link did not open /explorer in the 
 note "page: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
 sleep 3
 shot 03-link-explorer
+
+note "== Connection lost, then back"
+# What a member on a 3G link lives every day: the connection drops while they open something, the
+# "no connection" screen shows, and the page must come back by itself once the connection returns
+# (Reconnect.java and mobile/www/offline.html), without a tap.
+adb shell svc wifi disable > /dev/null 2>&1 || true
+adb shell svc data disable > /dev/null 2>&1 || true
+CUT=""
+for i in $(seq 1 20); do if ! net_ok; then CUT=1; break; fi; sleep 1; done
+if [ -z "$CUT" ]; then
+  note "(the emulator kept its connection with Wi-Fi and data off: step skipped)"
+else
+  adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/messages" "$PKG" > /dev/null 2>&1
+  JSON=$(wait_page "offline.html" 40) && note "offline screen: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')" || note "(no offline screen: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+  sleep 2
+  shot 03b-offline
+  adb shell svc wifi enable > /dev/null 2>&1 || true
+  adb shell svc data enable > /dev/null 2>&1 || true
+  T1=$(date +%s)
+  for i in $(seq 1 60); do net_ok && break; sleep 1; done
+  note "connection back after $(( $(date +%s) - T1 )) s"
+  T2=$(date +%s)
+  if JSON=$(wait_page "www.politique-ci.com/[a-z]" 45); then
+    note "site back $(( $(date +%s) - T2 )) s after the connection: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
+  else
+    fail "the site did not come back within 45 s of the connection returning (still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+    adb logcat -d | grep -iE "PolitiqueReconnect|LoadGuard|net::ERR" | tail -10 | tee -a "$OUT/summary.txt"
+  fi
+  shot 03c-back-online
+fi
+adb shell svc wifi enable > /dev/null 2>&1 || true
+adb shell svc data enable > /dev/null 2>&1 || true
 
 note "== Shortcut from the app icon: Publier"
 adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/accueil?publier=1" -n "$PKG/.MainActivity" > /dev/null 2>&1
@@ -221,7 +266,10 @@ grep -E "^ +[A-Za-z.]+/[A-Za-z.$]+ filter|exported=true" "$OUT/package.txt" > "$
 
 note "== Device log"
 adb logcat -d > "$OUT/logcat.txt"
-grep -E "FATAL EXCEPTION|AndroidRuntime" -A 12 "$OUT/logcat.txt" | grep -B2 -A12 "$PKG" > "$OUT/crashes.txt" || true
+# Only this app's own crashes: the crash buffer holds each one with its "Process:" line. (Tools the
+# test itself runs, like "input", start their own runtime and log "AndroidRuntime" lines that are not crashes.)
+adb logcat -b crash -d > "$OUT/crash-buffer.txt" 2>/dev/null || true
+grep -A 14 "FATAL EXCEPTION" "$OUT/crash-buffer.txt" "$OUT/logcat.txt" | grep -B1 -A13 "Process: $PKG" > "$OUT/crashes.txt" || true
 grep -E "ANR in $PKG" "$OUT/logcat.txt" >> "$OUT/crashes.txt" || true
 if [ -s "$OUT/crashes.txt" ]; then fail "crash or ANR (crashes.txt)"; head -30 "$OUT/crashes.txt"; fi
 note "web view console errors: $(grep -c 'chromium.*Uncaught' "$OUT/logcat.txt")"

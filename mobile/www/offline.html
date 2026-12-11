@@ -73,13 +73,29 @@
         later();
       });
   }
+  // The quiet question goes through the web view's own network, which on some phones keeps failing
+  // after the connection is back (it started without one) while a real page load, made by the app
+  // itself, works. So after a few failed questions the page is simply tried, at most every 30 s
+  // (remembered across this page reloading itself after a failed try).
+  var failed = 0;
+  function tryPage() {
+    var last = 0;
+    try { last = +sessionStorage.getItem("politique.offline.tried") || 0; } catch (e) {}
+    if (Date.now() - last < 30000) return false;
+    try { sessionStorage.setItem("politique.offline.tried", String(Date.now())); } catch (e) {}
+    retry();
+    return true;
+  }
   function later() {
+    failed++;
+    if (failed >= 3 && navigator.onLine !== false && tryPage()) return;
     timer = setTimeout(probe, wait);
     wait = Math.min(wait * 2, 30000);
   }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") { wait = 2000; probe(); }
   });
+  failed = -1;
   later();
 </script>
 </body>

@@ -10,6 +10,7 @@ import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.util.Rational;
 import android.view.View;
 import android.view.Window;
@@ -85,6 +86,9 @@ public class MainActivity extends BridgeActivity {
     // Launch
     // ---------------------------------------------------------------------------------------
 
+    private Reconnect reconnect;
+    private long lastNetworkBack;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(PolitiqueAuthPlugin.class);
@@ -122,6 +126,8 @@ public class MainActivity extends BridgeActivity {
         }
         paint(night(getResources().getConfiguration()));
         listenBack();
+        // onStart, right after, starts listening.
+        reconnect = new Reconnect(this, this::networkBack);
 
         if (bubble()) return;
         if (savedInstanceState == null) afterLaunch(launch);
@@ -133,12 +139,40 @@ public class MainActivity extends BridgeActivity {
     public void onStart() {
         super.onStart();
         if (!bubble()) showing++;
+        // Only while the app is on screen: a connection coming back then brings the site back.
+        if (reconnect != null) reconnect.start();
     }
 
     @Override
     public void onStop() {
         if (!bubble()) showing = Math.max(0, showing - 1);
+        if (reconnect != null) reconnect.stop();
         super.onStop();
+    }
+
+    /**
+     * The phone's connection works again (Reconnect.java): if the "no connection" page is on screen,
+     * go back to the page it stands for. Never more than once every few seconds.
+     */
+    private void networkBack() {
+        if (bridge == null || bridge.getWebView() == null || isFinishing()) return;
+        String offline = bridge.getErrorUrl();
+        String url = bridge.getWebView().getUrl();
+        if (offline == null || url == null || !url.startsWith(offline)) return;
+        long now = SystemClock.elapsedRealtime();
+        if (now - lastNetworkBack < 5000) return;
+        lastNetworkBack = now;
+        bridge.getWebView().loadUrl(Shared.SITE + offlineTarget(Uri.parse(url)));
+    }
+
+    /** Where the offline page was going (its ?to=), only a path on the site; the feed otherwise. Same rule as offline.html. */
+    static String offlineTarget(Uri offlinePage) {
+        String to = null;
+        try {
+            to = offlinePage.getQueryParameter("to");
+        } catch (RuntimeException ignored) {}
+        if (to == null || to.length() < 1 || to.charAt(0) != '/' || (to.length() > 1 && (to.charAt(1) == '/' || to.charAt(1) == '\\'))) return "/accueil";
+        return to;
     }
 
     @Override
