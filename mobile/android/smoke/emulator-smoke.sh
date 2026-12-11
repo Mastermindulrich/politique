@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Smoke test of the Android test app on an emulator (the "android-emulator" job of
 # .github/workflows/mobile.yml). It is the only time the app is seen running before a real phone:
-# install, launch, the site on screen, a politique-ci.com link, a text shared from another app,
+# install, launch, the site on screen and what runs inside it, a politique-ci.com link, a text shared from another app,
 # back on the first screen, dark mode, bigger text, turned sideways, killed in the background for
 # lack of memory, and what the app declares to Android.
 #
@@ -85,6 +85,18 @@ note "page: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
 sleep 6
 shot 02-site
 [ -n "$(pid)" ] || fail "the app stopped after launch"
+
+note "== Inside the page"
+# The site's view of the app (user agent, bridge, back gesture), the page's width, and that
+# Capacitor's file route hands the page none of the phone's files (page-checks.mjs).
+page > "$OUT/page-devtools.json"
+if command -v node >/dev/null; then
+  node "$(dirname "$0")/page-checks.mjs" "$OUT/page-devtools.json" > "$OUT/page-checks.txt" 2>&1
+  cat "$OUT/page-checks.txt" | tee -a "$OUT/summary.txt"
+  grep -q "^FAIL" "$OUT/page-checks.txt" && fail "inside the page: $(grep -c '^FAIL' "$OUT/page-checks.txt") check(s)"
+else
+  note "(no node on this machine: page checks skipped)"
+fi
 
 note "== Link https://www.politique-ci.com/explorer"
 adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/explorer" "$PKG" > "$OUT/link.txt" 2>&1
