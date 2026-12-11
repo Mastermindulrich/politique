@@ -279,12 +279,22 @@ export const AEJ = {
 export const aejUrl = (n: number) => (n > 1 ? `${AEJ.list}&page=${n}` : AEJ.list);
 
 type AejOffer = {
-  reference?: string; slug?: string; titre?: string; entreprise?: string | null; type_contrat?: string | null; secteur?: string | null;
-  niveau_etude?: string | null; experience?: string | null; localisation?: string | null; date_publication?: string | null;
+  reference?: string | number; slug?: string; titre?: string | number; entreprise?: string | null; type_contrat?: string | null; secteur?: string | null;
+  niveau_etude?: string | number | null; experience?: string | number | null; localisation?: string | null; date_publication?: string | null;
   date_fin?: string | null; nombre_places?: number | null;
 };
 
+/** AEJ fields come as text, numbers or null ("experience": 2). */
+const str = (v: unknown) => (v === null || v === undefined ? "" : String(v)).trim();
 const isoDay = (s: string | null | undefined) => (s && /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : null);
+
+/** "2" years as "2 ans d'expérience"; text kept as given. */
+function experienceLine(v: unknown) {
+  const t = str(v);
+  if (!t || t === "0") return null;
+  if (/^\d+$/.test(t)) return `${t} an${t === "1" ? "" : "s"} d'expérience`;
+  return t.slice(0, 120);
+}
 
 /** The offers of one AEJ list page, and how many pages the list has. */
 export function parseAejList(html: string): { jobs: ImportedJob[]; pages: number } {
@@ -294,15 +304,15 @@ export function parseAejList(html: string): { jobs: ImportedJob[]; pages: number
   try { offres = JSON.parse(decode(raw))?.props?.offres; } catch { return { jobs: [], pages: 0 }; }
   const jobs: ImportedJob[] = [];
   for (const o of offres?.data ?? []) {
-    const ref = (o.reference || o.slug || "").trim();
-    const title = tidyTitle((o.titre ?? "").trim()).slice(0, 160);
+    const ref = str(o.reference) || str(o.slug);
+    const title = tidyTitle(str(o.titre)).slice(0, 160);
     if (!ref || title.length < 3) continue;
     const url = `https://agenceemploijeunes.ci/offres-emploi/${encodeURIComponent(ref)}`;
-    const contract = (o.type_contrat ?? "").trim() || null;
-    const named = (o.entreprise ?? "").trim();
+    const contract = str(o.type_contrat) || null;
+    const named = str(o.entreprise);
     // A third of the offers keep the employer's name for the agency: they stay, said as such.
     const organisation = (named && !/^entreprise confidentielle$/i.test(named) ? named : "Entreprise confidentielle (via l'AEJ)").slice(0, 160);
-    const placed = placeInText(o.localisation ?? null);
+    const placed = placeInText(str(o.localisation) || null);
     const kind = /stage/i.test(contract ?? "") ? "stage" : kindFor(title, contract);
     const posts = o.nombre_places && o.nombre_places > 1 ? ` (${o.nombre_places} postes)` : "";
     jobs.push({
@@ -312,13 +322,13 @@ export function parseAejList(html: string): { jobs: ImportedJob[]; pages: number
       organisation,
       source_url: url,
       url,
-      description: excerpt(`${organisation} ${kind === "stage" ? "propose un stage" : "recrute"} via l'Agence Emploi Jeunes : ${title}${posts}${placed.place ? `, ${placed.place}` : ""}${o.secteur ? `. Secteur : ${o.secteur.toLowerCase()}` : ""}. Détails et candidature sur le site de l'AEJ.`, 300),
-      education: (o.niveau_etude ?? "").trim().slice(0, 120) || null,
-      experience: (o.experience ?? "").trim().slice(0, 120) || null,
+      description: excerpt(`${organisation} ${kind === "stage" ? "propose un stage" : "recrute"} via l'Agence Emploi Jeunes : ${title}${posts}${placed.place ? `, ${placed.place}` : ""}${str(o.secteur) ? `. Secteur : ${str(o.secteur).toLowerCase()}` : ""}. Détails et candidature sur le site de l'AEJ.`, 300),
+      education: str(o.niveau_etude).slice(0, 120) || null,
+      experience: experienceLine(o.experience),
       contract: contract ? contract.slice(0, 80) : null,
       ...placed,
-      published_on: isoDay(o.date_publication),
-      deadline: isoDay(o.date_fin),
+      published_on: isoDay(str(o.date_publication)),
+      deadline: isoDay(str(o.date_fin)),
     });
   }
   return { jobs, pages: offres?.last_page ?? 1 };

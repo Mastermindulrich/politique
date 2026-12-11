@@ -91,8 +91,10 @@ const budget = () => Number(process.env.JOBS_FIRECRAWL_BUDGET || 7);
  */
 export async function boardPage(url: string): Promise<{ html: string; via: "direct" | "firecrawl" }> {
   let status = 0;
+  let why = "";
   try {
-    const res = await fetch(url, { headers: { "user-agent": UA, "accept-language": "fr" }, cache: "no-store", signal: AbortSignal.timeout(15_000) });
+    // Educarriere's pages are ~350 KB from a slow server: give them time.
+    const res = await fetch(url, { headers: { "user-agent": UA, "accept-language": "fr" }, cache: "no-store", signal: AbortSignal.timeout(30_000) });
     status = res.status;
     if (res.ok) {
       const html = await res.text();
@@ -100,20 +102,21 @@ export async function boardPage(url: string): Promise<{ html: string; via: "dire
       if (!/cf-chl|challenge-platform|Just a moment\.\.\./i.test(html.slice(0, 4000))) return { html, via: "direct" };
       status = 403;
     }
-  } catch { status = 0; }
+  } catch (e) { status = 0; why = (e as Error)?.name || String(e); }
+  const direct = `direct ${status || why || "failed"}`;
   const key = process.env.FIRECRAWL_API_KEY;
-  if (!key) throw new Error(`http ${status || "timeout"} (no FIRECRAWL_API_KEY)`);
-  if (paid >= budget()) throw new Error(`http ${status}, Firecrawl budget reached (${paid})`);
+  if (!key) throw new Error(`${direct} (no FIRECRAWL_API_KEY)`);
+  if (paid >= budget()) throw new Error(`${direct}, Firecrawl budget reached (${paid})`);
   paid++;
   const res = await fetch("https://api.firecrawl.dev/v2/scrape", {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
     body: JSON.stringify({ url, formats: ["rawHtml"], onlyMainContent: false, maxAge: 3 * 3_600_000, blockAds: true }),
-    signal: AbortSignal.timeout(60_000),
-  });
+    signal: AbortSignal.timeout(90_000),
+  }).catch((e) => { throw new Error(`${direct}, firecrawl ${(e as Error)?.name || e}`); });
   const body = (await res.json().catch(() => null)) as { success?: boolean; data?: { rawHtml?: string; metadata?: { statusCode?: number } }; error?: string } | null;
   const html = body?.data?.rawHtml;
-  if (!res.ok || !html || (body?.data?.metadata?.statusCode ?? 200) >= 400) throw new Error(`firecrawl ${res.status} ${body?.error ?? body?.data?.metadata?.statusCode ?? ""}`.trim());
+  if (!res.ok || !html || (body?.data?.metadata?.statusCode ?? 200) >= 400) throw new Error(`${direct}, firecrawl ${res.status} ${body?.error ?? body?.data?.metadata?.statusCode ?? ""}`.trim());
   return { html, via: "firecrawl" };
 }
 
