@@ -1,4 +1,4 @@
-import { EDUCARRIERE, EMPLOI_CI, emploiCiPages, parseEducarriereList, parseEmploiCiList, sameOfferKey, type ImportedJob } from "@/lib/jobs-source";
+import { AEJ, aejUrl, EDUCARRIERE, educarrierePages, educarriereUrl, EMPLOI_CI, emploiCiPages, parseAejList, parseEducarriereList, parseEmploiCiList, sameOfferKey, type ImportedJob } from "@/lib/jobs-source";
 import { createServiceClient } from "@/lib/supabase/server";
 
 // Server-only: writes with the service key. Callers check who is asking (the daily job with its secret).
@@ -8,34 +8,57 @@ const UA = "Mozilla/5.0 (compatible; POLITIQUE/1.0; +https://www.politique-ci.co
 const STALE_DAYS = 21;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** Split for PostgREST: a thousand ids in one "in (...)" makes a URL too long. */
+const chunks = <T,>(list: T[], size = 150) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, (i + 1) * size));
+
+/** Fields a board may change on an offer it republishes. */
+const KEPT = ["title", "organisation", "description", "contract", "education", "experience", "place", "commune_id", "areas", "published_on", "deadline"] as const;
+const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+
 /** Stores a batch of indexed offers: new ones are added, known ones refreshed, closed ones left closed. */
 export async function storeJobs(jobs: ImportedJob[], source: { label: string; applyHow: string; trackSeen?: boolean }) {
   const svc = createServiceClient();
   if (!svc) return { ok: false as const, error: "config" };
+  jobs = [...new Map(jobs.map((j) => [j.external_id, j])).values()];
   if (!jobs.length) return { ok: true as const, added: 0, seen: 0, duplicates: 0 };
   const now = new Date().toISOString();
-  const ids = jobs.map((j) => j.external_id);
-  const { data: known } = await svc.from("opportunities").select("external_id").in("external_id", ids);
-  const have = new Set((known ?? []).map((r: { external_id: string }) => r.external_id));
-  // A board we only read the first page of (Educarriere) can't say an offer is gone: those close by
-  // their date, so they don't carry a "last seen" for the three-week rule.
+  const known = new Map<string, Record<string, unknown>>();
+  for (const part of chunks(jobs.map((j) => j.external_id))) {
+    const { data, error } = await svc.from("opportunities").select(`external_id, ${KEPT.join(", ")}`).in("external_id", part);
+    if (error) return { ok: false as const, error: error.message };
+    for (const r of (data ?? []) as unknown as Record<string, unknown>[]) known.set(String(r.external_id), r);
+  }
+  // A board we don't read whole every day can't say an offer is gone: those close by their date,
+  // so they don't carry a "last seen" for the three-week rule.
   const seen = source.trackSeen === false ? null : now;
   // The same offer already open from another board is not added twice.
   const since = new Date(Date.now() - 45 * 86_400_000).toISOString();
   const { data: others } = await svc.from("opportunities").select("title, organisation")
-    .eq("status", "open").not("external_id", "is", null).neq("source_label", source.label).gte("created_at", since);
+    .eq("status", "open").not("external_id", "is", null).neq("source_label", source.label).gte("created_at", since).limit(5000);
   const dup = new Set((others ?? []).map((r: { title: string; organisation: string }) => sameOfferKey(r.title, r.organisation)));
-  const fresh = jobs.filter((j) => !have.has(j.external_id) && !dup.has(sameOfferKey(j.title, j.organisation)));
-  if (fresh.length) {
-    const { error } = await svc.from("opportunities").insert(fresh.map((j) => ({ ...j, source_label: source.label, apply_how: source.applyHow, last_seen_at: seen })));
+  const fresh = jobs.filter((j) => !known.has(j.external_id) && !dup.has(sameOfferKey(j.title, j.organisation)));
+  for (const part of chunks(fresh, 200)) {
+    const { error } = await svc.from("opportunities").insert(part.map((j) => ({ ...j, source_label: source.label, apply_how: source.applyHow, last_seen_at: seen })));
     if (error) return { ok: false as const, error: error.message };
   }
-  // Known offers: still on the board. The date moves when the board republishes them; a member's or a
-  // moderator's "closed" stays.
-  for (const j of jobs.filter((x) => have.has(x.external_id))) {
-    await svc.from("opportunities").update({ ...(seen ? { last_seen_at: seen } : {}), ...(j.deadline ? { deadline: j.deadline } : {}), title: j.title, organisation: j.organisation, description: j.description, contract: j.contract, education: j.education, experience: j.experience, place: j.place, commune_id: j.commune_id, areas: j.areas, published_on: j.published_on }).eq("external_id", j.external_id);
+  // Known offers: still on the board. Only what changed is written (a full board is ~1,000 offers a
+  // day). The date moves when the board republishes them; a member's or a moderator's "closed" stays.
+  let refreshed = 0;
+  for (const j of jobs) {
+    const was = known.get(j.external_id);
+    if (!was) continue;
+    const patch: Record<string, unknown> = {};
+    for (const k of KEPT) {
+      const v = (j as Record<string, unknown>)[k];
+      if (k === "deadline" && !v) continue;
+      if (!same(v, was[k])) patch[k] = v ?? null;
+    }
+    if (seen) patch.last_seen_at = seen;
+    if (!Object.keys(patch).length) continue;
+    await svc.from("opportunities").update(patch).eq("external_id", j.external_id);
+    refreshed++;
   }
-  return { ok: true as const, added: fresh.length, seen: jobs.filter((j) => have.has(j.external_id)).length, duplicates: jobs.length - fresh.length - have.size };
+  return { ok: true as const, added: fresh.length, seen: known.size, refreshed, duplicates: jobs.length - fresh.length - known.size };
 }
 
 /** Closes indexed offers their board no longer lists, and offers whose date has passed. */
@@ -144,15 +167,53 @@ export async function importEmploiCi(opts: { newest?: number; turn?: number; day
   return { ok: true as const, pages: read, of: total, via: [...vias], added: stored.added, seen: stored.seen };
 }
 
-/** Educarriere: its first page holds the latest ~28 offers; read once a day it catches what came out. */
-export async function importEducarriere() {
+/** Educarriere: the whole list (~61 pages, ~970 open offers), newest first. */
+export async function importEducarriere(opts: { deadline?: number } = {}) {
+  return readWholeBoard({ label: EDUCARRIERE.label, applyHow: EDUCARRIERE.applyHow, url: educarriereUrl, parse: (html) => ({ jobs: parseEducarriereList(html), pages: educarrierePages(html) }), deadline: opts.deadline });
+}
+
+/** Agence Emploi Jeunes: the whole list (~18 pages of 12), read the same way. */
+export async function importAej(opts: { deadline?: number } = {}) {
+  return readWholeBoard({ label: AEJ.label, applyHow: AEJ.applyHow, url: aejUrl, parse: parseAejList, deadline: opts.deadline });
+}
+
+/**
+ * A board that lists only open offers, each with its closing date (Educarriere, AEJ). Read directly
+ * (free), the whole list is read every day, a second apart. When the board refuses our server, its pages
+ * come through Firecrawl at a credit each: then the newest pages are read until one brings nothing new,
+ * three pages at most (each board has its own run, so a day stays under ~10 credits). Pages stop being read past `deadline` (ms timestamp), so the run
+ * stays inside the function's time limit; what was read is still stored.
+ */
+async function readWholeBoard(b: { label: string; applyHow: string; url: (n: number) => string; parse: (html: string) => { jobs: ImportedJob[]; pages: number }; deadline?: number }) {
+  const deadline = b.deadline ?? Date.now() + 200_000;
   let got;
-  try { got = await boardPage(EDUCARRIERE.list); } catch (e) { return { ok: false as const, error: String(e) }; }
-  const jobs = parseEducarriereList(got.html);
-  if (jobs.length < 5) return { ok: false as const, error: `unreadable (${got.via})` };
-  const stored = await storeJobs(jobs, { label: EDUCARRIERE.label, applyHow: EDUCARRIERE.applyHow, trackSeen: false });
+  try { got = await boardPage(b.url(1)); } catch (e) { return { ok: false as const, error: String(e) }; }
+  const first = b.parse(got.html);
+  if (first.jobs.length < 5) return { ok: false as const, error: `unreadable (${got.via})` };
+  const total = Math.min(Math.max(first.pages, 1), 120);
+  const jobs = [...first.jobs];
+  const vias = new Set<string>([got.via]);
+  let read = 1;
+  const svc = createServiceClient();
+  for (let n = 2; n <= total && Date.now() < deadline; n++) {
+    await sleep(1_000);
+    let page;
+    try { page = await boardPage(b.url(n)); } catch { break; }
+    vias.add(page.via);
+    const list = b.parse(page.html).jobs;
+    if (!list.length) break;
+    jobs.push(...list);
+    read = n;
+    // Paid pages: stop once a page brings nothing we don't already have.
+    if (page.via === "firecrawl" && svc) {
+      if (paid >= Math.min(budget(), 3)) break;
+      const { data } = await svc.from("opportunities").select("external_id").in("external_id", list.map((j) => j.external_id));
+      if ((data?.length ?? 0) >= list.length) break;
+    }
+  }
+  const stored = await storeJobs(jobs, { label: b.label, applyHow: b.applyHow, trackSeen: false });
   if (!stored.ok) return stored;
-  return { ok: true as const, via: got.via, read: jobs.length, added: stored.added, duplicates: stored.duplicates };
+  return { ok: true as const, via: [...vias], pages: read, of: total, read: new Set(jobs.map((j) => j.external_id)).size, added: stored.added, refreshed: stored.refreshed, duplicates: stored.duplicates };
 }
 
 /** Firecrawl credits this run used; a run starts from zero (a warm server keeps module state). */

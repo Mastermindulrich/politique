@@ -1,7 +1,7 @@
 // Run: node --experimental-strip-types --import ./tests/alias-loader.mjs tests/jobs.test.mts
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { cleanExcerpt, emploiCiPages, excerpt, kindFor, parseEducarriereList, parseEmploiCiList, placeFor, placeInText, sameOfferKey, splitTitle, tidyTitle } from "../lib/jobs-source.ts";
+import { cleanExcerpt, educarrierePages, educarriereUrl, aejUrl, emploiCiPages, excerpt, kindFor, parseAejList, parseEducarriereList, parseEmploiCiList, placeFor, placeInText, sameOfferKey, splitTitle, tidyTitle } from "../lib/jobs-source.ts";
 import { contactEmail, contactPhone, daysLeft, postedAgo } from "../lib/everyday.ts";
 
 const html = readFileSync(new URL("./fixtures/emploici-list.html", import.meta.url), "utf8");
@@ -108,6 +108,34 @@ ok("Educarriere: internships, places as communes, our own short line", () => {
   assert.equal(ci.commune_id, null); assert.equal(ci.areas, null);
   assert.ok(placeInText("Abidjan, Zone Industrielle de Yopougon").commune_id);
   for (const j of edu) assert.match(j.description, /Educarriere/);
+});
+ok("Educarriere: the paged list, each offer shown twice counted once", () => {
+  const card = readFileSync(new URL("./fixtures/educarriere-list.html", import.meta.url), "utf8");
+  const twice = `${card}${card}<span style="x">Page <span style="color:#ff9900;">5</span> sur 61</span>`;
+  assert.equal(parseEducarriereList(twice).length, edu.length);
+  assert.equal(educarrierePages(twice), 61);
+  assert.equal(educarrierePages("<p>nothing</p>"), 1);
+  assert.equal(educarriereUrl(1), "https://emploi.educarriere.ci/index.php/emploi-accueil");
+  assert.equal(educarriereUrl(7), "https://emploi.educarriere.ci/index.php/emploi-accueil?page=7");
+});
+const aej = parseAejList(readFileSync(new URL("./fixtures/aej-list.html", import.meta.url), "utf8"));
+ok("AEJ: offers read from the page's data, same ids as the rows added by hand", () => {
+  assert.equal(aej.pages, 18);
+  assert.equal(aej.jobs.length, 2);
+  const [a, b] = aej.jobs;
+  assert.equal(a.external_id, "web:aej-adja-182158-12-2026");
+  assert.equal(a.url, "https://agenceemploijeunes.ci/offres-emploi/ADJA-182158-12-2026");
+  assert.equal(a.kind, "stage");
+  assert.equal(a.deadline, "2026-12-23");
+  assert.equal(a.published_on, "2026-12-09");
+  assert.equal(a.education, "BAC+2");
+  assert.ok(a.commune_id, "Bingerville is a commune");
+  assert.match(a.description, /2 postes/);
+  assert.equal(b.organisation, "Entreprise confidentielle (via l'AEJ)");
+  assert.equal(b.kind, "emploi");
+  assert.equal(b.title, "Comptable");
+  assert.deepEqual(parseAejList("<html></html>"), { jobs: [], pages: 0 });
+  assert.equal(aejUrl(3), "https://agenceemploijeunes.ci/offres-emploi?show_all=1&page=3");
 });
 ok("titles: shouting and lost brackets tidied; same offer on two boards matches", () => {
   assert.equal(tidyTitle("RESPONSABLE STOCKS PRODUITS FINIS"), "Responsable stocks produits finis");

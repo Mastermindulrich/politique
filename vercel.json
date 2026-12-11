@@ -4,6 +4,8 @@
   "crons": [
     { "path": "/api/cron/daily", "schedule": "0 7 * * *" },
     { "path": "/api/cron/pharmacies", "schedule": "0 13 * * *" },
-    { "path": "/api/cron/jobs", "schedule": "30 5 * * *" }
+    { "path": "/api/cron/jobs?board=emploici", "schedule": "30 5 * * *" },
+    { "path": "/api/cron/jobs?board=educarriere", "schedule": "35 5 * * *" },
+    { "path": "/api/cron/jobs?board=aej", "schedule": "40 5 * * *" }
   ]
 }

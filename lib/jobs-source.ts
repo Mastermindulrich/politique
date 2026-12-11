@@ -16,9 +16,12 @@ export const EMPLOI_CI = {
 // Educarriere (emploi.educarriere.ci, 2026-12-09): no robots.txt, so nothing is restricted; we keep the
 // same index rules as for Emploi.ci. Its cards carry title, employer, place, contract, date and deadline,
 // but no excerpt, so the description is a line of ours.
+// Its "page/all" list ignores ?page=N (the pager is drawn by script), but the list behind it,
+// index.php/emploi-accueil?page=N, is plain HTML: ~61 pages of 32 cards, each offer shown twice, about
+// 970 open offers in all (2026-12-10).
 export const EDUCARRIERE = {
   label: "Educarriere",
-  list: "https://emploi.educarriere.ci/page/all",
+  list: "https://emploi.educarriere.ci/index.php/emploi-accueil",
   applyHow: "Candidature sur Educarriere : ouvrir l'offre et suivre la procédure donnée par l'employeur. Aucun frais à payer.",
 } as const;
 
@@ -217,10 +220,14 @@ const frDate = (s: string | undefined) => {
 /** Every offer card ("ej-card") of an Educarriere listing page. Featured tiles at the top are left out. */
 export function parseEducarriereList(html: string): ImportedJob[] {
   const out: ImportedJob[] = [];
+  const done = new Set<string>();
   for (const card of html.split(/<div class="ej-card"/).slice(1)) {
     const link = card.match(/<a href="(https:\/\/emploi\.educarriere\.ci\/offre-(\d+)-[^"]+\.html)"[^>]*class="ej-poste"[^>]*>([\s\S]*?)<\/a>/);
     if (!link) continue;
     const [, url, id, rawTitle] = link;
+    // The list shows every offer twice.
+    if (done.has(id)) continue;
+    done.add(id);
     const title = tidyTitle(text(rawTitle).replace(/\\+/g, "").replace(/\.\.\.$/, "…")).slice(0, 160);
     if (title.length < 3) continue;
     // The board stores some names with escaped quotes ("COTE D\\\\'IVOIRE").
@@ -250,6 +257,71 @@ export function parseEducarriereList(html: string): ImportedJob[] {
     });
   }
   return out;
+}
+
+export const educarriereUrl = (n: number) => (n > 1 ? `${EDUCARRIERE.list}?page=${n}` : EDUCARRIERE.list);
+
+/** Number of Educarriere listing pages ("Page 1 sur 61"). */
+export function educarrierePages(html: string) {
+  const m = html.match(/Page\s*<span[^>]*>\s*\d+\s*<\/span>\s*sur\s*(\d+)/);
+  return m ? Number(m[1]) : 1;
+}
+
+// Agence Emploi Jeunes (agenceemploijeunes.ci, the state's youth employment agency, 2026-12-10): robots.txt
+// allows everything. Its list (12 offers a page, ~18 pages) carries its data as JSON in the page
+// (data-page): reference, title, employer, contract, studies, place, dates and number of posts.
+// Applying is free, with an AEJ account, on the offer's page.
+export const AEJ = {
+  label: "Agence Emploi Jeunes (AEJ)",
+  list: "https://agenceemploijeunes.ci/offres-emploi?show_all=1",
+  applyHow: "Candidature sur le site de l'Agence Emploi Jeunes : créer un compte AEJ (gratuit), ouvrir l'offre et cliquer sur « Postuler ». Aucun frais à payer.",
+} as const;
+export const aejUrl = (n: number) => (n > 1 ? `${AEJ.list}&page=${n}` : AEJ.list);
+
+type AejOffer = {
+  reference?: string; slug?: string; titre?: string; entreprise?: string | null; type_contrat?: string | null; secteur?: string | null;
+  niveau_etude?: string | null; experience?: string | null; localisation?: string | null; date_publication?: string | null;
+  date_fin?: string | null; nombre_places?: number | null;
+};
+
+const isoDay = (s: string | null | undefined) => (s && /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : null);
+
+/** The offers of one AEJ list page, and how many pages the list has. */
+export function parseAejList(html: string): { jobs: ImportedJob[]; pages: number } {
+  const raw = html.match(/data-page="([^"]*)"/)?.[1];
+  if (!raw) return { jobs: [], pages: 0 };
+  let offres: { data?: AejOffer[]; last_page?: number } | undefined;
+  try { offres = JSON.parse(decode(raw))?.props?.offres; } catch { return { jobs: [], pages: 0 }; }
+  const jobs: ImportedJob[] = [];
+  for (const o of offres?.data ?? []) {
+    const ref = (o.reference || o.slug || "").trim();
+    const title = tidyTitle((o.titre ?? "").trim()).slice(0, 160);
+    if (!ref || title.length < 3) continue;
+    const url = `https://agenceemploijeunes.ci/offres-emploi/${encodeURIComponent(ref)}`;
+    const contract = (o.type_contrat ?? "").trim() || null;
+    const named = (o.entreprise ?? "").trim();
+    // A third of the offers keep the employer's name for the agency: they stay, said as such.
+    const organisation = (named && !/^entreprise confidentielle$/i.test(named) ? named : "Entreprise confidentielle (via l'AEJ)").slice(0, 160);
+    const placed = placeInText(o.localisation ?? null);
+    const kind = /stage/i.test(contract ?? "") ? "stage" : kindFor(title, contract);
+    const posts = o.nombre_places && o.nombre_places > 1 ? ` (${o.nombre_places} postes)` : "";
+    jobs.push({
+      external_id: `web:aej-${ref.toLowerCase()}`,
+      kind,
+      title,
+      organisation,
+      source_url: url,
+      url,
+      description: excerpt(`${organisation} ${kind === "stage" ? "propose un stage" : "recrute"} via l'Agence Emploi Jeunes : ${title}${posts}${placed.place ? `, ${placed.place}` : ""}${o.secteur ? `. Secteur : ${o.secteur.toLowerCase()}` : ""}. Détails et candidature sur le site de l'AEJ.`, 300),
+      education: (o.niveau_etude ?? "").trim().slice(0, 120) || null,
+      experience: (o.experience ?? "").trim().slice(0, 120) || null,
+      contract: contract ? contract.slice(0, 80) : null,
+      ...placed,
+      published_on: isoDay(o.date_publication),
+      deadline: isoDay(o.date_fin),
+    });
+  }
+  return { jobs, pages: offres?.last_page ?? 1 };
 }
 
 /** Same offer posted on two boards: same title and employer, case and accents aside. */
