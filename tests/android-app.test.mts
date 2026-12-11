@@ -284,6 +284,31 @@ test("the no-connection page comes back by itself, even when the phone believes 
   assert.ok(read("public/icons/icon-192.png").length > 0);
 });
 
+test("a connection coming back brings the site back from the no-connection screen", () => {
+  const manifest = read("mobile/android/app/src/main/AndroidManifest.xml");
+  // Granted at install: the web view follows network changes, and the app hears the connection return.
+  assert.match(manifest, /android\.permission\.ACCESS_NETWORK_STATE/);
+  const reconnect = read("mobile/android/app/src/main/java/com/politiqueci/app/Reconnect.java");
+  assert.match(reconnect, /registerDefaultNetworkCallback\(this\)/);
+  assert.match(reconnect, /NET_CAPABILITY_VALIDATED/);
+  // Only a change ("did not work, works now"), so a site that is down never reloads in a loop.
+  assert.match(reconnect, /if \(now && !before\)/);
+  const main = read("mobile/android/app/src/main/java/com/politiqueci/app/MainActivity.java");
+  // Listening only while on screen, and only the offline page is replaced, at most every 5 s.
+  assert.match(main, /onStart\(\) \{[^}]*reconnect\.start\(\)/);
+  assert.match(main, /onStop\(\) \{[^}]*reconnect\.stop\(\)/);
+  assert.match(main, /!url\.startsWith\(offline\)\) return;/);
+  assert.match(main, /now - lastNetworkBack < 5000/);
+  // The page it goes back to follows offline.html's rule: a path on the site, never another host.
+  assert.match(main, /to\.charAt\(0\) != '\/'/);
+  const page = read("mobile/www/offline.html");
+  // After a few failed quiet probes the page itself is tried, at most every 30 s.
+  assert.match(page, /failed >= 3 && navigator\.onLine !== false && tryPage\(\)/);
+  assert.match(page, /Date\.now\(\) - last < 30000/);
+  // The emulator test cuts the connection and expects the site back by itself.
+  assert.match(read("mobile/android/smoke/emulator-smoke.sh"), /== Connection lost, then back/);
+});
+
 test("the share sheet only takes photos the sharing app hands over, never one of this app's own files", () => {
   const share = read("mobile/android/app/src/main/java/com/politiqueci/app/ShareActivity.java");
   // Every shared address goes through the check before it is opened.

@@ -229,6 +229,10 @@
     </queries>
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Knowing when the connection comes back (granted at install, no prompt): the web view then
+         follows network changes itself, and the "no connection" screen brings the site back at once
+         (Reconnect.java). -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Ringing call screen over the lock screen. -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
