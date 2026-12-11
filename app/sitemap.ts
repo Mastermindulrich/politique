@@ -3,18 +3,60 @@ import { site } from "@/lib/content";
 import { library } from "@/lib/library";
 import { showcases } from "@/lib/communes";
 import { demarches } from "@/lib/demarches";
+import { createPublicClient, supabaseConfigured } from "@/lib/supabase/server";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Rebuilt at most once an hour: new élus and job offers reach Google without a deploy.
+export const revalidate = 3600;
+
+type Entry = MetadataRoute.Sitemap[number];
+
+/**
+ * Pages anyone can read without an account, the ones Google should know about.
+ * Fixed pages come from the code; each élu's page and each open job offer come from the
+ * database (public rows only, read signed out). If the database does not answer, the fixed
+ * pages are still listed.
+ */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  return [
-    { url: `${site.origin}/`, lastModified: now, alternates: { languages: { fr: `${site.origin}/`, en: `${site.origin}/en` } } },
-    { url: `${site.origin}/en`, lastModified: now, alternates: { languages: { fr: `${site.origin}/`, en: `${site.origin}/en` } } },
-    { url: `${site.origin}/elus`, lastModified: now },
-    { url: `${site.origin}/bibliotheque`, lastModified: now },
-    { url: `${site.origin}/demarches`, lastModified: now },
-    ...demarches.map((d) => ({ url: `${site.origin}/demarches/${d.id}`, lastModified: now })),
-    { url: `${site.origin}/decouvertes`, lastModified: now },
-    ...showcases.map((s) => ({ url: `${site.origin}/decouvertes/${s.slug}`, lastModified: now })),
-    ...library.map((e) => ({ url: `${site.origin}/bibliotheque/${e.id}`, lastModified: now })),
+  const page = (path: string, priority: number, changeFrequency: Entry["changeFrequency"] = "weekly"): Entry => ({
+    url: `${site.origin}${path}`,
+    lastModified: now,
+    changeFrequency,
+    priority,
+  });
+  const fixed: MetadataRoute.Sitemap = [
+    { ...page("/", 1, "daily"), alternates: { languages: { fr: `${site.origin}/`, en: `${site.origin}/en` } } },
+    { ...page("/en", 0.8, "daily"), alternates: { languages: { fr: `${site.origin}/`, en: `${site.origin}/en` } } },
+    page("/elus", 0.9),
+    page("/decouvertes", 0.8),
+    page("/demarches", 0.9),
+    page("/demarches/emplois", 0.8, "daily"),
+    page("/demarches/elections", 0.6, "monthly"),
+    page("/bibliotheque", 0.7),
+    page("/regles", 0.3, "monthly"),
+    page("/confidentialite", 0.3, "monthly"),
+    ...demarches.map((d) => page(`/demarches/${d.id}`, 0.7, "monthly")),
+    ...showcases.map((s) => page(`/decouvertes/${s.slug}`, 0.6, "monthly")),
+    ...library.map((e) => page(`/bibliotheque/${e.id}`, 0.5, "monthly")),
   ];
+  return [...fixed, ...(await fromDatabase())];
+}
+
+async function fromDatabase(): Promise<MetadataRoute.Sitemap> {
+  if (!supabaseConfigured) return [];
+  try {
+    const db = createPublicClient();
+    const [officials, jobs] = await Promise.all([
+      db.from("officials").select("id, updated_at").order("full_name").limit(5000),
+      db.from("opportunities").select("id, created_at").eq("status", "open").eq("is_hidden", false).order("created_at", { ascending: false }).limit(2000),
+    ]);
+    const out: MetadataRoute.Sitemap = [];
+    for (const o of (officials.data ?? []) as { id: string; updated_at: string | null }[])
+      out.push({ url: `${site.origin}/elus/${o.id}`, lastModified: o.updated_at ? new Date(o.updated_at) : undefined, changeFrequency: "weekly", priority: 0.6 });
+    for (const j of (jobs.data ?? []) as { id: string; created_at: string }[])
+      out.push({ url: `${site.origin}/demarches/emplois/${j.id}`, lastModified: new Date(j.created_at), changeFrequency: "weekly", priority: 0.5 });
+    return out;
+  } catch {
+    return [];
+  }
 }

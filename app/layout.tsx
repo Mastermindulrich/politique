@@ -47,7 +47,16 @@ export const metadata: Metadata = {
     alternateLocale: "en_US",
   },
   twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  // Each page names its own address as the one to index ("./" = this page, without ?tab= or ?tri=),
+  // so Google does not split one page into several copies. Pages with their own alternates win.
+  alternates: { canonical: "./" },
+  // Search Console / Bing Webmaster ownership tags, set on Vercel when the owner verifies the site
+  // with the "HTML tag" method (the DNS method needs nothing here).
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 // The root layout reads no cookie on the server, so public pages can be served from the

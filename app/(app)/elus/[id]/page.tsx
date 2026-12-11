@@ -40,8 +40,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const o = await getOfficial(id);
   const lang = await getLang();
   if (!o) return { title: lang === "fr" ? "Élu" : "Official" };
-  if (lang === "en") return { title: `${o.full_name} — ${officialTitle(o.title, lang) ?? "Official"}`, description: `Public questions, promises and live sessions of ${o.full_name} on POLITIQUE.` };
-  return { title: `${o.full_name} — ${o.title ?? "Élu"}`, description: `Interpellations, promesses et permanences de ${o.full_name} sur POLITIQUE.` };
+  // The description names the office as well as the person: people search "maire de Bonoua" as
+  // often as a name.
+  if (lang === "en") {
+    const role = officialTitle(o.title, lang) ?? "Official";
+    return { title: `${o.full_name} — ${role}`, description: `${o.full_name}, ${role} (Côte d'Ivoire): public questions, promises and live sessions on POLITIQUE.` };
+  }
+  const role = o.title ?? "Élu";
+  return { title: `${o.full_name} — ${role}`, description: `${o.full_name}, ${role} (Côte d'Ivoire) : interpellations, promesses et permanences sur POLITIQUE, le réseau social politique ivoirien.` };
 }
 
 export default async function OfficialPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string; tri?: string }> }) {
