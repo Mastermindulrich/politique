@@ -42,9 +42,9 @@ export type Content = {
 const fr: Content = {
   htmlLang: "fr",
   meta: {
-    title: "POLITIQUE — Le réseau social politique de la Côte d'Ivoire",
+    title: "POLITIQUE CI — Le réseau social politique de la Côte d'Ivoire",
     description:
-      "Sur POLITIQUE, les citoyens interpellent leurs élus, suivent leurs promesses et débattent à visage découvert. Le réseau social de la vie politique ivoirienne.",
+      "POLITIQUE : interpellez vos élus, suivez leurs promesses, trouvez vos démarches et des offres d'emploi. Le réseau social de la vie politique ivoirienne.",
   },
   nav: { features: "Fonctionnalités", who: "Pour qui", how: "Comment ça marche", faq: "Questions", login: "Se connecter", signup: "Créer un compte", switchLabel: "English", switchHref: "/en" },
   hero: {
@@ -173,7 +173,7 @@ const fr: Content = {
 const en: Content = {
   htmlLang: "en",
   meta: {
-    title: "POLITIQUE — Côte d'Ivoire's political social network",
+    title: "POLITIQUE CI — Côte d'Ivoire's political social network",
     description:
       "On POLITIQUE, citizens question their elected officials in public, track their promises and debate openly. The social network for Ivorian political life.",
   },
