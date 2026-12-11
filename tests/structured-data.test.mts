@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { breadcrumbLd, demarcheLd, ldJson, websiteLd } from "../lib/structured-data.ts";
+import { breadcrumbLd, demarcheLd, ldJson, placeLd, websiteLd } from "../lib/structured-data.ts";
+import { showcases } from "../lib/communes.ts";
 import { demarches } from "../lib/demarches.ts";
 
 test("every procedure gives a HowTo with at least one step and absolute URLs", () => {
@@ -28,4 +29,16 @@ test("text can never close the script tag", () => {
   const out = ldJson({ name: "</script><script>alert(1)</script>" });
   assert.ok(!out.includes("</script"));
   assert.equal(JSON.parse(out).name, "</script><script>alert(1)</script>");
+});
+
+test("every commune showcase gives a place with its region, country and, when known, coordinates", () => {
+  for (const s of showcases) {
+    const ld = placeLd(s, "https://upload.wikimedia.org/x.jpg") as { "@type": string; url: string; address: { addressCountry: string; addressRegion: string }; geo?: { latitude: number }; image?: string };
+    assert.equal(ld["@type"], "TouristDestination");
+    assert.match(ld.url, /^https:\/\/[^/]+\/decouvertes\//);
+    assert.equal(ld.address.addressCountry, "CI");
+    assert.ok(ld.address.addressRegion, s.slug);
+    assert.equal(Boolean(ld.geo), Boolean(s.coords), s.slug);
+  }
+  assert.equal((placeLd({ ...showcases[0]!, coords: null }, "/relative.jpg") as { image?: string }).image, undefined);
 });
