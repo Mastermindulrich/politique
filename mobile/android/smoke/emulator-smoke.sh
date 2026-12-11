@@ -152,7 +152,15 @@ if [ -z "$CUT" ]; then
   note "(the emulator kept its connection with Wi-Fi and data off: step skipped)"
 else
   adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/messages" "$PKG" > /dev/null 2>&1
-  JSON=$(wait_page "offline.html" 40) && note "offline screen: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')" || note "(no offline screen: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+  # Two "no connection" screens exist: the app's own (offline.html, when the site was never reached)
+  # and the site's, drawn by its service worker (public/sw.js) once the site is on the phone.
+  OFF=""
+  for i in $(seq 1 40); do
+    JSON=$(page)
+    if echo "$JSON" | grep -qE '"url": *"[^"]*offline\.html|"title": *"[^"]*(Pas de connexion|No connection)'; then OFF=1; break; fi
+    sleep 1
+  done
+  note "$([ -n "$OFF" ] && echo "offline screen" || echo "(no offline screen)"): $(echo "$JSON" | grep -m1 -E '"title"' | tr -s ' ') $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
   sleep 2
   shot 03b-offline
   adb shell svc wifi enable > /dev/null 2>&1 || true
@@ -161,10 +169,16 @@ else
   for i in $(seq 1 60); do net_ok && break; sleep 1; done
   note "connection back after $(( $(date +%s) - T1 )) s"
   T2=$(date +%s)
-  if JSON=$(wait_page "www.politique-ci.com/[a-z]" 45); then
+  BACK=""
+  for i in $(seq 1 45); do
+    JSON=$(page)
+    if echo "$JSON" | grep -q '"url": *"[^"]*www.politique-ci.com' && ! echo "$JSON" | grep -qE '"title": *"[^"]*(Pas de connexion|No connection)'; then BACK=1; break; fi
+    sleep 1
+  done
+  if [ -n "$BACK" ]; then
     note "site back $(( $(date +%s) - T2 )) s after the connection: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
   else
-    fail "the site did not come back within 45 s of the connection returning (still on: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+    fail "the site did not come back within 45 s of the connection returning (still on: $(echo "$JSON" | grep -m1 -E '"title"' | tr -s ' ') $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
     adb logcat -d | grep -iE "PolitiqueReconnect|LoadGuard|net::ERR" | tail -10 | tee -a "$OUT/summary.txt"
   fi
   shot 03c-back-online
