@@ -134,6 +134,8 @@ ok("AEJ: offers read from the page's data, same ids as the rows added by hand", 
   assert.equal(b.organisation, "Entreprise confidentielle (via l'AEJ)");
   assert.equal(b.kind, "emploi");
   assert.equal(b.title, "Comptable");
+  assert.equal(b.experience, "2 ans d'expérience", "the agency sends years as a number");
+  assert.equal(a.experience, null);
   assert.deepEqual(parseAejList("<html></html>"), { jobs: [], pages: 0 });
   assert.equal(aejUrl(3), "https://agenceemploijeunes.ci/offres-emploi?show_all=1&page=3");
 });
