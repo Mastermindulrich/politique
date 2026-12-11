@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { getLang } from "@/lib/lang";
 import { Wordmark } from "./components/wordmark";
+import { NotFoundSearch } from "./not-found-search";
 
-/** Any address that leads nowhere: say so plainly, in the reader's language, and offer the ways back in. */
+/** Any address that leads nowhere: say so plainly, in the reader's language, offer a search filled from the address, and the ways back in. */
 export default async function NotFound() {
   const fr = (await getLang().catch(() => "fr")) === "fr";
   return (
@@ -13,8 +14,9 @@ export default async function NotFound() {
       <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-muted">
         {fr ? "Le lien est peut-être incomplet, ou le contenu a été supprimé." : "The link may be incomplete, or the content was deleted."}
       </p>
-      <div className="mt-7 flex flex-wrap justify-center gap-2">
-        <Link href="/" className="btn-primary h-11 px-6">{fr ? "Retour à l'accueil" : "Back to home"}</Link>
+      <NotFoundSearch fr={fr} />
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
+        <Link href="/" className="btn-ghost h-11 px-6">{fr ? "Retour à l'accueil" : "Back to home"}</Link>
         <Link href="/explorer" className="btn-ghost h-11 px-6">{fr ? "Explorer" : "Explore"}</Link>
         <Link href="/elus" className="btn-ghost h-11 px-6">{fr ? "Les élus" : "Officials"}</Link>
       </div>
