@@ -13,19 +13,25 @@ const MAX_PHOTOS = 4;
 const MAX_BYTES = 15 * 1024 * 1024;
 const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
+const MAX_TARGETS = 5;
+
 /**
- * Sharing from another app straight into a conversation (Android's share sheet lists the member's
- * recent conversations: mobile/android, ShareActivity.java). A text, a link and up to four photos
- * become one message of the member signed in to the app. Form fields: conversation, text, photo
- * (repeated), w0..w3 and h0..h3.
+ * Sharing from another app straight into conversations, as on WhatsApp: Android lists the
+ * member's recent conversations as people in its share sheet (mobile/android, ShareActivity.java),
+ * and both phones' share sheets let the member pick up to five conversations or groups
+ * (ShareActivity, and mobile/ios/App/PolitiqueShare). A text, a link and up to four photos become
+ * one message of the member signed in to the app in each of them. Form fields: conversation
+ * (repeated, up to five), text, photo (repeated), w0..w3 and h0..h3.
  *
  * Called with the app's device token (lib/app-token.ts). The service role writes the message, so
  * lib/app-messages.ts canSend checks first what the database's insert policies would, at the pace
- * of replies from a notification (30 a minute, 500 an hour). Photos go into the private bucket
- * under <conversation>/<sender>/ like the ones sent from the app; the phone draws them again as
- * JPEG first, which drops their location and other hidden data.
+ * of replies from a notification (30 a minute, 500 an hour, one per conversation). Photos go into
+ * the private bucket under <conversation>/<sender>/ like the ones sent from the app, one copy per
+ * conversation: only its members may read them. The phone draws them again as JPEG first, which
+ * drops their location and other hidden data.
  *
- * 200 { ok, id }; errors { error } with 400, 401, 403, 429 or 503.
+ * 200 { ok, id, sent: [conversation ids], failed: [{ conversation, error }] } when at least one
+ * went; otherwise { error } with 400, 401, 403, 429 or 503 (the first refusal).
  */
 export async function POST(req: NextRequest) {
   const uid = appTokenUser(req);
@@ -35,38 +41,62 @@ export async function POST(req: NextRequest) {
 
   const form = await req.formData().catch(() => null);
   if (!form) return NextResponse.json({ error: "invalid" }, { status: 400 });
-  const cid = String(form.get("conversation") ?? "");
-  if (!UUID.test(cid)) return NextResponse.json({ error: "invalid" }, { status: 400 });
+  const cids = Array.from(new Set(form.getAll("conversation").map(String)));
+  if (!cids.length || cids.length > MAX_TARGETS || !cids.every((c) => UUID.test(c))) return NextResponse.json({ error: "invalid" }, { status: 400 });
   const text = String(form.get("text") ?? "").trim().slice(0, MAX_TEXT);
   const photos = form.getAll("photo").filter((f): f is File => typeof f !== "string").slice(0, MAX_PHOTOS);
   if (!text && !photos.length) return NextResponse.json({ error: "empty" }, { status: 400 });
 
-  const refused = await canSend(db, uid, cid);
-  if (refused) return NextResponse.json({ error: refused.error }, { status: refused.status });
-  if (!(await withinLimits(["app-reply", uid, 30, 60], ["app-reply-hour", uid, 500, 3600]))) return NextResponse.json({ error: "rate" }, { status: 429 });
-
-  const media: DmAttachment[] = [];
-  for (let i = 0; i < photos.length; i++) {
-    const f = photos[i];
-    const ext = TYPES[f.type];
-    if (!ext || f.size > MAX_BYTES) continue;
-    const path = `${cid}/${uid}/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
-    const { error } = await db.storage.from(DM_BUCKET).upload(path, f, { contentType: f.type, cacheControl: "31536000", upsert: false });
-    if (error) continue;
-    const w = Number(form.get(`w${i}`)) || undefined;
-    const h = Number(form.get(`h${i}`)) || undefined;
-    media.push({ type: "image", path, name: `photo-${i + 1}.${ext}`, size: f.size, mime: f.type, ...(w && h ? { width: w, height: h } : {}) });
+  const checks = await Promise.all(cids.map((cid) => canSend(db, uid, cid)));
+  const allowed = cids.filter((_, i) => !checks[i]);
+  const failed: { conversation: string; error: string }[] = cids.flatMap((cid, i) => (checks[i] ? [{ conversation: cid, error: checks[i]!.error }] : []));
+  if (!allowed.length) return NextResponse.json({ error: checks[0]!.error }, { status: checks[0]!.status });
+  for (let i = 0; i < allowed.length; i++) {
+    if (!(await withinLimits(["app-reply", uid, 30, 60], ["app-reply-hour", uid, 500, 3600]))) {
+      if (i === 0) return NextResponse.json({ error: "rate" }, { status: 429 });
+      for (const cid of allowed.splice(i)) failed.push({ conversation: cid, error: "rate" });
+      break;
+    }
   }
-  if (!text && !media.length) return NextResponse.json({ error: "upload" }, { status: 400 });
 
-  const { data, error } = await db.from("messages").insert({ conversation_id: cid, sender_id: uid, text, media }).select("id").single();
-  if (error || !data) {
-    console.error("app-send refused", error?.code, error?.message);
-    if (media.length) await db.storage.from(DM_BUCKET).remove(media.map((m) => m.path));
-    return NextResponse.json({ error: "refused" }, { status: 403 });
+  // Read once, stored once per conversation.
+  const files = photos.filter((f) => TYPES[f.type] && f.size <= MAX_BYTES);
+  const bytes = await Promise.all(files.map(async (f) => new Uint8Array(await f.arrayBuffer())));
+  const sent: string[] = [];
+  let firstId: string | null = null;
+  for (const cid of allowed) {
+    const media: DmAttachment[] = [];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      const ext = TYPES[f.type];
+      const path = `${cid}/${uid}/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
+      const { error } = await db.storage.from(DM_BUCKET).upload(path, bytes[i], { contentType: f.type, cacheControl: "31536000", upsert: false });
+      if (error) continue;
+      const k = photos.indexOf(f);
+      const w = Number(form.get(`w${k}`)) || undefined;
+      const h = Number(form.get(`h${k}`)) || undefined;
+      media.push({ type: "image", path, name: `photo-${media.length + 1}.${ext}`, size: f.size, mime: f.type, ...(w && h ? { width: w, height: h } : {}) });
+    }
+    if (!text && !media.length) {
+      failed.push({ conversation: cid, error: "upload" });
+      continue;
+    }
+    const { data, error } = await db.from("messages").insert({ conversation_id: cid, sender_id: uid, text, media }).select("id").single();
+    if (error || !data) {
+      console.error("app-send refused", error?.code, error?.message);
+      if (media.length) await db.storage.from(DM_BUCKET).remove(media.map((m) => m.path));
+      failed.push({ conversation: cid, error: "refused" });
+      continue;
+    }
+    await markReadFor(db, uid, cid);
+    const id = (data as { id: string }).id;
+    sent.push(cid);
+    firstId ??= id;
+    console.log(`app-send u=${uid.slice(0, 8)} c=${cid.slice(0, 8)} m=${id.slice(0, 8)} photos=${media.length}`);
   }
-  await markReadFor(db, uid, cid);
-  const id = (data as { id: string }).id;
-  console.log(`app-send u=${uid.slice(0, 8)} c=${cid.slice(0, 8)} m=${id.slice(0, 8)} photos=${media.length}`);
-  return NextResponse.json({ ok: true, id });
+  if (!sent.length) {
+    const why = failed[0]?.error ?? "refused";
+    return NextResponse.json({ error: why }, { status: why === "upload" ? 400 : why === "rate" ? 429 : 403 });
+  }
+  return NextResponse.json({ ok: true, id: firstId, sent, failed });
 }

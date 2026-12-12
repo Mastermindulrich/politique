@@ -99,57 +99,86 @@ export async function badgeFor(db: SupabaseClient, uid: string): Promise<number 
   return unread;
 }
 
-/** A conversation the phone can offer in its share sheet. */
-export type ShareTarget = { id: string; name: string; avatar: string | null; group: boolean };
+/** A conversation the phone can offer in its share sheet, or the site in "Envoyer dans une discussion". */
+export type ShareTarget = { id: string; name: string; avatar: string | null; group: boolean; handle?: string | null; members?: number; archived?: boolean };
+
+/** Lower case without accents: "Kouassi Évelyne" is found with "evelyne". */
+export function fold(s: string): string {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
 
 /**
  * The conversations the member used last and may write in: what Android shows as people in its
- * share sheet (mobile/android, Conversations.java). Archived ones, groups the member left or may
+ * share sheet (mobile/android, Conversations.java), and the list of the "send to a chat" pickers
+ * (the iPhone and Android share sheets, and the site's own sheet). Groups the member left or may
  * not write in, and people blocked either way are left out; canSend still decides at sending time.
+ *
+ * Without a search, archived conversations stay out (as on WhatsApp's first screen); a search
+ * finds them too, by name or @handle, accents ignored. A group without a name is named after
+ * its first members, as the list of messages names it.
  */
-export async function recentConversations(db: SupabaseClient, uid: string, max = 6): Promise<ShareTarget[]> {
+export async function shareTargets(db: SupabaseClient, uid: string, opts: { max?: number; q?: string; archived?: boolean } = {}): Promise<ShareTarget[]> {
+  const max = Math.min(Math.max(1, opts.max ?? 6), 200);
+  const q = fold(opts.q ?? "").slice(0, 60);
   type Conv = { id: string; is_group: boolean; title: string | null; last_message_at: string | null; send_admins_only?: boolean | null };
-  const { data: mine } = await db.from("conversation_members").select("conversation_id, role").eq("user_id", uid).is("left_at", null).is("archived_at", null).limit(300);
-  const role = new Map(((mine ?? []) as { conversation_id: string; role?: string | null }[]).map((m) => [m.conversation_id, m.role ?? "member"]));
+  const withArchived = Boolean(q || opts.archived);
+  let mineQuery = db.from("conversation_members").select("conversation_id, role, archived_at").eq("user_id", uid).is("left_at", null);
+  if (!withArchived) mineQuery = mineQuery.is("archived_at", null);
+  const { data: mine } = await mineQuery.limit(300);
+  type Mine = { conversation_id: string; role?: string | null; archived_at?: string | null };
+  const role = new Map(((mine ?? []) as Mine[]).map((m) => [m.conversation_id, m.role ?? "member"]));
+  const archived = new Set(((mine ?? []) as Mine[]).filter((m) => m.archived_at).map((m) => m.conversation_id));
   if (!role.size) return [];
   const { data: found } = await db
     .from("conversations")
     .select("id, is_group, title, last_message_at, send_admins_only")
     .in("id", Array.from(role.keys()))
-    .not("last_message_at", "is", null)
-    .order("last_message_at", { ascending: false })
-    .limit(max * 3);
+    .order("last_message_at", { ascending: false, nullsFirst: false })
+    .limit(300);
+  const at = (c: Conv) => (c.last_message_at ? Date.parse(c.last_message_at) : 0);
   const convs = ((found ?? []) as Conv[])
-    .filter((c) => c.last_message_at && !(c.is_group && c.send_admins_only && role.get(c.id) !== "admin"))
-    .sort((x, y) => Date.parse(y.last_message_at!) - Date.parse(x.last_message_at!))
-    .slice(0, max * 2);
+    // A one-to-one conversation counts from its first message; a group as soon as it exists.
+    .filter((c) => (c.last_message_at || c.is_group) && !(c.is_group && c.send_admins_only && role.get(c.id) !== "admin"))
+    .sort((x, y) => at(y) - at(x))
+    .slice(0, withArchived ? 300 : max * 2);
   if (!convs.length) return [];
 
-  const direct = convs.filter((c) => !c.is_group).map((c) => c.id);
-  const other = new Map<string, string>();
-  const people = new Map<string, { display_name: string; avatar_url: string | null }>();
+  const ids = convs.map((c) => c.id);
+  const { data: members } = await db.from("conversation_members").select("conversation_id, user_id").in("conversation_id", ids).neq("user_id", uid).is("left_at", null).limit(3000);
+  const others = new Map<string, string[]>();
+  for (const m of (members ?? []) as { conversation_id: string; user_id: string }[]) others.set(m.conversation_id, [...(others.get(m.conversation_id) ?? []), m.user_id]);
+  const people = new Map<string, { display_name: string; avatar_url: string | null; handle?: string | null }>();
   const blocked = new Set<string>();
-  if (direct.length) {
-    const { data: members } = await db.from("conversation_members").select("conversation_id, user_id").in("conversation_id", direct).neq("user_id", uid);
-    for (const m of (members ?? []) as { conversation_id: string; user_id: string }[]) other.set(m.conversation_id, m.user_id);
-    const ids = Array.from(new Set(other.values()));
-    if (ids.length) {
-      const list = ids.join(",");
-      const [profiles, blocks] = await Promise.all([
-        db.from("profiles").select("id, display_name, avatar_url").in("id", ids),
-        db.from("blocks").select("blocker_id, blocked_id").or(`and(blocker_id.eq.${uid},blocked_id.in.(${list})),and(blocked_id.eq.${uid},blocker_id.in.(${list}))`),
-      ]);
-      for (const p of (profiles.data ?? []) as { id: string; display_name: string; avatar_url: string | null }[]) people.set(p.id, p);
-      for (const b of (blocks.data ?? []) as { blocker_id: string; blocked_id: string }[]) blocked.add(b.blocker_id === uid ? b.blocked_id : b.blocker_id);
-    }
+  const everyone = Array.from(new Set(Array.from(others.values()).flat())).slice(0, 1000);
+  if (everyone.length) {
+    const direct = Array.from(new Set(convs.filter((c) => !c.is_group).flatMap((c) => others.get(c.id) ?? [])));
+    const list = direct.join(",");
+    const [profiles, blocks] = await Promise.all([
+      db.from("profiles").select("id, display_name, avatar_url, handle").in("id", everyone),
+      direct.length
+        ? db.from("blocks").select("blocker_id, blocked_id").or(`and(blocker_id.eq.${uid},blocked_id.in.(${list})),and(blocked_id.eq.${uid},blocker_id.in.(${list}))`)
+        : Promise.resolve({ data: [] }),
+    ]);
+    for (const p of (profiles.data ?? []) as { id: string; display_name: string; avatar_url: string | null; handle?: string | null }[]) people.set(p.id, p);
+    for (const b of (blocks.data ?? []) as { blocker_id: string; blocked_id: string }[]) blocked.add(b.blocker_id === uid ? b.blocked_id : b.blocker_id);
   }
-  return convs
-    .flatMap((c): ShareTarget[] => {
-      if (c.is_group) return c.title?.trim() ? [{ id: c.id, name: c.title.trim().slice(0, 60), avatar: null, group: true }] : [];
-      const who = other.get(c.id);
-      const p = who && !blocked.has(who) ? people.get(who) : undefined;
-      // A conversation whose other member closed their account has nobody to send to.
-      return p ? [{ id: c.id, name: p.display_name.slice(0, 60), avatar: p.avatar_url?.startsWith("https://") ? p.avatar_url : null, group: false }] : [];
-    })
-    .slice(0, max);
+  const safe = (u: string | null | undefined) => (u?.startsWith("https://") ? u : null);
+  const all = convs.flatMap((c): ShareTarget[] => {
+    const who = others.get(c.id) ?? [];
+    if (c.is_group) {
+      const named = who.map((id) => people.get(id)?.display_name.split(" ")[0]).filter(Boolean).slice(0, 3).join(", ");
+      const name = c.title?.trim() || named;
+      return name ? [{ id: c.id, name: name.slice(0, 60), avatar: null, group: true, members: who.length + 1, ...(archived.has(c.id) ? { archived: true } : {}) }] : [];
+    }
+    const p = who[0] && !blocked.has(who[0]) ? people.get(who[0]) : undefined;
+    // A conversation whose other member closed their account has nobody to send to.
+    return p ? [{ id: c.id, name: p.display_name.slice(0, 60), avatar: safe(p.avatar_url), group: false, handle: p.handle ?? null, ...(archived.has(c.id) ? { archived: true } : {}) }] : [];
+  });
+  const hits = q ? all.filter((t) => fold(t.name).includes(q) || (t.handle ? fold(t.handle).includes(q.replace(/^@/, "")) : false)) : all;
+  return hits.slice(0, max);
+}
+
+/** The few conversations Android lists as people in its share sheet (Conversations.java). */
+export async function recentConversations(db: SupabaseClient, uid: string, max = 6): Promise<ShareTarget[]> {
+  return (await shareTargets(db, uid, { max })).map(({ id, name, avatar, group }) => ({ id, name, avatar, group }));
 }

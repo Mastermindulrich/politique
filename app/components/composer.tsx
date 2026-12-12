@@ -45,12 +45,14 @@ type Props = {
   actionsSlot?: string;
   /** Called when the member leaves the composer for another screen (the "go live" button). */
   onLeave?: () => void;
+  /** Text already written, as when another app shares a link into POLITIQUE (/partager). */
+  initialText?: string;
 };
 
-export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, autoFocus, compact, defaultCommuneId = null, onPosted, actionsSlot, onLeave }: Props) {
+export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, autoFocus, compact, defaultCommuneId = null, onPosted, actionsSlot, onLeave, initialText = "" }: Props) {
   const t = dict(lang);
   const livesOn = useLivesOn();
-  const [text, setText] = useState("");
+  const [text, setText] = useState(initialText.slice(0, 1000));
   const [media, setMedia] = useState<Media[]>([]);
   const [uploading, setUploading] = useState(false);
   // The photos chosen a moment ago, shown from the phone's own copy while they travel.

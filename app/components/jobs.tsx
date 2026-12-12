@@ -12,6 +12,8 @@ import { joinHref } from "@/lib/join";
 import { useSafeTransition } from "@/lib/safe-transition";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { I } from "./ui/icons";
+import { ActionSheet } from "./ui/sheet";
+import { SendToChatSheet } from "./share/send-to-chat";
 
 type Lang = "fr" | "en";
 const CV_TYPES = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "image/jpeg", "image/png"];
@@ -48,11 +50,16 @@ export function SaveJob({ id, saved, signedIn, lang, wide = false }: { id: strin
   );
 }
 
-/** Sends the offer to someone: the phone's share sheet, or the link copied. */
-export function ShareJob({ id, title, lang }: { id: string; title: string; lang: Lang }) {
+/**
+ * Sends the offer to someone. A signed-in member picks first: one of their chats (WhatsApp style,
+ * app/components/share/send-to-chat.tsx), or anywhere else through the phone's share sheet.
+ */
+export function ShareJob({ id, title, lang, signedIn = false }: { id: string; title: string; lang: Lang; signedIn?: boolean }) {
   const [copied, setCopied] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [toChat, setToChat] = useState(false);
   const fr = lang === "fr";
-  const share = async () => {
+  const elsewhere = async () => {
     const url = `${location.origin}/demarches/emplois/${id}`;
     haptic("light");
     if (navigator.share) {
@@ -66,9 +73,23 @@ export function ShareJob({ id, title, lang }: { id: string; title: string; lang:
     } catch { /* no clipboard: nothing to say */ }
   };
   return (
-    <button type="button" onClick={share} className="btn-ghost h-11 flex-1">
-      <I.share className="h-[18px] w-[18px]" />{copied ? (fr ? "Lien copié" : "Link copied") : fr ? "Partager" : "Share"}
-    </button>
+    <>
+      <button type="button" onClick={() => (signedIn ? setMenu(true) : void elsewhere())} className="btn-ghost h-11 flex-1">
+        <I.share className="h-[18px] w-[18px]" />{copied ? (fr ? "Lien copié" : "Link copied") : fr ? "Partager" : "Share"}
+      </button>
+      {signedIn && (
+        <ActionSheet
+          open={menu}
+          onClose={() => setMenu(false)}
+          cancel={fr ? "Annuler" : "Cancel"}
+          actions={[
+            { label: fr ? "Envoyer dans une discussion" : "Send to a chat", onSelect: () => setToChat(true), icon: <I.send className="h-[18px] w-[18px]" /> },
+            { label: fr ? "Partager via…" : "Share via…", onSelect: () => void elsewhere(), icon: <I.share className="h-[18px] w-[18px]" /> },
+          ]}
+        />
+      )}
+      {toChat && <SendToChatSheet lang={lang} shared={{ text: `${location.origin}/demarches/emplois/${id}`, title }} onClose={() => setToChat(false)} />}
+    </>
   );
 }
 

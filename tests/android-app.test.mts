@@ -107,6 +107,31 @@ test("share sheet people: latest first, only where the member may write", async 
   assert.deepEqual(await recentConversations(blocked as never, ME), []);
 });
 
+test("send to a chat: search by name or @handle, accents ignored, archived only when searching", async () => {
+  const { shareTargets, fold } = await import("../lib/app-messages.ts");
+  assert.equal(fold("  Évelyne KOUASSI "), "evelyne kouassi");
+  const c = (n: number, at: string | null, over: Record<string, unknown> = {}) => ({ id: conv(n), is_group: false, title: null, last_message_at: at, send_admins_only: false, ...over });
+  const db = fakeDb({
+    conversation_members: (f) =>
+      f.some((x) => x[0] === "neq")
+        ? [{ conversation_id: conv(1), user_id: AWA }, { conversation_id: conv(2), user_id: KOFFI }, { conversation_id: conv(3), user_id: AWA }, { conversation_id: conv(3), user_id: KOFFI }]
+        : [{ conversation_id: conv(1), role: "member", archived_at: null }, { conversation_id: conv(2), role: "member", archived_at: "2026-12-01T00:00:00Z" }, { conversation_id: conv(3), role: "member", archived_at: null }],
+    conversations: () => [c(1, "2026-12-09T10:00:00Z"), c(2, "2026-12-09T12:00:00Z"), c(3, null, { is_group: true })],
+    profiles: () => [{ id: AWA, display_name: "Awa Évelyne", avatar_url: null, handle: "awa" }, { id: KOFFI, display_name: "Koffi", avatar_url: null, handle: "kof_ci" }],
+    blocks: () => [],
+  });
+  // A group without a name is named after its members; a new group shows before its first message.
+  const named = await shareTargets(db as never, ME, { max: 50, archived: true });
+  assert.deepEqual(named.map((t) => [t.name, Boolean(t.archived)]), [["Koffi", true], ["Awa Évelyne", false], ["Awa, Koffi", false]]);
+  assert.equal(named.find((t) => t.group)!.members, 3);
+  assert.deepEqual((await shareTargets(db as never, ME, { max: 50, q: "evelyne" })).map((t) => t.name), ["Awa Évelyne"]);
+  assert.deepEqual((await shareTargets(db as never, ME, { max: 50, q: "@kof" })).map((t) => t.name), ["Koffi"]);
+  // Without a search, the query itself leaves archived conversations out.
+  db.log.length = 0;
+  await shareTargets(db as never, ME, { max: 6 });
+  assert.ok(db.log.find((q) => q.table === "conversation_members")!.filters.some((f) => f[0] === "is" && f[1] === "archived_at"));
+});
+
 test("the share target, the bubble and the site agree on their names", () => {
   const java = (f: string) => read(`mobile/android/app/src/main/java/com/politiqueci/app/${f}.java`);
   const manifest = read("mobile/android/app/src/main/AndroidManifest.xml");
@@ -117,7 +142,7 @@ test("the share target, the bubble and the site agree on their names", () => {
   assert.match(manifest, /android\.app\.shortcuts" android:resource="@xml\/shortcuts"/);
   // What the phone calls on the site exists there.
   assert.ok(java("Conversations").includes('"/api/app/conversations"') && read("app/api/app/conversations/route.ts").includes("recentConversations"));
-  assert.ok(java("ShareActivity").includes('"/api/app/send"') && read("app/api/app/send/route.ts").includes('form.get("conversation")'));
+  assert.ok(java("ShareActivity").includes('"/api/app/send"') && read("app/api/app/send/route.ts").includes('form.getAll("conversation")'));
   // A bubble: declared the way Android requires, and recognised by the site.
   const bubble = /<activity\s+android:name="\.BubbleActivity"[^>]*>/.exec(manifest)![0];
   for (const need of ['allowEmbedded="true"', 'resizeableActivity="true"', 'documentLaunchMode="always"', 'exported="false"']) assert.ok(bubble.includes(need), need);
