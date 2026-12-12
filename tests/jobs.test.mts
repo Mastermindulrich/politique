@@ -1,7 +1,7 @@
 // Run: node --experimental-strip-types --import ./tests/alias-loader.mjs tests/jobs.test.mts
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { cleanExcerpt, educarrierePages, educarriereUrl, aejUrl, emploiCiPages, excerpt, kindFor, parseAejList, parseEducarriereList, parseEmploiCiList, placeFor, placeInText, sameOfferKey, splitTitle, tidyTitle } from "../lib/jobs-source.ts";
+import { cleanExcerpt, educarrierePages, educarriereUrl, aejUrl, emploiCiPages, excerpt, isTalentPool, kindFor, parseAejList, parseEducarriereList, parseEmploiCiList, placeFor, placeInText, sameOfferKey, splitTitle, tidyTitle } from "../lib/jobs-source.ts";
 import { contactEmail, contactPhone, daysLeft, postedAgo } from "../lib/everyday.ts";
 
 const html = readFileSync(new URL("./fixtures/emploici-list.html", import.meta.url), "utf8");
@@ -143,5 +143,12 @@ ok("titles: shouting and lost brackets tidied; same offer on two boards matches"
   assert.equal(tidyTitle("RESPONSABLE STOCKS PRODUITS FINIS"), "Responsable stocks produits finis");
   assert.equal(tidyTitle("Chef de Projet (H/F"), "Chef de Projet (H/F)");
   assert.equal(sameOfferKey("COMPTABLE Sénior", "Kam Agri"), sameOfferKey("Comptable senior", "KAM AGRI"));
+});
+ok("CV pools without a real post are left out", () => {
+  assert.ok(isTalentPool("We are looking for Cloud Engineer profiles / CVs to share with our clients for their future recruitment"));
+  assert.ok(isTalentPool("Nous recherchons des profils / CV de DBA IMS/DB2 Z/OS (H/F) pour les transmettre à nos clients"));
+  assert.ok(isTalentPool("Nous recherchons des cadres expérimentés pour des postes de Directeur RSE (H/F), afin d’anticiper les besoins"));
+  assert.equal(isTalentPool("Nous recherchons un Consultant SAP ABAP (H/F) pour notre client, une société multinationale"), false);
+  assert.equal(isTalentPool("Nous recrutons un Comptable Senior (H/F) pour notre client, une Fintech."), false);
 });
 console.log(`${n} checks passed`);

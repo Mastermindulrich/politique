@@ -152,6 +152,8 @@ export function parseEmploiCiList(html: string): ImportedJob[] {
     const region = field(/^Région de/i);
     // Offers only abroad (France, Djibouti...) are left out: not what members come for, and the usual bait of job scams.
     if (region && /^international$/i.test(region.trim())) continue;
+    // CV pools ("profiles / CVs to share with our clients", "afin d'anticiper") have no real post behind them.
+    if (isTalentPool(text(desc))) continue;
     out.push({
       external_id: `emploi.ci:${id}`,
       kind: kindFor(fullTitle, contract),
@@ -168,6 +170,10 @@ export function parseEmploiCiList(html: string): ImportedJob[] {
   }
   return out;
 }
+
+/** A call for CVs kept for later needs, not a job that is open now. */
+export const isTalentPool = (s: string) =>
+  /profil(?:e)?s?\s*\/\s*CVs?\b[^.]{0,80}\b(?:clients?|transmettre|share|pass on)/i.test(s) || /afin d.anticiper/i.test(s);
 
 /** Number of listing pages, read from the pager ("?page=22" is the 23rd). */
 export function emploiCiPages(html: string) {
