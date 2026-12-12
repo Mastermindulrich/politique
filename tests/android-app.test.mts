@@ -371,6 +371,8 @@ test("the row under a post keeps Share on screen on 360 px phones and with bigge
 test("the shell runs a Capacitor whose file route cannot hand the page the phone's files", () => {
   // Capacitor 8.6.3 (2026-11-25) confines /_capacitor_file_ to the app's own origin and to shared
   // storage; before it, a script on the page could read the app's private data, its device token included.
+  // 8.7.1 (2026-12-11): camera and microphone only for the app's own origins (a third-party iframe is
+  // denied), plugin calls from the main frame only on the iPhone, the cookie bridge silent when off.
   const pkg = JSON.parse(read("mobile/package.json")) as { dependencies: Record<string, string>; devDependencies: Record<string, string> };
   const lock = JSON.parse(read("mobile/package-lock.json")) as { packages: Record<string, { version: string }> };
   const atLeast = (v: string, min: number[]) => {
@@ -380,12 +382,26 @@ test("the shell runs a Capacitor whose file route cannot hand the page the phone
   };
   for (const name of ["@capacitor/android", "@capacitor/ios", "@capacitor/core", "@capacitor/cli"]) {
     const wanted = pkg.dependencies[name] ?? pkg.devDependencies[name];
-    assert.ok(wanted && atLeast(wanted, [8, 6, 3]), `${name} ${wanted} in mobile/package.json`);
-    assert.ok(atLeast(lock.packages[`node_modules/${name}`].version, [8, 6, 3]), `${name} in mobile/package-lock.json`);
+    assert.ok(wanted && atLeast(wanted, [8, 7, 1]), `${name} ${wanted} in mobile/package.json`);
+    assert.ok(atLeast(lock.packages[`node_modules/${name}`].version, [8, 7, 1]), `${name} in mobile/package-lock.json`);
   }
   const spm = read("mobile/ios/App/CapApp-SPM/Package.swift").match(/capacitor-swift-pm\.git", exact: "([\d.]+)"/);
-  assert.ok(spm && atLeast(spm[1], [8, 6, 3]), "capacitor-swift-pm in Package.swift");
+  assert.ok(spm && atLeast(spm[1], [8, 7, 1]), "capacitor-swift-pm in Package.swift");
   // The emulator smoke test tries the route from inside the running page.
   assert.match(read("mobile/android/smoke/page-checks.mjs"), /_capacitor_file_\/data\/data\/com\.politiqueci\.app\/shared_prefs/);
   assert.match(read("mobile/android/smoke/emulator-smoke.sh"), /page-checks\.mjs/);
+});
+
+test("a share from another app with odd extras cannot close the app", () => {
+  // Any app can start the share sheet and put anything under EXTRA_STREAM (text instead of photo
+  // addresses); casting that to Uri closed POLITIQUE on the spot. Only Uris are kept, reading is guarded.
+  const share = read("mobile/android/app/src/main/java/com/politiqueci/app/ShareActivity.java");
+  const streams = share.slice(share.indexOf("static List<Uri> streams(Intent intent)"));
+  assert.ok(streams.length > 0, "ShareActivity.streams");
+  assert.match(streams.slice(0, 900), /instanceof Uri\) out\.add/);
+  assert.match(streams.slice(0, 900), /catch \(RuntimeException e\)/);
+  assert.equal((share.match(/getParcelable(ArrayList)?Extra\(/g) ?? []).length, 2, "EXTRA_STREAM is read only in streams()");
+  assert.ok(!/ArrayList<Uri> many = intent/.test(share));
+  // The emulator test sends such a share to a signed-in sheet and fails on a crash.
+  assert.match(read("mobile/android/smoke/emulator-smoke.sh"), /--esal android\.intent\.extra\.STREAM/);
 });

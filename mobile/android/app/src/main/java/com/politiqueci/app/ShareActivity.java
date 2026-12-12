@@ -12,6 +12,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.Parcelable;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.Gravity;
@@ -123,7 +124,7 @@ public class ShareActivity extends Activity {
         });
 
         // Opened from a person in the share sheet: Android names the conversation's shortcut.
-        conversation = Conversations.idOf(getIntent() == null ? null : getIntent().getStringExtra(ShortcutManagerCompat.EXTRA_SHORTCUT_ID));
+        conversation = Conversations.idOf(shortcutId(getIntent()));
         cancel.setText(text.getString(R.string.share_cancel));
         if (conversation != null) {
             maxText = MAX_MESSAGE;
@@ -414,11 +415,49 @@ public class ShareActivity extends Activity {
     // What was shared
     // ---------------------------------------------------------------------------------------
 
+    /** The conversation shortcut Android names when a person was picked in the share sheet; null if unreadable. */
+    private static String shortcutId(Intent intent) {
+        if (intent == null) return null;
+        try {
+            return intent.getStringExtra(ShortcutManagerCompat.EXTRA_SHORTCUT_ID);
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    /**
+     * The photos another app handed over. Only Uris are kept: a buggy or hostile app can put any
+     * object under EXTRA_STREAM, and on Android 12 and older even reading the extras can fail when
+     * one of them is a class only the sender knows. Either used to close the app on the spot.
+     */
+    @SuppressWarnings("deprecation")
+    static List<Uri> streams(Intent intent) {
+        List<Uri> out = new ArrayList<>();
+        try {
+            if (Intent.ACTION_SEND_MULTIPLE.equals(intent.getAction())) {
+                ArrayList<Parcelable> many = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
+                if (many != null) for (Object o : many) if (o instanceof Uri) out.add((Uri) o);
+            } else {
+                Parcelable one = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+                if (one instanceof Uri) out.add((Uri) one);
+            }
+        } catch (RuntimeException e) {
+            // Unreadable: the text alone is shared.
+        }
+        return out;
+    }
+
     private void read(Intent intent) {
         if (intent == null) return;
         Set<String> parts = new LinkedHashSet<>(); // the same link often comes twice (as subject and as text)
-        CharSequence subject = intent.getCharSequenceExtra(Intent.EXTRA_SUBJECT);
-        CharSequence body = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
+        CharSequence subject = null;
+        CharSequence body = null;
+        try {
+            subject = intent.getCharSequenceExtra(Intent.EXTRA_SUBJECT);
+            body = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
+        } catch (RuntimeException e) {
+            // Extras this app cannot read (an object only the sending app knows): nothing to prefill.
+        }
         if (subject != null && subject.toString().trim().length() > 0 && (body == null || !body.toString().contains(subject))) parts.add(subject.toString().trim());
         if (body != null && body.toString().trim().length() > 0) parts.add(body.toString().trim());
         String joined = String.join("\n", parts);
@@ -426,16 +465,7 @@ public class ShareActivity extends Activity {
         input.setText(joined);
         input.setSelection(input.length());
 
-        final List<Uri> uris = new ArrayList<>();
-        if (Intent.ACTION_SEND_MULTIPLE.equals(intent.getAction())) {
-            @SuppressWarnings("deprecation")
-            ArrayList<Uri> many = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
-            if (many != null) uris.addAll(many);
-        } else {
-            @SuppressWarnings("deprecation")
-            Uri one = intent.getParcelableExtra(Intent.EXTRA_STREAM);
-            if (one != null) uris.add(one);
-        }
+        final List<Uri> uris = streams(intent);
         if (uris.isEmpty()) return;
         Shared.IO.execute(() -> {
             final List<Bitmap> loaded = new ArrayList<>();

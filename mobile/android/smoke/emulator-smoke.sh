@@ -214,6 +214,53 @@ echo "$FOCUS" | grep -q ShareActivity || fail "the share sheet is not on screen"
 adb shell input keyevent KEYCODE_BACK
 sleep 1
 
+note "== Broken share from another app (signed in)"
+# A careless or hostile app can put anything under EXTRA_STREAM: here text instead of photo
+# addresses, as a list and alone. Until December 2026 this closed the app (ClassCastException).
+# The sheet only reads what was shared for a member who is signed in, so a fake token is stored
+# for this step ("p:" = stored in clear, which the debug build reads; it is refused by the site)
+# and removed right after. Nothing is sent: the sheet is closed with Back.
+adb shell am force-stop "$PKG"
+printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <string name="device-token">p:pq1.00000000-0000-4000-8000-000000000000.1.smoke</string>\n</map>\n' > "$OUT/fake-prefs.xml"
+adb push "$OUT/fake-prefs.xml" /data/local/tmp/politique-smoke.xml > /dev/null 2>&1
+adb shell chmod 644 /data/local/tmp/politique-smoke.xml
+if adb shell run-as "$PKG" sh -c "'mkdir -p shared_prefs && cp /data/local/tmp/politique-smoke.xml shared_prefs/politique.shared.xml'" 2>&1 | grep -q .; then
+  note "could not store the fake token (run-as refused): step skipped"
+else
+  BROKEN=$FAILS
+  # Cold start after the force-stop: a launcher "not responding" dialog would sit on top.
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
+  adb shell am start -W -a android.intent.action.SEND_MULTIPLE -t "'image/*'" --esal android.intent.extra.STREAM "not-a-photo,https://example.com/x.jpg" -n "$PKG/.ShareActivity" > "$OUT/share-broken-1.txt" 2>&1
+  sleep 4
+  shot 07b-share-broken-list
+  note "list: $(grep -E 'Status|Activity:|Error|Warning|Exception occurred' "$OUT/share-broken-1.txt" | head -3 | cut -c1-160 | tr '\n' ' ')"
+  FOCUS=$(adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' | head -2)
+  if grep -q "ActivityStarter" "$OUT/share-broken-1.txt"; then
+    # Android 15 itself refuses such a list before it reaches any app (ClassCastException in the
+    # system's ActivityStarter); older versions may hand it over, which the app now survives.
+    note "list: refused by Android itself, never reaches the app"
+  else
+    echo "$FOCUS" | grep -q ShareActivity || { fail "broken share (list): the sheet is not on screen"; note "focus: $FOCUS"; }
+  fi
+  adb shell input keyevent KEYCODE_BACK
+  sleep 1
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
+  adb shell am start -W -a android.intent.action.SEND -t "'image/jpeg'" --es android.intent.extra.STREAM "not-a-photo" --es android.intent.extra.TEXT "'Texte seul'" -n "$PKG/.ShareActivity" > "$OUT/share-broken-2.txt" 2>&1
+  sleep 4
+  shot 07c-share-broken-one
+  note "one: $(grep -E 'Status|Activity|Error|Warning|Exception' "$OUT/share-broken-2.txt" | tr '\n' ' ')"
+  FOCUS=$(adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' | head -2)
+  echo "$FOCUS" | grep -q ShareActivity || { fail "broken share (one): the sheet is not on screen"; note "focus: $FOCUS"; }
+  adb shell input keyevent KEYCODE_BACK
+  sleep 1
+  [ -n "$(pid)" ] || fail "broken share: the app's process is gone"
+  if [ "$FAILS" = "$BROKEN" ]; then note "broken shares: the sheet stayed open both times"; fi
+fi
+# Signed out again, as for every other step.
+adb shell am force-stop "$PKG"
+adb shell run-as "$PKG" rm -f shared_prefs/politique.shared.xml > /dev/null 2>&1 || true
+adb shell rm -f /data/local/tmp/politique-smoke.xml > /dev/null 2>&1 || true
+
 note "== Dark mode"
 adb shell cmd uimode night yes > /dev/null 2>&1
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null 2>&1

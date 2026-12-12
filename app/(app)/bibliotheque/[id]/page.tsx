@@ -56,8 +56,8 @@ export default async function LibraryBook({ params }: { params: Promise<{ id: st
         <p className="mt-3 text-[15px] leading-relaxed">{entry.summary}</p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           {built ? (
-            <a href={`/bibliotheque/${id}.pdf`} download className="btn-primary inline-flex items-center gap-2">
-              <I.download className="h-[18px] w-[18px]" />
+            <a href={`/bibliotheque/${id}.pdf`} download className="btn-primary inline-flex h-auto min-h-12 max-w-full items-center gap-2 whitespace-normal py-2.5 text-center leading-tight">
+              <I.download className="h-[18px] w-[18px] flex-none" />
               {fr ? "Télécharger le PDF" : "Download the PDF"} <span className="font-normal opacity-80">· {fileSize(built.bytes, lang)}</span>
             </a>
           ) : (
@@ -127,7 +127,7 @@ export default async function LibraryBook({ params }: { params: Promise<{ id: st
                     <h4 className="flex items-baseline gap-2 text-[14px] font-bold">
                       <JumpLink to={`article-${b.num}`} className="hover:text-green-deep">{articleLabel(b)}</JumpLink>
                     </h4>
-                    {b.paras.map((p, j) => <p key={j} className={`mt-1 ${/^[—-] /.test(p) ? "pl-5 -indent-5" : ""}`}>{p}</p>)}
+                    {b.paras.map((p, j) => <p key={j} className={`mt-1 break-words ${/^[—-] /.test(p) ? "pl-5 -indent-5" : ""}`}>{p}</p>)}
                   </article>
                 );
               return <p key={i} className="mt-8 text-right italic text-muted">{b.paras.map((p, j) => <span key={j} className="block">{p}</span>)}</p>;
