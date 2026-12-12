@@ -143,6 +143,10 @@ test("the share target, the bubble and the site agree on their names", () => {
   // What the phone calls on the site exists there.
   assert.ok(java("Conversations").includes('"/api/app/conversations"') && read("app/api/app/conversations/route.ts").includes("recentConversations"));
   assert.ok(java("ShareActivity").includes('"/api/app/send"') && read("app/api/app/send/route.ts").includes('form.getAll("conversation")'));
+  // Sent to some of the picked chats only: the site lists the others under "failed", and the sheet names them.
+  assert.match(read("app/api/app/send/route.ts"), /failed\.push\(\{ conversation: cid/);
+  assert.match(java("ShareActivity"), /optJSONArray\("failed"\)[\s\S]*optString\("conversation"/);
+  assert.match(java("ShareActivity"), /R\.string\.share_sent_partial/);
   // A bubble: declared the way Android requires, and recognised by the site.
   const bubble = /<activity\s+android:name="\.BubbleActivity"[^>]*>/.exec(manifest)![0];
   for (const need of ['allowEmbedded="true"', 'resizeableActivity="true"', 'documentLaunchMode="always"', 'exported="false"']) assert.ok(bubble.includes(need), need);

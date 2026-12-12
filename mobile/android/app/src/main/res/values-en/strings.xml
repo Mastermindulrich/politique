@@ -79,6 +79,8 @@
     <string name="share_none">No chat found.</string>
     <string name="share_loading">Loading…</string>
     <string name="share_sent_many">Sent to %1$d chats</string>
+    <string name="share_sent_partial">Sent: %1$d/%2$d chats.</string>
+    <string name="share_not_to">Not received: %1$s.</string>
     <string name="share_note_hint">Add a message (optional)</string>
     <string name="widget_commune_name">My commune</string>
     <string name="widget_commune_about">Alerts, on-duty pharmacies, official prices, your officials and your deadlines, page by page.</string>

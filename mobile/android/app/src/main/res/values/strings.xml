@@ -85,6 +85,8 @@
     <string name="share_none">Aucune discussion trouvée.</string>
     <string name="share_loading">Chargement…</string>
     <string name="share_sent_many">Envoyé dans %1$d discussions</string>
+    <string name="share_sent_partial">Envoyé : %1$d/%2$d discussions.</string>
+    <string name="share_not_to">Pas reçu : %1$s.</string>
     <string name="share_note_hint">Ajoutez un message (facultatif)</string>
     <string name="widget_commune_name">Ma commune</string>
     <string name="widget_commune_about">Alertes, pharmacies de garde, prix officiels, vos élus et vos échéances, page par page.</string>
