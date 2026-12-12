@@ -26,8 +26,8 @@ export function ShowcaseForm({ communeId, name, initial, lang }: { communeId: nu
 
   if (!open) {
     return (
-      <button type="button" className="btn-soft btn-sm" onClick={() => setOpen(true)}>
-        <I.landmark className="h-4 w-4" />
+      <button type="button" className="btn-soft btn-sm h-auto min-h-9 max-w-full whitespace-normal py-1.5 text-left leading-tight" onClick={() => setOpen(true)}>
+        <I.landmark className="h-4 w-4 flex-none" />
         {fr ? "Personnaliser la page de la commune" : "Personalise the commune page"}
       </button>
     );
