@@ -119,17 +119,20 @@ export function SendToChatSheet({ shared, lang, onClose, onSent }: { shared: Sha
               <span className="block truncate text-[13px] text-muted">{shared.text}</span>
             </span>
           </div>
-          <input
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={fr ? "Rechercher une personne ou un groupe" : "Search a person or a group"}
-            aria-label={fr ? "Rechercher une discussion" : "Search chats"}
-            autoCapitalize="none"
-            autoCorrect="off"
-            enterKeyHint="search"
-            className="search-field mt-3 w-full"
-          />
+          <div className="relative mt-3">
+            <I.search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted" />
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder={fr ? "Rechercher" : "Search"}
+              aria-label={fr ? "Rechercher une personne ou un groupe" : "Search a person or a group"}
+              autoCapitalize="none"
+              autoCorrect="off"
+              enterKeyHint="search"
+              className="search-field w-full"
+            />
+          </div>
         </div>
 
         <div className="min-h-[120px] flex-1 overflow-y-auto px-2 pb-2" role="listbox" aria-multiselectable="true" aria-label={fr ? "Discussions" : "Chats"}>
@@ -165,7 +168,7 @@ export function SendToChatSheet({ shared, lang, onClose, onSent }: { shared: Sha
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`flex h-6 w-6 flex-none items-center justify-center rounded-full border-2 transition ${on ? "border-green bg-green text-white" : "border-line"}`}
+                      className={`flex h-6 w-6 flex-none items-center justify-center rounded-full border-2 transition ${on ? "border-green bg-green text-white" : "border-muted/45"}`}
                     >
                       {on && <I.check className="h-3.5 w-3.5" />}
                     </span>
