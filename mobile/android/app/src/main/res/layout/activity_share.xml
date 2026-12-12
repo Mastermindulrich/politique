@@ -120,6 +120,60 @@
                 android:visibility="gone" />
         </HorizontalScrollView>
 
+        <!-- Where it goes, as WhatsApp asks: the member's feed or up to five chats and groups
+             (ShareActivity fills it; hidden when a person was already picked in the share sheet). -->
+        <LinearLayout
+            android:id="@+id/share_targets"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/share_to_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/share_to"
+                android:textColor="@color/w_ink2"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/share_search"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:background="@drawable/share_search_bg"
+                android:drawableStart="@drawable/ic_w_search"
+                android:drawablePadding="10dp"
+                android:drawableTint="@color/w_ink2"
+                android:hint="@string/share_search"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/w_ink"
+                android:textColorHint="@color/w_ink2"
+                android:textSize="15sp" />
+
+            <ScrollView
+                android:id="@+id/share_list_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="248dp"
+                android:layout_marginTop="6dp"
+                android:fadeScrollbars="true">
+
+                <LinearLayout
+                    android:id="@+id/share_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+        </LinearLayout>
+
         <TextView
             android:id="@+id/share_error"
             android:layout_width="match_parent"

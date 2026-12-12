@@ -33,6 +33,7 @@ import { revealMessage } from "./chat-search";
 import { useSafeTransition } from "@/lib/safe-transition";
 import { eventActor, eventText, groupWords, mentionedIds } from "@/lib/i18n-groups";
 import { MentionText } from "./mention-text";
+import { ChatLinkCard } from "./link-card";
 import { Avatar } from "@/app/components/ui/avatar";
 import { MessageInfo } from "./message-info";
 
@@ -1177,6 +1178,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                     ) : (
                       <p className={`${touch ? "" : "selectable "}max-w-full whitespace-pre-wrap [overflow-wrap:anywhere] rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}><MentionText text={m.text} handles={handles} mine={mine} /></p>
                     ))}
+                    {m.text && !jumbo && !pending && /https?:\/\//i.test(m.text) && <ChatLinkCard text={m.text} mine={mine} onLoaded={onMediaLoaded} />}
                     {/* On a computer: a smiley beside the message on hover opens the reactions. */}
                     {!touch && !pending && (
                       <button

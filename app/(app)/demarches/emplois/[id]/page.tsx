@@ -141,7 +141,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
             )}
             <div className="flex gap-2">
               <SaveJob id={o.id} saved={Boolean(savedRes?.data)} signedIn={Boolean(viewer)} lang={lang} wide />
-              <ShareJob id={o.id} title={`${o.title} · ${o.organisation}`} lang={lang} />
+              <ShareJob id={o.id} title={`${o.title} · ${o.organisation}`} lang={lang} signedIn={Boolean(viewer)} />
             </div>
           </div>
         </section>

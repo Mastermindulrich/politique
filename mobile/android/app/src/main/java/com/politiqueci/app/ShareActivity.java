@@ -35,15 +35,22 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
+import java.net.URLEncoder;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
- * "POLITIQUE" in the share sheet of other apps: a link, a text or up to four photos become a post,
- * from a sheet over the app the member is in, without opening POLITIQUE.
+ * "POLITIQUE" in the share sheet of other apps, as WhatsApp does it: a link, a text or up to four
+ * photos go privately to up to five of the member's chats and groups (recent ones first, a
+ * search: /api/app/conversations, then /api/app/send), or become a post on their feed, from a
+ * sheet over the app the member is in, without opening POLITIQUE.
  *
  * Android also lists the member's recent conversations in that share sheet, as people
  * (Conversations.java, res/xml/shortcuts.xml). Tapping one opens this same sheet addressed to that
@@ -60,6 +67,7 @@ public class ShareActivity extends Activity {
     private static final int MAX_MESSAGE = 4000;
     private static final int MAX_PHOTOS = 4;
     private static final int MAX_SIDE = 2048;
+    private static final int MAX_CHATS = 5;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final List<Bitmap> photos = new ArrayList<>();
@@ -74,6 +82,16 @@ public class ShareActivity extends Activity {
     /** The conversation this sheet sends into, or null when it publishes a post. */
     private String conversation;
     private int maxText = MAX_TEXT;
+    /** Opened from POLITIQUE itself in the share sheet: the member picks the feed or chats. */
+    private boolean chooser;
+    private boolean toFeed;
+    private final List<String> picked = new ArrayList<>();
+    private final Map<String, String> names = new HashMap<>();
+    private final Map<String, Bitmap> faces = new HashMap<>();
+    private LinearLayout list;
+    private TextView audience;
+    private Runnable pendingSearch;
+    private int searchRound;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -92,7 +110,7 @@ public class ShareActivity extends Activity {
         progress = findViewById(R.id.share_progress);
         strip = findViewById(R.id.share_photos);
         TextView cancel = findViewById(R.id.share_cancel);
-        TextView audience = findViewById(R.id.share_public);
+        audience = findViewById(R.id.share_public);
 
         // The sheet sits above the keyboard and the navigation bar, whichever is taller.
         final int pad = sheet.getPaddingBottom();
@@ -120,6 +138,14 @@ public class ShareActivity extends Activity {
                 faceView.setImageBitmap(face);
                 faceView.setVisibility(View.VISIBLE);
             }
+        } else if (Shared.signedIn(this)) {
+            // POLITIQUE itself was tapped: where it goes is picked in the sheet.
+            chooser = true;
+            maxText = MAX_MESSAGE;
+            input.setHint(text.getString(R.string.share_note_hint));
+            input.setMinLines(2);
+            input.setMaxLines(4);
+            setUpChooser();
         } else {
             post.setText(text.getString(R.string.sc_post));
             audience.setText(text.getString(R.string.share_public));
@@ -163,7 +189,12 @@ public class ShareActivity extends Activity {
                 }
             );
             read(getIntent());
-            input.requestFocus();
+            if (chooser) {
+                // The list first: the keyboard comes when the member writes.
+                getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE | WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
+            } else {
+                input.requestFocus();
+            }
         }
         refresh();
 
@@ -172,6 +203,211 @@ public class ShareActivity extends Activity {
             sheet.setTranslationY(sheet.getHeight());
             sheet.animate().translationY(0).setDuration(220).setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f)).start();
         });
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Where it goes: the feed, or up to five chats and groups
+    // ---------------------------------------------------------------------------------------
+
+    private void setUpChooser() {
+        findViewById(R.id.share_targets).setVisibility(View.VISIBLE);
+        ((TextView) findViewById(R.id.share_to_label)).setText(text.getString(R.string.share_to));
+        list = findViewById(R.id.share_list);
+        EditText search = findViewById(R.id.share_search);
+        search.setHint(text.getString(R.string.share_search));
+        search.addTextChangedListener(
+            new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+
+                @Override
+                public void onTextChanged(CharSequence s, int a, int b, int c) {}
+
+                @Override
+                public void afterTextChanged(Editable s) {
+                    // Looked up on the site (archived and older chats too) a moment after typing stops.
+                    if (pendingSearch != null) main.removeCallbacks(pendingSearch);
+                    final String q = s.toString().trim();
+                    pendingSearch = () -> loadTargets(q);
+                    main.postDelayed(pendingSearch, q.isEmpty() ? 0 : 300);
+                }
+            }
+        );
+        showMessage(text.getString(R.string.share_loading));
+        loadTargets("");
+    }
+
+    private void loadTargets(final String q) {
+        final int round = ++searchRound;
+        Shared.IO.execute(() -> {
+            JSONArray found = null;
+            try {
+                String path = "/api/app/conversations?limit=60" + (q.isEmpty() ? "" : "&q=" + URLEncoder.encode(q, "UTF-8"));
+                Shared.Response r = Shared.get(this, path, 10000);
+                if (r.code == 200) found = new JSONObject(r.body).optJSONArray("conversations");
+            } catch (Exception ignored) {
+                // Shown as an empty list; posting still works.
+            }
+            final JSONArray answer = found;
+            main.post(() -> {
+                if (isFinishing() || isDestroyed() || round != searchRound) return;
+                drawTargets(answer, q.isEmpty());
+            });
+        });
+    }
+
+    private void showMessage(String message) {
+        list.removeAllViews();
+        TextView t = new TextView(this);
+        t.setText(message);
+        t.setTextColor(getColor(R.color.w_ink2));
+        t.setTextSize(14);
+        t.setPadding(dp(4), dp(12), dp(4), dp(12));
+        list.addView(t);
+    }
+
+    private void drawTargets(JSONArray found, boolean withFeed) {
+        list.removeAllViews();
+        // Posting stays one tap away, above the chats.
+        if (withFeed) list.addView(row(null, text.getString(R.string.share_feed), text.getString(R.string.share_feed_hint), null, false));
+        int shown = 0;
+        for (int i = 0; found != null && i < found.length(); i++) {
+            JSONObject c = found.optJSONObject(i);
+            if (c == null) continue;
+            String id = c.optString("id", "");
+            if (!id.matches("[0-9a-fA-F-]{36}")) continue;
+            // Archived chats only come up in a search, as on WhatsApp.
+            if (withFeed && c.optBoolean("archived", false)) continue;
+            String name = c.optString("name", "");
+            boolean group = c.optBoolean("group", false);
+            String sub = group ? text.getString(R.string.share_group_size, c.optInt("members", 2)) : c.isNull("handle") || c.optString("handle", "").isEmpty() ? "" : "@" + c.optString("handle");
+            if (c.optBoolean("archived", false)) sub = sub.isEmpty() ? text.getString(R.string.share_archived) : sub + " · " + text.getString(R.string.share_archived);
+            names.put(id, name);
+            list.addView(row(id, name, sub, c.isNull("avatar") ? null : c.optString("avatar", null), group));
+            shown++;
+        }
+        if (shown == 0 && !withFeed) showMessage(text.getString(R.string.share_none));
+    }
+
+    /** One row: a face, a name and what it is, and a round tick at the end (Material list item). */
+    private View row(final String id, String name, String sub, String avatar, boolean group) {
+        LinearLayout r = new LinearLayout(this);
+        r.setOrientation(LinearLayout.HORIZONTAL);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(dp(56));
+        r.setPadding(dp(4), dp(6), dp(4), dp(6));
+        r.setBackgroundResource(R.drawable.share_row);
+        r.setClickable(true);
+        r.setFocusable(true);
+
+        final ImageView face = new ImageView(this);
+        int size = dp(40);
+        if (id == null) {
+            face.setImageResource(R.drawable.ic_w_post);
+            face.setBackgroundResource(R.drawable.share_check_on);
+            face.setColorFilter(0xFFFFFFFF);
+            face.setPadding(dp(9), dp(9), dp(9), dp(9));
+        } else {
+            Bitmap known = faces.get(id);
+            face.setImageBitmap(known != null ? known : Shared.initial(group ? "#" : name, size, getColor(R.color.w_pill), getColor(R.color.w_on_pill)));
+            if (known == null && avatar != null) {
+                Shared.IO.execute(() -> {
+                    final Bitmap b = Shared.circle(Shared.photo(avatar, 160, 6000), size);
+                    if (b == null) return;
+                    main.post(() -> {
+                        faces.put(id, b);
+                        face.setImageBitmap(b);
+                    });
+                });
+            }
+        }
+        r.addView(face, new LinearLayout.LayoutParams(size, size));
+
+        LinearLayout words = new LinearLayout(this);
+        words.setOrientation(LinearLayout.VERTICAL);
+        words.setPadding(dp(12), 0, dp(12), 0);
+        TextView title = new TextView(this);
+        title.setText(name);
+        title.setTextColor(getColor(R.color.w_ink));
+        title.setTextSize(16);
+        title.setMaxLines(1);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        title.setTypeface(title.getTypeface(), android.graphics.Typeface.BOLD);
+        words.addView(title);
+        if (sub != null && !sub.isEmpty()) {
+            TextView under = new TextView(this);
+            under.setText(sub);
+            under.setTextColor(getColor(R.color.w_ink2));
+            under.setTextSize(13);
+            under.setMaxLines(1);
+            under.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            words.addView(under);
+        }
+        r.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        final TextView tick = new TextView(this);
+        tick.setGravity(Gravity.CENTER);
+        tick.setTextColor(0xFFFFFFFF);
+        tick.setTextSize(13);
+        r.addView(tick, new LinearLayout.LayoutParams(dp(24), dp(24)));
+        paintTick(tick, id == null ? toFeed : picked.contains(id));
+        r.setContentDescription(name);
+
+        r.setOnClickListener(v -> {
+            if (busy) return;
+            if (id == null) {
+                toFeed = !toFeed;
+                if (toFeed) picked.clear();
+            } else if (picked.contains(id)) {
+                picked.remove(id);
+            } else if (picked.size() >= MAX_CHATS) {
+                error.setText(text.getString(R.string.share_max));
+                error.setVisibility(View.VISIBLE);
+                v.performHapticFeedback(Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.REJECT : HapticFeedbackConstants.LONG_PRESS);
+                return;
+            } else {
+                picked.add(id);
+                toFeed = false;
+            }
+            error.setVisibility(View.GONE);
+            v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+            // Every tick on screen follows the choice (the feed and the chats exclude each other).
+            for (int i = 0; i < list.getChildCount(); i++) {
+                View child = list.getChildAt(i);
+                Object tag = child.getTag();
+                if (child instanceof LinearLayout && ((LinearLayout) child).getChildCount() == 3) {
+                    TextView t = (TextView) ((LinearLayout) child).getChildAt(2);
+                    paintTick(t, tag == null ? toFeed : picked.contains((String) tag));
+                }
+            }
+            refresh();
+        });
+        r.setTag(id);
+        return r;
+    }
+
+    private void paintTick(TextView tick, boolean on) {
+        tick.setText(on ? "✓" : "");
+        tick.setBackgroundResource(on ? R.drawable.share_check_on : R.drawable.share_check_off);
+    }
+
+    /** The line under the text says where it goes; the button says what it does. */
+    private void describe() {
+        if (!chooser) return;
+        if (toFeed) {
+            maxText = MAX_TEXT;
+            audience.setText(text.getString(R.string.share_public));
+            post.setText(text.getString(R.string.sc_post));
+        } else {
+            maxText = MAX_MESSAGE;
+            List<String> who = new ArrayList<>();
+            for (String id : picked) {
+                String n = names.get(id);
+                if (n != null) who.add(n.split(" ")[0]);
+            }
+            audience.setText(who.isEmpty() ? text.getString(R.string.share_pick) : text.getString(R.string.share_private_to, String.join(", ", who)));
+            post.setText(text.getString(R.string.share_send));
+        }
     }
 
     // ---------------------------------------------------------------------------------------
@@ -352,10 +588,12 @@ public class ShareActivity extends Activity {
     }
 
     private void refresh() {
+        describe();
         int n = input.length();
         count.setText(n + "/" + maxText);
         count.setTextColor(n > maxText ? 0xFFD92D20 : getColor(R.color.w_ink2));
-        boolean can = Shared.signedIn(this) ? !busy && n <= maxText && (input.getText().toString().trim().length() > 0 || !photos.isEmpty()) : true;
+        boolean chosen = !chooser || toFeed || !picked.isEmpty();
+        boolean can = Shared.signedIn(this) ? !busy && chosen && n <= maxText && (input.getText().toString().trim().length() > 0 || !photos.isEmpty()) : true;
         post.setEnabled(can);
         post.setAlpha(can ? 1f : 0.45f);
     }
@@ -388,7 +626,8 @@ public class ShareActivity extends Activity {
     private int upload(String body, List<Bitmap> send) {
         HttpURLConnection c = null;
         try {
-            c = Shared.request(this, conversation != null ? "/api/app/send" : "/api/app/share", "POST", 60000);
+            final boolean message = conversation != null || (chooser && !toFeed);
+            c = Shared.request(this, message ? "/api/app/send" : "/api/app/share", "POST", 60000);
             if (c == null) return 401;
             String boundary = "pq-" + UUID.randomUUID();
             c.setDoOutput(true);
@@ -396,6 +635,7 @@ public class ShareActivity extends Activity {
             c.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + boundary);
             try (OutputStream out = c.getOutputStream()) {
                 if (conversation != null) field(out, boundary, "conversation", conversation);
+                else if (message) for (String id : picked) field(out, boundary, "conversation", id);
                 field(out, boundary, "text", body.length() > maxText ? body.substring(0, maxText) : body);
                 for (int i = 0; i < send.size(); i++) {
                     Bitmap b = send.get(i);
@@ -428,12 +668,14 @@ public class ShareActivity extends Activity {
         if (code == 200) {
             post.performHapticFeedback(Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY);
             if (conversation != null) Conversations.used(this, conversation);
-            Toast.makeText(this, text.getString(conversation != null ? R.string.share_sent : R.string.share_done), Toast.LENGTH_SHORT).show();
+            for (String id : picked) Conversations.used(this, id);
+            String said = picked.size() > 1 ? text.getString(R.string.share_sent_many, picked.size()) : text.getString(conversation != null || !picked.isEmpty() ? R.string.share_sent : R.string.share_done);
+            Toast.makeText(this, said, Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
         input.setEnabled(true);
-        boolean message = conversation != null;
+        boolean message = conversation != null || (chooser && !toFeed);
         int why = code == 0 ? R.string.share_offline
             : code == 401 ? R.string.share_sign_in_again
             : code == 403 ? (message ? R.string.share_msg_refused : R.string.share_refused)

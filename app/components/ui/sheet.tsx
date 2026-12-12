@@ -474,9 +474,21 @@ export function ActionSheet({
             type="button"
             onClick={() => {
               haptic(a.danger ? "medium" : "light");
+              // The sheet takes its own step out of the history as it closes (useOverlayHistory),
+              // and that step back lands a moment later. Whatever the action opens or visits waits
+              // for it: a sheet opened before it landed took that step back for its own and closed
+              // at once (seen with "Envoyer dans une discussion"). A short timeout covers a sheet
+              // that had no step of its own.
+              let ran = false;
+              const run = () => {
+                if (ran) return;
+                ran = true;
+                window.removeEventListener("popstate", run);
+                window.setTimeout(a.onSelect, 0);
+              };
+              window.addEventListener("popstate", run);
+              window.setTimeout(run, 250);
               onClose();
-              // Let the sheet start closing before the page changes under it.
-              window.setTimeout(a.onSelect, 10);
             }}
             className={`tap-row flex min-h-[56px] w-full items-center gap-4 rounded-2xl px-4 text-left text-[16px] font-semibold active:scale-100 ${
               a.danger ? "text-[#E5484D]" : "text-ink"

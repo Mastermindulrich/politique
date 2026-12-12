@@ -21,6 +21,7 @@ import { useToast } from "../ui/toast";
 import { LivePill } from "./live-card";
 import { addComments, CommentStream, REACTIONS, Tile, useClock, useDoubleTapHearts, useFloaters, useInstance, useWakeLock } from "./room-parts";
 import { MoreIcons } from "../call/call-parts";
+import { SendToChatSheet } from "../share/send-to-chat";
 
 // Only the people on screen open the effects: viewers never download them.
 const EffectsPanel = dynamic(() => import("../call/effects-panel").then((m) => m.EffectsPanel), { ssr: false });
@@ -67,6 +68,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   const confirm = useConfirm();
   const myId = me?.person.id ?? null;
 
+  const [toChat, setToChat] = useState(false);
   const [state, setState] = useState<LiveState>(initial);
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -766,6 +768,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   const canModerate = isHost || Boolean(me?.staff);
 
   const menuActions: SheetAction[] = [
+    ...(myId ? [{ label: lang === "fr" ? "Envoyer dans une discussion" : "Send to a chat", onSelect: () => setToChat(true), icon: <I.send className="h-5 w-5" /> }] : []),
     { label: t.share, onSelect: () => void share(), icon: <I.share className="h-5 w-5" /> },
     ...(!isHost ? [{ label: t.report, onSelect: () => router.push(`/p/${postId}`), icon: <I.flag className="h-5 w-5" /> }] : []),
     ...(onScreen && !isHost ? [{ label: t.leaveStage, onSelect: () => offStage(true), danger: true }] : []),
@@ -1020,6 +1023,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
       )}
 
       <ActionSheet open={menu} onClose={() => setMenu(false)} actions={menuActions} cancel={t.close} />
+      {toChat && <SendToChatSheet lang={lang} shared={{ text: `${location.origin}/direct/${postId}`, title: title || "POLITIQUE" }} onClose={() => setToChat(false)} />}
       <ActionSheet open={Boolean(picked)} onClose={() => setPicked(null)} actions={pickedActions} title={picked ? `${picked.user.display_name} : ${picked.text}` : undefined} cancel={t.close} />
 
       {/* The streamer's list of people who want to come on screen */}

@@ -34,6 +34,7 @@ import { LabelForm } from "./label-form";
 import { ActionSheet, Sheet, useConfirm, type SheetAction } from "../ui/sheet";
 import { useToast } from "../ui/toast";
 import { useSafeTransition } from "@/lib/safe-transition";
+import { SendToChatSheet } from "../share/send-to-chat";
 
 /** How long after publishing a post can still be edited. */
 const EDIT_WINDOW = 5 * 60_000;
@@ -78,6 +79,9 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   // On a phone the "…" opens a sheet from the bottom; from a mouse it stays a dropdown.
   const [sheet, setSheet] = useState(false);
   const [report, setReport] = useState(false);
+  // The share button of a signed-in member: send in a chat, or share elsewhere (WhatsApp style).
+  const [shareMenu, setShareMenu] = useState(false);
+  const [toChat, setToChat] = useState(false);
   const [quote, setQuote] = useState(false);
   const [replying, setReplying] = useState(false);
   // Replies posted from this card count at once; the server's number takes over on the next refresh.
@@ -250,6 +254,22 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     }, () => setDismissed(false));
   }
   async function share() {
+    if (canAct) {
+      setShareMenu(true);
+      return;
+    }
+    await shareElsewhere();
+  }
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}${href}`);
+      toast({ text: t.post.copied });
+    } catch {
+      haptic("error");
+      toast({ text: w.failed, error: true });
+    }
+  }
+  async function shareElsewhere() {
     const url = `${window.location.origin}${href}`;
     if (navigator.share) {
       try { await navigator.share({ url, text: body.text.slice(0, 120) }); return; } catch { /* cancelled */ }
@@ -294,7 +314,8 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   // The same list of things you can do with a post, shown as a sheet on a phone.
   const menuActions: SheetAction[] = [
     ...(canAct ? [{ label: bookmarked ? t.post.unbookmark : t.post.bookmark, onSelect: bookmark, icon: <I.bookmark className="h-[18px] w-[18px]" filled={bookmarked} /> }] : []),
-    { label: t.post.share, onSelect: share, icon: <PostIcon.share className="h-[18px] w-[18px]" /> },
+    ...(canAct ? [{ label: t.post.sendChat, onSelect: () => setToChat(true), icon: <I.send className="h-[18px] w-[18px]" /> }] : []),
+    { label: canAct ? t.post.shareVia : t.post.share, onSelect: shareElsewhere, icon: <PostIcon.share className="h-[18px] w-[18px]" /> },
     { label: t.post.whatsapp, onSelect: whatsapp, icon: <I.whatsapp className="h-[18px] w-[18px]" /> },
     ...(canEdit ? [{ label: s.post.edit, onSelect: () => setEditing(true), icon: <S.pencil className="h-[18px] w-[18px]" /> }] : []),
     ...(mine && post.kind !== "reply" ? [{ label: pinned ? s.post.unpin : s.post.pin, onSelect: pin, icon: <S.pushpin className="h-[18px] w-[18px]" /> }] : []),
@@ -395,8 +416,13 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
                         <I.bookmark className="h-[18px] w-[18px]" filled={bookmarked} /> {bookmarked ? t.post.unbookmark : t.post.bookmark}
                       </button>
                     )}
-                    <button role="menuitem" type="button" onClick={() => { setMenu(false); share(); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
-                      <PostIcon.share className="h-[18px] w-[18px]" /> {t.post.share}
+                    {canAct && (
+                      <button role="menuitem" type="button" onClick={() => { setMenu(false); setToChat(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
+                        <I.send className="h-[18px] w-[18px]" /> {t.post.sendChat}
+                      </button>
+                    )}
+                    <button role="menuitem" type="button" onClick={() => { setMenu(false); void shareElsewhere(); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
+                      <PostIcon.share className="h-[18px] w-[18px]" /> {canAct ? t.post.shareVia : t.post.share}
                     </button>
                     <a role="menuitem" href={`https://wa.me/?text=${encodeURIComponent(body.text.slice(0, 200) + " " + (typeof window !== "undefined" ? window.location.origin : "") + href)}`} target="_blank" rel="noopener noreferrer" className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                       <I.whatsapp className="h-[18px] w-[18px]" /> {t.post.whatsapp}
@@ -596,6 +622,26 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
         </Sheet>
       )}
       <ActionSheet open={sheet} onClose={() => setSheet(false)} actions={menuActions} cancel={t.common.cancel} />
+      {canAct && (
+        <ActionSheet
+          open={shareMenu}
+          onClose={() => setShareMenu(false)}
+          cancel={t.common.cancel}
+          actions={[
+            { label: t.post.sendChat, onSelect: () => setToChat(true), icon: <I.send className="h-[18px] w-[18px]" /> },
+            { label: t.post.whatsapp, onSelect: whatsapp, icon: <I.whatsapp className="h-[18px] w-[18px]" /> },
+            { label: t.post.copyLink, onSelect: () => void copyLink(), icon: <I.clip className="h-[18px] w-[18px]" /> },
+            { label: t.post.shareVia, onSelect: () => void shareElsewhere(), icon: <PostIcon.share className="h-[18px] w-[18px]" /> },
+          ]}
+        />
+      )}
+      {toChat && (
+        <SendToChatSheet
+          lang={lang}
+          shared={{ text: `${typeof window !== "undefined" ? window.location.origin : "https://www.politique-ci.com"}${href}`, title: `${post.author.display_name} : ${body.text.replace(/\s+/g, " ").slice(0, 80)}` }}
+          onClose={() => setToChat(false)}
+        />
+      )}
       {canNote && variant === "detail" && (
         <Sheet open={noteSheet} onClose={() => setNoteSheet(false)} label={w.addNote}>
           <NoteForm postId={post.id} lang={lang} inSheet onDone={() => setNoteSheet(false)} />
