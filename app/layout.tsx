@@ -80,10 +80,24 @@ const prefs =
 const domGuard =
   "(function(){if(typeof Node!=='function'||!Node.prototype)return;var r=Node.prototype.removeChild;Node.prototype.removeChild=function(c){if(c.parentNode!==this)return c;return r.apply(this,arguments)};var i=Node.prototype.insertBefore;Node.prototype.insertBefore=function(n,ref){if(ref&&ref.parentNode!==this)return n;return i.apply(this,arguments)}})()";
 
+const supabaseOrigin = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").origin;
+  } catch {
+    return null;
+  }
+})();
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" data-theme="system" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
+        {/* Post photos, avatars and the members' data come from Supabase: open that connection
+            while the page is still being read, instead of after the scripts start (saves the DNS,
+            TCP and TLS round trips, several hundred ms on a phone network). Images use the plain
+            connection, fetch() the anonymous (CORS) one, hence both. */}
+        {supabaseOrigin && <link rel="preconnect" href={supabaseOrigin} />}
+        {supabaseOrigin && <link rel="preconnect" href={supabaseOrigin} crossOrigin="anonymous" />}
         <script dangerouslySetInnerHTML={{ __html: prefs }} />
         <script dangerouslySetInnerHTML={{ __html: domGuard }} />
       </head>

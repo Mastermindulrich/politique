@@ -13,6 +13,15 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#16181C",
     theme_color: "#16181C",
+    categories: ["social", "news", "politics"],
+    // Long press on the installed app's icon (Android, Windows, ChromeOS): straight to the
+    // everyday actions, as X and WhatsApp offer.
+    shortcuts: [
+      { name: "Publier", short_name: "Publier", description: "Écrire une publication", url: "/accueil?publier=1", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
+      { name: "Messages", short_name: "Messages", description: "Vos conversations", url: "/messages", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
+      { name: "Pharmacies de garde", short_name: "Pharmacies", description: "Les pharmacies de garde près de chez vous", url: "/ma-commune/pharmacies", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
+      { name: "Explorer", short_name: "Explorer", description: "Chercher une personne, un élu, une démarche", url: "/explorer", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
+    ],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
