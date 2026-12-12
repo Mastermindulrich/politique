@@ -101,8 +101,22 @@ export function SendToChatSheet({ shared, lang, onClose, onSent }: { shared: Sha
       : fr ? `Envoyé dans ${r.sent.length} discussions` : `Sent to ${r.sent.length} chats`;
     const missed = r.failed.length ? (fr ? ` · ${r.failed.length} refusé${r.failed.length > 1 ? "s" : ""}` : ` · ${r.failed.length} refused`) : "";
     toast({ text: text + missed, ...(one ? { action: { label: fr ? "Ouvrir" : "Open", href: `/messages/${one.id}` } } : {}) });
-    onSent?.(r.sent);
     onClose();
+    // The sheet takes its own step out of the history as it closes (useOverlayHistory), a moment
+    // later. A page change started before that step back lands was undone by it: /partager stayed
+    // on screen after "Envoyé". So what follows (onSent) waits for it, as ActionSheet's actions do.
+    if (onSent) {
+      const sent = r.sent;
+      let ran = false;
+      const run = () => {
+        if (ran) return;
+        ran = true;
+        window.removeEventListener("popstate", run);
+        window.setTimeout(() => onSent(sent), 0);
+      };
+      window.addEventListener("popstate", run);
+      window.setTimeout(run, 250);
+    }
   };
 
   const names = picked.map((id) => byId.get(id)?.name.split(" ")[0]).filter(Boolean).join(", ");

@@ -27,6 +27,9 @@ export async function POST(req: NextRequest) {
   }
   // The website: the member's own session; the database decides who they are.
   const supabase = await createClient();
+  // No session (signed out, or it ended in an open tab): answer here instead of letting the
+  // database refuse a visitor, which only filled its logs with "permission denied".
+  if (!(await supabase.auth.getSession()).data.session) return NextResponse.json({ error: "refused" }, { status: 401 });
   const { error } = await supabase.rpc("mark_delivered", { cid });
   if (error) return NextResponse.json({ error: "refused" }, { status: 401 });
   return new NextResponse(null, { status: 204 });
