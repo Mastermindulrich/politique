@@ -2,7 +2,8 @@
 # Smoke test of the Android test app on an emulator (the "android-emulator" job of
 # .github/workflows/mobile.yml). It is the only time the app is seen running before a real phone:
 # install, launch, the site on screen and what runs inside it, a politique-ci.com link, the connection
-# lost and back (the site must return by itself), a text shared from another app,
+# lost and back (the site must return by itself), a text shared from another app, the share
+# sheet's choice between the feed and chats,
 # back on the first screen, dark mode, bigger text, turned sideways, killed in the background for
 # lack of memory, and what the app declares to Android.
 #
@@ -255,6 +256,44 @@ else
   sleep 1
   [ -n "$(pid)" ] || fail "broken share: the app's process is gone"
   if [ "$FAILS" = "$BROKEN" ]; then note "broken shares: the sheet stayed open both times"; fi
+
+  note "== Share sheet: the feed or chats (signed in)"
+  # A member taps POLITIQUE itself in the share sheet: the sheet asks where it goes, the feed first,
+  # then their chats (/api/app/conversations, which refuses the fake token: the list holds the feed
+  # alone). Nothing chosen = the button stays off; the feed ticked = "Post". Nothing is sent.
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
+  adb shell am start -W -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "'Choix du partage'" -n "$PKG/.ShareActivity" > /dev/null 2>&1
+  sleep 6
+  ui() { adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null; }
+  node_of() { echo "$1" | tr '<' '\n' | grep -m1 "$2"; }
+  UI=$(ui)
+  echo "$UI" > "$OUT/share-chooser-1.xml"
+  shot 07d-share-chooser
+  FEED=$(node_of "$UI" -E 'text="(Post to my feed|Publier sur mon fil)"')
+  BUTTON=$(node_of "$UI" 'resource-id="com.politiqueci.app:id/share_post"')
+  if [ -z "$FEED" ]; then
+    fail "share sheet (signed in): no \"Post to my feed\" row to choose"
+  else
+    echo "$BUTTON" | grep -q 'enabled="false"' || fail "share sheet: the button is on before anything is chosen"
+    # Tap the middle of the feed row's title.
+    B=$(echo "$FEED" | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | grep -oE '[0-9]+' | tr '\n' ' ')
+    set -- $B
+    adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+    sleep 2
+    UI=$(ui)
+    echo "$UI" > "$OUT/share-chooser-2.xml"
+    shot 07e-share-feed-ticked
+    BUTTON=$(node_of "$UI" 'resource-id="com.politiqueci.app:id/share_post"')
+    if echo "$BUTTON" | grep -q 'enabled="true"' && echo "$BUTTON" | grep -qE 'text="(Post|Publier)"'; then
+      note "chooser: feed row shown, button off until chosen, then \"$(echo "$BUTTON" | grep -oE 'text="[^"]*"')\""
+    else
+      fail "share sheet: ticking the feed did not turn the button into Post ($(echo "$BUTTON" | grep -oE '(text|enabled)="[^"]*"' | tr '\n' ' '))"
+    fi
+  fi
+  adb shell input keyevent KEYCODE_BACK
+  sleep 1
+  adb shell input keyevent KEYCODE_BACK
+  sleep 1
 fi
 # Signed out again, as for every other step.
 adb shell am force-stop "$PKG"

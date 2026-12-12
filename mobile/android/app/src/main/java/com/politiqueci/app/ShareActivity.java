@@ -652,6 +652,13 @@ public class ShareActivity extends Activity {
         });
     }
 
+    /**
+     * Chats the site could not deliver to although others got the message (/api/app/send answers 200
+     * with { failed: [{ conversation }] }: a member who blocked them, a group they left, the hourly
+     * limit reached halfway). Filled by upload(), read by done().
+     */
+    private final List<String> missed = new ArrayList<>();
+
     /** The HTTP status, or 0 when the site could not be reached. */
     private int upload(String body, List<Bitmap> send) {
         HttpURLConnection c = null;
@@ -679,12 +686,36 @@ public class ShareActivity extends Activity {
                 }
                 out.write(("--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));
             }
-            return c.getResponseCode();
+            int code = c.getResponseCode();
+            if (code == 200 && message) readMissed(c);
+            return code;
         } catch (Exception | OutOfMemoryError e) {
             return 0;
         } finally {
             if (c != null) c.disconnect();
         }
+    }
+
+    /** Which of the picked chats did not get it, from the answer's "failed" list; unreadable = none. */
+    private void readMissed(HttpURLConnection c) {
+        final List<String> out = new ArrayList<>();
+        try (InputStream in = c.getInputStream()) {
+            ByteArrayOutputStream b = new ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            for (int n; (n = in.read(buf)) > 0 && b.size() < 64 * 1024; ) b.write(buf, 0, n);
+            JSONArray failed = new JSONObject(b.toString("UTF-8")).optJSONArray("failed");
+            for (int i = 0; failed != null && i < failed.length(); i++) {
+                JSONObject f = failed.optJSONObject(i);
+                String id = f == null ? null : f.optString("conversation", null);
+                if (id != null && !out.contains(id)) out.add(id);
+            }
+        } catch (Exception ignored) {
+            // Sent; what went where is only a courtesy.
+        }
+        main.post(() -> {
+            missed.clear();
+            missed.addAll(out);
+        });
     }
 
     private static void field(OutputStream out, String boundary, String name, String value) throws java.io.IOException {
@@ -698,9 +729,19 @@ public class ShareActivity extends Activity {
         if (code == 200) {
             post.performHapticFeedback(Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY);
             if (conversation != null) Conversations.used(this, conversation);
-            for (String id : picked) Conversations.used(this, id);
+            for (String id : picked) if (!missed.contains(id)) Conversations.used(this, id);
             String said = picked.size() > 1 ? text.getString(R.string.share_sent_many, picked.size()) : text.getString(conversation != null || !picked.isEmpty() ? R.string.share_sent : R.string.share_done);
-            Toast.makeText(this, said, Toast.LENGTH_SHORT).show();
+            if (!missed.isEmpty() && picked.size() > 1) {
+                // Some chats did not get it: said by name, not hidden behind "sent to 3 chats".
+                List<String> who = new ArrayList<>();
+                for (String id : missed) {
+                    String n = names.get(id);
+                    if (n != null) who.add(n);
+                }
+                int went = Math.max(1, picked.size() - missed.size());
+                said = text.getString(R.string.share_sent_partial, went, picked.size()) + (who.isEmpty() ? "" : " " + text.getString(R.string.share_not_to, String.join(", ", who)));
+            }
+            Toast.makeText(this, said, missed.isEmpty() ? Toast.LENGTH_SHORT : Toast.LENGTH_LONG).show();
             finish();
             return;
         }
