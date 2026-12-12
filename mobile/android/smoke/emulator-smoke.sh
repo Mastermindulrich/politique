@@ -265,11 +265,11 @@ else
   adb shell am start -W -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "'Choix du partage'" -n "$PKG/.ShareActivity" > /dev/null 2>&1
   sleep 6
   ui() { adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null; }
-  node_of() { echo "$1" | tr '<' '\n' | grep -m1 "$2"; }
+  node_of() { echo "$1" | tr '<' '\n' | grep -m1 -E "$2"; }
   UI=$(ui)
   echo "$UI" > "$OUT/share-chooser-1.xml"
   shot 07d-share-chooser
-  FEED=$(node_of "$UI" -E 'text="(Post to my feed|Publier sur mon fil)"')
+  FEED=$(node_of "$UI" 'text="(Post to my feed|Publier sur mon fil)"')
   BUTTON=$(node_of "$UI" 'resource-id="com.politiqueci.app:id/share_post"')
   if [ -z "$FEED" ]; then
     fail "share sheet (signed in): no \"Post to my feed\" row to choose"
