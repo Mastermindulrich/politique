@@ -233,9 +233,15 @@ else
   adb shell am start -W -a android.intent.action.SEND_MULTIPLE -t "'image/*'" --esal android.intent.extra.STREAM "not-a-photo,https://example.com/x.jpg" -n "$PKG/.ShareActivity" > "$OUT/share-broken-1.txt" 2>&1
   sleep 4
   shot 07b-share-broken-list
-  note "list: $(grep -E 'Status|Activity|Error|Warning|Exception' "$OUT/share-broken-1.txt" | tr '\n' ' ')"
+  note "list: $(grep -E 'Status|Activity:|Error|Warning|Exception occurred' "$OUT/share-broken-1.txt" | head -3 | cut -c1-160 | tr '\n' ' ')"
   FOCUS=$(adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' | head -2)
-  echo "$FOCUS" | grep -q ShareActivity || { fail "broken share (list): the sheet is not on screen"; note "focus: $FOCUS"; }
+  if grep -q "ActivityStarter" "$OUT/share-broken-1.txt"; then
+    # Android 15 itself refuses such a list before it reaches any app (ClassCastException in the
+    # system's ActivityStarter); older versions may hand it over, which the app now survives.
+    note "list: refused by Android itself, never reaches the app"
+  else
+    echo "$FOCUS" | grep -q ShareActivity || { fail "broken share (list): the sheet is not on screen"; note "focus: $FOCUS"; }
+  fi
   adb shell input keyevent KEYCODE_BACK
   sleep 1
   adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
