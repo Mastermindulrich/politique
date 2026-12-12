@@ -227,20 +227,28 @@ adb shell chmod 644 /data/local/tmp/politique-smoke.xml
 if adb shell run-as "$PKG" sh -c "'mkdir -p shared_prefs && cp /data/local/tmp/politique-smoke.xml shared_prefs/politique.shared.xml'" 2>&1 | grep -q .; then
   note "could not store the fake token (run-as refused): step skipped"
 else
+  BROKEN=$FAILS
+  # Cold start after the force-stop: a launcher "not responding" dialog would sit on top.
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
   adb shell am start -W -a android.intent.action.SEND_MULTIPLE -t "'image/*'" --esal android.intent.extra.STREAM "not-a-photo,https://example.com/x.jpg" -n "$PKG/.ShareActivity" > "$OUT/share-broken-1.txt" 2>&1
-  sleep 3
+  sleep 4
   shot 07b-share-broken-list
-  adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' | grep -q ShareActivity || fail "broken share (list): the sheet is not on screen"
+  note "list: $(grep -E 'Status|Activity|Error|Warning|Exception' "$OUT/share-broken-1.txt" | tr '\n' ' ')"
+  FOCUS=$(adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' | head -2)
+  echo "$FOCUS" | grep -q ShareActivity || { fail "broken share (list): the sheet is not on screen"; note "focus: $FOCUS"; }
   adb shell input keyevent KEYCODE_BACK
   sleep 1
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
   adb shell am start -W -a android.intent.action.SEND -t "'image/jpeg'" --es android.intent.extra.STREAM "not-a-photo" --es android.intent.extra.TEXT "'Texte seul'" -n "$PKG/.ShareActivity" > "$OUT/share-broken-2.txt" 2>&1
-  sleep 3
+  sleep 4
   shot 07c-share-broken-one
-  adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' | grep -q ShareActivity || fail "broken share (one): the sheet is not on screen"
+  note "one: $(grep -E 'Status|Activity|Error|Warning|Exception' "$OUT/share-broken-2.txt" | tr '\n' ' ')"
+  FOCUS=$(adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' | head -2)
+  echo "$FOCUS" | grep -q ShareActivity || { fail "broken share (one): the sheet is not on screen"; note "focus: $FOCUS"; }
   adb shell input keyevent KEYCODE_BACK
   sleep 1
   [ -n "$(pid)" ] || fail "broken share: the app's process is gone"
-  note "broken shares: sheet stayed open both times"
+  if [ "$FAILS" = "$BROKEN" ]; then note "broken shares: the sheet stayed open both times"; fi
 fi
 # Signed out again, as for every other step.
 adb shell am force-stop "$PKG"
