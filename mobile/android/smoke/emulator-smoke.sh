@@ -64,6 +64,10 @@ adb shell settings put global animator_duration_scale 0
 
 note "== Device"
 note "$(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r')), $(adb shell wm size | tr -d '\r'), $(adb shell wm density | tr -d '\r' | head -1)"
+# The web view the phone came with: on a phone that never updates it (no Play Store updates, no
+# data to spare), the site runs in this engine and no newer one.
+adb shell dumpsys webviewupdate > "$OUT/webview.txt" 2>&1 || true
+note "web view: $(grep -m1 -E 'Current WebView package' "$OUT/webview.txt" | sed 's/.*Current WebView package *//' | tr -d '\r')"
 
 adb shell dumpsys connectivity > "$OUT/connectivity-start.txt" 2>&1 || true
 note "connection validated at start: $(net_ok && echo yes || echo no) ($(grep -c NetworkAgentInfo "$OUT/connectivity-start.txt") network line(s))"

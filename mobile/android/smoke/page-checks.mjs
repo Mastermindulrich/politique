@@ -41,12 +41,18 @@ function report(ok, name, detail) {
   console.log(`${ok ? 'ok' : 'FAIL'} ${name}: ${detail}`);
 }
 
+// 0. The engine the page runs in (the phone's web view: Chrome's version).
+const engine = await run('navigator.userAgent');
+console.log(`ok engine: ${(String(engine.value || '').match(/Chrome\/[0-9.]+/) || [engine.error || 'unknown'])[0]}`);
+
 // 1. The site recognises the Android app (lib/native.ts reads the user agent; build 2 and up).
 const ua = await run('navigator.userAgent');
 report(/PolitiqueApp\/1\.0 PolitiqueAndroid\/\d+/.test(ua.value || ''), 'user agent', String(ua.value || ua.error).replace(/.*(PolitiqueApp)/, '$1'));
 
 // 2. Capacitor's bridge is there and says Android, with the app's own plugin.
-const cap = await run('JSON.stringify({ platform: window.Capacitor?.getPlatform?.(), native: window.Capacitor?.isNativePlatform?.(), shell: !!window.Capacitor?.isPluginAvailable?.("PolitiqueShell") })');
+// Written without "?." so that an old web view (Chrome before 80, on phones that never update it)
+// runs the question itself: a failing answer then means the site, not this script.
+const cap = await run('(function (C) { return JSON.stringify(C ? { platform: C.getPlatform && C.getPlatform(), native: C.isNativePlatform && C.isNativePlatform(), shell: !!(C.isPluginAvailable && C.isPluginAvailable("PolitiqueShell")) } : {}); })(window.Capacitor)');
 const c = JSON.parse(cap.value || '{}');
 report(c.platform === 'android' && c.native === true && c.shell === true, 'bridge', cap.value || cap.error);
 
@@ -69,7 +75,13 @@ const leak = await run(`Promise.all([
 ].map(([p, own]) => fetch(p, { redirect: "manual" }).then(async (r) => p.split("/").pop() + " " + r.status + (own.test(await r.text()) ? " READ" : "")).catch(() => p.split("/").pop() + " refused"))).then((a) => a.join(", "))`);
 report(!/READ/.test(leak.value || ''), 'file route', leak.value || leak.error);
 
-// 6. How long the page took, as the phone measured it.
+// 6. The site's own code ran in this engine: the page drew its content and shows no error screen.
+//    (On a web view too old for the site, the HTML arrives but nothing reacts.)
+const drawn = await run('JSON.stringify({ text: (document.body && document.body.innerText || "").trim().length, error: /Application error|client-side exception|pas pu s.afficher|could not load/i.test(document.body && document.body.innerText || ""), next: !!(window.next && window.next.version) })');
+const d = JSON.parse(drawn.value || '{}');
+report(d.text > 40 && !d.error && d.next === true, 'site code', drawn.value || drawn.error);
+
+// 7. How long the page took, as the phone measured it.
 const nav = await run('JSON.stringify((() => { const n = performance.getEntriesByType("navigation")[0]; return n ? { dcl: Math.round(n.domContentLoadedEventEnd), load: Math.round(n.loadEventEnd) } : null; })())');
 console.log(`ok timing: ${nav.value || nav.error}`);
 
