@@ -228,7 +228,7 @@ async function RightRail({ viewer, lang }: { viewer: Profile | null; lang: "fr" 
 }
 
 /** Sticky page title bar for the main column. */
-export async function PageHeader({ title, subtitle, back, backLabel, phoneBack = false, children }: { title: string; subtitle?: string; back?: string; backLabel?: string; /** The back arrow is for phones only: on a computer the page is an entry of the side menu. */ phoneBack?: boolean; children?: React.ReactNode }) {
+export async function PageHeader({ title, subtitle, back, backLabel, phoneBack = false, notHeading = false, children }: { title: string; subtitle?: string; back?: string; backLabel?: string; /** The back arrow is for phones only: on a computer the page is an entry of the side menu. */ phoneBack?: boolean; /** The page has its own <h1> (a procedure, a job offer): the bar's generic title is then not a heading, so search engines see one h1. */ notHeading?: boolean; children?: React.ReactNode }) {
   // Read aloud by VoiceOver and TalkBack, so it follows the member's language like the rest.
   const backText = back ? backLabel ?? ((await getLang()) === "fr" ? "Retour" : "Back") : "";
   return (
@@ -241,7 +241,11 @@ export async function PageHeader({ title, subtitle, back, backLabel, phoneBack =
           </BackButton>
         )}
         <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-[19px] font-bold leading-tight tracking-[-0.01em]">{title}</h1>
+          {notHeading ? (
+            <p className="truncate font-display text-[19px] font-bold leading-tight tracking-[-0.01em]">{title}</p>
+          ) : (
+            <h1 className="truncate font-display text-[19px] font-bold leading-tight tracking-[-0.01em]">{title}</h1>
+          )}
           {subtitle && <p className="truncate text-[13px] leading-tight text-muted">{subtitle}</p>}
         </div>
         {children}

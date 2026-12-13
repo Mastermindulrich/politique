@@ -70,7 +70,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
 
   return (
     <>
-      <PageHeader title={OPPORTUNITY_LABEL[o.kind][lang]} back="/demarches/emplois" />
+      <PageHeader title={OPPORTUNITY_LABEL[o.kind][lang]} back="/demarches/emplois" notHeading />
       <article className="px-4 pb-6 pt-4">
         {!open && (
           <p className="mb-4 flex items-start gap-2 rounded-2xl bg-orange-soft px-3.5 py-3 text-[14px] font-semibold leading-snug text-orange">
