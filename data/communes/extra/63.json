@@ -31,6 +31,17 @@
    "sitelinks": 10
   },
   {
+   "qid": "Q1706688",
+   "name": "René Philippe Kouassi",
+   "description": "archer ivoirien",
+   "occupations": "archer ou archère",
+   "born": "1979-12-14",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ren%C3%A9_Philippe_Kouassi",
+   "en": "https://en.wikipedia.org/wiki/Philippe_Kouassi",
+   "sitelinks": 10
+  },
+  {
    "qid": "Q3134516",
    "name": "Hervé Guy",
    "description": "footballeur ivoirien",
@@ -100,11 +111,22 @@
    "qid": "Q3270938",
    "name": "Léon Emmanuel Monnet",
    "description": "homme politique ivoirien",
-   "occupations": "ministre, personnalité politique",
+   "occupations": "personnalité politique, ministre",
    "born": "1952-04-18",
    "died": "",
    "fr": "https://fr.wikipedia.org/wiki/L%C3%A9on_Emmanuel_Monnet",
    "en": "https://en.wikipedia.org/wiki/L%C3%A9on_Emmanuel_Monnet",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q2852401",
+   "name": "Anouman Brou Félix",
+   "description": "chanteur ivoirien",
+   "occupations": "chanteur ou chanteuse, auteur-compositeur ou autrice-compositrice, guitariste",
+   "born": "1935-02-05",
+   "died": "2021-10-03",
+   "fr": "https://fr.wikipedia.org/wiki/Anouman_Brou_F%C3%A9lix",
+   "en": "https://en.wikipedia.org/wiki/Anouman_Brou_F%C3%A9lix",
    "sitelinks": 3
   },
   {
@@ -138,17 +160,6 @@
    "died": "",
    "fr": "",
    "en": "https://en.wikipedia.org/wiki/Soumahoro_Bangaly",
-   "sitelinks": 3
-  },
-  {
-   "qid": "Q2852401",
-   "name": "Anouman Brou Félix",
-   "description": "chanteur ivoirien",
-   "occupations": "auteur-compositeur ou autrice-compositrice, guitariste, chanteur ou chanteuse",
-   "born": "1935-02-05",
-   "died": "2021-10-03",
-   "fr": "https://fr.wikipedia.org/wiki/Anouman_Brou_F%C3%A9lix",
-   "en": "https://en.wikipedia.org/wiki/Anouman_Brou_F%C3%A9lix",
    "sitelinks": 3
   },
   {
@@ -188,7 +199,7 @@
    "qid": "Q135104542",
    "name": "Black-K",
    "description": "rappeur, auteur-compositeur et interprète ivoirien",
-   "occupations": "rappeur ou rappeuse, auteur-compositeur-interprète ou auteure-compositrice-interprète",
+   "occupations": "auteur-compositeur-interprète ou auteure-compositrice-interprète, rappeur ou rappeuse",
    "born": "1993-12-21",
    "died": "",
    "fr": "https://fr.wikipedia.org/wiki/Black-K",

@@ -8,7 +8,30 @@
   "elevation_m": 328.0,
   "commonsCategory": "Kong (Ivory Coast)"
  },
- "people": [],
+ "people": [
+  {
+   "qid": "Q3510610",
+   "name": "Sékou Ouattara",
+   "description": "founder of the Kong Empire",
+   "occupations": "souverain",
+   "born": "1665-01-01",
+   "died": "1745-01-01",
+   "fr": "https://fr.wikipedia.org/wiki/S%C3%A9kou_Ouattara",
+   "en": "https://en.wikipedia.org/wiki/Seku_Watara",
+   "sitelinks": 4
+  },
+  {
+   "qid": "Q3192073",
+   "name": "Kaladjan Coulibaly",
+   "description": "chef de guerre puis roi fondateur du Royaume bambara de Ségou",
+   "occupations": "souverain",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Kaladjan_Coulibaly",
+   "en": "https://en.wikipedia.org/wiki/Kaladian_Coulibaly",
+   "sitelinks": 3
+  }
+ ],
  "places": [
   {
    "qid": "Q2311205",

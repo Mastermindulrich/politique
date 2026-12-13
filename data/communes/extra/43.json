@@ -10,6 +10,17 @@
  },
  "people": [
   {
+   "qid": "Q3300347",
+   "name": "Maurice Bandaman",
+   "description": "homme politique et écrivain ivoirien",
+   "occupations": "écrivain ou écrivaine, personnalité politique, dramaturge",
+   "born": "1962-04-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Maurice_Bandaman",
+   "en": "https://en.wikipedia.org/wiki/Maurice_Bandaman",
+   "sitelinks": 8
+  },
+  {
    "qid": "Q113123787",
    "name": "Mory Gbane",
    "description": "footballeur ivoirien",
@@ -41,6 +52,28 @@
    "fr": "https://fr.wikipedia.org/wiki/Camille_Alliali",
    "en": "https://en.wikipedia.org/wiki/Camille_Alliali",
    "sitelinks": 2
+  },
+  {
+   "qid": "Q3109445",
+   "name": "Gnamien Konan",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1953-12-09",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Gnamien_Konan",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q21030777",
+   "name": "Konan Kouadio Siméon",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1964-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Konan_Kouadio_Sim%C3%A9on",
+   "en": "",
+   "sitelinks": 1
   },
   {
    "qid": "Q133748295",

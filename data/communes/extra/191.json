@@ -18,7 +18,7 @@
    "died": "",
    "fr": "https://fr.wikipedia.org/wiki/Sylvain_Gbohouo",
    "en": "https://en.wikipedia.org/wiki/Sylvain_Gbohouo",
-   "sitelinks": 27
+   "sitelinks": 28
   },
   {
    "qid": "Q1708107",
@@ -46,12 +46,34 @@
    "qid": "Q3062807",
    "name": "Ezan Akélé",
    "description": "homme politique de Côte d'Ivoire",
-   "occupations": "ministre, personnalité politique",
+   "occupations": "personnalité politique, ministre",
    "born": "1942-03-19",
    "died": "2023-12-01",
    "fr": "https://fr.wikipedia.org/wiki/Ezan_Ak%C3%A9l%C3%A9",
    "en": "https://en.wikipedia.org/wiki/Ezan_Ak%C3%A9l%C3%A9",
    "sitelinks": 4
+  },
+  {
+   "qid": "Q3298717",
+   "name": "Mathieu Ekra",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique, ministre",
+   "born": "1917-02-27",
+   "died": "2015-02-22",
+   "fr": "https://fr.wikipedia.org/wiki/Mathieu_Ekra",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q118918065",
+   "name": "Peter One",
+   "description": "musicien ivoirien",
+   "occupations": "infirmière ou infirmier, musicien ou musicienne",
+   "born": "1956-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Peter_One",
+   "en": "https://en.wikipedia.org/wiki/Peter_One",
+   "sitelinks": 2
   },
   {
    "qid": "Q133576385",
@@ -72,6 +94,17 @@
    "born": "1825-01-01",
    "died": "1909-10-16",
    "fr": "https://fr.wikipedia.org/wiki/Kadjo_Amangoua",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q134132367",
+   "name": "Jean-Baptiste Amethier",
+   "description": "homme politique ivoirien, premier maire de Bonoua",
+   "occupations": "",
+   "born": "1925-10-02",
+   "died": "2009-07-01",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Baptiste_Amethier",
    "en": "",
    "sitelinks": 1
   },
