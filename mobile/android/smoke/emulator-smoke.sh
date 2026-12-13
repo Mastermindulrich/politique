@@ -5,7 +5,8 @@
 # lost and back (the site must return by itself), a text shared from another app, the share
 # sheet's choice between the feed and chats,
 # back on the first screen, dark mode, bigger text, turned sideways, killed in the background for
-# lack of memory, and what the app declares to Android.
+# lack of memory, the page's own process ended, how Android saw the app's processes end, and what
+# the app declares to Android.
 #
 # usage: emulator-smoke.sh <app-debug.apk> <output folder>
 # Everything it sees goes to the output folder (screenshots, device log, dumps), kept as the
@@ -345,6 +346,35 @@ echo "$START" | grep -q "Status: ok" || fail "the app did not come back after An
 JSON=$(wait_page "www.politique-ci.com" 30) || fail "the site did not come back after Android killed the app"
 sleep 3
 shot 11-after-kill
+
+note "== The page's process ended"
+# Android ends a web view's page process to free memory on a 2 GB phone, and a page can crash: the
+# app must stay open and show the site again by itself (LoadGuard.onRenderProcessGone), not close.
+BEFORE_PID=$(pid)
+page > "$OUT/page-before-crash.json"
+if node "$(dirname "$0")/crash-page.mjs" "$OUT/page-before-crash.json" > "$OUT/crash-page.txt" 2>&1; then
+  sleep 3
+  [ -n "$(pid)" ] && [ "$(pid)" = "$BEFORE_PID" ] || fail "the app closed when its page's process ended"
+  if JSON=$(wait_page "www.politique-ci.com" 30); then
+    note "site shown again, app still open"
+  else
+    fail "the site did not come back within 30 s after the page's process ended"
+  fi
+  shot 11b-after-page-crash
+else
+  note "(could not end the page's process: $(head -1 "$OUT/crash-page.txt"))"
+fi
+
+note "== How the app's processes ended"
+# Android keeps why each of the app's processes ended: a crash in native code (which the Java crash
+# check below does not see) or an ANR shows here. The kills this test makes itself show as
+# "USER REQUESTED" or "SIGNALED" and are fine.
+adb shell dumpsys activity exit-info "$PKG" > "$OUT/exit-info.txt" 2>&1 || true
+note "exit reasons: $(grep -oE 'reason=[0-9]+ \([^)]*\)' "$OUT/exit-info.txt" | sort | uniq -c | tr -s ' ' | tr '\n' ';')"
+if grep -qE 'reason=[0-9]+ \([^)]*(CRASH|ANR)' "$OUT/exit-info.txt"; then
+  fail "Android recorded a crash or ANR of the app (exit-info.txt)"
+  grep -E -A3 'reason=[0-9]+ \([^)]*(CRASH|ANR)' "$OUT/exit-info.txt" | head -20
+fi
 
 note "== What the site sees"
 # The site leaves emulators out of the install count (lib/test-device.ts): this model must match there.
