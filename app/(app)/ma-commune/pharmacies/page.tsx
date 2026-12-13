@@ -3,6 +3,8 @@ import { PharmacyRow, SourceNote } from "@/app/components/everyday";
 import { CommunePicker } from "../commune-picker";
 import { PharmacyImport } from "@/app/components/everyday-forms";
 import { PageHeader } from "@/app/components/shell/shell";
+import { JsonLd } from "@/app/components/json-ld";
+import { breadcrumbLd, pharmaciesLd } from "@/lib/structured-data";
 import { communeById } from "@/lib/ci-geo";
 import { nearestCommunes } from "@/lib/commune-coords";
 import { pharmaciesNow } from "@/lib/data/everyday";
@@ -14,7 +16,12 @@ import { createClient, getViewer, getViewerPrivate } from "@/lib/supabase/server
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
   const fr = (await getLang()) === "fr";
-  return { title: fr ? "Pharmacies de garde" : "On-duty pharmacies" };
+  return {
+    title: fr ? "Pharmacies de garde" : "On-duty pharmacies",
+    description: fr
+      ? "Pharmacies de garde de la semaine en Côte d'Ivoire : Abidjan (Cocody, Yopougon, Abobo…) et l'intérieur, avec leurs numéros. Liste relue chaque jour."
+      : "This week's on-duty pharmacies in Côte d'Ivoire: Abidjan (Cocody, Yopougon, Abobo…) and the interior, with phone numbers. List read every day.",
+  };
 }
 
 /** This week's on-duty pharmacies, by commune, with a call button on each. Public page. */
@@ -51,6 +58,9 @@ export default async function PharmaciesPage({ searchParams }: { searchParams: P
 
   return (
     <>
+      {rows.length > 0 && (
+        <JsonLd data={[pharmaciesLd(rows), breadcrumbLd([{ name: fr ? "Ma commune" : "My commune", path: "/ma-commune" }, { name: fr ? "Pharmacies de garde" : "On-duty pharmacies", path: "/ma-commune/pharmacies" }])]} />
+      )}
       <PageHeader title={fr ? "Pharmacies de garde" : "On-duty pharmacies"} subtitle={name} back="/ma-commune" />
       <div className="space-y-3 border-b border-line px-4 py-3.5">
         <p className="text-[14px] leading-relaxed text-muted">
