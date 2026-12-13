@@ -140,7 +140,14 @@ fi
 note "== Link https://www.politique-ci.com/explorer"
 adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/explorer" "$PKG" > "$OUT/link.txt" 2>&1
 # A visitor is sent to /rejoindre?next=/explorer: the link reached the app either way.
-JSON=$(wait_page "explorer" 30) || fail "the link did not open /explorer in the app"
+if ! JSON=$(wait_page "explorer" 30); then
+  fail "the link did not open /explorer in the app"
+  # Why, in the job's log: what Android answered, which screens take such a link, what the app and
+  # the page logged.
+  sed 's/^/  am: /' "$OUT/link.txt" | tee -a "$OUT/summary.txt"
+  adb shell cmd package query-activities --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "https://www.politique-ci.com/explorer" 2>&1 | tr -d '\r' | sed 's/^/  takes it: /' | head -8 | tee -a "$OUT/summary.txt"
+  adb logcat -d | tr -d '\r' | grep -iE "ActivityTaskManager.*(START|politique)|Capacitor|appUrlOpen|chromium|PolitiqueBack|LoadGuard" | tail -25 | sed 's/^/  log: /' | tee -a "$OUT/summary.txt"
+fi
 note "page: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
 sleep 3
 shot 03-link-explorer
