@@ -26,6 +26,13 @@ import { officialNote, officialSource, officialTitle } from "@/lib/official-titl
 type Tab = "interpellations" | "promesses" | "permanences" | "posts";
 type PromiseUpdate = { id: string; promise_id: string; author_id: string; new_status: Promise_["status"] | null; text: string; source_url: string | null; created_at: string };
 
+/** Search engines cut descriptions past ~160 characters: keep the long tail only when it fits. */
+function fitDescription(head: string, tail: string, shortTail: string, max = 160) {
+  if ((head + tail).length <= max) return head + tail;
+  if ((head + shortTail).length <= max) return head + shortTail;
+  return head.slice(0, max - 1).trimEnd() + "…";
+}
+
 async function getOfficial(id: string) {
   if (!/^[0-9a-f-]{36}$/.test(id)) return null;
   const supabase = await createClient();
@@ -44,10 +51,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   // often as a name.
   if (lang === "en") {
     const role = officialTitle(o.title, lang) ?? "Official";
-    return { title: `${o.full_name} — ${role}`, description: `${o.full_name}, ${role} (Côte d'Ivoire): public questions, promises and live sessions on POLITIQUE.` };
+    return { title: `${o.full_name} — ${role}`, description: fitDescription(`${o.full_name}, ${role} (Côte d'Ivoire)`, ": public questions, promises and live sessions on POLITIQUE.", ".") };
   }
   const role = o.title ?? "Élu";
-  return { title: `${o.full_name} — ${role}`, description: `${o.full_name}, ${role} (Côte d'Ivoire) : interpellations, promesses et permanences sur POLITIQUE, le réseau social politique ivoirien.` };
+  return { title: `${o.full_name} — ${role}`, description: fitDescription(`${o.full_name}, ${role} (Côte d'Ivoire)`, " : interpellations, promesses et permanences sur POLITIQUE.", " sur POLITIQUE.") };
 }
 
 export default async function OfficialPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string; tri?: string }> }) {

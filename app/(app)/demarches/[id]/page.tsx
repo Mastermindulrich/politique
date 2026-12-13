@@ -46,7 +46,7 @@ export default async function DemarchePage({ params }: { params: Promise<{ id: s
   return (
     <>
       <JsonLd data={[breadcrumbLd([{ name: "POLITIQUE", path: "/" }, { name: fr ? "Démarches" : "Procedures", path: "/demarches" }, { name: d.title, path: `/demarches/${d.id}` }]), demarcheLd(d, lang)]} />
-      <PageHeader title={fr ? "Démarche" : "Procedure"} back="/demarches" />
+      <PageHeader title={fr ? "Démarche" : "Procedure"} back="/demarches" notHeading />
       <article className="px-4 pb-6 pt-4">
         <Link href={`/demarches#${d.theme}`} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-orange">
           <ThemeIcon theme={d.theme} className="h-4 w-4" />
