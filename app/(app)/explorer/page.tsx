@@ -16,6 +16,7 @@ import { loadCommune } from "@/lib/feed-actions";
 import { plural, t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Official, Profile } from "@/lib/types";
+import type { Lang } from "@/lib/content";
 import { OPPORTUNITY_LABEL, pharmacyName, type OpportunityKind } from "@/lib/everyday";
 import { communeInQuery, searchStatic, type Hit } from "@/lib/search-static";
 import { CityPicker } from "./city-picker";
@@ -24,6 +25,23 @@ import { officialTitle, officialNote } from "@/lib/official-title";
 import { taglineIn } from "@/lib/communes-en";
 
 /** One block of search results that are not people or posts. */
+/**
+ * While no hashtag is trending (a young network, or a quiet commune), the trends block offers the
+ * pages people come for most instead of an empty box. Labelled as the essentials, never as
+ * "popular": we do not count searches. In a commune view, the pharmacies link opens that commune.
+ */
+function usefulNow(cityId: number | null, lang: Lang) {
+  const fr = lang === "fr";
+  const town = cityId ? communeById.get(cityId)?.name : null;
+  return [
+    { href: cityId ? `/ma-commune/pharmacies?commune=${cityId}` : "/ma-commune/pharmacies", Icon: I.cross, title: fr ? "Pharmacies de garde" : "On-duty pharmacies", sub: town ? (fr ? `Cette semaine, à ${town} et autour` : `This week, in and around ${town}`) : (fr ? "Cette semaine, commune par commune" : "This week, commune by commune") },
+    { href: "/demarches/emplois", Icon: I.briefcase, title: fr ? "Emplois et concours" : "Jobs and exams", sub: fr ? "Offres et concours ouverts, mis à jour chaque jour" : "Open offers and exams, updated daily" },
+    { href: "/demarches/passeport", Icon: I.clipboard, title: fr ? "Passeport" : "Passport", sub: fr ? "Pièces, prix, délais, rendez-vous en ligne" : "Documents, fees, delays, online booking" },
+    { href: "/demarches/carte-identite", Icon: I.clipboard, title: fr ? "Carte nationale d'identité" : "National ID card", sub: fr ? "Où la demander et ce qu'il faut apporter" : "Where to apply and what to bring" },
+    { href: "/ma-commune/numeros", Icon: I.phone, title: fr ? "Numéros utiles" : "Useful numbers", sub: fr ? "Police, pompiers, SAMU, urgences" : "Police, fire, ambulance, emergencies" },
+  ];
+}
+
 function HitSection({ title, hits, icon }: { title: string; hits: Hit[]; icon: keyof typeof I }) {
   if (!hits.length) return null;
   const Icon = I[icon];
@@ -290,7 +308,22 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       <section className="border-b border-line">
         <h2 className="px-4 pt-3 font-display text-[19px] font-bold">{cityName ? `${t.explore.trendsIn} ${cityName}` : t.explore.trends}</h2>
         {trends.length === 0 ? (
-          <p className="px-4 py-4 text-[14px] text-muted">{lang === "fr" ? "Aucune tendance pour l'instant. Ajoutez un #mot-clé à votre publication pour lancer la première." : "No trends here yet. Post with a #Hashtag to start the first one."}</p>
+          <>
+            <p className="px-4 pb-1 pt-2 text-[14px] text-muted">{lang === "fr" ? "Aucune tendance pour l'instant. Ajoutez un #mot-clé à votre publication pour lancer la première. En attendant, l'essentiel du moment :" : "No trends here yet. Post with a #Hashtag to start the first one. Meanwhile, the essentials:"}</p>
+            <ul className="pb-1">
+              {usefulNow(cityId, lang).map((u) => (
+                <li key={u.href}>
+                  <Link href={u.href} className="tap-row flex items-center gap-3 px-4 py-2.5">
+                    <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><u.Icon className="h-[18px] w-[18px]" /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[16px] font-bold">{u.title}</span>
+                      <span className="block truncate text-[13px] text-muted">{u.sub}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
         ) : (
           <ol>
             {trends.map((tr, i) => (
