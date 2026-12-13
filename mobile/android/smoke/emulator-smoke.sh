@@ -352,11 +352,19 @@ note "== The page's process ended"
 # app must stay open and show the site again by itself (LoadGuard.onRenderProcessGone), not close.
 BEFORE_PID=$(pid)
 page > "$OUT/page-before-crash.json"
+BEFORE_ORIGIN=$(node "$(dirname "$0")/crash-page.mjs" "$OUT/page-before-crash.json" origin 2>&1 | head -1)
 if node "$(dirname "$0")/crash-page.mjs" "$OUT/page-before-crash.json" > "$OUT/crash-page.txt" 2>&1; then
   sleep 3
   [ -n "$(pid)" ] && [ "$(pid)" = "$BEFORE_PID" ] || fail "the app closed when its page's process ended"
   if JSON=$(wait_page "www.politique-ci.com" 30); then
-    note "site shown again, app still open"
+    sleep 2
+    page > "$OUT/page-after-crash.json"
+    AFTER_ORIGIN=$(node "$(dirname "$0")/crash-page.mjs" "$OUT/page-after-crash.json" origin 2>&1 | head -1)
+    if [ -n "$BEFORE_ORIGIN" ] && [ "$AFTER_ORIGIN" != "$BEFORE_ORIGIN" ]; then
+      note "site shown again (page opened anew), app still open"
+    else
+      note "(the page was not opened anew: the web view may have ignored the order to end its process; before $BEFORE_ORIGIN, after $AFTER_ORIGIN)"
+    fi
   else
     fail "the site did not come back within 30 s after the page's process ended"
   fi
