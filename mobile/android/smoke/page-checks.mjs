@@ -85,5 +85,35 @@ report(d.text > 40 && !d.error && d.next === true, 'site code', drawn.value || d
 const nav = await run('JSON.stringify((() => { const n = performance.getEntriesByType("navigation")[0]; return n ? { dcl: Math.round(n.domContentLoadedEventEnd), load: Math.round(n.loadEventEnd) } : null; })())');
 console.log(`ok timing: ${nav.value || nav.error}`);
 
+// 8. What the app shell part of the site did (information only): html classes, the last link it
+//    handled, what the App plugin answers, then the page reloaded with every exception and console
+//    error of its first 12 s written down. On an old web view, a feature the site's code needs and
+//    the engine lacks shows here.
+const shellState = await run(`(function () { var C = window.Capacitor, A = C && C.Plugins && C.Plugins.App; return Promise.race([A ? A.getLaunchUrl().then(function (r) { return JSON.stringify(r); }, function (e) { return "error " + e; }) : Promise.resolve("no App plugin"), new Promise(function (r) { setTimeout(function () { r("no answer in 4 s"); }, 4000); })]).then(function (launch) { return JSON.stringify({ html: document.documentElement.className, link: sessionStorage.getItem("app-launch-link"), launch: launch }); }); })()`);
+console.log(`ok shell state: ${shellState.value || shellState.error}`);
+if (process.argv[3] === 'reload') {
+  const seen = [];
+  const prev = ws.onmessage;
+  ws.onmessage = (m) => {
+    const msg = JSON.parse(m.data);
+    if (msg.method === 'Runtime.exceptionThrown') {
+      const d = msg.params.exceptionDetails || {};
+      seen.push(`exception: ${(d.exception && d.exception.description || d.text || '').split('\n').slice(0, 3).join(' | ')} @ ${d.url || ''}:${d.lineNumber}`);
+    } else if (msg.method === 'Runtime.consoleAPICalled' && /error|warning/.test(msg.params.type)) {
+      seen.push(`console.${msg.params.type}: ${(msg.params.args || []).map((a) => a.value ?? a.description ?? '').join(' ').slice(0, 300)}`);
+    } else if (msg.method === 'Log.entryAdded' && /error|warning/.test(msg.params.entry.level)) {
+      seen.push(`log.${msg.params.entry.level}: ${msg.params.entry.text.slice(0, 300)} ${msg.params.entry.url || ''}`);
+    }
+    prev(m);
+  };
+  for (const method of ['Runtime.enable', 'Log.enable', 'Page.enable']) { ws.send(JSON.stringify({ id: next++, method })); }
+  ws.send(JSON.stringify({ id: next++, method: 'Page.reload', params: { ignoreCache: false } }));
+  await new Promise((r) => setTimeout(r, 12000));
+  console.log(`ok reload: ${seen.length} exception(s) or console error(s)`);
+  for (const line of [...new Set(seen)].slice(0, 25)) console.log(`  ${line}`);
+  const after = await run(`(function () { return JSON.stringify({ html: document.documentElement.className, back: typeof window.PolitiqueBack }); })()`);
+  console.log(`ok after reload: ${after.value || after.error}`);
+}
+
 ws.close();
 process.exit(fails ? 1 : 0);

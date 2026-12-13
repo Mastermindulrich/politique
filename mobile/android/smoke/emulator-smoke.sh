@@ -130,7 +130,7 @@ note "== Inside the page"
 # Capacitor's file route hands the page none of the phone's files (page-checks.mjs).
 page > "$OUT/page-devtools.json"
 if command -v node >/dev/null; then
-  node "$(dirname "$0")/page-checks.mjs" "$OUT/page-devtools.json" > "$OUT/page-checks.txt" 2>&1
+  node "$(dirname "$0")/page-checks.mjs" "$OUT/page-devtools.json" reload > "$OUT/page-checks.txt" 2>&1
   cat "$OUT/page-checks.txt" | tee -a "$OUT/summary.txt"
   grep -q "^FAIL" "$OUT/page-checks.txt" && fail "inside the page: $(grep -c '^FAIL' "$OUT/page-checks.txt") check(s)"
 else
