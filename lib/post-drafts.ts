@@ -6,7 +6,11 @@
  * (a new post, a reply to a given post, a quote of a given post). Never sent anywhere.
  */
 
+import { useEffect, useState } from "react";
+
 const KEY = "post-drafts";
+/** Tells the open screens that a draft changed (localStorage only tells the other tabs). */
+export const POST_DRAFTS_EVENT = "post-drafts-change";
 const MAX = 30;
 const KEEP_MS = 14 * 24 * 3600 * 1000;
 
@@ -40,6 +44,31 @@ export function setPostDraft(key: string, text: string) {
     if (text.trim()) store[key] = { text, at: Date.now() };
     else delete store[key];
     const entries = Object.entries(store).sort((a, b) => b[1].at - a[1].at).slice(0, MAX);
-    localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(entries)));
+    const next = JSON.stringify(Object.fromEntries(entries));
+    if (localStorage.getItem(KEY) === next) return;
+    localStorage.setItem(KEY, next);
+    window.dispatchEvent(new Event(POST_DRAFTS_EVENT));
   } catch {}
+}
+
+/**
+ * Whether words wait in a box that is closed (a reply begun under a post and left): the post's
+ * reply button shows it, as X does, so the person finds their unfinished reply again.
+ */
+export function useHasPostDraft(key: string): boolean {
+  const [has, setHas] = useState(false);
+  useEffect(() => {
+    const check = () => setHas(Boolean(getPostDraft(key).trim()));
+    check();
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key === KEY) check();
+    };
+    window.addEventListener(POST_DRAFTS_EVENT, check);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener(POST_DRAFTS_EVENT, check);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, [key]);
+  return has;
 }
