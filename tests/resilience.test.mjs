@@ -102,3 +102,26 @@ test("the offline screen speaks the site's language, not only the phone's", () =
   const strip = readFileSync("app/components/shell/offline-strip.tsx", "utf8");
   assert.match(strip, /caches\.open\("pq-meta-v1"\)[\s\S]*"\/__lang"/);
 });
+
+// Words typed in the last moment before leaving (swipe back, another tab, app put away) are kept:
+// the delayed save is written at once when the box goes away or the page is hidden.
+test("drafts keep the last words typed before leaving", async () => {
+  const saver = readFileSync("lib/use-draft-saver.ts", "utf8");
+  assert.match(saver, /addEventListener\("pagehide"/);
+  assert.match(saver, /visibilitychange/);
+  assert.match(saver, /return \(\) => \{[\s\S]*flush\(\);\s*\};/);
+  for (const f of ["app/(app)/messages/[id]/chat.tsx", "app/components/composer.tsx"]) {
+    const src = readFileSync(f, "utf8");
+    assert.match(src, /useDraftSaver\(/, f);
+    // Sent words must not come back as a draft.
+    assert.match(src, /draftSaver\.discard\(\)/, f);
+    assert.doesNotMatch(src, /setTimeout\(\(\) => set(Post)?Draft\(/, f);
+  }
+  // An unsent reply shows on its post's reply button, and the button hears the change at once.
+  const fired = [];
+  globalThis.dispatchEvent = (e) => fired.push(e.type);
+  const { setPostDraft, POST_DRAFTS_EVENT } = await import("../lib/post-drafts.ts");
+  setPostDraft("reply:z", "pas fini");
+  assert.ok(fired.includes(POST_DRAFTS_EVENT));
+  assert.match(readFileSync("app/components/post/post-card.tsx", "utf8"), /useHasPostDraft\(postDraftKey\(post\.id\)\)/);
+});

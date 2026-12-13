@@ -21,6 +21,7 @@ import { useLivesOn } from "./live/lives-flag";
 import { REPLY_POLICIES, replyPolicyLabel, type ReplyPolicy } from "@/lib/reply-policy";
 import { useSafeTransition } from "@/lib/safe-transition";
 import { getPostDraft, postDraftKey, setPostDraft } from "@/lib/post-drafts";
+import { useDraftSaver } from "@/lib/use-draft-saver";
 
 const MAX = 500;
 const IMAGE_MAX = 15 * 1024 * 1024;
@@ -111,11 +112,8 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
     window.addEventListener("politique:posted", done);
     return () => window.removeEventListener("politique:posted", done);
   }, [draftKey]);
-  useEffect(() => {
-    if (!restoredDraft.current) return;
-    const id = window.setTimeout(() => setPostDraft(draftKey, text), 250);
-    return () => window.clearTimeout(id);
-  }, [text, draftKey]);
+  // Words typed just before the box closes are written at once rather than lost with the timer.
+  const draftSaver = useDraftSaver(draftKey, text, setPostDraft, () => restoredDraft.current, 250);
 
   // The card for the first link in the text, fetched once the person pauses typing.
   const [link, setLink] = useState<{ preview: LinkPreview; sig: string } | null>(null);
@@ -217,6 +215,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
       }
       setLink(null);
       setNoCard(null);
+      draftSaver.discard();
       setPostDraft(draftKey, "");
       window.dispatchEvent(new CustomEvent("politique:posted", { detail: { key: draftKey, text } }));
       setText("");

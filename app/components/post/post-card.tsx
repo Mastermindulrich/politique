@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { deletePost, toggleBookmark, toggleLike, toggleRepost } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
+import { postDraftKey, useHasPostDraft } from "@/lib/post-drafts";
 import { pinPost } from "@/lib/social-actions";
 import { setNotInterested } from "@/lib/feed-control-actions";
 import { hideReply, setReplyPolicy } from "@/lib/conversation-actions";
@@ -41,8 +42,8 @@ const EDIT_WINDOW = 5 * 60_000;
 
 /** Words this card needs that are not in the shared dictionaries yet. */
 const L = {
-  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment.", notInterested: "Pas intéressé par ce post", dismissed: "Merci. Vous verrez moins de posts comme celui-ci.", undo: "Annuler", newVoice: "Nouvelle voix sur POLITIQUE", whoReplies: "Qui peut répondre", hideReply: "Masquer cette réponse", showReply: "Réafficher cette réponse", replyHidden: "Réponse masquée. Elle reste visible sous « Réponses masquées ».", replyShown: "Réponse réaffichée", policySaved: "Réglage enregistré", addNote: "Proposer une note de contexte", addLabel: "Ajouter une étiquette de vérification" },
-  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again.", notInterested: "Not interested in this post", dismissed: "Thanks. You'll see fewer posts like this.", undo: "Undo", newVoice: "New voice on POLITIQUE", whoReplies: "Who can reply", hideReply: "Hide this reply", showReply: "Unhide this reply", replyHidden: "Reply hidden. It stays under “Hidden replies”.", replyShown: "Reply shown again", policySaved: "Setting saved", addNote: "Propose a context note", addLabel: "Add a fact-check label" },
+  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment.", notInterested: "Pas intéressé par ce post", dismissed: "Merci. Vous verrez moins de posts comme celui-ci.", undo: "Annuler", newVoice: "Nouvelle voix sur POLITIQUE", whoReplies: "Qui peut répondre", hideReply: "Masquer cette réponse", showReply: "Réafficher cette réponse", replyHidden: "Réponse masquée. Elle reste visible sous « Réponses masquées ».", replyShown: "Réponse réaffichée", policySaved: "Réglage enregistré", addNote: "Proposer une note de contexte", addLabel: "Ajouter une étiquette de vérification", replyDraft: "réponse en brouillon" },
+  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again.", notInterested: "Not interested in this post", dismissed: "Thanks. You'll see fewer posts like this.", undo: "Undo", newVoice: "New voice on POLITIQUE", whoReplies: "Who can reply", hideReply: "Hide this reply", showReply: "Unhide this reply", replyHidden: "Reply hidden. It stays under “Hidden replies”.", replyShown: "Reply shown again", policySaved: "Setting saved", addNote: "Propose a context note", addLabel: "Add a fact-check label", replyDraft: "unsent reply" },
 };
 
 type Props = {
@@ -88,6 +89,8 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   const [replyDelta, setReplyDelta] = useState(0);
   useEffect(() => setReplyDelta(0), [post.reply_count]);
   const replies = post.reply_count + replyDelta;
+  // A reply begun here and not sent: the reply button turns green with a dot until it is sent or emptied.
+  const replyDraft = useHasPostDraft(postDraftKey(post.id)) && !replying && variant !== "detail";
   const [gone, setGone] = useState(false);
   // The last action touched, with a counter: its icon is remounted on every tap so its move replays.
   const [fx, setFx] = useState<{ k: string; n: number } | null>(null);
@@ -562,9 +565,10 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               On a narrow row (360 px phones, bigger text) the view count, which takes no press,
               gives its place first (globals.css, .post-actions): "Share" always stays on screen. */}
           <div className={`post-actions -ml-2 flex items-center justify-between ${detail ? "mt-1 max-w-md" : "mt-2 max-w-sm"} text-[13px] text-muted`}>
-            <button data-row type="button" onClick={() => (!canAct ? router.push(joinHref()) : replyAllowed ? (fire("reply"), setReplying((r) => !r)) : toast({ text: replyPolicyLabel(policy, lang, "note") }))} aria-disabled={canAct && !replyAllowed ? true : undefined} className={`group relative flex min-h-[44px] items-center gap-1 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep ${canAct && !replyAllowed ? "opacity-50" : ""}`} aria-label={`${t.post.reply} (${replies})`}>
-              <span className="flex h-[32px] w-[32px] flex-none items-center justify-center rounded-full transition-colors group-hover:bg-green-soft group-active:bg-green-soft">
+            <button data-row type="button" onClick={() => (!canAct ? router.push(joinHref()) : replyAllowed ? (fire("reply"), setReplying((r) => !r)) : toast({ text: replyPolicyLabel(policy, lang, "note") }))} aria-disabled={canAct && !replyAllowed ? true : undefined} className={`group relative flex min-h-[44px] items-center gap-1 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep ${canAct && !replyAllowed ? "opacity-50" : ""} ${replyDraft ? "text-green-deep" : ""}`} aria-label={`${t.post.reply} (${replies})${replyDraft ? ` · ${w.replyDraft}` : ""}`}>
+              <span className="relative flex h-[32px] w-[32px] flex-none items-center justify-center rounded-full transition-colors group-hover:bg-green-soft group-active:bg-green-soft">
                 <span key={fxKey("reply")} className={fxClass("reply", "fx-reply")}><PostIcon.reply /></span>
+                {replyDraft && <span aria-hidden className="absolute right-[5px] top-[5px] h-[7px] w-[7px] rounded-full bg-green-deep ring-2 ring-bg" />}
               </span>
               <RollingCount value={replies} text={formatCount(replies, lang)} />
             </button>

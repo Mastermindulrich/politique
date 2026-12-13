@@ -27,6 +27,7 @@ import { ReactionChips, ReactionDetails, ReactionMenu } from "./reactions";
 import { StickerView } from "./sticker";
 import { haptic } from "@/lib/haptics";
 import { clearDraft, getDraft, setDraft } from "@/lib/dm-drafts";
+import { useDraftSaver } from "@/lib/use-draft-saver";
 import { Quote } from "./quote";
 import { ForwardSheet } from "./forward-sheet";
 import { revealMessage } from "./chat-search";
@@ -253,12 +254,9 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       el.style.height = Math.min(el.scrollHeight, 148) + "px";
     });
   }, [conversationId]);
-  useEffect(() => {
-    // The text of a message being edited is not a draft of a new one.
-    if (!restored.current || editingRef.current) return;
-    const id = window.setTimeout(() => setDraft(conversationId, text), 200);
-    return () => window.clearTimeout(id);
-  }, [conversationId, text]);
+  // The text of a message being edited is not a draft of a new one. Words typed just before
+  // leaving are written at once rather than lost with the timer (lib/use-draft-saver.ts).
+  const draftSaver = useDraftSaver(conversationId, text, setDraft, () => restored.current && !editingRef.current, 200);
 
   const messagesRef = useRef(messages);
   messagesRef.current = messages;
@@ -753,6 +751,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     setReplyTo(null);
     // Cleared here and not left to the delayed save: leaving the conversation straight after
     // sending would otherwise keep the sent words as a draft.
+    draftSaver.discard();
     clearDraft(conversationId);
     if (areaRef.current) areaRef.current.style.height = "";
     setDrafts((d) => d.filter((x) => x.status === "error"));
