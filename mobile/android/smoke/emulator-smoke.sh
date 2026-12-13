@@ -65,6 +65,10 @@ adb shell settings put global animator_duration_scale 0
 
 note "== Device"
 note "$(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r')), $(adb shell wm size | tr -d '\r'), $(adb shell wm density | tr -d '\r' | head -1)"
+# The web view the phone came with: on a phone that never updates it (no Play Store updates, no
+# data to spare), the site runs in this engine and no newer one.
+adb shell dumpsys webviewupdate > "$OUT/webview.txt" 2>&1 || true
+note "web view: $(grep -m1 -E 'Current WebView package' "$OUT/webview.txt" | sed 's/.*Current WebView package *//' | tr -d '\r')"
 
 adb shell dumpsys connectivity > "$OUT/connectivity-start.txt" 2>&1 || true
 note "connection validated at start: $(net_ok && echo yes || echo no) ($(grep -c NetworkAgentInfo "$OUT/connectivity-start.txt") network line(s))"
@@ -127,7 +131,7 @@ note "== Inside the page"
 # Capacitor's file route hands the page none of the phone's files (page-checks.mjs).
 page > "$OUT/page-devtools.json"
 if command -v node >/dev/null; then
-  node "$(dirname "$0")/page-checks.mjs" "$OUT/page-devtools.json" > "$OUT/page-checks.txt" 2>&1
+  node "$(dirname "$0")/page-checks.mjs" "$OUT/page-devtools.json" reload > "$OUT/page-checks.txt" 2>&1
   cat "$OUT/page-checks.txt" | tee -a "$OUT/summary.txt"
   grep -q "^FAIL" "$OUT/page-checks.txt" && fail "inside the page: $(grep -c '^FAIL' "$OUT/page-checks.txt") check(s)"
 else
@@ -137,7 +141,23 @@ fi
 note "== Link https://www.politique-ci.com/explorer"
 adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/explorer" "$PKG" > "$OUT/link.txt" 2>&1
 # A visitor is sent to /rejoindre?next=/explorer: the link reached the app either way.
-JSON=$(wait_page "explorer" 30) || fail "the link did not open /explorer in the app"
+if ! JSON=$(wait_page "explorer" 30); then
+  fail "the link did not open /explorer in the app"
+  # Why, in the job's log: what Android answered, which screens take such a link, what the app and
+  # the page logged.
+  sed 's/^/  am: /' "$OUT/link.txt" | tee -a "$OUT/summary.txt"
+  adb shell cmd package query-activities --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "https://www.politique-ci.com/explorer" 2>&1 | tr -d '\r' | sed 's/^/  takes it: /' | head -8 | tee -a "$OUT/summary.txt"
+  adb logcat -d | tr -d '\r' | grep -iE "ActivityTaskManager.*(START|politique)|Capacitor|appUrlOpen|chromium|PolitiqueBack|LoadGuard" | tail -25 | sed 's/^/  log: /' | tee -a "$OUT/summary.txt"
+fi
+# The same page handed to the app's own screen by name, as notifications, widgets and app
+# shortcuts do (Shared.open): no link resolution by Android, only the app and the page.
+adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/explorer?from=app" -n "$PKG/.MainActivity" > "$OUT/link-direct.txt" 2>&1
+if JSON=$(wait_page "from" 30); then
+  note "link handed to the app's screen by name: ok ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+else
+  fail "a page handed to the app's screen by name (as a notification tap does) did not open"
+  sed 's/^/  am: /' "$OUT/link-direct.txt" | tee -a "$OUT/summary.txt"
+fi
 note "page: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,')"
 sleep 3
 shot 03-link-explorer
