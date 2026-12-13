@@ -227,7 +227,7 @@ test("photos are picked with Android's photo picker, other files with the usual 
 test("Android's look: no glass, and each piece keeps the hook its Material style hangs on", () => {
   const css = read("app/globals.css");
   // Set before first paint, so an Android phone never shows the iPhone's glass first.
-  assert.match(read("app/layout.tsx"), /\/Android\/\.test\(n\.userAgent\)\)d\.classList\.add\('android'\)/);
+  assert.match(read("lib/boot-prefs.ts"), /\/Android\/\.test\(n\.userAgent\)\)d\.classList\.add\('android'\)/);
   // Every glass surface loses its blur and its rim of light on Android.
   const tokens = css.match(/html\.android \{\s*--glass: var\(--m3-surface-container-high\);[^}]*\}/)?.[0] ?? "";
   for (const t of ["--glass-filter: none", "--glass-thick-filter: none", "--clear-filter: none", "--glass-hi-a: 0", "--bar-a: 1"]) assert.ok(tokens.includes(t), t);
