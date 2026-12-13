@@ -6,6 +6,8 @@
 import type { Showcase } from "./communes";
 import type { Demarche } from "./demarches";
 import { site } from "./content";
+import { pharmacyName, type Pharmacy } from "./everyday";
+import { communeById } from "./ci-geo";
 
 type Ld = Record<string, unknown>;
 
@@ -74,6 +76,33 @@ export function placeLd(s: Pick<Showcase, "name" | "slug" | "tagline" | "region"
   if (s.coords) ld.geo = { "@type": "GeoCoordinates", latitude: s.coords.lat, longitude: s.coords.lon };
   if (image?.startsWith("https://")) ld.image = image;
   return ld;
+}
+
+/**
+ * This week's on-duty pharmacies as a list of Pharmacy places: name, phone, town and the dates
+ * of the duty, so a search for "pharmacie de garde Cocody" can show them. Only the public weekly
+ * list (the same rows the page shows), capped so the page stays light.
+ */
+export function pharmaciesLd(rows: Pharmacy[], max = 250): Ld {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Pharmacies de garde",
+    url: abs("/ma-commune/pharmacies"),
+    numberOfItems: Math.min(rows.length, max),
+    itemListElement: rows.slice(0, max).map((p, i) => {
+      const town = (p.commune_id !== null ? communeById.get(p.commune_id)?.name : undefined) ?? pharmacyName(p.zone);
+      const place: Ld = {
+        "@type": "Pharmacy",
+        name: pharmacyName(p.name),
+        address: { "@type": "PostalAddress", ...(p.place ? { streetAddress: p.place } : {}), addressLocality: town, addressCountry: "CI" },
+      };
+      if (p.phone) place.telephone = p.phone;
+      // The duty runs from Saturday 8 AM to the next Saturday 8 AM: open around the clock that week.
+      place.openingHoursSpecification = { "@type": "OpeningHoursSpecification", opens: "00:00", closes: "23:59", validFrom: p.starts_on, validThrough: p.ends_on };
+      return { "@type": "ListItem", position: i + 1, item: place };
+    }),
+  };
 }
 
 /** Serialise for a <script type="application/ld+json">: "<" is escaped so text can never close the tag. */
