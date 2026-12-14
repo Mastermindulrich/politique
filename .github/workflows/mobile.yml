@@ -31,6 +31,7 @@ on:
     branches: [main]
     paths: ["mobile/**", ".github/workflows/mobile.yml"]
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
     paths: ["mobile/**", ".github/workflows/mobile.yml"]
 
 # Superseded check builds are cancelled; a TestFlight upload (run by hand) always finishes.
@@ -43,7 +44,48 @@ env:
   APP_VERSION: "1.0.1"
 
 jobs:
+  # The repository is private: GitHub's free plan gives 2,000 build minutes a month and a Mac
+  # minute counts as 10. So each pull request builds only the side it touches:
+  #   - files under mobile/ios     -> iPhone build check (Mac)
+  #   - any other mobile/ change   -> Android build only (also after a merge to main)
+  # The two emulator phone tests run on a manual run, or with the "full-check" label on the PR.
+  # The label "ios-build" forces the iPhone check; "full-check" forces everything.
+  # A manual run (workflow_dispatch) always builds everything, and is the only way to upload.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      android: ${{ steps.pick.outputs.android }}
+      ios: ${{ steps.pick.outputs.ios }}
+      emulators: ${{ steps.pick.outputs.emulators }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "android=true" >> "$GITHUB_OUTPUT"; echo "ios=true" >> "$GITHUB_OUTPUT"; echo "emulators=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          files=$(git diff --name-only "$BASE" "$HEAD" 2>/dev/null || echo "mobile/")
+          ios=false; android=false; emulators=false
+          echo "$files" | grep -q '^mobile/ios/' && ios=true
+          echo "$files" | grep -v '^mobile/ios/' | grep -q '^mobile/\|^\.github/workflows/mobile.yml' && android=true
+          # After a merge, main is not built for iPhone again: the pull request already was.
+          [ "$EVENT" = "push" ] && ios=false
+          case ",$LABELS," in *,ios-build,*) ios=true;; esac
+          case ",$LABELS," in *,full-check,*) ios=true; android=true; emulators=true;; esac
+          echo "android=$android" >> "$GITHUB_OUTPUT"; echo "ios=$ios" >> "$GITHUB_OUTPUT"; echo "emulators=$emulators" >> "$GITHUB_OUTPUT"
+          echo "android=$android ios=$ios emulators=$emulators"
+
   android:
+    needs: changes
+    if: needs.changes.outputs.android == 'true' || needs.changes.outputs.emulators == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -142,7 +184,8 @@ jobs:
   # Infinix class phone): Android 11, a 360 x 640 screen, 2 GB of memory, and the web view the
   # phone came with, never updated. Each is tested on its own; one failing does not stop the other.
   android-emulator:
-    needs: android
+    needs: [changes, android]
+    if: needs.changes.outputs.emulators == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -194,6 +237,8 @@ jobs:
           retention-days: 14
 
   ios:
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
     # App Store Connect only accepts apps built with the iOS 26 SDK: macos-26 ships Xcode 26 as default.
     runs-on: macos-26
     timeout-minutes: 40
