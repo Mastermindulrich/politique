@@ -133,6 +133,11 @@ public class PolitiqueShellPlugin: CAPPlugin, CAPBridgedPlugin {
         PolitiqueShared.saveToken(token)
         if let lang = call.getString("lang"), !lang.isEmpty { PolitiqueShared.saveLang(lang) }
         WidgetCenter.shared.reloadAllTimelines()
+        if !token.isEmpty {
+            // Both need the device token: send what waited for it.
+            LiveActivities.resend()
+            AppAttester.runIfNeeded()
+        }
         call.resolve(["changed": changed])
     }
 

@@ -1,5 +1,5 @@
 // Makes sure the App Store Connect identifiers of the app's extensions exist (widgets, share sheet,
-// notification service), so the export step can sign them. Run by .github/workflows/mobile.yml
+// notification service, App Clip), so the export step can sign them. Run by .github/workflows/mobile.yml
 // with the same API key as the upload. Idempotent: existing identifiers are left as they are.
 import { createSign } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -9,6 +9,7 @@ const IDS = [
   ["com.politiqueci.app.NotificationService", "POLITIQUE Notification Service"],
   ["com.politiqueci.app.Widgets", "POLITIQUE Widgets"],
   ["com.politiqueci.app.Share", "POLITIQUE Share"],
+  ["com.politiqueci.app.Clip", "POLITIQUE App Clip"],
 ];
 
 function jwt() {

@@ -28,3 +28,15 @@ ok(symbolLabel("heavyrainandthunder").fr === "Orages", "thunder");
 ok(symbolLabel("lightrainshowers_day").fr === "Averses légères", "showers");
 ok(symbolIcon("clearsky_night") === "🌙", "night moon");
 console.log(`weather: ${passed} checks passed`);
+
+// Apple WeatherKit answers are turned into MET-shaped steps and summarized the same way.
+const { toMetForecast, wkSymbol } = await import("../lib/weatherkit.ts");
+const hours = Array.from({ length: 30 }, (_, h) => ({ forecastStart: new Date(Date.UTC(2026, 11, 7, h)).toISOString(), temperature: h === 14 ? 31 : 27, precipitationAmount: h === 15 ? 4 : 0, conditionCode: h === 15 ? "Rain" : "PartlyCloudy", daylight: h > 6 && h < 19, humidity: 0.8, windSpeed: 18 }));
+const wk = toMetForecast({ currentWeather: { asOf: "2026-12-07T00:10:00Z", temperature: 26.6, humidity: 0.84, windSpeed: 10.8, conditionCode: "MostlyClear", daylight: false }, forecastHourly: { hours }, forecastDaily: { days: [{ forecastStart: "2026-12-07T00:00:00Z", conditionCode: "Thunderstorms" }, { forecastStart: "2026-12-08T00:00:00Z", conditionCode: "Clear" }] } });
+const ww = summarize(wk, new Date("2026-12-07T00:30:00Z"))!;
+ok(ww && ww.now.temp === 27, `WeatherKit now ${ww?.now.temp}`);
+ok(ww.now.symbol === "fair_night" && ww.now.humidity === 84 && ww.now.wind === 3, `WeatherKit now details ${JSON.stringify(ww.now)}`);
+ok(ww.today.max === 31 && ww.rain24 === 4, `WeatherKit day ${ww.today.max} ${ww.rain24}`);
+ok(ww.days[0].symbol === "rainandthunder", `WeatherKit day look ${ww.days[0].symbol}`);
+ok(wkSymbol("HeavyRain") === "heavyrain" && wkSymbol("Haze") === "fog" && symbolLabel(wkSymbol("ScatteredThunderstorms")).fr === "Orages", "WeatherKit codes");
+console.log(`weatherkit: checks passed`);

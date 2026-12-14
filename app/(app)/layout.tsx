@@ -10,6 +10,7 @@ import { allowed, getSettings } from "@/lib/settings";
 import { callsConfigured, inboxTopic } from "@/lib/calls";
 import { CallProvider } from "../components/call/call-provider";
 import { AppSetup } from "../components/shell/app-setup";
+import { AgeCheck } from "../components/shell/age-check";
 import { Guides } from "../components/guide/guides";
 import { ActivityPing } from "../components/shell/activity-ping";
 import { DebugConsole } from "../components/shell/debug-console";
@@ -92,6 +93,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <Shell viewer={viewer} lang={lang}>{children}</Shell>
           </LivesFlag>
           {!bubble && <AppSetup viewerId={viewer.id} lang={lang} />}
+          {!bubble && <AgeCheck viewerId={viewer.id} lang={lang} />}
           {!bubble && <Guides key={`${self?.id ?? viewer.id}:${acting?.officialId ?? ""}`} lang={lang} name={(self ?? viewer).display_name.trim().split(/\s+/)[0] ?? ""} account={(self ?? viewer).id} createdAt={(self ?? viewer).created_at ?? null} acting={acting} />}
           <ActivityPing />
           <DebugConsole owner={Boolean(viewer.is_owner)} />

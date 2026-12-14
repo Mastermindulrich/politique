@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { detectLang } from "@/lib/detect-lang";
+import { translateOnDevice } from "@/lib/apple";
 import { haptic } from "@/lib/haptics";
 import { translatePost } from "@/lib/translate-actions";
 import type { TextEntity } from "@/lib/types";
@@ -35,6 +36,15 @@ export function TranslatableText({ postId, text, lang, className, entities }: { 
     if (showing) return setShowing(false);
     if (translated) return setShowing(true);
     start(async () => {
+      // iPhone app with the languages installed: translated on the phone (no network, no cost).
+      if (detected === "fr" || detected === "en") {
+        const local = await translateOnDevice(text, detected, lang);
+        if (local) {
+          setTranslated(local);
+          setShowing(true);
+          return;
+        }
+      }
       const r = await translatePost(postId, lang).catch(() => null);
       if (!r || !r.ok) {
         haptic("error");

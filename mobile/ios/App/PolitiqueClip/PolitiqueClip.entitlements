@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The full app this App Clip belongs to (the App Store offers it from the clip). -->
+	<key>com.apple.developer.parent-application-identifiers</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.politiqueci.app</string>
+	</array>
+	<!-- Links and QR codes to www.politique-ci.com open this clip when the app is not installed
+	     (public/.well-known/apple-app-site-association, "appclips"). -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>appclips:www.politique-ci.com</string>
+	</array>
+</dict>
+</plist>

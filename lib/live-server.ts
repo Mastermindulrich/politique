@@ -1,8 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 import { broadcast } from "@/lib/calls";
 import { closeTracks, hostTopic, KBPS, liveIce, livesConfigured, LIVE_MAX_GUESTS, LIVE_MAX_SECONDS, LIVE_SILENCE_MS, newSession, prefer, publish, renegotiate, subscribe, tellRoom, ticketFor, ticketOk, viewerKey, type Pull, type Sdp } from "@/lib/live";
+import { endLiveCards, updateLiveCards } from "@/lib/live-activity";
 import { clientNetwork, withinLimits } from "@/lib/rate-limit";
 import { allowed, getSettings } from "@/lib/settings";
 import { createClient, createServiceClient, getViewerNotActing as getViewer } from "@/lib/supabase/server";
@@ -268,6 +270,8 @@ async function finish(svc: Svc, live: LiveRow, by: "author" | "owner" | "timeout
   await svc.from("live_guests").update({ status: "left", updated_at: new Date().toISOString() }).eq("live_id", live.id).neq("status", "left");
   await svc.from("live_viewers").delete().eq("live_id", live.id);
   await tellRoom(live.id, "state", { s: "ended", n: 0, v: live.lineup_version + 1, by });
+  // iPhones showing the live on the Lock Screen / Dynamic Island: "Terminé", then gone.
+  await endLiveCards(live.id);
 }
 
 /**
@@ -314,6 +318,8 @@ export async function liveBeat(liveId: string, key?: string): Promise<{ status: 
     await Promise.all(((rows ?? []) as Pick<GuestRow, "user_id" | "sfu_session" | "sfu_tracks">[]).map((g) => closeTracks(g.sfu_session, Object.values(g.sfu_tracks?.mids ?? {}))));
   }
   await tellRoom(liveId, "state", { s: "live", n: viewers, v: version });
+  // The watching count on followers' Live Activities, after the answer (every 2 min at most).
+  after(() => updateLiveCards(liveId, viewers));
   // Someone whose invitation ran out is told, so the invitation leaves their screen.
   for (const x of (r.expired ?? []).slice(0, 5)) await tellRoom(liveId, "state", { s: "live", n: viewers, v: version, x });
   return { status: "live", viewers, version };
@@ -383,6 +389,7 @@ export async function liveState(liveId: string): Promise<LiveState | null> {
   // Nobody is there to say "still here": the live is over even if nobody has closed it yet.
   if (live.status === "live" && quiet(live)) {
     await svc.rpc("lives_sweep");
+    after(() => endLiveCards(live.id));
     return stateOf(svc, { ...live, status: "ended" }, viewer?.id ?? null);
   }
   return stateOf(svc, live, viewer?.id ?? null);

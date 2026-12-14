@@ -2,7 +2,8 @@ import webpush from "web-push";
 import { createServiceClient } from "@/lib/supabase/server";
 import { messagePreview } from "@/lib/dm-media";
 import { eventText, type GroupEvent } from "@/lib/i18n-groups";
-import { apnsConfigured, fcmConfigured, NATIVE_PREFIX, sendNative } from "@/lib/native-push";
+import { apnsConfigured, fcmConfigured, isLiveActivityEndpoint, LA_START, liveActivityPayload, NATIVE_PREFIX, sendLiveActivity, sendNative, type LiveCard } from "@/lib/native-push";
+import { liveCardFor } from "@/lib/live-activity";
 import { loadDetails } from "@/lib/notify-detail";
 import { DEFAULT_PREFS, callsRing, describe, hrefFor, toPrefs, type Lang, type NotifType, type Prefs } from "@/lib/notify";
 
@@ -41,6 +42,8 @@ export type PushPayload = {
   group?: boolean;
   /** Calls only: lets the apps ring natively (and stop). `first` is the first ring of the call. */
   call?: CallInfo & { ringing: boolean };
+  /** "X est en direct": also starts the live's card on iPhones that can show it (Live Activity). */
+  live?: LiveCard;
 };
 export type CallInfo = { id: string; caller: string; video: boolean; first?: boolean; cancelOnly?: boolean };
 
@@ -56,8 +59,21 @@ async function sendTo(subs: Sub[], payload: PushPayload) {
   const call = payload.call;
   const voip = (s: Sub) => s.endpoint.startsWith(`${NATIVE_PREFIX}ios-voip/`);
   const hasVoip = subs.some(voip);
+  // An iPhone that can show the live as a Live Activity gets the card with the sound and words of
+  // the notification, so its ordinary "X est en direct" banner is left out (it would ring twice).
+  const cards = payload.live ? subs.filter((s) => s.endpoint.startsWith(LA_START)) : [];
+  let carded = false;
+  if (payload.live && cards.length) {
+    const p = liveActivityPayload("start", { viewers: 0, ended: false }, { card: payload.live, alert: { title: payload.title, body: payload.body } });
+    const res = await Promise.all(cards.map((s) => sendLiveActivity(s.endpoint, p)));
+    res.forEach((r, i) => (r === "ok" ? used.push(cards[i].id) : r === "gone" && gone.push(cards[i].id)));
+    carded = res.includes("ok");
+  }
   await Promise.all(
     subs.map(async (s) => {
+      // Live Activity tokens only carry live cards (above, lib/live-activity.ts).
+      if (isLiveActivityEndpoint(s.endpoint)) return;
+      if (carded && s.endpoint.startsWith(`${NATIVE_PREFIX}ios/`)) return;
       // iPhone VoIP tokens are for calls only: one push to ring (CallKit), one to stop.
       if (voip(s) && (!call || (call.ringing && !call.first))) return;
       // That iPhone rings through CallKit, so no "incoming call" banner on top of it.
@@ -200,6 +216,7 @@ export async function dispatchNotifications(ids: string[]) {
       // A DM photo stays private (its link is signed); only a post's public photo is shown.
       image: r.post_id && (previews.get(r.user_id) ?? DEFAULT_PREFS.previews) ? postPhoto.get(r.post_id) ?? null : null,
       group: r.type === "message" && Boolean(r.ref_id && groups.has(r.ref_id)),
+      live: r.type === "live" && r.post_id && a && mine.some((s) => s.endpoint.startsWith(LA_START)) ? (await liveCardFor(svc, r.post_id, post.get(r.post_id) ?? "", { name: a.display_name, handle: a.handle })) ?? undefined : undefined,
     });
     sent += res.sent;
     removed += res.removed;

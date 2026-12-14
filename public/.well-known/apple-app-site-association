@@ -2,12 +2,24 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["8MAGM65JVY.com.politiqueci.app"],
+        "appIDs": [
+          "8MAGM65JVY.com.politiqueci.app"
+        ],
         "components": [
-          { "/": "/api/*", "exclude": true },
-          { "/": "/*" }
+          {
+            "/": "/api/*",
+            "exclude": true
+          },
+          {
+            "/": "/*"
+          }
         ]
       }
+    ]
+  },
+  "appclips": {
+    "apps": [
+      "8MAGM65JVY.com.politiqueci.app.Clip"
     ]
   }
 }

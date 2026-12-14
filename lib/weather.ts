@@ -24,7 +24,10 @@ export type Weather = {
   days: Day[];
   /** Strongest warning for the next 24 hours, if any. */
   warning: null | { kind: "pluie" | "orage" | "chaleur"; level: "vigilance" | "forte" };
+  /** Who made the forecast, credited under the card. */
+  source?: WeatherSource;
 };
+export type WeatherSource = { label: string; url: string; licence: string | null };
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const base = (s: string) => s.replace(/_(day|night|polartwilight)$/, "");
@@ -119,10 +122,27 @@ export function symbolIcon(code: string) {
   return symbolLabel(code).icon;
 }
 
-export const WEATHER_SOURCE = { label: "MET Norway", url: "https://api.met.no/", licence: "CC BY 4.0" };
+export const WEATHER_SOURCE: WeatherSource = { label: "MET Norway", url: "https://api.met.no/", licence: "CC BY 4.0" };
+/** Apple asks for its mark and this link wherever WeatherKit data is shown. */
+export const APPLE_WEATHER_SOURCE: WeatherSource = { label: "Apple Weather", url: "https://developer.apple.com/weatherkit/data-source-attribution/", licence: null };
 
-/** The forecast for a point, kept 30 minutes by Next's fetch cache. Server only. */
+/**
+ * The forecast for a point, kept 30 minutes by Next's fetch cache. Server only.
+ * Apple WeatherKit first when its key is set (lib/weatherkit-server.ts), MET Norway otherwise or
+ * when Apple does not answer.
+ */
 export async function fetchWeather(lat: number, lon: number): Promise<Weather | null> {
+  try {
+    const { fetchWeatherKit } = await import("./weatherkit-server");
+    const f = await fetchWeatherKit(lat, lon);
+    const w = f ? summarize(f) : null;
+    if (w) return { ...w, source: APPLE_WEATHER_SOURCE };
+  } catch {}
+  const w = await fetchMet(lat, lon);
+  return w ? { ...w, source: WEATHER_SOURCE } : null;
+}
+
+async function fetchMet(lat: number, lon: number): Promise<Weather | null> {
   const url = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat.toFixed(3)}&lon=${lon.toFixed(3)}`;
   try {
     const res = await fetch(url, {
