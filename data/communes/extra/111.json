@@ -32,7 +32,7 @@
    "qid": "Q141865776",
    "name": "Diomandé Mélama",
    "description": "Ecrivain, auteur et agent fonction publique",
-   "occupations": "attaché d'administration de l'État, écrivain ou écrivaine, acteur ou actrice",
+   "occupations": "acteur ou actrice, écrivain ou écrivaine, attaché d'administration de l'État",
    "born": "1964-05-03",
    "died": "",
    "fr": "",
@@ -289,24 +289,6 @@
    "date": "2016-06-24 20:03",
    "categories": [
     "Pseudophilautus kani"
-   ]
-  },
-  {
-   "file": "File:Kani City Dota Elementary School.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Kani_City_Dota_Elementary_School.jpg/1280px-Kani_City_Dota_Elementary_School.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Kani_City_Dota_Elementary_School.jpg",
-   "width": 5000,
-   "height": 2400,
-   "artist": "Alpsdake",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "description": "Kani City Dota Elementary School seen from Mount Hatobuki in Gifu Prefecture, Japan.",
-   "date": "2017-12-19 11:18:28",
-   "categories": [
-    "Buildings in Kani, Gifu",
-    "Education in Kani, Gifu",
-    "Elementary schools in Gifu prefecture",
-    "Views from Mount Hatobuki"
    ]
   },
   {
@@ -603,6 +585,21 @@
    "date": "2015-12-08",
    "categories": [
     "Kani Local Museum"
+   ]
+  },
+  {
+   "file": "File:KANI SHOPPING PLAZA PATIO.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/KANI_SHOPPING_PLAZA_PATIO.jpg/1280px-KANI_SHOPPING_PLAZA_PATIO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:KANI_SHOPPING_PLAZA_PATIO.jpg",
+   "width": 4608,
+   "height": 3456,
+   "artist": "Opqr",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "可児ショッピングプラザパティオ",
+   "date": "2017-05-24 13:45:56",
+   "categories": [
+    "Buildings in Kani, Gifu"
    ]
   }
  ]

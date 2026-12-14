@@ -13,6 +13,17 @@
  },
  "people": [
   {
+   "qid": "Q454371",
+   "name": "Amani Yao",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse, entraîneur ou entraîneuse de football",
+   "born": "1963-09-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Yao_Amani",
+   "en": "https://en.wikipedia.org/wiki/Yao_Amani",
+   "sitelinks": 9
+  },
+  {
    "qid": "Q1164168",
    "name": "Danièle Boni-Claverie",
    "description": "femme politique et journaliste ivoirienne",
@@ -22,6 +33,17 @@
    "fr": "https://fr.wikipedia.org/wiki/Dani%C3%A8le_Boni-Claverie",
    "en": "https://en.wikipedia.org/wiki/Dani%C3%A8le_Boni-Claverie",
    "sitelinks": 8
+  },
+  {
+   "qid": "Q3154871",
+   "name": "Isabelle Boni-Claverie",
+   "description": "scénariste et réalisatrice franco-ivoirienne",
+   "occupations": "scénariste, réalisateur ou réalisatrice de télévision, réalisateur ou réalisatrice de cinéma",
+   "born": "1972-02-27",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Isabelle_Boni-Claverie",
+   "en": "https://en.wikipedia.org/wiki/Isabelle_Boni-Claverie",
+   "sitelinks": 7
   },
   {
    "qid": "Q108666080",
@@ -57,13 +79,79 @@
    "sitelinks": 3
   },
   {
+   "qid": "Q3293859",
+   "name": "Marius Tauthui",
+   "description": "militaire ivoirien",
+   "occupations": "",
+   "born": "1941-04-20",
+   "died": "2001-12-25",
+   "fr": "https://fr.wikipedia.org/wiki/Marius_Tauthui",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
    "qid": "Q136928219",
    "name": "Rovane",
    "description": "artiste compositrice, interprète burkinabè",
-   "occupations": "compositeur ou compositrice, artiste interprète, chanteur ou chanteuse",
+   "occupations": "compositeur ou compositrice, chanteur ou chanteuse, artiste interprète",
    "born": "",
    "died": "",
    "fr": "https://fr.wikipedia.org/wiki/Rovanne",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q21428025",
+   "name": "Joye Tape",
+   "description": "chanteuse ivoirienne",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1975-01-17",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Joyce_Tape",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q21512151",
+   "name": "Jean-Baptiste Yao",
+   "description": "musicien ivoirien",
+   "occupations": "musicien ou musicienne",
+   "born": "1917-01-01",
+   "died": "1992-01-01",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Baptiste_Yao",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q3217108",
+   "name": "Landry Komenan",
+   "description": "Ivorian political scientist",
+   "occupations": "politologue",
+   "born": "",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Landry_Komenan",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q97367035",
+   "name": "Minimalo Alice Somé",
+   "description": "",
+   "occupations": "",
+   "born": "1967-03-13",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Minimalo_Alice_Som%C3%A9",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q140577190",
+   "name": "Gédéon de la Tchetchouvah",
+   "description": "",
+   "occupations": "",
+   "born": "1978-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/G%C3%A9d%C3%A9on_de_la_Tchetchouvah",
    "en": "",
    "sitelinks": 1
   },
@@ -163,6 +251,21 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "description": "Tiassalé - Fleuve Bandama - biodiversité",
    "date": "2023-04-18 13:32:39",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 07.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_07.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_07.jpg",
+   "width": 5760,
+   "height": 3840,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé - Fleuve Bandama - biodiversité",
+   "date": "2023-04-18 13:46:27",
    "categories": [
     "Wikimedia Côte d'Ivoire in 2023"
    ]
@@ -319,22 +422,6 @@
    ]
   },
   {
-   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 23.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_23.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_23.jpg",
-   "width": 5530,
-   "height": 3687,
-   "artist": "Durand ndri",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "description": "Tiassalé - Fleuve Bandama - biodiversité",
-   "date": "2023-04-18 16:06:31",
-   "categories": [
-    "Bandama",
-    "Wikimedia Côte d'Ivoire in 2023"
-   ]
-  },
-  {
    "file": "File:Tiassalé - Fleuve Bandama - biodiversité 02.jpg",
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_02.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_02.jpg",
@@ -345,21 +432,6 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "description": "Tiassalé - Fleuve Bandama - biodiversité",
    "date": "2023-04-18 13:10:49",
-   "categories": [
-    "Wikimedia Côte d'Ivoire in 2023"
-   ]
-  },
-  {
-   "file": "File:Tiassalé - Fleuve Bandama - biodiversité 21.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_21.jpg/1280px-Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-_Fleuve_Bandama_-_biodiversit%C3%A9_21.jpg",
-   "width": 5501,
-   "height": 3755,
-   "artist": "Durand ndri",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "description": "Tiassalé - Fleuve Bandama - biodiversité",
-   "date": "2023-04-18 15:41:50",
    "categories": [
     "Wikimedia Côte d'Ivoire in 2023"
    ]
@@ -633,6 +705,21 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "description": "Tiassalé -Environnement et Biodiversité",
    "date": "2009-05-29 05:32:55",
+   "categories": [
+    "Wikimedia Côte d'Ivoire in 2023"
+   ]
+  },
+  {
+   "file": "File:Tiassalé -Environnement et Biodiversité 15.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_15.jpg/1280px-Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiassal%C3%A9_-Environnement_et_Biodiversit%C3%A9_15.jpg",
+   "width": 3744,
+   "height": 5616,
+   "artist": "Durand ndri",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Tiassalé -Environnement et Biodiversité",
+   "date": "2009-05-29 05:33:21",
    "categories": [
     "Wikimedia Côte d'Ivoire in 2023"
    ]

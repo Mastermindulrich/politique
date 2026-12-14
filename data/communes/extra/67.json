@@ -9,6 +9,17 @@
  },
  "people": [
   {
+   "qid": "Q106092216",
+   "name": "Cyrus Dehmie",
+   "description": "Australian soccer player",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2002-05-25",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Cyrus_Dehmie",
+   "sitelinks": 3
+  },
+  {
    "qid": "Q3142078",
    "name": "Hubert Oulaye",
    "description": "homme politique ivoirien",
@@ -16,6 +27,28 @@
    "born": "1953-11-03",
    "died": "",
    "fr": "https://fr.wikipedia.org/wiki/Hubert_Oulaye",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q123562277",
+   "name": "Mamadou Sanogo",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1963-06-14",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mamadou_Sanogo",
+   "en": "",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q123562277",
+   "name": "Mamadou Sanogo",
+   "description": "homme politique ivoirien",
+   "occupations": "personnalité politique",
+   "born": "1963-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Mamadou_Sanogo",
    "en": "",
    "sitelinks": 2
   },

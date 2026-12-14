@@ -11,26 +11,15 @@
  },
  "people": [
   {
-   "qid": "Q111843867",
-   "name": "Youssouf Bath",
-   "description": "peintre ivoirien",
-   "occupations": "artiste peintre",
-   "born": "1949-01-01",
-   "died": "",
-   "fr": "https://fr.wikipedia.org/wiki/Youssouf_Bath",
+   "qid": "Q2844693",
+   "name": "Amédée Pierre",
+   "description": "Ivorian singer (1937-2011)",
+   "occupations": "chanteur ou chanteuse, acteur ou actrice, guitariste, musicien ou musicienne, librettiste",
+   "born": "1937-03-30",
+   "died": "2011-10-30",
+   "fr": "https://fr.wikipedia.org/wiki/Am%C3%A9d%C3%A9e_Pierre",
    "en": "",
-   "sitelinks": 1
-  },
-  {
-   "qid": "Q133455822",
-   "name": "Nemlin Fax Clark",
-   "description": "artiste musicien ivoirien",
-   "occupations": "",
-   "born": "1924-01-01",
-   "died": "1998-01-01",
-   "fr": "https://fr.wikipedia.org/wiki/Nemlin_Fax_Clark",
-   "en": "",
-   "sitelinks": 1
+   "sitelinks": 2
   },
   {
    "qid": "Q2956322",
@@ -51,6 +40,28 @@
    "born": "1976-09-23",
    "died": "",
    "fr": "https://fr.wikipedia.org/wiki/Petit_Denis",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q111843867",
+   "name": "Youssouf Bath",
+   "description": "peintre ivoirien",
+   "occupations": "artiste peintre",
+   "born": "1949-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Youssouf_Bath",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q133455822",
+   "name": "Nemlin Fax Clark",
+   "description": "artiste musicien ivoirien",
+   "occupations": "",
+   "born": "1924-09-30",
+   "died": "1998-03-19",
+   "fr": "https://fr.wikipedia.org/wiki/Nemlin_Fax_Clark",
    "en": "",
    "sitelinks": 1
   }
@@ -618,6 +629,21 @@
    ]
   },
   {
+   "file": "File:Recueil. \"Tabou\" reprise du film de Friedrich Wilhelm Murnau de 1931 - btv1b10510537m (18 of 38).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_%2818_of_38%29.jpg/1280px-Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_%2818_of_38%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_(18_of_38).jpg",
+   "width": 2621,
+   "height": 3853,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Tabu (film ; 1929) Contient : coupures de presse Langue : français",
+   "date": "1943date QS:P571,+19",
+   "categories": [
+    "Recueil. \"Tabou\" reprise du film de Friedrich Wilhelm Murnau de 1931 - btv1b10510537m"
+   ]
+  },
+  {
    "file": "File:Recueil. \"Tabou\" reprise du film de Friedrich Wilhelm Murnau de 1931 - btv1b10510537m (32 of 38).jpg",
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_%2832_of_38%29.jpg/1280px-Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_%2832_of_38%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File:Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_(32_of_38).jpg",
@@ -693,6 +719,21 @@
    ]
   },
   {
+   "file": "File:Recueil. \"Tabou\" reprise du film de Friedrich Wilhelm Murnau de 1931 - btv1b10510537m (31 of 38).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_%2831_of_38%29.jpg/1280px-Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_%2831_of_38%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_(31_of_38).jpg",
+   "width": 2576,
+   "height": 3862,
+   "artist": "",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "description": "Sujet : Tabu (film ; 1929) Contient : coupures de presse Langue : français",
+   "date": "1943date QS:P571,+19",
+   "categories": [
+    "Recueil. \"Tabou\" reprise du film de Friedrich Wilhelm Murnau de 1931 - btv1b10510537m"
+   ]
+  },
+  {
    "file": "File:Recueil. \"Tabou\" reprise du film de Friedrich Wilhelm Murnau de 1931 - btv1b10510537m (06 of 38).jpg",
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_%2806_of_38%29.jpg/1280px-Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_%2806_of_38%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File:Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_(06_of_38).jpg",
@@ -713,36 +754,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_(07_of_38).jpg",
    "width": 2486,
    "height": 3918,
-   "artist": "",
-   "license": "Public domain",
-   "licenseUrl": "",
-   "description": "Sujet : Tabu (film ; 1929) Contient : coupures de presse Langue : français",
-   "date": "1943date QS:P571,+19",
-   "categories": [
-    "Recueil. \"Tabou\" reprise du film de Friedrich Wilhelm Murnau de 1931 - btv1b10510537m"
-   ]
-  },
-  {
-   "file": "File:Recueil. \"Tabou\" reprise du film de Friedrich Wilhelm Murnau de 1931 - btv1b10510537m (10 of 38).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_%2810_of_38%29.jpg/1280px-Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_%2810_of_38%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_(10_of_38).jpg",
-   "width": 2435,
-   "height": 3796,
-   "artist": "",
-   "license": "Public domain",
-   "licenseUrl": "",
-   "description": "Sujet : Tabu (film ; 1929) Contient : coupures de presse Langue : français",
-   "date": "1943date QS:P571,+19",
-   "categories": [
-    "Recueil. \"Tabou\" reprise du film de Friedrich Wilhelm Murnau de 1931 - btv1b10510537m"
-   ]
-  },
-  {
-   "file": "File:Recueil. \"Tabou\" reprise du film de Friedrich Wilhelm Murnau de 1931 - btv1b10510537m (11 of 38).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_%2811_of_38%29.jpg/1280px-Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_%2811_of_38%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Recueil._%22Tabou%22_reprise_du_film_de_Friedrich_Wilhelm_Murnau_de_1931_-_btv1b10510537m_(11_of_38).jpg",
-   "width": 2435,
-   "height": 3861,
    "artist": "",
    "license": "Public domain",
    "licenseUrl": "",

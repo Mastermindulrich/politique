@@ -7,6 +7,17 @@
  "facts": {},
  "people": [
   {
+   "qid": "Q6762653",
+   "name": "Marie-Elise Gbèdo",
+   "description": "avocate et femme politique béninoise",
+   "occupations": "personnalité politique, avocat ou avocate",
+   "born": "1954-12-29",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Marie-%C3%89lise_Gb%C3%A8do",
+   "en": "https://en.wikipedia.org/wiki/Marie-Elise_Gb%C3%A8do",
+   "sitelinks": 13
+  },
+  {
    "qid": "Q70741866",
    "name": "Adama Fofana",
    "description": "footballeur ivoirien",
@@ -18,9 +29,53 @@
    "sitelinks": 7
   },
   {
+   "qid": "Q2974353",
+   "name": "Ibrahim Cissé Bacongo",
+   "description": "homme politique ivoirien",
+   "occupations": "écrivain ou écrivaine, personnalité politique, ministre",
+   "born": "1955-03-08",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ibrahim_Bacongo_Ciss%C3%A9",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q30754170",
+   "name": "Dosso Moussa",
+   "description": "homme politique ivoirien (1955)",
+   "occupations": "personnalité politique",
+   "born": "1955-04-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Dosso_Moussa",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q107465804",
+   "name": "Sylvie Fofana",
+   "description": "féministe ivoirienne",
+   "occupations": "syndicaliste, militant ou militante pour les droits des femmes",
+   "born": "1968-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Sylvie_Fofana",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
+   "qid": "Q107465804",
+   "name": "Sylvie Fofana",
+   "description": "féministe ivoirienne",
+   "occupations": "syndicaliste, militant ou militante pour les droits des femmes",
+   "born": "1967-01-01",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Sylvie_Fofana",
+   "en": "",
+   "sitelinks": 1
+  },
+  {
    "qid": "Q109042555",
    "name": "Lambert Kouassi Konan",
-   "description": "",
+   "description": "horticulteur, et homme politique ivoirien",
    "occupations": "",
    "born": "1939-03-27",
    "died": "2023-09-23",

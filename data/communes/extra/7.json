@@ -9,7 +9,19 @@
   "website": "https://www.communeduplateau.ci/",
   "commonsCategory": "Plateau, Ivory Coast"
  },
- "people": [],
+ "people": [
+  {
+   "qid": "Q3167407",
+   "name": "Jean-Marc Kraidy",
+   "description": "joueur de basket-ball français",
+   "occupations": "joueur ou joueuse de basket-ball",
+   "born": "1976-09-16",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Jean-Marc_Kraidy",
+   "en": "",
+   "sitelinks": 3
+  }
+ ],
  "places": [
   {
    "qid": "Q1999706",

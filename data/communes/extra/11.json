@@ -233,23 +233,23 @@
    "sitelinks": 0
   },
   {
-   "qid": "Q2959420",
-   "name": "Charles Irié",
-   "description": "joueur de tennis ivoirien",
-   "occupations": "joueur ou joueuse de tennis",
-   "born": "1985-07-07",
-   "died": "",
-   "fr": "",
-   "en": "",
-   "sitelinks": 0
-  },
-  {
    "qid": "Q131352173",
    "name": "Monné Bou",
    "description": "peintre ivoirien",
    "occupations": "artiste peintre",
    "born": "",
    "died": "2024-11-17",
+   "fr": "",
+   "en": "",
+   "sitelinks": 0
+  },
+  {
+   "qid": "Q2959420",
+   "name": "Charles Irié",
+   "description": "joueur de tennis ivoirien",
+   "occupations": "joueur ou joueuse de tennis",
+   "born": "1985-07-07",
+   "died": "",
    "fr": "",
    "en": "",
    "sitelinks": 0

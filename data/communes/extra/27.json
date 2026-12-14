@@ -13,7 +13,7 @@
    "qid": "Q56877164",
    "name": "Timité Bassori",
    "description": "écrivain et cinéaste ivoirien",
-   "occupations": "romancier ou romancière, scénariste de cinéma, réalisateur ou réalisatrice de cinéma",
+   "occupations": "réalisateur ou réalisatrice de cinéma, romancier ou romancière, scénariste de cinéma",
    "born": "1933-12-30",
    "died": "",
    "fr": "https://fr.wikipedia.org/wiki/Timit%C3%A9_Bassori",
@@ -54,17 +54,6 @@
    "sitelinks": 4
   },
   {
-   "qid": "Q17418761",
-   "name": "Jennifer Yéo",
-   "description": "reine de beauté ivoirienne",
-   "occupations": "participante ou participant à un concours de beauté, mannequin",
-   "born": "1996-01-06",
-   "died": "",
-   "fr": "https://fr.wikipedia.org/wiki/Y%C3%A9o_Jennifer",
-   "en": "https://en.wikipedia.org/wiki/Y%C3%A9o_Jennifer",
-   "sitelinks": 3
-  },
-  {
    "qid": "Q13420338",
    "name": "Auguste Nobou",
    "description": "archevêque ivoirien",
@@ -73,6 +62,17 @@
    "died": "2006-10-12",
    "fr": "https://fr.wikipedia.org/wiki/Auguste_Nobou",
    "en": "",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q17418761",
+   "name": "Jennifer Yéo",
+   "description": "reine de beauté ivoirienne",
+   "occupations": "mannequin, participante ou participant à un concours de beauté",
+   "born": "1996-01-06",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Y%C3%A9o_Jennifer",
+   "en": "https://en.wikipedia.org/wiki/Y%C3%A9o_Jennifer",
    "sitelinks": 3
   },
   {
@@ -134,7 +134,7 @@
    "qid": "Q3576542",
    "name": "Zêdess",
    "description": "auteur-compositeur-interprète burkinabè",
-   "occupations": "musicien ou musicienne, auteur-compositeur ou autrice-compositrice, auteur-compositeur-interprète ou auteure-compositrice-interprète",
+   "occupations": "auteur-compositeur ou autrice-compositrice, auteur-compositeur-interprète ou auteure-compositrice-interprète, musicien ou musicienne",
    "born": "1966-03-17",
    "died": "",
    "fr": "https://fr.wikipedia.org/wiki/Z%C3%AAdess",
@@ -146,8 +146,8 @@
    "name": "Fatho Amoy",
    "description": "",
    "occupations": "",
-   "born": "1935-09-01",
-   "died": "2019-06-01",
+   "born": "1935-09-30",
+   "died": "2019-06-05",
    "fr": "https://fr.wikipedia.org/wiki/Fatho_Amoy",
    "en": "",
    "sitelinks": 1

@@ -50,18 +50,18 @@ jobs:
       run:
         working-directory: mobile
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Build number
         id: num
         # Unique and increasing for both stores. run_number restarts if this file is renamed: set the
         # repository variable BUILD_NUMBER_OFFSET to stay above the last number the stores accepted.
         run: echo "build=$(( ${{ github.run_number }} + ${{ vars.BUILD_NUMBER_OFFSET || 0 }} ))" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: mobile/package-lock.json
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
@@ -86,7 +86,7 @@ jobs:
           ANDROID_VERSION_CODE: ${{ steps.num.outputs.build }}
           APP_VERSION_NAME: ${{ env.APP_VERSION }}
         run: ./gradlew assembleDebug --no-daemon
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: politique-android-test-apk
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
@@ -125,7 +125,7 @@ jobs:
         run: |
           echo "POLITIQUE $APP_VERSION_NAME ($ANDROID_VERSION_CODE)"
           ./gradlew bundleRelease --no-daemon
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: steps.keystore.outputs.path != ''
         with:
           # The file name carries the versionCode Google Play will show.
@@ -161,13 +161,13 @@ jobs:
             ram: "2048M"
     name: android-emulator (${{ matrix.phone }})
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v7
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: politique-android-test-apk
           path: apk
       # Node 22 has WebSocket built in: page-checks.mjs talks to the web view through it.
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Enable KVM
@@ -186,7 +186,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash mobile/android/smoke/emulator-smoke.sh apk/app-debug.apk smoke
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: android-emulator-smoke-${{ matrix.phone }}
@@ -201,13 +201,13 @@ jobs:
       run:
         working-directory: mobile
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Build number
         id: num
         # Same rule as the Android job: run number plus the BUILD_NUMBER_OFFSET repository variable.
         run: echo "build=$(( ${{ github.run_number }} + ${{ vars.BUILD_NUMBER_OFFSET || 0 }} ))" >> "$GITHUB_OUTPUT"
       - run: xcodebuild -version
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -310,7 +310,7 @@ jobs:
             exit 1
           fi
           find "$RUNNER_TEMP/export" -maxdepth 1 \( -name '*.plist' -o -name '*.log' \) -exec cp {} "$LOGS/" \; 2>/dev/null || true
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always() && steps.apple.outputs.path != ''
         with:
           name: ios-build-logs-${{ steps.num.outputs.build }}

@@ -20,6 +20,50 @@
    "sitelinks": 11
   },
   {
+   "qid": "Q455109",
+   "name": "Dominique Sam Abouo",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1973-12-26",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Dominique_Sam_Abouo",
+   "en": "https://en.wikipedia.org/wiki/Sam_Abouo",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q106253917",
+   "name": "Aboubacar Doumbia",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-11-12",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Aboubacar_Doumbia_(footballer,_born_1999)",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q106253917",
+   "name": "Aboubacar Doumbia",
+   "description": "joueur de football ivorien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-11-10",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Aboubacar_Doumbia_(footballer,_born_1999)",
+   "sitelinks": 10
+  },
+  {
+   "qid": "Q9031262",
+   "name": "Mekeme Tamla Ladji",
+   "description": "joueur de football ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1985-09-19",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ladji_Zito",
+   "en": "https://en.wikipedia.org/wiki/Mekeme_Tamla_Ladji",
+   "sitelinks": 8
+  },
+  {
    "qid": "Q456469",
    "name": "Hassan Lingani",
    "description": "footballeur ivoirien",
@@ -28,6 +72,17 @@
    "died": "",
    "fr": "",
    "en": "https://en.wikipedia.org/wiki/Hassan_Lingani",
+   "sitelinks": 5
+  },
+  {
+   "qid": "Q3607640",
+   "name": "Alain Bede",
+   "description": "footballeur ivoirien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1970-08-20",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Alain_B%C3%A9d%C3%A9",
    "sitelinks": 5
   },
   {
@@ -64,15 +119,15 @@
    "sitelinks": 4
   },
   {
-   "qid": "Q120152017",
-   "name": "Ayanne",
-   "description": "chanteuse ivoirienne",
-   "occupations": "chanteur ou chanteuse",
-   "born": "1992-10-15",
+   "qid": "Q135227419",
+   "name": "Anto Sekongo",
+   "description": "footballeur malien",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2004-06-13",
    "died": "",
-   "fr": "https://fr.wikipedia.org/wiki/Ayanne",
-   "en": "",
-   "sitelinks": 3
+   "fr": "https://fr.wikipedia.org/wiki/Anto_Sekongo",
+   "en": "https://en.wikipedia.org/wiki/Anto_Sekongo",
+   "sitelinks": 4
   },
   {
    "qid": "Q129668063",
@@ -97,6 +152,28 @@
    "sitelinks": 3
   },
   {
+   "qid": "Q137796970",
+   "name": "Jocelin Ta Bi",
+   "description": "Ivorian footballer (born 2005)",
+   "occupations": "footballeur ou footballeuse",
+   "born": "2005-02-09",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Jocelin_Ta_Bi",
+   "sitelinks": 3
+  },
+  {
+   "qid": "Q120152017",
+   "name": "Ayanne",
+   "description": "chanteuse ivoirienne",
+   "occupations": "chanteur ou chanteuse",
+   "born": "1992-10-15",
+   "died": "",
+   "fr": "https://fr.wikipedia.org/wiki/Ayanne",
+   "en": "",
+   "sitelinks": 3
+  },
+  {
    "qid": "Q7047271",
    "name": "Noel Yobou",
    "description": "joueur de football ivoirien",
@@ -116,6 +193,17 @@
    "died": "",
    "fr": "",
    "en": "https://en.wikipedia.org/wiki/Nadrey_Dago",
+   "sitelinks": 2
+  },
+  {
+   "qid": "Q108112998",
+   "name": "Jacques Dago",
+   "description": "joueur de football espagnol",
+   "occupations": "footballeur ou footballeuse",
+   "born": "1999-03-09",
+   "died": "",
+   "fr": "",
+   "en": "https://en.wikipedia.org/wiki/Jacques_Dago",
    "sitelinks": 2
   },
   {
@@ -506,9 +594,9 @@
    ]
   },
   {
-   "file": "File:Dames en tenue de danse traditionnelle 02.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Dames_en_tenue_de_danse_traditionnelle_02.jpg/1280px-Dames_en_tenue_de_danse_traditionnelle_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Dames_en_tenue_de_danse_traditionnelle_02.jpg",
+   "file": "File:Dames en tenue de danse traditionnelle 03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Dames_en_tenue_de_danse_traditionnelle_03.jpg/1280px-Dames_en_tenue_de_danse_traditionnelle_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dames_en_tenue_de_danse_traditionnelle_03.jpg",
    "width": 2400,
    "height": 1600,
    "artist": "Valtechproductionci",
@@ -522,9 +610,9 @@
    ]
   },
   {
-   "file": "File:Dames en tenue de danse traditionnelle 03.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Dames_en_tenue_de_danse_traditionnelle_03.jpg/1280px-Dames_en_tenue_de_danse_traditionnelle_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Dames_en_tenue_de_danse_traditionnelle_03.jpg",
+   "file": "File:Dames en tenue de danse traditionnelle 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Dames_en_tenue_de_danse_traditionnelle_02.jpg/1280px-Dames_en_tenue_de_danse_traditionnelle_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dames_en_tenue_de_danse_traditionnelle_02.jpg",
    "width": 2400,
    "height": 1600,
    "artist": "Valtechproductionci",
@@ -634,6 +722,22 @@
    ]
   },
   {
+   "file": "File:Groupe de femmes en uniforme 07.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Groupe_de_femmes_en_uniforme_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_07.jpg",
+   "width": 1200,
+   "height": 1800,
+   "artist": "Valtecheproduction",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
+   "date": "2025-12-27 14:28:14",
+   "categories": [
+    "Uniforms",
+    "Women wearing uniforms in Côte d'Ivoire"
+   ]
+  },
+  {
    "file": "File:Groupe de femmes en uniforme 08.jpg",
    "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/66/Groupe_de_femmes_en_uniforme_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_08.jpg",
@@ -701,22 +805,6 @@
    "file": "File:Groupe de femmes en uniforme 06.jpg",
    "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Groupe_de_femmes_en_uniforme_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_06.jpg",
-   "width": 1200,
-   "height": 1800,
-   "artist": "Valtecheproduction",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "description": "A group of women in uniform in Attécoubé, a district of Abidjan, Côte d'Ivoire in 2025",
-   "date": "2025-12-27 14:28:14",
-   "categories": [
-    "Uniforms",
-    "Women wearing uniforms in Côte d'Ivoire"
-   ]
-  },
-  {
-   "file": "File:Groupe de femmes en uniforme 07.jpg",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Groupe_de_femmes_en_uniforme_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:Groupe_de_femmes_en_uniforme_07.jpg",
    "width": 1200,
    "height": 1800,
    "artist": "Valtecheproduction",
