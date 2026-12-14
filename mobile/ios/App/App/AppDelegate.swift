@@ -11,6 +11,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         CallManager.shared.start()
         // Reply and mark as read from a message notification, also when iOS wakes the app for it.
         NotificationActions.shared.install()
+        // "X est en direct" cards: hand iOS's Live Activity tokens to the site.
+        LiveActivities.start()
+        // Crash and hang reports from iOS, for the health checks.
+        MetricsReporter.shared.start()
         return true
     }
 

@@ -5,7 +5,7 @@ import { WEATHER_SOURCE, fetchWeather, symbolIcon, symbolLabel } from "@/lib/wea
 type Lang = "fr" | "en";
 
 /**
- * Today's weather and the next days for a commune, from MET Norway's open forecast. Rendered
+ * Today's weather and the next days for a commune, from Apple WeatherKit or MET Norway's open forecast. Rendered
  * inside a Suspense boundary: a slow forecast never holds the page. Shows nothing when the
  * commune has no position or the forecast cannot be read.
  */
@@ -14,6 +14,7 @@ export async function WeatherCard({ communeId, lang }: { communeId: number; lang
   const w = c ? await fetchWeather(c.lat, c.lon) : null;
   if (!w) return null;
   const fr = lang === "fr";
+  const src = w.source ?? WEATHER_SOURCE;
   const now = symbolLabel(w.now.symbol);
   const day = (iso: string, i: number) =>
     i === 0 ? (fr ? "Auj." : "Today") : new Date(iso + "T12:00:00Z").toLocaleDateString(fr ? "fr-FR" : "en-GB", { weekday: "short" }).replace(".", "");
@@ -62,7 +63,7 @@ export async function WeatherCard({ communeId, lang }: { communeId: number; lang
       </ol>
       <p className="mt-2 text-[11px] text-muted">
         {fr ? "Prévisions " : "Forecast by "}
-        <a href={WEATHER_SOURCE.url} target="_blank" rel="noopener noreferrer" className="hover:underline">{WEATHER_SOURCE.label}</a> ({WEATHER_SOURCE.licence})
+        <a href={src.url} target="_blank" rel="noopener noreferrer" className="hover:underline">{src.label}</a>{src.licence ? ` (${src.licence})` : ""}
         {fr ? ", mises à jour toutes les 30 min. Les alertes officielles restent celles de la SODEXAM et de l'ONPC." : ", refreshed every 30 min. Official warnings remain those of SODEXAM and ONPC."}
       </p>
     </div>

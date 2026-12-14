@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 /**
  * The app's device token: lets the iPhone widgets and the share sheet (native code outside the web
@@ -49,4 +49,25 @@ export function verifyAppToken(token: string | null | undefined): string | null 
 export function appTokenUser(req: Request): string | null {
   const h = req.headers.get("authorization") || "";
   return verifyAppToken(h.startsWith("Bearer ") ? h.slice(7).trim() : null);
+}
+
+/**
+ * A short signed value for the app (an App Attest challenge): `<random>.<expiry>.<HMAC>` with the
+ * same key as the device token, but its own purpose, so one can never pass for the other.
+ */
+export function issueAppNonce(purpose: string, seconds = 300): string | null {
+  const k = key();
+  if (!k) return null;
+  const payload = `${randomBytes(18).toString("base64url")}.${Math.floor(Date.now() / 1000) + seconds}`;
+  return `${payload}.${sign(`${purpose}.${payload}`, k)}`;
+}
+
+export function verifyAppNonce(purpose: string, nonce: string | null | undefined): boolean {
+  const k = key();
+  if (!k || typeof nonce !== "string" || nonce.length > 120) return false;
+  const parts = nonce.split(".");
+  if (parts.length !== 3 || !/^\d{9,11}$/.test(parts[1]) || Number(parts[1]) * 1000 < Date.now()) return false;
+  const want = Buffer.from(sign(`${purpose}.${parts[0]}.${parts[1]}`, k));
+  const got = Buffer.from(parts[2]);
+  return want.length === got.length && timingSafeEqual(want, got);
 }

@@ -60,7 +60,7 @@ export function parseNative(endpoint: string): { platform: NativePlatform; token
   return null;
 }
 
-function secretText(v: string | undefined) {
+export function secretText(v: string | undefined) {
   if (!v) return "";
   const t = v.trim();
   // Raw JSON keeps its own "\n" escapes (JSON.parse reads them); a pasted PEM key may have literal "\n".
@@ -350,6 +350,66 @@ async function apnsSend(token: string, extra: Record<string, string>, payload: u
     console.error("apns failed", (e as Error).message);
     return "error";
   }
+}
+
+// ---------------------------------------------------------------------------
+// Live Activities (iPhone Lock Screen and Dynamic Island): "X est en direct".
+// The app registers two kinds of tokens (mobile/ios/App/App/LiveActivities.swift, through
+// /api/app/live-activity), kept in push_subscriptions like the other devices:
+//   https://native.invalid/ios-la-start/<token>          starts a card on that iPhone (iOS 17.2+)
+//   https://native.invalid/ios-la/<live id>/<token>       updates or ends the card of one live
+// The keys of `attributes` and `content-state` are the Swift names in
+// mobile/ios/App/Shared/PolitiqueLive.swift: change both together.
+// ---------------------------------------------------------------------------
+
+export const LA_START = `${NATIVE_PREFIX}ios-la-start/`;
+export const LA_LIVE = `${NATIVE_PREFIX}ios-la/`;
+export const isLiveActivityEndpoint = (endpoint: string) => endpoint.startsWith(LA_START) || endpoint.startsWith(LA_LIVE);
+
+export type LiveCard = { liveId: string; postId: string; host: string; handle: string; title: string; started: number };
+export type LiveCardState = { viewers: number; ended: boolean };
+
+/** The APNs body of a Live Activity push (exported for the tests). */
+export function liveActivityPayload(
+  event: "start" | "update" | "end",
+  state: LiveCardState,
+  opts: { card?: LiveCard; alert?: { title: string; body: string }; now?: number } = {},
+) {
+  const now = Math.floor((opts.now ?? Date.now()) / 1000);
+  return {
+    aps: {
+      timestamp: now,
+      event,
+      "content-state": state,
+      ...(event === "start" && opts.card
+        ? {
+            "attributes-type": "PolitiqueLiveAttributes",
+            attributes: opts.card,
+            // A live lasts at most 4 hours (LIVE_MAX_SECONDS): past that the card is greyed out.
+            "stale-date": now + 4 * 3600,
+          }
+        : {}),
+      ...(opts.alert ? { alert: { title: opts.alert.title, body: opts.alert.body }, sound: "default" } : {}),
+      // Once over, the card stays 10 minutes on the Lock Screen, then iOS removes it.
+      ...(event === "end" ? { "dismissal-date": now + 600 } : {}),
+    },
+  };
+}
+
+export async function sendLiveActivity(endpoint: string, payload: ReturnType<typeof liveActivityPayload>): Promise<NativeResult> {
+  const token = endpoint.startsWith(LA_START) ? endpoint.slice(LA_START.length) : endpoint.split("/").pop() ?? "";
+  if (!/^[0-9a-f]{32,256}$/i.test(token)) return "gone";
+  return apnsSend(
+    token,
+    {
+      "apns-topic": `${bundleId()}.push-type.liveactivity`,
+      "apns-push-type": "liveactivity",
+      // Viewer counts are low priority (iOS budgets them); starting and ending are shown at once.
+      "apns-priority": payload.aps.event === "update" ? "5" : "10",
+      "apns-expiration": String(Math.floor(Date.now() / 1000) + 3600),
+    },
+    payload,
+  );
 }
 
 export async function sendNative(endpoint: string, m: NativeMessage): Promise<NativeResult> {

@@ -713,6 +713,7 @@ struct PolitiqueWidgetBundle: WidgetBundle {
         DeadlineWidget()
         PublierControl()
         MessagesControl()
+        LiveActivityWidget()
     }
 }
 

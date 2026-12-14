@@ -3,6 +3,7 @@ import { getLang } from "@/lib/lang";
 import { notFound } from "next/navigation";
 import { ReplyBox } from "./reply-box";
 import { HiddenReplies } from "./hidden-replies";
+import { ReplySummary } from "./reply-summary";
 import { replyPolicyLabel } from "@/lib/reply-policy";
 import { PostNotes, type NoteRow } from "@/app/components/notes/note-list";
 import { PostCard } from "@/app/components/post/post-card";
@@ -81,6 +82,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
       )}
       {viewer && notes && <PostNotes postId={post.id} lang={lang} notes={notes} />}
       <h2 className="sr-only">{t.post.replies}</h2>
+      {viewer && shown.length >= 5 && <ReplySummary lang={lang} replies={shown.slice(0, 60).map((r) => r.text).filter(Boolean)} />}
       {shown.map((r) => (
         <PostCard key={r.id} post={r} viewerId={viewer?.id ?? null} lang={lang} lowData={viewer?.low_data} isModerator={isMod} rootAuthorId={root.author_id} />
       ))}
