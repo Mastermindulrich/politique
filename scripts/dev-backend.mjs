@@ -315,13 +315,19 @@ export async function startBackend({ port = PORT, quiet = false } = {}) {
             const name = url.pathname.slice(9);
             out = await db.transaction(async (tx) => {
               await tx.query(`select set_config('request.jwt.claims', $1, true), set_config('role', $2, true)`, [JSON.stringify(claims), claims.role]);
+              // PostgREST's db-pre-request hook (migration 0034: acting for an office account).
+              const act = req.headers["x-pq-act"];
+              if (act) {
+                await tx.query(`select set_config('request.headers', $1, true)`, [JSON.stringify({ "x-pq-act": String(act) })]);
+                await tx.query(`select ${SCHEMA}.pre_request()`);
+              }
               return name.startsWith("rpc/") ? rpc(tx, req, name.slice(4), body) : rest(tx, req, name, url.searchParams, body);
             });
           } else throw httpError(404, "route");
         }
         send(out.status, out.body);
       } catch (e) {
-        const status = e.status || (e.code === "42501" ? 403 : e.code === "23505" ? 409 : 400);
+        const status = e.status || (/^PT4\d\d$/.test(e.code || "") ? Number(e.code.slice(2)) : e.code === "42501" ? 403 : e.code === "23505" ? 409 : 400);
         if (!quiet && !e.status) console.error(`[dev-backend] ${req.method} ${url.pathname}: ${e.message}`);
         send(status, e.body || { message: e.message, code: e.code || null, details: e.detail || null, hint: e.hint || null });
       }

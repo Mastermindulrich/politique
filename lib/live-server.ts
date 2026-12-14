@@ -5,7 +5,7 @@ import { broadcast } from "@/lib/calls";
 import { closeTracks, hostTopic, KBPS, liveIce, livesConfigured, LIVE_MAX_GUESTS, LIVE_MAX_SECONDS, LIVE_SILENCE_MS, newSession, prefer, publish, renegotiate, subscribe, tellRoom, ticketFor, ticketOk, viewerKey, type Pull, type Sdp } from "@/lib/live";
 import { clientNetwork, withinLimits } from "@/lib/rate-limit";
 import { allowed, getSettings } from "@/lib/settings";
-import { createClient, createServiceClient, getViewer } from "@/lib/supabase/server";
+import { createClient, createServiceClient, getViewerNotActing as getViewer } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
 
 /**

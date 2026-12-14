@@ -10,6 +10,7 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Barometer, Official, VerificationRequest } from "@/lib/types";
 import { social } from "@/lib/i18n-social";
 import { BarometerForm, OfficialForm, VerificationActions } from "./admin-forms";
+import { HandoverButton } from "./handover";
 import { BlockedTerms } from "./blocked-terms";
 import { ReportQueue } from "./report-queue";
 import { officialTitle, officialNote } from "@/lib/official-title";
@@ -25,8 +26,8 @@ const TABS = ["signalements", "verifications", "elus", "mots", "barometres"] as 
 const ADMIN_ONLY: readonly string[] = ["verifications", "elus", "barometres"];
 type Tab = (typeof TABS)[number];
 
-export default async function AdminPage({ searchParams }: { searchParams: Promise<{ onglet?: string; type?: string; motif?: string }> }) {
-  const { onglet, type, motif } = await searchParams;
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ onglet?: string; type?: string; motif?: string; q?: string }> }) {
+  const { onglet, type, motif, q } = await searchParams;
   const viewer = await getViewer();
   // Citizens get a plain 404: the dashboard's existence is not advertised.
   if (!viewer || (!viewer.is_moderator && !viewer.is_admin)) notFound();
@@ -48,7 +49,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       />
       {tab === "signalements" && <ReportQueue supabase={supabase} lang={lang} kind={["post", "compte", "message"].includes(type ?? "") ? type : undefined} reason={motif && motif in t.report.reasons ? motif : undefined} />}
       {tab === "verifications" && viewer.is_admin && <Verifications supabase={supabase} lang={lang} />}
-      {tab === "elus" && viewer.is_admin && <Officials supabase={supabase} lang={lang} />}
+      {tab === "elus" && viewer.is_admin && <Officials supabase={supabase} lang={lang} q={q ?? ""} />}
       {tab === "mots" && <Words supabase={supabase} lang={lang} />}
       {tab === "barometres" && viewer.is_admin && <Barometers supabase={supabase} lang={lang} />}
     </>
@@ -105,9 +106,15 @@ async function Verifications({ supabase, lang }: { supabase: Client; lang: "fr" 
   );
 }
 
-async function Officials({ supabase, lang }: { supabase: Client; lang: "fr" | "en" }) {
+async function Officials({ supabase, lang, q }: { supabase: Client; lang: "fr" | "en"; q: string }) {
   const t = dict(lang);
-  const { data } = await supabase.from("officials").select("*").order("created_at", { ascending: false }).limit(100);
+  const fr = lang === "fr";
+  // 783 offices: a search (name, title), and by default the offices someone has claimed, the ones a
+  // handover concerns.
+  const term = q.trim().replace(/[%,()*]/g, " ").slice(0, 60);
+  let query = supabase.from("officials").select("*");
+  query = term ? query.or(`full_name.ilike.%${term}%,title.ilike.%${term}%`) : query.not("profile_id", "is", null);
+  const { data } = await query.order("updated_at", { ascending: false }).limit(term ? 60 : 100);
   const officials = await attachProfiles(supabase, (data ?? []) as Official[]);
   return (
     <>
@@ -115,6 +122,16 @@ async function Officials({ supabase, lang }: { supabase: Client; lang: "fr" | "e
         <h2 className="font-display text-[18px] font-bold">{t.admin.newOfficial}</h2>
         <div className="mt-4"><OfficialForm lang={lang} /></div>
       </div>
+      <form action="/admin" className="flex gap-2 border-b border-line px-4 py-3">
+        <input type="hidden" name="onglet" value="elus" />
+        <input name="q" defaultValue={q} className="input h-11 flex-1" placeholder={fr ? "Chercher une fonction : Boundiali, ministre…" : "Find an office: Boundiali, minister…"} />
+        <button className="btn-primary h-11">{fr ? "Chercher" : "Search"}</button>
+      </form>
+      <p className="px-4 pt-3 text-[13px] text-muted">
+        {term
+          ? fr ? `Résultats pour « ${term} »` : `Results for “${term}”`
+          : fr ? "Comptes de fonction réclamés. « Passation » archive les publications du mandat sortant et confie le compte au nouveau titulaire." : "Claimed office accounts. “Handover” archives the outgoing term's posts and gives the account to the new holder."}
+      </p>
       {officials.length === 0 ? (
         <Empty>{t.admin.empty}</Empty>
       ) : (
@@ -130,7 +147,10 @@ async function Officials({ supabase, lang }: { supabase: Client; lang: "fr" | "e
                   {o.party ? ` · ${o.party}` : ""}
                 </span>
               </span>
-              <span className={`chip flex-none ${o.profile ? "bg-green-soft text-green-deep" : "bg-paper text-muted"}`}>{o.profile ? `@${o.profile.handle}` : t.myOfficials.unclaimed}</span>
+              <span className="flex flex-none flex-col items-end gap-1.5">
+                <span className={`chip ${o.profile ? "bg-green-soft text-green-deep" : "bg-paper text-muted"}`}>{o.profile ? `@${o.profile.handle}` : t.myOfficials.unclaimed}</span>
+                <HandoverButton officialId={o.id} holder={o.full_name} title={officialTitle(o.title, lang) || t.officials.mandates[o.mandate]} claimed={Boolean(o.profile)} lang={lang} />
+              </span>
             </li>
           ))}
         </ul>

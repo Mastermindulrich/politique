@@ -77,7 +77,7 @@ function covered(): boolean {
  * Decides when a guide opens by itself, and shows it (see lib/guide.ts for the rules). Mounted
  * once for signed-in members, next to the first-launch setup screen.
  */
-export function Guides({ lang, name, account, createdAt }: { lang: "fr" | "en"; name: string; account: string; createdAt: string | null }) {
+export function Guides({ lang, name, account, createdAt, acting = null }: { lang: "fr" | "en"; name: string; account: string; createdAt: string | null; acting?: import("@/lib/office-acting").Acting | null }) {
   // The member's own language, like every other screen (Ulrich, 2026-12-07: once chosen, a
   // language stays everywhere until the member changes it).
   const pathname = usePathname();

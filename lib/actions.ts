@@ -7,7 +7,8 @@ import { answerSummons, summons } from "@/lib/assistant";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { z } from "zod";
-import { createClient, createServiceClient, getViewer } from "@/lib/supabase/server";
+import { createClient, createOwnClient, createServiceClient, getSelfViewer, getViewer, getViewerNotActing } from "@/lib/supabase/server";
+import { ACT_COOKIE } from "@/lib/office-acting";
 import { markRead } from "@/lib/data/messages";
 import { DM_MAX_FILES } from "@/lib/dm-media";
 import { stickerFile } from "@/lib/stickers";
@@ -200,6 +201,14 @@ const profileSchema = z.object({
   banner_url: z.string().url().nullable().optional(),
   shown_commune_id: z.number().int().nullable(),
 });
+/**
+ * A file of the member's own folder. Working for an office account, the photos a member uploads
+ * land in their own folder (storage knows the person, not the office), so that folder counts too.
+ */
+function ownMedia(url: string, viewer: { id: string; acting?: { by: { id: string } } }): boolean {
+  return isSiteMedia(url, viewer.id) || Boolean(viewer.acting && isSiteMedia(url, viewer.acting.by.id));
+}
+
 export async function updateProfile(input: z.infer<typeof profileSchema>): Promise<Result> {
   const viewer = await viewerOrFail();
   const parsed = profileSchema.safeParse(input);
@@ -207,12 +216,12 @@ export async function updateProfile(input: z.infer<typeof profileSchema>): Promi
   // Photos only from the member's own folder of the media bucket (as updateProfileImage); a photo
   // that does not change is left as it is.
   const photos: [string | null | undefined, string | null][] = [[parsed.data.avatar_url, viewer.avatar_url], [parsed.data.banner_url, viewer.banner_url]];
-  if (photos.some(([u, now]) => u && u !== now && !isSiteMedia(u, viewer.id))) return { ok: false, error: "invalid" };
+  if (photos.some(([u, now]) => u && u !== now && !ownMedia(u, viewer))) return { ok: false, error: "invalid" };
   const website = cleanWebsite(parsed.data.website);
   if (website === false) return { ok: false, error: "invalid_website" };
   const supabase = await createClient();
   const { error } = await supabase.from("profiles").update({ ...parsed.data, website }).eq("id", viewer.id);
-  if (error) return { ok: false, error: error.message.includes("profiles_handle_key") ? "handle_taken" : error.message.includes("reserved_name") ? "reserved_name" : error.message.includes("invalid_name") ? "invalid_name" : error.message };
+  if (error) return { ok: false, error: error.message.includes("profiles_handle_key") ? "handle_taken" : error.message.includes("reserved_name") ? "reserved_name" : error.message.includes("invalid_name") ? "invalid_name" : error.message.includes("office_profile_locked") ? "office_profile_locked" : error.message };
   revalidatePath("/parametres");
   revalidatePath(`/u/${parsed.data.handle}`);
   return { ok: true };
@@ -222,7 +231,7 @@ export async function updateProfile(input: z.infer<typeof profileSchema>): Promi
 // do not lose it by leaving the page without pressing "Enregistrer".
 export async function updateProfileImage(kind: "avatar" | "banner", url: string): Promise<Result> {
   const viewer = await viewerOrFail();
-  if (!isSiteMedia(url, viewer.id)) return { ok: false, error: "invalid" };
+  if (!ownMedia(url, viewer)) return { ok: false, error: "invalid" };
   const supabase = await createClient();
   const { error } = await supabase
     .from("profiles")
@@ -236,10 +245,12 @@ export async function updateProfileImage(kind: "avatar" | "banner", url: string)
 
 const prefsSchema = z.object({ lang: z.enum(["fr", "en"]), theme: z.enum(["system", "light", "dark"]), low_data: z.boolean() });
 export async function updatePrefs(input: z.infer<typeof prefsSchema>): Promise<Result> {
-  const viewer = await viewerOrFail();
+  // Language and theme are the person's own, also while they work for an office account.
+  const viewer = await getSelfViewer();
+  if (!viewer) throw new Error("unauthenticated");
   const parsed = prefsSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid" };
-  const supabase = await createClient();
+  const supabase = await createOwnClient();
   const { error } = await supabase.from("profiles").update(parsed.data).eq("id", viewer.id);
   if (error) return { ok: false, error: error.message };
   const store = await cookies();
@@ -312,7 +323,9 @@ export async function requestVerification(input: z.infer<typeof verifSchema>): P
  * cookie goes). Before, a failed call kept the cookie and the person stayed signed in.
  */
 async function signOutHere() {
-  const supabase = await createClient();
+  // Signing out also ends any work for an office account on this device.
+  (await cookies()).delete(ACT_COOKIE);
+  const supabase = await createOwnClient();
   const { error } = await supabase.auth.signOut().catch((e: Error) => ({ error: e }));
   if (error) await supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
 }
@@ -350,7 +363,9 @@ async function deleteLoginIfOnlyPolitique(admin: NonNullable<ReturnType<typeof c
 }
 
 export async function deleteAccount(confirmHandle: string): Promise<Result> {
-  const viewer = await viewerOrFail();
+  // Never the office account a member works for: only its own login can close it.
+  const viewer = await getViewerNotActing();
+  if (!viewer) return { ok: false, error: "unauthenticated" };
   if (confirmHandle.replace(/^@/, "").toLowerCase() !== viewer.handle.toLowerCase()) return { ok: false, error: "confirm" };
   const admin = createServiceClient();
   if (!admin) return { ok: false, error: "unavailable" };
@@ -816,9 +831,9 @@ export async function setLanguage(lang: "fr" | "en"): Promise<Result> {
   if (lang !== "fr" && lang !== "en") return { ok: false, error: "invalid" };
   const store = await cookies();
   store.set("lang", lang, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
-  const viewer = await getViewer();
+  const viewer = await getSelfViewer();
   if (viewer && viewer.lang !== lang) {
-    const supabase = await createClient();
+    const supabase = await createOwnClient();
     const { error } = await supabase.from("profiles").update({ lang }).eq("id", viewer.id);
     if (error) return { ok: false, error: error.message };
   }

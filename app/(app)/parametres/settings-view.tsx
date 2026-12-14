@@ -17,6 +17,8 @@ import { PageHeader } from "@/app/components/shell/shell";
 import { SettingsApp, type Panel } from "./settings-app";
 import { Chevron, Group, GroupNote, GroupTitle, InfoRow, LinkRow, PanelIntro, StatusChip } from "./ui";
 import { GuideRows } from "./guide-rows";
+import { MyOfficesPanel, OfficeTeam, RolesNote, type MyOfficeRow, type OfficeTeamData } from "./office-team";
+import { ActingSettings } from "./acting-settings";
 
 const ic = "h-[20px] w-[20px]";
 
@@ -43,10 +45,14 @@ export type SettingsData = {
   notifPrefs: Prefs;
   mutedWords: string[];
   visibility: VisibilityReport;
+  /** Offices this member works for or is invited to (0034). */
+  offices: MyOfficeRow[];
+  /** Teams this person can see: their office login's, the office they act for, those they manage. */
+  teams: OfficeTeamData[];
 };
 
 /** The settings list and its screens, from data already fetched (page.tsx). */
-export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities, canDelete, votingPlace, request, officials, wanted, fonction, lien, blocked, muted, notifPrefs, mutedWords, visibility }: SettingsData) {
+export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities, canDelete, votingPlace, request, officials, wanted, fonction, lien, blocked, muted, notifPrefs, mutedWords, visibility, offices, teams }: SettingsData) {
   const lang = viewer.lang;
   const fr = lang === "fr";
   const t = dict(lang);
@@ -60,6 +66,39 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
     <StatusChip tone="muted">{fr ? "Refusée" : "Declined"}</StatusChip>
   ) : undefined;
   const hiddenCount = blocked.length + muted.length;
+  const invites = offices.filter((o) => !o.accepted).length;
+  const teamCount = teams.reduce((n, t) => n + t.members.filter((m) => m.accepted_at).length, 0);
+  const teamPanels: Panel[] = [
+    {
+      id: "equipe",
+      title: fr ? "Équipe du compte" : "Account team",
+      content: teams.length ? (
+        <>
+          {teams.map((d) => (
+            <div key={d.officialId}>
+              {teams.length > 1 && <p className="px-4 pt-5 text-[17px] font-bold">{d.title}</p>}
+              <OfficeTeam data={d} lang={lang} />
+            </div>
+          ))}
+        </>
+      ) : (
+        <>
+          <PanelIntro>{fr ? "Une équipe se forme autour d'un compte de fonction. Ce compte-ci n'en a pas." : "A team forms around an office account. This account has none."}</PanelIntro>
+          <RolesNote fr={fr} />
+        </>
+      ),
+    },
+    {
+      id: "fonctions",
+      title: fr ? "Comptes de fonction" : "Office accounts",
+      content: <MyOfficesPanel offices={offices} lang={lang} current={viewer.acting?.officialId ?? null} />,
+    },
+  ];
+
+  // Working for an office account: only what the team may do here (lib/office-acting.ts).
+  if (viewer.acting) {
+    return <ActingSettings viewer={viewer} acting={viewer.acting} lang={lang} teamPanels={teamPanels} teamCount={teamCount} />;
+  }
   const themeName = t.settings.themes[viewer.theme] ?? t.settings.themes.system;
 
   // ---------------------------------------------------------------------------------------------
@@ -86,6 +125,16 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
         <LinkRow href="#vote" icon={I.ballot({ className: ic })} title={fr ? "Lieu de vote" : "Voting place"} help={place ? `${place.commune} · ${fr ? "visible par vous seul" : "only you can see it"}` : fr ? "À renseigner pour retrouver vos élus" : "Set it to find your officials"} />
         <LinkRow href="#verification" icon={I.check({ className: ic })} title={fr ? "Badge vérifié" : "Verified badge"} help={verifChip ? undefined : fr ? "Pour les élus, institutions et médias" : "For officials, institutions and media"} value={verifChip} />
       </Group>
+
+      {(teams.length > 0 || offices.length > 0) && (
+        <>
+          <GroupTitle>{fr ? "Comptes de fonction" : "Office accounts"}</GroupTitle>
+          <Group>
+            {teams.length > 0 && <LinkRow href="#equipe" icon={I.people({ className: ic })} title={fr ? "Équipe du compte" : "Account team"} help={fr ? "Collaborateurs, rôles, journal" : "Team members, roles, log"} value={teamCount > 0 ? String(teamCount) : undefined} />}
+            {offices.length > 0 && <LinkRow href="#fonctions" icon={I.landmark({ className: ic })} title={fr ? "Comptes pour lesquels je travaille" : "Accounts I work for"} help={invites ? (fr ? `${invites} invitation${invites > 1 ? "s" : ""} à répondre` : `${invites} invitation${invites > 1 ? "s" : ""} to answer`) : undefined} value={invites ? <StatusChip tone="orange">{invites}</StatusChip> : String(offices.length)} />}
+          </Group>
+        </>
+      )}
 
       <GroupTitle>{fr ? "Confidentialité et sécurité" : "Privacy and safety"}</GroupTitle>
       <Group>
@@ -212,7 +261,7 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
                     <b className="text-ink">{t.settings.rejected}.</b> {request.notes}
                   </p>
                 )}
-                <VerificationForm lang={lang} userId={viewer.id} defaultType={wanted} defaultName={viewer.display_name} officials={officials} defaultOfficial={fonction && /^[0-9a-f-]{36}$/.test(fonction) ? fonction : ""} defaultKind={lien === "personnel" ? "personal" : "office"} />
+                <VerificationForm lang={lang} userId={viewer.id} defaultType={wanted} defaultName={viewer.display_name} officials={officials} defaultOfficial={fonction && /^[0-9a-f-]{36}$/.test(fonction) ? fonction : ""} defaultKind={lien === "personnel" ? "personal" : "office"} history={viewer.posts_count} />
               </>
             )}
           </div>
@@ -292,5 +341,5 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
     },
   ];
 
-  return <SettingsApp title={t.settings.title} index={index} panels={panels} />;
+  return <SettingsApp title={t.settings.title} index={index} panels={[...panels, ...teamPanels]} />;
 }

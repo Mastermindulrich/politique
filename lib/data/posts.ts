@@ -189,8 +189,29 @@ export async function fetchThread(supabase: SupabaseClient, post: Post, viewerId
   return { ancestors: a, replies: r };
 }
 
-export async function fetchProfilePosts(supabase: SupabaseClient, authorId: string, tab: "posts" | "replies" | "media" | "likes", viewerId: string | null, before?: string) {
+/**
+ * An office account's earlier terms (migration 0034): their posts live in the archives, not on the
+ * profile, as X moved @POTUS's posts to its archive account. Empty for every other account, and
+ * before the migration.
+ */
+export async function officeTerms(supabase: SupabaseClient, profileId: string): Promise<OfficeTerm[]> {
+  const { data, error } = await supabase.from("office_terms").select("id, holder_name, started_at, ended_at, posts_count").eq("profile_id", profileId).order("ended_at", { ascending: false });
+  return error ? [] : ((data ?? []) as OfficeTerm[]);
+}
+export type OfficeTerm = { id: string; holder_name: string; started_at: string | null; ended_at: string; posts_count: number };
+
+/** "2021 – 2026", the years an archived term covers. */
+export function termYears(tm: { started_at: string | null; ended_at: string }, lang: "fr" | "en") {
+  const end = new Date(tm.ended_at).getFullYear();
+  const start = tm.started_at ? new Date(tm.started_at).getFullYear() : null;
+  return start && start !== end ? `${start} – ${end}` : lang === "fr" ? `jusqu'en ${end}` : `until ${end}`;
+}
+
+
+export async function fetchProfilePosts(supabase: SupabaseClient, authorId: string, tab: "posts" | "replies" | "media" | "likes", viewerId: string | null, before?: string, hideArchived?: boolean) {
   const cutoff = before ?? new Date().toISOString();
+  // Asked for when not told: an office account that changed hands shows only the current term.
+  const archived = hideArchived ?? (tab !== "likes" && (await officeTerms(supabase, authorId)).length > 0);
   if (tab === "likes") {
     const { data: likes } = await supabase.from("likes").select("post_id, created_at").eq("user_id", authorId).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE);
     const ids = ((likes ?? []) as { post_id: string }[]).map((l) => l.post_id);
@@ -203,6 +224,7 @@ export async function fetchProfilePosts(supabase: SupabaseClient, authorId: stri
   if (tab === "posts") q = q.neq("kind", "reply");
   if (tab === "replies") q = q.eq("kind", "reply");
   if (tab === "media") q = q.neq("media", "[]");
+  if (archived) q = q.is("office_term_id", null);
   // The pinned post opens the first page of the profile's own posts.
   const [{ data }, pinned] = await Promise.all([
     q,
@@ -237,5 +259,11 @@ export async function fetchBookmarks(supabase: SupabaseClient, viewerId: string,
 
 export async function searchPosts(supabase: SupabaseClient, q: string, viewerId: string | null) {
   const { data } = await supabase.rpc("search_posts", { q, lim: 30 });
+  return hydratePosts(supabase, (data ?? []) as Post[], viewerId);
+}
+
+/** The posts of an office account's archived term, newest first (public, like an archived X account). */
+export async function fetchArchive(supabase: SupabaseClient, termId: string, viewerId: string | null, before?: string) {
+  const { data } = await supabase.rpc("office_term_posts", { term: termId, before: before ?? null, lim: PAGE });
   return hydratePosts(supabase, (data ?? []) as Post[], viewerId);
 }

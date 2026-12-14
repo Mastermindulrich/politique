@@ -11,7 +11,7 @@ import { Avatar } from "@/app/components/ui/avatar";
 import { NameBadge, TypeChip } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
 import { communeById } from "@/lib/ci-geo";
-import { fetchProfilePosts } from "@/lib/data/posts";
+import { fetchProfilePosts, officeTerms, termYears } from "@/lib/data/posts";
 import { loadProfile } from "@/lib/feed-actions";
 import { formatCount, plural, t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
@@ -57,6 +57,8 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
 
   const supabase = await createClient();
   const isMe = viewer?.id === profile.id;
+  // An office account that changed hands: the earlier terms' posts are in its archives (0034).
+  const terms = await officeTerms(supabase, profile.id);
   const [followRes, followsMeRes, blockRes, muteRes, officialsRes, posts, liveRes] = await Promise.all([
     viewer && !isMe ? supabase.from("follows").select("follower_id").eq("follower_id", viewer.id).eq("followee_id", profile.id).maybeSingle() : Promise.resolve({ data: null }),
     viewer && !isMe ? supabase.from("follows").select("follower_id").eq("follower_id", profile.id).eq("followee_id", viewer.id).maybeSingle() : Promise.resolve({ data: null }),
@@ -64,7 +66,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
     viewer && !isMe ? supabase.rpc("block_state", { other: profile.id }) : Promise.resolve({ data: "none" }),
     viewer && !isMe ? supabase.from("mutes").select("muter_id").eq("muter_id", viewer.id).eq("muted_id", profile.id).maybeSingle() : Promise.resolve({ data: null }),
     supabase.from("officials").select("*").or(`profile_id.eq.${profile.id},personal_profile_id.eq.${profile.id}`),
-    fetchProfilePosts(supabase, profile.id, tab, viewer?.id ?? null),
+    fetchProfilePosts(supabase, profile.id, tab, viewer?.id ?? null, undefined, terms.length > 0),
     // On air right now? (Nothing before migration 0028.)
     supabase.from("lives").select("post_id, viewers_now").eq("author_id", profile.id).eq("status", "live").not("post_id", "is", null).limit(1).maybeSingle(),
   ]);
@@ -142,6 +144,22 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
             </Link>
           ))}
 
+          {terms.length > 0 && (
+            <div className="mt-3 rounded-2xl border border-line px-4 py-3" data-tour="office-archives">
+              <p className="flex items-center gap-2 text-[14px] font-semibold"><I.clock className="h-4 w-4 text-muted" />{lang === "fr" ? "Mandats précédents" : "Previous terms"}</p>
+              <ul className="mt-1.5">
+                {terms.map((tm) => (
+                  <li key={tm.id}>
+                    <Link href={`/u/${profile.handle}/archives/${tm.id}`} className="flex items-center justify-between gap-3 py-1.5 text-[14px] hover:underline">
+                      <span className="min-w-0 truncate">{tm.holder_name} · {termYears(tm, lang)}</span>
+                      <span className="flex-none text-muted">{tm.posts_count} {plural(tm.posts_count, lang, lang === "fr" ? "publication" : "post", lang === "fr" ? "publications" : "posts")} →</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-muted">
             {city && <span className="inline-flex items-center gap-1"><I.pin className="h-4 w-4" />{city}</span>}
             {profile.website && (
@@ -189,3 +207,4 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
     </>
   );
 }
+

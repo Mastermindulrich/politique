@@ -17,6 +17,7 @@ import { Composer } from "../composer";
 import { LangSwitch } from "../lang-switch";
 import { Avatar } from "../ui/avatar";
 import { I } from "../ui/icons";
+import { AccountsList } from "./accounts";
 
 type Unread = { notifications: number; messages: number };
 /**
@@ -186,6 +187,9 @@ export function NavLinks({ lang, handle, unread: initial, isModerator, isStaff =
 
 type MobileProps = {
   lang: Lang;
+  /** The person behind the screen, and the office they work for (null: their own account). */
+  self?: { id: string; handle: string; display_name: string; avatar_url: string | null } | null;
+  current?: string | null;
   handle: string | null;
   name?: string | null;
   avatar?: string | null;
@@ -195,7 +199,7 @@ type MobileProps = {
   isStaff?: boolean;
 };
 
-export function MobileNav({ lang, handle, name, avatar, unread: initial, signedIn, isModerator = false, isStaff = false }: MobileProps) {
+export function MobileNav({ lang, handle, name, avatar, unread: initial, signedIn, isModerator = false, isStaff = false, self = null, current = null }: MobileProps) {
   const pathname = usePathname();
   const unread = useLiveUnread(initial, signedIn);
   const [menu, setMenu] = useState(false);
@@ -292,6 +296,8 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
                 <span className="block truncate text-[14px] text-muted">@{handle}</span>
               </span>
             </Link>
+            {/* Office accounts this member works for (asked when the menu opens). */}
+            {menu && self && <AccountsList lang={lang} current={current} self={self} onPicked={() => setMenu(false)} />}
             <div className="mx-3 my-1 border-t border-line" />
             <ul>
               {/* The profile already heads the sheet; every other entry is listed (Découvertes first). */}
