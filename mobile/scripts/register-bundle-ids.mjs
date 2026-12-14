@@ -9,8 +9,11 @@ const IDS = [
   ["com.politiqueci.app.NotificationService", "POLITIQUE Notification Service"],
   ["com.politiqueci.app.Widgets", "POLITIQUE Widgets"],
   ["com.politiqueci.app.Share", "POLITIQUE Share"],
-  ["com.politiqueci.app.Clip", "POLITIQUE App Clip"],
 ];
+// The App Clip id must be an App Clip id (child of the app), which only Xcode registers correctly
+// during the export. A plain id with the same name (made by an earlier version of this script)
+// makes the export fail with "Failed Registering Bundle Identifier", so it is removed here.
+const CLIP = "com.politiqueci.app.Clip";
 
 function jwt() {
   const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
@@ -26,6 +29,16 @@ async function api(path, init = {}) {
   const r = await fetch(`https://api.appstoreconnect.apple.com${path}`, { ...init, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", ...(init.headers || {}) } });
   const text = await r.text();
   return { status: r.status, json: text ? JSON.parse(text) : null };
+}
+
+const clip = await api(`/v1/bundleIds?filter[identifier]=${encodeURIComponent(CLIP)}&include=bundleIdCapabilities,profiles&limit=5`);
+for (const d of clip.json?.data ?? []) {
+  if (d.attributes?.identifier !== CLIP) continue;
+  const caps = (clip.json.included ?? []).filter((i) => i.type === "bundleIdCapabilities").map((i) => i.attributes?.capabilityType);
+  console.log(`clip id ${d.id} capabilities: ${caps.join(",") || "none"}`);
+  if (caps.includes("ON_DEMAND_INSTALL_CAPABLE")) continue;
+  const gone = await api(`/v1/bundleIds/${d.id}`, { method: "DELETE" });
+  console.log(`removed plain ${CLIP} (${gone.status}${gone.status >= 300 ? " " + JSON.stringify(gone.json) : ""}); the export registers it as an App Clip`);
 }
 
 for (const [identifier, name] of IDS) {
