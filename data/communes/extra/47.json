@@ -4,16 +4,13 @@
  "department": "Daoukro",
  "region": "Iffou",
  "wikidata": "Q3015844",
- "facts": {
-  "elevation_m": 188.0,
-  "commonsCategory": "Daoukro"
- },
+ "facts": {},
  "people": [
   {
    "qid": "Q357779",
    "name": "Henri Konan Bédié",
    "description": "homme d'État ivoirien",
-   "occupations": "personnalité politique, ministre, diplomate",
+   "occupations": "ministre, personnalité politique, diplomate",
    "born": "1934-05-05",
    "died": "2023-08-01",
    "fr": "https://fr.wikipedia.org/wiki/Henri_Konan_B%C3%A9di%C3%A9",
