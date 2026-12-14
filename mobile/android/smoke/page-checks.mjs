@@ -91,6 +91,85 @@ console.log(`ok timing: ${nav.value || nav.error}`);
 //    the engine lacks shows here.
 const shellState = await run(`(function () { var C = window.Capacitor, A = C && C.Plugins && C.Plugins.App; return Promise.race([A ? A.getLaunchUrl().then(function (r) { return JSON.stringify(r); }, function (e) { return "error " + e; }) : Promise.resolve("no App plugin"), new Promise(function (r) { setTimeout(function () { r("no answer in 4 s"); }, 4000); })]).then(function (launch) { return JSON.stringify({ html: document.documentElement.className, link: sessionStorage.getItem("app-launch-link"), launch: launch }); }); })()`);
 console.log(`ok shell state: ${shellState.value || shellState.error}`);
+/** One console argument as text: an object shows its fields (Chrome's preview), not just "Object". */
+function shown(a) {
+  if (a.value !== undefined) return typeof a.value === 'string' ? a.value : JSON.stringify(a.value);
+  const p = a.preview;
+  if (p && p.properties && p.subtype !== 'error') {
+    const body = p.properties.map((f) => `${f.name}: ${f.value ?? f.type}`).join(', ') + (p.overflow ? ', …' : '');
+    return p.subtype === 'array' ? `[${body}]` : `${a.className && a.className !== 'Object' ? a.className + ' ' : ''}{${body}}`;
+  }
+  return a.description ?? a.unserializableValue ?? a.type ?? '';
+}
+
+// What the page's first draw sent by the server and the page React built differ in (information
+// only). React's error #418 ("Hydration failed: the server rendered HTML didn't match the client")
+// says neither where nor why. The page fetches its own address again (same cookies, same user
+// agent), finishes the streamed parts the way React's inline script does (S:n into B:n), then walks
+// both element trees and prints the first places they part. Elements the page adds after loading
+// (sheets, toasts) show up too: compare with the other emulator, where #418 does not happen.
+const SHAPE_DIFF = `(function () {
+  var SKIP = { SCRIPT: 1, STYLE: 1, LINK: 1, TEMPLATE: 1, NOSCRIPT: 1, META: 1, TITLE: 1, "NEXT-ROUTE-ANNOUNCER": 1 };
+  function label(el) {
+    var c = (el.getAttribute("class") || "").trim().split(/\\s+/).slice(0, 2).join(".");
+    return el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (c ? "." + c : "");
+  }
+  function walk(root) {
+    var out = [];
+    (function go(el, path, depth) {
+      for (var i = 0; i < el.children.length; i++) {
+        var k = el.children[i];
+        if (SKIP[k.tagName] || (k.hasAttribute("hidden") && /^S:/.test(k.id))) continue;
+        var here = path + " > " + label(k);
+        out.push({ path: here, el: k });
+        if (depth < 40) go(k, here, depth + 1);
+      }
+    })(root, "body", 0);
+    return out;
+  }
+  function settle(doc) {
+    var held = doc.querySelectorAll("div[hidden][id^='S:']");
+    for (var i = 0; i < held.length; i++) {
+      var s = held[i], b = doc.getElementById("B:" + s.id.slice(2));
+      if (!b || !b.parentNode) continue;
+      var parent = b.parentNode, n = b.nextSibling, depth = 0;
+      while (n) {
+        if (n.nodeType === 8) {
+          if (n.data === "/$" || n.data === "/&") { if (depth === 0) break; depth--; }
+          else if (/^(\\$|\\$\\?|\\$~|\\$!|&)$/.test(n.data)) depth++;
+        }
+        var next = n.nextSibling; parent.removeChild(n); n = next;
+      }
+      while (s.firstChild) parent.insertBefore(s.firstChild, n);
+      parent.removeChild(b);
+    }
+    return doc;
+  }
+  return fetch(location.href, { credentials: "include" }).then(function (r) { return r.text(); }).then(function (html) {
+    var server = walk(settle(new DOMParser().parseFromString(html, "text/html")).body);
+    var client = walk(document.body);
+    var parts = [], i = 0, j = 0;
+    while (i < server.length && j < client.length && parts.length < 4) {
+      if (server[i].path === client[j].path) { i++; j++; continue; }
+      var ahead = function (list, from, path) { for (var k = 1; k <= 60 && from + k < list.length; k++) if (list[from + k].path === path) return k; return 0; };
+      var inPage = ahead(server, i, client[j].path), inServer = ahead(client, j, server[i].path);
+      if (inServer && (!inPage || inServer <= inPage)) {
+        parts.push({ only: "page", path: client[j].path.slice(-220), html: client[j].el.outerHTML.slice(0, 160) });
+        j += inServer;
+      } else if (inPage) {
+        parts.push({ only: "server", path: server[i].path.slice(-220), html: server[i].el.outerHTML.slice(0, 160) });
+        i += inPage;
+      } else {
+        parts.push({ only: "server", path: server[i].path.slice(-220), html: server[i].el.outerHTML.slice(0, 160), page: client[j].path.slice(-220), pageHtml: client[j].el.outerHTML.slice(0, 160) });
+        var sp = server[i].path, cp = client[j].path;
+        while (i < server.length && server[i].path.indexOf(sp) === 0) i++;
+        while (j < client.length && client[j].path.indexOf(cp) === 0) j++;
+      }
+    }
+    return JSON.stringify({ server: server.length, client: client.length, parts: parts });
+  });
+})()`;
+
 if (process.argv[3] === 'reload') {
   const seen = [];
   const prev = ws.onmessage;
@@ -100,7 +179,7 @@ if (process.argv[3] === 'reload') {
       const d = msg.params.exceptionDetails || {};
       seen.push(`exception: ${(d.exception && d.exception.description || d.text || '').split('\n').slice(0, 3).join(' | ')} @ ${d.url || ''}:${d.lineNumber}`);
     } else if (msg.method === 'Runtime.consoleAPICalled' && /error|warning/.test(msg.params.type)) {
-      seen.push(`console.${msg.params.type}: ${(msg.params.args || []).map((a) => a.value ?? a.description ?? '').join(' ').slice(0, 300)}`);
+      seen.push(`console.${msg.params.type}: ${(msg.params.args || []).map(shown).join(' ').slice(0, 400)}`);
     } else if (msg.method === 'Log.entryAdded' && /error|warning/.test(msg.params.entry.level)) {
       seen.push(`log.${msg.params.entry.level}: ${msg.params.entry.text.slice(0, 300)} ${msg.params.entry.url || ''}`);
     }
@@ -113,6 +192,14 @@ if (process.argv[3] === 'reload') {
   for (const line of [...new Set(seen)].slice(0, 25)) console.log(`  ${line}`);
   const after = await run(`(function () { return JSON.stringify({ html: document.documentElement.className, back: typeof window.PolitiqueBack }); })()`);
   console.log(`ok after reload: ${after.value || after.error}`);
+  const shape = await run(SHAPE_DIFF);
+  let diff = {};
+  try { diff = JSON.parse(shape.value || '{}'); } catch { diff = {}; }
+  console.log(`ok server vs page: ${diff.server ?? '?'} and ${diff.client ?? '?'} elements, ${(diff.parts || []).length} place(s) differ${shape.error ? ` (${shape.error})` : ''}`);
+  for (const p of diff.parts || []) {
+    console.log(`  only in the ${p.only === 'page' ? 'page:  ' : 'server:'} ${p.path}\n    ${p.html}`);
+    if (p.page) console.log(`  where the page has: ${p.page}\n    ${p.pageHtml}`);
+  }
 }
 
 ws.close();
