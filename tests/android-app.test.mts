@@ -294,7 +294,7 @@ test("Android's back gesture closes what covers the screen before it leaves the 
 test("the emulator smoke test runs the test app the android job builds", () => {
   const wf = read(".github/workflows/mobile.yml");
   const job = wf.slice(wf.indexOf("  android-emulator:"), wf.indexOf("\n  ios:"));
-  assert.match(job, /needs: android/);
+  assert.match(job, /needs: (android|\[[^\]\n]*\bandroid\b[^\]\n]*\])\n/);
   assert.match(job, /name: politique-android-test-apk/);
   assert.match(job, /bash mobile\/android\/smoke\/emulator-smoke\.sh apk\/app-debug\.apk smoke/);
   const script = read("mobile/android/smoke/emulator-smoke.sh");

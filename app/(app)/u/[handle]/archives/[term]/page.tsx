@@ -5,6 +5,8 @@ import { Feed } from "@/app/components/feed";
 import { PageHeader } from "@/app/components/shell/shell";
 import { Avatar } from "@/app/components/ui/avatar";
 import { I } from "@/app/components/ui/icons";
+import { JsonLd } from "@/app/components/json-ld";
+import { breadcrumbLd } from "@/lib/structured-data";
 import { fetchArchive, termYears, type OfficeTerm } from "@/lib/data/posts";
 import { loadArchive } from "@/lib/feed-actions";
 import { getLang } from "@/lib/lang";
@@ -34,7 +36,18 @@ export async function generateMetadata({ params }: { params: Promise<{ handle: s
   const fr = (await getLang()) === "fr";
   const got = await load(decodeURIComponent(handle), term).catch(() => null);
   if (!got) return { title: fr ? "Archives" : "Archives", robots: { index: false } };
-  return { title: `${fr ? "Archives" : "Archives"} · ${got.profile.display_name} · ${got.term.holder_name}` };
+  const { profile: p, term: tm } = got;
+  const years = termYears(tm, fr ? "fr" : "en");
+  const n = tm.posts_count;
+  // Search engines show this under the title: say whose term it is, when, and how many posts.
+  const description = fr
+    ? `Archives du compte @${p.handle} (${p.display_name}) : ${n} publication${n > 1 ? "s" : ""} du mandat de ${tm.holder_name}, ${years}, conservées sur POLITIQUE.`
+    : `Archive of @${p.handle} (${p.display_name}): ${n} post${n === 1 ? "" : "s"} from ${tm.holder_name}'s term, ${years}, kept on POLITIQUE.`;
+  return {
+    title: `${fr ? "Archives" : "Archives"} · ${p.display_name} · ${tm.holder_name}`,
+    description,
+    alternates: { canonical: `/u/${p.handle}/archives/${tm.id}` },
+  };
 }
 
 export default async function ArchivePage({ params }: { params: Promise<{ handle: string; term: string }> }) {
@@ -48,6 +61,13 @@ export default async function ArchivePage({ params }: { params: Promise<{ handle
   const posts = await fetchArchive(supabase, tm.id, viewer?.id ?? null);
   return (
     <>
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "POLITIQUE", path: "/" },
+          { name: profile.display_name, path: `/u/${profile.handle}` },
+          { name: `${fr ? "Archives" : "Archives"} · ${tm.holder_name}`, path: `/u/${profile.handle}/archives/${tm.id}` },
+        ])}
+      />
       <PageHeader title={fr ? "Archives" : "Archives"} subtitle={`@${profile.handle}`} back={`/u/${profile.handle}`} />
       <div className="border-b border-line px-4 py-4">
         <div className="flex items-center gap-3">
