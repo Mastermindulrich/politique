@@ -715,3 +715,21 @@ struct PolitiqueWidgetBundle: WidgetBundle {
         MessagesControl()
     }
 }
+
+// MARK: - Xcode live previews
+// Open this file in Xcode and show the Canvas (Option-Command-Return): every widget below
+// draws live with the sample data and redraws on each edit. Previews never ship to users.
+#if DEBUG
+private let previewReady = PolitiqueEntry(date: Date(), state: .ready, data: WidgetStore.sample, photos: [:])
+private let previewSignedOut = PolitiqueEntry(date: Date(), state: .signedOut, data: nil, photos: [:])
+private let previewOffline = PolitiqueEntry(date: Date(), state: .offline, data: nil, photos: [:])
+
+#Preview("Pharmacie", as: .systemSmall) { PharmacyWidget() } timeline: { previewReady; previewSignedOut }
+#Preview("Pharmacie (verrouillage)", as: .accessoryRectangular) { PharmacyWidget() } timeline: { previewReady }
+#Preview("Messages", as: .systemSmall) { MessagesWidget() } timeline: { previewReady; previewSignedOut }
+#Preview("Messages (verrouillage)", as: .accessoryCircular) { MessagesWidget() } timeline: { previewReady }
+#Preview("Ma commune", as: .systemMedium) { CommuneWidget() } timeline: { previewReady; previewOffline }
+#Preview("Ma commune (grand)", as: .systemLarge) { CommuneWidget() } timeline: { previewReady }
+#Preview("Alerte", as: .accessoryInline) { AlertWidget() } timeline: { previewReady }
+#Preview("Échéance", as: .accessoryCircular) { DeadlineWidget() } timeline: { previewReady }
+#endif
