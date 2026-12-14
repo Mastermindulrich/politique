@@ -31,9 +31,9 @@
    "via": "commons-search"
   },
   {
-   "file": "File:Un groupe d’homme et de femme chantant en marchant 1.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Un_groupe_d%E2%80%99homme_et_de_femme_chantant_en_marchant_1.jpg/1280px-Un_groupe_d%E2%80%99homme_et_de_femme_chantant_en_marchant_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Un_groupe_d%E2%80%99homme_et_de_femme_chantant_en_marchant_1.jpg",
+   "file": "File:Un groupe d’homme et de femme chantant en marchant.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Un_groupe_d%E2%80%99homme_et_de_femme_chantant_en_marchant.jpg/1280px-Un_groupe_d%E2%80%99homme_et_de_femme_chantant_en_marchant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_groupe_d%E2%80%99homme_et_de_femme_chantant_en_marchant.jpg",
    "width": 5184,
    "height": 3456,
    "artist": "Modjou",
@@ -43,9 +43,9 @@
    "via": "commons-search"
   },
   {
-   "file": "File:Un groupe d’homme et de femme chantant en marchant 2.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Un_groupe_d%E2%80%99homme_et_de_femme_chantant_en_marchant_2.jpg/1280px-Un_groupe_d%E2%80%99homme_et_de_femme_chantant_en_marchant_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Un_groupe_d%E2%80%99homme_et_de_femme_chantant_en_marchant_2.jpg",
+   "file": "File:Un groupe d’homme et de femme chantant en marchant 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Un_groupe_d%E2%80%99homme_et_de_femme_chantant_en_marchant_1.jpg/1280px-Un_groupe_d%E2%80%99homme_et_de_femme_chantant_en_marchant_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_groupe_d%E2%80%99homme_et_de_femme_chantant_en_marchant_1.jpg",
    "width": 5184,
    "height": 3456,
    "artist": "Modjou",
@@ -79,6 +79,18 @@
    "via": "commons-search"
   },
   {
+   "file": "File:Un groupe de femme chantant en dansant.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Un_groupe_de_femme_chantant_en_dansant.jpg/1280px-Un_groupe_de_femme_chantant_en_dansant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Un_groupe_de_femme_chantant_en_dansant.jpg",
+   "width": 5184,
+   "height": 3456,
+   "artist": "Modjou",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "description": "Un groupe de femme chantant en dansant lors de l’intronisation du chef du village de yassap (dabou).",
+   "via": "commons-search"
+  },
+  {
    "file": "File:Un groupe de femme chantant en dansant 1.jpg",
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Un_groupe_de_femme_chantant_en_dansant_1.jpg/1280px-Un_groupe_de_femme_chantant_en_dansant_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File:Un_groupe_de_femme_chantant_en_dansant_1.jpg",
@@ -100,18 +112,6 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "description": "Un groupe de femme chantant en dansant lors de l’intronisation du chef du village de yassap (dabou).",
-   "via": "commons-search"
-  },
-  {
-   "file": "File:Women dancing in Yassap (Dabou, Côte d'Ivoire).jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Women_dancing_in_Yassap_%28Dabou%2C_C%C3%B4te_d%27Ivoire%29.jpg/1280px-Women_dancing_in_Yassap_%28Dabou%2C_C%C3%B4te_d%27Ivoire%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Women_dancing_in_Yassap_(Dabou,_C%C3%B4te_d%27Ivoire).jpg",
-   "width": 1920,
-   "height": 1280,
-   "artist": "MKwadyo",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "description": "This is an image from",
    "via": "commons-search"
   }
  ]
