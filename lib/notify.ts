@@ -145,6 +145,7 @@ const COPY = {
     permanence: "programme une permanence en ligne",
     context_note: "Une note de contexte a été ajoutée à une publication que vous avez partagée",
     message_reaction: "a réagi à votre message",
+    office_team: "vous invite à rejoindre son équipe",
     newMessage: "Nouveau message",
     someone: "Quelqu'un",
   },
@@ -176,6 +177,7 @@ const COPY = {
     permanence: "scheduled an online surgery",
     context_note: "A context note was added to a post you shared",
     message_reaction: "reacted to your message",
+    office_team: "invites you to join its team",
     newMessage: "New message",
     someone: "Someone",
   },
@@ -266,6 +268,8 @@ export function describe(n: NotifContext): { title: string; body: string } {
       return { title: who, body: n.detail ? clip(`${c.message_reaction} ${n.detail}`, 180) : c.message_reaction };
     case "application_update":
       return { title: c[n.type], body: n.detail ? clip(n.detail, 180) : "" };
+    case "office_team":
+      return { title: who, body: c.office_team };
     case "job_application":
     case "interpellation_new":
     case "proposition_new":
@@ -291,6 +295,7 @@ export function hrefFor(n: { type: NotifType; post_id: string | null; ref_id: st
   if (n.type === "follow" && n.actorHandle) return `/u/${n.actorHandle}`;
   if (n.type === "interpellation_answer" && n.ref_id) return `/interpellations/${n.ref_id}`;
   if (n.type === "verification") return "/parametres#verification";
+  if (n.type === "office_team") return "/parametres#fonctions";
   if (n.type === "alert") return "/ma-commune/alertes";
   if (n.type === "reminder") return "/demarches/rappels";
   if (n.type === "report_update") return "/idees?type=signalement";

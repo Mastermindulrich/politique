@@ -82,7 +82,7 @@ async function uploadImage(userId: string, original: File, kind: "avatar" | "ban
 // ---------------------------------------------------------------------------
 // Profile
 // ---------------------------------------------------------------------------
-export function ProfileForm({ viewer, lang }: { viewer: Profile; lang: Lang }) {
+export function ProfileForm({ viewer, lang, lockHandle = false }: { viewer: Profile; lang: Lang; lockHandle?: boolean }) {
   const t = dict(lang);
   const { pending, state, run, setState } = useSave();
   const [displayName, setDisplayName] = useState(viewer.display_name);
@@ -163,7 +163,7 @@ export function ProfileForm({ viewer, lang }: { viewer: Profile; lang: Lang }) {
         <span className="label">{t.settings.handle}</span>
         <span className="relative block">
           <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[15px] text-muted">@</span>
-          <input className="input pl-8" required minLength={3} maxLength={20} autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={handle} onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} />
+          <input className={`input pl-8 ${lockHandle ? "opacity-60" : ""}`} required minLength={3} maxLength={20} autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={handle} readOnly={lockHandle} onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} />
         </span>
       </label>
       <label>
@@ -186,7 +186,7 @@ export function ProfileForm({ viewer, lang }: { viewer: Profile; lang: Lang }) {
             : "This commune shows on your profile. It is unrelated to your voting place, which stays private."}
         </span>
       </label>
-      <SaveRow pending={pending || uploading} state={state} label={t.settings.save} lang={lang} errors={{ invalid_website: lang === "fr" ? "Adresse du site invalide. Exemple : www.monsite.ci" : "Invalid website address. Example: www.mysite.ci", handle_taken: t.auth.handleTaken, handle_shape: lang === "fr" ? "Nom d'utilisateur : de 3 à 20 caractères, lettres, chiffres ou _." : "Handle: 3 to 20 characters, letters, digits or _.", reserved_name: lang === "fr" ? "Ce nom est réservé à POLITIQUE et à son équipe." : "This name is reserved for POLITIQUE and its team.", invalid_name: nameHelp(lang), upload: lang === "fr" ? "Image refusée (JPG, PNG ou WebP, 5 Mo max)." : "Image rejected (JPG, PNG or WebP, 5 MB max)." }} />
+      <SaveRow pending={pending || uploading} state={state} label={t.settings.save} lang={lang} errors={{ office_profile_locked: lang === "fr" ? "Le nom d'utilisateur et les réglages restent au compte lui-même." : "The username and settings stay with the account itself.", invalid_website: lang === "fr" ? "Adresse du site invalide. Exemple : www.monsite.ci" : "Invalid website address. Example: www.mysite.ci", handle_taken: t.auth.handleTaken, handle_shape: lang === "fr" ? "Nom d'utilisateur : de 3 à 20 caractères, lettres, chiffres ou _." : "Handle: 3 to 20 characters, letters, digits or _.", reserved_name: lang === "fr" ? "Ce nom est réservé à POLITIQUE et à son équipe." : "This name is reserved for POLITIQUE and its team.", invalid_name: nameHelp(lang), upload: lang === "fr" ? "Image refusée (JPG, PNG ou WebP, 5 Mo max)." : "Image rejected (JPG, PNG or WebP, 5 MB max)." }} />
     </form>
   );
 }
@@ -398,7 +398,7 @@ function DocField({ label, file, onPick, lang }: { label: string; file: File | n
   );
 }
 
-export function VerificationForm({ lang, userId, defaultType, defaultName, officials, defaultOfficial = "", defaultKind = "office" }: { lang: Lang; userId: string; defaultType: AccountType; defaultName: string; officials: OfficeOption[]; defaultOfficial?: string; defaultKind?: "office" | "personal" }) {
+export function VerificationForm({ lang, userId, defaultType, defaultName, officials, defaultOfficial = "", defaultKind = "office", history = 0 }: { lang: Lang; userId: string; defaultType: AccountType; defaultName: string; officials: OfficeOption[]; defaultOfficial?: string; defaultKind?: "office" | "personal"; history?: number }) {
   const t = dict(lang);
   const { pending, state, run, setState } = useSave();
   const [type, setType] = useState<Exclude<AccountType, "citoyen">>(defaultType === "citoyen" ? "elu" : defaultType);
@@ -470,6 +470,34 @@ export function VerificationForm({ lang, userId, defaultType, defaultName, offic
               ))}
             </div>
           </fieldset>
+          {linkKind === "office" ? (
+            // The office account is the institution's, not the person's (Ulrich, 2026-12-14): it is
+            // claimed from an account made with the institution's address, and passes to the next holder.
+            <div className="rounded-2xl border border-orange/30 bg-orange-soft px-4 py-3.5 text-[14px] leading-snug text-ink" data-tour="claim-warning">
+              <p className="font-semibold text-orange">{lang === "fr" ? "Le compte avec lequel vous faites cette demande devient le compte de la fonction" : "The account you send this from becomes the office account"}</p>
+              <p className="mt-1.5">
+                {lang === "fr"
+                  ? "Faites-la depuis un compte créé avec l'adresse e-mail de l'institution (par exemple mairie.commune@…), jamais depuis votre compte personnel : ce compte appartient à la fonction et passera à votre successeur, ses publications rejoindront alors les archives."
+                  : "Send it from an account made with the institution's e-mail address (for example townhall.commune@…), never from your personal account: this account belongs to the office and will pass to your successor, its posts then going to the archives."}
+              </p>
+              <p className="mt-1.5">
+                {lang === "fr"
+                  ? "Ensuite, depuis votre compte personnel, choisissez « Relier mon compte personnel ». Vos collaborateurs n'ont pas besoin du code de connexion : invitez-les dans Paramètres › Équipe du compte."
+                  : "Then, from your personal account, pick “Link my personal account”. Your staff don't need the sign-in code: invite them in Settings › Account team."}
+              </p>
+              {history > 0 && (
+                <p className="mt-1.5 font-semibold text-orange">
+                  {lang === "fr" ? `Ce compte a déjà ${history} publication${history > 1 ? "s" : ""} : elles deviendraient celles de la fonction.` : `This account already has ${history} post${history > 1 ? "s" : ""}: they would become the office's.`}
+                </p>
+              )}
+            </div>
+          ) : (
+            <p className="rounded-2xl bg-paper px-4 py-3 text-[14px] leading-snug text-muted">
+              {lang === "fr"
+                ? "Votre compte reste le vôtre : il est simplement affiché sur la page de la fonction, et vous pourrez agir pour le compte de la fonction depuis le menu, sans changer de connexion."
+                : "Your account stays yours: it is shown on the office's page, and you can act for the office account from the menu, without signing in again."}
+            </p>
+          )}
           <label>
             <span className="label">{t.settings.official}</span>
             <select className="select" value={officialId} onChange={(e) => setOfficialId(e.target.value)}>

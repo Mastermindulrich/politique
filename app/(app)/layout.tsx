@@ -3,7 +3,8 @@ import { redirect } from "next/navigation";
 import { getLang } from "@/lib/lang";
 import { Shell } from "../components/shell/shell";
 import { PrefsSync } from "../components/shell/prefs-sync";
-import { getViewer, getViewerPrivate, supabaseConfigured } from "@/lib/supabase/server";
+import { getSelfViewer, getViewer, getViewerPrivate, staleActing, supabaseConfigured } from "@/lib/supabase/server";
+import { ActingBar, ForgetActing } from "../components/shell/accounts";
 import { t as dict } from "@/lib/i18n";
 import { allowed, getSettings } from "@/lib/settings";
 import { callsConfigured, inboxTopic } from "@/lib/calls";
@@ -20,7 +21,10 @@ export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   // One database trip for the member and their voting place; the switches come from the server cache.
-  const [viewer, priv, settings] = await Promise.all([getViewer(), getViewerPrivate(), getSettings()]);
+  const [viewer, priv, settings, stale] = await Promise.all([getViewer(), getViewerPrivate(), getSettings(), staleActing()]);
+  // Working for an office account (lib/office-acting.ts): the member behind it.
+  const acting = viewer?.acting ?? null;
+  const self = acting ? await getSelfViewer() : viewer;
   // Every person must say where they vote before using the app. Institution and media
   // accounts (such as the platform's editorial account) don't vote anywhere.
   if (viewer && !priv?.vote_region_id && viewer.account_type !== "institution" && viewer.account_type !== "media") redirect("/bienvenue");
@@ -77,15 +81,18 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           {lang === "fr" ? "Momentanément suspendu : " : "Temporarily paused: "}{paused.join(", ")}.
         </p>
       )}
+      {stale && <ForgetActing />}
+      {acting && <ActingBar acting={acting} lang={lang} name={viewer!.display_name} />}
       {viewer && <PrefsSync theme={viewer.theme} lang={viewer.lang} />}
       <WebVitals />
       {viewer ? (
-        <CallProvider viewerId={viewer.id} me={{ id: viewer.id, display_name: viewer.display_name, handle: viewer.handle, avatar_url: viewer.avatar_url }} inbox={inboxTopic(viewer.id)} enabled={!bubble && callsConfigured() && allowed(settings, "messages", staff)} lang={lang}>
-          <LivesFlag on={livesConfigured() && allowed(settings, "lives", staff) && allowed(settings, "posting", staff)}>
+        <CallProvider viewerId={viewer.id} me={{ id: viewer.id, display_name: viewer.display_name, handle: viewer.handle, avatar_url: viewer.avatar_url }} inbox={inboxTopic(viewer.id)} enabled={!bubble && !acting && callsConfigured() && allowed(settings, "messages", staff)} lang={lang}>
+          {/* Calls and lives are the person's own: not while working for an office account. */}
+          <LivesFlag on={!acting && livesConfigured() && allowed(settings, "lives", staff) && allowed(settings, "posting", staff)}>
             <Shell viewer={viewer} lang={lang}>{children}</Shell>
           </LivesFlag>
           {!bubble && <AppSetup viewerId={viewer.id} lang={lang} />}
-          {!bubble && <Guides key={viewer.id} lang={lang} name={viewer.display_name.trim().split(/\s+/)[0] ?? ""} account={viewer.id} createdAt={viewer.created_at ?? null} />}
+          {!bubble && <Guides key={`${self?.id ?? viewer.id}:${acting?.officialId ?? ""}`} lang={lang} name={(self ?? viewer).display_name.trim().split(/\s+/)[0] ?? ""} account={(self ?? viewer).id} createdAt={(self ?? viewer).created_at ?? null} acting={acting} />}
           <ActivityPing />
           <DebugConsole owner={Boolean(viewer.is_owner)} />
         </CallProvider>

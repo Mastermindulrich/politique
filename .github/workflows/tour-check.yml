@@ -52,6 +52,8 @@ jobs:
         run: node tests/e2e/tour.e2e.cjs
       - name: Tour after each account's first sign-in
         run: node tests/e2e/tour-accounts.e2e.cjs
+      - name: Office account and team tours
+        run: node tests/e2e/office-tours.e2e.cjs
       - name: Logs
         if: failure()
         run: tail -n 80 /tmp/backend.log /tmp/site.log

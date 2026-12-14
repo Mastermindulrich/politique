@@ -233,7 +233,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
     <>
       <JsonLd data={breadcrumbLd([{ name: "POLITIQUE", path: "/" }, { name: lang === "fr" ? "Élus" : "Officials", path: "/elus" }, { name: o.full_name, path: `/elus/${id}` }])} />
       <PageHeader title={o.full_name} subtitle={officialTitle(o.title, lang) ?? t.officials.mandates[o.mandate]} back="/elus" />
-      <div className="border-b border-line px-4 py-4">
+      <div data-tour="official-head" className="border-b border-line px-4 py-4">
         <div className="flex items-start gap-4">
           <Avatar src={o.profile?.avatar_url ?? o.photo_url} name={o.full_name} size={72} />
           <div className="min-w-0 flex-1">
@@ -275,7 +275,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
           </Link>
         )}
 
-        <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
+        <dl data-tour="official-stats" className="mt-4 grid grid-cols-3 gap-2 text-center">
           <div className="flex min-h-[78px] flex-col-reverse items-center justify-center rounded-2xl bg-paper px-2 py-3">
             <dt className="mt-1 text-[12px] leading-tight text-muted">{t.interpellation.open}</dt>
             <dd className="font-display text-[22px] font-bold leading-none tabular-nums">{open}</dd>

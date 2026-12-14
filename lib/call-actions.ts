@@ -7,7 +7,7 @@ import { callText } from "@/lib/call-i18n";
 import { pushCall } from "@/lib/push";
 import { withinLimits } from "@/lib/rate-limit";
 import { allowed, getSettings } from "@/lib/settings";
-import { createClient, createServiceClient, getViewer } from "@/lib/supabase/server";
+import { createClient, createServiceClient, getViewerNotActing as getViewer } from "@/lib/supabase/server";
 
 type Fail = { ok: false; error: "unauthenticated" | "unavailable" | "forbidden" | "blocked" | "notFollowed" | "invalid" };
 export type Peer = { id: string; display_name: string; handle: string; avatar_url: string | null };

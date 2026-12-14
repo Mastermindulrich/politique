@@ -49,16 +49,18 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
   const lowData = Boolean(viewer?.low_data);
   const supabase = await createClient();
 
-  const [hallRes, offRes] = await Promise.all([
+  const [hallRes, offRes, mayorRes] = await Promise.all([
     supabase.from("commune_showcases").select("*").eq("commune_id", s.id).maybeSingle(),
     supabase.from("officials").select("*").eq("commune_id", s.id).order("mandate").limit(8),
+    // The mayor's office on its own: the list above stops at 8 and must not decide who may edit.
+    supabase.from("officials").select("profile_id, personal_profile_id").eq("commune_id", s.id).eq("mandate", "maire"),
   ]);
   // Until the table exists (migration 0011) the page simply shows the editorial content.
   const hallReady = !hallRes.error;
   const hall = (hallRes.data ?? null) as TownHallShowcase | null;
   const officials = await attachProfiles(supabase, (offRes.data ?? []) as Official[]);
-  const mayor = officials.find((o) => o.mandate === "maire");
-  const canEdit = hallReady && Boolean(viewer && (viewer.is_admin || viewer.is_owner || (mayor && (mayor.profile_id === viewer.id || mayor.personal_profile_id === viewer.id))));
+  const mayors = (mayorRes.data ?? []) as Pick<Official, "profile_id" | "personal_profile_id">[];
+  const canEdit = hallReady && Boolean(viewer && (viewer.is_admin || viewer.is_owner || mayors.some((m) => m.profile_id === viewer.id || m.personal_profile_id === viewer.id)));
   const hasHall = Boolean(hall && (hall.message || hall.event_title || hall.website));
 
   const cover = s.photos[0];
@@ -169,7 +171,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
 
       {/* The town hall's own words */}
       {(hasHall || canEdit) && (
-        <section className="border-b border-line bg-green-soft/30 px-4 py-4">
+        <section data-tour="town-hall" className="border-b border-line bg-green-soft/30 px-4 py-4">
           <h2 className="section-title flex items-center gap-2"><I.landmark className="h-5 w-5 text-green-deep" /> {fr ? "Le mot de la mairie" : "A word from the town hall"}</h2>
           {hall?.message && <p className="mt-2 whitespace-pre-wrap text-[15px] leading-relaxed">{hall.message}</p>}
           {hall?.event_title && (

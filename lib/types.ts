@@ -36,6 +36,8 @@ export type Profile = {
   /** Joined without a real name: the app asks for it (0012). */
   needs_name?: boolean;
   created_at: string;
+  /** Set while a member works for this office account (lib/office-acting.ts). */
+  acting?: import("./office-acting").Acting;
 };
 
 export type PrivateProfile = {
@@ -241,7 +243,7 @@ export type Notification = {
     | "like" | "reply" | "repost" | "quote" | "follow" | "mention" | "poll_end"
     | "interpellation_answer" | "official_post" | "verification" | "moderation" | "message" | "following_post"
     | "alert" | "reminder" | "report_update" | "live"
-    | "pharmacy" | "price" | "opportunity" | "job_application" | "application_update" | "interpellation_new" | "proposition_new" | "permanence" | "context_note" | "message_reaction";
+    | "pharmacy" | "price" | "opportunity" | "job_application" | "application_update" | "interpellation_new" | "proposition_new" | "permanence" | "context_note" | "message_reaction" | "office_team";
   post_id: string | null;
   ref_id: string | null;
   read_at: string | null;

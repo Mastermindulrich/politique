@@ -3,7 +3,9 @@ import { getLang } from "@/lib/lang";
 import type { OfficeOption } from "./settings-forms";
 import { redirect } from "next/navigation";
 import { fetchAuthors, getMyPrivate } from "@/lib/data/people";
-import { createClient, getViewer } from "@/lib/supabase/server";
+import { createClient, createOwnClient, getMyOffices, getViewer } from "@/lib/supabase/server";
+import type { OfficeRole } from "@/lib/office-acting";
+import type { OfficeTeamData, TeamActivity, TeamMember } from "./office-team";
 import type { AccountType, VerificationRequest } from "@/lib/types";
 import { toPrefs, type Prefs } from "@/lib/notify";
 import { phoneLoginEnabled } from "@/lib/sms";
@@ -39,6 +41,25 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
     supabase.from("muted_words").select("word").eq("user_id", viewer.id).order("created_at", { ascending: false }).limit(200),
     supabase.rpc("my_visibility_report"),
   ]);
+  // Office accounts (0034): the offices this member works for, and the teams they can see.
+  const own = await createOwnClient();
+  const [offices, loginRes] = await Promise.all([
+    getMyOffices(),
+    viewer.acting ? Promise.resolve({ data: [] }) : own.from("officials").select("id, title, full_name").eq("profile_id", viewer.id),
+  ]);
+  const teamsOf: { id: string; title: string; handle: string; as: OfficeRole | "login" }[] = viewer.acting
+    ? [{ id: viewer.acting.officialId, title: viewer.acting.title, handle: viewer.handle, as: viewer.acting.role }]
+    : [
+        ...((loginRes.data ?? []) as { id: string; title: string | null; full_name: string }[]).map((o) => ({ id: o.id, title: o.title || o.full_name, handle: viewer.handle, as: "login" as const })),
+        ...offices.filter((o) => o.accepted && (o.role === "titulaire" || o.role === "admin")).map((o) => ({ id: o.official_id, title: o.title || o.display_name, handle: o.handle, as: o.role })),
+      ];
+  const teams: OfficeTeamData[] = await Promise.all(
+    teamsOf.map(async (o) => {
+      const [m, a] = await Promise.all([own.rpc("office_team", { oid: o.id }), own.rpc("office_activity", { oid: o.id, lim: 60 })]);
+      return { officialId: o.id, title: o.title, handle: o.handle, as: o.as, members: (m.data ?? []) as TeamMember[], activity: (a.data ?? []) as TeamActivity[] };
+    }),
+  );
+
   const notifPrefs: Prefs = toPrefs(notifRes.data as Partial<Prefs> | null);
   const blockedIds = ((blocksRes.data ?? []) as { blocked_id: string }[]).map((r) => r.blocked_id);
   const mutedIds = ((mutesRes.data ?? []) as { muted_id: string }[]).map((r) => r.muted_id);
@@ -72,6 +93,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       notifPrefs={notifPrefs}
       mutedWords={((wordsRes.data ?? []) as { word: string }[]).map((w) => w.word)}
       visibility={(hoodRes.data as VisibilityReport) ?? null}
+      offices={offices}
+      teams={teams}
     />
   );
 }

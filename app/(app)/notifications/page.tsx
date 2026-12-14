@@ -51,6 +51,7 @@ const ICON: Record<Notification["type"], { icon: keyof typeof I; tone: string }>
   permanence: { icon: "calendar", tone: "text-green-deep" },
   context_note: { icon: "flag", tone: "text-orange" },
   message_reaction: { icon: "smile", tone: "text-muted" },
+  office_team: { icon: "people", tone: "text-green-deep" },
 };
 
 export default async function NotificationsPage() {

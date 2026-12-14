@@ -18,6 +18,7 @@ import { SearchBox } from "./search-box";
 import { NotificationCenter } from "../notify/notification-center";
 import { I } from "../ui/icons";
 import { LangSwitch } from "../lang-switch";
+import { DesktopSwitcher } from "./accounts";
 
 function Wordmark() {
   return (
@@ -58,6 +59,9 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
   // Started here, read by the menus when it arrives: the page never waits for it.
   const unread = viewer && supabaseConfigured ? unreadCounts().catch(() => ({ notifications: 0, messages: 0 })) : null;
   const staff = Boolean(viewer?.is_admin || viewer?.is_owner);
+  // The person behind the screen: themself, or the member working for this office account.
+  const self = viewer ? (viewer.acting?.by ?? { id: viewer.id, handle: viewer.handle, display_name: viewer.display_name, avatar_url: viewer.avatar_url }) : null;
+  const current = viewer?.acting?.officialId ?? null;
 
   return (
     <div className="mx-auto flex min-h-[100dvh] w-full max-w-[1280px] justify-center">
@@ -72,7 +76,8 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
           <LangSwitch lang={lang} className="mt-3 self-center lg:hidden xl:self-start" />
         </div>
         {viewer ? (
-          <Link href={`/u/${viewer.handle}`} className="tap flex items-center gap-3 press rounded-full p-2">
+          <div className="flex flex-col items-center gap-1 xl:flex-row xl:items-center">
+          <Link href={`/u/${viewer.handle}`} className="tap flex min-w-0 flex-1 items-center gap-3 press rounded-full p-2">
             <Avatar src={viewer.avatar_url} name={viewer.display_name} size={40} />
             <span className="hidden min-w-0 xl:block">
               <span className="flex items-center gap-1 truncate text-[15px] font-bold">
@@ -82,6 +87,8 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
               <span className="block truncate text-[14px] text-muted">@{viewer.handle}</span>
             </span>
           </Link>
+          {self && <DesktopSwitcher lang={lang} current={current} self={self} />}
+          </div>
         ) : (
           <>
             <div className="hidden flex-col gap-2 xl:flex">
@@ -117,7 +124,7 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
         </HideOnWide>
       )}
 
-      <MobileNav lang={lang} handle={viewer?.handle ?? null} name={viewer?.display_name} avatar={viewer?.avatar_url} unread={unread} signedIn={Boolean(viewer)} isModerator={Boolean(viewer?.is_moderator || staff)} isStaff={staff} />
+      <MobileNav lang={lang} handle={viewer?.handle ?? null} name={viewer?.display_name} avatar={viewer?.avatar_url} unread={unread} signedIn={Boolean(viewer)} isModerator={Boolean(viewer?.is_moderator || staff)} isStaff={staff} self={self} current={current} />
       {viewer ? <ComposeFab lang={lang} /> : <JoinBar lang={lang} />}
       <TelemetryUser id={viewer?.id ?? null} />
       {viewer && supabaseConfigured && <NotificationCenter lang={lang} viewerId={viewer.id} initial={unread} />}

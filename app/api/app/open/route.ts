@@ -3,7 +3,7 @@ import { issueAppToken } from "@/lib/app-token";
 import { clientNetwork, withinLimits } from "@/lib/rate-limit";
 import { getSettings } from "@/lib/settings";
 import { isTestDevice } from "@/lib/test-device";
-import { createServiceClient, getViewer } from "@/lib/supabase/server";
+import { createServiceClient, getSelfViewer as getViewer } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
