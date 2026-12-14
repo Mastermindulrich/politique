@@ -91,7 +91,9 @@ GitHub Actions (`.github/workflows/mobile.yml`) builds on every change to `mobil
 - **Emulator smoke test** (job `android-emulator`, after the build): the test app on an Android 15
   emulator: install, cold start, the site in the web view and checks inside the page (user agent,
   bridge, back gesture, width, Capacitor's file route refusing the phone's files:
-  `page-checks.mjs`), a politique-ci.com link, the Publier
+  `page-checks.mjs`, which also reloads the page and prints every console error in full, plus
+  where the server's HTML and the page React built differ: the place to look when React reports
+  error #418 on an old web view), a politique-ci.com link, the Publier
   shortcut, back, a text shared from another app, dark mode, 130 % text, and what the app declares
   (`mobile/android/smoke/emulator-smoke.sh`). Screenshots, device log and dumps: artifact
   `android-emulator-smoke`. It fails on a crash, an ANR, or a page that is not the site.

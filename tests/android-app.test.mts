@@ -409,3 +409,24 @@ test("a share from another app with odd extras cannot close the app", () => {
   // The emulator test sends such a share to a signed-in sheet and fails on a crash.
   assert.match(read("mobile/android/smoke/emulator-smoke.sh"), /--esal android\.intent\.extra\.STREAM/);
 });
+
+test("the site calls no Keyboard method that Android's plugin answers with \"not implemented\"", () => {
+  // @capacitor/keyboard on Android rejects these with UNIMPLEMENTED: iPhone only, so behind `ios`.
+  // Read from the installed plugin when mobile/ has its packages (npm ci in mobile/), else its 8.x list.
+  let plugin = "";
+  try { plugin = read("mobile/node_modules/@capacitor/keyboard/android/src/main/java/com/capacitorjs/plugins/keyboard/KeyboardPlugin.java"); } catch { plugin = ""; }
+  const found = [...plugin.matchAll(/public void (\w+)\(PluginCall call\) \{\s*call\.unimplemented\(\)/g)].map((m) => m[1]);
+  const iosOnly = plugin ? found : ["setAccessoryBarVisible", "setStyle", "setResizeMode", "getResizeMode", "setScroll"];
+  assert.ok(iosOnly.includes("setAccessoryBarVisible"), `Android Keyboard plugin changed: ${iosOnly.join(", ")}`);
+  for (const file of ["app/components/shell/in-app.tsx", "app/components/shell/keyboard-aware.tsx", "app/(app)/messages/[id]/chat-viewport.tsx"]) {
+    const src = read(file);
+    for (const name of iosOnly) {
+      for (const m of src.matchAll(new RegExp(`\\.${name}\\(`, "g"))) {
+        const before = src.slice(Math.max(0, m.index - 400), m.index);
+        // Only calls on the Keyboard plugin (StatusBar has a setStyle of its own).
+        if (!/"Keyboard"\)\s*$/.test(before) && !/\bkeyboard\??\s*$/i.test(before)) continue;
+        assert.match(before, /if \(ios\)|platform === "ios"|getPlatform\?\.\(\) === "ios"|isIos|iPhone/, `${file}: ${name}() runs on Android too`);
+      }
+    }
+  }
+});
