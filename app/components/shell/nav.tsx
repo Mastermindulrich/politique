@@ -289,7 +289,7 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
 
       <Sheet open={menu} onClose={() => setMenu(false)} label={t.more} className="px-2">
         <div>
-            <Link href={`/u/${handle}`} onClick={() => setMenu(false)} className="tap-row flex items-center gap-3 rounded-2xl px-3 py-3 active:scale-100">
+            <Link href={`/u/${handle}`} data-tour={`menu/u/${handle}`} onClick={() => setMenu(false)} className="tap-row flex items-center gap-3 rounded-2xl px-3 py-3 active:scale-100">
               <Avatar src={avatar} name={name || handle || "?"} size={48} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[17px] font-bold">{name}</span>

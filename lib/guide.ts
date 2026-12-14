@@ -78,8 +78,36 @@ export function openWhatsNew() {
   window.dispatchEvent(new Event(OPEN_WHATS_NEW));
 }
 
-export function openTour() {
-  window.dispatchEvent(new Event(OPEN_TOUR));
+/**
+ * The tours (Ulrich, 2026-12-14): the citizen's tour of the app, the office account's tour (the
+ * office's own login and the holder linked to it) and the team's tour (admins and contributors,
+ * who work for an office with their own login). Each is offered by itself on its own three
+ * openings, per account (`${key}:${account id}`).
+ */
+export type TourVariant = "citizen" | "office" | "team";
+export const OFFICE_TOUR_KEY = "guide-office-v1";
+export const TEAM_TOUR_KEY = "guide-team-v1";
+
+/** An office as the tours need it (lib/office-actions.ts guideOffices). */
+export type GuideOffice = {
+  officialId: string;
+  /** "Maire de Cocody". */
+  title: string;
+  /** The office account's own name and @name. */
+  name: string;
+  handle: string;
+  /** Who the member is for it: its own login, the holder (personal account linked), or team. */
+  role: "login" | "titulaire" | "admin" | "contributeur";
+  /** The commune's Découvertes page, for a mayor's office (the town hall's word). */
+  slug: string | null;
+};
+
+export const tourVariantOf = (role: GuideOffice["role"]): TourVariant => (role === "login" || role === "titulaire" ? "office" : "team");
+
+export type TourAsk = { variant?: TourVariant; officialId?: string };
+
+export function openTour(ask: TourAsk = {}) {
+  window.dispatchEvent(new CustomEvent<TourAsk>(OPEN_TOUR, { detail: ask }));
 }
 
 /** end: went through it. never: "Ne plus afficher". fresh: a new install, which gets the tour instead. */
@@ -191,11 +219,11 @@ export function replayForReviewer(tourKey: string = TOUR_KEY, account?: string):
  */
 const TOUR_RESUME = "guide-tour-resume";
 export const TOUR_RESUME_FOR = 15 * 60_000;
-export type TourResume = { at: number; auto: boolean; t: number };
+export type TourResume = { at: number; auto: boolean; t: number; v?: TourVariant; o?: string };
 
-export function saveTourPlace(at: number, auto: boolean) {
+export function saveTourPlace(at: number, auto: boolean, v: TourVariant = "citizen", o?: string) {
   try {
-    sessionStorage.setItem(TOUR_RESUME, JSON.stringify({ at, auto, t: Date.now() } satisfies TourResume));
+    sessionStorage.setItem(TOUR_RESUME, JSON.stringify({ at, auto, t: Date.now(), v, o } satisfies TourResume));
   } catch {}
 }
 
@@ -215,7 +243,7 @@ export function tourPlace(): TourResume | null {
       sessionStorage.removeItem(TOUR_RESUME);
       return null;
     }
-    return { at: s.at, auto: Boolean(s.auto), t: s.t };
+    return { at: s.at, auto: Boolean(s.auto), t: s.t, v: s.v === "office" || s.v === "team" ? s.v : "citizen", o: typeof s.o === "string" ? s.o : undefined };
   } catch {
     return null;
   }

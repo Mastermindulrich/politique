@@ -8,7 +8,9 @@ import { haptic } from "@/lib/haptics";
 import { rememberLang } from "../lang-switch";
 import { isNativeApp } from "@/lib/native";
 import { afterActions } from "@/lib/nav-settle";
-import { saveTourPlace } from "@/lib/guide";
+import { saveTourPlace, type GuideOffice, type TourVariant } from "@/lib/guide";
+import { officeChapters, officePlaces, officePlan, teamPlan } from "./office-tour";
+import { goTo } from "../shell/accounts";
 import { I } from "../ui/icons";
 import { AppIcon, Confetti, Emoji, FINGER, FingerDot, Skyline, type Finger } from "./sim";
 import { CallScene, LiveScene, WidgetScene, type SceneProps } from "./scenes";
@@ -31,6 +33,7 @@ import { BaroDemo, ChatDemo, ComposeDemo, DEMO_H, DEMO_W, IdeaDemo, InterpelDemo
 
 export type TourEnd = "done" | "skip" | "never";
 type Film = (p: SceneProps) => React.ReactNode;
+export type TourStep = Step;
 type Step = {
   id: string;
   /** Index in the chapters, -1 for the welcome and the last card. */
@@ -38,6 +41,8 @@ type Step = {
   kind?: "hero" | "finish";
   /** The screen it is shown on. The tour goes there by itself, tapping the real menus. */
   path?: string;
+  /** A screen inside it, by its #anchor (the settings' screens): opened by tapping its row. */
+  hash?: string;
   /** What is lit up: the first of these selectors that is on screen. */
   target?: string;
   /** What is scrolled into view, when that is more than what is lit (a button and its section). */
@@ -385,6 +390,34 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
   return steps;
 }
 
+/** The last card's three ways to start, for each tour. */
+function finishActions(fr: boolean, kind: TourVariant, o: GuideOffice | null, push: (to: string) => void, actingForIt = false): { icon: keyof typeof I; label: string; run: () => void }[] {
+  const compose = () => window.dispatchEvent(new Event("politique:compose"));
+  if (kind === "office" && o) {
+    return [
+      { icon: "people", label: fr ? "Inviter mon équipe" : "Invite my team", run: () => push("/parametres#equipe") },
+      { icon: "reply", label: fr ? "Répondre aux interpellations" : "Answer the questions", run: () => push(`/elus/${o.officialId}`) },
+      o.slug
+        ? { icon: "landmark", label: fr ? "Écrire le mot de la mairie" : "Write the town hall's word", run: () => push(`/decouvertes/${o.slug}`) }
+        : { icon: "plus", label: fr ? "Publier une annonce" : "Post an announcement", run: compose },
+    ];
+  }
+  if (kind === "team" && o) {
+    return [
+      actingForIt
+        ? { icon: "plus", label: fr ? "Publier une annonce" : "Post an announcement", run: compose }
+        : { icon: "landmark", label: fr ? `Agir pour ${o.name}` : `Act for ${o.name}`, run: () => void goTo(o.officialId) },
+      { icon: "reply", label: fr ? "Voir les interpellations" : "See the questions", run: () => push(`/elus/${o.officialId}`) },
+      { icon: "user", label: fr ? "Mes comptes" : "My accounts", run: () => push("/parametres#fonctions") },
+    ];
+  }
+  return [
+    { icon: "plus", label: fr ? "Publier un message" : "Write a post", run: compose },
+    { icon: "landmark", label: fr ? "Interpeller un de mes élus" : "Ask one of my officials", run: () => push("/ma-commune#elus") },
+    { icon: "alert", label: fr ? "Signaler un problème dans ma commune" : "Report a problem in my commune", run: () => push("/idees?type=signalement&nouveau=1") },
+  ];
+}
+
 const sleep = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
 
 /** The first element matching one of the selectors (in their order) that is really on screen. */
@@ -455,7 +488,7 @@ function Fit({ w, h, room, children }: { w: number; h: number; room: number; chi
   );
 }
 
-export default function Tour({ lang: start, name, auto, from = 0, onClose }: { lang: "fr" | "en"; name: string; auto: boolean; from?: number; onClose: (why: TourEnd, at: number, of: number) => void }) {
+export default function Tour({ lang: start, name, auto, from = 0, onClose, variant = "citizen", office = null, acting = null }: { lang: "fr" | "en"; name: string; auto: boolean; from?: number; onClose: (why: TourEnd, at: number, of: number) => void; variant?: TourVariant; office?: GuideOffice | null; acting?: string | null }) {
   // Starts in the member's language. The first card's FR / EN switch changes the language of the
   // whole app, not just the tour, so the choice stays everywhere afterwards.
   const [lang, setLang] = useState(start);
@@ -463,9 +496,11 @@ export default function Tour({ lang: start, name, auto, from = 0, onClose }: { l
   const fr = lang === "fr";
   const router = useRouter();
   const app = useMemo(() => isNativeApp(), []);
-  const steps = useMemo(() => plan(fr, name, app), [fr, name, app]);
-  const chaps = useMemo(() => chapters(fr), [fr]);
-  const names = useMemo(() => places(fr), [fr]);
+  // The office accounts have their own tours (office-tour.tsx); without an office, the citizen's.
+  const kind: TourVariant = office ? variant : "citizen";
+  const steps = useMemo(() => (kind === "office" && office ? officePlan(fr, name, office) : kind === "team" && office ? teamPlan(fr, name, office) : plan(fr, name, app)), [kind, office, fr, name, app]);
+  const chaps = useMemo(() => (kind === "citizen" ? chapters(fr) : officeChapters(fr, kind)), [kind, fr]);
+  const names = useMemo(() => (kind !== "citizen" && office ? { ...places(fr), ...officePlaces(fr, office) } : places(fr)), [kind, office, fr]);
 
   const [at, setAt] = useState(0);
   /** Where the tour is heading, while it is on its way to another screen. */
@@ -582,7 +617,7 @@ export default function Tour({ lang: start, name, auto, from = 0, onClose }: { l
       const step = steps[to];
       if (!step) return;
       // Where we are heading is kept first: a page reload on the way resumes there.
-      saveTourPlace(to, auto);
+      saveTourPlace(to, auto, kind, office?.officialId);
       const my = ++L.run;
       const alive = () => my === L.run;
       const moved = Boolean(step.path && window.location.pathname !== step.path);
@@ -590,6 +625,20 @@ export default function Tour({ lang: start, name, auto, from = 0, onClose }: { l
         L.trip = true;
         setTrip(names[step.path!] ?? "");
         await travel(step.path!, alive);
+        if (!alive()) return;
+      }
+      // A screen inside this one, by its #anchor (Paramètres › Équipe): tap its row like a member,
+      // or open it plainly. A step without one on the same screen goes back to the list.
+      if (step.path && window.location.pathname === step.path && (step.hash ?? "") !== window.location.hash) {
+        const row = step.hash ? visible(`main a[href="${step.hash}"]`) : null;
+        if (row) await tapOn(row, alive);
+        if (!alive()) return;
+        if ((step.hash ?? "") !== window.location.hash) {
+          window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + (step.hash ?? ""));
+          window.dispatchEvent(new HashChangeEvent("hashchange"));
+        }
+        setFinger((f) => ({ ...f, show: false }));
+        await sleep(320);
         if (!alive()) return;
       }
       const el = step.target ? await until(() => visible(step.target!), moved ? 3000 : 350, alive) : null;
@@ -613,7 +662,7 @@ export default function Tour({ lang: start, name, auto, from = 0, onClose }: { l
       setTrip(null);
       setAt(to);
     },
-    [auto, names, steps, travel],
+    [auto, kind, office, names, steps, tapOn, travel],
   );
 
   const close = useCallback(
@@ -801,7 +850,7 @@ export default function Tour({ lang: start, name, auto, from = 0, onClose }: { l
                 <div className="absolute inset-x-0 bottom-3.5 flex items-end gap-3 px-5">
                   <span className="gx-pop inline-flex"><AppIcon size={52} style={{ boxShadow: "0 10px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.25)" }} /></span>
                   <p className="gx-in pb-1 text-[12px] font-bold uppercase tracking-[0.16em] text-white" style={{ ["--at" as string]: ".15s" } as React.CSSProperties}>
-                    {fr ? "Visite guidée · 3 minutes" : "Guided tour · 3 minutes"}
+                    {kind === "office" ? (fr ? "Compte de fonction · 5 minutes" : "Office account · 5 minutes") : kind === "team" ? (fr ? "Guide de l'équipe · 4 minutes" : "Team guide · 4 minutes") : fr ? "Visite guidée · 3 minutes" : "Guided tour · 3 minutes"}
                   </p>
                 </div>
               </div>
@@ -838,11 +887,7 @@ export default function Tour({ lang: start, name, auto, from = 0, onClose }: { l
                 <h2 id="tour-title" className="mt-2 font-display text-[25px] font-bold leading-tight">{s.title}</h2>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{s.body}</p>
                 <div className="mt-4 grid w-full gap-2">
-                  {[
-                    { icon: "plus" as const, label: fr ? "Publier un message" : "Write a post", run: () => window.dispatchEvent(new Event("politique:compose")) },
-                    { icon: "landmark" as const, label: fr ? "Interpeller un de mes élus" : "Ask one of my officials", run: () => router.push("/ma-commune#elus") },
-                    { icon: "alert" as const, label: fr ? "Signaler un problème dans ma commune" : "Report a problem in my commune", run: () => router.push("/idees?type=signalement&nouveau=1") },
-                  ].map((x, k) => {
+                  {finishActions(fr, kind, office, router.push, acting === office?.officialId).map((x, k) => {
                     const Icon = I[x.icon];
                     return (
                       <button
@@ -862,7 +907,7 @@ export default function Tour({ lang: start, name, auto, from = 0, onClose }: { l
                     );
                   })}
                 </div>
-                <p className="mt-3 text-[12.5px] leading-snug text-muted">{fr ? "Cette visite reste disponible dans Paramètres › Aide et informations." : "This tour stays available in Settings › Help and information."}</p>
+                <p className="mt-3 text-[12.5px] leading-snug text-muted">{kind === "citizen" ? (fr ? "Cette visite reste disponible dans Paramètres › Aide et informations." : "This tour stays available in Settings › Help and information.") : fr ? "Ce guide reste disponible dans Paramètres › Aide et informations." : "This guide stays available in Settings › Help and information."}</p>
                 <div className="mt-2 flex w-full items-center justify-between">
                   <button type="button" onClick={back} className={quiet}>{fr ? "Retour" : "Back"}</button>
                   <button type="button" onClick={() => { haptic("success"); close("done"); }} className="rounded-full bg-ink px-5 py-2.5 text-[14px] font-bold text-card active:scale-95">{fr ? "Terminer" : "Finish"}</button>

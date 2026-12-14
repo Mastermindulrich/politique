@@ -82,7 +82,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </p>
       )}
       {stale && <ForgetActing />}
-      {acting && <ActingBar acting={acting} lang={lang} name={acting.title || viewer!.display_name} />}
+      {acting && <ActingBar acting={acting} lang={lang} name={viewer!.display_name} />}
       {viewer && <PrefsSync theme={viewer.theme} lang={viewer.lang} />}
       <WebVitals />
       {viewer ? (

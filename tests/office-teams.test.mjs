@@ -108,6 +108,12 @@ const post = await as(yao, () => one(`insert into posts (author_id, text) values
 assert(post.author_id === office, "the post is the office's");
 const log = await one(`select actor_id, action from office_log where official_id = $1 and ref_id = $2`, [oid, post.id]);
 assert(log && log.actor_id === yao && log.action === "posts:insert", "the team log says who published it");
+// A like moves a counter on someone else's post: not "edited a post" in the log.
+const theirs = await as(zie, () => one(`insert into posts (author_id, text) values ($1, 'Question au maire') returning id`, [zie]));
+await as(yao, () => sql(`insert into likes (user_id, post_id) values ($1, $2)`, [office, theirs.id]), oid);
+assert((await one(`select count(*)::int n from office_log where official_id = $1 and action = 'posts:update'`, [oid])).n === 0, "a like is not logged as an edit");
+await as(yao, () => sql(`select edit_post($1, 'Réunion publique samedi à 10 h')`, [post.id]), oid);
+assert((await one(`select count(*)::int n from office_log where official_id = $1 and action = 'posts:update' and ref_id = $2`, [oid, post.id])).n === 1, "a real edit is logged");
 await as(yao, () => sql(`insert into commune_showcases (commune_id, message, updated_by) values ($1, 'Bienvenue', $2)`, [commune, office]), oid);
 assert((await one(`select message from commune_showcases where commune_id = $1`, [commune])).message === "Bienvenue", "a contributor edits the town hall's word");
 await fails(() => as(zie, () => sql(`insert into commune_showcases (commune_id, message, updated_by) values ($1, 'x', $2) on conflict (commune_id) do update set message = 'x'`, [commune, zie])), "an ordinary member edits the town hall's word");

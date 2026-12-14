@@ -112,7 +112,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
               )}
             </div>
           </div>
-          <div className="mt-3">
+          <div className="mt-3" data-tour="profile-name">
             <h2 className="flex items-center gap-1.5 font-display text-[22px] font-bold leading-tight">
               {profile.display_name}
               <NameBadge p={profile} size={22} lang={lang} verifiedTitle={t.profile.verified} profileHeader />
@@ -134,7 +134,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
           {profile.bio && <p className="mt-3 whitespace-pre-wrap text-[15px] leading-snug">{profile.bio}</p>}
 
           {officials.map((o) => (
-            <Link key={o.id} href={`/elus/${o.id}`} className="mt-3 flex items-center gap-3 rounded-2xl border border-green/30 bg-green-soft px-4 py-3 hover:opacity-90">
+            <Link key={o.id} data-tour="profile-office" href={`/elus/${o.id}`} className="mt-3 flex items-center gap-3 rounded-2xl border border-green/30 bg-green-soft px-4 py-3 hover:opacity-90">
               <I.landmark className="h-5 w-5 flex-none text-green-deep" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15px] font-bold text-green-deep">{officialTitle(o.title, lang) ?? t.officials.mandates[o.mandate]}</span>

@@ -12,6 +12,7 @@ import { Avatar } from "@/app/components/ui/avatar";
 import { I } from "@/app/components/ui/icons";
 import { useConfirm } from "@/app/components/ui/sheet";
 import { goTo } from "@/app/components/shell/accounts";
+import { openTour } from "@/lib/guide";
 import { Group, GroupNote, GroupTitle, PanelIntro, StatusChip } from "./ui";
 
 /**
@@ -71,8 +72,8 @@ function said(action: string, fr: boolean): string {
     "promises:insert": ["a ajouté un engagement", "added a commitment"],
     "promises:update": ["a mis à jour un engagement", "updated a commitment"],
     "promise_updates:insert": ["a donné des nouvelles d'un engagement", "posted a commitment update"],
-    "permanences:insert": ["a programmé une permanence", "scheduled a surgery"],
-    "permanences:update": ["a mis à jour une permanence", "updated a surgery"],
+    "permanences:insert": ["a programmé une permanence", "scheduled a live session"],
+    "permanences:update": ["a mis à jour une permanence", "updated a live session"],
     "propositions:update": ["a répondu à une proposition", "answered a proposal"],
     "team:invite": ["a invité un membre", "invited a member"],
     "team:join": ["a rejoint l'équipe", "joined the team"],
@@ -304,6 +305,8 @@ export function MyOfficesPanel({ offices, lang, current }: { offices: MyOfficeRo
       const r = await answerOfficeInvite(o.official_id, yes);
       haptic(r.ok ? "success" : "error");
       router.refresh();
+      // Just joined: the team's guide straight away (how to switch, what to do, what stays theirs).
+      if (r.ok && yes) window.setTimeout(() => openTour({ variant: o.role === "titulaire" ? "office" : "team", officialId: o.official_id }), 700);
     });
 
   return (

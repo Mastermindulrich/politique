@@ -13,7 +13,13 @@ import {
   SETUP_KEY,
   WHATS_NEW,
   WHATS_NEW_KEY,
+  OFFICE_TOUR_KEY,
+  TEAM_TOUR_KEY,
   accountTourKey,
+  tourVariantOf,
+  type GuideOffice,
+  type TourAsk,
+  type TourVariant,
   clearTourPlace,
   guideDone,
   guideDue,
@@ -26,13 +32,14 @@ import {
   tourPlace,
 } from "@/lib/guide";
 import { useCalls } from "../call/call-provider";
+import { guideOffices } from "@/lib/office-actions";
 
 // Neither guide weighs anything until it opens: their films stay out of every page's first load.
 const WhatsNew = dynamic(() => import("./whats-new"), { ssr: false });
 const Tour = dynamic(() => import("./tour"), { ssr: false });
 
 type Which = "news" | "tour";
-type Open = { which: Which; auto: boolean; from?: number };
+type Open = { which: Which; auto: boolean; from?: number; variant?: TourVariant; office?: GuideOffice | null };
 
 /**
  * A guide that breaks closes quietly instead of taking the page down with it (app/error.tsx would
@@ -85,6 +92,27 @@ export function Guides({ lang, name, account, createdAt, acting = null }: { lang
   const [open, setOpen] = useState<Open | null>(null);
   // Each account has its own tour record on this device (lib/guide.ts accountTourKey).
   const [tourKey] = useState(() => (typeof window === "undefined" ? "" : accountTourKey(account, createdAt)));
+  // The office accounts' tours (office-tour.tsx), each with its own record for this account.
+  const officeKey = `${OFFICE_TOUR_KEY}:${account}`;
+  const teamKey = `${TEAM_TOUR_KEY}:${account}`;
+  const keyOf = (o: Open) => (o.which === "news" ? WHATS_NEW_KEY : o.variant === "office" ? officeKey : o.variant === "team" ? teamKey : tourKey);
+  // The offices this account has a tour for: asked once, when a guide is about to open.
+  const offices = useRef<GuideOffice[] | null>(null);
+  const loadOffices = useCallback(async (fresh = false) => {
+    if (fresh || !offices.current) offices.current = await guideOffices().catch(() => []);
+    return offices.current;
+  }, []);
+  /** The office a tour is about: the one being acted for first, then the one asked for. */
+  const officeFor = useCallback(
+    async (variant: TourVariant, officialId?: string) => {
+      const find = (list: GuideOffice[]) => {
+        const fits = list.filter((o) => tourVariantOf(o.role) === variant);
+        return fits.find((o) => o.officialId === officialId) ?? fits.find((o) => o.officialId === acting?.officialId) ?? (officialId ? undefined : fits[0]);
+      };
+      return find(await loadOffices()) ?? find(await loadOffices(true)) ?? null;
+    },
+    [acting?.officialId, loadOffices],
+  );
   const state = useRef({ open: false, path: pathname, busy: false });
   state.current.open = Boolean(open);
   state.current.path = pathname;
@@ -93,20 +121,29 @@ export function Guides({ lang, name, account, createdAt, acting = null }: { lang
   // A tour cut short by a page reload (a site update while touring) comes back at the same step.
   useEffect(() => {
     const p = tourPlace();
-    if (p) setOpen({ which: "tour", auto: p.auto, from: p.at });
-  }, []);
+    if (!p) return;
+    if (p.v === "office" || p.v === "team") {
+      void officeFor(p.v, p.o).then((office) => office && setOpen({ which: "tour", auto: p.auto, from: p.at, variant: p.v, office }));
+    } else setOpen({ which: "tour", auto: p.auto, from: p.at });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Asked for by hand: Paramètres > Aide, and the last story ("Faire la visite guidée").
   useEffect(() => {
     const news = () => setOpen({ which: "news", auto: false });
-    const tour = () => setOpen({ which: "tour", auto: false });
+    const tour = (e: Event) => {
+      const ask = ((e as CustomEvent<TourAsk>).detail ?? {}) as TourAsk;
+      if (ask.variant === "office" || ask.variant === "team") {
+        const v = ask.variant;
+        void officeFor(v, ask.officialId).then((office) => setOpen(office ? { which: "tour", auto: false, variant: v, office } : { which: "tour", auto: false }));
+      } else setOpen({ which: "tour", auto: false });
+    };
     window.addEventListener(OPEN_WHATS_NEW, news);
     window.addEventListener(OPEN_TOUR, tour);
     return () => {
       window.removeEventListener(OPEN_WHATS_NEW, news);
       window.removeEventListener(OPEN_TOUR, tour);
     };
-  }, []);
+  }, [officeFor]);
 
   // By itself: once per opening of the app, on the home screen, when nothing else is in the way.
   const consider = useCallback(async () => {
@@ -122,18 +159,27 @@ export function Guides({ lang, name, account, createdAt, acting = null }: { lang
         return;
       }
     }
-    let which: Which | null = null;
+    let next: Open | null = null;
+    // An office account, its holder or a team member: their own guide comes first, so the office
+    // is handled properly from the start (Ulrich, 2026-12-14).
+    if (guideDue(officeKey) || guideDue(teamKey)) {
+      const list = await loadOffices();
+      for (const v of ["office", "team"] as const) {
+        if (next || !guideDue(v === "office" ? officeKey : teamKey)) continue;
+        const office = list.find((o) => tourVariantOf(o.role) === v && o.officialId === acting?.officialId) ?? list.find((o) => tourVariantOf(o.role) === v);
+        if (office) next = { which: "tour", auto: true, variant: v, office };
+      }
+    }
     // An account's first opening is the tour's: a new account (or a new install) is welcomed with
     // the tour, the stories wait for a later opening.
     const firstForAccount = guideUntouched(tourKey);
-    if (native && !firstForAccount && guideDue(WHATS_NEW_KEY) && (await appBuild()) >= WHATS_NEW.minBuild) which = "news";
-    if (!which && guideDue(tourKey)) which = "tour";
-    if (!which || !clear() || openingUsed(account)) return;
+    if (!next && native && !firstForAccount && guideDue(WHATS_NEW_KEY) && (await appBuild()) >= WHATS_NEW.minBuild) next = { which: "news", auto: true };
+    if (!next && guideDue(tourKey)) next = { which: "tour", auto: true };
+    if (!next || !clear() || openingUsed(account)) return;
     takeOpening(account);
-    const key = which === "news" ? WHATS_NEW_KEY : tourKey;
-    reportNative("guide", { guide: which, event: "auto", opening: guideShown(key) });
-    setOpen({ which, auto: true });
-  }, [account, tourKey]);
+    reportNative("guide", { guide: next.which, variant: next.variant, event: "auto", opening: guideShown(keyOf(next)) });
+    setOpen(next);
+  }, [account, tourKey, officeKey, teamKey, acting?.officialId, loadOffices]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     // The review account just signed in: both guides are offered again (lib/guide.ts).
@@ -180,12 +226,12 @@ export function Guides({ lang, name, account, createdAt, acting = null }: { lang
   if (!open) return null;
 
   const finish = (which: Which, auto: boolean) => (why: "done" | "skip" | "never", at: number, of?: number) => {
-    const key = which === "news" ? WHATS_NEW_KEY : tourKey;
+    const key = keyOf(open);
     // Reaching the end, or "Ne plus afficher", settles it. "Passer" leaves it for the next opening.
     if (why === "done") guideDone(key, "end");
     else if (why === "never") guideDone(key, "never");
     if (which === "tour") clearTourPlace();
-    reportNative("guide", { guide: which, event: why, at, of, auto });
+    reportNative("guide", { guide: which, variant: open.variant, event: why, at, of, auto });
     setOpen(null);
   };
 
@@ -224,7 +270,7 @@ export function Guides({ lang, name, account, createdAt, acting = null }: { lang
   }
   return (
     <Quiet key="tour" onFail={failed("tour")}>
-      <Tour lang={lang} name={name} auto={open.auto} from={open.from} onClose={finish("tour", open.auto)} />
+      <Tour key={`${open.variant ?? "citizen"}:${open.office?.officialId ?? ""}`} lang={lang} name={name} auto={open.auto} from={open.from} variant={open.variant} office={open.office ?? null} acting={acting?.officialId ?? null} onClose={finish("tour", open.auto)} />
     </Quiet>
   );
 }

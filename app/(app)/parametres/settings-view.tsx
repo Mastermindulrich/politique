@@ -16,7 +16,7 @@ import { DeleteAccount, DisplayForm, PeopleList, ProfileForm, ReadReceiptsRow, S
 import { PageHeader } from "@/app/components/shell/shell";
 import { SettingsApp, type Panel } from "./settings-app";
 import { Chevron, Group, GroupNote, GroupTitle, InfoRow, LinkRow, PanelIntro, StatusChip } from "./ui";
-import { GuideRows } from "./guide-rows";
+import { GuideRows, type GuideTour } from "./guide-rows";
 import { MyOfficesPanel, OfficeTeam, RolesNote, type MyOfficeRow, type OfficeTeamData } from "./office-team";
 import { ActingSettings } from "./acting-settings";
 
@@ -95,9 +95,21 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
     },
   ];
 
+  // The office guides this account can replay: its own office (login or holder) and its teams.
+  const tours: GuideTour[] = [];
+  const seen = new Set<string>();
+  const addTour = (variant: GuideTour["variant"], officialId: string, title: string) => {
+    if (seen.has(`${variant}:${officialId}`)) return;
+    seen.add(`${variant}:${officialId}`);
+    tours.push({ variant, officialId, title });
+  };
+  for (const d of teams) if (d.as === "login" || d.as === "titulaire") addTour("office", d.officialId, d.title);
+  for (const o of offices) if (o.accepted) addTour(o.role === "titulaire" ? "office" : "team", o.official_id, o.title || o.display_name);
+  if (viewer.acting) addTour(viewer.acting.role === "titulaire" ? "office" : "team", viewer.acting.officialId, viewer.acting.title);
+
   // Working for an office account: only what the team may do here (lib/office-acting.ts).
   if (viewer.acting) {
-    return <ActingSettings viewer={viewer} acting={viewer.acting} lang={lang} teamPanels={teamPanels} teamCount={teamCount} />;
+    return <ActingSettings viewer={viewer} acting={viewer.acting} lang={lang} teamPanels={teamPanels} teamCount={teamCount} tours={tours} />;
   }
   const themeName = t.settings.themes[viewer.theme] ?? t.settings.themes.system;
 
@@ -152,7 +164,7 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
 
       <GroupTitle>{fr ? "Aide et informations" : "Help and information"}</GroupTitle>
       <Group>
-        <GuideRows lang={lang} />
+        <GuideRows lang={lang} tours={tours} />
         <LinkRow href="/regles" icon={I.book({ className: ic })} title={fr ? "Règles de la communauté" : "Community rules"} />
         <LinkRow href="/confidentialite" icon={I.clipboard({ className: ic })} title={fr ? "Politique de confidentialité" : "Privacy policy"} />
       </Group>

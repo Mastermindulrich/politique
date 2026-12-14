@@ -292,6 +292,12 @@ language plpgsql security definer set search_path = politique, extensions, publi
 declare by_ uuid := acting_by(); oid uuid := nullif(auth.jwt() ->> 'act_official', '')::uuid; row_ jsonb;
 begin
   if by_ is null or oid is null then return null; end if;
+  -- Only what a person did: a like, a view or a reply moves a counter on someone else's row, and
+  -- the server fills a link preview after a post. Those are not "edited a post".
+  if tg_op = 'UPDATE' and (select coalesce(jsonb_object_agg(key, value), '{}') from jsonb_each(to_jsonb(new)) where key !~ '_count$' and key not in ('updated_at', 'search', 'link'))
+                        = (select coalesce(jsonb_object_agg(key, value), '{}') from jsonb_each(to_jsonb(old)) where key !~ '_count$' and key not in ('updated_at', 'search', 'link')) then
+    return null;
+  end if;
   row_ := to_jsonb(coalesce(new, old));
   insert into office_log (official_id, actor_id, action, ref_id)
   values (oid, by_, tg_table_name || ':' || lower(tg_op), coalesce(row_ ->> 'id', row_ ->> 'commune_id'));

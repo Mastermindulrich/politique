@@ -4,6 +4,8 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { ACT_COOKIE, ACT_MAX_AGE, isOfficeId, type OfficeRole } from "@/lib/office-acting";
+import { showcaseById } from "@/lib/communes";
+import type { GuideOffice } from "@/lib/guide";
 import { createOwnClient, createServiceClient, getMyOffices, getSelfViewer, getViewer, type MyOffice } from "@/lib/supabase/server";
 
 type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
@@ -126,4 +128,38 @@ export async function handoverOffice(input: z.infer<typeof handoverSchema>): Pro
 /** The offices this member works for or is invited to, for the menu's account switcher (asked when it opens). */
 export async function loadMyOffices(): Promise<MyOffice[]> {
   return getMyOffices();
+}
+
+/**
+ * The offices this account has a tour for (app/components/guide): the office account itself (its
+ * own login), the holder's linked personal account, and the team members who accepted. Asked once
+ * per opening of the app, by the guides only.
+ */
+export async function guideOffices(): Promise<GuideOffice[]> {
+  const me = await getSelfViewer();
+  if (!me) return [];
+  const own = await createOwnClient();
+  const [logins, offices] = await Promise.all([
+    own.from("officials").select("id, title, full_name, mandate, commune_id").eq("profile_id", me.id).eq("vacant", false),
+    getMyOffices(),
+  ]);
+  const slug = (mandate: string, commune: number | null) => (mandate === "maire" && commune ? showcaseById.get(commune)?.slug ?? null : null);
+  return [
+    ...((logins.data ?? []) as { id: string; title: string | null; full_name: string; mandate: string; commune_id: number | null }[]).map((o) => ({
+      officialId: o.id,
+      title: o.title || o.full_name,
+      name: me.display_name,
+      handle: me.handle,
+      role: "login" as const,
+      slug: slug(o.mandate, o.commune_id),
+    })),
+    ...offices.filter((o) => o.accepted).map((o) => ({
+      officialId: o.official_id,
+      title: o.title || o.display_name,
+      name: o.display_name,
+      handle: o.handle,
+      role: o.role,
+      slug: slug(o.mandate, o.commune_id),
+    })),
+  ];
 }

@@ -104,6 +104,15 @@ export async function seed(db, files, base = "http://localhost:54321") {
   await as(mairie, () => q(`insert into politique.opportunities (kind, title, organisation, commune_id, place, description, deadline, author_id, contract, salary, education, experience, in_app_apply)
     values ('emploi', 'Agent d''accueil à l''état civil', 'Mairie de Cocody', $1, 'Hôtel de ville', 'Accueillir et orienter les usagers du service de l''état civil, enregistrer les demandes d''actes, tenir le registre des rendez-vous.\n\nProfil : sens du service, bonne expression orale, maîtrise de Word et Excel.', current_date + 12, $2, 'CDD', '180 000 FCFA / mois', 'Bac', 'Débutant accepté', true)`, [cocody.id, mairie]));
 
+  // Office accounts (0034): the town hall's account is the mayor's office login, the mayor links
+  // his personal account (holder), Koffi (koffi@demo.ci) is its admin and Mariam a contributor,
+  // with a few log lines. Yao stays a plain citizen: the citizen tour's check signs in as him.
+  const koffi = await mk("koffi_d", "Koffi Dje", cocody, { bio: "Chargé de communication, mairie de Cocody." });
+  await q(`update politique.officials set profile_id = $2, personal_profile_id = $3 where id = $1`, [oKone, mairie, kone]);
+  await q(`insert into politique.office_members (official_id, profile_id, role, invited_by, accepted_at) values ($1, $2, 'admin', $4, now() - interval '9 days'), ($1, $3, 'contributeur', $4, now() - interval '6 days')`, [oKone, koffi, mariam, kone]);
+  for (const [who, action, ago] of [[mairie, "posts:insert", "20 hours"], [mariam, "commune_showcases:update", "5 hours"], [koffi, "interpellations:update", "3 hours"], [mariam, "posts:insert", "40 minutes"]])
+    await q(`insert into politique.office_log (official_id, actor_id, action, created_at) values ($1, $2, $3, now() - $4::interval)`, [oKone, who, action, ago]);
+
   console.log("seeded demo data: aya@demo.ci, awa@demo.ci, yao@demo.ci, mairie@demo.ci (any 6-digit code)");
   return { aya, awa, yao, infos, mariam, kone, p1, p3, p6, dm, grp, ip };
 }

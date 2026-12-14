@@ -7,7 +7,7 @@ import { PageHeader } from "@/app/components/shell/shell";
 import { ProfileForm } from "./settings-forms";
 import { SettingsApp, type Panel } from "./settings-app";
 import { Chevron, Group, GroupNote, GroupTitle, InfoRow, LinkRow, PanelIntro, StatusChip } from "./ui";
-import { GuideRows } from "./guide-rows";
+import { GuideRows, type GuideTour } from "./guide-rows";
 import { BackToMine } from "./back-to-mine";
 
 const ic = "h-[20px] w-[20px]";
@@ -17,7 +17,7 @@ const ic = "h-[20px] w-[20px]";
  * (admins and the holder), help. The account's sign-in, voting place, notifications and closing
  * stay with the office's own login (the database refuses them too, migration 0034).
  */
-export function ActingSettings({ viewer, acting, lang, teamPanels, teamCount }: { viewer: Profile; acting: Acting; lang: "fr" | "en"; teamPanels: Panel[]; teamCount: number }) {
+export function ActingSettings({ viewer, acting, lang, teamPanels, teamCount, tours }: { viewer: Profile; acting: Acting; lang: "fr" | "en"; teamPanels: Panel[]; teamCount: number; tours: GuideTour[] }) {
   const fr = lang === "fr";
   const t = dict(lang);
   const editor = canManage(acting.role);
@@ -61,7 +61,7 @@ export function ActingSettings({ viewer, acting, lang, teamPanels, teamCount }: 
 
       <GroupTitle>{fr ? "Aide et informations" : "Help and information"}</GroupTitle>
       <Group>
-        <GuideRows lang={lang} />
+        <GuideRows lang={lang} tours={tours} />
         <LinkRow href="/regles" icon={I.book({ className: ic })} title={fr ? "Règles de la communauté" : "Community rules"} />
       </Group>
       <p className="flex items-center justify-center gap-1 px-5 pt-4 text-center text-[12px] text-muted">
