@@ -208,15 +208,32 @@ fi
 adb shell svc wifi enable > /dev/null 2>&1 || true
 adb shell svc data enable > /dev/null 2>&1 || true
 
-note "== Shortcut from the app icon: Publier"
-adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/accueil?publier=1" -n "$PKG/.MainActivity" > /dev/null 2>&1
-sleep 5
+note "== Shortcuts from the app icon"
+# The four entries of a long press on the icon (Shortcuts.java) open the page with the same intent
+# a tap on them sends (Shared.open: VIEW on MainActivity). Each must reach its page, signed out
+# included (a visitor lands on /rejoindre?next=<that page>, which still carries its name).
+for entry in "messages:/messages" "search:/explorer" "commune:/ma-commune" "post:/accueil?publier=1"; do
+  id=${entry%%:*}; path=${entry#*:}
+  adb shell am start -W -a android.intent.action.VIEW -d "'https://www.politique-ci.com$path'" -n "$PKG/.MainActivity" > "$OUT/shortcut-$id.txt" 2>&1
+  want=$(echo "$path" | sed 's#^/##; s#[?].*##')
+  [ "$id" = "post" ] && want="publier"
+  if JSON=$(wait_page "$want" 20); then
+    note "$id: ok ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+  else
+    fail "the app icon's \"$id\" shortcut did not open $path"
+    sed 's/^/  am: /' "$OUT/shortcut-$id.txt" | tee -a "$OUT/summary.txt"
+  fi
+done
+sleep 2
 shot 04-publier
 
 note "== Back"
 adb shell input keyevent KEYCODE_BACK
 sleep 2
 shot 05-after-back
+# One back from the composer opened by "Publier" closes it inside the page: the app stays open.
+[ -n "$(pid)" ] || fail "the app closed on one back from the composer (the page should close the composer)"
+note "after one back: $(page | grep -m1 '"url"' | tr -d ' ,')"
 for i in 1 2 3 4; do adb shell input keyevent KEYCODE_BACK; sleep 1; done
 sleep 2
 [ -n "$(pid)" ] || fail "the app process ended after back on the first screen (it should only step aside)"
@@ -412,7 +429,15 @@ echo "$MODEL" | grep -qiE "sdk_gphone|Android SDK built for|generic_x86|google_s
 
 note "== What the app declares"
 adb shell cmd shortcut get-shortcuts --user 0 "$PKG" > "$OUT/shortcuts.txt" 2>&1 || true
-note "shortcuts: $(grep -o 'id=[a-z-]*' "$OUT/shortcuts.txt" | tr '\n' ' ')"
+# "cmd shortcut get-shortcuts" only exists from Android 12: older phones are read from dumpsys.
+if ! grep -q 'id=' "$OUT/shortcuts.txt"; then
+  adb shell dumpsys shortcut 2>/dev/null | tr -d '\r' | awk "/Package: $PKG/{on=1;next} /Package: /{on=0} on" > "$OUT/shortcuts.txt" || true
+fi
+SC=$(grep -oE 'id=[a-z0-9-]+' "$OUT/shortcuts.txt" | sort -u | tr '\n' ' ')
+note "shortcuts: $SC"
+for id in post messages search commune; do
+  echo "$SC" | grep -q "id=$id " || fail "the app icon's \"$id\" shortcut is not declared"
+done
 adb shell dumpsys notification --noredact > "$OUT/notifications.txt" 2>&1 || true
 # Only this app's channels (they are created at the first notification or permission answer).
 note "notification channels: $(awk "/AppSettings: $PKG /{on=1;next} /AppSettings: /{on=0} on" "$OUT/notifications.txt" | grep -o "mId='[a-z_]*'" | sort -u | tr '\n' ' ')"

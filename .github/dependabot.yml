@@ -18,6 +18,26 @@ updates:
     groups:
       all:
         patterns: ["*"]
+    # A new major Capacitor is a planned move of both apps (Capacitor 9: Node 24 in CI, minSdk 26,
+    # AGP 9, iOS 16), not a monthly bump: grouped with the rest it turns the whole PR red.
+    ignore:
+      - dependency-name: "@capacitor/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+  # The Android app's own libraries (Firebase Messaging, AndroidX, Play review and update). Same
+  # rule: majors (the Android Gradle plugin 9, ...) are planned with the Capacitor move.
+  - package-ecosystem: gradle
+    directory: /mobile/android
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      all:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
