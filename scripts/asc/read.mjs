@@ -54,6 +54,13 @@ export async function read() {
     log("territories", Object.fromEntries(Object.entries(by).map(([k, ids]) => [k, ids.length <= 20 ? ids : `${ids.length} territories incl. ${ids.slice(0, 8).join(",")}`])));
     const chn = t.find((x) => x.relationships?.territory?.data?.id === "CHN"); log("CHN", chn?.attributes ?? null);
   } catch (e) { log("availability", e.message); }
-  try { log("reviewSubmissions", (await all(`/v1/apps/${APP_ID}/reviewSubmissions?filter[platform]=IOS`)).map((r) => ({ id: r.id, ...r.attributes }))); } catch (e) { log("reviewSubmissions", e.message); }
+  try {
+    const subs = await all(`/v1/apps/${APP_ID}/reviewSubmissions?filter[platform]=IOS`);
+    log("reviewSubmissions", subs.map((r) => ({ id: r.id, ...r.attributes })));
+    for (const sub of subs) {
+      try { log(`  items of ${sub.id}`, (await all(`/v1/reviewSubmissions/${sub.id}/items?include=appStoreVersion`)).map((i) => ({ id: i.id, ...i.attributes, version: i.relationships?.appStoreVersion?.data?.id ?? null }))); } catch (e) { log(`  items of ${sub.id}`, e.message); }
+    }
+  } catch (e) { log("reviewSubmissions", e.message); }
+  try { log("builds", (await all(`/v1/builds?filter[app]=${APP_ID}&sort=-uploadedDate&limit=50`)).slice(0, 15).map((b) => ({ id: b.id, version: b.attributes.version, uploaded: b.attributes.uploadedDate, state: b.attributes.processingState, expired: b.attributes.expired }))); } catch (e) { log("builds", e.message); }
   return s;
 }
