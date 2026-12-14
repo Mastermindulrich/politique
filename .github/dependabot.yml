@@ -10,6 +10,11 @@ updates:
     groups:
       all:
         patterns: ["*"]
+    # Majors (Next 16, Tailwind 4, ESLint 10, TypeScript 7, Capacitor 9, ...) each need a planned
+    # migration: grouped with the monthly bump they break `npm install` and every preview build.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /mobile
     schedule:
