@@ -145,9 +145,12 @@ export function InAppShell() {
         void Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 1500))])
           .then(() => splash.hide({ fadeOutDuration: 200 }))
           .catch(() => {});
-        void registerPlugin<KeyboardPlugin>("Keyboard")
-          .setAccessoryBarVisible({ isVisible: false })
-          .catch(() => {});
+        // The accessory bar is an iPhone thing: Android's Keyboard plugin answers "not implemented".
+        if (ios) {
+          void registerPlugin<KeyboardPlugin>("Keyboard")
+            .setAccessoryBarVisible({ isVisible: false })
+            .catch(() => {});
+        }
         theme();
         observer.observe(html, {
           attributes: true,

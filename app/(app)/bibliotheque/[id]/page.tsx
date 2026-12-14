@@ -48,7 +48,7 @@ export default async function LibraryBook({ params }: { params: Promise<{ id: st
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "POLITIQUE", path: "/" }, { name: fr ? "Bibliothèque" : "Library", path: "/bibliotheque" }, { name: entry.short, path: `/bibliotheque/${id}` }])} />
-      <PageHeader title={entry.short} subtitle={fr ? "Bibliothèque" : "Library"} back="/bibliotheque" />
+      <PageHeader title={entry.short} subtitle={fr ? "Bibliothèque" : "Library"} back="/bibliotheque" notHeading />
       <section className="border-b border-line px-4 pb-5 pt-4">
         <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-orange">{CATEGORY_LABEL[entry.category][lang]}</p>
         <h1 className="mt-1 font-display text-[24px] font-bold leading-tight">{entry.title}</h1>

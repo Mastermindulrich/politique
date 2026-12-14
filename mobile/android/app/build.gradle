@@ -51,7 +51,7 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     // Sign-in with Google / Apple opens in a Custom Tab (PolitiqueAuthPlugin).
-    implementation "androidx.browser:browser:1.8.0"
+    implementation "androidx.browser:browser:1.10.0"
     // Edge-to-edge and the predictive back gesture (MainActivity); the versions Capacitor itself uses.
     implementation "androidx.activity:activity:$androidxActivityVersion"
     implementation "androidx.core:core:$androidxCoreVersion"

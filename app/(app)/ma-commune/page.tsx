@@ -77,7 +77,7 @@ export default async function MyCommunePage() {
 
   return (
     <>
-      <PageHeader title={fr ? "Ma commune" : "My commune"} subtitle={place?.commune} />
+      <PageHeader title={fr ? "Ma commune" : "My commune"} subtitle={place?.commune} notHeading />
 
       <section className="border-b border-line px-4 py-4">
         <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-orange">{formatDate(now, lang)}</p>
