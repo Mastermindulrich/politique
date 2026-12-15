@@ -225,7 +225,7 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
 
   const round = "tap flex h-11 w-11 items-center justify-center rounded-full";
   return (
-    <div className="kb-fit fixed inset-0 z-[60] overflow-hidden bg-black text-white" role="region" aria-label={t.go}>
+    <div data-covers-bar className="kb-fit fixed inset-0 z-[60] overflow-hidden bg-black text-white" role="region" aria-label={t.go}>
       <div ref={stage} className="absolute inset-0">
         <video ref={video} autoPlay playsInline muted style={paint ? PAINT_SOURCE_STYLE : undefined} className={paint ? "" : `absolute inset-0 h-full w-full object-cover ${facing === "user" ? "-scale-x-100" : ""}`} />
         {paint && <canvas ref={stageCanvas} aria-hidden="true" className="absolute inset-0 block h-full w-full" />}
