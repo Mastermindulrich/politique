@@ -294,7 +294,13 @@ test("Android's back gesture closes what covers the screen before it leaves the 
 test("the emulator smoke test runs the test app the android job builds", () => {
   const wf = read(".github/workflows/mobile.yml");
   const job = wf.slice(wf.indexOf("  android-emulator:"), wf.indexOf("\n  ios:"));
-  assert.match(job, /needs: android/);
+  // It waits for the android job (and, since the build-only-what-changed rule, for the "changes" job).
+  assert.match(job, /needs: (android|\[changes, android\])\n/);
+  // It can always be run without the Mac: by hand with "android_only", or with the "android-check" label.
+  assert.match(wf, /android_only:\n\s+description:[^\n]*\n\s+type: boolean/);
+  const pick = wf.slice(wf.indexOf("      - id: pick"), wf.indexOf("\n  android:"));
+  assert.match(pick, /\$ANDROID_ONLY" = "true" \] && \[ "\$UPLOAD" != "true" \]; then\n\s+echo "android=true"[^\n]*"ios=false"[^\n]*"emulators=true"/);
+  assert.match(pick, /\*,android-check,\*\) android=true; emulators=true;;/);
   assert.match(job, /name: politique-android-test-apk/);
   assert.match(job, /bash mobile\/android\/smoke\/emulator-smoke\.sh apk\/app-debug\.apk smoke/);
   const script = read("mobile/android/smoke/emulator-smoke.sh");
