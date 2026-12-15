@@ -11,6 +11,7 @@ const mode = readFileSync(new URL("./mode.txt", import.meta.url), "utf8").trim()
 console.log(`mode: ${mode}`);
 if (mode === "read") await read();
 else if (mode === "contact") await import("./contact.mjs");
+else if (mode === "testers") await import("./testers.mjs");
 else if (mode === "tools") await import("./apple-tools.mjs");
 else if (mode === "resubmit") { await import("./resubmit.mjs"); await read(); }
 else if (["apply", "check", "submit"].includes(mode)) {
