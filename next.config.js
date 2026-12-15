@@ -69,6 +69,9 @@ const securityHeaders = [
 
 module.exports = {
   reactStrictMode: true,
+  // Which build a page came from, so an open tab can tell when the site was updated under it
+  // (lib/site-version.ts, /api/version). Same value in the page and on the server of one deploy.
+  env: { NEXT_PUBLIC_BUILD_ID: process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_GIT_COMMIT_SHA || "" },
   basePath,
   images: { formats: ["image/avif", "image/webp"] },
   experimental: {
