@@ -5,7 +5,7 @@ import Link from "next/link";
 import { joinHref } from "@/lib/join";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { deletePost, toggleBookmark, toggleLike, toggleRepost } from "@/lib/actions";
+import { deletePost, toggleBlock, toggleBookmark, toggleLike, toggleRepost } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { postDraftKey, useHasPostDraft } from "@/lib/post-drafts";
 import { pinPost } from "@/lib/social-actions";
@@ -42,8 +42,8 @@ const EDIT_WINDOW = 5 * 60_000;
 
 /** Words this card needs that are not in the shared dictionaries yet. */
 const L = {
-  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment.", notInterested: "Pas intéressé par ce post", dismissed: "Merci. Vous verrez moins de posts comme celui-ci.", undo: "Annuler", newVoice: "Nouvelle voix sur POLITIQUE", whoReplies: "Qui peut répondre", hideReply: "Masquer cette réponse", showReply: "Réafficher cette réponse", replyHidden: "Réponse masquée. Elle reste visible sous « Réponses masquées ».", replyShown: "Réponse réaffichée", policySaved: "Réglage enregistré", addNote: "Proposer une note de contexte", addLabel: "Ajouter une étiquette de vérification", replyDraft: "réponse en brouillon" },
-  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again.", notInterested: "Not interested in this post", dismissed: "Thanks. You'll see fewer posts like this.", undo: "Undo", newVoice: "New voice on POLITIQUE", whoReplies: "Who can reply", hideReply: "Hide this reply", showReply: "Unhide this reply", replyHidden: "Reply hidden. It stays under “Hidden replies”.", replyShown: "Reply shown again", policySaved: "Setting saved", addNote: "Propose a context note", addLabel: "Add a fact-check label", replyDraft: "unsent reply" },
+  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment.", notInterested: "Pas intéressé par ce post", dismissed: "Merci. Vous verrez moins de posts comme celui-ci.", undo: "Annuler", newVoice: "Nouvelle voix sur POLITIQUE", whoReplies: "Qui peut répondre", hideReply: "Masquer cette réponse", showReply: "Réafficher cette réponse", replyHidden: "Réponse masquée. Elle reste visible sous « Réponses masquées ».", replyShown: "Réponse réaffichée", policySaved: "Réglage enregistré", addNote: "Proposer une note de contexte", addLabel: "Ajouter une étiquette de vérification", replyDraft: "réponse en brouillon", block: (h: string) => `Bloquer @${h}`, blockTitle: (h: string) => `Bloquer @${h} ?`, blockBody: "Vous ne verrez plus ses publications et ce compte ne pourra plus vous suivre ni vous écrire. Vous pouvez le débloquer dans Paramètres.", blockGo: "Bloquer", blocked: (h: string) => `@${h} est bloqué. Ses publications ne s'affichent plus.` },
+  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again.", notInterested: "Not interested in this post", dismissed: "Thanks. You'll see fewer posts like this.", undo: "Undo", newVoice: "New voice on POLITIQUE", whoReplies: "Who can reply", hideReply: "Hide this reply", showReply: "Unhide this reply", replyHidden: "Reply hidden. It stays under “Hidden replies”.", replyShown: "Reply shown again", policySaved: "Setting saved", addNote: "Propose a context note", addLabel: "Add a fact-check label", replyDraft: "unsent reply", block: (h: string) => `Block @${h}`, blockTitle: (h: string) => `Block @${h}?`, blockBody: "You will no longer see their posts, and they cannot follow you or write to you. You can unblock them in Settings.", blockGo: "Block", blocked: (h: string) => `@${h} is blocked. Their posts are hidden.` },
 };
 
 type Props = {
@@ -256,6 +256,25 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
       }
     }, () => setDismissed(false));
   }
+  // Blocking from the post itself, as on X: the post goes at once and the feed reloads without them.
+  async function blockAuthor() {
+    setMenu(false);
+    haptic("warning");
+    const h = post.author.handle;
+    if (!(await ask({ title: w.blockTitle(h), body: w.blockBody, confirm: w.blockGo, cancel: t.common.cancel, danger: true }))) return;
+    setGone(true);
+    start(async () => {
+      const r = await toggleBlock(post.author_id, true);
+      if (!r.ok) {
+        setGone(false);
+        haptic("error");
+        toast({ text: w.failed, error: true });
+        return;
+      }
+      toast({ text: w.blocked(h) });
+      router.refresh();
+    }, () => setGone(false));
+  }
   async function share() {
     if (canAct) {
       setShareMenu(true);
@@ -329,6 +348,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     ...(canNote ? [{ label: w.addNote, onSelect: openNote, icon: <I.people className="h-[18px] w-[18px]" /> }] : []),
     ...(canLabelHere ? [{ label: w.addLabel, onSelect: () => setLabelSheet(true), icon: <I.shield className="h-[18px] w-[18px]" /> }] : []),
     ...(canAct && viewerId !== post.author_id ? [{ label: t.post.report, onSelect: () => setReport(true), icon: <I.flag className="h-[18px] w-[18px]" /> }] : []),
+    ...(canAct && viewerId !== post.author_id ? [{ label: w.block(post.author.handle), onSelect: () => void blockAuthor(), danger: true, icon: <I.x className="h-[18px] w-[18px]" /> }] : []),
     ...(viewerId === post.author_id || isModerator ? [{ label: t.post.delete, onSelect: remove, danger: true, icon: <I.trash className="h-[18px] w-[18px]" /> }] : []),
   ];
 
@@ -473,6 +493,11 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
                     {canAct && viewerId !== post.author_id && (
                       <button role="menuitem" type="button" onClick={() => { setMenu(false); setReport(true); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                         <I.flag className="h-[18px] w-[18px]" /> {t.post.report}
+                      </button>
+                    )}
+                    {canAct && viewerId !== post.author_id && (
+                      <button role="menuitem" type="button" onClick={() => void blockAuthor()} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold text-orange tap-row">
+                        <I.x className="h-[18px] w-[18px]" /> {w.block(post.author.handle)}
                       </button>
                     )}
                     {(viewerId === post.author_id || isModerator) && (

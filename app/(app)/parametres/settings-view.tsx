@@ -172,6 +172,12 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
       <Group className="mt-6">
         <SignOutButton lang={lang} />
       </Group>
+      {/* Deleting the account is one tap from the settings list, where people (and App Review) look for it. */}
+      {canDelete && (
+        <Group className="mt-3">
+          <LinkRow href="#supprimer" icon={I.trash({ className: `${ic} text-orange` })} title={fr ? "Supprimer mon compte" : "Delete my account"} />
+        </Group>
+      )}
       <p className="px-5 pt-4 text-center text-[12px] text-muted">POLITIQUE · @{viewer.handle}</p>
     </div>
   );
@@ -307,6 +313,13 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
         </>
       ),
     },
+    ...(canDelete
+      ? [{
+          id: "supprimer",
+          title: fr ? "Supprimer mon compte" : "Delete my account",
+          content: <Group><DeleteAccount lang={lang} handle={viewer.handle} /></Group>,
+        }]
+      : []),
     {
       id: "bloques",
       title: fr ? "Comptes bloqués et masqués" : "Blocked and muted",

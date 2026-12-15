@@ -249,11 +249,11 @@ export async function PageHeader({ title, subtitle, back, backLabel, phoneBack =
         )}
         <div className="min-w-0 flex-1">
           {notHeading ? (
-            <p className="truncate font-display text-[19px] font-bold leading-tight tracking-[-0.01em]">{title}</p>
+            <p className="line-clamp-2 break-words font-display text-[19px] font-bold leading-tight tracking-[-0.01em]">{title}</p>
           ) : (
-            <h1 className="truncate font-display text-[19px] font-bold leading-tight tracking-[-0.01em]">{title}</h1>
+            <h1 className="line-clamp-2 break-words font-display text-[19px] font-bold leading-tight tracking-[-0.01em]">{title}</h1>
           )}
-          {subtitle && <p className="truncate text-[13px] leading-tight text-muted">{subtitle}</p>}
+          {subtitle && <p className="line-clamp-2 text-[13px] leading-tight text-muted">{subtitle}</p>}
         </div>
         {children}
       </div>
