@@ -18,6 +18,22 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Official, Profile } from "@/lib/types";
 import { ProfileActions } from "./profile-actions";
 import { officialTitle, officialNote } from "@/lib/official-title";
+import { handleWords } from "@/lib/not-found-words";
+
+/** Up to 4 accounts whose handle or name contains the longest word asked (3 letters or more). */
+async function nearProfiles(words: string) {
+  const word = words.split(" ").sort((a, b) => b.length - a.length)[0] ?? "";
+  if (word.length < 3) return [];
+  const supabase = await createClient();
+  const like = `%${word.replace(/[%_,()]/g, "")}%`;
+  const { data } = await supabase
+    .from("profiles")
+    .select("id, handle, display_name, avatar_url, verified, account_type, is_owner")
+    .or(`handle.ilike.${like},display_name.ilike.${like}`)
+    .order("followers_count", { ascending: false })
+    .limit(4);
+  return ((data ?? []) as Profile[]).filter((p) => /^[a-z0-9_]{3,20}$/.test(p.handle));
+}
 
 type Tab = "posts" | "replies" | "media" | "likes";
 
@@ -46,10 +62,39 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
   const t = dict(lang);
   const profile = await getProfile(decodeURIComponent(handle));
   if (!profile) {
+    // A mistyped or changed handle: offer the accounts it most looks like, and a search.
+    const asked = handleWords(decodeURIComponent(handle));
+    const near = asked ? await nearProfiles(asked).catch(() => []) : [];
     return (
       <>
         <PageHeader title={t.nav.profile} back="/explorer" />
         <Empty>{t.profile.notFound}</Empty>
+        {near.length > 0 && (
+          <section className="border-t border-line">
+            <h2 className="px-4 pt-3 font-display text-[18px] font-bold">{lang === "en" ? "Did you mean" : "Vous cherchiez peut-être"}</h2>
+            <ul>
+              {near.map((p) => (
+                <li key={p.id}>
+                  <Link href={`/u/${p.handle}`} className="tap-row flex min-w-0 items-center gap-3 py-3 pl-4 pr-4">
+                    <Avatar src={p.avatar_url} name={p.display_name} size={40} />
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-1 text-[15px] font-bold"><span className="truncate">{p.display_name}</span><NameBadge p={p} size={16} lang={lang} /></span>
+                      <span className="block truncate text-[13px] text-muted">@{p.handle}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {asked && (
+          <div className="px-4 py-4 text-center">
+            <Link href={`/explorer?q=${encodeURIComponent(asked)}`} className="btn-ghost btn-sm inline-flex items-center gap-1.5">
+              <I.search className="h-4 w-4" />
+              {lang === "en" ? `Search “${asked}”` : `Rechercher « ${asked} »`}
+            </Link>
+          </div>
+        )}
       </>
     );
   }

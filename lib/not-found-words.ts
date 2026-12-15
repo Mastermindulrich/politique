@@ -19,3 +19,8 @@ export function wordsFromPath(path: string): string {
     .filter((s) => s.length > 1 && !/^[0-9a-f]{8}( ?[0-9a-f]{4}){3} ?[0-9a-f]{12}$/i.test(s) && !/^\d+$/.test(s));
   return pick.join(" ").replace(/\s+/g, " ").slice(0, 60).trim();
 }
+
+/** The words of a handle nobody has, to search with: "aya_k" -> "aya k". Pure, exported for tests. */
+export function handleWords(handle: string): string {
+  return handle.replace(/^@/, "").replace(/[_.\-]+/g, " ").replace(/[^\p{L}\p{N} ]/gu, "").replace(/\s+/g, " ").trim().slice(0, 40);
+}
