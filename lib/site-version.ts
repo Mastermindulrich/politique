@@ -47,6 +47,22 @@ export function wantsFullLoad(
   return true;
 }
 
+/**
+ * Whether a back/forward step moved to another page. Sheets, menus and Settings screens add
+ * history steps of their own (same path and query, maybe a #hash): those must not reload.
+ */
+export function pageChanged(before: string, after: string): boolean {
+  const key = (u: string) => {
+    try {
+      const x = new URL(u);
+      return x.pathname + x.search;
+    } catch {
+      return u;
+    }
+  };
+  return key(before) !== key(after);
+}
+
 let stale = false;
 
 /** The site was updated since this page loaded: from now on, links load pages whole. */
@@ -71,8 +87,21 @@ export function markStale(): void {
     },
     true,
   );
-  // Back and forward between screens of the old code would ask the new server for them too.
-  window.addEventListener("popstate", () => location.reload());
+  // Back and forward between pages of the old code would ask the new server for them too. Only a
+  // step to another page reloads; closing a sheet (history.back() of its own step) does not.
+  let at = location.href;
+  for (const name of ["pushState", "replaceState"] as const) {
+    const original = history[name].bind(history);
+    history[name] = (...args: Parameters<History["pushState"]>) => {
+      original(...args);
+      at = location.href;
+    };
+  }
+  window.addEventListener("popstate", () => {
+    const before = at;
+    at = location.href;
+    if (pageChanged(before, at)) location.reload();
+  });
 }
 
 export function isStale(): boolean {

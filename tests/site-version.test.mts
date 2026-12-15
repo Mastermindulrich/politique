@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { AWAY_MS, EVERY_MS, isNewer, shouldAsk, wantsFullLoad } from "../lib/site-version.ts";
+import { AWAY_MS, EVERY_MS, isNewer, pageChanged, shouldAsk, wantsFullLoad } from "../lib/site-version.ts";
 
 test("only two known, different builds count as an update", () => {
   assert.equal(isNewer("dpl_a", "dpl_b"), true);
@@ -32,6 +32,15 @@ test("full loads only for pages of this site opened here", () => {
   assert.equal(wantsFullLoad("/explorer", here, { modifier: true }), false);
   assert.equal(wantsFullLoad("/explorer", here, { download: true }), false);
   assert.equal(wantsFullLoad("mailto:a@b.ci", here), false);
+});
+
+test("closing a sheet or a settings screen is not a change of page", () => {
+  const b = "https://www.politique-ci.com";
+  assert.equal(pageChanged(`${b}/accueil`, `${b}/accueil`), false);
+  assert.equal(pageChanged(`${b}/parametres#compte`, `${b}/parametres`), false);
+  assert.equal(pageChanged(`${b}/explorer?q=a`, `${b}/explorer?q=a#x`), false);
+  assert.equal(pageChanged(`${b}/explorer?q=a`, `${b}/explorer?q=b`), true);
+  assert.equal(pageChanged(`${b}/p/1`, `${b}/accueil`), true);
 });
 
 test("the watcher is mounted once in the root layout and the build id is set at build", () => {
