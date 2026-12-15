@@ -55,7 +55,7 @@ function HitSection({ title, hits, icon }: { title: string; hits: Hit[]; icon: k
               <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><Icon className="h-5 w-5" /></span>
               <span className="min-w-0">
                 <span className="block truncate text-[15px] font-bold">{h.title}</span>
-                <span className="block truncate text-[13px] text-muted">{h.hint}</span>
+                <span className="block line-clamp-2 text-[13px] leading-snug text-muted">{h.hint}</span>
               </span>
             </Link>
           </li>
@@ -210,8 +210,8 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
                   <Link href={`/elus/${o.id}`} className="tap-row flex items-center gap-3 px-4 py-3">
                     <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><I.landmark className="h-5 w-5" /></span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[15px] font-bold">{o.full_name}</span>
-                      <span className="block truncate text-[13px] text-muted">{officialTitle(o.title, lang) ?? t.officials.mandates[o.mandate]}{o.party ? ` · ${o.party}` : ""}</span>
+                      <span className="block line-clamp-2 text-[15px] font-bold leading-snug">{o.full_name}</span>
+                      <span className="block line-clamp-2 text-[13px] leading-snug text-muted">{officialTitle(o.title, lang) ?? t.officials.mandates[o.mandate]}{o.party ? ` · ${o.party}` : ""}</span>
                     </span>
                   </Link>
                 </li>
@@ -292,7 +292,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
           <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><I.people className="h-5 w-5" /></span>
           <span className="min-w-0 flex-1">
             <span className="block text-[16px] font-bold">{lang === "fr" ? "Listes à suivre" : "Follow packs"}</span>
-            <span className="block truncate text-[13px] text-muted">{lang === "fr" ? "Le Gouvernement, l'Assemblée, vos élus… en un geste" : "The Government, the Assembly, your officials… in one tap"}</span>
+            <span className="block text-[13px] leading-snug text-muted">{lang === "fr" ? "Le Gouvernement, l'Assemblée, vos élus… en un geste" : "The Government, the Assembly, your officials… in one tap"}</span>
           </span>
         </Link>
       )}
@@ -301,7 +301,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
           <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-orange-soft text-orange"><I.check className="h-5 w-5" /></span>
           <span className="min-w-0 flex-1">
             <span className="block text-[16px] font-bold">{lang === "fr" ? "Notes de contexte" : "Context notes"}</span>
-            <span className="block truncate text-[13px] text-muted">{lang === "fr" ? "Aidez à vérifier les publications, en toute neutralité" : "Help check posts, neutrally"}</span>
+            <span className="block text-[13px] leading-snug text-muted">{lang === "fr" ? "Aidez à vérifier les publications, en toute neutralité" : "Help check posts, neutrally"}</span>
           </span>
         </Link>
       )}
@@ -317,7 +317,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
                     <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><u.Icon className="h-[18px] w-[18px]" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[16px] font-bold">{u.title}</span>
-                      <span className="block truncate text-[13px] text-muted">{u.sub}</span>
+                      <span className="block line-clamp-2 text-[13px] leading-snug text-muted">{u.sub}</span>
                     </span>
                   </Link>
                 </li>
@@ -353,8 +353,8 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
                 <Link href={`/elus/${o.id}`} className="tap-row flex items-center gap-3 px-4 py-2.5">
                   <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-green-soft text-green-deep"><I.landmark className="h-5 w-5" /></span>
                   <span className="min-w-0">
-                    <span className="block truncate text-[15px] font-bold">{o.full_name}</span>
-                    <span className="block truncate text-[13px] text-muted">{officialTitle(o.title, lang) ?? t.officials.mandates[o.mandate]}</span>
+                    <span className="block line-clamp-2 text-[15px] font-bold leading-snug">{o.full_name}</span>
+                    <span className="block line-clamp-2 text-[13px] leading-snug text-muted">{officialTitle(o.title, lang) ?? t.officials.mandates[o.mandate]}</span>
                   </span>
                 </Link>
               </li>

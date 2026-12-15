@@ -50,7 +50,7 @@ export function CodeStep({ email, lang, onDone, onResend, onBack, signup }: { em
   return (
     <form ref={form} noValidate onSubmit={submit} className="flex flex-col gap-4">
       <p className="text-[15px] text-muted">
-        {t.auth.codeSent} <b className="break-all text-ink">{byPhone ? formatPhone(email) : email}</b>{byPhone ? (fr ? " par WhatsApp ou SMS" : " by WhatsApp or SMS") : ""}.
+        {t.auth.codeSent} <b className="inline-block max-w-full break-all align-bottom text-ink">{byPhone ? formatPhone(email) : email}</b>{byPhone ? (fr ? " par WhatsApp ou SMS" : " by WhatsApp or SMS") : ""}.
       </p>
       <label>
         <span className="label">{byPhone ? (fr ? "Code reçu" : "Code received") : t.auth.code}</span>
