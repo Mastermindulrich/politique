@@ -47,6 +47,8 @@ export async function POST(req: NextRequest) {
   } catch {
     return new NextResponse(null, { status: 400 });
   }
+  // "null", a number or a list parse fine but are not a report.
+  if (!body || typeof body !== "object" || Array.isArray(body)) return new NextResponse(null, { status: 400 });
   const kind = body.kind === "diagnostic" ? "diagnostic" : body.kind === "metric" ? "metric" : null;
   if (!kind || !body.report || typeof body.report !== "object") return new NextResponse(null, { status: 400 });
   const build = `${String(body.version ?? "?").slice(0, 12)} (${String(body.build ?? "?").slice(0, 8)})`;

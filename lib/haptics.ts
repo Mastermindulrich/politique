@@ -73,6 +73,15 @@ let engine: Promise<((style: Style) => void) | null> | null = null;
  * "is available": that answer can be wrong, and a wrong no left the whole app silent for ever.
  * Each route is simply tried, and the first that answers is kept.
  */
+/** Chrome refuses (and logs an error for) a buzz before the first tap on the page, e.g. a
+ * sheet that opens by itself on /partager: skip it until the person has touched the page. */
+function webVibrate(style: Style) {
+  if (typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return;
+  const ua = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
+  if (ua && !ua.hasBeenActive) return;
+  navigator.vibrate(WEB_MS[style]);
+}
+
 function resolve(): Promise<((style: Style) => void) | null> {
   if (engine) return engine;
   const cap = bridge();
@@ -82,7 +91,7 @@ function resolve(): Promise<((style: Style) => void) | null> {
     const canVibrate =
       typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
     engine = Promise.resolve(
-      canVibrate ? (style: Style) => void navigator.vibrate(WEB_MS[style]) : null,
+      canVibrate ? (style: Style) => webVibrate(style) : null,
     );
     return engine;
   }
@@ -111,8 +120,7 @@ function resolve(): Promise<((style: Style) => void) | null> {
             return stock.impact({ style: IMPACT[style] });
           })
           .catch(() => {
-            if (typeof navigator?.vibrate === "function")
-              navigator.vibrate(WEB_MS[style]);
+            webVibrate(style);
           });
       };
     })
