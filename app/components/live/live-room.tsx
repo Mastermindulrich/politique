@@ -811,7 +811,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   const round = "tap flex h-11 w-11 flex-none items-center justify-center rounded-full";
 
   return (
-    <div className="kb-fit fixed inset-0 z-[60] flex bg-black text-white" role="region" aria-label={t.live}>
+    <div data-covers-bar className="kb-fit fixed inset-0 z-[60] flex bg-black text-white" role="region" aria-label={t.live}>
       {leaving && (
         <p className="absolute inset-0 flex items-center justify-center" aria-live="polite"><Spinner /></p>
       )}

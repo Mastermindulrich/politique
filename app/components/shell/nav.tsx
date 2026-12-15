@@ -12,6 +12,7 @@ import { t as dict } from "@/lib/i18n";
 import { site } from "@/lib/content";
 import { useUnread } from "@/lib/unread-store";
 import { useScrollFade } from "./scroll-fade";
+import { watchBarCover } from "@/lib/bar-cover";
 import { useNativeTabBar, type NativeCell } from "./native-tab-bar";
 import { Composer } from "../composer";
 import { LangSwitch } from "../lang-switch";
@@ -365,6 +366,8 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
   const cells = list.length + (extra ? 1 : 0);
   // Reading down a page, the bar fades away where it floats and comes back on the way up.
   useScrollFade(track, pathname);
+  // One rule for when the bar is on screen at all (lib/bar-cover.ts): keeps html.bar-covered current.
+  useEffect(() => watchBarCover(() => {}), []);
 
   const tab = list.findIndex((it) => active(pathname, it));
   const current = tab >= 0 ? tab : extra?.on ? list.length : -1;
