@@ -6,6 +6,11 @@ import { APP_ID } from "./read.mjs";
 
 const words = readFileSync(new URL("./mode.txt", import.meta.url), "utf8").trim().split(/\s+/);
 
+if (words[1] === "find") {
+  const found = await all(`/v1/betaTesters?filter[email]=${encodeURIComponent(words[2])}&include=betaGroups&limit=50`);
+  log("FIND", found.length ? found.map((t) => ({ id: t.id, ...t.attributes, groups: t.relationships?.betaGroups?.data?.map((g) => g.id) })) : "no tester with that e-mail");
+  process.exit(0);
+}
 if (words[1] === "add") {
   const [, , email, groupId] = words;
   const found = await all(`/v1/betaTesters?filter[email]=${encodeURIComponent(email)}&filter[apps]=${APP_ID}`);
