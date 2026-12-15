@@ -8,6 +8,7 @@ import { InAppShell } from "./components/shell/in-app";
 import { BootPrefs } from "./components/shell/boot-prefs";
 import { BOOT_PREFS } from "@/lib/boot-prefs";
 import { OfflineStrip } from "./components/shell/offline-strip";
+import { VersionWatch } from "./components/shell/version-watch";
 import { Telemetry } from "./components/shell/telemetry";
 import { AppUpdateGate } from "./components/shell/app-update";
 import { KeyboardAware } from "./components/shell/keyboard-aware";
@@ -101,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BootPrefs />
         <InAppShell />
         <OfflineStrip />
+        <VersionWatch />
         <Telemetry />
         <AppUpdateGate />
         <KeyboardAware />

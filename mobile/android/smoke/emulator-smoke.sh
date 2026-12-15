@@ -3,8 +3,8 @@
 # .github/workflows/mobile.yml). It is the only time the app is seen running before a real phone:
 # install, launch, the site on screen and what runs inside it, a politique-ci.com link, the connection
 # lost and back (the site must return by itself), a text shared from another app, the share
-# sheet's choice between the feed and chats,
-# back on the first screen, dark mode, bigger text, turned sideways, killed in the background for
+# sheet's choice between the feed and chats, back on the first screen, back closing a sheet
+# without a reload, dark mode, bigger text, turned sideways, killed in the background for
 # lack of memory, the page's own process ended, how Android saw the app's processes end, and what
 # the app declares to Android.
 #
@@ -238,6 +238,39 @@ for i in 1 2 3 4; do adb shell input keyevent KEYCODE_BACK; sleep 1; done
 sleep 2
 [ -n "$(pid)" ] || fail "the app process ended after back on the first screen (it should only step aside)"
 shot 06-back-to-home-screen
+
+note "== Back closes a sheet, without loading the page again"
+# A sheet is a step in the page's history; Android's back takes it out (lib/back.ts). The sheet
+# must close, the page stay on its address and keep its load time (performance.timeOrigin): a
+# new time means the whole page loaded again, seconds of white screen on a 2 GB phone on 3G.
+# Signed out, the sheet is the community rules on the 2nd step of /inscription (sheet-back.mjs).
+adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/inscription" -n "$PKG/.MainActivity" > "$OUT/sheet-start.txt" 2>&1
+if JSON=$(wait_page "inscription" 30) && command -v node >/dev/null; then
+  sleep 3
+  page > "$OUT/page-sheet.json"
+  BEFORE=$(node "$(dirname "$0")/sheet-back.mjs" "$OUT/page-sheet.json" open 2>&1)
+  note "sheet open: $BEFORE"
+  shot 06b-sheet-open
+  if echo "$BEFORE" | grep -q '"dialogs":[1-9]'; then
+    adb shell input keyevent KEYCODE_BACK
+    sleep 3
+    shot 06c-sheet-closed
+    [ -n "$(pid)" ] || fail "the app closed on back from a sheet (the page should close the sheet)"
+    page > "$OUT/page-sheet.json"
+    AFTER=$(node "$(dirname "$0")/sheet-back.mjs" "$OUT/page-sheet.json" state 2>&1)
+    note "after back: $AFTER"
+    field() { echo "$1" | sed -n "s/.*\"$2\":\([^,}]*\).*/\1/p"; }
+    [ "$(field "$AFTER" dialogs)" = "0" ] || fail "back did not close the sheet"
+    [ "$(field "$AFTER" at)" = "$(field "$BEFORE" at)" ] || fail "back from a sheet left the page ($(field "$BEFORE" at) -> $(field "$AFTER" at))"
+    [ "$(field "$AFTER" origin)" = "$(field "$BEFORE" origin)" ] || fail "back from a sheet loaded the whole page again"
+  else
+    fail "no sheet could be opened on /inscription (see the note above and 06b-sheet-open.png)"
+  fi
+else
+  fail "/inscription did not open in the app"
+fi
+adb shell input keyevent KEYCODE_HOME
+sleep 1
 
 note "== Text shared from another app"
 # The emulator's own dialogs (a launcher "not responding") would sit on top of the sheet.

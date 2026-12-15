@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { BAR_COVERED } from "@/lib/bar-cover";
 
 /** Pixels of scrolling for a full fade: the bar goes and comes back under the finger, not on a timer. */
 const FADE = 80;
@@ -54,6 +55,8 @@ export function useScrollFade(ref: React.RefObject<HTMLElement | null>, key: str
     // behind by a screen that is gone must never pin the bar for good.
     const covered = () => {
       const c = html.classList;
+      // The one rule for layers over the screen (lib/bar-cover.ts), kept up to date by the bar.
+      if (c.contains(BAR_COVERED)) return true;
       if (c.contains("kb-open") && document.activeElement && document.activeElement !== document.body) return true;
       if (c.contains("overlay-open") && document.body.style.position === "fixed") return true;
       if (c.contains("chat-open") && document.querySelector(".chat-viewport")) return true;

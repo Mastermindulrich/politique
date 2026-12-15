@@ -3,6 +3,7 @@
 import { useCallback, useTransition } from "react";
 import { unstable_rethrow } from "next/navigation";
 import { useToast } from "@/app/components/ui/toast";
+import { markStale } from "@/lib/site-version";
 
 /**
  * What went wrong when a server action did not answer: the phone lost its connection, the site was
@@ -90,6 +91,8 @@ export function useSafeTransition(): [
           unstable_rethrow(e);
           let f = failureOf(e);
           if (f === "server" && (await sessionEnded())) f = "signedOut";
+          // The next link tapped loads its page whole, with the new code (lib/site-version.ts).
+          if (f === "updated") markStale();
           console.error("[action]", e);
           try {
             onFail?.(f);
@@ -118,6 +121,7 @@ export async function attempt<T>(p: Promise<T> | (() => Promise<T>)): Promise<T 
     return await (typeof p === "function" ? p() : p);
   } catch (e) {
     unstable_rethrow(e);
+    if (failureOf(e) === "updated") markStale();
     console.error("[action]", e);
     return null;
   }

@@ -49,8 +49,8 @@ export function Tile({ href, icon, title, value, hint, tone = "green" }: { href:
       <span className={`flex h-9 w-9 items-center justify-center rounded-full ${c}`}><Icon className="h-[18px] w-[18px]" /></span>
       <span className="min-w-0">
         <span className="block text-[14px] font-bold leading-tight">{title}</span>
-        {value && <span className="mt-0.5 block truncate font-display text-[18px] font-bold leading-tight">{value}</span>}
-        {hint && <span className="mt-0.5 block truncate text-[12px] leading-snug text-muted">{hint}</span>}
+        {value && <span className="mt-0.5 block break-words font-display text-[18px] font-bold leading-tight">{value}</span>}
+        {hint && <span className="mt-0.5 block line-clamp-2 text-[12px] leading-snug text-muted">{hint}</span>}
       </span>
     </Link>
   );

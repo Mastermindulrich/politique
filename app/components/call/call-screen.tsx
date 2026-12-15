@@ -261,7 +261,7 @@ export function CallScreen(p: CallScreenProps) {
 
   return (
     <>
-      <div role="dialog" aria-modal={!mini} aria-label={view.video ? t.videoCall : t.voiceCall} className={wrap}>
+      <div role="dialog" aria-modal={!mini} data-covers-bar={mini ? "false" : ""} aria-label={view.video ? t.videoCall : t.voiceCall} className={wrap}>
         <div ref={setPanelRef} className={panel} onClick={mini ? undefined : onStage} title={mini ? t.expand : undefined}>
           {/* Their video fills the screen; mine does before they answer, or after a swap. */}
           {bigRemote && <FitVideo remote stream={remote} tick={remoteTick} fit={view.remoteScreen ? "contain" : "cover"} className={bigVideo} />}

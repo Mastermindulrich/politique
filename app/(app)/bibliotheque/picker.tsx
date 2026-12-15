@@ -82,7 +82,7 @@ export function LibraryPicker({ items, lang }: { items: PickerItem[]; lang: "fr"
             <label className="flex min-h-[52px] cursor-pointer items-center gap-3 px-3.5 py-2.5">
               <input type="checkbox" checked={chosen.has(i.id)} onChange={() => toggle(i.id)} className="h-5 w-5 flex-none accent-green" />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-semibold">{i.title}</span>
+                <span className="block line-clamp-2 text-[15px] font-semibold leading-snug">{i.title}</span>
                 <span className="block text-[12px] text-muted">PDF · {fileSize(i.bytes, lang)} · {i.pages} pages</span>
               </span>
             </label>

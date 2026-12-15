@@ -27,6 +27,10 @@ on:
         description: "Upload the iPhone build to TestFlight (only after the owner's OK)"
         type: boolean
         default: false
+      android_only:
+        description: "Android build and both emulator phone tests only, no iPhone build (the Android health check uses this)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["mobile/**", ".github/workflows/mobile.yml"]
@@ -49,8 +53,10 @@ jobs:
   #   - files under mobile/ios     -> iPhone build check (Mac)
   #   - any other mobile/ change   -> Android build only (also after a merge to main)
   # The two emulator phone tests run on a manual run, or with the "full-check" label on the PR.
-  # The label "ios-build" forces the iPhone check; "full-check" forces everything.
-  # A manual run (workflow_dispatch) always builds everything, and is the only way to upload.
+  # The label "ios-build" forces the iPhone check; "full-check" forces everything; "android-check"
+  # runs the Android build and both emulator phone tests without the Mac.
+  # A manual run (workflow_dispatch) builds everything, and is the only way to upload; with
+  # "android_only" ticked it runs the Android build and the emulator phone tests alone.
   changes:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -68,7 +74,12 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
           LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          ANDROID_ONLY: ${{ github.event.inputs.android_only }}
+          UPLOAD: ${{ github.event.inputs.upload_testflight }}
         run: |
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$ANDROID_ONLY" = "true" ] && [ "$UPLOAD" != "true" ]; then
+            echo "android=true" >> "$GITHUB_OUTPUT"; echo "ios=false" >> "$GITHUB_OUTPUT"; echo "emulators=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           if [ "$EVENT" = "workflow_dispatch" ]; then
             echo "android=true" >> "$GITHUB_OUTPUT"; echo "ios=true" >> "$GITHUB_OUTPUT"; echo "emulators=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
@@ -80,6 +91,7 @@ jobs:
           [ "$EVENT" = "push" ] && ios=false
           case ",$LABELS," in *,ios-build,*) ios=true;; esac
           case ",$LABELS," in *,full-check,*) ios=true; android=true; emulators=true;; esac
+          case ",$LABELS," in *,android-check,*) android=true; emulators=true;; esac
           echo "android=$android" >> "$GITHUB_OUTPUT"; echo "ios=$ios" >> "$GITHUB_OUTPUT"; echo "emulators=$emulators" >> "$GITHUB_OUTPUT"
           echo "android=$android ios=$ios emulators=$emulators"
 

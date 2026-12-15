@@ -795,6 +795,13 @@ html.native-tabbar .tabbar-track {
   opacity: 0 !important;
 }
 
+/* A layer over the whole screen (a call, a sheet, a conversation, a live...: lib/bar-cover.ts) takes
+   the tab bar away, on the page as in Apple's glass bar, so the two always agree. Not during the
+   guided tour: it lights the bar's own tabs through its spotlight. */
+html.bar-covered:not(.guide-open) .tabbar {
+  visibility: hidden;
+}
+
 /* While the keyboard is up, the bars at the bottom of the screen step out of the way. */
 html.kb-open .hide-with-keyboard {
   display: none;
