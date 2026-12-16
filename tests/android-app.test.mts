@@ -450,3 +450,28 @@ test("the emulator closes a sheet with Android's back and checks the page did no
   const inPage = probe.slice(probe.indexOf("const STATE"), probe.indexOf("const out"));
   assert.doesNotMatch(inPage, /\?\./);
 });
+
+test("the emulator checks the page follows the phone's dark mode, at launch and with the app open", () => {
+  const script = read("mobile/android/smoke/emulator-smoke.sh");
+  assert.match(script, /dark-mode\.mjs/);
+  assert.match(script, /the page is not dark when the app starts in dark mode/);
+  assert.match(script, /the page stayed dark when dark mode was turned off with the app open/);
+  assert.match(script, /the page loaded again when dark mode changed/);
+  // The activity handles a dark mode change itself: no restart, so the web view must pass it on.
+  assert.match(read("mobile/android/app/src/main/AndroidManifest.xml"), /configChanges="[^"]*uiMode/);
+  const probe = read("mobile/android/smoke/dark-mode.mjs");
+  assert.match(probe, /prefers-color-scheme: dark/);
+  // Chrome 83 web views: no optional chaining in the code sent to the page.
+  const inPage = probe.slice(probe.indexOf("const expression"), probe.indexOf("const answer"));
+  assert.doesNotMatch(inPage, /\?\./);
+});
+
+test("old web views are told the phone's dark mode (they ignore the app theme)", () => {
+  const main = read("mobile/android/app/src/main/java/com/politiqueci/app/MainActivity.java");
+  // At launch and on every dark mode change (the activity handles uiMode itself).
+  assert.equal(main.match(/darkForOldWebView\(/g)?.length, 3);
+  // Only where the new model is missing, and only the site's own dark look, never auto-darkening.
+  assert.match(main, /isFeatureSupported\(WebViewFeature\.ALGORITHMIC_DARKENING\)\) return;/);
+  assert.match(main, /DARK_STRATEGY_WEB_THEME_DARKENING_ONLY/);
+  assert.doesNotMatch(main, /USER_AGENT_DARKENING/);
+});
