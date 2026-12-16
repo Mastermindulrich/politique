@@ -379,9 +379,26 @@ shot 08-dark
 adb shell cmd uimode night no > /dev/null 2>&1
 
 note "== Bigger text (130 %)"
+# Set while the app is open, as people do: the app must pass it to the page at once
+# (MainActivity.onConfigurationChanged -> textZoom), and the page must still fit the screen.
+# font-checks.mjs measures the text's real size and looks for anything past the right edge, on the
+# first screen and on the sign-up form, the two pages a newcomer always sees.
 adb shell settings put system font_scale 1.3
 sleep 4
 shot 09-font-130
+for path in rejoindre inscription; do
+  adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/$path" -n "$PKG/.MainActivity" > /dev/null 2>&1
+  if wait_page "$path" 30 > /dev/null && command -v node >/dev/null; then
+    sleep 3
+    shot "09-font-130-$path"
+    page > "$OUT/page-font-$path.json"
+    node "$(dirname "$0")/font-checks.mjs" "$OUT/page-font-$path.json" 130 > "$OUT/font-checks-$path.txt" 2>&1
+    tee -a "$OUT/summary.txt" < "$OUT/font-checks-$path.txt"
+    grep -q "^FAIL" "$OUT/font-checks-$path.txt" && fail "text at 130 % on /$path: $(grep '^FAIL' "$OUT/font-checks-$path.txt" | tr '\n' ' ')"
+  else
+    fail "/$path did not open in the app with the text at 130 %"
+  fi
+done
 adb shell settings put system font_scale 1.0
 
 note "== Turned sideways"
