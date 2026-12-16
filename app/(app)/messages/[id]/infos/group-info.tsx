@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { useCalls } from "@/app/components/call/call-provider";
+import { useCalls } from "@/app/components/call/call-context";
 import { CallIcons } from "@/app/components/call/call-parts";
 import { Avatar } from "@/app/components/ui/avatar";
 import { NameBadge } from "@/app/components/ui/badge";

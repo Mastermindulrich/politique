@@ -2,7 +2,7 @@
 
 import { callText } from "@/lib/call-i18n";
 import type { Peer } from "@/lib/call-actions";
-import { useCalls } from "./call-provider";
+import { useCalls } from "./call-context";
 import { CallIcons } from "./call-parts";
 
 /** Phone and camera buttons in a one-to-one conversation's header. Hidden when calls are off. */
