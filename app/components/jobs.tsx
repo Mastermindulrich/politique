@@ -10,7 +10,7 @@ import { haptic } from "@/lib/haptics";
 import { applyToOpportunity, cvLink, reportOpportunity, saveOpportunity, setApplicationStatus, setOpportunityOpen, withdrawApplication } from "@/lib/jobs-actions";
 import { joinHref } from "@/lib/join";
 import { useSafeTransition } from "@/lib/safe-transition";
-import { supabaseBrowser } from "@/lib/supabase/client";
+import { browserClient } from "@/lib/supabase/lazy";
 import { I } from "./ui/icons";
 import { ActionSheet } from "./ui/sheet";
 import { SendToChatSheet } from "./share/send-to-chat";
@@ -136,12 +136,12 @@ export function ApplyForm({ id, organisation, userId, phone, lang }: { id: strin
       if (file) {
         const ext = (file.name.split(".").pop() || "pdf").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5) || "pdf";
         cvPath = `${userId}/${id}-${Date.now()}.${ext}`;
-        const { error: up } = await supabaseBrowser().storage.from("politique-cv").upload(cvPath, file, { contentType: file.type, upsert: false });
+        const { error: up } = await (await browserClient()).storage.from("politique-cv").upload(cvPath, file, { contentType: file.type, upsert: false });
         if (up) return setError("upload");
       }
       const r = await applyToOpportunity({ id, message, phone: tel, cvPath, cvName: file?.name.slice(0, 200) });
       if (!r.ok) {
-        if (cvPath) void supabaseBrowser().storage.from("politique-cv").remove([cvPath]);
+        if (cvPath) void browserClient().then((sb) => sb.storage.from("politique-cv").remove([cvPath]));
         return setError(APPLY_ERRORS[r.error] ? r.error : "failed");
       }
       haptic("success");
