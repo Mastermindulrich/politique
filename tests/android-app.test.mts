@@ -450,3 +450,18 @@ test("the emulator closes a sheet with Android's back and checks the page did no
   const inPage = probe.slice(probe.indexOf("const STATE"), probe.indexOf("const out"));
   assert.doesNotMatch(inPage, /\?\./);
 });
+
+test("the emulator checks the page follows the phone's dark mode, at launch and with the app open", () => {
+  const script = read("mobile/android/smoke/emulator-smoke.sh");
+  assert.match(script, /dark-mode\.mjs/);
+  assert.match(script, /the page is not dark when the app starts in dark mode/);
+  assert.match(script, /the page stayed dark when dark mode was turned off with the app open/);
+  assert.match(script, /the page loaded again when dark mode changed/);
+  // The activity handles a dark mode change itself: no restart, so the web view must pass it on.
+  assert.match(read("mobile/android/app/src/main/AndroidManifest.xml"), /configChanges="[^"]*uiMode/);
+  const probe = read("mobile/android/smoke/dark-mode.mjs");
+  assert.match(probe, /prefers-color-scheme: dark/);
+  // Chrome 83 web views: no optional chaining in the code sent to the page.
+  const inPage = probe.slice(probe.indexOf("const expression"), probe.indexOf("const answer"));
+  assert.doesNotMatch(inPage, /\?\./);
+});

@@ -372,10 +372,42 @@ adb shell run-as "$PKG" rm -f shared_prefs/politique.shared.xml > /dev/null 2>&1
 adb shell rm -f /data/local/tmp/politique-smoke.xml > /dev/null 2>&1 || true
 
 note "== Dark mode"
+# Signed out, the page follows the phone's setting (no look chosen in the app). It must be dark when
+# the app starts in dark mode, and change with the phone when the member flips dark mode from the
+# quick settings while the app is open: same process, same page (the activity handles uiMode itself,
+# so nothing is reloaded), only the web view telling the page (prefers-color-scheme) (dark-mode.mjs).
+# A page that stays white in dark mode is a white flash at night on a phone at full brightness.
+look() { page > "$OUT/page-look.json"; node "$(dirname "$0")/dark-mode.mjs" "$OUT/page-look.json" 2>&1 | head -1; }
+is_dark() { echo "$1" | grep -qE '^dark .*lum=0\.([0-2][0-9])'; }
+is_light() { echo "$1" | grep -qE '^light .*lum=(1\.00|0\.[3-9][0-9])'; }
 adb shell cmd uimode night yes > /dev/null 2>&1
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null 2>&1
-sleep 6
-shot 08-dark
+if wait_page "www.politique-ci.com" 30 > /dev/null; then
+  sleep 4
+  LOOK=$(look)
+  note "started in dark mode: $LOOK"
+  is_dark "$LOOK" || fail "the page is not dark when the app starts in dark mode ($LOOK)"
+  shot 08-dark
+  BEFORE_PID=$(pid)
+  BEFORE_ORIGIN=$(echo "$LOOK" | grep -oE 'origin=[0-9.]+')
+  adb shell cmd uimode night no > /dev/null 2>&1
+  sleep 4
+  LOOK=$(look)
+  note "dark mode off, app open: $LOOK"
+  is_light "$LOOK" || fail "the page stayed dark when dark mode was turned off with the app open ($LOOK)"
+  shot 08b-light-live
+  adb shell cmd uimode night yes > /dev/null 2>&1
+  sleep 4
+  LOOK=$(look)
+  note "dark mode on again, app open: $LOOK"
+  is_dark "$LOOK" || fail "the page stayed light when dark mode was turned on with the app open ($LOOK)"
+  shot 08c-dark-live
+  [ "$(pid)" = "$BEFORE_PID" ] || fail "the app restarted when dark mode changed"
+  [ -z "$BEFORE_ORIGIN" ] || echo "$LOOK" | grep -q "$BEFORE_ORIGIN" || fail "the page loaded again when dark mode changed ($BEFORE_ORIGIN, now $LOOK)"
+else
+  fail "the site did not show when the app started in dark mode"
+  shot 08-dark
+fi
 adb shell cmd uimode night no > /dev/null 2>&1
 
 note "== Bigger text (130 %)"
