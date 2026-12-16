@@ -23,6 +23,8 @@ import androidx.annotation.NonNull;
 import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.webkit.WebSettingsCompat;
+import androidx.webkit.WebViewFeature;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.CapConfig;
 import java.io.InputStream;
@@ -117,6 +119,7 @@ public class MainActivity extends BridgeActivity {
         // The page has its own pull-to-refresh; the stretch of a native list would fight it.
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.getSettings().setTextZoom(textZoom(getResources().getConfiguration()));
+        darkForOldWebView(web, night(getResources().getConfiguration()));
         Start.tuned(this, web.getSettings());
         // "Add a photo" opens Android's photo picker; everything else stays Capacitor's (MediaChrome.java).
         try {
@@ -361,7 +364,31 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
-        if (bridge != null && bridge.getWebView() != null) bridge.getWebView().getSettings().setTextZoom(textZoom(newConfig));
+        if (bridge != null && bridge.getWebView() != null) {
+            bridge.getWebView().getSettings().setTextZoom(textZoom(newConfig));
+            darkForOldWebView(bridge.getWebView(), night(newConfig));
+        }
+    }
+
+    /**
+     * Tells the page the phone is in dark mode on web views older than about Chrome 105 (the ones
+     * phones that never update keep, like Android 11's Chrome 83). Those only report
+     * prefers-color-scheme: dark under their "force dark" setting, which an app theme alone does
+     * not turn on: the site stayed white at night there (seen on the emulator, December 2026).
+     * "Web theme only" means the site's own dark look, never Chrome's automatic darkening. Newer
+     * web views (ALGORITHMIC_DARKENING) follow the app's DayNight theme by themselves: left alone.
+     */
+    @SuppressWarnings("deprecation")
+    private static void darkForOldWebView(WebView web, boolean dark) {
+        try {
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) return;
+            if (!WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK)
+                    || !WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK_STRATEGY)) return;
+            WebSettingsCompat.setForceDarkStrategy(web.getSettings(), WebSettingsCompat.DARK_STRATEGY_WEB_THEME_DARKENING_ONLY);
+            WebSettingsCompat.setForceDark(web.getSettings(), dark ? WebSettingsCompat.FORCE_DARK_ON : WebSettingsCompat.FORCE_DARK_OFF);
+        } catch (RuntimeException e) {
+            // A web view that refuses: the page stays in its light look, as before.
+        }
     }
 
     /** Android stopped the web view's process (low memory, or it crashed): start the screen again instead of a dead white page. */
