@@ -367,7 +367,10 @@ function TabTrack({ list, pathname, extra }: { list: Item[]; pathname: string; e
   // Reading down a page, the bar fades away where it floats and comes back on the way up.
   useScrollFade(track, pathname);
   // One rule for when the bar is on screen at all (lib/bar-cover.ts): keeps html.bar-covered current.
-  useEffect(() => watchBarCover(() => {}), []);
+  useEffect(() => {
+    const stop = watchBarCover(() => {});
+    return stop;
+  }, []);
 
   const tab = list.findIndex((it) => active(pathname, it));
   const current = tab >= 0 ? tab : extra?.on ? list.length : -1;
