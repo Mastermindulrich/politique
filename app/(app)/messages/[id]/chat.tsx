@@ -1551,7 +1551,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
         if (!shown.length) return null;
         return (
           <PhotoViewer
-            images={shown.map((a) => ({ url: urls[a.path], alt: a.name }))}
+            images={shown.map((a) => ({ url: urls[a.path], alt: a.name, light: a.preview ? urls[copyPath(a.path)] : null }))}
             index={at}
             lang={lang}
             onClose={() => setViewing(null)}

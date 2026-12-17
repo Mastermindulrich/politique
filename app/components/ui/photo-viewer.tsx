@@ -5,8 +5,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { haptic } from "@/lib/haptics";
 import { useOverlayHistory, useScrollLock } from "./sheet";
+import { useCalls } from "../call/call-context";
 
-export type Shot = { url: string; alt?: string | null };
+/** `light`: a smaller copy of the same photo (display copy), shown while the full one is not needed. */
+export type Shot = { url: string; alt?: string | null; light?: string | null };
 
 type Lang = "fr" | "en";
 
@@ -19,6 +21,15 @@ const MAX_ZOOM = 4;
 const TAP_ZOOM = 2.5;
 /** How far the photo must be pulled down before letting go closes the viewer. */
 const CLOSE_DISTANCE = 110;
+
+/**
+ * Memory (2026-12-17, a video call that died when a photo was opened): an iPhone photo of 24
+ * megapixels takes about 100 MB once decoded, and the viewer used to put every photo of the
+ * message on the page at full size at once. On top of a video call, iOS then killed the page to
+ * free memory, the app reloaded it and the call was lost. Now only the photo on screen and its two
+ * neighbours have an <img>; the neighbours show the light copy; and during a call the photo on
+ * screen shows the light copy too, until the person zooms in.
+ */
 
 /**
  * Full-screen photos, the way the phone's own gallery shows them: swipe sideways between them,
@@ -52,6 +63,7 @@ export function PhotoViewer({
   const pager = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const opened = useRef(false);
+  const { busy: inCall } = useCalls();
 
   useEffect(() => setMounted(true), []);
   const showRef = useRef(onShow);
@@ -123,7 +135,15 @@ export function PhotoViewer({
         className={`flex h-full w-full snap-x snap-mandatory overscroll-contain ${zoomed ? "overflow-hidden" : "overflow-x-auto"} no-scrollbar`}
       >
         {images.map((m, i) => (
-          <Slide key={`${m.url}-${i}`} shot={m} pager={pager} onDrag={drag} onDragEnd={dragEnd} onZoom={(on) => i === cur && setZoomed(on)} />
+          <Slide
+            key={`${m.url}-${i}`}
+            shot={m}
+            show={Math.abs(i - cur) <= 1 ? (i === cur ? (inCall ? "light-until-zoom" : "full") : "light") : "none"}
+            pager={pager}
+            onDrag={drag}
+            onDragEnd={dragEnd}
+            onZoom={(on) => i === cur && setZoomed(on)}
+          />
         ))}
       </div>
 
@@ -182,12 +202,15 @@ type Pose = { scale: number; x: number; y: number };
  */
 function Slide({
   shot,
+  show,
   pager,
   onDrag,
   onDragEnd,
   onZoom,
 }: {
   shot: Shot;
+  /** Which picture to load: none (far from the one on screen), the light copy, or the original. */
+  show: "none" | "light" | "light-until-zoom" | "full";
   pager: React.RefObject<HTMLDivElement | null>;
   onDrag: (dy: number) => void;
   onDragEnd: (dy: number) => void;
@@ -195,6 +218,13 @@ function Slide({
 }) {
   const img = useRef<HTMLImageElement>(null);
   const pose = useRef<Pose>({ scale: 1, x: 0, y: 0 });
+  // Once magnified, the original stays (zooming back out must not swap the picture again).
+  const [sharp, setSharp] = useState(false);
+  const zoomed = (on: boolean) => {
+    if (on && !sharp) setSharp(true);
+    onZoom(on);
+  };
+  const src = show === "none" ? null : show === "full" || (show === "light-until-zoom" && sharp) ? shot.url : shot.light || shot.url;
   const points = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ dist: number; scale: number } | null>(null);
   const pan = useRef<{ x: number; y: number; from: Pose } | null>(null);
@@ -213,7 +243,7 @@ function Slide({
     const next = Math.min(MAX_ZOOM, Math.max(1, scale));
     pose.current = next === 1 ? { scale: 1, x: 0, y: 0 } : { ...pose.current, scale: next };
     paint(true);
-    onZoom(next > 1);
+    zoomed(next > 1);
   };
 
   const down = (e: React.PointerEvent) => {
@@ -241,7 +271,7 @@ function Slide({
       const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
       pose.current.scale = Math.min(MAX_ZOOM, Math.max(1, (pinch.current.scale * dist) / pinch.current.dist));
       paint(false);
-      onZoom(pose.current.scale > 1);
+      zoomed(pose.current.scale > 1);
       return;
     }
     if (pan.current) {
@@ -315,10 +345,11 @@ function Slide({
 
   return (
     <div className="flex h-full w-full flex-none snap-center items-center justify-center overflow-hidden">
-      <img
+      {src && <img
         ref={img}
-        src={shot.url}
+        src={src}
         alt={shot.alt ?? ""}
+        decoding="async"
         draggable={false}
         onPointerDown={down}
         onPointerMove={move}
@@ -326,7 +357,7 @@ function Slide({
         onPointerCancel={up}
         className="max-h-full max-w-full select-none object-contain"
         style={{ touchAction: "none" }}
-      />
+      />}
     </div>
   );
 }

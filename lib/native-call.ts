@@ -110,9 +110,46 @@ export async function initNativeCalls(on: { answer: (callId: string) => void; en
   return () => handles.forEach((h) => void h.then((x) => x.remove()).catch(() => {}));
 }
 
+/**
+ * CallKit calls this page answered, kept in localStorage. If the page dies during a call (iOS kills
+ * a page that uses too much memory and the app loads it again), the new page knows nothing of the
+ * call, but CallKit still shows it: the green camera in the Dynamic Island and the call screen with
+ * its timer stayed on for an hour and a half after the call itself was gone (2026-12-17). The new
+ * page ends those leftovers as soon as it starts (endStrayNativeCalls).
+ */
+const OWNED_KEY = "pq-callkit-calls";
+
+function owned(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(OWNED_KEY) || "[]");
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string").slice(-8) : [];
+  } catch {
+    return [];
+  }
+}
+
+function setOwned(ids: string[]) {
+  try {
+    if (ids.length) localStorage.setItem(OWNED_KEY, JSON.stringify(ids.slice(-8)));
+    else localStorage.removeItem(OWNED_KEY);
+  } catch {}
+}
+
+/** A call answered on the CallKit screen: remembered until the page ends it. */
+export function rememberNativeCall(callId: string) {
+  if (nativePlatform() !== "ios") return;
+  if (!owned().includes(callId)) setOwned([...owned(), callId]);
+}
+
 /** The page ended the call: close the CallKit call too. */
 export function endNativeCall(callId: string) {
+  setOwned(owned().filter((x) => x !== callId));
   void plugin().then((b) => b?.p.endCall({ callId }).catch(() => {}));
+}
+
+/** New page: end every CallKit call left by an earlier page, except the one being answered now. */
+export function endStrayNativeCalls(keep: string | null) {
+  for (const id of owned()) if (id !== keep) endNativeCall(id);
 }
 
 /** Sign-out: this iPhone stops ringing for the member. */
