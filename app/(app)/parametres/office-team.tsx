@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { haptic } from "@/lib/haptics";
-import { timeAgo } from "@/lib/i18n";
+import { RelTime } from "@/app/components/ui/rel-time";
 import { canManage, roleLabel, type OfficeRole } from "@/lib/office-acting";
 import { answerOfficeInvite, inviteOfficeMember, removeOfficeMember, setOfficeMemberRole } from "@/lib/office-actions";
 import { useSafeTransition } from "@/lib/safe-transition";
@@ -152,7 +152,7 @@ export function OfficeTeam({ data, lang }: { data: OfficeTeamData; lang: "fr" | 
               <Link href={`/u/${m.handle}`} className="block truncate text-[15px] font-semibold">{m.display_name}</Link>
               <p className="truncate text-[13px] text-muted">
                 @{m.handle}
-                {m.last_acted_at ? ` · ${fr ? "actif" : "active"} ${timeAgo(m.last_acted_at, lang)}` : ""}
+                {m.last_acted_at ? <> · {fr ? "actif" : "active"} <RelTime iso={m.last_acted_at} lang={lang} /></> : ""}
               </p>
             </div>
             <RoleChip role={m.role} fr={fr} />
@@ -188,7 +188,7 @@ export function OfficeTeam({ data, lang }: { data: OfficeTeamData; lang: "fr" | 
                   <p className="truncate text-[15px] font-semibold">{m.display_name}</p>
                   <p className="truncate text-[13px] text-muted">
                     {roleLabel(m.role, fr)} · {fr ? "en attente" : "waiting"}
-                    {m.invited_at ? ` · ${timeAgo(m.invited_at, lang)}` : ""}
+                    {m.invited_at ? <> · <RelTime iso={m.invited_at} lang={lang} /></> : ""}
                   </p>
                 </div>
                 {manager && (
@@ -256,7 +256,7 @@ export function OfficeTeam({ data, lang }: { data: OfficeTeamData; lang: "fr" | 
               <p className="min-w-0 flex-1 text-[14px] leading-snug">
                 <b>{a.actor_name ?? (fr ? "Compte supprimé" : "Deleted account")}</b> {said(a.action, fr)}
               </p>
-              <span className="flex-none text-[12px] text-muted">{timeAgo(a.created_at, lang)}</span>
+              <span className="flex-none text-[12px] text-muted"><RelTime iso={a.created_at} lang={lang} /></span>
             </div>
           ))}
         </div>
