@@ -4,7 +4,7 @@
 # install, launch, the site on screen and what runs inside it, a politique-ci.com link, the connection
 # lost and back (the site must return by itself), a text shared from another app, the share
 # sheet's choice between the feed and chats, back on the first screen, back closing a sheet
-# without a reload, dark mode, bigger text, turned sideways, killed in the background for
+# without a reload, dark mode (and the no connection screen at night), bigger text, turned sideways, killed in the background for
 # lack of memory, the page's own process ended, how Android saw the app's processes end, and what
 # the app declares to Android.
 #
@@ -404,6 +404,46 @@ if wait_page "www.politique-ci.com" 30 > /dev/null; then
   shot 08c-dark-live
   [ "$(pid)" = "$BEFORE_PID" ] || fail "the app restarted when dark mode changed"
   [ -z "$BEFORE_ORIGIN" ] || echo "$LOOK" | grep -q "$BEFORE_ORIGIN" || fail "the page loaded again when dark mode changed ($BEFORE_ORIGIN, now $LOOK)"
+  # The "no connection" screen at night: a member on 3G loses the network in bed, phone in dark mode.
+  # Whichever screen shows (the app's own offline.html, or the site's from its service worker), it
+  # must be dark too, not a white page at full brightness; and the site must come back by itself.
+  adb shell svc wifi disable > /dev/null 2>&1 || true
+  adb shell svc data disable > /dev/null 2>&1 || true
+  CUT=""
+  for i in $(seq 1 20); do if ! net_ok; then CUT=1; break; fi; sleep 1; done
+  if [ -z "$CUT" ]; then
+    note "(the emulator kept its connection with Wi-Fi and data off: night offline step skipped)"
+  else
+    adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/notifications" "$PKG" > /dev/null 2>&1
+    OFF=""
+    for i in $(seq 1 40); do
+      JSON=$(page)
+      if echo "$JSON" | grep -qE '"url": *"[^"]*offline\.html|"title": *"[^"]*(Pas de connexion|No connection)'; then OFF=1; break; fi
+      sleep 1
+    done
+    if [ -n "$OFF" ]; then
+      sleep 2
+      echo "$JSON" > "$OUT/page-look.json"
+      LOOK=$(node "$(dirname "$0")/dark-mode.mjs" "$OUT/page-look.json" 'offline\.html|politique-ci\.com' 2>&1 | head -1)
+      note "no connection screen at night: $LOOK"
+      is_dark "$LOOK" || fail "the no connection screen is not dark in dark mode ($LOOK)"
+    else
+      note "(no offline screen showed at night: $(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+    fi
+    shot 08d-offline-dark
+    adb shell svc wifi enable > /dev/null 2>&1 || true
+    adb shell svc data enable > /dev/null 2>&1 || true
+    for i in $(seq 1 60); do net_ok && break; sleep 1; done
+    BACK=""
+    for i in $(seq 1 45); do
+      JSON=$(page)
+      if echo "$JSON" | grep -q '"url": *"[^"]*www.politique-ci.com' && ! echo "$JSON" | grep -qE '"title": *"[^"]*(Pas de connexion|No connection)'; then BACK=1; break; fi
+      sleep 1
+    done
+    [ -n "$BACK" ] && note "site back after the night offline screen" || fail "the site did not come back after the night offline screen ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+  fi
+  adb shell svc wifi enable > /dev/null 2>&1 || true
+  adb shell svc data enable > /dev/null 2>&1 || true
 else
   fail "the site did not show when the app started in dark mode"
   shot 08-dark

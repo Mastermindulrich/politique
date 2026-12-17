@@ -3,16 +3,19 @@
 // chose a look (lib/boot-prefs.ts, in-app.tsx): the web view must tell it the phone's setting
 // (prefers-color-scheme), at launch and when the member flips dark mode while the app is open.
 //
-// usage: node dark-mode.mjs <http://127.0.0.1:9222/json answer, as a file>
+// usage: node dark-mode.mjs <http://127.0.0.1:9222/json answer, as a file> [page address pattern]
+// The pattern picks the page to read (default: the site; the night offline step also accepts the
+// app's own offline.html).
 // Prints one line: "<dark|light> bg=<r,g,b> lum=<0..1> origin=<performance.timeOrigin> theme=<data-theme>"
 // or "FAIL <why>". lum is the page background's brightness: under 0.3 is a dark page.
 // Needs Node 22 (WebSocket built in).
 import { readFileSync } from 'node:fs';
 
 const pages = JSON.parse(readFileSync(process.argv[2], 'utf8') || '[]');
-const target = (Array.isArray(pages) ? pages : []).find((p) => p.type === 'page' && /politique-ci\.com/.test(p.url || ''));
+const want = new RegExp(process.argv[3] || 'politique-ci\\.com');
+const target = (Array.isArray(pages) ? pages : []).find((p) => p.type === 'page' && want.test(p.url || ''));
 if (!target?.webSocketDebuggerUrl) {
-  console.log('FAIL no politique-ci.com page');
+  console.log(`FAIL no page matching ${want}`);
   process.exit(1);
 }
 const ws = new WebSocket(target.webSocketDebuggerUrl);
@@ -32,7 +35,7 @@ const expression = `(() => {
   const lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
   return [matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
     'bg=' + rgb.join(','), 'lum=' + lum.toFixed(2), 'origin=' + performance.timeOrigin,
-    'theme=' + (document.documentElement.getAttribute('data-theme') || 'system')].join(' ');
+    'theme=' + (document.documentElement.getAttribute('data-theme') || 'system'), 'title=' + JSON.stringify(document.title)].join(' ');
 })()`;
 const answer = await new Promise((ok) => {
   const t = setTimeout(() => ok(null), 10000);

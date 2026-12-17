@@ -457,6 +457,9 @@ test("the emulator checks the page follows the phone's dark mode, at launch and 
   assert.match(script, /the page is not dark when the app starts in dark mode/);
   assert.match(script, /the page stayed dark when dark mode was turned off with the app open/);
   assert.match(script, /the page loaded again when dark mode changed/);
+  // The "no connection" screen at night (offline.html or the service worker's) must be dark too.
+  assert.match(script, /the no connection screen is not dark in dark mode/);
+  assert.match(script, /dark-mode\.mjs" "\$OUT\/page-look\.json" 'offline/);
   // The activity handles a dark mode change itself: no restart, so the web view must pass it on.
   assert.match(read("mobile/android/app/src/main/AndroidManifest.xml"), /configChanges="[^"]*uiMode/);
   const probe = read("mobile/android/smoke/dark-mode.mjs");
