@@ -29,4 +29,5 @@ const rel = readFileSync("app/components/ui/rel-time.tsx", "utf8");
 assert.match(rel, /suppressHydrationWarning/);
 assert.match(rel, /useSyncExternalStore\(subscribe, \(\) => now, \(\) => 0\)/);
 assert.match(rel, /clearInterval/);
+assert.equal((rel.match(/key=\{t \? "c" : "s"\}/g) || []).length, 2, "RelTime and FullTime must remount after hydration");
 console.log("hydration-times: ok,", files.length, "files");

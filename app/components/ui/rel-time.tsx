@@ -10,6 +10,8 @@ import type { Lang } from "@/lib/content";
  * the server runs in UTC while the reader may be in Toronto. That mismatch is React error #418,
  * which throws away the server HTML and redraws the whole page. So these elements say
  * suppressHydrationWarning, and right after hydration they redraw with the reader's clock and zone.
+ * The key flips from "s" to "c" at that moment: React keeps the server's text on a suppressed
+ * mismatch and would not patch it when the client text is unchanged, so the element is remade.
  * One shared 30 s timer (only while such a time is on screen) also keeps "à l'instant" / "3 min"
  * true in a feed left open, as X does.
  */
@@ -47,7 +49,7 @@ export function RelTime({ iso, lang }: { iso: string; lang: Lang }) {
   const t = useNowTick();
   return (
     // The hover title (full date, reader's zone) is only added once the reader's clock is known.
-    <time dateTime={iso} title={t ? full(iso, lang) : undefined} suppressHydrationWarning>
+    <time key={t ? "c" : "s"} dateTime={iso} title={t ? full(iso, lang) : undefined} suppressHydrationWarning>
       {timeAgo(iso, lang, t || Date.now())}
     </time>
   );
@@ -55,9 +57,9 @@ export function RelTime({ iso, lang }: { iso: string; lang: Lang }) {
 
 /** Full date and time in the reader's own zone ("17 décembre 2026 à 19:04"). */
 export function FullTime({ iso, lang }: { iso: string; lang: Lang }) {
-  useNowTick();
+  const t = useNowTick();
   return (
-    <time dateTime={iso} suppressHydrationWarning>
+    <time key={t ? "c" : "s"} dateTime={iso} suppressHydrationWarning>
       {full(iso, lang)}
     </time>
   );
