@@ -434,11 +434,25 @@ done
 adb shell settings put system font_scale 1.0
 
 note "== Turned sideways"
-# The app handles rotation itself (configChanges): same process, same page, no reload.
+# The app handles rotation itself (configChanges): same process, same page, no reload (same
+# performance.timeOrigin, so a half-typed message survives), and the page must then use the wider
+# screen and still fit it, and fit again once the phone is upright (font-checks.mjs at 100 %:
+# page width against screen width, nothing past the right edge).
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null 2>&1
 sleep 3
 BEFORE_PID=$(pid)
 BEFORE_URL=$(page | grep -m1 '"url"' | tr -d ' ,')
+origin_of() { echo "$1" | sed -n 's/.* origin=\([^ ]*\).*/\1/p'; }
+width_of() { grep -m1 '^ok width\|^FAIL width' "$1" | sed -n 's/.*screen \([0-9]*\) px.*/\1/p'; }
+fits() {
+  page > "$OUT/page-$1.json"
+  node "$(dirname "$0")/font-checks.mjs" "$OUT/page-$1.json" 100 > "$OUT/fit-$1.txt" 2>&1
+  grep -E '^(ok|FAIL) (width|past the edge)' "$OUT/fit-$1.txt" | sed "s/^/$1: /" | tee -a "$OUT/summary.txt" > /dev/null
+  grep -qE '^FAIL (width|past the edge)' "$OUT/fit-$1.txt" && fail "the page does not fit the screen $1: $(grep -E '^FAIL' "$OUT/fit-$1.txt" | tr '\n' ' ')"
+  return 0
+}
+LOOK_BEFORE=""
+if command -v node >/dev/null; then LOOK_BEFORE=$(look); fits upright; fi
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 1
 sleep 4
@@ -446,8 +460,22 @@ shot 10-landscape
 [ "$(pid)" = "$BEFORE_PID" ] || fail "the app restarted when the phone was turned sideways"
 AFTER_URL=$(page | grep -m1 '"url"' | tr -d ' ,')
 [ "$AFTER_URL" = "$BEFORE_URL" ] || fail "the page changed when the phone was turned sideways ($BEFORE_URL -> $AFTER_URL)"
+if command -v node >/dev/null; then
+  LOOK_AFTER=$(look)
+  O1=$(origin_of "$LOOK_BEFORE"); O2=$(origin_of "$LOOK_AFTER")
+  note "page start time: upright $O1, sideways $O2"
+  [ -n "$O1" ] && [ "$O1" = "$O2" ] || fail "the page loaded again when the phone was turned sideways ($O1 -> $O2)"
+  fits sideways
+  W1=$(width_of "$OUT/fit-upright.txt"); W2=$(width_of "$OUT/fit-sideways.txt")
+  [ -n "$W1" ] && [ -n "$W2" ] && [ "$W2" -gt "$W1" ] || fail "the page did not widen when the phone was turned sideways (${W1:-?} -> ${W2:-?} px)"
+fi
 adb shell settings put system user_rotation 0
-sleep 2
+sleep 3
+if command -v node >/dev/null; then
+  fits upright-again
+  W3=$(width_of "$OUT/fit-upright-again.txt")
+  [ -n "$W1" ] && [ "$W3" = "$W1" ] || fail "the page kept the wrong width once the phone was upright again (${W1:-?} -> ${W3:-?} px)"
+fi
 
 note "== Low memory"
 # What a 2 GB Tecno or Itel does to an app in the background: memory pressure, then the process killed.
