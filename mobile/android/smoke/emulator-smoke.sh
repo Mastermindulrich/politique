@@ -447,7 +447,7 @@ width_of() { grep -m1 '^ok width\|^FAIL width' "$1" | sed -n 's/.*screen \([0-9]
 fits() {
   page > "$OUT/page-$1.json"
   node "$(dirname "$0")/font-checks.mjs" "$OUT/page-$1.json" 100 > "$OUT/fit-$1.txt" 2>&1
-  grep -E '^(ok|FAIL) (width|past the edge)' "$OUT/fit-$1.txt" | sed "s/^/$1: /" | tee -a "$OUT/summary.txt" > /dev/null
+  grep -E '^(ok|FAIL) (width|past the edge)' "$OUT/fit-$1.txt" | sed "s/^/$1: /" | tee -a "$OUT/summary.txt"
   grep -qE '^FAIL (width|past the edge)' "$OUT/fit-$1.txt" && fail "the page does not fit the screen $1: $(grep -E '^FAIL' "$OUT/fit-$1.txt" | tr '\n' ' ')"
   return 0
 }
