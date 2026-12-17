@@ -8,7 +8,7 @@ import { ActingBar, ForgetActing } from "../components/shell/accounts";
 import { t as dict } from "@/lib/i18n";
 import { allowed, getSettings } from "@/lib/settings";
 import { callsConfigured, inboxTopic } from "@/lib/calls";
-import { CallProvider } from "../components/call/call-provider";
+import { CallProvider } from "../components/call/call-provider-lazy";
 import { AppSetup } from "../components/shell/app-setup";
 import { AgeCheck } from "../components/shell/age-check";
 import { Guides } from "../components/guide/guides";

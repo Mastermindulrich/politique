@@ -31,7 +31,7 @@ import {
   takeOpening,
   tourPlace,
 } from "@/lib/guide";
-import { useCalls } from "../call/call-provider";
+import { useCalls } from "../call/call-context";
 import { guideOffices } from "@/lib/office-actions";
 
 // Neither guide weighs anything until it opens: their films stay out of every page's first load.

@@ -1,7 +1,7 @@
 "use client";
 
 import { onAir } from "@/lib/live-busy";
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { answerIce, endGroupRing, endRing, groupIce, inviteToCall, reportCallEnd, ringAgain, ringGroupAgain, startCall, startGroupCall, type GroupRing, type Peer } from "@/lib/call-actions";
 import { GroupSession, GROUP_MAX, type Member } from "@/lib/group-call";
 import { callText } from "@/lib/call-i18n";
@@ -14,6 +14,7 @@ import { callAudio, type AudioRoute } from "@/lib/call-audio";
 import { androidShell } from "@/lib/android-shell";
 import type { FloatingReaction } from "./call-parts";
 import { CallScreen } from "./call-screen";
+import { CallContext, useCalls, type CallsCtx } from "./call-context";
 import { playHangupTone, setAudioMode, startRingback, startRingtone, unlockAudio } from "./tones";
 
 /**
@@ -56,14 +57,8 @@ export type CallAudioState = AudioRoute;
 
 type Ring = { call_id: string; conversation_id: string; video: boolean; from: Peer; at: number; group?: GroupRing };
 
-type Ctx = {
-  enabled: boolean;
-  busy: boolean;
-  call: (conversationId: string, video: boolean, peer: Peer) => void;
-  callGroup: (conversationId: string, video: boolean, title: string | null) => void;
-};
-const CallContext = createContext<Ctx>({ enabled: false, busy: false, call: () => {}, callGroup: () => {} });
-export const useCalls = () => useContext(CallContext);
+type Ctx = CallsCtx;
+export { useCalls };
 
 const RING_TIMEOUT = 45_000;
 const RING_EVERY = 4_000;
