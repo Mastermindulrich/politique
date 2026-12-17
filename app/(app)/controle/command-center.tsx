@@ -218,7 +218,7 @@ function FeedItem({ a, lang, fresh, ownerId, now }: { a: Activity; lang: Lang; f
           <p className="mt-0.5 line-clamp-2 text-[13px] text-muted">{a.kind === "report" || a.kind === "verification" ? a.snippet.replace(/_/g, " ") : a.snippet}</p>
         )}
         <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] text-muted">
-          <time dateTime={a.at}>{timeAgo(a.at, lang, now)}</time>
+          <time dateTime={a.at} suppressHydrationWarning>{timeAgo(a.at, lang, now)}</time>
           {href && <Link href={href} className="font-semibold text-green-deep hover:underline">{tr(lang, "Ouvrir", "Open")}</Link>}
           {done && <span className="font-semibold text-orange">{done}</span>}
         </p>

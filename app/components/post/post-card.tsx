@@ -12,7 +12,8 @@ import { pinPost } from "@/lib/social-actions";
 import { setNotInterested } from "@/lib/feed-control-actions";
 import { hideReply, setReplyPolicy } from "@/lib/conversation-actions";
 import { REPLY_POLICIES, replyPolicyLabel, type ReplyPolicy } from "@/lib/reply-policy";
-import { formatCount, t as dict, timeAgo } from "@/lib/i18n";
+import { formatCount, t as dict } from "@/lib/i18n";
+import { FullTime, RelTime } from "../ui/rel-time";
 import { social } from "@/lib/i18n-social";
 import type { FeedPost } from "@/lib/types";
 import { communeLabel } from "@/lib/ci-geo";
@@ -405,8 +406,8 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               {!detail && (
                 <>
                   <span aria-hidden="true" className="flex-none text-muted">·</span>
-                  <Link href={href} className="relative flex-none text-muted before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:underline" title={new Date(post.created_at).toLocaleString()}>
-                    <time dateTime={post.created_at}>{timeAgo(post.created_at, lang)}</time>
+                  <Link href={href} className="relative flex-none text-muted before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:underline">
+                    <RelTime iso={post.created_at} lang={lang} />
                   </Link>
                 </>
               )}
@@ -553,7 +554,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
                 <Avatar src={post.quoted.author.avatar_url} name={post.quoted.author.display_name} size={20} />
                 <span className="font-bold">{post.quoted.author.display_name}</span>
                 <NameBadge p={post.quoted.author} size={16} lang={lang} />
-                <span className="text-muted">@{post.quoted.author.handle} · {timeAgo(post.quoted.created_at, lang)}</span>
+                <span className="text-muted">@{post.quoted.author.handle} · <RelTime iso={post.quoted.created_at} lang={lang} /></span>
               </div>
               <p className="mt-1 line-clamp-4 whitespace-pre-wrap text-[14px] leading-snug">{post.quoted.text}</p>
               {post.quoted.media.length > 0 && <div className="mt-1 text-[13px] text-muted">{post.quoted.media.length} {lang === "fr" ? `média${post.quoted.media.length > 1 ? "s" : ""}` : post.quoted.media.length > 1 ? "items" : "item"}</div>}
@@ -566,7 +567,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
 
           {detail && (
             <div className="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 border-b border-line pb-3.5 text-[15px] text-muted">
-              <time dateTime={post.created_at}>{new Date(post.created_at).toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { dateStyle: "long", timeStyle: "short" })}</time>
+              <FullTime iso={post.created_at} lang={lang} />
               {body.edited_at && (
                 <>
                   <span>·</span>
