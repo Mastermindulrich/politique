@@ -73,6 +73,13 @@
             may start it, from the conversation's notification.
         -->
         <activity
+            android:name=".VideoActivity"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:exported="false"
+            android:supportsPictureInPicture="true"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode" />
+        <activity
             android:name=".BubbleActivity"
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBar"
@@ -242,6 +249,8 @@
          without it the web view refuses the microphone outright. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Saving a photo into the gallery on Android 9 and older (newer ones need no permission). -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <!-- The call keeps its microphone when the member switches to another app (CallService). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />

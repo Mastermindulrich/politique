@@ -1,5 +1,6 @@
 "use client";
 
+import { shareLink } from "@/lib/native-media";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -742,8 +743,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   const share = async () => {
     const url = `${location.origin}/direct/${postId}`;
     try {
-      if (navigator.share) await navigator.share({ url, title: title || "POLITIQUE" });
-      else {
+      if ((await shareLink({ url, title: title || "POLITIQUE" })) === "none") {
         await navigator.clipboard.writeText(url);
         toast({ text: t.copied });
       }

@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { pickNative } from "@/lib/native-media";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -141,7 +142,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   const canPost = !pending && !uploading && left >= 0 && pollOk && (text.trim().length > 0 || media.length > 0);
 
   /** Photos (not GIFs) open the review screen first; videos and GIFs are attached at once. */
-  function pickFiles(files: FileList | null) {
+  function pickFiles(files: FileList | File[] | null) {
     if (!files?.length) return;
     const list = Array.from(files).slice(0, 4 - media.length);
     const photos = list.filter((f) => f.type.startsWith("image/") && f.type !== "image/gif");
@@ -149,6 +150,16 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
     setReviewing(photos);
     const rest = list.filter((f) => !photos.includes(f));
     if (rest.length) void onFiles(rest);
+  }
+
+  /**
+   * The app's own picker (photos sized on the phone, iPhone videos turned into MP4, hidden data
+   * removed); the page's file picker on the website or an older app. Photos then go to the review.
+   */
+  async function pickMedia() {
+    const picked = await pickNative({ limit: Math.max(1, 4 - media.length), hd: true, videos: true });
+    if (picked === null) fileRef.current?.click();
+    else if (picked.length) pickFiles(picked);
   }
 
   async function onFiles(files: FileList | File[] | null) {
@@ -414,7 +425,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
               }}
             />
           )}
-          <button type="button" aria-label={t.composer.addImage} disabled={media.length >= 4 || Boolean(poll) || uploading} onClick={() => fileRef.current?.click()} className="icon-btn text-green-deep hover:bg-green-soft hover:text-green-deep disabled:opacity-40">
+          <button type="button" aria-label={t.composer.addImage} disabled={media.length >= 4 || Boolean(poll) || uploading} onClick={() => void pickMedia()} className="icon-btn text-green-deep hover:bg-green-soft hover:text-green-deep disabled:opacity-40">
             <I.image className="h-5 w-5" />
           </button>
           {!parentId && !quotedId && (

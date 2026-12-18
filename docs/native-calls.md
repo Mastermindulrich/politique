@@ -104,3 +104,20 @@ system, with the screen as a remote control. That is the design below.
   or downloaded by default.
 - Viewing: the viewer shows a screen-size copy; the full file only loads on zoom or save; only the
   photo on screen and its neighbours are kept in memory (PR #188).
+
+## Same update: media done by the phone (plugin "PolitiqueMedia")
+
+Files: `mobile/ios/App/App/PolitiqueMediaPlugin.swift`, `mobile/android/.../PolitiqueMediaPlugin.java`,
+`VideoActivity.java` (Media3), `lib/native-media.ts`. Off switch: `NEXT_PUBLIC_NATIVE_MEDIA=off`.
+
+| Feature | Before (web view) | Now (app) | Standard compared with |
+|---|---|---|---|
+| Picking photos | originals through the page (~100 MB decoded each) | sized on the phone, standard 2048 px / "Photos HD" 4096 px, metadata dropped, file handed over in 2 MB slices | WhatsApp standard/HD |
+| Post videos (iPhone) | MOV/HEVC as picked | converted to MP4 1080p, location removed | Instagram / X upload |
+| Save a photo | share sheet, then "Save Image" | one tap into Photos / gallery (Pictures/POLITIQUE) | WhatsApp save |
+| Share a link | navigator.share (none on Android: copied the link) | the phone's share sheet on both | every native app |
+| Watching a post video | inline web player | tap: Apple's / Android's player, full screen, picture in picture | Instagram, X |
+| Voice notes | MediaRecorder in the page | AVAudioRecorder / MediaRecorder AAC; keeps recording screen-locked; leaves the call's audio session alone | WhatsApp |
+
+Every page call answers null without the app or with an older build, and the website's own way goes on.
+Camera capture and plain files still use the page's inputs (single files, no memory risk).

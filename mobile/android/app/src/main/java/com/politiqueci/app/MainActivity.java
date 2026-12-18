@@ -97,6 +97,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(PolitiqueShellPlugin.class);
         registerPlugin(PolitiqueRTCPlugin.class);
         registerPlugin(PolitiqueVaultPlugin.class);
+        registerPlugin(PolitiqueMediaPlugin.class);
 
         Intent launch = getIntent();
         // Android restoring the app after it was put away: the page it had comes back, not the old link.
