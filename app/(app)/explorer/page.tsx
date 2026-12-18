@@ -68,7 +68,12 @@ function HitSection({ title, hits, icon }: { title: string; hits: Hit[]; icon: k
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
   const fr = (await getLang()) === "fr";
-  return { title: fr ? "Explorer" : "Explore" };
+  return {
+    title: fr ? "Explorer" : "Explore",
+    description: fr
+      ? "Chercher un élu, une commune, une démarche ou une pharmacie de garde en Côte d'Ivoire, et voir ce dont on parle aujourd'hui sur POLITIQUE."
+      : "Search for an official, a commune, a procedure or an on-duty pharmacy in Côte d'Ivoire, and see what people are talking about today on POLITIQUE.",
+  };
 }
 
 // The cities shown as quick filters; every commune stays reachable from the selector.
