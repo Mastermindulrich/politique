@@ -174,6 +174,9 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
         heartbeat = nil
         task?.cancel(with: .abnormalClosure, reason: nil)
         task = nil
+        // A URLSession keeps its delegate (us) until invalidated: one session per connection.
+        session?.invalidateAndCancel()
+        session = nil
         onState?("reconnecting")
         let delay = retries < 4 ? pow(2.0, Double(retries)) : 10
         retries += 1

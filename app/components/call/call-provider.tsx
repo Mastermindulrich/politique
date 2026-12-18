@@ -52,7 +52,7 @@ export type CallView = {
   remoteAway: boolean;
   /** A group call: its name (group conversation title) and who is in it. */
   group: GroupView | null;
-  /** iPhone app: the call runs in the app's own engine (lib/native-rtc.ts); the page draws the screen only. */
+  /** iPhone and Android apps: the call runs in the app's own engine (lib/native-rtc.ts); the page draws the screen only. */
   native: boolean;
 };
 

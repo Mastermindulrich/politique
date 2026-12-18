@@ -19,6 +19,9 @@ public class CallActionReceiver extends BroadcastReceiver {
             CallNotifier.markDone(id);
             CallNotifier.cancel(context, id);
         } else if (CallService.ACTION_HANGUP.equals(intent.getAction())) {
+            // A call run by the app's own engine hangs up right here, page or no page.
+            NativeCallEngine engine = NativeCallEngine.peek();
+            if (engine != null && engine.active()) engine.finish("ended", true, "notification");
             MainActivity a = MainActivity.current();
             if (a != null) a.runOnUiThread(a::hangUp);
             CallService.stop(context);

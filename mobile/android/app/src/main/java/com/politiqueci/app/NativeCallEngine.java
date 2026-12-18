@@ -1,0 +1,1005 @@
+package com.politiqueci.app;
+
+import android.content.Context;
+import android.media.AudioManager;
+import android.os.Handler;
+import android.os.Looper;
+import androidx.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import org.json.JSONObject;
+import org.webrtc.AudioSource;
+import org.webrtc.AudioTrack;
+import org.webrtc.Camera2Enumerator;
+import org.webrtc.CameraVideoCapturer;
+import org.webrtc.DataChannel;
+import org.webrtc.DefaultVideoDecoderFactory;
+import org.webrtc.DefaultVideoEncoderFactory;
+import org.webrtc.EglBase;
+import org.webrtc.IceCandidate;
+import org.webrtc.MediaConstraints;
+import org.webrtc.MediaStream;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.PeerConnection;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.RTCStats;
+import org.webrtc.RtpParameters;
+import org.webrtc.RtpReceiver;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
+import org.webrtc.SdpObserver;
+import org.webrtc.SessionDescription;
+import org.webrtc.SurfaceTextureHelper;
+import org.webrtc.VideoSource;
+import org.webrtc.VideoTrack;
+import org.webrtc.audio.JavaAudioDeviceModule;
+
+/**
+ * One-to-one calls run by the app itself, like WhatsApp: WebRTC, camera, microphone and the call's
+ * signalling live in the app, kept alive by CallService, not in the web page. The page
+ * (app/components/call/) rings, shows the call screen and sends commands; it can reload or its
+ * renderer can crash, and the call goes on. Android twin of mobile/ios/App/App/NativeCallEngine.swift;
+ * see docs/native-calls.md.
+ *
+ * Same wire protocol and media settings as the page's engine (lib/call-session.ts): relay-only ICE
+ * through Cloudflare TURN, perfect negotiation (the callee is polite, the caller makes the offers),
+ * Opus up to 96 kb/s with in-band FEC, HD video 720p30 capped at 2.5 Mb/s, "balanced".
+ *
+ * Every method runs on the main thread; WebRTC callbacks hop back to it.
+ */
+final class NativeCallEngine implements PeerConnection.Observer {
+    static final int VERSION = 1;
+
+    interface Events {
+        void emit(String name, JSONObject data);
+    }
+
+    interface Video {
+        void remote(@Nullable VideoTrack track);
+        void local(@Nullable VideoTrack track, boolean mirrored);
+    }
+
+    static final class Options {
+        String callId;
+        String role; // "caller" | "callee"
+        String deviceId;
+        String userId;
+        String peerDevice;
+        boolean video;
+        List<PeerConnection.IceServer> ice = new ArrayList<>();
+        String realtimeUrl;
+        String anonKey;
+        String peerName = "";
+        String peerAvatar;
+        String conversationId;
+    }
+
+    private static NativeCallEngine instance;
+
+    static synchronized NativeCallEngine get(Context ctx) {
+        if (instance == null) instance = new NativeCallEngine(ctx.getApplicationContext());
+        return instance;
+    }
+
+    /** The engine if it was ever made (no WebRTC start-up just to ask). */
+    @Nullable
+    static NativeCallEngine peek() {
+        return instance;
+    }
+
+    private final Context ctx;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private EglBase egl;
+    private PeerConnectionFactory factory;
+    private JavaAudioDeviceModule adm;
+
+    Events events;
+    Video video;
+
+    private Options o;
+    private String phase = "idle"; // idle, connecting, active, reconnecting, ended
+    private long startedAt;
+    private boolean micOn = true;
+    private boolean camOn;
+    private boolean front = true;
+    private boolean remoteMic = true;
+    private boolean remoteCam;
+    private boolean remoteAway;
+    private boolean heardPeer;
+
+    private PeerConnection pc;
+    private RealtimeSignal signal;
+    private AudioSource audioSource;
+    private AudioTrack audioTrack;
+    private VideoSource videoSource;
+    private VideoTrack videoTrack;
+    private CameraVideoCapturer capturer;
+    private SurfaceTextureHelper textures;
+    private boolean capturing;
+    private VideoTrack remoteVideo;
+    private RtpTransceiver audioTx;
+    private RtpTransceiver videoTx;
+    private boolean makingOffer;
+    private final List<IceCandidate> pendingCandidates = new ArrayList<>();
+    private final List<JSONObject> sentCandidates = new ArrayList<>();
+    private final List<Runnable> repeats = new ArrayList<>();
+    private Runnable reconnectTimer;
+    private Runnable giveUpTimer;
+    private int savedAudioMode = AudioManager.MODE_NORMAL;
+
+    private NativeCallEngine(Context ctx) {
+        this.ctx = ctx;
+    }
+
+    /** One GL context shared by the camera, the encoders and the video views. */
+    synchronized EglBase egl() {
+        if (egl == null) egl = EglBase.create();
+        return egl;
+    }
+
+    private void ensureFactory() {
+        if (factory != null) return;
+        PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(ctx).createInitializationOptions());
+        adm = JavaAudioDeviceModule.builder(ctx)
+            .setUseHardwareAcousticEchoCanceler(true)
+            .setUseHardwareNoiseSuppressor(true)
+            .createAudioDeviceModule();
+        factory = PeerConnectionFactory.builder()
+            .setAudioDeviceModule(adm)
+            .setVideoEncoderFactory(new DefaultVideoEncoderFactory(egl().getEglBaseContext(), true, true))
+            .setVideoDecoderFactory(new DefaultVideoDecoderFactory(egl().getEglBaseContext()))
+            .createPeerConnectionFactory();
+    }
+
+    boolean active() {
+        return "connecting".equals(phase) || "active".equals(phase) || "reconnecting".equals(phase);
+    }
+
+    @Nullable
+    String callId() {
+        return o == null ? null : o.callId;
+    }
+
+    boolean isVideo() {
+        return o != null && o.video;
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // start
+    // ---------------------------------------------------------------------------------------
+
+    /** The page hands the call over once it was accepted. Returns an error code, or null. */
+    @Nullable
+    String start(Options opts) {
+        if (active()) return o != null && o.callId.equals(opts.callId) ? null : "busy";
+        ensureFactory();
+        reset();
+        o = opts;
+        phase = "connecting";
+        micOn = true;
+        camOn = opts.video;
+        front = true;
+        remoteMic = true;
+        remoteCam = opts.video;
+        remoteAway = false;
+        heardPeer = "caller".equals(opts.role) && opts.peerDevice != null;
+
+        AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+        if (am != null) {
+            savedAudioMode = am.getMode();
+            am.setMode(AudioManager.MODE_IN_COMMUNICATION);
+        }
+
+        signal = new RealtimeSignal(opts.realtimeUrl, opts.anonKey, "call-" + opts.callId, new RealtimeSignal.Listener() {
+            @Override
+            public void onMessage(JSONObject sig) {
+                received(sig);
+            }
+
+            @Override
+            public void onJoined() {
+                joined();
+            }
+
+            @Override
+            public void onState(String state) {
+                emit("signal-state", obj("state", state));
+            }
+        });
+        signal.connect();
+
+        makeTracks(opts.video);
+        if (!makePeerConnection(opts)) return "pc-create-failed";
+        emitState();
+        final String id = opts.callId;
+        if ("callee".equals(opts.role)) {
+            // Say "accept" until the caller's offer arrives (a broadcast can get lost).
+            repeat(1500, new int[] {0}, (n) -> {
+                if (heardPeer || !"connecting".equals(phase)) return false;
+                if (n > 8) {
+                    finish("failed", true, "callee-no-offer");
+                    return false;
+                }
+                send("accept", null, null);
+                return true;
+            }, id);
+        } else {
+            // Repeat our offer and candidates every 3 s until connected (lost broadcasts).
+            repeat(3000, new int[] {0}, (n) -> {
+                if (!"connecting".equals(phase)) return false;
+                if (n > 8) {
+                    finish("failed", true, "caller-no-connect");
+                    return false;
+                }
+                resend();
+                return true;
+            }, id);
+        }
+        return null;
+    }
+
+    private interface Tick {
+        boolean run(int n);
+    }
+
+    private void repeat(long ms, int[] count, Tick tick, String id) {
+        Runnable r = new Runnable() {
+            @Override
+            public void run() {
+                if (o == null || !o.callId.equals(id)) return;
+                count[0]++;
+                if (tick.run(count[0])) main.postDelayed(this, ms);
+            }
+        };
+        repeats.add(r);
+        main.postDelayed(r, ms);
+    }
+
+    private void joined() {
+        sendMedia();
+        if (o != null && "callee".equals(o.role) && !heardPeer) send("accept", null, null);
+        if (o != null && "caller".equals(o.role)) resend();
+    }
+
+    private void makeTracks(boolean withVideo) {
+        MediaConstraints ac = new MediaConstraints();
+        ac.optional.add(new MediaConstraints.KeyValuePair("googEchoCancellation", "true"));
+        ac.optional.add(new MediaConstraints.KeyValuePair("googNoiseSuppression", "true"));
+        ac.optional.add(new MediaConstraints.KeyValuePair("googAutoGainControl", "true"));
+        ac.optional.add(new MediaConstraints.KeyValuePair("googHighpassFilter", "true"));
+        audioSource = factory.createAudioSource(ac);
+        audioTrack = factory.createAudioTrack("a0", audioSource);
+        audioTrack.setEnabled(true);
+        videoSource = factory.createVideoSource(false);
+        videoTrack = factory.createVideoTrack("v0", videoSource);
+        if (withVideo) startCamera();
+    }
+
+    private boolean makePeerConnection(Options opts) {
+        PeerConnection.RTCConfiguration config = new PeerConnection.RTCConfiguration(opts.ice);
+        config.iceTransportsType = PeerConnection.IceTransportsType.RELAY;
+        config.bundlePolicy = PeerConnection.BundlePolicy.MAXBUNDLE;
+        config.rtcpMuxPolicy = PeerConnection.RtcpMuxPolicy.REQUIRE;
+        config.sdpSemantics = PeerConnection.SdpSemantics.UNIFIED_PLAN;
+        config.continualGatheringPolicy = PeerConnection.ContinualGatheringPolicy.GATHER_CONTINUALLY;
+        pc = factory.createPeerConnection(config, this);
+        if (pc == null) {
+            finish("failed", true, "pc-create-failed");
+            return false;
+        }
+        if ("caller".equals(opts.role)) {
+            List<String> streams = Collections.singletonList("local");
+            audioTx = pc.addTransceiver(audioTrack, new RtpTransceiver.RtpTransceiverInit(RtpTransceiver.RtpTransceiverDirection.SEND_RECV, streams));
+            if (camOn) {
+                videoTx = pc.addTransceiver(videoTrack, new RtpTransceiver.RtpTransceiverInit(RtpTransceiver.RtpTransceiverDirection.SEND_RECV, streams));
+            } else {
+                videoTx = pc.addTransceiver(MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO, new RtpTransceiver.RtpTransceiverInit(RtpTransceiver.RtpTransceiverDirection.SEND_RECV, streams));
+            }
+            tuneSenders();
+        }
+        return true;
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // camera and microphone
+    // ---------------------------------------------------------------------------------------
+
+    private void startCamera() {
+        if (capturing) return;
+        if (capturer == null) {
+            Camera2Enumerator cams = new Camera2Enumerator(ctx);
+            String pick = null;
+            for (String name : cams.getDeviceNames()) {
+                if (cams.isFrontFacing(name) == front) {
+                    pick = name;
+                    break;
+                }
+            }
+            if (pick == null && cams.getDeviceNames().length > 0) pick = cams.getDeviceNames()[0];
+            if (pick == null) return;
+            capturer = cams.createCapturer(pick, null);
+            textures = SurfaceTextureHelper.create("politique-camera", egl().getEglBaseContext());
+            capturer.initialize(textures, ctx, videoSource.getCapturerObserver());
+        }
+        try {
+            // 720p at 30 images per second; the camera picks its closest format.
+            capturer.startCapture(1280, 720, 30);
+            capturing = true;
+        } catch (Exception e) {
+            capturing = false;
+        }
+        if (video != null) video.local(videoTrack, front);
+    }
+
+    private void stopCamera() {
+        if (capturer != null && capturing) {
+            try {
+                capturer.stopCapture();
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        capturing = false;
+        if (video != null) video.local(null, false);
+    }
+
+    void setCamera(boolean on, @Nullable Boolean wantFront) {
+        if (o == null) return;
+        boolean flip = wantFront != null && wantFront != front && capturer != null && capturing;
+        if (wantFront != null) front = wantFront;
+        camOn = on;
+        if (on) {
+            if (videoTx != null && videoTx.getSender().track() == null) videoTx.getSender().setTrack(videoTrack, false);
+            if (flip) {
+                capturer.switchCamera(new CameraVideoCapturer.CameraSwitchHandler() {
+                    @Override
+                    public void onCameraSwitchDone(boolean isFront) {
+                        main.post(() -> {
+                            front = isFront;
+                            if (video != null) video.local(videoTrack, front);
+                            emitState();
+                        });
+                    }
+
+                    @Override
+                    public void onCameraSwitchError(String error) {}
+                });
+            } else {
+                startCamera();
+            }
+        } else {
+            stopCamera();
+            if (videoTx != null) videoTx.getSender().setTrack(null, false);
+        }
+        sendMedia();
+        emitState();
+    }
+
+    void setMic(boolean on) {
+        micOn = on;
+        if (audioTrack != null) audioTrack.setEnabled(on);
+        sendMedia();
+        emitState();
+    }
+
+    /** The app went to the background without Picture in Picture: the camera stops, say so. */
+    void setAway(boolean away) {
+        if (!active()) return;
+        JSONObject d = obj("mic", micOn);
+        put(d, "cam", camOn && !away);
+        if (away) put(d, "away", true);
+        send("media", d, null);
+    }
+
+    void setSpeaker(boolean on) {
+        AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+        if (am == null) return;
+        am.setSpeakerphoneOn(on);
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // signalling
+    // ---------------------------------------------------------------------------------------
+
+    void send(String k, @Nullable Object d, @Nullable String to) {
+        if (o == null || signal == null) return;
+        JSONObject sig = obj("k", k);
+        put(sig, "f", o.deviceId);
+        put(sig, "u", o.userId);
+        String t = to;
+        if (t == null && o.peerDevice != null && ("desc".equals(k) || "cand".equals(k) || "media".equals(k) || "react".equals(k) || "upgrade".equals(k))) t = o.peerDevice;
+        if (t != null) put(sig, "t", t);
+        if (d != null) put(sig, "d", d);
+        signal.send(sig);
+    }
+
+    private void sendMedia() {
+        JSONObject d = obj("mic", micOn);
+        put(d, "cam", camOn);
+        send("media", d, null);
+    }
+
+    private void received(JSONObject sig) {
+        if (o == null) return;
+        String k = sig.optString("k", "");
+        String f = sig.optString("f", "");
+        if (k.isEmpty() || f.isEmpty() || f.equals(o.deviceId)) return;
+        String t = sig.optString("t", "");
+        if (!t.isEmpty() && !t.equals(o.deviceId)) {
+            // The caller took the answer of another of my phones: this one stops.
+            if ("taken".equals(k) && "callee".equals(o.role) && o.peerDevice == null) finish("answeredElsewhere", false, "taken-elsewhere");
+            return;
+        }
+        // Only the device we talk to (the one that answered, or the caller's) may speak in the call.
+        if (o.peerDevice != null && !f.equals(o.peerDevice)) {
+            if ("caller".equals(o.role) && "accept".equals(k)) send("taken", null, f); // a second phone answered late
+            return;
+        }
+        if (o.peerDevice == null) {
+            if ("callee".equals(o.role) && "taken".equals(k)) {
+                o.peerDevice = f;
+                heardPeer = true;
+                return;
+            }
+            if ("callee".equals(o.role) && "desc".equals(k)) o.peerDevice = f;
+            if ("caller".equals(o.role) && "accept".equals(k)) o.peerDevice = f;
+        }
+        heardPeer = true;
+        // The callee keeps saying "accept" until our offer reaches it: say "taken" again.
+        if ("caller".equals(o.role) && "accept".equals(k)) send("taken", null, f);
+        switch (k) {
+            case "desc": {
+                JSONObject d = sig.optJSONObject("d");
+                if (d != null) onDescription(d);
+                break;
+            }
+            case "cand": {
+                JSONObject d = sig.optJSONObject("d");
+                if (d != null) onCandidate(d);
+                break;
+            }
+            case "hangup":
+            case "decline":
+            case "busy":
+            case "cancel":
+                finish("decline".equals(k) ? "declined" : "busy".equals(k) ? "busy" : "ended", false, "rx:" + k);
+                break;
+            case "media": {
+                JSONObject d = sig.optJSONObject("d");
+                if (d == null) d = new JSONObject();
+                remoteMic = d.optBoolean("mic", true);
+                remoteCam = d.optBoolean("cam", false);
+                remoteAway = d.optBoolean("away", false);
+                emit("signal", sig);
+                emitState();
+                break;
+            }
+            default:
+                // react, upgrade, accept/taken repeats: the page decides.
+                emit("signal", sig);
+        }
+    }
+
+    private JSONObject describe(SessionDescription d) {
+        JSONObject j = obj("type", d.type.canonicalForm());
+        put(j, "sdp", tuneOpus(d.description));
+        return j;
+    }
+
+    private void onDescription(JSONObject d) {
+        if (pc == null) return;
+        String typeName = d.optString("type", "");
+        String sdp = d.optString("sdp", "");
+        if (typeName.isEmpty() || sdp.isEmpty()) return;
+        final SessionDescription.Type type = SessionDescription.Type.fromCanonicalForm(typeName);
+        final boolean polite = "callee".equals(o.role);
+        boolean collision = type == SessionDescription.Type.OFFER && (makingOffer || pc.signalingState() != PeerConnection.SignalingState.STABLE);
+        if (!polite && collision) return;
+        final PeerConnection p = pc;
+        p.setRemoteDescription(new Sdp() {
+            @Override
+            public void onSetSuccess() {
+                main.post(() -> {
+                    if (p != pc) return;
+                    for (IceCandidate c : pendingCandidates) p.addIceCandidate(c);
+                    pendingCandidates.clear();
+                    if (type != SessionDescription.Type.OFFER) return;
+                    if (polite && audioTx == null) fillSlots();
+                    p.createAnswer(new Sdp() {
+                        @Override
+                        public void onCreateSuccess(SessionDescription answer) {
+                            SessionDescription tuned = new SessionDescription(answer.type, tuneOpus(answer.description));
+                            p.setLocalDescription(new Sdp() {
+                                @Override
+                                public void onSetSuccess() {
+                                    main.post(() -> {
+                                        send("desc", describe(tuned), null);
+                                        // A repeated offer means the caller may have missed our earlier messages.
+                                        for (JSONObject c : sentCandidates) send("cand", c, null);
+                                    });
+                                }
+                            }, tuned);
+                        }
+                    }, new MediaConstraints());
+                });
+            }
+        }, new SessionDescription(type, sdp));
+    }
+
+    /** Callee: our microphone and camera go into the slots the caller's offer created. */
+    private void fillSlots() {
+        if (pc == null) return;
+        for (RtpTransceiver tx : pc.getTransceivers()) {
+            if (tx.getMediaType() == MediaStreamTrack.MediaType.MEDIA_TYPE_AUDIO && audioTx == null) audioTx = tx;
+            if (tx.getMediaType() == MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO && videoTx == null) videoTx = tx;
+        }
+        List<String> streams = Collections.singletonList("local");
+        if (audioTx != null) {
+            audioTx.setDirection(RtpTransceiver.RtpTransceiverDirection.SEND_RECV);
+            audioTx.getSender().setTrack(audioTrack, false);
+            audioTx.getSender().setStreams(streams);
+        }
+        if (videoTx != null) {
+            videoTx.setDirection(RtpTransceiver.RtpTransceiverDirection.SEND_RECV);
+            videoTx.getSender().setTrack(camOn ? videoTrack : null, false);
+            videoTx.getSender().setStreams(streams);
+        }
+        tuneSenders();
+    }
+
+    private void onCandidate(JSONObject d) {
+        String sdp = d.optString("candidate", "");
+        if (sdp.isEmpty()) return;
+        IceCandidate c = new IceCandidate(d.optString("sdpMid", "0"), d.optInt("sdpMLineIndex", 0), sdp);
+        if (pc == null || pc.getRemoteDescription() == null) {
+            pendingCandidates.add(c);
+            return;
+        }
+        pc.addIceCandidate(c);
+    }
+
+    private void makeOffer() {
+        if (pc == null || o == null || !"caller".equals(o.role)) return;
+        final PeerConnection p = pc;
+        makingOffer = true;
+        p.createOffer(new Sdp() {
+            @Override
+            public void onCreateSuccess(SessionDescription offer) {
+                SessionDescription tuned = new SessionDescription(offer.type, tuneOpus(offer.description));
+                p.setLocalDescription(new Sdp() {
+                    @Override
+                    public void onSetSuccess() {
+                        main.post(() -> {
+                            makingOffer = false;
+                            send("desc", describe(tuned), null);
+                        });
+                    }
+
+                    @Override
+                    public void onSetFailure(String error) {
+                        main.post(() -> makingOffer = false);
+                    }
+                }, tuned);
+            }
+
+            @Override
+            public void onCreateFailure(String error) {
+                main.post(() -> makingOffer = false);
+            }
+        }, new MediaConstraints());
+    }
+
+    private void resend() {
+        if (pc == null || o == null || !"caller".equals(o.role)) return;
+        SessionDescription d = pc.getLocalDescription();
+        if (pc.signalingState() == PeerConnection.SignalingState.HAVE_LOCAL_OFFER && d != null) send("desc", describe(d), null);
+        for (JSONObject c : sentCandidates) send("cand", c, null);
+    }
+
+    /** Voice first (high priority, up to 96 kb/s), then HD video up to 2.5 Mb/s at 30 fps, "balanced". */
+    private void tuneSenders() {
+        try {
+            if (audioTx != null) {
+                RtpSender s = audioTx.getSender();
+                RtpParameters p = s.getParameters();
+                if (!p.encodings.isEmpty()) {
+                    p.encodings.get(0).maxBitrateBps = 96_000;
+                    p.encodings.get(0).networkPriority = 3; // RTCPriority high
+                    p.encodings.get(0).bitratePriority = 4.0;
+                }
+                s.setParameters(p);
+            }
+            if (videoTx != null) {
+                RtpSender s = videoTx.getSender();
+                RtpParameters p = s.getParameters();
+                if (!p.encodings.isEmpty()) {
+                    p.encodings.get(0).maxBitrateBps = 2_500_000;
+                    p.encodings.get(0).maxFramerate = 30;
+                    p.encodings.get(0).networkPriority = 2; // medium
+                }
+                p.degradationPreference = RtpParameters.DegradationPreference.BALANCED;
+                s.setParameters(p);
+            }
+        } catch (Exception ignored) {
+            // the library's own limits apply then
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // connection
+    // ---------------------------------------------------------------------------------------
+
+    private void connectionChanged(PeerConnection.PeerConnectionState state) {
+        switch (state) {
+            case CONNECTED:
+                cancel(reconnectTimer);
+                reconnectTimer = null;
+                cancel(giveUpTimer);
+                giveUpTimer = null;
+                if (startedAt == 0) startedAt = System.currentTimeMillis();
+                phase = "active";
+                tuneSenders();
+                sendMedia();
+                emitState();
+                break;
+            case DISCONNECTED:
+            case FAILED:
+                if (!"active".equals(phase) && !"reconnecting".equals(phase)) return;
+                phase = "reconnecting";
+                emitState();
+                if (state == PeerConnection.PeerConnectionState.FAILED) restart();
+                // A moment for the network (lift, tunnel, Wi-Fi to 4G), then a new path, then give up.
+                if (reconnectTimer == null) {
+                    reconnectTimer = this::restart;
+                    main.postDelayed(reconnectTimer, 4000);
+                }
+                if (giveUpTimer == null) {
+                    giveUpTimer = () -> {
+                        if ("reconnecting".equals(phase)) finish("failed", true, "reconnect-timeout");
+                    };
+                    main.postDelayed(giveUpTimer, 25_000);
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void restart() {
+        if (pc != null && o != null && "caller".equals(o.role)) pc.restartIce();
+    }
+
+    private void cancel(@Nullable Runnable r) {
+        if (r != null) main.removeCallbacks(r);
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // end
+    // ---------------------------------------------------------------------------------------
+
+    /** The page, the notification's "Hang up" or the other side ended the call. */
+    void finish(String reason, boolean sendHangup, String site) {
+        if (o == null || "ended".equals(phase) || "idle".equals(phase)) return;
+        if (sendHangup) send("hangup", null, null);
+        long duration = startedAt == 0 ? 0 : (System.currentTimeMillis() - startedAt) / 1000;
+        String id = o.callId;
+        phase = "ended";
+        JSONObject e = obj("reason", reason);
+        put(e, "site", site);
+        put(e, "duration", duration);
+        put(e, "callId", id);
+        emit("ended", e);
+        final RealtimeSignal s = signal;
+        signal = null;
+        if (s != null) main.postDelayed(s::close, sendHangup ? 500 : 0);
+        teardown();
+        CallService.stop(ctx);
+    }
+
+    /** The call is becoming a group call (lib/group-call.ts): stop this link without a hangup. */
+    void detach() {
+        if (o == null) return;
+        phase = "ended";
+        if (signal != null) signal.close();
+        signal = null;
+        teardown();
+    }
+
+    private void teardown() {
+        for (Runnable r : repeats) main.removeCallbacks(r);
+        repeats.clear();
+        cancel(reconnectTimer);
+        reconnectTimer = null;
+        cancel(giveUpTimer);
+        giveUpTimer = null;
+        stopCamera();
+        if (pc != null) {
+            pc.dispose();
+            pc = null;
+        }
+        if (video != null) video.remote(null);
+        remoteVideo = null;
+        if (capturer != null) {
+            capturer.dispose();
+            capturer = null;
+        }
+        if (textures != null) {
+            textures.dispose();
+            textures = null;
+        }
+        if (videoTrack != null) videoTrack.dispose();
+        videoTrack = null;
+        if (videoSource != null) videoSource.dispose();
+        videoSource = null;
+        if (audioTrack != null) audioTrack.dispose();
+        audioTrack = null;
+        if (audioSource != null) audioSource.dispose();
+        audioSource = null;
+        audioTx = null;
+        videoTx = null;
+        AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+        if (am != null && o != null) {
+            am.setSpeakerphoneOn(false);
+            am.setMode(savedAudioMode);
+        }
+        o = null;
+        startedAt = 0;
+        phase = "idle";
+    }
+
+    private void reset() {
+        teardown();
+        pendingCandidates.clear();
+        sentCandidates.clear();
+        makingOffer = false;
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // page
+    // ---------------------------------------------------------------------------------------
+
+    /** Everything the page needs to show (or show again, after a reload) the call screen. */
+    JSONObject snapshot() {
+        JSONObject s = obj("version", VERSION);
+        if (o == null) {
+            put(s, "phase", "idle");
+            return s;
+        }
+        put(s, "phase", phase);
+        put(s, "callId", o.callId);
+        put(s, "role", o.role);
+        put(s, "video", o.video);
+        put(s, "micOn", micOn);
+        put(s, "camOn", camOn);
+        put(s, "facing", front ? "user" : "environment");
+        put(s, "remoteMic", remoteMic);
+        put(s, "remoteCam", remoteCam);
+        put(s, "remoteAway", remoteAway);
+        put(s, "peerName", o.peerName);
+        put(s, "deviceId", o.deviceId);
+        if (o.peerDevice != null) put(s, "peerDevice", o.peerDevice);
+        if (o.peerAvatar != null) put(s, "peerAvatar", o.peerAvatar);
+        if (o.conversationId != null) put(s, "conversationId", o.conversationId);
+        if (startedAt != 0) put(s, "startedAt", startedAt);
+        return s;
+    }
+
+    interface StatsDone {
+        void done(JSONObject stats);
+    }
+
+    void stats(StatsDone done) {
+        if (pc == null) {
+            done.done(new JSONObject());
+            return;
+        }
+        pc.getStats(report -> {
+            JSONObject out = new JSONObject();
+            long lost = 0, received = 0, inBytes = 0;
+            for (RTCStats s : report.getStatsMap().values()) {
+                Map<String, Object> v = s.getMembers();
+                if ("candidate-pair".equals(s.getType()) && "succeeded".equals(String.valueOf(v.get("state"))) && Boolean.TRUE.equals(v.get("nominated"))) {
+                    Object rtt = v.get("currentRoundTripTime");
+                    if (rtt instanceof Number) put(out, "rtt", Math.round(((Number) rtt).doubleValue() * 1000));
+                    Object b = v.get("availableOutgoingBitrate");
+                    if (b instanceof Number) put(out, "outKbps", Math.round(((Number) b).doubleValue() / 1000));
+                } else if ("inbound-rtp".equals(s.getType())) {
+                    Object pl = v.get("packetsLost");
+                    Object pr = v.get("packetsReceived");
+                    Object br = v.get("bytesReceived");
+                    if (pl instanceof Number) lost += ((Number) pl).longValue();
+                    if (pr instanceof Number) received += ((Number) pr).longValue();
+                    if (br instanceof Number) inBytes += ((Number) br).longValue();
+                    if ("video".equals(String.valueOf(v.get("kind")))) {
+                        Object w = v.get("frameWidth");
+                        Object h = v.get("frameHeight");
+                        Object fps = v.get("framesPerSecond");
+                        if (w instanceof Number) put(out, "width", ((Number) w).intValue());
+                        if (h instanceof Number) put(out, "height", ((Number) h).intValue());
+                        if (fps instanceof Number) put(out, "fps", Math.round(((Number) fps).doubleValue()));
+                    }
+                }
+            }
+            put(out, "lost", lost);
+            put(out, "received", received);
+            put(out, "inBytes", inBytes);
+            put(out, "at", System.currentTimeMillis());
+            main.post(() -> done.done(out));
+        });
+    }
+
+    @Nullable
+    VideoTrack remoteVideo() {
+        return remoteVideo;
+    }
+
+    @Nullable
+    VideoTrack localVideo() {
+        return camOn && capturing ? videoTrack : null;
+    }
+
+    boolean frontCamera() {
+        return front;
+    }
+
+    private void emitState() {
+        emit("state", snapshot());
+    }
+
+    private void emit(String name, JSONObject data) {
+        if (events != null) events.emit(name, data);
+    }
+
+    private static JSONObject obj(String k, Object v) {
+        JSONObject j = new JSONObject();
+        put(j, k, v);
+        return j;
+    }
+
+    private static void put(JSONObject j, String k, Object v) {
+        try {
+            j.put(k, v);
+        } catch (Exception ignored) {
+            // never thrown for these values
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // SDP
+    // ---------------------------------------------------------------------------------------
+
+    /** Same as lib/call-sdp.ts tuneOpus: Opus full band, up to 96 kb/s, in-band FEC, mono. */
+    static String tuneOpus(String sdp) {
+        String[] lines = sdp.split("\r\n", -1);
+        String pt = null;
+        for (String line : lines) {
+            String l = line.toLowerCase();
+            if (l.startsWith("a=rtpmap:") && l.contains(" opus/48000")) {
+                pt = line.substring("a=rtpmap:".length()).split(" ")[0];
+                break;
+            }
+        }
+        if (pt == null || pt.isEmpty()) return sdp;
+        String[][] want = {{"minptime", "10"}, {"useinbandfec", "1"}, {"stereo", "0"}, {"maxplaybackrate", "48000"}, {"maxaveragebitrate", "96000"}};
+        List<String> out = new ArrayList<>();
+        boolean found = false;
+        String prefix = "a=fmtp:" + pt + " ";
+        for (String line : lines) {
+            if (line.startsWith(prefix)) {
+                found = true;
+                List<String[]> params = new ArrayList<>();
+                for (String part : line.substring(prefix.length()).split(";")) {
+                    String[] kv = part.trim().split("=", 2);
+                    if (kv.length == 2) params.add(kv);
+                }
+                for (String[] w : want) {
+                    boolean set = false;
+                    for (String[] p : params) {
+                        if (p[0].equals(w[0])) {
+                            p[1] = w[1];
+                            set = true;
+                        }
+                    }
+                    if (!set) params.add(new String[] {w[0], w[1]});
+                }
+                StringBuilder b = new StringBuilder(prefix);
+                for (int i = 0; i < params.size(); i++) b.append(i == 0 ? "" : ";").append(params.get(i)[0]).append('=').append(params.get(i)[1]);
+                out.add(b.toString());
+            } else {
+                out.add(line);
+            }
+        }
+        if (!found) {
+            for (int i = 0; i < out.size(); i++) {
+                if (out.get(i).startsWith("a=rtpmap:" + pt + " ")) {
+                    StringBuilder b = new StringBuilder(prefix);
+                    for (int j = 0; j < want.length; j++) b.append(j == 0 ? "" : ";").append(want[j][0]).append('=').append(want[j][1]);
+                    out.add(i + 1, b.toString());
+                    break;
+                }
+            }
+        }
+        return String.join("\r\n", out);
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // PeerConnection.Observer (WebRTC threads: hop to the main thread)
+    // ---------------------------------------------------------------------------------------
+
+    @Override
+    public void onSignalingChange(PeerConnection.SignalingState s) {}
+
+    @Override
+    public void onIceConnectionChange(PeerConnection.IceConnectionState s) {}
+
+    @Override
+    public void onIceConnectionReceivingChange(boolean b) {}
+
+    @Override
+    public void onIceGatheringChange(PeerConnection.IceGatheringState s) {}
+
+    @Override
+    public void onIceCandidate(IceCandidate candidate) {
+        JSONObject c = obj("candidate", candidate.sdp);
+        put(c, "sdpMLineIndex", candidate.sdpMLineIndex);
+        put(c, "sdpMid", candidate.sdpMid == null ? "0" : candidate.sdpMid);
+        final PeerConnection p = pc;
+        main.post(() -> {
+            if (p != pc) return;
+            sentCandidates.add(c);
+            send("cand", c, null);
+        });
+    }
+
+    @Override
+    public void onIceCandidatesRemoved(IceCandidate[] candidates) {}
+
+    @Override
+    public void onAddStream(MediaStream stream) {}
+
+    @Override
+    public void onRemoveStream(MediaStream stream) {}
+
+    @Override
+    public void onDataChannel(DataChannel dc) {}
+
+    @Override
+    public void onRenegotiationNeeded() {
+        main.post(this::makeOffer);
+    }
+
+    @Override
+    public void onConnectionChange(PeerConnection.PeerConnectionState state) {
+        main.post(() -> connectionChanged(state));
+    }
+
+    @Override
+    public void onTrack(RtpTransceiver transceiver) {
+        MediaStreamTrack t = transceiver.getReceiver().track();
+        if (!(t instanceof VideoTrack)) return;
+        main.post(() -> {
+            remoteVideo = (VideoTrack) t;
+            if (video != null) video.remote(remoteVideo);
+        });
+    }
+
+    @Override
+    public void onAddTrack(RtpReceiver receiver, MediaStream[] streams) {}
+
+    /** SdpObserver with nothing to do by default. */
+    private abstract static class Sdp implements SdpObserver {
+        @Override
+        public void onCreateSuccess(SessionDescription d) {}
+
+        @Override
+        public void onSetSuccess() {}
+
+        @Override
+        public void onCreateFailure(String error) {}
+
+        @Override
+        public void onSetFailure(String error) {}
+    }
+}

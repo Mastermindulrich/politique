@@ -49,3 +49,19 @@ test("the iPhone app registers the engine, its CallKit wiring and the WebRTC pac
   assert.match(sig, /"event": "sig"/);
   assert.match(read("lib/call-session.ts"), /"sig"/);
 });
+
+test("the Android app runs the same engine contract, kept alive by CallService", () => {
+  const dir = "mobile/android/app/src/main/java/com/politiqueci/app/";
+  const plugin = read(dir + "PolitiqueRTCPlugin.java");
+  assert.match(plugin, /@CapacitorPlugin\(name = "PolitiqueRTC"\)/);
+  for (const m of ["info", "start", "current", "hangup", "detach", "setMic", "setCamera", "setSpeaker", "send", "layout", "stats"]) assert.match(plugin, new RegExp(`public void ${m}\\(PluginCall call\\)`), m);
+  assert.match(read(dir + "MainActivity.java"), /registerPlugin\(PolitiqueRTCPlugin\.class\)/);
+  // the notification's "Hang up" and swiping the app away end the native call directly
+  assert.match(read(dir + "CallActionReceiver.java"), /engine\.finish\("ended", true, "notification"\)/);
+  assert.match(read(dir + "CallService.java"), /FOREGROUND_SERVICE_TYPE_CAMERA/);
+  const manifest = read("mobile/android/app/src/main/AndroidManifest.xml");
+  assert.match(manifest, /foregroundServiceType="microphone\|camera"/);
+  assert.match(manifest, /FOREGROUND_SERVICE_CAMERA/);
+  assert.match(read("mobile/android/app/build.gradle"), /io\.github\.webrtc-sdk:android/);
+  assert.match(read(dir + "RealtimeSignal.java"), /"sig"/);
+});

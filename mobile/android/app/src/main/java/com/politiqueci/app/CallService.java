@@ -118,13 +118,27 @@ public class CallService extends Service {
             .setStyle(NotificationCompat.CallStyle.forOngoingCall(person, hangUp).setIsVideo(video))
             .build();
         try {
-            ServiceCompat.startForeground(this, ID, n, Build.VERSION.SDK_INT >= 30 ? ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE : 0);
+            ServiceCompat.startForeground(this, ID, n, Build.VERSION.SDK_INT >= 30 ? types(video) : 0);
         } catch (Exception e) {
             // Refused (the microphone permission was taken back mid-call): the call goes on while the app is on screen.
             stopSelf();
             return;
         }
         proximity();
+    }
+
+    /**
+     * Microphone always; camera too for a video call run by the app's own engine, so the other
+     * person keeps seeing us while POLITIQUE is in a floating window or behind another app.
+     */
+    private int types(boolean video) {
+        int t = ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+        NativeCallEngine engine = NativeCallEngine.peek();
+        boolean nativeVideo = video && engine != null && engine.active() && engine.isVideo();
+        if (nativeVideo && ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            t |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;
+        }
+        return t;
     }
 
     /** Screen off against the ear: only for a voice call heard in the earpiece. */
@@ -151,6 +165,8 @@ public class CallService extends Service {
     /** The app was swiped away from the recent apps: the page, and the call with it, are gone. */
     @Override
     public void onTaskRemoved(Intent rootIntent) {
+        NativeCallEngine engine = NativeCallEngine.peek();
+        if (engine != null && engine.active()) engine.finish("ended", true, "task-removed");
         stopSelf();
         super.onTaskRemoved(rootIntent);
     }

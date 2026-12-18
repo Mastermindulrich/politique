@@ -130,7 +130,7 @@
 
         <!-- Keeps the microphone during a call when the member leaves the app (CallService.java).
              Google Play asks what a "microphone" foreground service is for: voice and video calls. -->
-        <service android:name=".CallService" android:exported="false" android:foregroundServiceType="microphone" />
+        <service android:name=".CallService" android:exported="false" android:foregroundServiceType="microphone|camera" />
 
         <!-- Home-screen widgets (Widgets.java), refreshed by WidgetJob. -->
         <receiver android:name=".Widgets$Commune" android:exported="false" android:label="@string/widget_commune_name">
@@ -246,6 +246,8 @@
     <!-- The call keeps its microphone when the member switches to another app (CallService). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- A video call run by the app (NativeCallEngine) keeps its camera in a floating window or behind another app. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
     <!-- Screen off against the ear during a voice call. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 

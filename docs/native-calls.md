@@ -41,11 +41,20 @@ system, with the screen as a remote control. That is the design below.
   then on the engine owns the call; the page only sends commands (mic, camera, flip, react,
   hang up, layout) and receives events (state, remote mic/cam, reactions, stats).
 - **Survives the page.** On start the page asks `PolitiqueRTC.current()`. If a call is running it
-  re-attaches: the call screen comes back with its timer. If the page is gone (reloading), the
-  engine shows its own minimal call bar (name, timer, hang up) so the call is never invisible.
-- **CallKit / ConnectionService own every call**, outgoing included (CXStartCallAction /
-  self-managed ConnectionService). Ending from the phone's call screen, the Dynamic Island, a
-  Bluetooth headset or the page all go through one path. No ghost calls by construction.
+  re-attaches: the call screen comes back with its timer. While the page is gone (reloading), the
+  system shows the call: CallKit's screen, green pill and Dynamic Island on iPhone; the ongoing
+  call notification with its timer and "Hang up" on Android. The page does not hang up on
+  `pagehide` or unmount any more for a native call.
+- **iPhone: CallKit owns every call**, outgoing and answered-in-the-app included
+  (CXStartCallAction, `CallManager.adoptNativeCall`). Ending from the phone's call screen, the
+  Dynamic Island, a Bluetooth headset or the page all go through one path (CXEndCallAction ->
+  engine.finish), mute follows CXSetMutedCallAction, and the audio session is the one CallKit
+  activates. No ghost calls by construction.
+- **Android: CallService** (foreground service, types microphone + camera for video, CallStyle
+  notification) keeps the process, microphone and camera alive behind other apps and in Picture in
+  Picture; "Hang up" on the notification ends the call in the engine directly, page or no page.
+  Next step: a self-managed ConnectionService (Jetpack Core-Telecom) so Bluetooth car kits and
+  Android Auto see the call like WhatsApp's.
 - **Video.** Native views (RTCMTLVideoView on iPhone, SurfaceViewRenderer on Android) sit behind
   the transparent web view at the rectangles the page reports, so the React call screen keeps its
   look and draws its buttons over the video. No more canvas painting on WebKit.
@@ -57,6 +66,18 @@ system, with the screen as a remote control. That is the design below.
   addresses exchanged), Opus mono 48 kHz with audio priority high, HD video 720p30 up to 1080p,
   2.5 Mb/s cap, "balanced" degradation, perfect negotiation (callee polite), ICE restart after
   4 s disconnected, end after 25 s without a path.
+
+## Files
+
+- Site: `lib/native-rtc.ts` (bridge), `app/components/call/call-provider.tsx` (`goNative`,
+  `leaveNative`, resume on load), `call-screen.tsx` (`data-native-video` slots, `useNativeSlots`),
+  `app/globals.css` (`html.native-call-under`).
+- iPhone: `NativeCallEngine.swift`, `RealtimeSignal.swift`, `NativeCallViews.swift` (Metal views +
+  PiP `SampleBufferRenderer`), `PolitiqueRTCPlugin.swift`, `CallManager.swift` (CallKit), WebRTC
+  from SPM `stasel/WebRTC` 159.0.0.
+- Android: `NativeCallEngine.java`, `RealtimeSignal.java` (OkHttp), `NativeCallViews.java`
+  (SurfaceViewRenderer under/over the web view), `PolitiqueRTCPlugin.java`, `CallService.java`,
+  WebRTC from `io.github.webrtc-sdk:android` 150.7871.10.
 
 ## What stays on the web engine
 
@@ -71,7 +92,9 @@ system, with the screen as a remote control. That is the design below.
 
 - Native only when the app build supports it (`PolitiqueRTC.version >= 1`); older builds keep the
   web engine, so the website deploy and the app build can ship in any order.
-- Kill switch: Vercel env `NATIVE_CALLS=off` sends every app back to the web engine.
+- Kill switch: Vercel env `NEXT_PUBLIC_NATIVE_CALLS=off` (then redeploy) sends every app back to
+  the web engine. If the app refuses a call (no relay servers, permission missing, engine busy),
+  the page opens its own camera and the web engine takes it, for that call only.
 - Needs one new iPhone build and one new Android build (never uploaded without Ulrich's OK).
 
 ## Photos (same change, WhatsApp's model)

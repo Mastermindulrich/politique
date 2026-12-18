@@ -1,7 +1,8 @@
 "use client";
 
 /**
- * The iPhone app's own call engine (mobile/ios/App/App/NativeCallEngine.swift, plugin "PolitiqueRTC").
+ * The apps' own call engine (plugin "PolitiqueRTC": mobile/ios/App/App/NativeCallEngine.swift and
+ * mobile/android/.../NativeCallEngine.java, same contract).
  *
  * The page still rings, accepts, declines and sends the pushes exactly as before (lib/call-session.ts
  * and app/components/call/call-provider.tsx). Once a 1:1 call is accepted, the page hands it to the
@@ -81,7 +82,7 @@ let cached: Promise<{ p: RtcPlugin } | null> | null = null;
 
 function plugin(): Promise<{ p: RtcPlugin } | null> {
   if (process.env.NEXT_PUBLIC_NATIVE_CALLS === "off") return Promise.resolve(null);
-  if (nativePlatform() !== "ios") return Promise.resolve(null);
+  if (!nativePlatform()) return Promise.resolve(null);
   cached ??= import("@capacitor/core")
     .then(async ({ registerPlugin, Capacitor }) => {
       // Builds before the native engine do not have the plugin: they keep the web engine.

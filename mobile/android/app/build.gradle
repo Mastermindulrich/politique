@@ -63,6 +63,9 @@ dependencies {
     implementation project(':capacitor-android')
     // Incoming calls (CallMessagingService) read Firebase messages directly; same version as the push plugin.
     implementation "com.google.firebase:firebase-messaging:25.0.1"
+    // Calls run by the app itself (NativeCallEngine): WebRTC, and a websocket for the call's signalling.
+    implementation "io.github.webrtc-sdk:android:150.7871.10"
+    implementation "com.squareup.okhttp3:okhttp:4.12.0"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
