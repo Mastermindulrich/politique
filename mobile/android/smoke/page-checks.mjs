@@ -229,6 +229,8 @@ const HYDRATION_REPORT = `(function () {
     for (var i = 0; i < el.attributes.length; i++) o[el.attributes[i].name] = el.attributes[i].value;
     // The server writes "a:b", React writes "a: b;": the same style.
     if (o.style !== undefined) o.style = o.style.replace(/\\s+/g, "").replace(/;$/, "");
+    // React focuses the field itself and never writes autofocus back: not a difference.
+    delete o.autofocus;
     return o;
   }
   function kids(el) {
@@ -259,6 +261,46 @@ const HYDRATION_REPORT = `(function () {
     for (var i = 0; i < Math.min(cx.length, cy.length); i++) compare(cx[i], cy[i], path + " > " + (cx[i].nodeType === 1 ? label(cx[i]) : "text"));
   }
   for (var p = 0; p < pairs.length && found.length < 6; p++) compare(pairs[p].gone, pairs[p].put, label(pairs[p].gone));
+  // Second pass, because on the small emulator the elements, text and attributes all agree
+  // (2026-12-18): compare what the first pass leaves out, which React still checks or keeps in step: comments
+  // (React's own markers such as <!--$--> around Suspense and <!-- --> between text parts), text
+  // made only of spaces, and the script, style, template and noscript tags inside the body.
+  function every(el) {
+    var out = [];
+    // React's own markers stay in the server's copy and never in the one React draws: leave them
+    // out, so only a comment that is not React's (or a marker the page changed) shows up.
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 8 && /^(\\$|\\/\\$|\\$\\?|\\$!|\\s?|&|\\/&)$/.test(n.nodeValue)) continue;
+      if (n.nodeType === 1 || n.nodeType === 3 || n.nodeType === 8) out.push(n);
+    }
+    return out;
+  }
+  function show(n) {
+    if (n.nodeType === 8) return "<!--" + n.nodeValue + "-->";
+    if (n.nodeType === 3) return JSON.stringify(n.nodeValue.length > 40 ? n.nodeValue.slice(0, 40) + "…" : n.nodeValue);
+    return SKIP[n.tagName] ? cut(n.outerHTML) : "<" + label(n) + ">";
+  }
+  var hidden = [];
+  function strict(x, y, path) {
+    if (hidden.length >= 6) return;
+    var cx = every(x), cy = every(y), i, j;
+    var sx = [], sy = [];
+    for (i = 0; i < cx.length; i++) sx.push(show(cx[i]));
+    for (i = 0; i < cy.length; i++) sy.push(show(cy[i]));
+    if (sx.join("|") !== sy.join("|")) {
+      // First place the two lists part, with two neighbours on each side.
+      for (i = 0; i < Math.max(sx.length, sy.length) && sx[i] === sy[i]; i++);
+      hidden.push({ path: path, kind: "hidden children (" + cx.length + " vs " + cy.length + ")", server: cut(sx.slice(Math.max(0, i - 1), i + 2).join(" ")), page: cut(sy.slice(Math.max(0, i - 1), i + 2).join(" ")) });
+    }
+    for (i = 0, j = 0; i < cx.length && j < cy.length; i++, j++) {
+      if (cx[i].nodeType === 1 && cy[j].nodeType === 1 && cx[i].tagName === cy[j].tagName) {
+        if (SKIP[cx[i].tagName]) { if (cx[i].outerHTML !== cy[j].outerHTML) hidden.push({ path: path + " > " + label(cx[i]), kind: "tag content", server: cut(cx[i].outerHTML), page: cut(cy[j].outerHTML) }); }
+        else strict(cx[i], cy[j], path + " > " + label(cx[i]));
+      }
+    }
+  }
+  for (p = 0; p < pairs.length && hidden.length < 6; p++) strict(pairs[p].gone, pairs[p].put, label(pairs[p].gone));
+  for (p = 0; p < hidden.length; p++) found.push(hidden[p]);
   // Taken out or put in with no partner (head tags included): when the pairs above are equal,
   // the element React disagreed on is among these.
   var alone = [], paired = [];
