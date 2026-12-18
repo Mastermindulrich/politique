@@ -786,14 +786,22 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     if (!enabled) return;
     let stop = () => {};
     let gone = false;
-    const mine = (id?: string) => nativeOn.current && Boolean(id) && callRef.current?.id === id;
+    const mine = (id?: string) => nativeOn.current && Boolean(id) && (callRef.current?.id === id || group.current?.callId === id);
     void nativeRtcAvailable().then(async (ok) => {
       if (gone) return;
       nativeCapable.current = ok;
       if (!ok) return;
       const s = await listenNativeCall({
         state: (n) => {
-          if (mine(n.callId)) apply((v) => ({ ...v, ...fromSnapshot(n, v) }));
+          if (!mine(n.callId)) return;
+          if (n.group) {
+            // Group call: members go through the page's GroupSession (refreshGroup decides the phase).
+            apply((v) => ({ ...v, micOn: n.micOn ?? v.micOn, camOn: n.camOn ?? v.camOn, facing: n.facing ?? v.facing }));
+            const g = group.current;
+            if (g && g.callId === n.callId) g.setNativeMembers(n.members ?? []);
+            return;
+          }
+          apply((v) => ({ ...v, ...fromSnapshot(n, v) }));
         },
         ended: (e) => {
           if (!mine(e.callId)) return;
@@ -821,6 +829,18 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       stop = s;
       const live = await currentNativeCall();
       if (gone || !live?.callId || viewRef.current.phase !== "idle") return;
+      if (live.group) {
+        // A group call the app kept going while the page reloaded.
+        nativeOn.current = true;
+        const g: GroupSession = new GroupSession(live.callId, me(), live.deviceId ?? deviceId.current, groupHandlers(() => g));
+        g.goNative();
+        group.current = g;
+        groupInfo.current = { id: live.callId, conversationId: live.conversationId ?? "", title: live.peerName || null, invited: [], video: Boolean(live.video), caller: false };
+        trace(live.callId, "native-resumed", { phase: live.phase, group: true });
+        apply({ ...IDLE, native: true, phase: live.startedAt ? "active" : "connecting", startedAt: live.startedAt ?? null, video: Boolean(live.video), micOn: live.micOn ?? true, camOn: live.camOn ?? false, conversationId: live.conversationId ?? null, group: { title: live.peerName || null, members: [], invited: [] } });
+        g.setNativeMembers(live.members ?? []);
+        return;
+      }
       nativeOn.current = true;
       callRef.current = { id: live.callId, conversationId: live.conversationId ?? "", video: Boolean(live.video), role: live.role ?? "caller" };
       trace(live.callId, "native-resumed", { phase: live.phase });
@@ -1032,7 +1052,56 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     };
   }
 
+  /**
+   * Apps: the group call runs in the app's own engine (same protocol, so web and app phones mix).
+   * The page lets go of its camera and microphone, keeps its channel only to hear "my other phone
+   * answered", and shows the members the app reports. False: the app could not take it.
+   */
+  async function goNativeGroup(g: GroupSession, ice: RTCIceServer[]) {
+    const gi = groupInfo.current;
+    const v = viewRef.current;
+    const video = gi?.video ?? v.video;
+    local.current?.getTracks().forEach((t) => t.stop());
+    local.current = null;
+    rawCam.current?.stop();
+    rawCam.current = null;
+    fx.current?.stop();
+    setStreams({ local: null, remote: null });
+    const snap = await startNativeCall({
+      callId: g.callId,
+      role: "caller",
+      deviceId: deviceId.current,
+      userId: viewerId,
+      video,
+      ice,
+      peerName: gi?.title || (lang === "fr" ? "Appel de groupe" : "Group call"),
+      conversationId: gi?.conversationId || null,
+      group: true,
+      me: selfPeer,
+    });
+    if (!snap) {
+      trace(g.callId, "native-refused", { group: true });
+      try {
+        await getMedia(v.video || v.camOn, g.callId);
+      } catch {
+        // healMedia tries again
+      }
+      return false;
+    }
+    if (group.current !== g) {
+      nativeRtc.hangup("page-gone");
+      return true;
+    }
+    nativeOn.current = true;
+    g.goNative();
+    trace(g.callId, "native-handoff", { group: true });
+    apply((x) => ({ ...x, native: true, micOn: snap.micOn ?? x.micOn, camOn: snap.camOn ?? x.camOn }));
+    g.setNativeMembers(snap.members ?? []);
+    return true;
+  }
+
   async function enterGroup(g: GroupSession, ice: RTCIceServer[]) {
+    if (nativeCapable.current && (await goNativeGroup(g, ice))) return;
     const stream = local.current;
     if (!stream) return;
     g.start(ice, stream, media());

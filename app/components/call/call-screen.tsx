@@ -45,10 +45,16 @@ function useNativeSlots(nat: boolean, mini: boolean, under: boolean) {
       };
       const remote = pick("remote");
       const local = pick("local");
-      const key = JSON.stringify([remote, local, mini]);
+      // Group calls: one slot per member, data-native-video="g:<device id>".
+      const group: Record<string, Slot> = {};
+      document.querySelectorAll('[data-native-video^="g:"]').forEach((el) => {
+        const s = slotOf(el, el.getAttribute("data-fit") !== "contain");
+        if (s) group[(el.getAttribute("data-native-video") ?? "").slice(2)] = s;
+      });
+      const key = JSON.stringify([remote, local, mini, group]);
       if (key !== last) {
         last = key;
-        nativeRtc.layout(remote, local, mini);
+        nativeRtc.layout(remote, local, mini, group);
       }
       raf = requestAnimationFrame(read);
     };
@@ -292,7 +298,7 @@ export function CallScreen(p: CallScreenProps) {
 
   // ---------- layout classes (the same elements move between layouts, so streams never restart) ----------
   // Native video sits under the page: everything over it must let it show through.
-  const under = nat && !mini && videoMode && !gridMode;
+  const under = nat && !mini && videoMode;
   useNativeSlots(nat, mini, under);
   const wrap = mini
     ? "pointer-events-none fixed inset-0 z-[90]"
@@ -316,7 +322,7 @@ export function CallScreen(p: CallScreenProps) {
           {/* Group call: everyone in a grid. Mounted while minimized too: each member's sound plays from it. */}
           {gridMode && group && (
             <div className={mini ? "hidden" : ""}>
-              <GroupGrid members={group.members} invited={group.invited} me={p.me} local={local} camOn={view.camOn} micOn={view.micOn} mirrored={mirrorLocal} t={t} />
+              <GroupGrid members={group.members} invited={group.invited} me={p.me} local={local} camOn={view.camOn} micOn={view.micOn} mirrored={mirrorLocal} t={t} nat={nat} />
             </div>
           )}
 

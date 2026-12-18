@@ -20,6 +20,7 @@
  */
 
 import { nativePlatform } from "./native";
+import type { NativeMember } from "./group-call";
 
 export const NATIVE_RTC_VERSION = 1;
 
@@ -41,6 +42,9 @@ export type NativeSnapshot = {
   peerDevice?: string;
   deviceId?: string;
   startedAt?: number;
+  /** Group calls (lib/group-call.ts protocol, run by the app). */
+  group?: boolean;
+  members?: NativeMember[];
 };
 
 export type NativeEnded = { reason: string; site?: string; duration?: number; callId?: string };
@@ -57,6 +61,9 @@ export type NativeStart = {
   peerName: string;
   peerAvatar?: string | null;
   conversationId?: string | null;
+  /** A group call: channel gcall-<id>; `me` travels with "hello" so the others can show me. */
+  group?: boolean;
+  me?: { id: string; display_name: string; handle: string; avatar_url: string | null };
 };
 
 export type Slot = { x: number; y: number; w: number; h: number; r: number; fill: boolean };
@@ -72,7 +79,7 @@ type RtcPlugin = {
   setCamera: (o: { on: boolean; facing?: "user" | "environment" }) => Promise<void>;
   setSpeaker: (o: { on: boolean }) => Promise<void>;
   send: (o: { k: string; d?: unknown }) => Promise<void>;
-  layout: (o: { remote: Slot | null; local: Slot | null; top: boolean }) => Promise<void>;
+  layout: (o: { remote: Slot | null; local: Slot | null; top: boolean; group?: Record<string, Slot> }) => Promise<void>;
   stats: () => Promise<Record<string, number>>;
   addListener: (event: string, cb: (d: never) => void) => Promise<Handle>;
 };
@@ -144,7 +151,7 @@ export const nativeRtc = {
   setCamera: (on: boolean, facing?: "user" | "environment") => void plugin().then((b) => b?.p.setCamera({ on, facing }).catch(() => {})),
   setSpeaker: (on: boolean) => void plugin().then((b) => b?.p.setSpeaker({ on }).catch(() => {})),
   send: (k: "react" | "upgrade" | "media", d?: unknown) => void plugin().then((b) => b?.p.send({ k, d }).catch(() => {})),
-  layout: (remote: Slot | null, local: Slot | null, top: boolean) => void plugin().then((b) => b?.p.layout({ remote, local, top }).catch(() => {})),
+  layout: (remote: Slot | null, local: Slot | null, top: boolean, group?: Record<string, Slot>) => void plugin().then((b) => b?.p.layout({ remote, local, top, group }).catch(() => {})),
   stats: async () => (await (await plugin())?.p.stats().catch(() => null)) ?? null,
 };
 

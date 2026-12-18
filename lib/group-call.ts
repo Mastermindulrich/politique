@@ -31,7 +31,12 @@ export type Member = {
   state: RTCPeerConnectionState;
   /** 0..1, from the received audio: who is talking. */
   level: number;
+  /** In the apps' own engine: the picture is native (a data-native-video slot), not `stream`. */
+  video?: boolean;
 };
+
+/** A member as the app's engine reports it (lib/native-rtc.ts NativeSnapshot.members). */
+export type NativeMember = { device: string; peer: Peer; mic: boolean; cam: boolean; state: string; level: number; video: boolean };
 
 type Link = Member & {
   pc: RTCPeerConnection;
@@ -70,6 +75,8 @@ export class GroupSession {
   private media: MemberMedia = { mic: true, cam: false };
   private started = false;
   private closed = false;
+  /** Set once the app's engine runs this call: its members show here, this page sends nothing. */
+  private nativeMembers: Member[] | null = null;
   private timers: number[] = [];
   private h: Handlers;
 
@@ -80,11 +87,39 @@ export class GroupSession {
     this.h = h;
   }
 
+  /** The app took the call over (call-provider goNativeGroup): the page only listens for my other phone. */
+  goNative() {
+    this.started = false;
+    this.nativeMembers = [];
+  }
+
+  get native() {
+    return this.nativeMembers !== null;
+  }
+
+  /** The app's engine changed (someone joined, left, talks, turned the camera on). */
+  setNativeMembers(list: NativeMember[]) {
+    if (!this.nativeMembers) return;
+    const none = new MediaStream();
+    this.nativeMembers = list.map((m) => ({
+      device: m.device,
+      peer: m.peer,
+      stream: none,
+      media: { mic: m.mic, cam: m.cam },
+      state: (m.state || "new") as RTCPeerConnectionState,
+      level: m.level || 0,
+      video: m.video,
+    }));
+    this.h.onChange();
+  }
+
   members(): Member[] {
+    if (this.nativeMembers) return this.nativeMembers.slice();
     return [...this.links.values()].map(({ device, peer, stream, media, state, level }) => ({ device, peer, stream, media, state, level }));
   }
 
   connectedCount() {
+    if (this.nativeMembers) return this.nativeMembers.filter((m) => m.state === "connected").length;
     return [...this.links.values()].filter((l) => l.state === "connected").length;
   }
 
@@ -318,11 +353,11 @@ export class GroupSession {
 
   setMedia(m: MemberMedia) {
     this.media = m;
-    this.send("media", m);
+    if (!this.nativeMembers) this.send("media", m);
   }
 
   react(e: string) {
-    this.send("react", { e });
+    if (!this.nativeMembers) this.send("react", { e });
   }
 
   async stats() {
@@ -377,7 +412,8 @@ export class GroupSession {
 
   close() {
     if (this.closed) return;
-    this.send("bye");
+    // In the app, the engine says goodbye itself (this page's link was never used).
+    if (!this.nativeMembers) this.send("bye");
     this.closed = true;
     this.timers.forEach((id) => window.clearInterval(id));
     for (const l of this.links.values()) {

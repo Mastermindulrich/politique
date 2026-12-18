@@ -15,6 +15,8 @@ import Foundation
 final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
     private let url: URL
     private let topic: String
+    /// Broadcast event name: "sig" for 1:1 calls, "g" for group calls (lib/group-call.ts).
+    private let event: String
     private let anonKey: String
     private var session: URLSession?
     private var task: URLSessionWebSocketTask?
@@ -31,7 +33,7 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
     var onJoined: (() -> Void)?
     var onState: ((String) -> Void)?
 
-    init?(realtimeURL: String, anonKey: String, channel: String) {
+    init?(realtimeURL: String, anonKey: String, channel: String, event: String = "sig") {
         // https://<ref>.supabase.co -> wss://<ref>.supabase.co/realtime/v1/websocket?apikey=...&vsn=1.0.0
         guard var c = URLComponents(string: realtimeURL) else { return nil }
         c.scheme = c.scheme == "http" ? "ws" : "wss"
@@ -40,6 +42,7 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
         guard let u = c.url else { return nil }
         url = u
         topic = "realtime:\(channel)"
+        self.event = event
         self.anonKey = anonKey
         super.init()
     }
@@ -76,7 +79,7 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
         let msg: [String: Any] = [
             "topic": topic,
             "event": "broadcast",
-            "payload": ["type": "broadcast", "event": "sig", "payload": sig],
+            "payload": ["type": "broadcast", "event": event, "payload": sig],
         ]
         if joined { push(msg) } else { queue.append(msg); if queue.count > 200 { queue.removeFirst() } }
     }
@@ -162,7 +165,7 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
             return
         }
         guard event == "broadcast", (m["topic"] as? String) == topic,
-              let p = m["payload"] as? [String: Any], (p["event"] as? String) == "sig",
+              let p = m["payload"] as? [String: Any], (p["event"] as? String) == event,
               let sig = p["payload"] as? [String: Any] else { return }
         onMessage?(sig)
     }

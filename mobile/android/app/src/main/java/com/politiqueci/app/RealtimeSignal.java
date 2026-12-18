@@ -31,6 +31,8 @@ final class RealtimeSignal {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final String url;
     private final String topic;
+    /** Broadcast event: "sig" for 1:1 calls, "g" for group calls (lib/group-call.ts). */
+    private final String event;
     private final String anonKey;
     private final Listener listener;
     private final ArrayDeque<JSONObject> queue = new ArrayDeque<>();
@@ -54,11 +56,16 @@ final class RealtimeSignal {
     };
 
     RealtimeSignal(String realtimeUrl, String anonKey, String channel, Listener listener) {
+        this(realtimeUrl, anonKey, channel, "sig", listener);
+    }
+
+    RealtimeSignal(String realtimeUrl, String anonKey, String channel, String event, Listener listener) {
         Uri base = Uri.parse(realtimeUrl);
         String scheme = "http".equals(base.getScheme()) ? "ws" : "wss";
         this.url = new Uri.Builder().scheme(scheme).encodedAuthority(base.getEncodedAuthority()).path("/realtime/v1/websocket")
             .appendQueryParameter("apikey", anonKey).appendQueryParameter("vsn", "1.0.0").build().toString();
         this.topic = "realtime:" + channel;
+        this.event = event;
         this.anonKey = anonKey;
         this.listener = listener;
     }
@@ -122,7 +129,7 @@ final class RealtimeSignal {
     void send(JSONObject sig) {
         try {
             JSONObject msg = new JSONObject().put("topic", topic).put("event", "broadcast")
-                .put("payload", new JSONObject().put("type", "broadcast").put("event", "sig").put("payload", sig));
+                .put("payload", new JSONObject().put("type", "broadcast").put("event", event).put("payload", sig));
             if (joined) push(msg);
             else {
                 queue.add(msg);
@@ -190,7 +197,7 @@ final class RealtimeSignal {
         }
         if (!"broadcast".equals(event) || !topic.equals(m.optString("topic"))) return;
         JSONObject p = m.optJSONObject("payload");
-        if (p == null || !"sig".equals(p.optString("event"))) return;
+        if (p == null || !event.equals(p.optString("event"))) return;
         JSONObject sig = p.optJSONObject("payload");
         if (sig != null) listener.onMessage(sig);
     }

@@ -32,9 +32,15 @@ final class NativeCallViews: NSObject, AVPictureInPictureControllerDelegate {
     private var localTrack: RTCVideoTrack?
     private var mirrored = true
 
+    /// Group calls: one view per member (device id).
+    private var groupViews: [String: RTCMTLVideoView] = [:]
+    private var groupTracks: [String: RTCVideoTrack] = [:]
+
     private var pip: AVPictureInPictureController?
     private var pipVC: UIViewController?
     private var pipRenderer: SampleBufferRenderer?
+    /// The picture the floating window shows: the other person, or in a group the first member with video.
+    private var pipTrack: RTCVideoTrack?
 
     init(host: UIView, web: UIView, clearWeb: @escaping (Bool) -> Void) {
         self.host = host
@@ -61,16 +67,41 @@ final class NativeCallViews: NSObject, AVPictureInPictureControllerDelegate {
         let engine = NativeCallEngine.shared
         engine.onRemoteVideo = { [weak self] track in self?.setRemote(track) }
         engine.onLocalVideo = { [weak self] track, mirrored in self?.setLocal(track, mirrored: mirrored) }
+        engine.onGroupVideo = { [weak self] device, track in self?.setGroup(device, track) }
     }
 
     private func setRemote(_ track: RTCVideoTrack?) {
         if remoteTrack === track { return }
         remoteTrack?.remove(remote)
-        if let r = pipRenderer { remoteTrack?.remove(r) }
         remoteTrack = track
         track?.add(remote)
-        if let r = pipRenderer { track?.add(r) }
-        if track == nil { hideAll() }
+        if track == nil && groupTracks.isEmpty { hideAll() }
+        updatePip()
+    }
+
+    private func setGroup(_ device: String, _ track: RTCVideoTrack?) {
+        let view: RTCMTLVideoView
+        if let v = groupViews[device] {
+            view = v
+        } else {
+            view = RTCMTLVideoView()
+            view.videoContentMode = .scaleAspectFill
+            view.clipsToBounds = true
+            view.isHidden = true
+            view.isUserInteractionEnabled = false
+            groupViews[device] = view
+        }
+        if groupTracks[device] === track { return }
+        groupTracks[device]?.remove(view)
+        if let t = track {
+            groupTracks[device] = t
+            t.add(view)
+        } else {
+            groupTracks.removeValue(forKey: device)
+            view.removeFromSuperview()
+            groupViews.removeValue(forKey: device)
+        }
+        if remoteTrack == nil && groupTracks.isEmpty && localTrack == nil { hideAll() }
         updatePip()
     }
 
@@ -87,7 +118,7 @@ final class NativeCallViews: NSObject, AVPictureInPictureControllerDelegate {
 
     /// The page's call screen moved or changed: rects in CSS pixels from the top left of the web
     /// view; `zoom` is the web view's pageZoom (Larger Text), `top` true for the minimised tile.
-    func layout(remote r: Slot?, local l: Slot?, top: Bool, zoom: CGFloat) {
+    func layout(remote r: Slot?, local l: Slot?, group g: [String: Slot] = [:], top: Bool, zoom: CGFloat) {
         guard let web = web else { return }
         let parent = top ? above : below
         let origin = web.frame.origin
@@ -103,12 +134,14 @@ final class NativeCallViews: NSObject, AVPictureInPictureControllerDelegate {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         place(remote, r, remoteTrack != nil)
+        for (device, view) in groupViews { place(view, g[device], groupTracks[device] != nil) }
         place(local, l, localTrack != nil)
         // The small tile of yourself always sits over the other person.
-        if local.superview === remote.superview { local.superview?.bringSubviewToFront(local) }
+        local.superview?.bringSubviewToFront(local)
         CATransaction.commit()
-        below.isHidden = top || (remote.isHidden && local.isHidden)
-        above.isHidden = !top || (remote.isHidden && local.isHidden)
+        let nothing = remote.isHidden && local.isHidden && groupViews.values.allSatisfy { $0.isHidden }
+        below.isHidden = top || nothing
+        above.isHidden = !top || nothing
         clearWeb(!below.isHidden)
         updatePip()
     }
@@ -116,6 +149,7 @@ final class NativeCallViews: NSObject, AVPictureInPictureControllerDelegate {
     func hideAll() {
         remote.isHidden = true
         local.isHidden = true
+        groupViews.values.forEach { $0.isHidden = true }
         below.isHidden = true
         above.isHidden = true
         clearWeb(false)
@@ -125,16 +159,28 @@ final class NativeCallViews: NSObject, AVPictureInPictureControllerDelegate {
 
     private func updatePip() {
         guard #available(iOS 15.0, *), AVPictureInPictureController.isPictureInPictureSupported() else { return }
-        let wanted = remoteTrack != nil && NativeCallEngine.shared.options?.video == true
+        let track = remoteTrack ?? groupTracks.values.first
+        let wanted = track != nil && NativeCallEngine.shared.options?.video == true
         if !wanted {
             pip?.stopPictureInPicture()
-            if let r = pipRenderer { remoteTrack?.remove(r) }
+            if let r = pipRenderer { pipTrack?.remove(r) }
             pip = nil
             pipVC = nil
             pipRenderer = nil
+            pipTrack = nil
             return
         }
-        guard pip == nil, let source = remote.superview != nil ? remote : nil else { return }
+        if pip != nil, let r = pipRenderer {
+            // Same window, another picture (that member left, or the call grew).
+            if pipTrack !== track {
+                pipTrack?.remove(r)
+                track?.add(r)
+                pipTrack = track
+            }
+            return
+        }
+        let candidates: [UIView] = [remote] + Array(groupViews.values)
+        guard let source = candidates.first(where: { $0.superview != nil && !$0.isHidden }) else { return }
         let vc = AVPictureInPictureVideoCallViewController()
         vc.preferredContentSize = CGSize(width: 720, height: 1280)
         let renderer = SampleBufferRenderer()
@@ -147,7 +193,8 @@ final class NativeCallViews: NSObject, AVPictureInPictureControllerDelegate {
         let controller = AVPictureInPictureController(contentSource: content)
         controller.canStartPictureInPictureAutomaticallyFromInline = true
         controller.delegate = self
-        remoteTrack?.add(renderer)
+        track?.add(renderer)
+        pipTrack = track
         pip = controller
         pipVC = vc
         pipRenderer = renderer

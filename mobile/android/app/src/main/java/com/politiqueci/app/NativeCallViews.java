@@ -40,6 +40,9 @@ final class NativeCallViews implements NativeCallEngine.Video {
     private final SurfaceViewRenderer[] local = new SurfaceViewRenderer[2];
     private VideoTrack remoteTrack;
     private VideoTrack localTrack;
+    /** Group calls: per member (device id), a renderer per layer and the member's track. */
+    private final java.util.Map<String, SurfaceViewRenderer[]> groupViews = new java.util.HashMap<>();
+    private final java.util.Map<String, VideoTrack> groupTracks = new java.util.HashMap<>();
     private boolean mirrored = true;
 
     NativeCallViews(ViewGroup host, WebView web, NativeCallEngine engine, Clear clear) {
@@ -96,13 +99,54 @@ final class NativeCallViews implements NativeCallEngine.Video {
         hide(local);
     }
 
+    @Override
+    public void group(String device, @Nullable VideoTrack track) {
+        VideoTrack old = groupTracks.get(device);
+        if (old == track) return;
+        SurfaceViewRenderer[] set = groupViews.get(device);
+        if (set != null) {
+            for (SurfaceViewRenderer v : set) {
+                if (v == null) continue;
+                if (old != null) old.removeSink(v);
+                v.setVisibility(View.GONE);
+            }
+        }
+        if (track == null) {
+            groupTracks.remove(device);
+            if (set != null) {
+                for (int i = 0; i < 2; i++) {
+                    if (set[i] != null) {
+                        layers[i].removeView(set[i]);
+                        set[i].release();
+                    }
+                }
+                groupViews.remove(device);
+            }
+        } else {
+            groupTracks.put(device, track);
+            if (set == null) groupViews.put(device, new SurfaceViewRenderer[2]);
+        }
+    }
+
     /** Rects in CSS pixels of the page; `density` turns them into screen pixels. */
     void layout(@Nullable Slot r, @Nullable Slot l, boolean top, float density) {
+        layout(r, l, java.util.Collections.emptyMap(), top, density);
+    }
+
+    void layout(@Nullable Slot r, @Nullable Slot l, java.util.Map<String, Slot> g, boolean top, float density) {
         int layer = top ? 1 : 0;
         place(remote, remoteTrack, r, layer, density, false);
+        boolean any = (r != null && remoteTrack != null) || (l != null && localTrack != null);
+        for (java.util.Map.Entry<String, SurfaceViewRenderer[]> e : groupViews.entrySet()) {
+            Slot s = g.get(e.getKey());
+            VideoTrack t = groupTracks.get(e.getKey());
+            place(e.getValue(), t, s, layer, density, false);
+            if (s != null && t != null) any = true;
+        }
         place(local, localTrack, l, layer, density, true);
-        boolean under = !top && ((r != null && remoteTrack != null) || (l != null && localTrack != null));
-        clear.webSeeThrough(under);
+        // The small tile of yourself sits over the others.
+        if (local[layer] != null && local[layer].getVisibility() == View.VISIBLE) local[layer].bringToFront();
+        clear.webSeeThrough(!top && any);
     }
 
     private void place(SurfaceViewRenderer[] set, @Nullable VideoTrack track, @Nullable Slot s, int layer, float density, boolean isLocal) {
@@ -151,6 +195,7 @@ final class NativeCallViews implements NativeCallEngine.Video {
     void hideAll() {
         hide(remote);
         hide(local);
+        for (SurfaceViewRenderer[] set : groupViews.values()) hide(set);
         clear.webSeeThrough(false);
     }
 }

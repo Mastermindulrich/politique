@@ -121,3 +121,14 @@ Files: `mobile/ios/App/App/PolitiqueMediaPlugin.swift`, `mobile/android/.../Poli
 
 Every page call answers null without the app or with an older build, and the website's own way goes on.
 Camera capture and plain files still use the page's inputs (single files, no memory risk).
+
+## Group calls in the apps' engine
+
+Same mesh protocol as `lib/group-call.ts` (channel `gcall-<id>`, event `g`, kinds hello/bye/desc/cand/media/react,
+`p` = my profile on hello/desc, smaller device id offers, upload shared 2.6 Mb/s ÷ n, scale 1.5/2, 20 fps from 4),
+so app phones and browsers share one call. The page still rings, answers and keeps its channel only to hear
+"answered on my other phone"; after answering `enterGroup` hands the call to the app (`goNativeGroup`), the
+page's `GroupSession` switches to native mode (members come from the app's `state` events, no "bye" from the
+page). Each tile with a camera is a `data-native-video="g:<device>"` slot (mine is `local`); the app puts a
+video view per member under the see-through page. PiP shows the first member with video. The app ends the call
+itself 50 s after the last member left if the page is gone.

@@ -86,6 +86,8 @@ public class PolitiqueRTCPlugin extends Plugin {
         o.peerName = call.getString("peerName", "");
         o.peerAvatar = call.getString("peerAvatar");
         o.conversationId = call.getString("conversationId");
+        o.group = Boolean.TRUE.equals(call.getBoolean("group", false));
+        o.me = call.getObject("me");
         JSArray ice = call.getArray("ice");
         List<PeerConnection.IceServer> servers = new ArrayList<>();
         if (ice != null) {
@@ -208,8 +210,23 @@ public class PolitiqueRTCPlugin extends Plugin {
         NativeCallViews.Slot l = slot(call.getObject("local"));
         boolean top = Boolean.TRUE.equals(call.getBoolean("top", false));
         float density = getContext().getResources().getDisplayMetrics().density;
+        // Group calls: {group: {<device id>: slot}}.
+        java.util.Map<String, NativeCallViews.Slot> g = new java.util.HashMap<>();
+        JSObject group = call.getObject("group");
+        if (group != null) {
+            java.util.Iterator<String> keys = group.keys();
+            while (keys.hasNext()) {
+                String k = keys.next();
+                org.json.JSONObject raw = group.optJSONObject(k);
+                if (raw == null) continue;
+                try {
+                    NativeCallViews.Slot s = slot(JSObject.fromJSONObject(raw));
+                    if (s != null) g.put(k, s);
+                } catch (org.json.JSONException ignored) {}
+            }
+        }
         getActivity().runOnUiThread(() -> {
-            if (views != null) views.layout(r, l, top, density);
+            if (views != null) views.layout(r, l, g, top, density);
             call.resolve();
         });
     }

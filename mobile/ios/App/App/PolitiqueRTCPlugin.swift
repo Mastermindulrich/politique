@@ -66,7 +66,8 @@ public class PolitiqueRTCPlugin: CAPPlugin, CAPBridgedPlugin {
             callId: callId, role: role, deviceId: deviceId, userId: userId,
             peerDevice: call.getString("peerDevice"), video: call.getBool("video") ?? false, ice: ice,
             realtimeURL: realtimeURL, anonKey: anonKey, peerName: call.getString("peerName") ?? "",
-            peerAvatar: call.getString("peerAvatar"), conversationId: call.getString("conversationId"))
+            peerAvatar: call.getString("peerAvatar"), conversationId: call.getString("conversationId"),
+            group: call.getBool("group") ?? false, me: call.getObject("me").map { $0 as [String: Any] })
         DispatchQueue.main.async {
             if let err = NativeCallEngine.shared.start(o) {
                 call.reject(err, err)
@@ -133,8 +134,18 @@ public class PolitiqueRTCPlugin: CAPPlugin, CAPBridgedPlugin {
             return NativeCallViews.Slot(frame: frame, radius: n("r"), fill: (o["fill"] as? Bool) ?? true)
         }
         let remote = slot("remote"), local = slot("local"), top = call.getBool("top") ?? false
+        // Group calls: {group: {<device id>: slot}}.
+        var group: [String: NativeCallViews.Slot] = [:]
+        if let g = call.getObject("group") {
+            for (device, raw) in g {
+                guard let o = raw as? [String: Any] else { continue }
+                func n(_ k: String) -> CGFloat { CGFloat((o[k] as? NSNumber)?.doubleValue ?? 0) }
+                let frame = CGRect(x: n("x"), y: n("y"), width: n("w"), height: n("h"))
+                if frame.width > 1, frame.height > 1 { group[device] = NativeCallViews.Slot(frame: frame, radius: n("r"), fill: (o["fill"] as? Bool) ?? true) }
+            }
+        }
         DispatchQueue.main.async {
-            self.views?.layout(remote: remote, local: local, top: top, zoom: self.zoom())
+            self.views?.layout(remote: remote, local: local, group: group, top: top, zoom: self.zoom())
             call.resolve()
         }
     }
