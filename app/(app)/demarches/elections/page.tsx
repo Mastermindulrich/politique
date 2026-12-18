@@ -10,7 +10,12 @@ import { getViewer } from "@/lib/supabase/server";
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
   const fr = (await getLang()) === "fr";
-  return { title: fr ? "Élections" : "Elections" };
+  return {
+    title: fr ? "Élections" : "Elections",
+    description: fr
+      ? "Élections en Côte d'Ivoire : où en est la liste électorale, vérifier son inscription, retrouver ses élus actuels. Sources officielles indiquées."
+      : "Elections in Côte d'Ivoire: where the electoral list stands, check your registration, find your current officials. Official sources given.",
+  };
 }
 
 /**

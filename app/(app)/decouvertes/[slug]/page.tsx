@@ -16,6 +16,7 @@ import { JsonLd } from "@/app/components/json-ld";
 import { breadcrumbLd, placeLd } from "@/lib/structured-data";
 import { JumpLink, MapLink, ShareLink } from "./links";
 import { productIn, taglineIn } from "@/lib/communes-en";
+import { clipDescription } from "@/lib/meta-text";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = showcaseBySlug.get((await params).slug);
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const cover = s.photos[0];
   return {
     title: `${s.name} · ${fr ? "Découvertes" : "Discover"}`,
-    description: fr ? `${s.tagline}. ${s.intro}`.slice(0, 200) : taglineIn(s.slug, s.tagline, "en"),
+    description: fr ? clipDescription(`${s.tagline}. ${s.intro}`) : taglineIn(s.slug, s.tagline, "en"),
     openGraph: { title: fr ? `Découvrir ${s.name}` : `Discover ${s.name}`, description: fr ? s.tagline : taglineIn(s.slug, s.tagline, "en"), ...(cover ? { images: [{ url: photoUrl(cover, 960) }] } : {}) },
   };
 }

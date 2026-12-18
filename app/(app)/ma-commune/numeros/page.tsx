@@ -9,7 +9,12 @@ import { getViewer } from "@/lib/supabase/server";
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
   const fr = (await getLang()) === "fr";
-  return { title: fr ? "Numéros utiles" : "Useful numbers" };
+  return {
+    title: fr ? "Numéros utiles" : "Useful numbers",
+    description: fr
+      ? "Numéros d'urgence en Côte d'Ivoire, à appeler d'un geste : SAMU 185, pompiers 180, police 100, 110, 111, 170, Protection civile, CIE 179, SODECI 175."
+      : "Emergency numbers in Côte d'Ivoire, one tap to call: SAMU 185, fire brigade 180, police 100, 110, 111, 170, civil protection, CIE 179, SODECI 175.",
+  };
 }
 
 const GROUPS = [
