@@ -82,7 +82,7 @@ final class NativeCallEngine: NSObject {
     private(set) var remoteCam = false
     private(set) var remoteAway = false
 
-    private lazy var factory: RTCPeerConnectionFactory = {
+    lazy var factory: RTCPeerConnectionFactory = {
         RTCInitializeSSL()
         return RTCPeerConnectionFactory(encoderFactory: RTCDefaultVideoEncoderFactory(), decoderFactory: RTCDefaultVideoDecoderFactory())
     }()
@@ -142,6 +142,8 @@ final class NativeCallEngine: NSObject {
     /// The page hands the call over once it was accepted (callee) or the other side accepted (caller).
     func start(_ o: Options) -> String? {
         dispatchPrecondition(condition: .onQueue(.main))
+        // On air in a live: the camera and microphone are taken.
+        if NativeLive.shared.open { return "busy" }
         if active {
             if options?.callId == o.callId { return nil } // the page asked twice (reload): keep going
             return "busy"

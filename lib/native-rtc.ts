@@ -66,11 +66,22 @@ export type NativeStart = {
   me?: { id: string; display_name: string; handle: string; avatar_url: string | null };
 };
 
+/** The app's live publisher (NativeLive): `tag` is what the page stored to find its live again. */
+export type NativeLiveSnapshot = {
+  open: boolean;
+  connected?: boolean;
+  role?: "host" | "guest";
+  facing?: "user" | "environment";
+  mic?: boolean;
+  maxHeight?: number;
+  tag?: Record<string, unknown>;
+};
+
 export type Slot = { x: number; y: number; w: number; h: number; r: number; fill: boolean };
 
 type Handle = { remove: () => Promise<void> };
-type RtcPlugin = {
-  info: () => Promise<{ version?: number; pip?: boolean }>;
+export type RtcPlugin = {
+  info: () => Promise<{ version?: number; pip?: boolean; live?: boolean }>;
   start: (o: Record<string, unknown>) => Promise<NativeSnapshot>;
   current: () => Promise<NativeSnapshot>;
   hangup: (o: { reason?: string; site?: string }) => Promise<void>;
@@ -81,13 +92,21 @@ type RtcPlugin = {
   send: (o: { k: string; d?: unknown }) => Promise<void>;
   layout: (o: { remote: Slot | null; local: Slot | null; top: boolean; group?: Record<string, Slot> }) => Promise<void>;
   stats: () => Promise<Record<string, number>>;
+  // Lives (lib/native-live.ts)
+  liveOpen: (o: { facing: "user" | "environment"; maxHeight: number; mic: boolean; title?: string }) => Promise<NativeLiveSnapshot>;
+  liveOffer: (o: { ice: { urls: string | string[]; username?: string; credential?: string }[]; role: "host" | "guest" }) => Promise<{ sdp: string; tracks: { mid: string; kind: "video" | "audio" }[] }>;
+  liveAnswer: (o: { sdp: string; tag?: Record<string, unknown> }) => Promise<void>;
+  liveMic: (o: { on: boolean }) => Promise<void>;
+  liveCamera: (o: { facing: "user" | "environment" }) => Promise<{ facing: "user" | "environment" }>;
+  liveStop: () => Promise<void>;
+  liveCurrent: () => Promise<NativeLiveSnapshot>;
   addListener: (event: string, cb: (d: never) => void) => Promise<Handle>;
 };
 
 // Boxed: a Capacitor plugin is a thenable Proxy (see lib/native-call.ts).
-let cached: Promise<{ p: RtcPlugin } | null> | null = null;
+let cached: Promise<{ p: RtcPlugin; live: boolean } | null> | null = null;
 
-function plugin(): Promise<{ p: RtcPlugin } | null> {
+function plugin(): Promise<{ p: RtcPlugin; live: boolean } | null> {
   if (process.env.NEXT_PUBLIC_NATIVE_CALLS === "off") return Promise.resolve(null);
   if (!nativePlatform()) return Promise.resolve(null);
   cached ??= import("@capacitor/core")
@@ -96,7 +115,7 @@ function plugin(): Promise<{ p: RtcPlugin } | null> {
       if (!Capacitor.isPluginAvailable("PolitiqueRTC")) return null;
       const p = registerPlugin<RtcPlugin>("PolitiqueRTC");
       const info = await p.info().catch(() => null);
-      return info && (info.version ?? 0) >= NATIVE_RTC_VERSION ? { p } : null;
+      return info && (info.version ?? 0) >= NATIVE_RTC_VERSION ? { p, live: info.live === true } : null;
     })
     .catch(() => null);
   return cached;
@@ -169,6 +188,16 @@ export async function listenNativeCall(on: {
     p.addListener("ended", on.ended as (d: never) => void),
   ];
   return () => handles.forEach((h) => void h.then((x) => x.remove()).catch(() => {}));
+}
+
+/**
+ * The app's live publisher, when this app has one (and NEXT_PUBLIC_NATIVE_LIVES is not "off"):
+ * lib/native-live.ts wraps it. Null on the web and in builds without it.
+ */
+export async function nativeLivePlugin(): Promise<RtcPlugin | null> {
+  if (process.env.NEXT_PUBLIC_NATIVE_LIVES === "off") return null;
+  const b = await plugin();
+  return b?.live ? b.p : null;
 }
 
 /** Reads a slot element's place on screen (CSS pixels of the page) for the native video view. */

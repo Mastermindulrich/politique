@@ -17,7 +17,7 @@ import { Bars, CallIcons, MORE_REACTIONS, MoreIcons, QUICK_REACTIONS, ReactionsL
 import { EffectsPanel } from "./effects-panel";
 import { useMediaEl } from "./use-media-el";
 import { FitVideo } from "./fit-video";
-import { nativeRtc, slotOf, type Slot } from "@/lib/native-rtc";
+import { useNativeSlots } from "./native-slots";
 import { AddPersonSheet, GroupGrid } from "./group-parts";
 import type { Peer } from "@/lib/call-actions";
 
@@ -28,44 +28,6 @@ export { CallIcons };
  * frame while it changes (drag of the small tile, minimise, rotation), and makes the rest of the
  * page see-through while the native video is under it (globals.css, html.native-call-under).
  */
-function useNativeSlots(nat: boolean, mini: boolean, under: boolean) {
-  useEffect(() => {
-    const html = document.documentElement;
-    html.classList.toggle("native-call-under", nat && under);
-    return () => html.classList.remove("native-call-under");
-  }, [nat, under]);
-  useEffect(() => {
-    if (!nat) return;
-    let last = "";
-    let raf = 0;
-    const read = () => {
-      const pick = (who: string): Slot | null => {
-        const el = document.querySelector(`[data-native-video="${who}"]`);
-        return slotOf(el, el?.getAttribute("data-fit") !== "contain");
-      };
-      const remote = pick("remote");
-      const local = pick("local");
-      // Group calls: one slot per member, data-native-video="g:<device id>".
-      const group: Record<string, Slot> = {};
-      document.querySelectorAll('[data-native-video^="g:"]').forEach((el) => {
-        const s = slotOf(el, el.getAttribute("data-fit") !== "contain");
-        if (s) group[(el.getAttribute("data-native-video") ?? "").slice(2)] = s;
-      });
-      const key = JSON.stringify([remote, local, mini, group]);
-      if (key !== last) {
-        last = key;
-        nativeRtc.layout(remote, local, mini, group);
-      }
-      raf = requestAnimationFrame(read);
-    };
-    raf = requestAnimationFrame(read);
-    return () => {
-      cancelAnimationFrame(raf);
-      nativeRtc.layout(null, null, false);
-    };
-  }, [nat, mini]);
-}
-
 function useTimer(start: number | null) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {

@@ -33,7 +33,8 @@ test("the native engine is gated by plugin version and an off switch", () => {
 test("native video shows through the page: slots reported, rest of the page hidden", () => {
   const s = read("app/components/call/call-screen.tsx");
   assert.match(s, /data-native-video=\{who\}/);
-  assert.match(s, /nativeRtc\.layout\(remote, local, mini, group\)/);
+  assert.match(s, /useNativeSlots\(nat, mini, under\)/);
+  assert.match(read("app/components/call/native-slots.ts"), /nativeRtc\.layout\(remote, local, mini, group\)/);
   assert.match(read("app/globals.css"), /html\.native-call-under body \*/);
 });
 
@@ -87,5 +88,5 @@ test("group calls run in the apps' engine too, same protocol as lib/group-call.t
   assert.match(p, /if \(nativeCapable\.current && \(await goNativeGroup\(g, ice\)\)\) return;/);
   assert.match(p, /g\.setNativeMembers\(n\.members \?\? \[\]\)/);
   assert.match(read("app/components/call/group-parts.tsx"), /data-native-video=\{tile\.me \? "local" : `g:\$\{tile\.device\}`\}/);
-  assert.match(read("app/components/call/call-screen.tsx"), /nativeRtc\.layout\(remote, local, mini, group\)/);
+  assert.match(read("app/components/call/native-slots.ts"), /nativeRtc\.layout\(remote, local, mini, group\)/);
 });

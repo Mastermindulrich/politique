@@ -82,7 +82,7 @@ system, with the screen as a remote control. That is the design below.
 ## What stays on the web engine
 
 - Browsers (website): unchanged.
-- Group calls (mesh up to 8): web engine in a first step, native next.
+- Group calls: native too (see below). Watching a live (Receiver): web view.
 - Video effects (MediaPipe filters, backgrounds, faces): they need the page's camera. In native
   calls the effects button is hidden until they are rebuilt natively (Vision person segmentation +
   Core Image on iPhone, ML Kit selfie segmentation on Android).
@@ -132,3 +132,25 @@ page's `GroupSession` switches to native mode (members come from the app's `stat
 page). Each tile with a camera is a `data-native-video="g:<device>"` slot (mine is `local`); the app puts a
 video view per member under the see-through page. PiP shows the first member with video. The app ends the call
 itself 50 s after the last member left if the page is gone.
+
+## Lives in the apps' engine (NativeLive)
+
+The streamer and the guests on screen send their camera from the app, not from the web view
+(`NativeLive.swift`, `NativeLive.java`, wrapped by `lib/native-live.ts` with the same shape as
+`Publisher`). The page keeps everything else: the server's offer/answer (`/api/live`), beats,
+guests, comments, and the viewers' `Receiver` (watching stays on the web).
+
+- Same simulcast versions as the web (`LAYERS`: a/b/c for the streamer, b/c for a guest). iPhone
+  puts VP8 first in the offer so libvpx makes all versions (the hardware H.264 encoder makes only
+  one); Android uses `SimulcastVideoEncoderFactory` (hardware per version, software fallback).
+- The preview and the on-air picture are drawn by the app under the see-through page, in the
+  `[data-native-video="local"]` slot (`useNativeSlots`, now in `app/components/call/native-slots.ts`).
+  Sheets and toasts carry `data-over-call` so they stay visible over it.
+- A reload of the page no longer ends the live: `/direct/nouveau` asks `NativePublisher.resume()`;
+  the tag stored with the answer (live id, topic, key, title) brings the streamer straight back to
+  the room, or publishes again with the same camera if the connection dropped meanwhile.
+- Android: `CallService` shows "En direct" with "Terminer le direct" and keeps camera and microphone
+  when the streamer switches apps; that button stops the camera and the page ends the live.
+- A live and a call never share the camera: each engine answers "busy" while the other is on.
+- Effects (filters, backgrounds) are not offered on a native live yet (they need the camera in the page).
+- Off switch: `NEXT_PUBLIC_NATIVE_LIVES=off` (or `NEXT_PUBLIC_NATIVE_CALLS=off`).

@@ -17,6 +17,8 @@ import { liveApi } from "@/lib/live-api";
 import { livesSupported, openCamera, Publisher, streamFx, switchCamera, type Facing, type Jwk } from "@/lib/live-client";
 import { liveFx } from "@/lib/live-effects";
 import { liveText } from "@/lib/live-i18n";
+import { isNative, NativePublisher } from "@/lib/native-live";
+import { useNativeSlots } from "@/app/components/call/native-slots";
 import type { LiveError, LivePerson, LiveState } from "@/lib/live-server";
 
 const HINT_KEY = "pq-live-hint-v1";
@@ -58,6 +60,10 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
   const router = useRouter();
   const video = useRef<HTMLVideoElement>(null);
   const cam = useRef<MediaStream | null>(null);
+  // The app sends the camera itself when it can (lib/native-live.ts): the preview is drawn by the
+  // app under the see-through page, and the live survives a reload of the page.
+  const app = useRef<NativePublisher | null>(null);
+  const [nat, setNat] = useState(false);
   const handed = useRef(false);
   const busy = useRef(false);
   const [ready, setReady] = useState(false);
@@ -77,6 +83,7 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
   const [air, setAir] = useState<OnAir | null>(null);
   useWakeLock(!air);
   useScrollLock(!air);
+  useNativeSlots(nat && !air, false, nat && !air);
 
   // Effects (filters, styles, face effects, backgrounds), the same as in calls: the look picked last
   // time comes back on its own, and viewers see exactly what the preview shows.
@@ -129,10 +136,54 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
         setError(t.camera);
       });
   };
+  /** The app's own camera, if it has one. False: the page opens the camera itself. */
+  const openApp = async (): Promise<boolean> => {
+    // Still on air from before the page reloaded: the app never stopped sending. Back to the room
+    // at once (or, if its connection dropped meanwhile, publish again with the same camera).
+    const was = await NativePublisher.resume();
+    if (gone.current) return true;
+    if (was) {
+      const mine = was.tag && resume && was.tag.liveId === resume.liveId ? was.tag : null;
+      if (!mine) was.publisher.stop();
+      else {
+        app.current = was.publisher;
+        setNat(true);
+        setFacing(was.publisher.facing);
+        setReady(true);
+        if (was.snapshot.mic === false) setMuted(true);
+        const prep = await liveApi.prepareLive();
+        if (prep?.ok) was.publisher.setIce(prep.ice);
+        if (was.snapshot.connected && resume) {
+          handed.current = true;
+          setAir({
+            liveId: mine.liveId,
+            postId: mine.postId,
+            title: mine.title,
+            kit: { publisher: was.publisher, topic: mine.topic, facing: was.publisher.facing, maxHeight: mine.maxHeight, key: mine.key },
+            initial: resume.state,
+          });
+        } else if (resume) void start(resume);
+        return true;
+      }
+    }
+    const p = await NativePublisher.open({ role: "host", maxHeight, ice: [], facing: "user", mic: true, title: me.person.display_name });
+    if (!p) return false;
+    if (gone.current) {
+      p.stop();
+      return true;
+    }
+    app.current = p;
+    setNat(true);
+    setNoCamera(false);
+    setError(null);
+    setReady(true);
+    return true;
+  };
+
   useEffect(() => {
     gone.current = false;
     if (!livesSupported()) return setError(t.unsupported);
-    openCam();
+    void openApp().then((ok) => !ok && !gone.current && openCam());
     return () => {
       gone.current = true;
       // Left before going live: the camera light goes off. On air, the room owns the camera.
@@ -140,18 +191,21 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
         streamFx.get(cam.current)?.stop();
         cam.current.getTracks().forEach((x) => x.stop());
       }
+      if (!handed.current) app.current?.stop();
       cam.current = null;
+      app.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const flip = async () => {
     const s = cam.current;
-    if (!s || busy.current) return;
+    const a = app.current;
+    if ((!s && !a) || busy.current) return;
     busy.current = true;
     haptic("selection");
     const want: Facing = facing === "user" ? "environment" : "user";
-    const got = await switchCamera(s, want, maxHeight);
+    const got = a ? await a.flip(want) : await switchCamera(s!, want, maxHeight);
     busy.current = false;
     if (got) setFacing(got);
     if (got !== want) setError(t.camera);
@@ -162,12 +216,14 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
     haptic("selection");
     setMuted(m);
     cam.current?.getAudioTracks().forEach((x) => (x.enabled = !m));
+    app.current?.mute(m);
   };
 
   /** Starts a new live, or carries on with `again`. The camera stays on if it does not work, for another try. */
   const start = async (carryOn: Resumable | null) => {
     const stream = cam.current;
-    if (!stream || busy.current) return;
+    const native = app.current;
+    if ((!stream && !native) || busy.current) return;
     busy.current = true;
     setError(null);
     setStarting(true);
@@ -180,18 +236,22 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
     const title = carryOn ? carryOn.title : text.replace(/\s+/g, " ").trim();
     const prep = await liveApi.prepareLive();
     if (!prep?.ok) return stop(prep?.error);
-    const publisher = new Publisher(stream, { role: "host", maxHeight: prep.maxHeight, ice: prep.ice });
+    native?.setIce(prep.ice);
+    const publisher = native ?? new Publisher(stream!, { role: "host", maxHeight: prep.maxHeight, ice: prep.ice });
+    // The app keeps which live it sends, to find it again after a reload of the page.
+    const tag = (m: { liveId: string; postId: string; hostTopic: string; key: string }) =>
+      isNative(publisher) && publisher.setTag({ liveId: m.liveId, postId: m.postId, topic: m.hostTopic, key: m.key, title, maxHeight: prep.maxHeight });
     // The live exists on the server from the moment it answers, even if this phone then fails to
     // finish the connection: remember it, to close it rather than leave an empty live behind.
     let made: { liveId: string; postId: string; hostTopic: string; key: string } | null = null;
     const res = await publisher.start(async (offer, tracks) => {
       if (carryOn) {
         const r = (await liveApi.republishLive(carryOn.liveId, offer, tracks)) ?? failed;
-        if (r.ok) made = { liveId: carryOn.liveId, postId: carryOn.postId, hostTopic: r.hostTopic, key: r.key };
+        if (r.ok) tag((made = { liveId: carryOn.liveId, postId: carryOn.postId, hostTopic: r.hostTopic, key: r.key }));
         return r;
       }
       const r = (await liveApi.goLive({ offer, tracks, text: title, communeId: null })) ?? failed;
-      if (r.ok) made = { liveId: r.liveId, postId: r.postId, hostTopic: r.hostTopic, key: r.key };
+      if (r.ok) tag((made = { liveId: r.liveId, postId: r.postId, hostTopic: r.hostTopic, key: r.key }));
       return r;
     });
     const live = made as { liveId: string; postId: string; hostTopic: string; key: string } | null;
@@ -225,10 +285,11 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
 
   const round = "tap flex h-11 w-11 items-center justify-center rounded-full";
   return (
-    <div data-covers-bar className="kb-fit fixed inset-0 z-[60] overflow-hidden bg-black text-white" role="region" aria-label={t.go}>
+    <div data-covers-bar data-call-root={nat ? "" : undefined} className={`kb-fit fixed inset-0 z-[60] overflow-hidden text-white ${nat ? "bg-transparent" : "bg-black"}`} role="region" aria-label={t.go}>
       <div ref={stage} className="absolute inset-0">
-        <video ref={video} autoPlay playsInline muted style={paint ? PAINT_SOURCE_STYLE : undefined} className={paint ? "" : `absolute inset-0 h-full w-full object-cover ${facing === "user" ? "-scale-x-100" : ""}`} />
-        {paint && <canvas ref={stageCanvas} aria-hidden="true" className="absolute inset-0 block h-full w-full" />}
+        {nat && <div data-native-video="local" data-fit="cover" aria-hidden="true" className="absolute inset-0" />}
+        {!nat && <video ref={video} autoPlay playsInline muted style={paint ? PAINT_SOURCE_STYLE : undefined} className={paint ? "" : `absolute inset-0 h-full w-full object-cover ${facing === "user" ? "-scale-x-100" : ""}`} />}
+        {paint && !nat && <canvas ref={stageCanvas} aria-hidden="true" className="absolute inset-0 block h-full w-full" />}
       </div>
       {!ready && !error && (
         <p className="absolute inset-0 flex items-center justify-center"><Spinner /></p>
@@ -246,9 +307,9 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
             <button type="button" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? t.unmute : t.mute} className={`${round} ${muted ? "bg-white text-black" : "bg-black/40"}`}>
               <I.mic className="h-5 w-5" />
             </button>
-            <button type="button" onClick={() => (haptic("selection"), setFxOpen(true))} disabled={starting} aria-label={tc.effects} title={tc.effects} className={`${round} ${fxOn ? "bg-white text-black" : "bg-black/40"}`}>
+            {!nat && <button type="button" onClick={() => (haptic("selection"), setFxOpen(true))} disabled={starting} aria-label={tc.effects} title={tc.effects} className={`${round} ${fxOn ? "bg-white text-black" : "bg-black/40"}`}>
               <MoreIcons.sparkles className="h-5 w-5" />
-            </button>
+            </button>}
           </div>
         )}
       </div>

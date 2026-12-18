@@ -268,7 +268,7 @@ public class PolitiqueMediaPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewCont
         guard let s = call.getString("url"), let url = URL(string: s), url.scheme == "https" else { call.reject("bad url"); return }
         let start = call.getDouble("time") ?? 0
         DispatchQueue.main.async {
-            if !NativeCallEngine.shared.active {
+            if !NativeCallEngine.shared.active && !NativeLive.shared.open {
                 try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
                 try? AVAudioSession.sharedInstance().setActive(true)
             }
@@ -293,7 +293,7 @@ public class PolitiqueMediaPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewCont
                 self.stopRecorder(keep: false)
                 let session = AVAudioSession.sharedInstance()
                 // During a call the call owns the session: record within it, never reset it.
-                if !NativeCallEngine.shared.active {
+                if !NativeCallEngine.shared.active && !NativeLive.shared.open {
                     try? session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth])
                     try? session.setActive(true)
                 }
@@ -390,7 +390,7 @@ public class PolitiqueMediaPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewCont
         recorder = nil
         recordURL = nil
         runStarted = nil
-        if !NativeCallEngine.shared.active {
+        if !NativeCallEngine.shared.active && !NativeLive.shared.open {
             try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         }
     }

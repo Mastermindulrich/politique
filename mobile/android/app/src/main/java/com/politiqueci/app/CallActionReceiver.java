@@ -22,6 +22,9 @@ public class CallActionReceiver extends BroadcastReceiver {
             // A call run by the app's own engine hangs up right here, page or no page.
             NativeCallEngine engine = NativeCallEngine.peek();
             if (engine != null && engine.active()) engine.finish("ended", true, "notification");
+            // "End live": the camera stops here; the page hears "stopped" and ends the live.
+            NativeLive onAir = NativeLive.peek();
+            if (onAir != null && onAir.isOpen()) onAir.stop(true);
             MainActivity a = MainActivity.current();
             if (a != null) a.runOnUiThread(a::hangUp);
             CallService.stop(context);

@@ -183,6 +183,9 @@ final class NativeCallEngine implements PeerConnection.Observer {
     /** The page hands the call over once it was accepted. Returns an error code, or null. */
     @Nullable
     String start(Options opts) {
+        // On air in a live: the camera and microphone are taken.
+        NativeLive onAir = NativeLive.peek();
+        if (onAir != null && onAir.isOpen()) return "busy";
         if (active()) return o != null && o.callId.equals(opts.callId) ? null : "busy";
         ensureFactory();
         reset();

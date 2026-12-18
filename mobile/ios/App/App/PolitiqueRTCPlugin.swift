@@ -24,6 +24,13 @@ public class PolitiqueRTCPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "send", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "layout", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stats", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveOpen", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveOffer", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveAnswer", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveMic", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveCamera", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveStop", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveCurrent", returnType: CAPPluginReturnPromise),
     ]
 
     /// Set by MainViewController: where the pictures go.
@@ -38,10 +45,16 @@ public class PolitiqueRTCPlugin: CAPPlugin, CAPBridgedPlugin {
                 self?.notifyListeners(name, data: data, retainUntilConsumed: name == "ended")
             }
         }
+        NativeLive.shared.onEvent = { [weak self] data in
+            DispatchQueue.main.async {
+                if data["state"] as? String == "stopped" { self?.views?.hideAll() }
+                self?.notifyListeners("live", data: data)
+            }
+        }
     }
 
     @objc func info(_ call: CAPPluginCall) {
-        call.resolve(["version": NativeCallEngine.version, "pip": AVPictureInPictureSupport.supported])
+        call.resolve(["version": NativeCallEngine.version, "pip": AVPictureInPictureSupport.supported, "live": true])
     }
 
     @objc func start(_ call: CAPPluginCall) {
@@ -52,12 +65,7 @@ public class PolitiqueRTCPlugin: CAPPlugin, CAPBridgedPlugin {
             call.reject("missing options", "bad-options")
             return
         }
-        let ice: [RTCIceServer] = (call.getArray("ice") ?? []).compactMap { raw in
-            guard let s = raw as? [String: Any] else { return nil }
-            let urls = (s["urls"] as? [String]) ?? ((s["urls"] as? String).map { [$0] } ?? [])
-            guard !urls.isEmpty else { return nil }
-            return RTCIceServer(urlStrings: urls, username: s["username"] as? String, credential: s["credential"] as? String)
-        }
+        let ice = Self.iceServers(call)
         guard !ice.isEmpty else {
             call.reject("no relay servers", "no-ice")
             return
@@ -152,6 +160,76 @@ public class PolitiqueRTCPlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc func stats(_ call: CAPPluginCall) {
         DispatchQueue.main.async { NativeCallEngine.shared.stats { call.resolve($0) } }
+    }
+}
+
+extension PolitiqueRTCPlugin {
+    static func iceServers(_ call: CAPPluginCall) -> [RTCIceServer] {
+        (call.getArray("ice") ?? []).compactMap { raw in
+            guard let s = raw as? [String: Any] else { return nil }
+            let urls = (s["urls"] as? [String]) ?? ((s["urls"] as? String).map { [$0] } ?? [])
+            guard !urls.isEmpty else { return nil }
+            return RTCIceServer(urlStrings: urls, username: s["username"] as? String, credential: s["credential"] as? String)
+        }
+    }
+
+    // MARK: lives (NativeLive): the streamer's or a guest's camera, sent from the app
+
+    @objc func liveOpen(_ call: CAPPluginCall) {
+        let front = call.getString("facing") != "environment"
+        let maxHeight = call.getInt("maxHeight") ?? 720
+        let mic = call.getBool("mic") ?? true
+        DispatchQueue.main.async {
+            if let err = NativeLive.shared.openCapture(front: front, maxHeight: maxHeight, mic: mic) {
+                call.reject(err, err)
+            } else {
+                call.resolve(NativeLive.shared.snapshot())
+            }
+        }
+    }
+
+    @objc func liveOffer(_ call: CAPPluginCall) {
+        let ice = Self.iceServers(call)
+        let role = call.getString("role") ?? "host"
+        DispatchQueue.main.async {
+            NativeLive.shared.offer(ice: ice, role: role) { sdp, tracks in
+                guard let sdp = sdp else { call.reject("offer failed", "failed"); return }
+                call.resolve(["sdp": sdp, "tracks": tracks])
+            }
+        }
+    }
+
+    @objc func liveAnswer(_ call: CAPPluginCall) {
+        guard let sdp = call.getString("sdp") else { call.reject("missing sdp", "bad-options"); return }
+        let tag = call.getObject("tag").map { $0 as [String: Any] }
+        DispatchQueue.main.async {
+            NativeLive.shared.answer(sdp, tag: tag) { ok in ok ? call.resolve() : call.reject("answer failed", "failed") }
+        }
+    }
+
+    @objc func liveMic(_ call: CAPPluginCall) {
+        let on = call.getBool("on") ?? true
+        DispatchQueue.main.async { NativeLive.shared.setMic(on); call.resolve() }
+    }
+
+    @objc func liveCamera(_ call: CAPPluginCall) {
+        let front = call.getString("facing") != "environment"
+        DispatchQueue.main.async {
+            let now = NativeLive.shared.flip(front: front)
+            call.resolve(["facing": now ? "user" : "environment"])
+        }
+    }
+
+    @objc func liveStop(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            NativeLive.shared.stop()
+            self.views?.hideAll()
+            call.resolve()
+        }
+    }
+
+    @objc func liveCurrent(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { call.resolve(NativeLive.shared.snapshot()) }
     }
 }
 

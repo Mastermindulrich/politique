@@ -63,7 +63,7 @@ test("voice notes: the phone records in the apps, the recorder stops if the chat
   assert.match(v, /if \(await nativeVoice\.available\(\)\)/);
   assert.match(v, /if \(nativeOn\.current\) void nativeVoice\.cancel\(\);\n\s+cleanup\(\);/);
   // during a call the call owns the audio session
-  assert.match(read(IOS), /if !NativeCallEngine\.shared\.active \{\n\s+try\? session\.setCategory\(\.playAndRecord/);
+  assert.match(read(IOS), /if !NativeCallEngine\.shared\.active && !NativeLive\.shared\.open \{\n\s+try\? session\.setCategory\(\.playAndRecord/);
 });
 
 test("Android: video player with picture in picture, gallery write permission only on old phones", () => {

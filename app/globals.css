@@ -2170,9 +2170,9 @@ html.pip-window .call-chrome {
   }
 }
 
-/* iPhone app, native call (lib/native-rtc.ts): the call's video is drawn by the app UNDER the web
-   page. While the full call screen shows it, the page is see-through and everything but the call
-   screen is hidden (kept in place, so nothing reloads or scrolls when the call is minimised). */
+/* Apps, native call or live (lib/native-rtc.ts, lib/native-live.ts): the video is drawn by the app
+   UNDER the web page. While the full call screen shows it, the page is see-through and everything
+   but the call screen (and the sheets and toasts over it, [data-over-call]) is hidden (kept in place, so nothing reloads or scrolls when the call is minimised). */
 html.native-call-under,
 html.native-call-under body {
   background: transparent !important;
@@ -2181,6 +2181,8 @@ html.native-call-under body * {
   visibility: hidden;
 }
 html.native-call-under [data-call-root],
-html.native-call-under [data-call-root] * {
+html.native-call-under [data-call-root] *,
+html.native-call-under [data-over-call],
+html.native-call-under [data-over-call] * {
   visibility: visible;
 }

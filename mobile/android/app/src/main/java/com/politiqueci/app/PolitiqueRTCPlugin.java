@@ -35,6 +35,10 @@ public class PolitiqueRTCPlugin extends Plugin {
             if ("ended".equals(name) && views != null) views.hideAll();
             notifyListeners(name, toJS(data), "ended".equals(name));
         };
+        NativeLive.get(getContext()).events = data -> {
+            if ("stopped".equals(data.optString("state")) && views != null) getActivity().runOnUiThread(views::hideAll);
+            notifyListeners("live", toJS(data));
+        };
         views = new NativeCallViews(
             (android.view.ViewGroup) bridge.getWebView().getParent(),
             bridge.getWebView(),
@@ -64,6 +68,7 @@ public class PolitiqueRTCPlugin extends Plugin {
         JSObject r = new JSObject();
         r.put("version", NativeCallEngine.VERSION);
         r.put("pip", true);
+        r.put("live", true);
         call.resolve(r);
     }
 
@@ -88,23 +93,7 @@ public class PolitiqueRTCPlugin extends Plugin {
         o.conversationId = call.getString("conversationId");
         o.group = Boolean.TRUE.equals(call.getBoolean("group", false));
         o.me = call.getObject("me");
-        JSArray ice = call.getArray("ice");
-        List<PeerConnection.IceServer> servers = new ArrayList<>();
-        if (ice != null) {
-            for (int i = 0; i < ice.length(); i++) {
-                JSONObject s = ice.optJSONObject(i);
-                if (s == null) continue;
-                List<String> urls = new ArrayList<>();
-                JSONArray list = s.optJSONArray("urls");
-                if (list != null) for (int j = 0; j < list.length(); j++) urls.add(list.optString(j));
-                else if (s.optString("urls", "").length() > 0) urls.add(s.optString("urls"));
-                if (urls.isEmpty()) continue;
-                PeerConnection.IceServer.Builder b = PeerConnection.IceServer.builder(urls);
-                if (s.has("username")) b.setUsername(s.optString("username"));
-                if (s.has("credential")) b.setPassword(s.optString("credential"));
-                servers.add(b.createIceServer());
-            }
-        }
+        List<PeerConnection.IceServer> servers = iceServers(call);
         if (servers.isEmpty()) {
             call.reject("no relay servers", "no-ice");
             return;
@@ -231,6 +220,27 @@ public class PolitiqueRTCPlugin extends Plugin {
         });
     }
 
+    private static List<PeerConnection.IceServer> iceServers(PluginCall call) {
+        JSArray ice = call.getArray("ice");
+        List<PeerConnection.IceServer> servers = new ArrayList<>();
+        if (ice != null) {
+            for (int i = 0; i < ice.length(); i++) {
+                JSONObject s = ice.optJSONObject(i);
+                if (s == null) continue;
+                List<String> urls = new ArrayList<>();
+                JSONArray list = s.optJSONArray("urls");
+                if (list != null) for (int j = 0; j < list.length(); j++) urls.add(list.optString(j));
+                else if (s.optString("urls", "").length() > 0) urls.add(s.optString("urls"));
+                if (urls.isEmpty()) continue;
+                PeerConnection.IceServer.Builder b = PeerConnection.IceServer.builder(urls);
+                if (s.has("username")) b.setUsername(s.optString("username"));
+                if (s.has("credential")) b.setPassword(s.optString("credential"));
+                servers.add(b.createIceServer());
+            }
+        }
+        return servers;
+    }
+
     private static NativeCallViews.Slot slot(JSObject o) {
         if (o == null) return null;
         NativeCallViews.Slot s = new NativeCallViews.Slot();
@@ -246,5 +256,96 @@ public class PolitiqueRTCPlugin extends Plugin {
     @PluginMethod
     public void stats(PluginCall call) {
         getActivity().runOnUiThread(() -> engine().stats(out -> call.resolve(toJS(out))));
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // lives (NativeLive): the streamer's or a guest's camera, sent from the app
+    // ---------------------------------------------------------------------------------------
+
+    private NativeLive live() {
+        return NativeLive.get(getContext());
+    }
+
+    @PluginMethod
+    public void liveOpen(PluginCall call) {
+        boolean front = !"environment".equals(call.getString("facing"));
+        int maxHeight = call.getInt("maxHeight", 720);
+        boolean mic = !Boolean.FALSE.equals(call.getBoolean("mic", true));
+        String title = call.getString("title", "POLITIQUE");
+        getActivity().runOnUiThread(() -> {
+            String err = live().openCapture(front, maxHeight, mic, title);
+            if (err != null) call.reject(err, err);
+            else call.resolve(toJS(live().snapshot()));
+        });
+    }
+
+    @PluginMethod
+    public void liveOffer(PluginCall call) {
+        List<PeerConnection.IceServer> servers = iceServers(call);
+        String role = call.getString("role", "host");
+        getActivity().runOnUiThread(() -> live().offer(servers, role, (sdp, tracks) -> {
+            if (sdp == null) {
+                call.reject("offer failed", "failed");
+                return;
+            }
+            JSObject r = new JSObject();
+            r.put("sdp", sdp);
+            r.put("tracks", tracks);
+            call.resolve(r);
+        }));
+    }
+
+    @PluginMethod
+    public void liveAnswer(PluginCall call) {
+        String sdp = call.getString("sdp");
+        if (sdp == null) {
+            call.reject("missing sdp", "bad-options");
+            return;
+        }
+        JSONObject tag = call.getObject("tag");
+        getActivity().runOnUiThread(() -> live().answer(sdp, tag, ok -> {
+            if (ok) call.resolve();
+            else call.reject("answer failed", "failed");
+        }));
+    }
+
+    @PluginMethod
+    public void liveMic(PluginCall call) {
+        boolean on = !Boolean.FALSE.equals(call.getBoolean("on", true));
+        getActivity().runOnUiThread(() -> {
+            live().setMic(on);
+            call.resolve();
+        });
+    }
+
+    @PluginMethod
+    public void liveCamera(PluginCall call) {
+        boolean front = !"environment".equals(call.getString("facing"));
+        getActivity().runOnUiThread(() -> live().flip(front, now -> {
+            JSObject r = new JSObject();
+            r.put("facing", now ? "user" : "environment");
+            call.resolve(r);
+        }));
+    }
+
+    @PluginMethod
+    public void liveStop(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            live().stop(false);
+            if (views != null) views.hideAll();
+            call.resolve();
+        });
+    }
+
+    @PluginMethod
+    public void liveCurrent(PluginCall call) {
+        NativeLive l = NativeLive.peek();
+        if (l == null) {
+            JSObject r = new JSObject();
+            r.put("open", false);
+            call.resolve(r);
+            return;
+        }
+        getActivity().runOnUiThread(() -> call.resolve(toJS(l.snapshot())));
     }
 }
