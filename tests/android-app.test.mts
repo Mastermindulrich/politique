@@ -478,3 +478,13 @@ test("old web views are told the phone's dark mode (they ignore the app theme)",
   assert.match(main, /DARK_STRATEGY_WEB_THEME_DARKENING_ONLY/);
   assert.doesNotMatch(main, /USER_AGENT_DARKENING/);
 });
+
+test("the emulator names what React redrew on load (old web views hit #418)", () => {
+  const s = read("mobile/android/smoke/page-checks.mjs");
+  // The watcher goes in before the site's code, so it sees the server's nodes React throws away.
+  assert.match(s, /Page\.addScriptToEvaluateOnNewDocument', params: \{ source: HYDRATION_WATCH \}/);
+  assert.match(s, /run\(HYDRATION_REPORT\)/);
+  // ES5 only: the small emulator runs Chrome 83.
+  const watch = s.slice(s.indexOf("const HYDRATION_WATCH"), s.indexOf("if (process.argv[3] === 'reload')"));
+  assert.doesNotMatch(watch, /=>|\?\.|\?\?|\blet\b|\bconst\b(?! HYDRATION)/);
+});

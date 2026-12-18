@@ -170,6 +170,98 @@ const SHAPE_DIFF = `(function () {
   });
 })()`;
 
+// What React threw away while the page loaded (information only). SHAPE_DIFF compares element
+// trees and found them equal on the small emulator, yet #418 keeps coming (2026-12-18, still there
+// after #185). When hydration fails React drops the server's nodes and draws its own: this watcher,
+// put in the page before any of the site's code runs, keeps every element removed and the element
+// of the same tag later put into the same parent during the first 8 s, then walks both side by side and
+// prints the first text or attributes that differ. That names the part the server and the phone
+// disagree on. Written in ES5 so the oldest web views run it as well.
+const HYDRATION_WATCH = `(function () {
+  if (window.top !== window) return;
+  var log = { removed: [], added: [] };
+  window.__hydrationLog = log;
+  var start = Date.now();
+  function watch() {
+    var mo = new MutationObserver(function (recs) {
+      var at = Date.now() - start;
+      for (var r = 0; r < recs.length; r++) {
+        var rec = recs[r], i;
+        if (rec.type !== "childList") continue;
+        for (i = 0; i < rec.removedNodes.length && log.removed.length < 400; i++) if (rec.removedNodes[i].nodeType === 1) log.removed.push({ at: at, parent: rec.target, el: rec.removedNodes[i] });
+        for (i = 0; i < rec.addedNodes.length && log.added.length < 400; i++) if (rec.addedNodes[i].nodeType === 1) log.added.push({ at: at, parent: rec.target, el: rec.addedNodes[i] });
+      }
+      if (at > 8000) mo.disconnect();
+    });
+    mo.observe(document, { childList: true, subtree: true });
+  }
+  watch();
+})()`;
+
+const HYDRATION_REPORT = `(function () {
+  var log = window.__hydrationLog;
+  if (!log) return JSON.stringify({ watched: false });
+  // Pair each element taken out with the first element of the same tag later put into the same
+  // parent (React removes the server's nodes and appends its own in separate steps).
+  var pairs = [], used = [];
+  for (var r = 0; r < log.removed.length; r++) {
+    var g = log.removed[r];
+    // Not hydration: the head's tags, and the streamed parts Next moves into place (S:n, B:n).
+    if (/^(SCRIPT|STYLE|LINK|TEMPLATE|NOSCRIPT|META)$/.test(g.el.tagName) || g.parent === document.head || /^[SB]:\\d+$/.test(g.el.id || "")) continue;
+    for (var a = 0; a < log.added.length; a++) {
+      var n = log.added[a];
+      if (used[a] || n.at < g.at || n.parent !== g.parent || n.el.tagName !== g.el.tagName) continue;
+      used[a] = true;
+      pairs.push({ at: g.at, gone: g.el, put: n.el });
+      break;
+    }
+  }
+  var SKIP = { SCRIPT: 1, STYLE: 1, LINK: 1, TEMPLATE: 1, NOSCRIPT: 1, META: 1 };
+  function label(el) {
+    var s = el.tagName.toLowerCase();
+    if (el.id) s += "#" + el.id;
+    var c = (el.getAttribute("class") || "").trim().split(/\\s+/).filter(Boolean).slice(0, 2);
+    if (c.length) s += "." + c.join(".");
+    return s;
+  }
+  function attrs(el) {
+    var o = {};
+    for (var i = 0; i < el.attributes.length; i++) o[el.attributes[i].name] = el.attributes[i].value;
+    // The server writes "a:b", React writes "a: b;": the same style.
+    if (o.style !== undefined) o.style = o.style.replace(/\\s+/g, "").replace(/;$/, "");
+    return o;
+  }
+  function kids(el) {
+    var out = [];
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 3 && n.nodeValue.trim()) out.push(n);
+      else if (n.nodeType === 1 && !SKIP[n.tagName]) out.push(n);
+    }
+    return out;
+  }
+  function cut(s) { s = String(s).replace(/\\s+/g, " "); return s.length > 120 ? s.slice(0, 120) + "…" : s; }
+  var found = [];
+  function compare(x, y, path) {
+    if (found.length >= 6) return;
+    if (x.nodeType !== y.nodeType || (x.nodeType === 1 && x.tagName !== y.tagName)) {
+      found.push({ path: path, kind: "node", server: cut(x.nodeType === 1 ? "<" + label(x) + ">" : x.nodeValue), page: cut(y.nodeType === 1 ? "<" + label(y) + ">" : y.nodeValue) });
+      return;
+    }
+    if (x.nodeType === 3) {
+      if (x.nodeValue.trim() !== y.nodeValue.trim()) found.push({ path: path, kind: "text", server: cut(x.nodeValue), page: cut(y.nodeValue) });
+      return;
+    }
+    var ax = attrs(x), ay = attrs(y), k;
+    for (k in ax) if (ay[k] !== ax[k]) found.push({ path: path, kind: "attribute " + k, server: cut(ax[k]), page: ay[k] === undefined ? "(none)" : cut(ay[k]) });
+    for (k in ay) if (!(k in ax)) found.push({ path: path, kind: "attribute " + k, server: "(none)", page: cut(ay[k]) });
+    var cx = kids(x), cy = kids(y);
+    if (cx.length !== cy.length) found.push({ path: path, kind: "children", server: cx.length + "", page: cy.length + "" });
+    for (var i = 0; i < Math.min(cx.length, cy.length); i++) compare(cx[i], cy[i], path + " > " + (cx[i].nodeType === 1 ? label(cx[i]) : "text"));
+  }
+  for (var p = 0; p < pairs.length && found.length < 6; p++) compare(pairs[p].gone, pairs[p].put, label(pairs[p].gone));
+  return JSON.stringify({ watched: true, replaced: pairs.length, first: pairs.length ? pairs[0].at + " ms " + label(pairs[0].gone) : null, found: found });
+})()`;
+
 if (process.argv[3] === 'reload') {
   const seen = [];
   const prev = ws.onmessage;
@@ -186,6 +278,7 @@ if (process.argv[3] === 'reload') {
     prev(m);
   };
   for (const method of ['Runtime.enable', 'Log.enable', 'Page.enable']) { ws.send(JSON.stringify({ id: next++, method })); }
+  ws.send(JSON.stringify({ id: next++, method: 'Page.addScriptToEvaluateOnNewDocument', params: { source: HYDRATION_WATCH } }));
   ws.send(JSON.stringify({ id: next++, method: 'Page.reload', params: { ignoreCache: false } }));
   await new Promise((r) => setTimeout(r, 12000));
   console.log(`ok reload: ${seen.length} exception(s) or console error(s)`);
@@ -199,6 +292,14 @@ if (process.argv[3] === 'reload') {
   for (const p of diff.parts || []) {
     console.log(`  only in the ${p.only === 'page' ? 'page:  ' : 'server:'} ${p.path}\n    ${p.html}`);
     if (p.page) console.log(`  where the page has: ${p.page}\n    ${p.pageHtml}`);
+  }
+  const hyd = await run(HYDRATION_REPORT);
+  let h = {};
+  try { h = JSON.parse(hyd.value || '{}'); } catch { h = {}; }
+  if (!h.watched) console.log(`ok redrawn on load: not watched${hyd.error ? ` (${hyd.error})` : ''}`);
+  else {
+    console.log(`ok redrawn on load: ${h.replaced} element(s) replaced by the same tag${h.first ? `, first at ${h.first}` : ''}, ${h.found.length} difference(s)`);
+    for (const d of h.found) console.log(`  ${d.kind} at ${d.path}\n    server: ${d.server}\n    page:   ${d.page}`);
   }
 }
 
