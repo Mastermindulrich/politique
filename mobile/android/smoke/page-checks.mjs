@@ -184,12 +184,12 @@ const HYDRATION_WATCH = `(function () {
   var start = Date.now();
   function watch() {
     var mo = new MutationObserver(function (recs) {
-      var at = Date.now() - start;
+      var at = Date.now() - start, parsing = document.readyState === "loading";
       for (var r = 0; r < recs.length; r++) {
         var rec = recs[r], i;
         if (rec.type !== "childList") continue;
-        for (i = 0; i < rec.removedNodes.length && log.removed.length < 400; i++) if (rec.removedNodes[i].nodeType === 1) log.removed.push({ at: at, parent: rec.target, el: rec.removedNodes[i] });
-        for (i = 0; i < rec.addedNodes.length && log.added.length < 400; i++) if (rec.addedNodes[i].nodeType === 1) log.added.push({ at: at, parent: rec.target, el: rec.addedNodes[i] });
+        for (i = 0; i < rec.removedNodes.length && log.removed.length < 400; i++) if (rec.removedNodes[i].nodeType === 1) log.removed.push({ at: at, parsing: parsing, parent: rec.target, el: rec.removedNodes[i] });
+        for (i = 0; i < rec.addedNodes.length && log.added.length < 400; i++) if (rec.addedNodes[i].nodeType === 1) log.added.push({ at: at, parsing: parsing, parent: rec.target, el: rec.addedNodes[i] });
       }
       if (at > 8000) mo.disconnect();
     });
@@ -259,7 +259,21 @@ const HYDRATION_REPORT = `(function () {
     for (var i = 0; i < Math.min(cx.length, cy.length); i++) compare(cx[i], cy[i], path + " > " + (cx[i].nodeType === 1 ? label(cx[i]) : "text"));
   }
   for (var p = 0; p < pairs.length && found.length < 6; p++) compare(pairs[p].gone, pairs[p].put, label(pairs[p].gone));
-  return JSON.stringify({ watched: true, replaced: pairs.length, first: pairs.length ? pairs[0].at + " ms " + label(pairs[0].gone) : null, found: found });
+  // Taken out or put in with no partner (head tags included): when the pairs above are equal,
+  // the element React disagreed on is among these.
+  var alone = [], paired = [];
+  for (p = 0; p < pairs.length; p++) { paired.push(pairs[p].gone); paired.push(pairs[p].put); }
+  function lone(list, how) {
+    for (var i = 0; i < list.length && alone.length < 10; i++) {
+      var e = list[i];
+      // The parser building the page, and the tags React moves into the head, are not hydration.
+      if (e.parsing || paired.indexOf(e.el) >= 0 || e.at > 3000 || e.parent === document.head || /^(LINK|SCRIPT|META|TITLE|NEXT-ROUTE-ANNOUNCER)$/.test(e.el.tagName) || /^[SB]:\\d+$/.test(e.el.id || "")) continue;
+      alone.push(how + " " + e.at + " ms in " + (e.parent.nodeType === 1 ? label(e.parent) : "document") + ": " + cut(e.el.outerHTML));
+    }
+  }
+  lone(log.removed, "removed");
+  lone(log.added, "added");
+  return JSON.stringify({ watched: true, replaced: pairs.length, first: pairs.length ? pairs[0].at + " ms " + label(pairs[0].gone) : null, found: found, alone: alone });
 })()`;
 
 if (process.argv[3] === 'reload') {
@@ -300,6 +314,7 @@ if (process.argv[3] === 'reload') {
   else {
     console.log(`ok redrawn on load: ${h.replaced} element(s) replaced by the same tag${h.first ? `, first at ${h.first}` : ''}, ${h.found.length} difference(s)`);
     for (const d of h.found) console.log(`  ${d.kind} at ${d.path}\n    server: ${d.server}\n    page:   ${d.page}`);
+    for (const a of h.alone || []) console.log(`  ${a}`);
   }
 }
 
