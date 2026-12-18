@@ -150,19 +150,112 @@ final class CallManager: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
     }
 
     func provider(_ provider: CXProvider, perform action: CXEndCallAction) {
-        if let id = calls[action.callUUID]?["call_id"] as? String { onEnd?(id) }
+        let id = calls[action.callUUID]?["call_id"] as? String
         calls[action.callUUID] = nil
+        // Ended from the system (Dynamic Island, lock screen, headset button, another call taking
+        // over): the native engine hangs up itself, the page only hears about it.
+        let engine = NativeCallEngine.shared
+        if let id = id, engine.active, engine.options?.callId == id {
+            engine.finish(reason: "ended", sendHangup: true, site: "callkit")
+        }
+        if let id = id { onEnd?(id) }
+        action.fulfill()
+    }
+
+    /// Our own outgoing calls (and calls answered inside the app) are started through CallKit too.
+    func provider(_ provider: CXProvider, perform action: CXStartCallAction) {
+        provider.reportOutgoingCall(with: action.callUUID, startedConnectingAt: nil)
+        action.fulfill()
+    }
+
+    /// The mute button on the system call screen (or a headset).
+    func provider(_ provider: CXProvider, perform action: CXSetMutedCallAction) {
+        let engine = NativeCallEngine.shared
+        if let id = calls[action.callUUID]?["call_id"] as? String, engine.options?.callId == id {
+            engine.setMic(!action.isMuted, fromSystem: true)
+        }
         action.fulfill()
     }
 
     func providerDidReset(_ provider: CXProvider) {
         calls.removeAll()
         pendingAnswer = nil
+        audioActive = false
+        if NativeCallEngine.shared.active { NativeCallEngine.shared.finish(reason: "failed", sendHangup: true, site: "callkit-reset") }
     }
 
-    func provider(_ provider: CXProvider, didActivate audioSession: AVAudioSession) {}
+    /// CallKit owns the audio session: the engine only plays and records once it is handed over.
+    func provider(_ provider: CXProvider, didActivate audioSession: AVAudioSession) {
+        audioActive = true
+        NativeCallEngine.shared.audioActivated(audioSession)
+    }
 
-    func provider(_ provider: CXProvider, didDeactivate audioSession: AVAudioSession) {}
+    func provider(_ provider: CXProvider, didDeactivate audioSession: AVAudioSession) {
+        audioActive = false
+        NativeCallEngine.shared.audioDeactivated(audioSession)
+    }
+
+    // MARK: Called by the native engine (NativeCallEngine)
+
+    private(set) var audioActive = false
+
+    /// The engine took over a call. A call answered on the CallKit screen is already there; any other
+    /// (outgoing, or answered inside the open app) is started through CallKit, so the system always
+    /// knows we are on a call: audio priority, Bluetooth, the green pill, a phone call arriving.
+    func adoptNativeCall(uuid: UUID, callId: String, name: String, video: Bool) {
+        if var info = calls[uuid] {
+            info["native"] = true
+            calls[uuid] = info
+            return
+        }
+        calls[uuid] = ["call_id": callId, "answered": true, "native": true, "outgoing": true]
+        let handle = CXHandle(type: .generic, value: name.isEmpty ? "POLITIQUE" : name)
+        let start = CXStartCallAction(call: uuid, handle: handle)
+        start.isVideo = video
+        controller.request(CXTransaction(action: start)) { [weak self] error in
+            guard let self = self else { return }
+            if error != nil {
+                // CallKit refused (a phone call is on, or the system is busy): the call goes on
+                // without the system screen, as the web engine did.
+                DispatchQueue.main.async { self.calls[uuid]?["callkit"] = false }
+                return
+            }
+            let update = CXCallUpdate()
+            update.remoteHandle = handle
+            update.localizedCallerName = name
+            update.hasVideo = video
+            update.supportsHolding = false
+            update.supportsGrouping = false
+            update.supportsUngrouping = false
+            update.supportsDTMF = false
+            self.provider.reportCall(with: uuid, updated: update)
+        }
+    }
+
+    /// The media is flowing: the system call timer starts now.
+    func reportConnected(callId: String) {
+        guard let entry = calls.first(where: { ($0.value["call_id"] as? String) == callId }) else { return }
+        if entry.value["outgoing"] != nil { provider.reportOutgoingCall(with: entry.key, connectedAt: nil) }
+    }
+
+    func setMuted(callId: String, muted: Bool) {
+        guard let uuid = calls.first(where: { ($0.value["call_id"] as? String) == callId })?.key else { return }
+        controller.request(CXTransaction(action: CXSetMutedCallAction(call: uuid, muted: muted))) { _ in }
+    }
+
+    /// The engine finished. Ended by the other side or the network: tell CallKit. Ended here:
+    /// ask CallKit to end it (its delegate then finds the engine already stopped).
+    func nativeCallEnded(callId: String, remote: Bool) {
+        guard let uuid = calls.first(where: { ($0.value["call_id"] as? String) == callId })?.key else { return }
+        calls[uuid] = nil
+        if remote {
+            provider.reportCall(with: uuid, endedAt: nil, reason: .remoteEnded)
+        } else {
+            controller.request(CXTransaction(action: CXEndCallAction(call: uuid))) { [weak self] error in
+                if error != nil { self?.provider.reportCall(with: uuid, endedAt: nil, reason: .remoteEnded) }
+            }
+        }
+    }
 
     // MARK: Called by the site (PolitiqueCallPlugin)
 

@@ -16,7 +16,7 @@ test("photo viewer only loads the photo on screen and its neighbours", () => {
 
 test("a new page ends CallKit calls left by a page that died mid-call", () => {
   const p = read("app/components/call/call-provider.tsx");
-  assert.match(p, /endStrayNativeCalls\(id\)/);
+  assert.match(p, /endStrayNativeCalls\(id, live\?\.callId \?\? null\)/);
   assert.match(p, /rememberNativeCall\(id\)/);
   const n = read("lib/native-call.ts");
   assert.match(n, /export function endStrayNativeCalls/);

@@ -147,9 +147,9 @@ export function endNativeCall(callId: string) {
   void plugin().then((b) => b?.p.endCall({ callId }).catch(() => {}));
 }
 
-/** New page: end every CallKit call left by an earlier page, except the one being answered now. */
-export function endStrayNativeCalls(keep: string | null) {
-  for (const id of owned()) if (id !== keep) endNativeCall(id);
+/** New page: end every CallKit call left by an earlier page, except the ones still going (answered now, or run by the app's own engine). */
+export function endStrayNativeCalls(...keep: (string | null)[]) {
+  for (const id of owned()) if (!keep.includes(id)) endNativeCall(id);
 }
 
 /** Sign-out: this iPhone stops ringing for the member. */

@@ -11,6 +11,10 @@ class MainViewController: CAPBridgeViewController {
     private var offlinePage = "offline.html"
     /// Kept here: a web view holds its navigation delegate weakly.
     private var loadGuard: LoadGuard?
+    /// Native call video under/over the page (NativeCallViews), and the theme to paint back after.
+    private var callViews: NativeCallViews?
+    private var dark = false
+    private var videoUnder = false
 
     /// Starts the web view on the launch link (same site, only the path and query change), so a
     /// shared link or a tapped notification opens straight on its page.
@@ -38,6 +42,8 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(shell)
         bridge?.registerPluginInstance(PolitiqueTabBarPlugin())
         bridge?.registerPluginInstance(PolitiqueApplePlugin())
+        let rtc = PolitiqueRTCPlugin()
+        bridge?.registerPluginInstance(rtc)
         // Capacitor just made its router the notification delegate: reply/read stay native, the
         // rest (taps, banners while open) goes on to it.
         if let router = bridge?.notificationRouter { NotificationActions.shared.adopt(router) }
@@ -61,6 +67,22 @@ class MainViewController: CAPBridgeViewController {
         web.allowsLinkPreview = false
         web.isOpaque = false
         paint(dark: traitCollection.userInterfaceStyle == .dark)
+        // Native call video sits right under the (then transparent) page, or over it for the small
+        // floating tile of a minimised call.
+        let views = NativeCallViews(host: view, web: web) { [weak self] clear in
+            guard let self = self else { return }
+            self.videoUnder = clear
+            if clear {
+                self.view.backgroundColor = .black
+                self.webView?.backgroundColor = .clear
+                self.webView?.scrollView.backgroundColor = .clear
+            } else {
+                self.paint(dark: self.dark)
+            }
+        }
+        callViews = views
+        rtc.views = views
+        rtc.zoom = { [weak web] in web?.pageZoom ?? 1 }
         // Larger Text (Settings > Accessibility > Display & Text Size) enlarges the whole page, as
         // in any native app: the site is sized in pixels, so the web view zooms its layout instead.
         applyTextSize()
@@ -102,6 +124,9 @@ class MainViewController: CAPBridgeViewController {
     /// The site's own background (white, or near-black in dark mode) behind the web view before the
     /// first paint. The page sends its resolved theme, which can differ from the phone's setting.
     private func paint(dark: Bool) {
+        self.dark = dark
+        // A theme change during a call must not cover the call video under the page.
+        if videoUnder { return }
         let color = dark ? UIColor(red: 14.0 / 255.0, green: 15.0 / 255.0, blue: 17.0 / 255.0, alpha: 1.0) : UIColor.white
         view.backgroundColor = color
         webView?.backgroundColor = color

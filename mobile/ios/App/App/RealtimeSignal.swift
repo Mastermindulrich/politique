@@ -1,0 +1,186 @@
+import Foundation
+
+/// The call's signalling channel, held by the app itself so it outlives the web page.
+///
+/// Same channel and messages as the page's engine (lib/call-session.ts): Supabase Realtime
+/// broadcast, event "sig", on the public channel `call-<callId>`, payload `{k, f, t, u, d}`.
+/// A browser on the web engine and an app on this engine talk to each other unchanged.
+///
+/// Supabase Realtime speaks the Phoenix channel protocol over a websocket (JSON, vsn 1.0.0):
+///   join      {topic:"realtime:call-<id>", event:"phx_join", payload:{config:...}, ref}
+///   heartbeat {topic:"phoenix", event:"heartbeat", payload:{}, ref}  every 25 s
+///   send      {topic, event:"broadcast", payload:{type:"broadcast", event:"sig", payload:{...}}, ref}
+/// The socket reconnects by itself (1, 2, 4, 8 s, then every 10 s) and joins again, as the
+/// JavaScript client does: a tunnel or a Wi-Fi to 4G switch never ends the call on its own.
+final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
+    private let url: URL
+    private let topic: String
+    private let anonKey: String
+    private var session: URLSession?
+    private var task: URLSessionWebSocketTask?
+    private var ref = 0
+    private var joinRef: String?
+    private var joined = false
+    private var closed = false
+    private var heartbeat: Timer?
+    private var retries = 0
+    /// Messages sent while (re)connecting go out as soon as the channel is joined again.
+    private var queue: [[String: Any]] = []
+
+    var onMessage: (([String: Any]) -> Void)?
+    var onJoined: (() -> Void)?
+    var onState: ((String) -> Void)?
+
+    init?(realtimeURL: String, anonKey: String, channel: String) {
+        // https://<ref>.supabase.co -> wss://<ref>.supabase.co/realtime/v1/websocket?apikey=...&vsn=1.0.0
+        guard var c = URLComponents(string: realtimeURL) else { return nil }
+        c.scheme = c.scheme == "http" ? "ws" : "wss"
+        c.path = "/realtime/v1/websocket"
+        c.queryItems = [URLQueryItem(name: "apikey", value: anonKey), URLQueryItem(name: "vsn", value: "1.0.0")]
+        guard let u = c.url else { return nil }
+        url = u
+        topic = "realtime:\(channel)"
+        self.anonKey = anonKey
+        super.init()
+    }
+
+    func connect() {
+        dispatchPrecondition(condition: .onQueue(.main))
+        guard !closed else { return }
+        let s = URLSession(configuration: .default, delegate: self, delegateQueue: .main)
+        session = s
+        let t = s.webSocketTask(with: url)
+        task = t
+        joined = false
+        t.resume()
+        receive(t)
+        join()
+    }
+
+    func close() {
+        closed = true
+        heartbeat?.invalidate()
+        heartbeat = nil
+        if joined { push(["topic": topic, "event": "phx_leave", "payload": [String: Any]()]) }
+        let t = task
+        task = nil
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+            t?.cancel(with: .goingAway, reason: nil)
+        }
+        session?.finishTasksAndInvalidate()
+        session = nil
+    }
+
+    /// Sends one signalling message (`{k, f, t?, u, d?}`) to the other phone.
+    func send(_ sig: [String: Any]) {
+        let msg: [String: Any] = [
+            "topic": topic,
+            "event": "broadcast",
+            "payload": ["type": "broadcast", "event": "sig", "payload": sig],
+        ]
+        if joined { push(msg) } else { queue.append(msg); if queue.count > 200 { queue.removeFirst() } }
+    }
+
+    // MARK: protocol
+
+    private func nextRef() -> String {
+        ref += 1
+        return String(ref)
+    }
+
+    private func join() {
+        let r = nextRef()
+        joinRef = r
+        let config: [String: Any] = [
+            "broadcast": ["self": false, "ack": false],
+            "presence": ["key": ""],
+            "postgres_changes": [Any](),
+            "private": false,
+        ]
+        var payload: [String: Any] = ["config": config]
+        // Legacy anon keys are JWTs and go along as the token; new sb_publishable_ keys are not
+        // tokens at all (the apikey in the address is enough for a public channel).
+        if anonKey.hasPrefix("eyJ") { payload["access_token"] = anonKey }
+        push(["topic": topic, "event": "phx_join", "payload": payload, "ref": r, "join_ref": r])
+        heartbeat?.invalidate()
+        heartbeat = Timer.scheduledTimer(withTimeInterval: 25, repeats: true) { [weak self] _ in
+            guard let self = self else { return }
+            self.push(["topic": "phoenix", "event": "heartbeat", "payload": [String: Any](), "ref": self.nextRef()])
+        }
+    }
+
+    private func push(_ msg: [String: Any]) {
+        var m = msg
+        if m["ref"] == nil { m["ref"] = nextRef() }
+        if m["join_ref"] == nil, let j = joinRef, (m["topic"] as? String) == topic { m["join_ref"] = j }
+        guard let data = try? JSONSerialization.data(withJSONObject: m), let text = String(data: data, encoding: .utf8) else { return }
+        task?.send(.string(text)) { _ in }
+    }
+
+    private func receive(_ t: URLSessionWebSocketTask) {
+        t.receive { [weak self] result in
+            guard let self = self, t === self.task else { return }
+            switch result {
+            case .failure:
+                self.dropped()
+            case .success(let message):
+                var text: String?
+                switch message {
+                case .string(let s): text = s
+                case .data(let d): text = String(data: d, encoding: .utf8)
+                @unknown default: break
+                }
+                if let text = text, let data = text.data(using: .utf8),
+                   let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                    self.handle(obj)
+                }
+                self.receive(t)
+            }
+        }
+    }
+
+    private func handle(_ m: [String: Any]) {
+        let event = m["event"] as? String
+        if event == "phx_reply", (m["ref"] as? String) == joinRef {
+            let status = (m["payload"] as? [String: Any])?["status"] as? String
+            if status == "ok" {
+                joined = true
+                retries = 0
+                onState?("joined")
+                let pending = queue
+                queue.removeAll()
+                pending.forEach { push($0) }
+                onJoined?()
+            } else {
+                onState?("join-error")
+                dropped()
+            }
+            return
+        }
+        if event == "phx_error" || event == "phx_close", (m["topic"] as? String) == topic {
+            dropped()
+            return
+        }
+        guard event == "broadcast", (m["topic"] as? String) == topic,
+              let p = m["payload"] as? [String: Any], (p["event"] as? String) == "sig",
+              let sig = p["payload"] as? [String: Any] else { return }
+        onMessage?(sig)
+    }
+
+    private func dropped() {
+        guard !closed else { return }
+        joined = false
+        heartbeat?.invalidate()
+        heartbeat = nil
+        task?.cancel(with: .abnormalClosure, reason: nil)
+        task = nil
+        onState?("reconnecting")
+        let delay = retries < 4 ? pow(2.0, Double(retries)) : 10
+        retries += 1
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in self?.connect() }
+    }
+
+    func urlSession(_ session: URLSession, webSocketTask: URLSessionWebSocketTask, didCloseWith closeCode: URLSessionWebSocketTask.CloseCode, reason: Data?) {
+        if webSocketTask === task { dropped() }
+    }
+}
