@@ -37,6 +37,12 @@ import { MentionText } from "./mention-text";
 import { ChatLinkCard } from "./link-card";
 import { Avatar } from "@/app/components/ui/avatar";
 import { MessageInfo } from "./message-info";
+import dynamic from "next/dynamic";
+
+// Opened only once photos are picked: the markup code is not part of the chat's first download.
+const PhotoReview = dynamic(() => import("@/app/components/media/photo-review").then((m) => m.PhotoReview), { ssr: false });
+/** Photos that open the review screen (a GIF or an SVG goes as it is: drawing on it would flatten it). */
+const reviewable = (f: File) => /^image\//.test(f.type) && !/gif|svg/i.test(f.type);
 
 type Props = {
   conversationId: string;
@@ -172,6 +178,10 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   // Messages that could not leave (no network), kept in the list with a way to send them again.
   const [unsent, setUnsent] = useState<Record<string, Message>>({});
   const [menu, setMenu] = useState(false);
+  // Photos picked from the library or the camera: full-screen review and markup before they go.
+  const [reviewing, setReviewing] = useState<File[] | null>(null);
+  // "Send" on the review screen: the message goes as soon as the photos are up (as in WhatsApp).
+  const sendWhenUp = useRef(false);
   const [touch, setTouch] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // The photos of one message open together, on the one that was tapped.
@@ -562,12 +572,18 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     return "sent";
   };
 
-  async function addFiles(list: FileList | null) {
+  async function addFiles(list: FileList | File[] | null, review = false) {
     setMenu(false);
     if (!list?.length) return;
     setError(null);
     const room = DM_MAX_FILES - drafts.length;
-    const files = Array.from(list);
+    let files = Array.from(list);
+    if (review && files.some(reviewable)) {
+      // The photos wait on the review screen; anything else goes on now.
+      setReviewing(files.filter(reviewable).slice(0, Math.max(1, room)));
+      files = files.filter((f) => !reviewable(f));
+      if (!files.length) return;
+    }
     if (files.length > room) setError(t.messages.tooMany);
     for (const file of files.slice(0, Math.max(0, room))) {
       if (isVideo(file.type, file.name)) {
@@ -716,6 +732,14 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     setUnsent((u) => { const n = { ...u }; delete n[id]; return n; });
     setMessages((m) => m.filter((x) => x.id !== id));
   }
+
+  useEffect(() => {
+    if (!sendWhenUp.current || uploading || !drafts.length) return;
+    sendWhenUp.current = false;
+    // A photo that failed to go up stays in the box with its retry button; nothing is sent half.
+    if (drafts.some((d) => d.status === "error")) return;
+    send();
+  });
 
   function send() {
     if (!canSend) return;
@@ -1324,9 +1348,24 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
           <ComposerPanel lang={lang} tab={panel} setTab={setPanel} gifs={gifs} onEmoji={insertEmoji} onSticker={(id) => sendSpecial({ type: "sticker", id })} onGif={(g: DmGif) => { sendSpecial(g); setPanel(null); }} />
         )}
 
-        <input ref={libraryRef} type="file" accept="image/*" multiple hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} />
-        <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} />
+        <input ref={libraryRef} type="file" accept="image/*" multiple hidden onChange={(e) => { void addFiles(e.target.files, true); e.target.value = ""; }} />
+        <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { void addFiles(e.target.files, true); e.target.value = ""; }} />
         <input ref={fileRef} type="file" multiple hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} />
+        {reviewing && (
+          <PhotoReview
+            files={reviewing}
+            lang={lang}
+            max={Math.max(1, DM_MAX_FILES - drafts.length)}
+            onCancel={() => setReviewing(null)}
+            caption={text}
+            onCaption={setText}
+            onDone={(out) => {
+              setReviewing(null);
+              sendWhenUp.current = true;
+              void addFiles(out);
+            }}
+          />
+        )}
 
         {/* Mentioning someone in a group: the members matching what follows "@", one tap to put them in. */}
         {mayWrite && mentionable.length > 0 && !recording && (

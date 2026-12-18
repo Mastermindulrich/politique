@@ -22,6 +22,10 @@ import { REPLY_POLICIES, replyPolicyLabel, type ReplyPolicy } from "@/lib/reply-
 import { useSafeTransition } from "@/lib/safe-transition";
 import { getPostDraft, postDraftKey, setPostDraft } from "@/lib/post-drafts";
 import { useDraftSaver } from "@/lib/use-draft-saver";
+import dynamic from "next/dynamic";
+
+// Opened only once photos are picked: the markup code is not part of the first download.
+const PhotoReview = dynamic(() => import("./media/photo-review").then((m) => m.PhotoReview), { ssr: false });
 
 const MAX = 500;
 const IMAGE_MAX = 15 * 1024 * 1024;
@@ -56,6 +60,8 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   const [text, setText] = useState(initialText.slice(0, 1000));
   const [media, setMedia] = useState<Media[]>([]);
   const [uploading, setUploading] = useState(false);
+  // Photos just picked: full-screen review and markup (draw, text, crop) before they are attached.
+  const [reviewing, setReviewing] = useState<File[] | null>(null);
   // The photos chosen a moment ago, shown from the phone's own copy while they travel.
   const [previews, setPreviews] = useState<{ url: string; video: boolean }[]>([]);
   const [poll, setPoll] = useState<{ options: string[]; days: number } | null>(null);
@@ -134,7 +140,18 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   const pollOk = !poll || poll.options.filter((o) => o.trim()).length >= 2;
   const canPost = !pending && !uploading && left >= 0 && pollOk && (text.trim().length > 0 || media.length > 0);
 
-  async function onFiles(files: FileList | null) {
+  /** Photos (not GIFs) open the review screen first; videos and GIFs are attached at once. */
+  function pickFiles(files: FileList | null) {
+    if (!files?.length) return;
+    const list = Array.from(files).slice(0, 4 - media.length);
+    const photos = list.filter((f) => f.type.startsWith("image/") && f.type !== "image/gif");
+    if (!photos.length) return void onFiles(list);
+    setReviewing(photos);
+    const rest = list.filter((f) => !photos.includes(f));
+    if (rest.length) void onFiles(rest);
+  }
+
+  async function onFiles(files: FileList | File[] | null) {
     if (!files?.length) return;
     setError(null);
     setUploading(true);
@@ -383,7 +400,20 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
 
       <div className="flex items-center justify-between gap-2 border-t border-line pt-2">
         <div className="-ml-1.5 flex items-center gap-0.5 text-green-deep">
-          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" multiple hidden onChange={(e) => onFiles(e.target.files)} />
+          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" multiple hidden onChange={(e) => { pickFiles(e.target.files); e.target.value = ""; }} />
+          {reviewing && (
+            <PhotoReview
+              files={reviewing}
+              lang={lang}
+              sendLabel="attach"
+              max={Math.max(1, 4 - media.length)}
+              onCancel={() => setReviewing(null)}
+              onDone={(out) => {
+                setReviewing(null);
+                void onFiles(out);
+              }}
+            />
+          )}
           <button type="button" aria-label={t.composer.addImage} disabled={media.length >= 4 || Boolean(poll) || uploading} onClick={() => fileRef.current?.click()} className="icon-btn text-green-deep hover:bg-green-soft hover:text-green-deep disabled:opacity-40">
             <I.image className="h-5 w-5" />
           </button>
