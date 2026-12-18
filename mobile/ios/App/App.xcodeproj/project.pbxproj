@@ -42,6 +42,7 @@
 		C0FFEE00000000000000B003 /* NativeCallViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE00000000000000A003 /* NativeCallViews.swift */; };
 		C0FFEE00000000000000B004 /* PolitiqueRTCPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE00000000000000A004 /* PolitiqueRTCPlugin.swift */; };
 		C0FFEE00000000000000B100 /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = C0FFEE00000000000000D100 /* WebRTC */; };
+		C0FFEE00000000000000B005 /* PolitiqueVaultPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE00000000000000A005 /* PolitiqueVaultPlugin.swift */; };
 		A1C0DE0000000000000000B2 /* PolitiqueCallPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A2 /* PolitiqueCallPlugin.swift */; };
 		A1C0DE0000000000000000B3 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A3 /* MainViewController.swift */; };
 		A1C0DE0000000000000000B4 /* PolitiqueShellPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000A4 /* PolitiqueShellPlugin.swift */; };
@@ -160,6 +161,7 @@
 		C0FFEE00000000000000A002 /* NativeCallEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeCallEngine.swift; sourceTree = "<group>"; };
 		C0FFEE00000000000000A003 /* NativeCallViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeCallViews.swift; sourceTree = "<group>"; };
 		C0FFEE00000000000000A004 /* PolitiqueRTCPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueRTCPlugin.swift; sourceTree = "<group>"; };
+		C0FFEE00000000000000A005 /* PolitiqueVaultPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueVaultPlugin.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A2 /* PolitiqueCallPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueCallPlugin.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A3 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000A4 /* PolitiqueShellPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueShellPlugin.swift; sourceTree = "<group>"; };
@@ -269,6 +271,7 @@
 				504EC3071FED79650016851F /* AppDelegate.swift */,
 				A1C0DE0000000000000000A1 /* CallManager.swift */,
 				A1C0DE0000000000000000A2 /* PolitiqueCallPlugin.swift */,
+				C0FFEE00000000000000A005 /* PolitiqueVaultPlugin.swift */,
 				C0FFEE00000000000000A001 /* RealtimeSignal.swift */,
 				C0FFEE00000000000000A002 /* NativeCallEngine.swift */,
 				C0FFEE00000000000000A003 /* NativeCallViews.swift */,
@@ -576,6 +579,7 @@
 				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
 				A1C0DE0000000000000000B1 /* CallManager.swift in Sources */,
 				A1C0DE0000000000000000B2 /* PolitiqueCallPlugin.swift in Sources */,
+				C0FFEE00000000000000B005 /* PolitiqueVaultPlugin.swift in Sources */,
 				C0FFEE00000000000000B001 /* RealtimeSignal.swift in Sources */,
 				C0FFEE00000000000000B002 /* NativeCallEngine.swift in Sources */,
 				C0FFEE00000000000000B003 /* NativeCallViews.swift in Sources */,

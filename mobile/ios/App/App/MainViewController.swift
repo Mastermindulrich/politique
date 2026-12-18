@@ -42,6 +42,7 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(shell)
         bridge?.registerPluginInstance(PolitiqueTabBarPlugin())
         bridge?.registerPluginInstance(PolitiqueApplePlugin())
+        bridge?.registerPluginInstance(PolitiqueVaultPlugin())
         let rtc = PolitiqueRTCPlugin()
         bridge?.registerPluginInstance(rtc)
         // Capacitor just made its router the notification delegate: reply/read stay native, the
