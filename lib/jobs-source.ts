@@ -218,6 +218,15 @@ export function placeInText(raw: string | null): Pick<ImportedJob, "place" | "co
   return abidjan ? { place, commune_id: null, areas: [...ABIDJAN] } : { place, commune_id: null, areas: null };
 }
 
+// Countries and foreign capitals boards write in their place field ("BENIN", "GUINEE CONAKRY",
+// "LISBONNE PORTUGAL", "Libreville"). Offers only there are left out, as on Emploi.ci: not what
+// members come for, and the usual bait of job scams.
+const ABROAD = /\b(france|paris|canada|qu[ée]bec|belgique|suisse|portugal|lisbonne|espagne|italie|allemagne|maroc|tunisie|alg[ée]rie|s[ée]n[ée]gal|dakar|mali|bamako|burkina|ouagadougou|niger|niamey|guin[ée]e|conakry|b[ée]nin|cotonou|togo|lom[ée]|ghana|accra|nigeria|lagos|lib[ée]ria|sierra leone|cameroun|douala|yaound[ée]|gabon|libreville|congo|kinshasa|brazzaville|rdc|tchad|centrafrique|djibouti|mauritanie|rwanda|kenya|dubai|duba[iï]|qatar|doha|arabie|[ée]mirats|usa|[ée]tats-unis|chine|international|[ée]tranger)\b/i;
+
+/** A place naming only a foreign country or city (no commune of ours found in it). */
+export const isAbroad = (p: Pick<ImportedJob, "place" | "commune_id" | "areas">) =>
+  !!p.place && !p.commune_id && !p.areas && ABROAD.test(p.place);
+
 const frDate = (s: string | undefined) => {
   const m = s?.match(/(\d{2})\/(\d{2})\/(\d{4})/);
   return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
@@ -245,7 +254,7 @@ export function parseEducarriereList(html: string): ImportedJob[] {
     const deadline = frDate(card.match(/class="ej-expire[^"]*"[\s\S]*?(\d{2}\/\d{2}\/\d{4})/)?.[1]);
     const placed = placeInText(where);
     const kind = /^stage/i.test(tag) ? "stage" : kindFor(title, contract);
-    if (placed.place && /\b(france|canada|belgique|maroc|tunisie|s[ée]n[ée]gal|cameroun|gabon|dubai|qatar)\b/i.test(placed.place) && !placed.commune_id && !placed.areas) continue;
+    if (isAbroad(placed)) continue;
     out.push({
       external_id: `educarriere:${id}`,
       kind,
@@ -319,6 +328,7 @@ export function parseAejList(html: string): { jobs: ImportedJob[]; pages: number
     // A third of the offers keep the employer's name for the agency: they stay, said as such.
     const organisation = (named && !/^entreprise confidentielle$/i.test(named) ? named : "Entreprise confidentielle (via l'AEJ)").slice(0, 160);
     const placed = placeInText(str(o.localisation) || null);
+    if (isAbroad(placed)) continue;
     const kind = /stage/i.test(contract ?? "") ? "stage" : kindFor(title, contract);
     const posts = o.nombre_places && o.nombre_places > 1 ? ` (${o.nombre_places} postes)` : "";
     jobs.push({
