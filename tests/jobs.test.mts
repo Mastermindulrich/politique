@@ -1,7 +1,7 @@
 // Run: node --experimental-strip-types --import ./tests/alias-loader.mjs tests/jobs.test.mts
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { cleanExcerpt, educarrierePages, educarriereUrl, aejUrl, emploiCiPages, excerpt, isTalentPool, kindFor, parseAejList, parseEducarriereList, parseEmploiCiList, placeFor, placeInText, sameOfferKey, splitTitle, tidyTitle } from "../lib/jobs-source.ts";
+import { cleanExcerpt, isAbroad, educarrierePages, educarriereUrl, aejUrl, emploiCiPages, excerpt, isTalentPool, kindFor, parseAejList, parseEducarriereList, parseEmploiCiList, placeFor, placeInText, sameOfferKey, splitTitle, tidyTitle } from "../lib/jobs-source.ts";
 import { contactEmail, contactPhone, daysLeft, postedAgo } from "../lib/everyday.ts";
 
 const html = readFileSync(new URL("./fixtures/emploici-list.html", import.meta.url), "utf8");
@@ -152,3 +152,8 @@ ok("CV pools without a real post are left out", () => {
   assert.equal(isTalentPool("Nous recrutons un Comptable Senior (H/F) pour notre client, une Fintech."), false);
 });
 console.log(`${n} checks passed`);
+
+ok("Abroad-only places are recognised, ours are not", () => {
+  for (const p of ["BENIN", "GUINEE CONAKRY", "LISBONNE PORTUGAL", "Libreville", "Cotonou, Bénin", "Conakry Guinée"]) assert.equal(isAbroad(placeInText(p)), true, p);
+  for (const p of ["Abidjan", "Cocody, riviera faya", "Zouan-Hounien", "CI", "SIEGE SOCIAL", "Abengourou"]) assert.equal(isAbroad(placeInText(p)), false, p);
+});
