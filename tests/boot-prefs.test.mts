@@ -59,3 +59,31 @@ test("the layout runs the script in <head> and mounts BootPrefs before the app s
   assert.match(boot, /useLayoutEffect/);
   assert.match(boot, /BOOT_PREFS/);
 });
+
+test("takes out the blank text the Android bridge leaves in <head> (React #418 on old web views)", () => {
+  // Capacitor on web views without document-start scripts writes "\n<script>…</script>\n" right
+  // after <head>; the server never writes blank text there.
+  type N = { nodeType: number; nodeValue?: string; nextSibling: N | null; parentNode?: unknown; name: string };
+  const nodes: N[] = [
+    { nodeType: 3, nodeValue: "\n", name: "blank before", nextSibling: null },
+    { nodeType: 1, name: "bridge script", nextSibling: null },
+    { nodeType: 3, nodeValue: "\n  ", name: "blank after", nextSibling: null },
+    { nodeType: 1, name: "meta", nextSibling: null },
+    { nodeType: 3, nodeValue: "text", name: "real text", nextSibling: null },
+    { nodeType: 1, name: "boot script", nextSibling: null },
+  ];
+  const head = {
+    get firstChild() { return nodes[0] ?? null; },
+    removeChild(n: N) { nodes.splice(nodes.indexOf(n), 1); },
+  };
+  nodes.forEach((n, i) => { n.nextSibling = nodes[i + 1] ?? null; n.parentNode = head; });
+  const p = fakePage(APP);
+  (p.doc as Record<string, unknown>).head = head;
+  p.run();
+  assert.deepEqual(nodes.map((n) => n.name), ["bridge script", "meta", "real text", "boot script"]);
+  assert.ok(p.classes.has("in-app"));
+  // And it keeps working where there is no head (or nothing to take out).
+  const q = fakePage(APP);
+  q.run();
+  assert.ok(q.classes.has("in-app"));
+});
