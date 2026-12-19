@@ -482,6 +482,20 @@ public class MainActivity extends BridgeActivity {
     void pageStarted() {
         Start.pageStarted();
         if (back != null) back.setEnabled(true);
+        // A new page load means the page that held a call is gone, and its call with it (the call
+        // lives in the page: WebRTC ends with its document). Phone apps tie the call's notification,
+        // microphone service and sound route to the call itself, so a call that no longer exists
+        // never leaves "Ongoing call" with a running timer, a screen kept on, the screen turning off
+        // against the ear or the loudspeaker forced on. The new page starts it again if it calls.
+        // (iPhone counterpart: endStrayNativeCalls in lib/native-call.ts, 2026-12-18.)
+        if (!bubble() && CallService.isRunning()) callGone();
+    }
+
+    /** The page's call ended without the page saying so (page reloaded, renderer died, app closed). */
+    private void callGone() {
+        callState(false, false);
+        CallService.stop(this);
+        PolitiqueShellPlugin.releaseAudio(this);
     }
 
     // ---------------------------------------------------------------------------------------
@@ -576,7 +590,7 @@ public class MainActivity extends BridgeActivity {
     public void onDestroy() {
         if (current.get() == this) current = new WeakReference<>(null);
         // The page is gone, and the call with it. (A bubble never holds a call.)
-        if (!bubble()) CallService.stop(this);
+        if (!bubble() && CallService.isRunning()) callGone();
         super.onDestroy();
     }
 }

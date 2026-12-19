@@ -433,7 +433,12 @@ if (process.argv[3] === 'reload') {
   ws.send(JSON.stringify({ id: next++, method: 'Page.addScriptToEvaluateOnNewDocument', params: { source: HYDRATION_WATCH } }));
   ws.send(JSON.stringify({ id: next++, method: 'Page.reload', params: { ignoreCache: false } }));
   await new Promise((r) => setTimeout(r, 12000));
-  console.log(`ok reload: ${seen.length} exception(s) or console error(s)`);
+  // A hydration error (React #418, #423, #425) means the page React built did not match the one
+  // the server sent: React throws the server's page away and draws it again (slow, flashes, loses
+  // what the person typed). Fixed on 2026-12-19 (PR #194, blank text from Capacitor's bridge
+  // script in <head>); from now on it fails the run instead of being a note.
+  const hydration = seen.filter((l) => /Minified React error #(418|423|425)\b|Hydration failed|hydrating/i.test(l));
+  report(hydration.length === 0, 'reload', `${seen.length} exception(s) or console error(s)${hydration.length ? `, ${hydration.length} hydration error(s)` : ''}`);
   for (const line of [...new Set(seen)].slice(0, 25)) console.log(`  ${line}`);
   const after = await run(`(function () { return JSON.stringify({ html: document.documentElement.className, back: typeof window.PolitiqueBack }); })()`);
   console.log(`ok after reload: ${after.value || after.error}`);

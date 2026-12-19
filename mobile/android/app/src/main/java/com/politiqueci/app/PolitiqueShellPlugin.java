@@ -464,6 +464,11 @@ public class PolitiqueShellPlugin extends Plugin {
         am.setSpeakerphoneOn(to == Route.SPEAKER);
     }
 
+    /** The page that held a call is gone: the phone's sound goes back to where it was. */
+    static void releaseAudio(Context ctx) {
+        release((AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE));
+    }
+
     /** The call is over: the phone's sound goes back to where it was. */
     @SuppressWarnings("deprecation")
     private static void release(AudioManager am) {

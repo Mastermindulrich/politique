@@ -34,7 +34,15 @@ page() {
   [ -z "$p" ] && { echo "{}"; return; }
   adb forward --remove-all >/dev/null 2>&1
   adb forward tcp:9222 "localabstract:webview_devtools_remote_$p" >/dev/null 2>&1 || { echo "{}"; return; }
-  curl -s --max-time 5 http://127.0.0.1:9222/json || echo "{}"
+  local raw
+  raw=$(curl -s --max-time 5 http://127.0.0.1:9222/json) || { echo "{}"; return; }
+  # Only the screens ("page" targets): the site's service worker (sw.js) is a target of its own,
+  # and a check that reads the first "url" or greps for the site's address must not stop on it.
+  if command -v node >/dev/null; then
+    printf '%s' "$raw" | node -e 'let s="";process.stdin.on("data",(d)=>s+=d).on("end",()=>{let a;try{a=JSON.parse(s)}catch{process.stdout.write(s);return}process.stdout.write(JSON.stringify(Array.isArray(a)?a.filter((t)=>t.type==="page"):a,null,2))})'
+  else
+    printf '%s' "$raw"
+  fi
 }
 
 # Whether the phone's own default connection reaches the internet (Android "validated" it). The
