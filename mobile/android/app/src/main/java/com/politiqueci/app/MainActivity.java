@@ -95,6 +95,9 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(PolitiqueAuthPlugin.class);
         registerPlugin(PolitiqueShellPlugin.class);
+        registerPlugin(PolitiqueRTCPlugin.class);
+        registerPlugin(PolitiqueVaultPlugin.class);
+        registerPlugin(PolitiqueMediaPlugin.class);
 
         Intent launch = getIntent();
         // Android restoring the app after it was put away: the page it had comes back, not the old link.
@@ -336,7 +339,15 @@ public class MainActivity extends BridgeActivity {
      * status and navigation bars. Called at launch with the phone's theme, then by the page with
      * its own (PolitiqueShell.setTheme), which may differ when the member chose one in the app.
      */
+    private boolean dark;
+
+    /** The page's own colour again (after a native call's video stopped showing through it). */
+    void repaint() {
+        paint(dark);
+    }
+
     void paint(boolean dark) {
+        this.dark = dark;
         int colour = dark ? PAGE_DARK : PAGE_LIGHT;
         Window w = getWindow();
         w.getDecorView().setBackgroundColor(colour);
@@ -575,8 +586,10 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onDestroy() {
         if (current.get() == this) current = new WeakReference<>(null);
-        // The page is gone, and the call with it. (A bubble never holds a call.)
-        if (!bubble()) CallService.stop(this);
+        // The page is gone, and the call with it. (A bubble never holds a call.) A call run by the
+        // app's own engine is not the page's: it goes on, and the next page shows it again.
+        NativeCallEngine engine = NativeCallEngine.peek();
+        if (!bubble() && (engine == null || !engine.active())) CallService.stop(this);
         super.onDestroy();
     }
 }

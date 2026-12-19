@@ -8,7 +8,11 @@
  *
  * iOS only opens the sheet straight from a tap, so the photo is fetched ahead, as soon as it is
  * shown full screen (prepareSave), and is ready the moment the button is pressed.
+ *
+ * In the apps (builds with the PolitiqueMedia plugin) the photo goes straight into the Photos
+ * library / gallery, in one tap, as in WhatsApp (lib/native-media.ts saveNative).
  */
+import { saveNative } from "./native-media";
 
 const ready = new Map<string, Promise<File | null>>();
 
@@ -51,7 +55,12 @@ function download(file: File) {
 }
 
 /** "shared": the sheet opened (saved or not, that is the member's choice). */
-export async function savePhoto(url: string | undefined, name: string | undefined, _lang: "fr" | "en"): Promise<"shared" | "downloaded" | "cancelled" | "failed"> {
+export async function savePhoto(url: string | undefined, name: string | undefined, _lang: "fr" | "en"): Promise<"saved" | "denied" | "shared" | "downloaded" | "cancelled" | "failed"> {
+  if (url) {
+    const native = await saveNative(url, { name });
+    if (native === "saved" || native === "denied") return native;
+    // null (no app here) or a failed download: the page's own way below.
+  }
   const file = await prepareSave(url, name);
   if (!file) {
     if (url) window.open(url, "_blank", "noopener");

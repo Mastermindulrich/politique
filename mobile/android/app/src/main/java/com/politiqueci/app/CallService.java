@@ -39,19 +39,26 @@ public class CallService extends Service {
 
     private PowerManager.WakeLock nearEar;
     private boolean video;
+    /** On air in a live (NativeLive) rather than in a call: "Live in progress" and "End live". */
+    private boolean live;
     private long since;
 
     /** True when the call will keep its microphone in the background. */
     static boolean start(Context ctx, String name, boolean video, String path) {
+        return start(ctx, name, video, path, false);
+    }
+
+    static boolean start(Context ctx, String name, boolean video, String path, boolean live) {
         CallService s = running;
         if (s != null) {
+            s.live = live;
             s.show(name, video, path);
             return true;
         }
         // Android refuses a microphone service to an app that has no microphone permission yet.
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return false;
         try {
-            ctx.startService(new Intent(ctx, CallService.class).putExtra("name", name).putExtra("video", video).putExtra("url", path));
+            ctx.startService(new Intent(ctx, CallService.class).putExtra("name", name).putExtra("video", video).putExtra("url", path).putExtra("live", live));
             return true;
         } catch (Exception e) {
             // The app is not on screen right now: Android does not let a service start. The next report from the page tries again.
@@ -83,6 +90,7 @@ public class CallService extends Service {
         }
         if (since == 0) since = System.currentTimeMillis();
         running = this;
+        live = intent.getBooleanExtra("live", false);
         show(intent.getStringExtra("name"), intent.getBooleanExtra("video", false), intent.getStringExtra("url"));
         return START_NOT_STICKY;
     }
@@ -103,7 +111,22 @@ public class CallService extends Service {
         PendingIntent open = PendingIntent.getActivity(this, 41, new Intent(this, MainActivity.class).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags);
         PendingIntent hangUp = PendingIntent.getBroadcast(this, 42, new Intent(this, CallActionReceiver.class).setAction(ACTION_HANGUP), flags);
         Person person = new Person.Builder().setName(name == null || name.trim().isEmpty() ? "POLITIQUE" : name.trim()).setImportant(true).build();
-        Notification n = new NotificationCompat.Builder(this, CHANNEL)
+        Notification n = live
+            ? new NotificationCompat.Builder(this, CHANNEL)
+                .setSmallIcon(R.drawable.ic_stat_politique)
+                .setColor(ContextCompat.getColor(this, R.color.notificationAccent))
+                .setContentTitle(name == null || name.trim().isEmpty() ? "POLITIQUE" : name.trim())
+                .setContentText(text.getString(R.string.live_ongoing))
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .setShowWhen(true)
+                .setWhen(since)
+                .setUsesChronometer(true)
+                .setContentIntent(open)
+                .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+                .addAction(0, text.getString(R.string.live_end), hangUp)
+                .build()
+            : new NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_politique)
             .setColor(ContextCompat.getColor(this, R.color.notificationAccent))
             .setContentText(text.getString(video ? R.string.call_ongoing_video : R.string.call_ongoing_voice))
@@ -118,13 +141,28 @@ public class CallService extends Service {
             .setStyle(NotificationCompat.CallStyle.forOngoingCall(person, hangUp).setIsVideo(video))
             .build();
         try {
-            ServiceCompat.startForeground(this, ID, n, Build.VERSION.SDK_INT >= 30 ? ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE : 0);
+            ServiceCompat.startForeground(this, ID, n, Build.VERSION.SDK_INT >= 30 ? types(video) : 0);
         } catch (Exception e) {
             // Refused (the microphone permission was taken back mid-call): the call goes on while the app is on screen.
             stopSelf();
             return;
         }
         proximity();
+    }
+
+    /**
+     * Microphone always; camera too for a video call run by the app's own engine, so the other
+     * person keeps seeing us while POLITIQUE is in a floating window or behind another app.
+     */
+    private int types(boolean video) {
+        int t = ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+        NativeCallEngine engine = NativeCallEngine.peek();
+        NativeLive onAir = NativeLive.peek();
+        boolean nativeVideo = (video && engine != null && engine.active() && engine.isVideo()) || (onAir != null && onAir.isOpen());
+        if (nativeVideo && ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            t |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;
+        }
+        return t;
     }
 
     /** Screen off against the ear: only for a voice call heard in the earpiece. */
@@ -151,6 +189,10 @@ public class CallService extends Service {
     /** The app was swiped away from the recent apps: the page, and the call with it, are gone. */
     @Override
     public void onTaskRemoved(Intent rootIntent) {
+        NativeCallEngine engine = NativeCallEngine.peek();
+        if (engine != null && engine.active()) engine.finish("ended", true, "task-removed");
+        NativeLive onAir = NativeLive.peek();
+        if (onAir != null) onAir.stop(true);
         stopSelf();
         super.onTaskRemoved(rootIntent);
     }

@@ -1,7 +1,11 @@
 "use client";
 // Voice notes for direct messages: record from the microphone with MediaRecorder,
 // sample the loudness for a waveform, and hand back an audio Blob.
+// In the apps the phone records instead (lib/native-media.ts nativeVoice: AVAudioRecorder /
+// MediaRecorder, AAC), as WhatsApp does: it keeps recording with the screen locked and never
+// fights a call or a ringtone for the audio. Same hook, same note.
 import { useCallback, useEffect, useRef, useState } from "react";
+import { nativeVoice, type NativeNote } from "./native-media";
 
 export const VOICE_MAX_SECONDS = 5 * 60;
 const PEAKS = 48;
@@ -67,10 +71,14 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
   const finalizeRef = useRef<(() => void) | null>(null);
   const limitCb = useRef(onLimit);
   limitCb.current = onLimit;
+  /** Set while the phone records (app): removes the level listeners. */
+  const nativeOn = useRef<null | (() => void)>(null);
 
   const elapsed = useCallback(() => banked.current + (paused.current || !runStart.current ? 0 : (Date.now() - runStart.current) / 1000), []);
 
   const cleanup = useCallback(() => {
+    nativeOn.current?.();
+    nativeOn.current = null;
     if (timer.current) window.clearInterval(timer.current);
     timer.current = null;
     stream.current?.getTracks().forEach((t) => t.stop());
@@ -88,10 +96,45 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
     setLive([]);
   }, []);
 
-  useEffect(() => cleanup, [cleanup]);
+  useEffect(
+    () => () => {
+      // Leaving the chat mid-recording: the phone stops too.
+      if (nativeOn.current) void nativeVoice.cancel();
+      cleanup();
+    },
+    [cleanup],
+  );
+
+  /** The phone's recording as a note (the app hands the file over in slices). */
+  const fromNative = useCallback(async (n: NativeNote | null): Promise<VoiceNote | null> => {
+    if (!n) return null;
+    const blob = await nativeVoice.blob(n);
+    return blob && blob.size ? { blob, mime: n.mime, duration: n.duration, peaks: n.peaks } : null;
+  }, []);
 
   /** Ask for the microphone and start. Throws "denied" or "unsupported". */
   const start = useCallback(async () => {
+    if (await nativeVoice.available()) {
+      setState("starting");
+      try {
+        nativeOn.current = await nativeVoice.start(
+          (loud, sec) => {
+            setSeconds(sec);
+            setLive((l) => (l.length >= LIVE_BARS ? [...l.slice(l.length - LIVE_BARS + 1), loud] : [...l, loud]));
+          },
+          (n) => {
+            cleanup();
+            void fromNative(n).then((note) => { if (note) limitCb.current?.(note); });
+          },
+        );
+      } catch (e) {
+        setState("idle");
+        throw e;
+      }
+      paused.current = false;
+      setState("recording");
+      return;
+    }
     if (!voiceSupported()) throw new Error("unsupported");
     setState("starting");
     // iPhone: a ringtone or chime may have left Safari's audio in "playback" mode, where the
@@ -185,9 +228,15 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
       setSeconds(sec);
       if (sec >= VOICE_MAX_SECONDS && rec.current && rec.current.state !== "inactive") rec.current.stop();
     }, 200);
-  }, [cleanup, elapsed]);
+  }, [cleanup, elapsed, fromNative]);
 
   const pause = useCallback(() => {
+    if (nativeOn.current) {
+      void nativeVoice.pause().then((r) => { if (r) setSeconds(r.seconds); });
+      paused.current = true;
+      setState("paused");
+      return;
+    }
     const r = rec.current;
     if (!r || r.state !== "recording") return;
     r.pause();
@@ -198,6 +247,12 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
   }, [elapsed]);
 
   const resume = useCallback(() => {
+    if (nativeOn.current) {
+      void nativeVoice.resume();
+      paused.current = false;
+      setState("recording");
+      return;
+    }
     const r = rec.current;
     if (!r || r.state !== "paused") return;
     r.resume();
@@ -210,6 +265,17 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
   const stop = useCallback(
     () =>
       new Promise<VoiceNote | null>((resolve) => {
+        if (nativeOn.current) {
+          void nativeVoice
+            .stop()
+            .then(fromNative)
+            .catch(() => null)
+            .then((note) => {
+              cleanup();
+              resolve(note);
+            });
+          return;
+        }
         const r = rec.current;
         if (!r || r.state === "inactive") {
           cleanup();
@@ -231,11 +297,16 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
         // Safari has been seen not to fire "stop": never leave the send button hanging.
         window.setTimeout(() => finalize?.(), 2500);
       }),
-    [cleanup, elapsed],
+    [cleanup, elapsed, fromNative],
   );
 
   const cancel = useCallback(() => {
     finish.current = null;
+    if (nativeOn.current) {
+      void nativeVoice.cancel();
+      cleanup();
+      return;
+    }
     const r = rec.current;
     if (r && r.state !== "inactive") {
       r.onstop = () => cleanup();
@@ -246,6 +317,12 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
   /** Throw away what was recorded and start again from 0:00. */
   const restart = useCallback(async () => {
     finish.current = null;
+    if (nativeOn.current) {
+      await nativeVoice.cancel();
+      cleanup();
+      await start();
+      return;
+    }
     const r = rec.current;
     if (r && r.state !== "inactive") {
       await new Promise<void>((ok) => {

@@ -6,6 +6,7 @@ import { haptic } from "@/lib/haptics";
 import { PhotoViewer } from "../ui/photo-viewer";
 import { thumbHashUrl } from "@/lib/thumbhash";
 import { SmartImg } from "../ui/smart-img";
+import { nativeMediaAvailable, playNative } from "@/lib/native-media";
 
 type Lang = "fr" | "en";
 
@@ -15,12 +16,14 @@ const L = {
     sound: "Activer le son",
     mute: "Couper le son",
     photo: "Agrandir la photo",
+    full: "Regarder en plein écran",
   },
   en: {
     show: (n: number) => `${n} item${n > 1 ? "s" : ""} · tap to load`,
     sound: "Turn sound on",
     mute: "Turn sound off",
     photo: "Open photo",
+    full: "Watch full screen",
   },
 };
 
@@ -113,11 +116,17 @@ function Photo({ media, className }: { media: Media; className: string }) {
  * A video in the feed behaves like one in a native app: it starts by itself while it is on screen,
  * silently and on a loop, and it stops as soon as it scrolls away so the phone stops working on it.
  * The browser's own control bar is left out; the only control is the sound.
+ * In the apps a tap opens the phone's own player, full screen, where it was (picture in picture,
+ * hardware decoding, the system's controls), as on Instagram or X.
  */
 function Clip({ media, lang }: { media: Media; lang: Lang }) {
   const l = L[lang];
   const video = useRef<HTMLVideoElement>(null);
   const [sound, setSound] = useState(false);
+  const [native, setNative] = useState(false);
+  useEffect(() => {
+    void nativeMediaAvailable().then(setNative);
+  }, []);
 
   useEffect(() => {
     const el = video.current;
@@ -143,6 +152,20 @@ function Clip({ media, lang }: { media: Media; lang: Lang }) {
         playsInline
         loop
         preload="metadata"
+        aria-label={native ? l.full : undefined}
+        onClick={
+          native
+            ? (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                const el = video.current;
+                haptic("light");
+                void playNative(media.url, el?.currentTime ?? 0).then((ok) => {
+                  if (ok) el?.pause();
+                });
+              }
+            : undefined
+        }
         className="h-full max-h-[520px] w-full bg-black object-contain"
       />
       <button

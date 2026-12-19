@@ -1,0 +1,217 @@
+"use client";
+
+/**
+ * The apps' own media tools (plugin "PolitiqueMedia": mobile/ios/App/App/PolitiqueMediaPlugin.swift
+ * and mobile/android/.../PolitiqueMediaPlugin.java, same contract).
+ *
+ * Why native: inside a web view, every photo picked went through the page whole (a 24-megapixel
+ * iPhone photo is ~100 MB once decoded), which is how a few photos on top of a video call made iOS
+ * restart the page (2026-12-17). WhatsApp and Instagram size photos down in the picker, on the
+ * phone, before anything else sees them. Here too: the app picks, sizes (standard 2048 px or HD
+ * 4096 px), removes hidden data, converts iPhone videos to MP4, and the page only receives the
+ * finished file, in 2 MB slices.
+ *
+ * Also: saving to the Photos library / gallery, the share sheet (Android's web view has no
+ * navigator.share), the phone's own video player with picture in picture, and voice notes recorded
+ * by the phone (they keep recording with the screen locked, and never fight a call for the audio).
+ *
+ * Every function answers null / false without the app or with an older build: callers fall back to
+ * what the website does. Off switch: NEXT_PUBLIC_NATIVE_MEDIA=off.
+ */
+
+import { nativePlatform } from "./native";
+
+export const NATIVE_MEDIA_VERSION = 1;
+
+export type PickedFile = { id: string; mime: string; name: string; size: number; width?: number; height?: number; duration?: number; kind: "image" | "video" };
+export type NativeNote = { id: string; mime: string; duration: number; peaks: number[]; size: number };
+
+type Handle = { remove: () => Promise<void> };
+type MediaPlugin = {
+  info: () => Promise<{ version?: number; platform?: string }>;
+  pickMedia: (o: { limit: number; hd: boolean; videos: boolean }) => Promise<{ files: PickedFile[] }>;
+  readFile: (o: { id: string; offset: number }) => Promise<{ data: string; next: number; total: number; done: boolean }>;
+  dropFile: (o: { id: string }) => Promise<void>;
+  saveToPhotos: (o: { url?: string; data?: string; mime?: string; name?: string }) => Promise<{ saved: boolean; reason?: string }>;
+  share: (o: { url?: string; data?: string; mime?: string; name?: string; text?: string; link?: string; title?: string }) => Promise<{ shared: boolean }>;
+  playVideo: (o: { url: string; time?: number }) => Promise<void>;
+  recordStart: () => Promise<{ id: string }>;
+  recordPause: () => Promise<{ seconds: number }>;
+  recordResume: () => Promise<void>;
+  recordStop: () => Promise<Partial<NativeNote>>;
+  recordCancel: () => Promise<void>;
+  addListener: (event: string, cb: (d: never) => void) => Promise<Handle>;
+};
+
+// Boxed: a Capacitor plugin is a thenable Proxy (see lib/native-call.ts).
+let cached: Promise<{ p: MediaPlugin } | null> | null = null;
+
+function plugin(): Promise<{ p: MediaPlugin } | null> {
+  if (process.env.NEXT_PUBLIC_NATIVE_MEDIA === "off") return Promise.resolve(null);
+  if (typeof window === "undefined" || !nativePlatform()) return Promise.resolve(null);
+  cached ??= import("@capacitor/core")
+    .then(async ({ registerPlugin, Capacitor }) => {
+      // Builds before this one do not have the plugin: the website's own way goes on.
+      if (!Capacitor.isPluginAvailable("PolitiqueMedia")) return null;
+      const p = registerPlugin<MediaPlugin>("PolitiqueMedia");
+      const info = await p.info().catch(() => null);
+      return info && (info.version ?? 0) >= NATIVE_MEDIA_VERSION ? { p } : null;
+    })
+    .catch(() => null);
+  return cached;
+}
+
+export async function nativeMediaAvailable() {
+  return Boolean(await plugin());
+}
+
+function bytes(b64: string) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+/** The prepared file as a File the page can preview and upload; the app's copy is then removed. */
+async function fetchFile(p: MediaPlugin, f: { id: string; mime: string; name: string }): Promise<File | null> {
+  const parts: BlobPart[] = [];
+  let offset = 0;
+  try {
+    for (let guard = 0; guard < 200; guard++) {
+      const r = await p.readFile({ id: f.id, offset });
+      parts.push(bytes(r.data));
+      offset = r.next;
+      if (r.done) break;
+    }
+    return new File(parts, f.name, { type: f.mime });
+  } catch {
+    return null;
+  } finally {
+    void p.dropFile({ id: f.id }).catch(() => {});
+  }
+}
+
+/**
+ * Photos (and videos when `videos`) from the phone's own picker, already sized on the phone.
+ * null: no app picker here, use the page's <input type=file>. []: the member closed the picker.
+ */
+export async function pickNative(o: { limit: number; hd?: boolean; videos?: boolean }): Promise<File[] | null> {
+  const p = (await plugin())?.p;
+  if (!p) return null;
+  let picked: PickedFile[];
+  try {
+    picked = (await p.pickMedia({ limit: Math.max(1, o.limit), hd: Boolean(o.hd), videos: Boolean(o.videos) })).files ?? [];
+  } catch {
+    return null;
+  }
+  const out: File[] = [];
+  for (const f of picked) {
+    const file = await fetchFile(p, f);
+    if (file) out.push(file);
+  }
+  return out;
+}
+
+async function asData(blobOrUrl: string): Promise<{ url?: string; data?: string; mime?: string }> {
+  // The app fetches https links itself; a photo that only exists in the page (blob:) is handed over.
+  if (/^https:/i.test(blobOrUrl)) return { url: blobOrUrl };
+  const b = await (await fetch(blobOrUrl)).blob();
+  const buf = new Uint8Array(await b.arrayBuffer());
+  let bin = "";
+  for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  return { data: btoa(bin), mime: b.type };
+}
+
+/** Saves into the Photos library / gallery. null: no app here (the page does it its own way). */
+export async function saveNative(url: string, o: { name?: string; mime?: string } = {}): Promise<"saved" | "denied" | "failed" | null> {
+  const p = (await plugin())?.p;
+  if (!p) return null;
+  try {
+    const src = await asData(url);
+    const r = await p.saveToPhotos({ ...src, mime: o.mime ?? src.mime, name: o.name });
+    return r.saved ? "saved" : r.reason === "denied" ? "denied" : "failed";
+  } catch {
+    return "failed";
+  }
+}
+
+/** The phone's share sheet for a link or text (and a file when `file` is given). null: no app here. */
+export async function shareNative(o: { text?: string; link?: string; title?: string; file?: string; mime?: string; name?: string }): Promise<boolean | null> {
+  const p = (await plugin())?.p;
+  if (!p) return null;
+  try {
+    const src = o.file ? await asData(o.file) : {};
+    const r = await p.share({ text: o.text, link: o.link, title: o.title, name: o.name, ...src, mime: o.mime ?? (src as { mime?: string }).mime });
+    return r.shared;
+  } catch {
+    return false;
+  }
+}
+
+/** Plays a video full screen in the phone's own player. false: no app here, keep the page's player. */
+export async function playNative(url: string, time = 0): Promise<boolean> {
+  if (!/^https:/i.test(url)) return false;
+  const p = (await plugin())?.p;
+  if (!p) return false;
+  try {
+    await p.playVideo({ url, time });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Voice notes recorded by the phone (lib/voice-recorder.ts uses this when it is there). */
+export const nativeVoice = {
+  available: nativeMediaAvailable,
+  async start(onLevel: (value: number, seconds: number) => void, onLimit: (note: NativeNote) => void) {
+    const p = (await plugin())?.p;
+    if (!p) throw new Error("unsupported");
+    const level = await p.addListener("level", ((d: { value: number; seconds: number }) => onLevel(d.value, d.seconds)) as (d: never) => void);
+    const limit = await p.addListener("limit", ((d: NativeNote) => onLimit(d)) as (d: never) => void);
+    try {
+      await p.recordStart();
+    } catch (e) {
+      void level.remove();
+      void limit.remove();
+      throw new Error((e as Error)?.message === "denied" ? "denied" : "unsupported");
+    }
+    return () => {
+      void level.remove();
+      void limit.remove();
+    };
+  },
+  pause: async () => (await plugin())?.p.recordPause().catch(() => null),
+  resume: async () => (await plugin())?.p.recordResume().catch(() => {}),
+  cancel: async () => (await plugin())?.p.recordCancel().catch(() => {}),
+  async stop(): Promise<NativeNote | null> {
+    const p = (await plugin())?.p;
+    if (!p) return null;
+    const n = await p.recordStop().catch(() => null);
+    return n?.id ? (n as NativeNote) : null;
+  },
+  /** The recorded note as a Blob, ready to upload. */
+  async blob(note: NativeNote): Promise<Blob | null> {
+    const p = (await plugin())?.p;
+    if (!p) return null;
+    return fetchFile(p, { id: note.id, mime: note.mime, name: "vocal.m4a" });
+  },
+};
+
+/**
+ * Shares a link: the app's share sheet first (Android's web view has no navigator.share), then
+ * the browser's. "none": neither exists here, the caller copies the link instead.
+ */
+export async function shareLink(o: { url: string; text?: string; title?: string }): Promise<"native" | "web" | "none"> {
+  const native = await shareNative({ link: o.url, text: o.text, title: o.title });
+  if (native !== null) return "native";
+  if (typeof navigator !== "undefined" && navigator.share) {
+    try {
+      await navigator.share({ url: o.url, text: o.text, title: o.title });
+    } catch {
+      /* closed without sharing */
+    }
+    return "web";
+  }
+  return "none";
+}

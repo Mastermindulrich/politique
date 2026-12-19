@@ -133,4 +133,6 @@ until Fri 11</string>
         <item quantity="one">%d notification</item>
         <item quantity="other">%d notifications</item>
     </plurals>
+    <string name="live_ongoing">Live now</string>
+    <string name="live_end">End live</string>
 </resources>

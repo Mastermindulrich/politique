@@ -1,0 +1,74 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+const IOS = "mobile/ios/App/App/PolitiqueMediaPlugin.swift";
+const ANDROID = "mobile/android/app/src/main/java/com/politiqueci/app/PolitiqueMediaPlugin.java";
+const METHODS = ["info", "pickMedia", "readFile", "dropFile", "saveToPhotos", "share", "playVideo", "recordStart", "recordPause", "recordResume", "recordStop", "recordCancel"];
+
+test("both apps offer the same PolitiqueMedia methods the page calls", () => {
+  const ios = read(IOS), android = read(ANDROID), js = read("lib/native-media.ts");
+  for (const m of METHODS) {
+    assert.match(ios, new RegExp(`CAPPluginMethod\\(name: "${m}"`), `iOS lacks ${m}`);
+    assert.match(ios, new RegExp(`@objc func ${m}\\(`), `iOS lacks func ${m}`);
+    assert.match(android, new RegExp(`@PluginMethod\\s+public void ${m}\\(`), `Android lacks ${m}`);
+    assert.match(js, new RegExp(`\\b${m}: \\(`), `page type lacks ${m}`);
+  }
+  assert.match(read("mobile/ios/App/App/MainViewController.swift"), /registerPluginInstance\(PolitiqueMediaPlugin\(\)\)/);
+  assert.match(read("mobile/android/app/src/main/java/com/politiqueci/app/MainActivity.java"), /registerPlugin\(PolitiqueMediaPlugin\.class\)/);
+  const pbx = read("mobile/ios/App/App.xcodeproj/project.pbxproj");
+  assert.equal((pbx.match(/PolitiqueMediaPlugin\.swift/g) || []).length, 6, "Xcode project: file ref, build file (twice), group, sources");
+});
+
+test("photos are sized on the phone without decoding them whole, standard 2048 / HD 4096, no hidden data", () => {
+  const ios = read(IOS), android = read(ANDROID);
+  assert.match(ios, /pickHD \? 4096 : 2048/);
+  assert.match(ios, /kCGImageSourceThumbnailMaxPixelSize: edge/);
+  assert.match(ios, /kCGImageSourceCreateThumbnailWithTransform: true/);
+  assert.match(ios, /AVMetadataItemFilter\.forSharing\(\)/);
+  assert.match(android, /"hd", false\) \? 4096 : 2048/);
+  assert.match(android, /decoder\.setTargetSize/);
+  assert.match(android, /inSampleSize/);
+});
+
+test("only files the app prepared can be read, in slices", () => {
+  const ios = read(IOS), android = read(ANDROID);
+  assert.match(ios, /guard let url = fileURL\(id\) else \{ call\.reject\("unknown file"\)/);
+  assert.match(android, /fileOf\(id\);\n\s+if \(f == null \|\| !f\.exists\(\)\) \{\n\s+call\.reject\("unknown file"\)/);
+  assert.match(ios, /private static let chunk = 2 \* 1024 \* 1024/);
+  assert.match(android, /CHUNK = 2 \* 1024 \* 1024/);
+  // downloads only over https
+  assert.match(ios, /url\.scheme == "https"/);
+  assert.match(android, /url\.startsWith\("https:\/\/"\)/);
+});
+
+test("every page use falls back to the website's way without the app", () => {
+  const js = read("lib/native-media.ts");
+  assert.match(js, /NEXT_PUBLIC_NATIVE_MEDIA === "off"/);
+  assert.match(js, /isPluginAvailable\("PolitiqueMedia"\)/);
+  const chat = read("app/(app)/messages/[id]/chat.tsx");
+  assert.match(chat, /if \(files === null\) libraryRef\.current\?\.click\(\);/);
+  assert.match(read("app/components/composer.tsx"), /if \(picked === null\) fileRef\.current\?\.click\(\);/);
+  assert.match(read("lib/save-photo.ts"), /native === "saved" \|\| native === "denied"/);
+  assert.match(js, /if \(native !== null\) return "native";\n\s+if \(typeof navigator !== "undefined" && navigator\.share\)/);
+  for (const f of ["app/components/post/post-card.tsx", "app/components/jobs.tsx", "app/components/live/live-room.tsx"]) {
+    assert.match(read(f), /shareLink\(/, f);
+  }
+  assert.match(read("app/components/post/media-grid.tsx"), /playNative\(media\.url, el\?\.currentTime \?\? 0\)/);
+});
+
+test("voice notes: the phone records in the apps, the recorder stops if the chat closes", () => {
+  const v = read("lib/voice-recorder.ts");
+  assert.match(v, /if \(await nativeVoice\.available\(\)\)/);
+  assert.match(v, /if \(nativeOn\.current\) void nativeVoice\.cancel\(\);\n\s+cleanup\(\);/);
+  // during a call the call owns the audio session
+  assert.match(read(IOS), /if !NativeCallEngine\.shared\.active && !NativeLive\.shared\.open \{\n\s+try\? session\.setCategory\(\.playAndRecord/);
+});
+
+test("Android: video player with picture in picture, gallery write permission only on old phones", () => {
+  const m = read("mobile/android/app/src/main/AndroidManifest.xml");
+  assert.match(m, /android:name="\.VideoActivity"[\s\S]*?android:supportsPictureInPicture="true"/);
+  assert.match(m, /WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/);
+  assert.match(read("mobile/android/app/build.gradle"), /androidx\.media3:media3-exoplayer:/);
+});

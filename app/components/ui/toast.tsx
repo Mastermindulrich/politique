@@ -47,6 +47,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         toast &&
         createPortal(
           <div
+            data-over-call
             className="toast-wrap toast-pop pointer-events-none fixed inset-x-0 z-[80] flex justify-center px-4"
             style={{ bottom: "calc(env(safe-area-inset-bottom) + 76px)" }}
           >

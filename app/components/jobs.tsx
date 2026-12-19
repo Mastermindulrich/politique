@@ -1,5 +1,6 @@
 "use client";
 
+import { shareLink } from "@/lib/native-media";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
@@ -62,10 +63,7 @@ export function ShareJob({ id, title, lang, signedIn = false }: { id: string; ti
   const elsewhere = async () => {
     const url = `${location.origin}/demarches/emplois/${id}`;
     haptic("light");
-    if (navigator.share) {
-      try { await navigator.share({ url, title }); } catch { /* closed without sharing */ }
-      return;
-    }
+    if ((await shareLink({ url, title })) !== "none") return;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
