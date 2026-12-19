@@ -196,6 +196,17 @@ const HYDRATION_WATCH = `(function () {
     mo.observe(document, { childList: true, subtree: true });
   }
   watch();
+  // The whole page as the parser left it (2026-12-19): the replaced elements and everything inside
+  // them agree with what React drew, so the difference is above them or beside them. A copy taken
+  // when parsing ends holds what React found when it started, nodes a script put in while the page
+  // was still being parsed included (the "alone" list leaves those out).
+  document.addEventListener("readystatechange", function () {
+    if (document.readyState !== "interactive" || log.parsed) return;
+    var early = 0, i;
+    for (i = 0; i < log.removed.length; i++) if (!log.removed[i].parsing) early++;
+    for (i = 0; i < log.added.length; i++) if (!log.added[i].parsing) early++;
+    log.parsed = { at: Date.now() - start, changedBefore: early, copy: document.documentElement.cloneNode(true) };
+  });
 })()`;
 
 const HYDRATION_REPORT = `(function () {
@@ -318,6 +329,91 @@ const HYDRATION_REPORT = `(function () {
   return JSON.stringify({ watched: true, replaced: pairs.length, first: pairs.length ? pairs[0].at + " ms " + label(pairs[0].gone) : null, found: found, alone: alone });
 })()`;
 
+// The page as parsing left it (HYDRATION_WATCH's copy) against the server's HTML fetched again,
+// node by node over the whole document: elements with their attributes, comments and text. What
+// is in one and not the other, above or beside the elements React replaced, is what #418 is about.
+// Then the same copy against the page now: what React changed while it took over.
+const PARSED_DIFF = `(function () {
+  var log = window.__hydrationLog;
+  if (!log || !log.parsed) return Promise.resolve(JSON.stringify({ copied: false }));
+  function cut(s, n) { s = String(s).replace(/\\s+/g, " "); return s.length > n ? s.slice(0, n) + "…" : s; }
+  // React's Suspense markers change as streamed parts arrive ($? then $): the same marker.
+  function comment(d) { return /^(\\$|\\$\\?|\\$~|\\$!)$/.test(d) ? "$" : d; }
+  function tokens(root) {
+    var out = [];
+    (function go(el, depth) {
+      for (var n = el.firstChild; n && out.length < 4000; n = n.nextSibling) {
+        var pad = depth + " ";
+        if (n.nodeType === 8) out.push({ t: pad + "<!--" + cut(comment(n.data), 60) + "-->", n: n });
+        else if (n.nodeType === 3) { if (n.nodeValue.trim() && el.tagName !== "SCRIPT" && el.tagName !== "STYLE") out.push({ t: pad + JSON.stringify(cut(n.nodeValue.trim(), 60)), n: n }); }
+        else if (n.nodeType === 1) {
+          // Next streams the page's head tags (icons, title) and React moves them into the head:
+          // where they sit is not what hydration compares.
+          if (/^(LINK|META|TITLE)$/.test(n.tagName)) continue;
+          var a = [], i, script = /^(SCRIPT|STYLE)$/.test(n.tagName);
+          for (i = 0; i < n.attributes.length; i++) {
+            var at = n.attributes[i], v = at.value;
+            if (at.name === "nonce") continue;
+            if (at.name === "class") v = v.trim().split(/\\s+/).sort().join(" ");
+            if (at.name === "style") v = v.replace(/\\s+/g, "").replace(/;$/, "");
+            a.push(at.name + "=" + JSON.stringify(cut(v, 50)));
+          }
+          a.sort();
+          out.push({ t: pad + "<" + n.tagName.toLowerCase() + (a.length ? " " + a.join(" ") : "") + ">", n: n });
+          if (!script && n.tagName !== "TEMPLATE") go(n, depth + 1);
+        }
+      }
+    })(root, 0);
+    return out;
+  }
+  // Streamed parts (S:n) put in place of their fallbacks (B:n), as React's inline script does,
+  // in the server's copy and in the copy taken when parsing ended (React may not have done it yet).
+  function settle(root) {
+    var held = root.querySelectorAll("div[hidden][id^='S:']");
+    for (var i = 0; i < held.length; i++) {
+      var s = held[i], b = root.querySelector("[id='B:" + s.id.slice(2) + "']");
+      if (!b || !b.parentNode) continue;
+      var parent = b.parentNode, n = b.nextSibling, depth = 0;
+      while (n) {
+        if (n.nodeType === 8) {
+          if (n.data === "/$" || n.data === "/&") { if (depth === 0) break; depth--; }
+          else if (/^(\\$|\\$\\?|\\$~|\\$!|&)$/.test(n.data)) depth++;
+        }
+        var next = n.nextSibling; parent.removeChild(n); n = next;
+      }
+      while (s.firstChild) parent.insertBefore(s.firstChild, n);
+      parent.removeChild(b);
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }
+    return root;
+  }
+  function where(n) {
+    var p = [];
+    for (var e = n.parentNode; e && e.nodeType === 1 && p.length < 4; e = e.parentNode) {
+      var c = (e.getAttribute("class") || "").trim().split(/\\s+/).slice(0, 1).join("");
+      p.unshift(e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (c ? "." + c : ""));
+    }
+    return p.join(" > ");
+  }
+  function diff(x, y) {
+    var parts = [], i = 0, j = 0;
+    function ahead(list, from, t) { for (var k = 1; k <= 80 && from + k < list.length; k++) if (list[from + k].t === t) return k; return 0; }
+    while (i < x.length && j < y.length && parts.length < 5) {
+      if (x[i].t === y[j].t) { i++; j++; continue; }
+      var inY = ahead(y, j, x[i].t), inX = ahead(x, i, y[j].t);
+      if (inY && (!inX || inY <= inX)) { parts.push({ only: "second", at: where(y[j].n), node: cut(y.slice(j, j + Math.min(inY, 3)).map(function (o) { return o.t; }).join(" | "), 240) }); j += inY; }
+      else if (inX) { parts.push({ only: "first", at: where(x[i].n), node: cut(x.slice(i, i + Math.min(inX, 3)).map(function (o) { return o.t; }).join(" | "), 240) }); i += inX; }
+      else { parts.push({ only: "both", at: where(x[i].n), node: cut(x[i].t, 200), other: cut(y[j].t, 200) }); i++; j++; }
+    }
+    return parts;
+  }
+  var parsed = tokens(settle(log.parsed.copy)), now = tokens(document.documentElement);
+  return fetch(location.href, { credentials: "include" }).then(function (r) { return r.text(); }).then(function (html) {
+    var server = tokens(settle(new DOMParser().parseFromString(html, "text/html").documentElement));
+    return JSON.stringify({ copied: true, at: log.parsed.at, changedBefore: log.parsed.changedBefore, sizes: [server.length, parsed.length, now.length], serverVsParsed: diff(server, parsed), parsedVsNow: diff(parsed, now) });
+  });
+})()`;
+
 if (process.argv[3] === 'reload') {
   const seen = [];
   const prev = ws.onmessage;
@@ -357,6 +453,22 @@ if (process.argv[3] === 'reload') {
     console.log(`ok redrawn on load: ${h.replaced} element(s) replaced by the same tag${h.first ? `, first at ${h.first}` : ''}, ${h.found.length} difference(s)`);
     for (const d of h.found) console.log(`  ${d.kind} at ${d.path}\n    server: ${d.server}\n    page:   ${d.page}`);
     for (const a of h.alone || []) console.log(`  ${a}`);
+  }
+  const pd = await run(PARSED_DIFF);
+  let q = {};
+  try { q = JSON.parse(pd.value || '{}'); } catch { q = {}; }
+  if (!q.copied) console.log(`ok page as parsed: no copy${pd.error ? ` (${pd.error})` : ''}`);
+  else {
+    const show = (list, first, second) => {
+      for (const d of list) {
+        if (d.only === 'both') console.log(`  differs in ${d.at || 'document'}\n    ${first}: ${d.node}\n    ${second}: ${d.other}`);
+        else console.log(`  only ${d.only === 'first' ? first : second}, in ${d.at || 'document'}: ${d.node}`);
+      }
+    };
+    console.log(`ok page as parsed (copy at ${q.at} ms, ${q.changedBefore} change(s) by scripts before it; ${q.sizes.join(' / ')} nodes server / parsed / now): ${q.serverVsParsed.length} place(s) differ from the server`);
+    show(q.serverVsParsed, 'server', 'parsed');
+    console.log(`ok page as parsed vs now: ${q.parsedVsNow.length} place(s) React changed`);
+    show(q.parsedVsNow, 'parsed', 'now   ');
   }
 }
 
