@@ -8,7 +8,7 @@ import { callText } from "@/lib/call-i18n";
 import { AUDIO_CONSTRAINTS, CallSession, VIDEO_CONSTRAINTS, callsSupported, newDeviceId, type Sig } from "@/lib/call-session";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { flushTrace, trace } from "@/lib/call-trace";
-import { endNativeCall, initNativeCalls, takePendingAnswer } from "@/lib/native-call";
+import { endNativeCall, endStrayNativeCalls, initNativeCalls, rememberNativeCall, takePendingAnswer } from "@/lib/native-call";
 import { EffectsEngine, forgetSavedEffects, hasEffects, NO_EFFECTS, type EffectsState, type EffectsStatus } from "@/lib/call-effects";
 import { callAudio, type AudioRoute } from "@/lib/call-audio";
 import { androidShell } from "@/lib/android-shell";
@@ -47,6 +47,8 @@ export type CallView = {
   sharing: boolean;
   /** They are sending their screen: shown whole, not cropped. */
   remoteScreen: boolean;
+  /** The other person left the app (iPhone stops the camera of a page in the background). */
+  remoteAway: boolean;
   /** A group call: its name (group conversation title) and who is in it. */
   group: GroupView | null;
 };
@@ -62,7 +64,7 @@ export { useCalls };
 
 const RING_TIMEOUT = 45_000;
 const RING_EVERY = 4_000;
-const IDLE: CallView = { phase: "idle", peer: null, video: false, role: "caller", startedAt: null, reason: null, micOn: true, camOn: false, facing: "user", remoteCam: false, remoteMic: true, reconnecting: false, conversationId: null, sharing: false, remoteScreen: false, group: null };
+const IDLE: CallView = { phase: "idle", peer: null, video: false, role: "caller", startedAt: null, reason: null, micOn: true, camOn: false, facing: "user", remoteCam: false, remoteMic: true, reconnecting: false, conversationId: null, sharing: false, remoteScreen: false, remoteAway: false, group: null };
 
 function mediaError(e: unknown): EndReason {
   const name = (e as { name?: string })?.name;
@@ -427,8 +429,8 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       }
       if (sig.k === "hangup") finish("ended", false);
       else if (sig.k === "media") {
-        const d = sig.d as { mic?: boolean; cam?: boolean; screen?: boolean };
-        patch({ remoteMic: d.mic !== false, remoteCam: Boolean(d.cam), remoteScreen: Boolean(d.screen) });
+        const d = sig.d as { mic?: boolean; cam?: boolean; screen?: boolean; away?: boolean };
+        patch({ remoteMic: d.mic !== false, remoteCam: Boolean(d.cam), remoteScreen: Boolean(d.screen), remoteAway: Boolean(d.away) });
       } else if (sig.k === "upgrade") {
         const gid = String((sig.d as { gid?: unknown })?.gid ?? "");
         if (/^[0-9a-f-]{36}$/i.test(gid)) void groupIce().then((r) => r && r.ok && moveToGroupRef.current(gid, r.ice)).catch(() => undefined);
@@ -632,10 +634,15 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     let stop = () => {};
     let gone = false;
     const answered = (id: string) => {
+      rememberNativeCall(id);
       if ((callRef.current?.id ?? groupInfo.current?.id) === id && viewRef.current.phase === "incoming") acceptRef.current();
       else if (!callRef.current && !groupInfo.current) pendingAnswer.current = id;
     };
-    void takePendingAnswer().then((id) => id && answered(id));
+    void takePendingAnswer().then((id) => {
+      // A call left on the phone's call screen by a page that died mid-call: end it.
+      endStrayNativeCalls(id);
+      if (id) answered(id);
+    });
     void initNativeCalls({
       answer: answered,
       end: (id) => {
@@ -653,6 +660,9 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     const v = viewRef.current;
     return { mic: v.micOn, cam: v.camOn || v.sharing, screen: v.sharing };
   }, []);
+
+  const mediaRef = useRef(media);
+  mediaRef.current = media;
 
   const toggleMic = useCallback(() => {
     const track = local.current?.getAudioTracks()[0];
@@ -730,10 +740,18 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   // reopen a microphone or camera the system took away.
   useEffect(() => {
     const back = () => {
-      if (document.visibilityState !== "visible") return;
       const p = viewRef.current.phase;
       if (p === "idle" || p === "ended" || p === "incoming") return;
+      const s = session.current;
+      // Leaving the app: an iPhone stops the camera of a page in the background, and the other
+      // person was left looking at a frozen picture. Tell them the video is paused instead.
+      if (document.visibilityState !== "visible") {
+        if (s && viewRef.current.video) s.send("media", { ...mediaRef.current(), cam: false, away: true }, s.peerDevice);
+        return;
+      }
       fx.current?.resume();
+      // Back: the real state again (a camera that has to be reopened says so once it is).
+      if (s && viewRef.current.video) s.send("media", mediaRef.current(), s.peerDevice);
       window.setTimeout(() => void healRef.current(), 400);
     };
     document.addEventListener("visibilitychange", back);

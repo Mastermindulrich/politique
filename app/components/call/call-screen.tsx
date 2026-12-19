@@ -547,7 +547,7 @@ export function CallScreen(p: CallScreenProps) {
         )}
         {view.phase === "active" && (!view.remoteMic || (view.video && !view.remoteCam)) && (
           <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 text-[12px]">
-            {!view.remoteMic ? <><CallIcons.micOff className="h-3.5 w-3.5" />{t.mutedRemote}</> : <><CallIcons.videoOff className="h-3.5 w-3.5" />{t.camOffRemote}</>}
+            {view.video && view.remoteAway ? <><CallIcons.videoOff className="h-3.5 w-3.5" />{t.awayRemote}</> : !view.remoteMic ? <><CallIcons.micOff className="h-3.5 w-3.5" />{t.mutedRemote}</> : <><CallIcons.videoOff className="h-3.5 w-3.5" />{t.camOffRemote}</>}
           </span>
         )}
       </p>
