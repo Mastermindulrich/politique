@@ -486,5 +486,10 @@ test("the emulator names what React redrew on load (old web views hit #418)", ()
   assert.match(s, /run\(HYDRATION_REPORT\)/);
   // ES5 only: the small emulator runs Chrome 83.
   const watch = s.slice(s.indexOf("const HYDRATION_WATCH"), s.indexOf("if (process.argv[3] === 'reload')"));
-  assert.doesNotMatch(watch, /=>|\?\.|\?\?|\blet\b|\bconst\b(?! HYDRATION)/);
+  assert.doesNotMatch(watch, /=>|\?\.|\?\?|\blet\b|\bconst\b(?! (HYDRATION|PARSED_DIFF))/);
+  // The page as parsing left it (copied at readystatechange "interactive"), compared with the
+  // server's HTML fetched again and with the page now.
+  assert.match(watch, /document\.readyState !== "interactive"/);
+  assert.match(watch, /document\.documentElement\.cloneNode\(true\)/);
+  assert.match(s, /run\(PARSED_DIFF\)/);
 });
