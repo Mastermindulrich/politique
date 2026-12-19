@@ -12,6 +12,7 @@ import { I } from "@/app/components/ui/icons";
 import { communeById, communes, placeName } from "@/lib/ci-geo";
 import { communePlace, communeSlug, coverTone, photoUrl, showcaseById, showcases } from "@/lib/communes";
 import { fetchByCommune, searchPosts } from "@/lib/data/posts";
+import { searchPharmacies } from "@/lib/data/everyday";
 import { loadCommune } from "@/lib/feed-actions";
 import { plural, t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
@@ -147,12 +148,12 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       all || focus === "posts" ? searchPosts(supabase, q, viewer?.id ?? null) : Promise.resolve([]),
       all || focus === "elus" ? supabase.from("officials").select("*").or(`full_name.ilike.%${like}%,title.ilike.%${like}%,party.ilike.%${like}%`).limit(all ? 5 : 30) : none,
       // One search bar for everything: this week's pharmacies and open offers too.
-      all && like.length >= 3 ? supabase.from("pharmacies_garde").select("id, name, zone, phone, commune_id").lte("starts_on", today).gte("ends_on", new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)).or(`name.ilike.%${like}%,zone.ilike.%${like}%`).limit(6) : Promise.resolve({ data: [] }),
+      all && like.length >= 3 ? searchPharmacies(supabase, like) : Promise.resolve([]),
       all && like.length >= 3 ? supabase.from("opportunities").select("id, title, organisation, kind").eq("status", "open").or(`deadline.is.null,deadline.gte.${today}`).or(`title.ilike.%${like}%,organisation.ilike.%${like}%`).limit(5) : Promise.resolve({ data: [] }),
       placeId ? supabase.from("officials").select("*").eq("commune_id", placeId).limit(4) : none,
     ]);
     const found = all ? searchStatic(q, lang) : { services: [], demarches: [], library: [], communes: [], numbers: [], place: null };
-    const pharm = ((pharmRes.data ?? []) as { id: string; name: string; zone: string; phone: string | null; commune_id: number | null }[]).map((p) => ({ href: `/ma-commune/pharmacies?commune=${p.commune_id ?? ""}`, title: pharmacyName(p.name), hint: `${pharmacyName(p.zone)}${p.phone ? ` · ${p.phone}` : ""}` }));
+    const pharm = pharmRes.map((p) => ({ href: `/ma-commune/pharmacies?commune=${p.commune_id ?? ""}`, title: pharmacyName(p.name), hint: `${pharmacyName(p.zone)}${p.phone ? ` · ${p.phone}` : ""}` }));
     const jobs = ((jobsRes.data ?? []) as { id: string; title: string; organisation: string; kind: OpportunityKind }[]).map((o) => ({ href: `/demarches/emplois/${o.id}`, title: o.title, hint: `${OPPORTUNITY_LABEL[o.kind]?.[lang] ?? ""} · ${o.organisation}` }));
     const anyStatic = Boolean(found.place) || [found.services, found.demarches, found.library, found.communes, found.numbers].some((l) => l.length) || pharm.length > 0 || jobs.length > 0;
     const fr = lang === "fr";
