@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
+import { readAll } from "@/lib/supabase/read-all";
 import { endLiveCards } from "@/lib/live-activity";
 import { LA_LIVE } from "@/lib/native-push";
 import { NextResponse } from "next/server";
@@ -15,8 +16,8 @@ export const maxDuration = 60;
  */
 /** Live Activity tokens of lives that ended without a goodbye (phone lost, app killed): closed and forgotten. */
 async function sweepLiveCards(svc: NonNullable<ReturnType<typeof createServiceClient>>) {
-  const { data } = await svc.from("push_subscriptions").select("endpoint").like("endpoint", `${LA_LIVE}%`).limit(5000);
-  const ids = Array.from(new Set(((data ?? []) as { endpoint: string }[]).map((r) => r.endpoint.slice(LA_LIVE.length).split("/")[0]).filter((x) => /^[0-9a-f-]{36}$/i.test(x))));
+  const { data } = await readAll<{ endpoint: string }>((from, to) => svc.from("push_subscriptions").select("endpoint").like("endpoint", `${LA_LIVE}%`).order("id").range(from, to), { max: 20_000 });
+  const ids = Array.from(new Set(data.map((r) => r.endpoint.slice(LA_LIVE.length).split("/")[0]).filter((x) => /^[0-9a-f-]{36}$/i.test(x))));
   if (!ids.length) return 0;
   const { data: on } = await svc.from("lives").select("id").in("id", ids).eq("status", "live");
   const live = new Set(((on ?? []) as { id: string }[]).map((l) => l.id));

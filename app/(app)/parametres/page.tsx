@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { readAll } from "@/lib/supabase/read-all";
 import { getLang } from "@/lib/lang";
 import type { OfficeOption } from "./settings-forms";
 import { redirect } from "next/navigation";
@@ -34,7 +35,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
     getMyPrivate(),
     supabase.auth.getUser(),
     supabase.from("verification_requests").select("*").eq("user_id", viewer.id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
-    supabase.from("officials").select("id, full_name, mandate, title, institution, profile_id, personal_profile_id, vacant").order("institution").order("rank").order("full_name").limit(2000),
+    readAll((from, to) => supabase.from("officials").select("id, full_name, mandate, title, institution, profile_id, personal_profile_id, vacant").order("institution").order("rank").order("full_name").order("id").range(from, to), { max: 10_000 }),
     supabase.from("blocks").select("blocked_id").eq("blocker_id", viewer.id).limit(200),
     supabase.from("mutes").select("muted_id").eq("muter_id", viewer.id).limit(200),
     supabase.from("notification_prefs").select("*").eq("user_id", viewer.id).maybeSingle(),

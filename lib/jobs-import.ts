@@ -1,4 +1,5 @@
 import { AEJ, aejUrl, EDUCARRIERE, educarrierePages, educarriereUrl, EMPLOI_CI, emploiCiPages, parseAejList, parseEducarriereList, parseEmploiCiList, sameOfferKey, type ImportedJob } from "@/lib/jobs-source";
+import { readAll } from "@/lib/supabase/read-all";
 import { createServiceClient } from "@/lib/supabase/server";
 
 // Server-only: writes with the service key. Callers check who is asking (the daily job with its secret).
@@ -33,9 +34,11 @@ export async function storeJobs(jobs: ImportedJob[], source: { label: string; ap
   const seen = source.trackSeen === false ? null : now;
   // The same offer already open from another board is not added twice.
   const since = new Date(Date.now() - 45 * 86_400_000).toISOString();
-  const { data: others } = await svc.from("opportunities").select("title, organisation")
-    .eq("status", "open").not("external_id", "is", null).neq("source_label", source.label).gte("created_at", since).limit(5000);
-  const dup = new Set((others ?? []).map((r: { title: string; organisation: string }) => sameOfferKey(r.title, r.organisation)));
+  // Read whole: Educarriere alone has ~930 open offers, and one request stops at 1,000 rows.
+  const { data: others, error: othersError } = await readAll<{ title: string; organisation: string }>((from, to) => svc.from("opportunities").select("title, organisation")
+    .eq("status", "open").not("external_id", "is", null).neq("source_label", source.label).gte("created_at", since).order("id").range(from, to));
+  if (othersError) return { ok: false as const, error: othersError.message };
+  const dup = new Set(others.map((r) => sameOfferKey(r.title, r.organisation)));
   const fresh = jobs.filter((j) => !known.has(j.external_id) && !dup.has(sameOfferKey(j.title, j.organisation)));
   for (const part of chunks(fresh, 200)) {
     const { error } = await svc.from("opportunities").insert(part.map((j) => ({ ...j, source_label: source.label, apply_how: source.applyHow, last_seen_at: seen })));

@@ -1,4 +1,5 @@
 import { createServiceClient } from "@/lib/supabase/server";
+import { readAll } from "@/lib/supabase/read-all";
 import { LA_LIVE, liveActivityPayload, sendLiveActivity, type LiveCard } from "@/lib/native-push";
 
 /**
@@ -13,8 +14,9 @@ type Svc = NonNullable<ReturnType<typeof createServiceClient>>;
 
 /** The update tokens of a live's cards (one per iPhone that shows it). */
 async function cardsOf(svc: Svc, liveId: string) {
-  const { data } = await svc.from("push_subscriptions").select("id, endpoint").like("endpoint", `${LA_LIVE}${liveId}/%`).limit(5000);
-  return (data ?? []) as { id: string; endpoint: string }[];
+  // Every card, page by page: a big live can have more than the 1,000 rows one request returns.
+  const { data } = await readAll<{ id: string; endpoint: string }>((from, to) => svc.from("push_subscriptions").select("id, endpoint").like("endpoint", `${LA_LIVE}${liveId}/%`).order("id").range(from, to), { max: 20_000 });
+  return data;
 }
 
 async function sendAll(svc: Svc, rows: { id: string; endpoint: string }[], payload: ReturnType<typeof liveActivityPayload>) {

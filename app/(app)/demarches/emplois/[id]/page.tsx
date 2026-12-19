@@ -5,12 +5,13 @@ import { ApplicantCard, ApplyForm, ReportJob, SaveJob, ShareJob, ToggleOffer, Wi
 import { PageHeader } from "@/app/components/shell/shell";
 import { I } from "@/app/components/ui/icons";
 import { opportunityById } from "@/lib/data/everyday";
-import { APPLICATION_LABEL, OPPORTUNITY_LABEL, contactEmail, contactPhone, daysLeft, postedAgo, type JobReportReason, type OpportunityApplication } from "@/lib/everyday";
+import { APPLICATION_LABEL, OPPORTUNITY_LABEL, contactEmail, contactPhone, postedAgo, type JobReportReason, type OpportunityApplication } from "@/lib/everyday";
 import { formatDate } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import { DeadlineChip, jobPlace } from "../browser";
-import { contractLabel } from "@/lib/everyday";
+import { contractLabel, offerOpen } from "@/lib/everyday";
+import { clipDescription } from "@/lib/meta-text";
 
 const APPLY_HOW_EN: Record<string, string> = { "Candidature en ligne sur Emploi.ci : bouton « Postuler », CV en PDF ou Word. Aucun frais à payer.": "Apply online on Emploi.ci with the “Postuler” (Apply) button, CV in PDF or Word. There is nothing to pay.", "Candidature sur Educarriere : ouvrir l'offre et suivre la procédure donnée par l'employeur. Aucun frais à payer.": "Apply on Educarriere: open the offer and follow the employer's instructions. There is nothing to pay." };
 const CLOSED_REASON_EN: Record<string, string> = { "N'apparaît plus sur le site source": "It no longer appears on the source website", "Date limite dépassée": "The deadline has passed", "Fermée par la modération": "Closed by moderators", "Fermée par l'employeur": "Closed by the employer", "Signalée fermée par plusieurs membres": "Reported as filled by several members" };
@@ -18,8 +19,14 @@ const CLOSED_REASON_EN: Record<string, string> = { "N'apparaît plus sur le site
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const o = await opportunityById(await createClient(), id);
-  if (!o) return { title: "Offre" };
-  return { title: `${o.title} · ${o.organisation}`, description: o.description.slice(0, 160) };
+  if (!o) return { title: "Offre", robots: { index: false, follow: true } };
+  // A closed offer leaves search results (job boards' rule: no dead offers in Google), the page stays for links.
+  return {
+    title: `${o.title} · ${o.organisation}`,
+    description: clipDescription(o.description),
+    alternates: { canonical: `/demarches/emplois/${o.id}` },
+    ...(offerOpen(o) ? {} : { robots: { index: false, follow: true } }),
+  };
 }
 
 function Fact({ label, value }: { label: string; value: string | null }) {
@@ -61,8 +68,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     applicants = apps.map((a) => ({ id: a.id, name: by.get(a.applicant_id)?.display_name ?? "—", handle: by.get(a.applicant_id)?.handle ?? "", message: a.message, phone: a.phone, cvName: a.cv_name, status: a.status, at: formatDate(a.created_at, lang) }));
   }
 
-  const left = daysLeft(o.deadline);
-  const open = o.status === "open" && (left === null || left >= 0);
+  const open = offerOpen(o);
   const tel = contactPhone(o.contact);
   const mail = contactEmail(o.contact);
   const indexed = Boolean(o.external_id);

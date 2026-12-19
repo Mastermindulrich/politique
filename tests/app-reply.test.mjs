@@ -31,6 +31,8 @@ function fake(state) {
       not(c, o, v) { q.filters.push(["not", c, v]); return b; },
       or(s) { q.filters.push(["or", s]); return b; },
       limit() { return b; },
+      order() { return b; },
+      range() { return b; },
       maybeSingle() { return Promise.resolve(answer(q, true)); },
       then(ok, ko) { return Promise.resolve(answer(q, false)).then(ok, ko); },
     };
