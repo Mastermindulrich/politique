@@ -20,36 +20,40 @@ function Media({ stream, kind, className, mirrored }: { stream: MediaStream | nu
   );
 }
 
-type Tile = { key: string; peer: Peer; stream: MediaStream | null; cam: boolean; mic: boolean; speaking: boolean; me?: boolean; waiting?: boolean; connecting?: boolean };
+type Tile = { key: string; peer: Peer; stream: MediaStream | null; cam: boolean; mic: boolean; speaking: boolean; me?: boolean; waiting?: boolean; connecting?: boolean; device?: string };
 
 /**
  * The group call grid: everyone in tiles of equal size (2 stacked, then 2 by 2, 2 by 3, 3 by 3),
  * my own tile included. A green ring shows who is talking; people still being rung appear dimmed.
  * Each member's sound plays through its own hidden <audio>.
+ * In the apps (`nat`) the app draws the pictures and plays the sound: each tile with a camera on
+ * is an empty, see-through slot (data-native-video) the app puts its video view under.
  */
-export function GroupGrid({ members, invited, me, local, camOn, micOn, mirrored, t }: {
-  members: Member[]; invited: Peer[]; me: Peer; local: MediaStream | null; camOn: boolean; micOn: boolean; mirrored: boolean; t: CallDict;
+export function GroupGrid({ members, invited, me, local, camOn, micOn, mirrored, t, nat = false }: {
+  members: Member[]; invited: Peer[]; me: Peer; local: MediaStream | null; camOn: boolean; micOn: boolean; mirrored: boolean; t: CallDict; nat?: boolean;
 }) {
   const inCall = new Set(members.map((m) => m.peer.id));
   const tiles: Tile[] = [
-    { key: "me", peer: me, stream: local, cam: camOn && Boolean(local?.getVideoTracks().length), mic: micOn, speaking: false, me: true },
+    { key: "me", peer: me, stream: local, cam: camOn && (nat || Boolean(local?.getVideoTracks().length)), mic: micOn, speaking: false, me: true },
     ...members.map((m) => ({
-      key: m.device, peer: m.peer, stream: m.stream, cam: m.media.cam && m.stream.getVideoTracks().length > 0, mic: m.media.mic, speaking: m.level > 0.04 && m.media.mic,
-      connecting: m.state !== "connected",
+      key: m.device, peer: m.peer, stream: m.stream, cam: m.media.cam && (nat ? Boolean(m.video) : m.stream.getVideoTracks().length > 0), mic: m.media.mic, speaking: m.level > 0.04 && m.media.mic,
+      connecting: m.state !== "connected", device: m.device,
     })),
     ...invited.filter((p) => !inCall.has(p.id)).map((p) => ({ key: `inv-${p.id}`, peer: p, stream: null, cam: false, mic: true, speaking: false, waiting: true })),
   ].slice(0, 9);
   const n = tiles.length;
   const cols = n <= 2 ? 1 : n <= 6 ? 2 : 3;
   return (
-    <div className="absolute inset-0 grid gap-1 bg-[#0E1012] px-1 pb-[calc(max(env(safe-area-inset-bottom),20px)+82px)] pt-[calc(max(env(safe-area-inset-top),14px)+62px)]" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridAutoRows: "1fr" }}>
-      {members.map((m) => <Media key={`a-${m.device}`} stream={m.stream} kind="audio" />)}
+    <div className={`absolute inset-0 grid gap-1 ${nat ? "" : "bg-[#0E1012]"} px-1 pb-[calc(max(env(safe-area-inset-bottom),20px)+82px)] pt-[calc(max(env(safe-area-inset-top),14px)+62px)]`} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridAutoRows: "1fr" }}>
+      {!nat && members.map((m) => <Media key={`a-${m.device}`} stream={m.stream} kind="audio" />)}
       {tiles.map((tile, i) => (
         <div
           key={tile.key}
-          className={`relative min-h-0 overflow-hidden rounded-[18px] bg-[#1b1e23] ${n === 3 && i === 0 ? "col-span-2" : ""} ${n === 5 && i === 0 ? "col-span-2" : ""} ${n === 7 && i === 0 ? "col-span-3" : ""}`}
+          className={`relative min-h-0 overflow-hidden rounded-[18px] ${nat && tile.cam ? "" : "bg-[#1b1e23]"} ${n === 3 && i === 0 ? "col-span-2" : ""} ${n === 5 && i === 0 ? "col-span-2" : ""} ${n === 7 && i === 0 ? "col-span-3" : ""}`}
         >
-          {tile.cam && tile.stream ? (
+          {nat && tile.cam ? (
+            <div data-native-video={tile.me ? "local" : `g:${tile.device}`} data-fit="cover" aria-hidden="true" className="absolute inset-0 rounded-[18px]" />
+          ) : tile.cam && tile.stream ? (
             <Media stream={tile.stream} kind="video" mirrored={tile.me && mirrored} className="absolute inset-0 h-full w-full" />
           ) : (
             <>

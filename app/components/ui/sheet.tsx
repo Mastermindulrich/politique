@@ -408,7 +408,8 @@ export function Sheet({ open, onClose, children, label, bare, full, className = 
   if (!mounted || !shown) return null;
 
   return createPortal(
-    <div className="kb-fit fixed inset-0 z-[70] flex items-end justify-center sm:items-center">
+    // data-over-call: still shown over a call or live whose video the app draws under the page.
+    <div data-over-call className="kb-fit fixed inset-0 z-[70] flex items-end justify-center sm:items-center">
       {/* The veil over the page is a layer of its own, beside the sheet and not around it: glass
           can only blur what is painted outside its own wrapper, and a wrapper that fades would
           leave the sheet nothing but its own veil to look through. */}

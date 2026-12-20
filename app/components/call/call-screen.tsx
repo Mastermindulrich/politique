@@ -17,11 +17,17 @@ import { Bars, CallIcons, MORE_REACTIONS, MoreIcons, QUICK_REACTIONS, ReactionsL
 import { EffectsPanel } from "./effects-panel";
 import { useMediaEl } from "./use-media-el";
 import { FitVideo } from "./fit-video";
+import { useNativeSlots } from "./native-slots";
 import { AddPersonSheet, GroupGrid } from "./group-parts";
 import type { Peer } from "@/lib/call-actions";
 
 export { CallIcons };
 
+/**
+ * Native call (iPhone app): tells the app where the call screen wants the two pictures, every
+ * frame while it changes (drag of the small tile, minimise, rotation), and makes the rest of the
+ * page see-through while the native video is under it (globals.css, html.native-call-under).
+ */
 function useTimer(start: number | null) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -173,8 +179,11 @@ export function CallScreen(p: CallScreenProps) {
   const gridMode = Boolean(group) && view.phase !== "incoming" && view.phase !== "ended";
   const groupName = group ? group.title || [...group.members.map((m) => m.peer.display_name), ...group.invited.filter((p) => !group.members.some((m) => m.peer.id === p.id)).map((p) => p.display_name)].slice(0, 3).join(", ") || t.groupCall : "";
   const title = group ? (view.phase === "incoming" ? group.title || peer?.display_name || t.groupCall : groupName) : peer?.display_name ?? "";
-  const showRemoteVideo = !group && view.remoteCam && Boolean(remote?.getVideoTracks().length) && (view.phase === "active" || view.phase === "connecting");
-  const showLocalVideo = !gridMode && view.camOn && Boolean(local?.getVideoTracks().length) && view.phase !== "ended";
+  // iPhone app, native call: the pictures are the app's own views, placed under the page at the
+  // data-native-video slots (lib/native-rtc.ts); the page never holds the video itself.
+  const nat = view.native;
+  const showRemoteVideo = !group && view.remoteCam && (nat || Boolean(remote?.getVideoTracks().length)) && (view.phase === "active" || view.phase === "connecting");
+  const showLocalVideo = !gridMode && view.camOn && (nat || Boolean(local?.getVideoTracks().length)) && view.phase !== "ended";
   // Swapping only makes sense with two videos; before they answer, my own camera fills the screen.
   const bigLocal = showLocalVideo && (!showRemoteVideo ? view.video && view.phase !== "incoming" : swapped);
   const bigRemote = showRemoteVideo && !bigLocal;
@@ -250,26 +259,32 @@ export function CallScreen(p: CallScreenProps) {
   const shown = chrome || !videoMode || view.phase !== "active";
 
   // ---------- layout classes (the same elements move between layouts, so streams never restart) ----------
+  // Native video sits under the page: everything over it must let it show through.
+  const under = nat && !mini && videoMode;
+  useNativeSlots(nat, mini, under);
   const wrap = mini
     ? "pointer-events-none fixed inset-0 z-[90]"
-    : "fixed inset-0 z-[80] flex items-center justify-center bg-black/60 sm:p-6";
+    : `fixed inset-0 z-[80] flex items-center justify-center ${under ? "" : "bg-black/60"} sm:p-6`;
   const panel = mini
     ? `call-vclip pointer-events-auto absolute ${CORNER_MINI[miniCorner]} cursor-pointer overflow-hidden rounded-[22px] bg-[#0E1012] text-white shadow-[0_12px_40px_rgba(0,0,0,.45)] ring-1 ring-white/15 ${videoMode && !gridMode ? "h-[168px] w-[112px] lg:h-[200px] lg:w-[150px]" : "h-[64px] w-[214px]"}`
-    : "relative flex h-full w-full flex-col overflow-hidden bg-[#0E1012] text-white sm:h-[min(820px,92vh)] sm:max-w-[480px] sm:rounded-[28px] sm:shadow-2xl";
+    : `relative flex h-full w-full flex-col overflow-hidden ${under ? "" : "bg-[#0E1012]"} text-white sm:h-[min(820px,92vh)] sm:max-w-[480px] sm:rounded-[28px] sm:shadow-2xl`;
   const bigVideo = "absolute inset-0 h-full w-full bg-black";
   const tileVideo = mini ? "hidden" : "h-full w-full bg-black";
+  const slot = (who: "remote" | "local", cls: string, fit: "cover" | "contain" = "cover") => (
+    <div data-native-video={who} data-fit={fit} aria-hidden="true" className={cls.replace("bg-black", "bg-transparent")} />
+  );
 
   return (
     <>
-      <div role="dialog" aria-modal={!mini} data-covers-bar={mini ? "false" : ""} aria-label={view.video ? t.videoCall : t.voiceCall} className={wrap}>
+      <div role="dialog" data-call-root aria-modal={!mini} data-covers-bar={mini ? "false" : ""} aria-label={view.video ? t.videoCall : t.voiceCall} className={wrap}>
         <div ref={setPanelRef} className={panel} onClick={mini ? undefined : onStage} title={mini ? t.expand : undefined}>
           {/* Their video fills the screen; mine does before they answer, or after a swap. */}
-          {bigRemote && <FitVideo remote stream={remote} tick={remoteTick} fit={view.remoteScreen ? "contain" : "cover"} className={bigVideo} />}
-          {bigLocal && <FitVideo stream={local} tick={localTick} label={t.you} mirrored={mirrorLocal} className={bigVideo} />}
+          {bigRemote && (nat ? slot("remote", bigVideo, view.remoteScreen ? "contain" : "cover") : <FitVideo remote stream={remote} tick={remoteTick} fit={view.remoteScreen ? "contain" : "cover"} className={bigVideo} />)}
+          {bigLocal && (nat ? slot("local", bigVideo) : <FitVideo stream={local} tick={localTick} label={t.you} mirrored={mirrorLocal} className={bigVideo} />)}
           {/* Group call: everyone in a grid. Mounted while minimized too: each member's sound plays from it. */}
           {gridMode && group && (
             <div className={mini ? "hidden" : ""}>
-              <GroupGrid members={group.members} invited={group.invited} me={p.me} local={local} camOn={view.camOn} micOn={view.micOn} mirrored={mirrorLocal} t={t} />
+              <GroupGrid members={group.members} invited={group.invited} me={p.me} local={local} camOn={view.camOn} micOn={view.micOn} mirrored={mirrorLocal} t={t} nat={nat} />
             </div>
           )}
 
@@ -366,10 +381,10 @@ export function CallScreen(p: CallScreenProps) {
                 <div
                   ref={tileRef}
                   data-keep
-                  className={`call-chrome call-vclip absolute z-20 ${CORNER_TILE[tileCorner]} aspect-[3/4] w-[108px] touch-none select-none overflow-hidden rounded-[20px] bg-black shadow-[0_10px_30px_rgba(0,0,0,.45)] ring-1 ring-white/20 sm:w-[136px]`}
+                  className={`call-chrome call-vclip absolute z-20 ${CORNER_TILE[tileCorner]} aspect-[3/4] w-[108px] touch-none select-none overflow-hidden rounded-[20px] ${nat ? "" : "bg-black"} shadow-[0_10px_30px_rgba(0,0,0,.45)] ring-1 ring-white/20 sm:w-[136px]`}
                 >
-                  {smallLocal && <FitVideo stream={local} tick={localTick} label={t.you} mirrored={mirrorLocal} className={tileVideo} />}
-                  {smallRemote && <FitVideo remote stream={remote} tick={remoteTick} className={tileVideo} />}
+                  {smallLocal && (nat ? slot("local", tileVideo) : <FitVideo stream={local} tick={localTick} label={t.you} mirrored={mirrorLocal} className={tileVideo} />)}
+                  {smallRemote && (nat ? slot("remote", tileVideo) : <FitVideo remote stream={remote} tick={remoteTick} className={tileVideo} />)}
                   {smallLocal && shown && touch && view.phase !== "incoming" && (
                     <div className="absolute right-1.5 top-1.5 flex flex-col gap-1.5">
                       {!view.sharing && (
@@ -377,9 +392,9 @@ export function CallScreen(p: CallScreenProps) {
                           <CallIcons.flip className="h-[18px] w-[18px]" />
                         </button>
                       )}
-                      <button type="button" onClick={() => setSheet("effects")} aria-label={t.effects} title={t.effects} className={`press flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md ${fxOn ? "bg-white text-[#16181C]" : "bg-black/45"}`}>
+                      {!nat && <button type="button" onClick={() => setSheet("effects")} aria-label={t.effects} title={t.effects} className={`press flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md ${fxOn ? "bg-white text-[#16181C]" : "bg-black/45"}`}>
                         <MoreIcons.sparkles className="h-[18px] w-[18px]" />
-                      </button>
+                      </button>}
                     </div>
                   )}
                 </div>
@@ -415,10 +430,10 @@ export function CallScreen(p: CallScreenProps) {
                     </div>
                   ) : (
                     <div className="call-glass overflow-hidden rounded-[26px] py-1.5 text-white shadow-xl">
-                      {view.camOn && (
+                      {view.camOn && !nat && (
                         <MenuRow icon={<MoreIcons.sparkles className="h-5 w-5" />} label={t.effects} onClick={() => setSheet("effects")} />
                       )}
-                      {floatOk && !group && showRemoteVideo && view.phase === "active" && (
+                      {floatOk && !nat && !group && showRemoteVideo && view.phase === "active" && (
                         <MenuRow icon={<MoreIcons.minimize className="h-5 w-5" />} label={t.floatWindow} sub={t.floatHint} onClick={() => { floatRemote(); setSheet(null); }} />
                       )}
                       {p.canShare && (

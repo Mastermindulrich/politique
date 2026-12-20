@@ -146,4 +146,6 @@ jusqu\'au ven. 11</string>
         <item quantity="many">%d notifications</item>
         <item quantity="other">%d notifications</item>
     </plurals>
+    <string name="live_ongoing">En direct</string>
+    <string name="live_end">Terminer le direct</string>
 </resources>

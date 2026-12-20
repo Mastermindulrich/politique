@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { haptic } from "@/lib/haptics";
 import { androidBuild, listenAppLinks } from "@/lib/native";
+import { forgetSavedSession, keepSession } from "@/lib/session-backup";
 
 type BrowserPlugin = {
   open: (o: {
@@ -215,6 +216,8 @@ export function InAppShell() {
       if (!(e.target as HTMLElement | null)?.closest?.("form[data-signout]")) return;
       navigator.serviceWorker?.controller?.postMessage({ kind: "forget" });
       void caches?.delete("pq-pages-v1").catch(() => {});
+      // …the saved sign-in leaves the phone's Keychain / Keystore (lib/session-backup.ts)…
+      forgetSavedSession();
       // …and the widgets and share sheet stop acting for this account.
       void (shell as unknown as { setDeviceToken?: (o: { token: string }) => Promise<void> } | null)?.setDeviceToken?.({ token: "" }).catch(() => {});
     };
@@ -271,7 +274,15 @@ export function InAppShell() {
     vv?.addEventListener("resize", onViewport);
     if (!ios) window.addEventListener("resize", onViewport);
 
+    // The sign-in is also kept in the phone's own safe; a page that lost it signs back in.
+    let stopKeeping = () => {};
+    let gone = false;
+    const keep = window.setTimeout(() => void keepSession().then((stop) => (gone ? stop() : (stopKeeping = stop))), 600);
+
     return () => {
+      gone = true;
+      window.clearTimeout(keep);
+      stopKeeping();
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("focusout", onFocusOut);
       document.removeEventListener("pointerup", onFocusOut);

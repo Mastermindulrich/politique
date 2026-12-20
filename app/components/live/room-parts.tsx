@@ -242,6 +242,7 @@ export function Tile({
   badge,
   lang,
   onBlocked,
+  native = false,
   children,
 }: {
   stream: MediaStream | null;
@@ -254,6 +255,8 @@ export function Tile({
   badge?: React.ReactNode;
   lang: "fr" | "en";
   onBlocked?: () => void;
+  /** This phone's camera sent by the app (lib/native-live.ts): the app draws it under this tile. */
+  native?: boolean;
   children?: React.ReactNode;
 }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -310,6 +313,22 @@ export function Tile({
     ro.observe(box);
     return () => ro.disconnect();
   }, []);
+
+  if (native) {
+    return (
+      <div className="relative h-full w-full overflow-hidden">
+        <div data-native-video="local" data-fit="cover" aria-hidden="true" className="absolute inset-0" />
+        {(label || badge) && (
+          <div className="absolute bottom-1.5 left-1.5 flex max-w-[calc(100%-12px)] items-center gap-1 rounded-md bg-black/55 px-1.5 py-0.5 text-[12px] font-semibold text-white">
+            {badge}
+            {label && <span className="truncate">{label}</span>}
+            {label && <NameBadge p={person} size={12} lang={lang} />}
+          </div>
+        )}
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div ref={wrap} className="relative h-full w-full overflow-hidden bg-[#0b0f0d]">

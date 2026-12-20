@@ -73,6 +73,13 @@
             may start it, from the conversation's notification.
         -->
         <activity
+            android:name=".VideoActivity"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:exported="false"
+            android:supportsPictureInPicture="true"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode" />
+        <activity
             android:name=".BubbleActivity"
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBar"
@@ -130,7 +137,7 @@
 
         <!-- Keeps the microphone during a call when the member leaves the app (CallService.java).
              Google Play asks what a "microphone" foreground service is for: voice and video calls. -->
-        <service android:name=".CallService" android:exported="false" android:foregroundServiceType="microphone" />
+        <service android:name=".CallService" android:exported="false" android:foregroundServiceType="microphone|camera" />
 
         <!-- Home-screen widgets (Widgets.java), refreshed by WidgetJob. -->
         <receiver android:name=".Widgets$Commune" android:exported="false" android:label="@string/widget_commune_name">
@@ -242,10 +249,14 @@
          without it the web view refuses the microphone outright. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Saving a photo into the gallery on Android 9 and older (newer ones need no permission). -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <!-- The call keeps its microphone when the member switches to another app (CallService). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- A video call run by the app (NativeCallEngine) keeps its camera in a floating window or behind another app. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
     <!-- Screen off against the ear during a voice call. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { shareLink } from "@/lib/native-media";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -22,6 +23,8 @@ import { LivePill } from "./live-card";
 import { addComments, CommentStream, REACTIONS, Tile, useClock, useDoubleTapHearts, useFloaters, useInstance, useWakeLock } from "./room-parts";
 import { MoreIcons } from "../call/call-parts";
 import { SendToChatSheet } from "../share/send-to-chat";
+import { useNativeSlots } from "../call/native-slots";
+import { isNative, NativePublisher, type AnyPublisher } from "@/lib/native-live";
 
 // Only the people on screen open the effects: viewers never download them.
 const EffectsPanel = dynamic(() => import("../call/effects-panel").then((m) => m.EffectsPanel), { ssr: false });
@@ -29,7 +32,7 @@ const loadFx = () => import("@/lib/live-effects").then((m) => m.liveFx);
 
 type Lang = "fr" | "en";
 /** What the streamer's phone brings into the room: its camera, already on its way to Cloudflare. */
-export type HostKit = { publisher: Publisher; topic: string; facing: Facing; maxHeight: 720 | 1080; /** Names the connection this phone sends on (see liveBeat). */ key: string };
+export type HostKit = { publisher: AnyPublisher; topic: string; facing: Facing; maxHeight: 720 | 1080; /** Names the connection this phone sends on (see liveBeat). */ key: string };
 
 type Props = {
   liveId: string;
@@ -81,7 +84,9 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   lastComment.current = comments.length ? comments[comments.length - 1].id : lastComment.current;
 
   // This phone's own camera, when it is on screen.
-  const pub = useRef<Publisher | null>(kit?.publisher ?? null);
+  const pub = useRef<AnyPublisher | null>(kit?.publisher ?? null);
+  // The camera is sent by the app (lib/native-live.ts): the app draws it under the page.
+  const [nat, setNat] = useState(isNative(kit?.publisher));
   const [local, setLocal] = useState<MediaStream | null>(kit?.publisher.stream ?? null);
   const [facing, setFacing] = useState<Facing>(kit?.facing ?? "user");
   const facingRef = useRef(facing);
@@ -116,6 +121,8 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   endedRef.current = ended;
   const onScreen = Boolean(local);
   const isHost = Boolean(kit);
+  const natOn = nat && onScreen && !ended;
+  useNativeSlots(natOn, false, natOn);
 
   // ----- Effects for the people on screen (the same as in calls and on the go-live screen) -----
   const tc = callText(lang);
@@ -379,7 +386,20 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     }
   };
   useEffect(() => {
-    if (pub.current) pub.current.onLost = () => void heal();
+    const p = pub.current;
+    if (!p) return;
+    p.onLost = () => void heal();
+    // Android's "End live" in the notification: the app already stopped the camera.
+    if (isNative(p)) {
+      p.onStopped = () => {
+        if (pub.current !== p || endedRef.current) return;
+        pub.current = null;
+        if (kit) {
+          finish();
+          void tellEnd();
+        } else offStage(true);
+      };
+    }
   });
 
   const rewatch = useRef<() => void>(() => {});
@@ -522,7 +542,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     flipping.current = true;
     haptic("selection");
     const want: Facing = facing === "user" ? "environment" : "user";
-    const got = await switchCamera(p.stream, want, kit?.maxHeight ?? 720, p.putVideo);
+    const got = isNative(p) ? await p.flip(want) : await switchCamera(p.stream, want, kit?.maxHeight ?? 720, p.putVideo);
     flipping.current = false;
     rewatch.current();
     if (got) setFacing(got);
@@ -604,14 +624,17 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
     try {
       const prep = await liveApi.prepareLive();
       if (!prep?.ok) throw new Error(prep?.error ?? "failed");
-      cam = await openCamera("user", 720).catch(() => null);
-      if (!cam) throw new Error("camera");
-      const p = new Publisher(cam, { role: "guest", maxHeight: 720, ice: prep.ice });
+      // The app sends the camera itself when it can (survives a reload of the page); else the page does.
+      const app = await NativePublisher.open({ role: "guest", maxHeight: 720, ice: prep.ice, facing: "user", mic: true, title: title || "POLITIQUE" });
+      if (!app) cam = await openCamera("user", 720).catch(() => null);
+      if (!app && !cam) throw new Error("camera");
+      const p: AnyPublisher = app ?? new Publisher(cam!, { role: "guest", maxHeight: 720, ice: prep.ice });
       pub.current = p;
       const r = await p.start(async (offer, tracks) => (await liveApi.joinStage(liveId, offer, tracks)) ?? failed);
       if (!r.ok) throw new Error(r.error);
       setFacing("user");
-      setLocal(cam);
+      setNat(Boolean(app));
+      setLocal(app ? app.stream : cam);
       await receiver.current?.sync();
       // On screen for the server. If the room's answer was late or lost, do not take that for
       // "taken off": the "still on screen" signal says so within 15 s if it is the case.
@@ -742,8 +765,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   const share = async () => {
     const url = `${location.origin}/direct/${postId}`;
     try {
-      if (navigator.share) await navigator.share({ url, title: title || "POLITIQUE" });
-      else {
+      if ((await shareLink({ url, title: title || "POLITIQUE" })) === "none") {
         await navigator.clipboard.writeText(url);
         toast({ text: t.copied });
       }
@@ -811,7 +833,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   const round = "tap flex h-11 w-11 flex-none items-center justify-center rounded-full";
 
   return (
-    <div data-covers-bar className="kb-fit fixed inset-0 z-[60] flex bg-black text-white" role="region" aria-label={t.live}>
+    <div data-covers-bar data-call-root={natOn ? "" : undefined} className={`kb-fit fixed inset-0 z-[60] flex text-white ${natOn ? "bg-transparent" : "bg-black"}`} role="region" aria-label={t.live}>
       {leaving && (
         <p className="absolute inset-0 flex items-center justify-center" aria-live="polite"><Spinner /></p>
       )}
@@ -827,6 +849,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
                     stream={mine ? localView : streams.get(f.uid) ?? null}
                     person={f.person}
                     local={mine}
+                    native={mine && nat}
                     mirrored={mine && facing === "user"}
                     lang={lang}
                     label={many ? (mine ? t.you : f.person.display_name) : null}
@@ -955,7 +978,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
                   </button>
                 )
               )}
-              {onScreen ? (
+              {onScreen && !nat ? (
                 // On screen, the effects take the place of the reactions picker (the heart stays).
                 <button type="button" onClick={openFx} aria-label={tc.effects} title={tc.effects} className={`${round} ${hasEffects(fx) ? "bg-white text-black" : "bg-black/50"}`}>
                   <MoreIcons.sparkles className="h-5 w-5" />

@@ -1,0 +1,156 @@
+# Native call engine (iPhone and Android apps)
+
+Decision: Ulrich, 2026-12-18, after a video call died when a photo was opened and left a ghost
+call on the iPhone call screen. "A permanent and structural fix, the way WhatsApp does it."
+
+## Why the web engine cannot reach WhatsApp's level
+
+Until now a call in the apps ran inside the app's web page (WKWebView on iPhone, WebView on
+Android): WebRTC, camera, microphone, signalling, all JavaScript. Three consequences:
+
+1. **The call lives and dies with the page.** iOS kills a page that uses too much memory (big
+   photos, effects), Android can recreate the activity, a deploy can reload it: the call is gone,
+   and on iPhone CallKit keeps showing a call nobody is in.
+2. **No video outside the app.** iPhone stops the camera of a web page in the background and a
+   WKWebView cannot hand WebRTC video to Picture in Picture.
+3. **The phone's call system only half knows the call.** CallKit and Android's telecom stack
+   manage audio routing, interruptions (a GSM call arriving), Bluetooth and the lock screen for
+   calls they own; ours was only reported when ringing.
+
+WhatsApp, Signal, Messenger and FaceTime all run the call in native code owned by the phone's call
+system, with the screen as a remote control. That is the design below.
+
+## Design
+
+```
+ page (React)  ── remote control ──►  native call engine  ◄── CallKit / ConnectionService
+   ringing, UI, buttons                 WebRTC (libwebrtc)        audio session, lock screen,
+   rects of video frames                camera + microphone       Bluetooth, GSM interruptions
+                                         signalling socket ─────► Supabase Realtime `call-<id>`
+                                         video views + PiP
+```
+
+- **Same wire protocol.** The native engine speaks the exact signalling of `lib/call-session.ts`
+  (`{k, f, t, u, d}` on broadcast event `sig` of the public channel `call-<id>`), so an app on the
+  native engine and a browser on the web engine call each other with no server change.
+- **Own signalling socket.** The engine opens its own Phoenix websocket to Supabase Realtime
+  (anon key, public channel, like the page does today). A page reload never touches it.
+- **Handoff point.** The page keeps ringing, `startCall` / `answerIce`, the accept/taken handshake
+  and all UI. When the media should start, it calls `PolitiqueRTC.start(...)` with the call id,
+  role, device ids, TURN servers and the Realtime URL + anon key, and closes its own channel. From
+  then on the engine owns the call; the page only sends commands (mic, camera, flip, react,
+  hang up, layout) and receives events (state, remote mic/cam, reactions, stats).
+- **Survives the page.** On start the page asks `PolitiqueRTC.current()`. If a call is running it
+  re-attaches: the call screen comes back with its timer. While the page is gone (reloading), the
+  system shows the call: CallKit's screen, green pill and Dynamic Island on iPhone; the ongoing
+  call notification with its timer and "Hang up" on Android. The page does not hang up on
+  `pagehide` or unmount any more for a native call.
+- **iPhone: CallKit owns every call**, outgoing and answered-in-the-app included
+  (CXStartCallAction, `CallManager.adoptNativeCall`). Ending from the phone's call screen, the
+  Dynamic Island, a Bluetooth headset or the page all go through one path (CXEndCallAction ->
+  engine.finish), mute follows CXSetMutedCallAction, and the audio session is the one CallKit
+  activates. No ghost calls by construction.
+- **Android: CallService** (foreground service, types microphone + camera for video, CallStyle
+  notification) keeps the process, microphone and camera alive behind other apps and in Picture in
+  Picture; "Hang up" on the notification ends the call in the engine directly, page or no page.
+  Next step: a self-managed ConnectionService (Jetpack Core-Telecom) so Bluetooth car kits and
+  Android Auto see the call like WhatsApp's.
+- **Video.** Native views (RTCMTLVideoView on iPhone, SurfaceViewRenderer on Android) sit behind
+  the transparent web view at the rectangles the page reports, so the React call screen keeps its
+  look and draws its buttons over the video. No more canvas painting on WebKit.
+- **Picture in Picture.** iPhone (iOS 15+): AVPictureInPictureVideoCallViewController fed by an
+  AVSampleBufferDisplayLayer renderer; the camera keeps running in the background because the app
+  declares the `voip` background mode and links iOS 18 (AVCaptureSession
+  isMultitaskingCameraAccessSupported). Android: the activity enters PiP with the remote video.
+- **Same media settings as the web engine**: relay-only ICE through Cloudflare TURN (no IP
+  addresses exchanged), Opus mono 48 kHz with audio priority high, HD video 720p30 up to 1080p,
+  2.5 Mb/s cap, "balanced" degradation, perfect negotiation (callee polite), ICE restart after
+  4 s disconnected, end after 25 s without a path.
+
+## Files
+
+- Site: `lib/native-rtc.ts` (bridge), `app/components/call/call-provider.tsx` (`goNative`,
+  `leaveNative`, resume on load), `call-screen.tsx` (`data-native-video` slots, `useNativeSlots`),
+  `app/globals.css` (`html.native-call-under`).
+- iPhone: `NativeCallEngine.swift`, `RealtimeSignal.swift`, `NativeCallViews.swift` (Metal views +
+  PiP `SampleBufferRenderer`), `PolitiqueRTCPlugin.swift`, `CallManager.swift` (CallKit), WebRTC
+  from SPM `stasel/WebRTC` 159.0.0.
+- Android: `NativeCallEngine.java`, `RealtimeSignal.java` (OkHttp), `NativeCallViews.java`
+  (SurfaceViewRenderer under/over the web view), `PolitiqueRTCPlugin.java`, `CallService.java`,
+  WebRTC from `io.github.webrtc-sdk:android` 150.7871.10.
+
+## What stays on the web engine
+
+- Browsers (website): unchanged.
+- Group calls: native too (see below). Watching a live (Receiver): web view.
+- Video effects (MediaPipe filters, backgrounds, faces): they need the page's camera. In native
+  calls the effects button is hidden until they are rebuilt natively (Vision person segmentation +
+  Core Image on iPhone, ML Kit selfie segmentation on Android).
+- Screen sharing: computers only, as today.
+
+## Rollout
+
+- Native only when the app build supports it (`PolitiqueRTC.version >= 1`); older builds keep the
+  web engine, so the website deploy and the app build can ship in any order.
+- Kill switch: Vercel env `NEXT_PUBLIC_NATIVE_CALLS=off` (then redeploy) sends every app back to
+  the web engine. If the app refuses a call (no relay servers, permission missing, engine busy),
+  the page opens its own camera and the web engine takes it, for that call only.
+- Needs one new iPhone build and one new Android build (never uploaded without Ulrich's OK).
+
+## Photos (same change, WhatsApp's model)
+
+- Sending: photos are resized on the phone before upload (standard: 2048 px long side, JPEG/WebP
+  ~0.82); an "HD" switch in the composer sends up to 4096 px. Originals of 24 MP are never stored
+  or downloaded by default.
+- Viewing: the viewer shows a screen-size copy; the full file only loads on zoom or save; only the
+  photo on screen and its neighbours are kept in memory (PR #188).
+
+## Same update: media done by the phone (plugin "PolitiqueMedia")
+
+Files: `mobile/ios/App/App/PolitiqueMediaPlugin.swift`, `mobile/android/.../PolitiqueMediaPlugin.java`,
+`VideoActivity.java` (Media3), `lib/native-media.ts`. Off switch: `NEXT_PUBLIC_NATIVE_MEDIA=off`.
+
+| Feature | Before (web view) | Now (app) | Standard compared with |
+|---|---|---|---|
+| Picking photos | originals through the page (~100 MB decoded each) | sized on the phone, standard 2048 px / "Photos HD" 4096 px, metadata dropped, file handed over in 2 MB slices | WhatsApp standard/HD |
+| Post videos (iPhone) | MOV/HEVC as picked | converted to MP4 1080p, location removed | Instagram / X upload |
+| Save a photo | share sheet, then "Save Image" | one tap into Photos / gallery (Pictures/POLITIQUE) | WhatsApp save |
+| Share a link | navigator.share (none on Android: copied the link) | the phone's share sheet on both | every native app |
+| Watching a post video | inline web player | tap: Apple's / Android's player, full screen, picture in picture | Instagram, X |
+| Voice notes | MediaRecorder in the page | AVAudioRecorder / MediaRecorder AAC; keeps recording screen-locked; leaves the call's audio session alone | WhatsApp |
+
+Every page call answers null without the app or with an older build, and the website's own way goes on.
+Camera capture and plain files still use the page's inputs (single files, no memory risk).
+
+## Group calls in the apps' engine
+
+Same mesh protocol as `lib/group-call.ts` (channel `gcall-<id>`, event `g`, kinds hello/bye/desc/cand/media/react,
+`p` = my profile on hello/desc, smaller device id offers, upload shared 2.6 Mb/s ÷ n, scale 1.5/2, 20 fps from 4),
+so app phones and browsers share one call. The page still rings, answers and keeps its channel only to hear
+"answered on my other phone"; after answering `enterGroup` hands the call to the app (`goNativeGroup`), the
+page's `GroupSession` switches to native mode (members come from the app's `state` events, no "bye" from the
+page). Each tile with a camera is a `data-native-video="g:<device>"` slot (mine is `local`); the app puts a
+video view per member under the see-through page. PiP shows the first member with video. The app ends the call
+itself 50 s after the last member left if the page is gone.
+
+## Lives in the apps' engine (NativeLive)
+
+The streamer and the guests on screen send their camera from the app, not from the web view
+(`NativeLive.swift`, `NativeLive.java`, wrapped by `lib/native-live.ts` with the same shape as
+`Publisher`). The page keeps everything else: the server's offer/answer (`/api/live`), beats,
+guests, comments, and the viewers' `Receiver` (watching stays on the web).
+
+- Same simulcast versions as the web (`LAYERS`: a/b/c for the streamer, b/c for a guest). iPhone
+  puts VP8 first in the offer so libvpx makes all versions (the hardware H.264 encoder makes only
+  one); Android uses `SimulcastVideoEncoderFactory` (hardware per version, software fallback).
+- The preview and the on-air picture are drawn by the app under the see-through page, in the
+  `[data-native-video="local"]` slot (`useNativeSlots`, now in `app/components/call/native-slots.ts`).
+  Sheets and toasts carry `data-over-call` so they stay visible over it.
+- A reload of the page no longer ends the live: `/direct/nouveau` asks `NativePublisher.resume()`;
+  the tag stored with the answer (live id, topic, key, title) brings the streamer straight back to
+  the room, or publishes again with the same camera if the connection dropped meanwhile.
+- Android: `CallService` shows "En direct" with "Terminer le direct" and keeps camera and microphone
+  when the streamer switches apps; that button stops the camera and the page ends the live.
+- A live and a call never share the camera: each engine answers "busy" while the other is on.
+- Effects (filters, backgrounds) are not offered on a native live yet (they need the camera in the page).
+- Off switch: `NEXT_PUBLIC_NATIVE_LIVES=off` (or `NEXT_PUBLIC_NATIVE_CALLS=off`).

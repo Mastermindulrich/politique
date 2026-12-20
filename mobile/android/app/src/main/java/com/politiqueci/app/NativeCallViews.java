@@ -1,0 +1,201 @@
+package com.politiqueci.app;
+
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
+import android.webkit.WebView;
+import android.widget.FrameLayout;
+import androidx.annotation.Nullable;
+import org.webrtc.RendererCommon;
+import org.webrtc.SurfaceViewRenderer;
+import org.webrtc.VideoTrack;
+
+/**
+ * Native video for native calls (NativeCallEngine). The page keeps drawing the call screen (names,
+ * buttons, timer) and tells us where the pictures go (lib/native-rtc.ts). Full-screen call: the
+ * renderers sit behind the web view, which is see-through there. Minimised call: a second pair sits
+ * over the page (media overlay) for the small floating tile; touches still reach the page. A video
+ * never goes through the web view, so a page reload or a crashed renderer cannot stop the picture.
+ * Android twin of mobile/ios/App/App/NativeCallViews.swift.
+ */
+final class NativeCallViews implements NativeCallEngine.Video {
+    static final class Slot {
+        float x, y, w, h, r;
+        boolean fill;
+    }
+
+    interface Clear {
+        void webSeeThrough(boolean on);
+    }
+
+    private final ViewGroup host;
+    private final WebView web;
+    // Full-size layers right under and right over the web view.
+    private final FrameLayout[] layers = new FrameLayout[2];
+    private final Clear clear;
+    private final NativeCallEngine engine;
+    // [0] under the page, [1] over it (the minimised tile).
+    private final SurfaceViewRenderer[] remote = new SurfaceViewRenderer[2];
+    private final SurfaceViewRenderer[] local = new SurfaceViewRenderer[2];
+    private VideoTrack remoteTrack;
+    private VideoTrack localTrack;
+    /** Group calls: per member (device id), a renderer per layer and the member's track. */
+    private final java.util.Map<String, SurfaceViewRenderer[]> groupViews = new java.util.HashMap<>();
+    private final java.util.Map<String, VideoTrack> groupTracks = new java.util.HashMap<>();
+    private boolean mirrored = true;
+
+    NativeCallViews(ViewGroup host, WebView web, NativeCallEngine engine, Clear clear) {
+        this.host = host;
+        this.web = web;
+        this.engine = engine;
+        this.clear = clear;
+        for (int i = 0; i < 2; i++) {
+            FrameLayout f = new FrameLayout(host.getContext());
+            f.setClickable(false);
+            f.setFocusable(false);
+            f.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+            ViewGroup.LayoutParams full = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+            if (i == 0) host.addView(f, Math.max(0, host.indexOfChild(web)), full);
+            else host.addView(f, full);
+            layers[i] = f;
+        }
+        engine.video = this;
+        remote(engine.remoteVideo());
+        local(engine.localVideo(), engine.frontCamera());
+    }
+
+    private SurfaceViewRenderer renderer(SurfaceViewRenderer[] set, int layer) {
+        if (set[layer] != null) return set[layer];
+        SurfaceViewRenderer v = new SurfaceViewRenderer(host.getContext());
+        v.init(engine.egl().getEglBaseContext(), null);
+        v.setEnableHardwareScaler(true);
+        // Over the page: drawn above the window (and its web view), below other apps' overlays.
+        v.setZOrderMediaOverlay(layer == 1);
+        v.setVisibility(View.GONE);
+        v.setClickable(false);
+        v.setFocusable(false);
+        layers[layer].addView(v, new FrameLayout.LayoutParams(1, 1));
+        set[layer] = v;
+        return v;
+    }
+
+    @Override
+    public void remote(@Nullable VideoTrack track) {
+        if (remoteTrack == track) return;
+        for (SurfaceViewRenderer v : remote) if (v != null && remoteTrack != null) remoteTrack.removeSink(v);
+        remoteTrack = track;
+        // Hidden until the next layout, which hands the new track to the renderer.
+        hide(remote);
+    }
+
+    @Override
+    public void local(@Nullable VideoTrack track, boolean mirrored) {
+        this.mirrored = mirrored;
+        for (SurfaceViewRenderer v : local) if (v != null) v.setMirror(mirrored);
+        if (localTrack == track) return;
+        for (SurfaceViewRenderer v : local) if (v != null && localTrack != null) localTrack.removeSink(v);
+        localTrack = track;
+        hide(local);
+    }
+
+    @Override
+    public void group(String device, @Nullable VideoTrack track) {
+        VideoTrack old = groupTracks.get(device);
+        if (old == track) return;
+        SurfaceViewRenderer[] set = groupViews.get(device);
+        if (set != null) {
+            for (SurfaceViewRenderer v : set) {
+                if (v == null) continue;
+                if (old != null) old.removeSink(v);
+                v.setVisibility(View.GONE);
+            }
+        }
+        if (track == null) {
+            groupTracks.remove(device);
+            if (set != null) {
+                for (int i = 0; i < 2; i++) {
+                    if (set[i] != null) {
+                        layers[i].removeView(set[i]);
+                        set[i].release();
+                    }
+                }
+                groupViews.remove(device);
+            }
+        } else {
+            groupTracks.put(device, track);
+            if (set == null) groupViews.put(device, new SurfaceViewRenderer[2]);
+        }
+    }
+
+    /** Rects in CSS pixels of the page; `density` turns them into screen pixels. */
+    void layout(@Nullable Slot r, @Nullable Slot l, boolean top, float density) {
+        layout(r, l, java.util.Collections.emptyMap(), top, density);
+    }
+
+    void layout(@Nullable Slot r, @Nullable Slot l, java.util.Map<String, Slot> g, boolean top, float density) {
+        int layer = top ? 1 : 0;
+        place(remote, remoteTrack, r, layer, density, false);
+        boolean any = (r != null && remoteTrack != null) || (l != null && localTrack != null);
+        for (java.util.Map.Entry<String, SurfaceViewRenderer[]> e : groupViews.entrySet()) {
+            Slot s = g.get(e.getKey());
+            VideoTrack t = groupTracks.get(e.getKey());
+            place(e.getValue(), t, s, layer, density, false);
+            if (s != null && t != null) any = true;
+        }
+        place(local, localTrack, l, layer, density, true);
+        // The small tile of yourself sits over the others.
+        if (local[layer] != null && local[layer].getVisibility() == View.VISIBLE) local[layer].bringToFront();
+        clear.webSeeThrough(!top && any);
+    }
+
+    private void place(SurfaceViewRenderer[] set, @Nullable VideoTrack track, @Nullable Slot s, int layer, float density, boolean isLocal) {
+        // The other layer's renderer lets go of the track.
+        SurfaceViewRenderer other = set[1 - layer];
+        if (other != null) {
+            if (track != null) track.removeSink(other);
+            other.setVisibility(View.GONE);
+        }
+        if (s == null || track == null) {
+            if (set[layer] != null) {
+                if (track != null) track.removeSink(set[layer]);
+                set[layer].setVisibility(View.GONE);
+            }
+            return;
+        }
+        SurfaceViewRenderer v = renderer(set, layer);
+        v.setScalingType(s.fill ? RendererCommon.ScalingType.SCALE_ASPECT_FILL : RendererCommon.ScalingType.SCALE_ASPECT_FIT);
+        if (isLocal) v.setMirror(mirrored);
+        int[] webAt = new int[2];
+        int[] hostAt = new int[2];
+        web.getLocationInWindow(webAt);
+        layers[layer].getLocationInWindow(hostAt);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(Math.round(s.w * density), Math.round(s.h * density));
+        lp.leftMargin = webAt[0] - hostAt[0] + Math.round(s.x * density);
+        lp.topMargin = webAt[1] - hostAt[1] + Math.round(s.y * density);
+        v.setLayoutParams(lp);
+        final float radius = s.r * density;
+        v.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), radius);
+            }
+        });
+        v.setClipToOutline(radius > 0);
+        if (v.getVisibility() != View.VISIBLE) {
+            v.setVisibility(View.VISIBLE);
+            track.addSink(v);
+        }
+    }
+
+    private void hide(SurfaceViewRenderer[] set) {
+        for (SurfaceViewRenderer v : set) if (v != null) v.setVisibility(View.GONE);
+    }
+
+    void hideAll() {
+        hide(remote);
+        hide(local);
+        for (SurfaceViewRenderer[] set : groupViews.values()) hide(set);
+        clear.webSeeThrough(false);
+    }
+}

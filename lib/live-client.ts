@@ -168,8 +168,8 @@ function gathered(pc: RTCPeerConnection, ms = 1500): Promise<void> {
 // Publisher
 // ---------------------------------------------------------------------------
 
-type SendResult<T> = ({ ok: true; answer: Sdp } & T) | { ok: false; error: LiveError };
-type Send<T> = (offer: Sdp, tracks: { mid: string; kind: "video" | "audio" }[]) => Promise<SendResult<T>>;
+export type SendResult<T> = ({ ok: true; answer: Sdp } & T) | { ok: false; error: LiveError };
+export type Send<T> = (offer: Sdp, tracks: { mid: string; kind: "video" | "audio" }[]) => Promise<SendResult<T>>;
 
 /** A phone on screen: sends its camera and microphone to Cloudflare. */
 export class Publisher {

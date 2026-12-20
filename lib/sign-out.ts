@@ -1,5 +1,7 @@
 "use client";
 
+import { forgetSavedSession } from "./session-backup";
+
 /**
  * Signs out and opens the next screen with a full page load: the join screen in the app, the home
  * page on the website. A full load leaves nothing of the account in the page (screens kept in
@@ -10,6 +12,7 @@
  * while the session still exists.
  */
 export async function signOutAndLeave() {
+  forgetSavedSession();
   try {
     await fetch("/auth/signout", { method: "POST", credentials: "same-origin", cache: "no-store", signal: AbortSignal.timeout(10_000) });
   } catch {

@@ -1,0 +1,92 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+
+test("the page hands accepted 1:1 calls to the iPhone app's engine, with the web engine as fallback", () => {
+  const p = read("app/components/call/call-provider.tsx");
+  // caller: after "accept"; callee: after answering
+  assert.match(p, /goNative\(me, "caller", call\.ice, sig\.f\)/);
+  assert.match(p, /goNative\(s, "callee", r\.ice\)/);
+  // the app refused: camera reopened in the page and the web engine goes on
+  assert.match(p, /native-fallback/);
+  // the page's own link leaves without a hangup
+  assert.match(p, /s\.close\(false\)/);
+});
+
+test("a native call survives the page: no hangup on reload or unmount, and the next page resumes it", () => {
+  const p = read("app/components/call/call-provider.tsx");
+  assert.match(p, /if \(nativeOn\.current\) return;\n\s+if \(group\.current\) \{\n\s+if \(viewRef\.current\.phase !== "incoming"\) group\.current\.close\(\);/);
+  assert.match(p, /\/\/ A native call goes on without the page[^\n]*\n\s+if \(nativeOn\.current\) return;/);
+  assert.match(p, /currentNativeCall\(\)/);
+  assert.match(p, /native-resumed/);
+});
+
+test("the native engine is gated by plugin version and an off switch", () => {
+  const n = read("lib/native-rtc.ts");
+  assert.match(n, /NEXT_PUBLIC_NATIVE_CALLS === "off"/);
+  assert.match(n, /isPluginAvailable\("PolitiqueRTC"\)/);
+  assert.match(n, /version \?\? 0\) >= NATIVE_RTC_VERSION/);
+});
+
+test("native video shows through the page: slots reported, rest of the page hidden", () => {
+  const s = read("app/components/call/call-screen.tsx");
+  assert.match(s, /data-native-video=\{who\}/);
+  assert.match(s, /useNativeSlots\(nat, mini, under\)/);
+  assert.match(read("app/components/call/native-slots.ts"), /nativeRtc\.layout\(remote, local, mini, group\)/);
+  assert.match(read("app/globals.css"), /html\.native-call-under body \*/);
+});
+
+test("the iPhone app registers the engine, its CallKit wiring and the WebRTC package", () => {
+  const vc = read("mobile/ios/App/App/MainViewController.swift");
+  assert.match(vc, /registerPluginInstance\(rtc\)/);
+  const cm = read("mobile/ios/App/App/CallManager.swift");
+  for (const m of ["adoptNativeCall", "reportConnected", "nativeCallEnded", "CXSetMutedCallAction", "audioActivated"]) assert.ok(cm.includes(m), m);
+  const pbx = read("mobile/ios/App/App.xcodeproj/project.pbxproj");
+  for (const f of ["NativeCallEngine.swift in Sources", "RealtimeSignal.swift in Sources", "NativeCallViews.swift in Sources", "PolitiqueRTCPlugin.swift in Sources", 'repositoryURL = "https://github.com/stasel/WebRTC"', "WebRTC in Frameworks"]) assert.ok(pbx.includes(f), f);
+  // the wire protocol is the web engine's: same channel and signal kinds
+  const sig = read("mobile/ios/App/App/RealtimeSignal.swift");
+  assert.match(sig, /event: String = "sig"/);
+  assert.match(sig, /"event": event/);
+  assert.match(read("lib/call-session.ts"), /"sig"/);
+});
+
+test("the Android app runs the same engine contract, kept alive by CallService", () => {
+  const dir = "mobile/android/app/src/main/java/com/politiqueci/app/";
+  const plugin = read(dir + "PolitiqueRTCPlugin.java");
+  assert.match(plugin, /@CapacitorPlugin\(name = "PolitiqueRTC"\)/);
+  for (const m of ["info", "start", "current", "hangup", "detach", "setMic", "setCamera", "setSpeaker", "send", "layout", "stats"]) assert.match(plugin, new RegExp(`public void ${m}\\(PluginCall call\\)`), m);
+  assert.match(read(dir + "MainActivity.java"), /registerPlugin\(PolitiqueRTCPlugin\.class\)/);
+  // the notification's "Hang up" and swiping the app away end the native call directly
+  assert.match(read(dir + "CallActionReceiver.java"), /engine\.finish\("ended", true, "notification"\)/);
+  assert.match(read(dir + "CallService.java"), /FOREGROUND_SERVICE_TYPE_CAMERA/);
+  const manifest = read("mobile/android/app/src/main/AndroidManifest.xml");
+  assert.match(manifest, /foregroundServiceType="microphone\|camera"/);
+  assert.match(manifest, /FOREGROUND_SERVICE_CAMERA/);
+  assert.match(read("mobile/android/app/build.gradle"), /io\.github\.webrtc-sdk:android/);
+  assert.match(read(dir + "RealtimeSignal.java"), /"sig"/);
+});
+
+test("group calls run in the apps' engine too, same protocol as lib/group-call.ts", () => {
+  const ios = read("mobile/ios/App/App/NativeCallEngine.swift");
+  const android = read("mobile/android/app/src/main/java/com/politiqueci/app/NativeCallEngine.java");
+  // channel and event of the web group engine
+  assert.match(ios, /o\.group \? "gcall-\\\(o\.callId\)" : "call-\\\(o\.callId\)"/);
+  assert.match(ios, /event: o\.group \? "g" : "sig"/);
+  assert.match(android, /\(opts\.group \? "gcall-" : "call-"\) \+ opts\.callId, opts\.group \? "g" : "sig"/);
+  // same pairs: the smaller device id makes the offers
+  assert.match(ios, /polite: o\.deviceId > device/);
+  assert.match(android, /o\.deviceId\.compareTo\(device\) > 0/);
+  // goodbye instead of hangup, and the same upload sharing
+  assert.match(ios, /send\(o\.group \? "bye" : "hangup"\)/);
+  assert.match(android, /send\(o\.group \? "bye" : "hangup", null, null\)/);
+  for (const src of [ios, android]) assert.match(src, /2_600_000 \/ n/);
+  const g = read("lib/group-call.ts");
+  assert.match(g, /if \(!this\.nativeMembers\) this\.send\("bye"\);/);
+  const p = read("app/components/call/call-provider.tsx");
+  assert.match(p, /if \(nativeCapable\.current && \(await goNativeGroup\(g, ice\)\)\) return;/);
+  assert.match(p, /g\.setNativeMembers\(n\.members \?\? \[\]\)/);
+  assert.match(read("app/components/call/group-parts.tsx"), /data-native-video=\{tile\.me \? "local" : `g:\$\{tile\.device\}`\}/);
+  assert.match(read("app/components/call/native-slots.ts"), /nativeRtc\.layout\(remote, local, mini, group\)/);
+});

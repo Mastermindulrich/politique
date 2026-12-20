@@ -1,5 +1,6 @@
 "use client";
 
+import { shareLink } from "@/lib/native-media";
 import { ContextNoteBox } from "./context-note";
 import Link from "next/link";
 import { joinHref } from "@/lib/join";
@@ -294,9 +295,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   }
   async function shareElsewhere() {
     const url = `${window.location.origin}${href}`;
-    if (navigator.share) {
-      try { await navigator.share({ url, text: body.text.slice(0, 120) }); return; } catch { /* cancelled */ }
-    }
+    if ((await shareLink({ url, text: body.text.slice(0, 120) })) !== "none") return;
     try {
       await navigator.clipboard.writeText(url);
       toast({ text: t.post.copied });

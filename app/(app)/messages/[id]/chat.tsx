@@ -21,6 +21,7 @@ import type { DmAttachment, DmGif, DmMedia, FeedPost, Message, MessageReaction }
 import { MessageAttachments } from "./attachments";
 import { PhotoViewer } from "@/app/components/ui/photo-viewer";
 import { prepareSave, savePhoto } from "@/lib/save-photo";
+import { nativeMediaAvailable, pickNative } from "@/lib/native-media";
 import { TypingBubble } from "./typing";
 import { ComposerPanel, type PanelTab } from "./composer-panel";
 import { ReactionChips, ReactionDetails, ReactionMenu } from "./reactions";
@@ -220,6 +221,11 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const libraryRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  /** The app's own picker sizes photos on the phone (standard or HD), as WhatsApp does. */
+  const [nativeMedia, setNativeMedia] = useState(false);
+  useEffect(() => {
+    void nativeMediaAvailable().then(setNativeMedia);
+  }, []);
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const [typing, setTyping] = useState<Record<string, Typing>>({});
   const [canVoice, setCanVoice] = useState(false);
@@ -571,6 +577,13 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     if (others.every((id) => reached(delivered[id], iso) || reached(reads[id], iso))) return "delivered";
     return "sent";
   };
+
+  /** Photos from the app's picker, already sized on the phone, then the review screen; the page's picker without the app. */
+  async function pickPhotos(hd: boolean) {
+    const files = await pickNative({ limit: Math.max(1, DM_MAX_FILES - drafts.length), hd });
+    if (files === null) libraryRef.current?.click();
+    else if (files.length) void addFiles(files, true);
+  }
 
   async function addFiles(list: FileList | File[] | null, review = false) {
     setMenu(false);
@@ -1303,9 +1316,10 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
         )}
 
         <Sheet open={menu && !recording} onClose={() => setMenu(false)} label={t.messages.attach}>
-          <div className="grid grid-cols-3 gap-2 px-3 pb-2 pt-1" role="menu">
+          <div className={`grid ${nativeMedia && touch ? "grid-cols-4" : "grid-cols-3"} gap-2 px-3 pb-2 pt-1`} role="menu">
             {[
-              { icon: <I.image className="h-6 w-6" />, label: t.messages.library, on: () => libraryRef.current?.click(), show: true },
+              { icon: <I.image className="h-6 w-6" />, label: t.messages.library, on: () => void pickPhotos(false), show: true },
+              { icon: <span className="text-[13px] font-black tracking-tight">HD</span>, label: t.messages.libraryHd, on: () => void pickPhotos(true), show: nativeMedia },
               { icon: <I.camera className="h-6 w-6" />, label: t.messages.camera, on: () => cameraRef.current?.click(), show: touch },
               { icon: <I.file className="h-6 w-6" />, label: t.messages.file, on: () => fileRef.current?.click(), show: true },
             ].filter((x) => x.show).map((x) => (
@@ -1595,7 +1609,11 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
             lang={lang}
             onClose={() => setViewing(null)}
             onShow={(i) => prepareSave(urls[shown[i].path], shown[i].name)}
-            onSave={(i) => void savePhoto(urls[shown[i].path], shown[i].name, lang).then((r) => { if (r === "failed") setError(t.common.error); })}
+            onSave={(i) => void savePhoto(urls[shown[i].path], shown[i].name, lang).then((r) => {
+              if (r === "saved") haptic("success");
+              else if (r === "denied") setError(lang === "fr" ? "Autorisez POLITIQUE à ajouter des photos (Réglages du téléphone), puis réessayez." : "Allow POLITIQUE to add photos (phone Settings), then try again.");
+              else if (r === "failed") setError(t.common.error);
+            })}
             saveLabel={t.messages.download}
           />
         );
