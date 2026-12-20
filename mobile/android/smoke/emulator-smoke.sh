@@ -25,6 +25,8 @@ note() { echo "$*" | tee -a "$OUT/summary.txt"; }
 fail() { note "FAIL: $*"; FAILS=$((FAILS + 1)); }
 shot() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null || true; }
 pid() { adb shell pidof "$PKG" 2>/dev/null | tr -d '\r'; }
+# Whether one of the app's screens is the one in front (Android 10+ topResumedActivity, older mResumedActivity).
+front() { adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -m1 -E "topResumedActivity|mResumedActivity" | grep -q "$PKG/"; }
 
 # What the page in the web view shows: the debug build allows Chrome's remote debugging, which
 # lists the page's address and title.
@@ -54,7 +56,7 @@ wait_page() {
   local want="$1" limit="$2" i json=""
   for i in $(seq 1 "$limit"); do
     json=$(page)
-    if echo "$json" | grep -q "\"url\": *\"[^\"]*$want"; then echo "$json"; return 0; fi
+    if echo "$json" | grep -qE "\"url\": *\"[^\"]*$want"; then echo "$json"; return 0; fi
     sleep 1
   done
   echo "$json"
@@ -236,12 +238,43 @@ sleep 2
 shot 04-publier
 
 note "== Back"
+# The emulator is signed out, so the "post" shortcut above lands on /rejoindre, a visitor's first
+# screen (an exit in app/components/shell/edge-back.tsx): one back there must put the app aside, its
+# process alive (Android's rule for a root screen, as in WhatsApp or Gmail), never close it.
+BEFORE_URL=$(page | grep -m1 '"url"' | tr -d ' ,')
 adb shell input keyevent KEYCODE_BACK
 sleep 2
 shot 05-after-back
-# One back from the composer opened by "Publier" closes it inside the page: the app stays open.
-[ -n "$(pid)" ] || fail "the app closed on one back from the composer (the page should close the composer)"
-note "after one back: $(page | grep -m1 '"url"' | tr -d ' ,')"
+[ -n "$(pid)" ] || fail "the app's process ended on one back from $BEFORE_URL (it should only step aside)"
+if echo "$BEFORE_URL" | grep -qE 'politique-ci\.com/(rejoindre|accueil)?([?"]|$)'; then
+  front && fail "one back on the first screen ($BEFORE_URL) left the app in front (it should step aside)"
+  note "after one back from the first screen: app aside, process alive"
+else
+  front || fail "one back from $BEFORE_URL put the app aside (that screen has something behind it)"
+  note "after one back from $BEFORE_URL: $(page | grep -m1 '"url"' | tr -d ' ,')"
+fi
+
+# A screen opened from a link with nothing behind it in this visit (/connexion): back goes to the
+# home screen inside the app (edge-back.tsx, behindHere -> /accueil, a visitor's /rejoindre) and
+# keeps the app in front; only the next back puts it aside.
+adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/connexion" -n "$PKG/.MainActivity" > "$OUT/back-start.txt" 2>&1
+if wait_page "politique-ci.com/connexion" 30 > /dev/null; then
+  sleep 3
+  adb shell input keyevent KEYCODE_BACK
+  if JSON=$(wait_page "politique-ci.com/(rejoindre|accueil)" 15); then
+    front || fail "one back from /connexion put the app aside (it should go to the home screen)"
+    note "back from /connexion: ok ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+  else
+    fail "one back from /connexion did not reach the home screen ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+  fi
+  shot 05b-back-from-connexion
+  adb shell input keyevent KEYCODE_BACK
+  sleep 2
+  front && fail "back on the home screen after /connexion left the app in front (it should step aside)"
+  [ -n "$(pid)" ] || fail "the app's process ended on back from the home screen (it should only step aside)"
+else
+  fail "the link https://www.politique-ci.com/connexion did not open in the app"
+fi
 for i in 1 2 3 4; do adb shell input keyevent KEYCODE_BACK; sleep 1; done
 sleep 2
 [ -n "$(pid)" ] || fail "the app process ended after back on the first screen (it should only step aside)"
