@@ -31,6 +31,23 @@ ime_shown() { adb shell dumpsys input_method 2>/dev/null | tr -d '\r' | grep -qE
 # What has Android's focus (the window a key goes to), written next to a failure that involves back.
 focus() { adb shell dumpsys window 2>/dev/null | tr -d '\r' | grep -m1 -E "mCurrentFocus" | sed 's/^ *//'; }
 front() { adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -m1 -E "topResumedActivity|mResumedActivity" | grep -q "$PKG/"; }
+# Another app's "isn't responding" dialog (the emulator's launcher on a slow runner, pixel runs of
+# 2026-12-19/20) takes the focus and swallows every key, whatever the app does. Close that app so
+# Android removes its dialog; never this app (its own ANRs must stay visible and fail the run).
+clear_foreign_anr() {
+  local f other
+  f=$(focus)
+  case "$f" in
+    *"Application Not Responding: $PKG"*) return ;;
+    *"Application Not Responding: "*)
+      other=$(echo "$f" | sed -E 's/.*Application Not Responding: ([A-Za-z0-9._]+).*/\1/')
+      note "  (closed $other: its 'not responding' dialog had the focus)"
+      adb shell am force-stop "$other" >/dev/null 2>&1 || true
+      sleep 2 ;;
+  esac
+}
+# The back key, as a finger's back gesture sends it, once no other app's dialog stands in front.
+back() { clear_foreign_anr; adb shell input keyevent KEYCODE_BACK; }
 
 # What the page in the web view shows: the debug build allows Chrome's remote debugging, which
 # lists the page's address and title.
@@ -250,7 +267,7 @@ note "== Back"
 # screen (an exit in app/components/shell/edge-back.tsx): one back there must put the app aside, its
 # process alive (Android's rule for a root screen, as in WhatsApp or Gmail), never close it.
 BEFORE_URL=$(page | grep -m1 '"url"' | tr -d ' ,')
-adb shell input keyevent KEYCODE_BACK
+back
 sleep 2
 shot 05-after-back
 [ -n "$(pid)" ] || fail "the app's process ended on one back from $BEFORE_URL (it should only step aside)"
@@ -270,7 +287,7 @@ fi
 adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/confidentialite" -n "$PKG/.MainActivity" > "$OUT/back-start.txt" 2>&1
 if wait_page "politique-ci.com/confidentialite" 30 > /dev/null; then
   sleep 3
-  adb shell input keyevent KEYCODE_BACK
+  back
   if JSON=$(wait_page "politique-ci.com/(rejoindre|accueil)" 15); then
     front || fail "one back from /confidentialite put the app aside (it should go to the home screen)"
     note "back from /confidentialite: ok ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
@@ -278,14 +295,14 @@ if wait_page "politique-ci.com/confidentialite" 30 > /dev/null; then
     fail "one back from /confidentialite did not reach the home screen ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'); $(focus))"
   fi
   shot 05b-back-from-confidentialite
-  adb shell input keyevent KEYCODE_BACK
+  back
   sleep 2
   front && fail "back on the home screen after /confidentialite left the app in front (it should step aside)"
   [ -n "$(pid)" ] || fail "the app's process ended on back from the home screen (it should only step aside)"
 else
   fail "the link https://www.politique-ci.com/confidentialite did not open in the app"
 fi
-for i in 1 2 3 4; do adb shell input keyevent KEYCODE_BACK; sleep 1; done
+for i in 1 2 3 4; do back; sleep 1; done
 sleep 2
 [ -n "$(pid)" ] || fail "the app process ended after back on the first screen (it should only step aside)"
 shot 06-back-to-home-screen
@@ -298,7 +315,7 @@ if wait_page "politique-ci.com/connexion" 30 > /dev/null; then
   sleep 3
   if ime_shown; then
     shot 05c-connexion-keyboard
-    adb shell input keyevent KEYCODE_BACK
+    back
     sleep 2
     # The screen kept, and the next back going home (below), show this back went to the keyboard. Not
     # read again from the input service: on Android 15 its flags can stay set after the keyboard hid.
@@ -308,11 +325,11 @@ if wait_page "politique-ci.com/connexion" 30 > /dev/null; then
     adb shell dumpsys input_method > "$OUT/input-method-connexion.txt" 2>&1 || true
     note "keyboard not reported open on /connexion (input service dump kept as input-method-connexion.txt)"
   fi
-  adb shell input keyevent KEYCODE_BACK
+  back
   # Undetected keyboard: that back only closed it; the screen's own back is the next one.
   if ! JSON=$(wait_page "politique-ci.com/(rejoindre|accueil)" 6) && echo "$JSON" | grep -q '"url": *"[^"]*politique-ci.com/connexion'; then
     note "back on /connexion kept the screen (keyboard closed, not reported): one more back"
-    adb shell input keyevent KEYCODE_BACK
+    back
   fi
   if JSON=$(wait_page "politique-ci.com/(rejoindre|accueil)" 15); then
     note "next back from /connexion: ok ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
@@ -336,7 +353,7 @@ if JSON=$(wait_page "inscription" 30) && command -v node >/dev/null; then
   note "sheet open: $BEFORE"
   shot 06b-sheet-open
   if echo "$BEFORE" | grep -q '"dialogs":[1-9]'; then
-    adb shell input keyevent KEYCODE_BACK
+    back
     sleep 3
     shot 06c-sheet-closed
     [ -n "$(pid)" ] || fail "the app closed on back from a sheet (the page should close the sheet)"
@@ -367,7 +384,7 @@ note "$(grep -E 'Status|Activity|Error|Warning' "$OUT/share.txt" | tr '\n' ' ')"
 FOCUS=$(adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' | head -2)
 note "focus: $FOCUS"
 echo "$FOCUS" | grep -q ShareActivity || fail "the share sheet is not on screen"
-adb shell input keyevent KEYCODE_BACK
+back
 sleep 1
 
 note "== Broken share from another app (signed in)"
@@ -398,7 +415,7 @@ else
   else
     echo "$FOCUS" | grep -q ShareActivity || { fail "broken share (list): the sheet is not on screen"; note "focus: $FOCUS"; }
   fi
-  adb shell input keyevent KEYCODE_BACK
+  back
   sleep 1
   adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
   adb shell am start -W -a android.intent.action.SEND -t "'image/jpeg'" --es android.intent.extra.STREAM "not-a-photo" --es android.intent.extra.TEXT "'Texte seul'" -n "$PKG/.ShareActivity" > "$OUT/share-broken-2.txt" 2>&1
@@ -407,7 +424,7 @@ else
   note "one: $(grep -E 'Status|Activity|Error|Warning|Exception' "$OUT/share-broken-2.txt" | tr '\n' ' ')"
   FOCUS=$(adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' | head -2)
   echo "$FOCUS" | grep -q ShareActivity || { fail "broken share (one): the sheet is not on screen"; note "focus: $FOCUS"; }
-  adb shell input keyevent KEYCODE_BACK
+  back
   sleep 1
   [ -n "$(pid)" ] || fail "broken share: the app's process is gone"
   if [ "$FAILS" = "$BROKEN" ]; then note "broken shares: the sheet stayed open both times"; fi
@@ -445,9 +462,9 @@ else
       fail "share sheet: ticking the feed did not turn the button into Post ($(echo "$BUTTON" | grep -oE '(text|enabled)="[^"]*"' | tr '\n' ' '))"
     fi
   fi
-  adb shell input keyevent KEYCODE_BACK
+  back
   sleep 1
-  adb shell input keyevent KEYCODE_BACK
+  back
   sleep 1
 fi
 # Signed out again, as for every other step.
