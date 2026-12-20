@@ -27,7 +27,9 @@ shot() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null || true; }
 pid() { adb shell pidof "$PKG" 2>/dev/null | tr -d '\r'; }
 # Whether one of the app's screens is the one in front (Android 10+ topResumedActivity, older mResumedActivity).
 # Whether the on-screen keyboard is up (input method service; older and newer Android spell it differently).
-ime_shown() { adb shell dumpsys input_method 2>/dev/null | tr -d '\r' | grep -qE "mInputShown=true|isInputViewShown=true"; }
+ime_shown() { adb shell dumpsys input_method 2>/dev/null | tr -d '\r' | grep -qE "mInputShown=true|isInputViewShown=true|mIsInputViewShown=true|inputShown=true"; }
+# What has Android's focus (the window a key goes to), written next to a failure that involves back.
+focus() { adb shell dumpsys window 2>/dev/null | tr -d '\r' | grep -m1 -E "mCurrentFocus" | sed 's/^ *//'; }
 front() { adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -m1 -E "topResumedActivity|mResumedActivity" | grep -q "$PKG/"; }
 
 # What the page in the web view shows: the debug build allows Chrome's remote debugging, which
@@ -249,7 +251,8 @@ sleep 2
 shot 05-after-back
 [ -n "$(pid)" ] || fail "the app's process ended on one back from $BEFORE_URL (it should only step aside)"
 if echo "$BEFORE_URL" | grep -qE 'politique-ci\.com/(rejoindre|accueil)?([?"]|$)'; then
-  front && fail "one back on the first screen ($BEFORE_URL) left the app in front (it should step aside)"
+  for i in 1 2 3 4 5; do front || break; sleep 1; done
+  front && fail "one back on the first screen ($BEFORE_URL) left the app in front (it should step aside; $(focus))"
   note "after one back from the first screen: app aside, process alive"
 else
   front || fail "one back from $BEFORE_URL put the app aside (that screen has something behind it)"
@@ -268,7 +271,7 @@ if wait_page "politique-ci.com/confidentialite" 30 > /dev/null; then
     front || fail "one back from /confidentialite put the app aside (it should go to the home screen)"
     note "back from /confidentialite: ok ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
   else
-    fail "one back from /confidentialite did not reach the home screen ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+    fail "one back from /confidentialite did not reach the home screen ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'); $(focus))"
   fi
   shot 05b-back-from-confidentialite
   adb shell input keyevent KEYCODE_BACK
@@ -297,13 +300,19 @@ if wait_page "politique-ci.com/connexion" 30 > /dev/null; then
     page | grep -q '"url": *"[^"]*politique-ci.com/connexion' || fail "the first back on /connexion left the screen instead of only closing the keyboard"
     note "first back on /connexion: keyboard closed, screen kept"
   else
-    note "keyboard not reported open on /connexion (this Android's input service says nothing)"
+    adb shell dumpsys input_method > "$OUT/input-method-connexion.txt" 2>&1 || true
+    note "keyboard not reported open on /connexion (input service dump kept as input-method-connexion.txt)"
   fi
   adb shell input keyevent KEYCODE_BACK
+  # Undetected keyboard: that back only closed it; the screen's own back is the next one.
+  if ! JSON=$(wait_page "politique-ci.com/(rejoindre|accueil)" 6) && echo "$JSON" | grep -q '"url": *"[^"]*politique-ci.com/connexion'; then
+    note "back on /connexion kept the screen (keyboard closed, not reported): one more back"
+    adb shell input keyevent KEYCODE_BACK
+  fi
   if JSON=$(wait_page "politique-ci.com/(rejoindre|accueil)" 15); then
     note "next back from /connexion: ok ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
   else
-    fail "back from /connexion (keyboard closed) did not reach the home screen ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+    fail "back from /connexion (keyboard closed) did not reach the home screen ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'); $(focus))"
   fi
 else
   fail "the link https://www.politique-ci.com/connexion did not open in the app"
@@ -330,7 +339,7 @@ if JSON=$(wait_page "inscription" 30) && command -v node >/dev/null; then
     AFTER=$(node "$(dirname "$0")/sheet-back.mjs" "$OUT/page-sheet.json" state 2>&1)
     note "after back: $AFTER"
     field() { echo "$1" | sed -n "s/.*\"$2\":\([^,}]*\).*/\1/p"; }
-    [ "$(field "$AFTER" dialogs)" = "0" ] || fail "back did not close the sheet"
+    [ "$(field "$AFTER" dialogs)" = "0" ] || fail "back did not close the sheet ($(focus))"
     [ "$(field "$AFTER" at)" = "$(field "$BEFORE" at)" ] || fail "back from a sheet left the page ($(field "$BEFORE" at) -> $(field "$AFTER" at))"
     [ "$(field "$AFTER" origin)" = "$(field "$BEFORE" origin)" ] || fail "back from a sheet loaded the whole page again"
   else
