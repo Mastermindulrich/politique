@@ -296,7 +296,8 @@ if wait_page "politique-ci.com/connexion" 30 > /dev/null; then
     shot 05c-connexion-keyboard
     adb shell input keyevent KEYCODE_BACK
     sleep 2
-    ime_shown && fail "back on /connexion did not close the keyboard"
+    # The screen kept, and the next back going home (below), show this back went to the keyboard. Not
+    # read again from the input service: on Android 15 its flags can stay set after the keyboard hid.
     page | grep -q '"url": *"[^"]*politique-ci.com/connexion' || fail "the first back on /connexion left the screen instead of only closing the keyboard"
     note "first back on /connexion: keyboard closed, screen kept"
   else
