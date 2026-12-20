@@ -3,6 +3,8 @@ import { site } from "@/lib/content";
 import { library } from "@/lib/library";
 import { showcases } from "@/lib/communes";
 import { demarches } from "@/lib/demarches";
+import { pharmacyCommunes } from "@/lib/data/everyday";
+import { PHARMACIES_PATH } from "@/lib/pharmacy-meta";
 import { readAll } from "@/lib/supabase/read-all";
 import { createPublicClient, supabaseConfigured } from "@/lib/supabase/server";
 
@@ -33,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/demarches", 0.9),
     page("/demarches/emplois", 0.8, "daily"),
     page("/demarches/elections", 0.6, "monthly"),
+    page(PHARMACIES_PATH, 0.8, "daily"),
     page("/bibliotheque", 0.7),
     page("/regles", 0.3, "monthly"),
     page("/confidentialite", 0.3, "monthly"),
@@ -45,20 +48,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 async function fromDatabase(): Promise<MetadataRoute.Sitemap> {
   if (!supabaseConfigured) return [];
+  const now = new Date();
   try {
     const db = createPublicClient();
     // Abidjan is on UTC: an offer whose deadline was yesterday is out even before the daily close.
     const today = new Date().toISOString().slice(0, 10);
     // Read whole, page by page: one request stops at 1,000 rows (600 open offers were missing).
-    const [officials, jobs] = await Promise.all([
+    const [officials, jobs, towns] = await Promise.all([
       readAll((from, to) => db.from("officials").select("id, updated_at").order("full_name").order("id").range(from, to), { max: 10_000 }),
       readAll((from, to) => db.from("opportunities").select("id, created_at").eq("status", "open").eq("is_hidden", false).or(`deadline.is.null,deadline.gte.${today}`).order("created_at", { ascending: false }).order("id").range(from, to), { max: 20_000 }),
+      // Each town with pharmacies on duty this week has its own page (lib/pharmacy-meta.ts).
+      pharmacyCommunes(db).catch(() => new Map<number, number>()),
     ]);
     const out: MetadataRoute.Sitemap = [];
     for (const o of (officials.data ?? []) as { id: string; updated_at: string | null }[])
       out.push({ url: `${site.origin}/elus/${o.id}`, lastModified: o.updated_at ? new Date(o.updated_at) : undefined, changeFrequency: "weekly", priority: 0.6 });
     for (const j of (jobs.data ?? []) as { id: string; created_at: string }[])
       out.push({ url: `${site.origin}/demarches/emplois/${j.id}`, lastModified: new Date(j.created_at), changeFrequency: "weekly", priority: 0.5 });
+    for (const id of [...towns.keys()].sort((a, b) => a - b))
+      out.push({ url: `${site.origin}${PHARMACIES_PATH}?commune=${id}`, lastModified: now, changeFrequency: "daily", priority: 0.7 });
     return out;
   } catch {
     return [];
