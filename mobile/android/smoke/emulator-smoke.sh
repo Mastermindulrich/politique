@@ -25,6 +25,12 @@ note() { echo "$*" | tee -a "$OUT/summary.txt"; }
 fail() { note "FAIL: $*"; FAILS=$((FAILS + 1)); }
 shot() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null || true; }
 pid() { adb shell pidof "$PKG" 2>/dev/null | tr -d '\r'; }
+# Whether one of the app's screens is the one in front (Android 10+ topResumedActivity, older mResumedActivity).
+# Whether the on-screen keyboard is up (input method service; older and newer Android spell it differently).
+ime_shown() { adb shell dumpsys input_method 2>/dev/null | tr -d '\r' | grep -qE "mInputShown=true|isInputViewShown=true|mIsInputViewShown=true|inputShown=true"; }
+# What has Android's focus (the window a key goes to), written next to a failure that involves back.
+focus() { adb shell dumpsys window 2>/dev/null | tr -d '\r' | grep -m1 -E "mCurrentFocus" | sed 's/^ *//'; }
+front() { adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -m1 -E "topResumedActivity|mResumedActivity" | grep -q "$PKG/"; }
 
 # What the page in the web view shows: the debug build allows Chrome's remote debugging, which
 # lists the page's address and title.
@@ -54,7 +60,7 @@ wait_page() {
   local want="$1" limit="$2" i json=""
   for i in $(seq 1 "$limit"); do
     json=$(page)
-    if echo "$json" | grep -q "\"url\": *\"[^\"]*$want"; then echo "$json"; return 0; fi
+    if echo "$json" | grep -qE "\"url\": *\"[^\"]*$want"; then echo "$json"; return 0; fi
     sleep 1
   done
   echo "$json"
@@ -236,16 +242,82 @@ sleep 2
 shot 04-publier
 
 note "== Back"
+# The emulator is signed out, so the "post" shortcut above lands on /rejoindre, a visitor's first
+# screen (an exit in app/components/shell/edge-back.tsx): one back there must put the app aside, its
+# process alive (Android's rule for a root screen, as in WhatsApp or Gmail), never close it.
+BEFORE_URL=$(page | grep -m1 '"url"' | tr -d ' ,')
 adb shell input keyevent KEYCODE_BACK
 sleep 2
 shot 05-after-back
-# One back from the composer opened by "Publier" closes it inside the page: the app stays open.
-[ -n "$(pid)" ] || fail "the app closed on one back from the composer (the page should close the composer)"
-note "after one back: $(page | grep -m1 '"url"' | tr -d ' ,')"
+[ -n "$(pid)" ] || fail "the app's process ended on one back from $BEFORE_URL (it should only step aside)"
+if echo "$BEFORE_URL" | grep -qE 'politique-ci\.com/(rejoindre|accueil)?([?"]|$)'; then
+  for i in 1 2 3 4 5; do front || break; sleep 1; done
+  front && fail "one back on the first screen ($BEFORE_URL) left the app in front (it should step aside; $(focus))"
+  note "after one back from the first screen: app aside, process alive"
+else
+  front || fail "one back from $BEFORE_URL put the app aside (that screen has something behind it)"
+  note "after one back from $BEFORE_URL: $(page | grep -m1 '"url"' | tr -d ' ,')"
+fi
+
+# A screen opened from a link with nothing behind it in this visit (/confidentialite): back goes to
+# the home screen inside the app (edge-back.tsx, behindHere -> /accueil, a visitor's /rejoindre) and
+# keeps the app in front; only the next back puts it aside. A page with no text field on purpose:
+# on /connexion the field takes the focus, and Android's first back only closes the keyboard.
+adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/confidentialite" -n "$PKG/.MainActivity" > "$OUT/back-start.txt" 2>&1
+if wait_page "politique-ci.com/confidentialite" 30 > /dev/null; then
+  sleep 3
+  adb shell input keyevent KEYCODE_BACK
+  if JSON=$(wait_page "politique-ci.com/(rejoindre|accueil)" 15); then
+    front || fail "one back from /confidentialite put the app aside (it should go to the home screen)"
+    note "back from /confidentialite: ok ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+  else
+    fail "one back from /confidentialite did not reach the home screen ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'); $(focus))"
+  fi
+  shot 05b-back-from-confidentialite
+  adb shell input keyevent KEYCODE_BACK
+  sleep 2
+  front && fail "back on the home screen after /confidentialite left the app in front (it should step aside)"
+  [ -n "$(pid)" ] || fail "the app's process ended on back from the home screen (it should only step aside)"
+else
+  fail "the link https://www.politique-ci.com/confidentialite did not open in the app"
+fi
 for i in 1 2 3 4; do adb shell input keyevent KEYCODE_BACK; sleep 1; done
 sleep 2
 [ -n "$(pid)" ] || fail "the app process ended after back on the first screen (it should only step aside)"
 shot 06-back-to-home-screen
+
+note "== Back with the keyboard open"
+# /connexion puts the focus in its field, so the keyboard opens: Android's first back closes the
+# keyboard only (the screen stays), the next one goes back to the home screen inside the app.
+adb shell am start -W -a android.intent.action.VIEW -d "https://www.politique-ci.com/connexion" -n "$PKG/.MainActivity" > "$OUT/back-kb-start.txt" 2>&1
+if wait_page "politique-ci.com/connexion" 30 > /dev/null; then
+  sleep 3
+  if ime_shown; then
+    shot 05c-connexion-keyboard
+    adb shell input keyevent KEYCODE_BACK
+    sleep 2
+    # The screen kept, and the next back going home (below), show this back went to the keyboard. Not
+    # read again from the input service: on Android 15 its flags can stay set after the keyboard hid.
+    page | grep -q '"url": *"[^"]*politique-ci.com/connexion' || fail "the first back on /connexion left the screen instead of only closing the keyboard"
+    note "first back on /connexion: keyboard closed, screen kept"
+  else
+    adb shell dumpsys input_method > "$OUT/input-method-connexion.txt" 2>&1 || true
+    note "keyboard not reported open on /connexion (input service dump kept as input-method-connexion.txt)"
+  fi
+  adb shell input keyevent KEYCODE_BACK
+  # Undetected keyboard: that back only closed it; the screen's own back is the next one.
+  if ! JSON=$(wait_page "politique-ci.com/(rejoindre|accueil)" 6) && echo "$JSON" | grep -q '"url": *"[^"]*politique-ci.com/connexion'; then
+    note "back on /connexion kept the screen (keyboard closed, not reported): one more back"
+    adb shell input keyevent KEYCODE_BACK
+  fi
+  if JSON=$(wait_page "politique-ci.com/(rejoindre|accueil)" 15); then
+    note "next back from /connexion: ok ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'))"
+  else
+    fail "back from /connexion (keyboard closed) did not reach the home screen ($(echo "$JSON" | grep -m1 '"url"' | tr -d ' ,'); $(focus))"
+  fi
+else
+  fail "the link https://www.politique-ci.com/connexion did not open in the app"
+fi
 
 note "== Back closes a sheet, without loading the page again"
 # A sheet is a step in the page's history; Android's back takes it out (lib/back.ts). The sheet
@@ -268,7 +340,7 @@ if JSON=$(wait_page "inscription" 30) && command -v node >/dev/null; then
     AFTER=$(node "$(dirname "$0")/sheet-back.mjs" "$OUT/page-sheet.json" state 2>&1)
     note "after back: $AFTER"
     field() { echo "$1" | sed -n "s/.*\"$2\":\([^,}]*\).*/\1/p"; }
-    [ "$(field "$AFTER" dialogs)" = "0" ] || fail "back did not close the sheet"
+    [ "$(field "$AFTER" dialogs)" = "0" ] || fail "back did not close the sheet ($(focus))"
     [ "$(field "$AFTER" at)" = "$(field "$BEFORE" at)" ] || fail "back from a sheet left the page ($(field "$BEFORE" at) -> $(field "$AFTER" at))"
     [ "$(field "$AFTER" origin)" = "$(field "$BEFORE" origin)" ] || fail "back from a sheet loaded the whole page again"
   else
