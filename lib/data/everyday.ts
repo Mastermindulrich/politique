@@ -12,6 +12,34 @@ export async function activeAlerts(supabase: SupabaseClient, communeId: number |
   return (data ?? []) as CommuneAlert[];
 }
 
+type WeekKey = Pick<Pharmacy, "source_url" | "source_label" | "starts_on">;
+
+/**
+ * Keeps only the rows of the list in force now: of each list (Abidjan, interior) its newest week.
+ * `weeks` must cover the whole list, never just the rows a filter matched (a commune or a search
+ * word): on Saturday both last week's and the new week's rows are in the window, and a filter
+ * that only matched last week's must give nothing, not pharmacies that are no longer on duty.
+ */
+export function keepNewestWeek<T extends WeekKey>(rows: T[], weeks: WeekKey[]): T[] {
+  const newest = new Map<string, string>();
+  for (const r of weeks) {
+    const k = r.source_url ?? r.source_label;
+    if ((newest.get(k) ?? "") < r.starts_on) newest.set(k, r.starts_on);
+  }
+  return rows.filter((r) => newest.get(r.source_url ?? r.source_label) === r.starts_on);
+}
+
+/** The rows that may be in force today: last week's still runs until Saturday 8 AM. */
+function inWindow<Q extends { lte: (c: string, v: string) => Q; gte: (c: string, v: string) => Q }>(q: Q): Q {
+  const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+  return q.lte("starts_on", today()).gte("ends_on", yesterday);
+}
+
+/** Which week of each list is the newest one (over the whole list). */
+function pharmacyWeeks(supabase: SupabaseClient) {
+  return inWindow(supabase.from("pharmacies_garde").select("source_url,source_label,starts_on")).order("starts_on", { ascending: false }).limit(1000);
+}
+
 /**
  * The on-duty pharmacies in force now, for one commune or all. A week's list runs Saturday 8 AM
  * to the next Saturday 8 AM but is published as "Saturday to Friday"; until the new list is in,
@@ -19,23 +47,29 @@ export async function activeAlerts(supabase: SupabaseClient, communeId: number |
  * after). Of each list (Abidjan, interior) only its newest week is kept.
  */
 export async function pharmaciesNow(supabase: SupabaseClient, communeId: number | null): Promise<Pharmacy[]> {
-  const d = today();
-  const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
-  let q = supabase.from("pharmacies_garde").select("*").lte("starts_on", d).gte("ends_on", yesterday);
+  let q = inWindow(supabase.from("pharmacies_garde").select("*"));
   if (communeId) q = q.eq("commune_id", communeId);
-  // The newest week of each list is decided over the whole list, not the commune's rows: a commune
-  // with no pharmacy on duty this week must show none, not last week's.
-  const weeks = communeId
-    ? supabase.from("pharmacies_garde").select("source_url,source_label,starts_on").lte("starts_on", d).gte("ends_on", yesterday).order("starts_on", { ascending: false }).limit(600)
-    : null;
-  const [{ data }, w] = await Promise.all([q.order("zone").order("name").limit(600), weeks]);
+  // A commune with no pharmacy on duty this week must show none, not last week's.
+  const [{ data }, w] = await Promise.all([q.order("zone").order("name").limit(600), communeId ? pharmacyWeeks(supabase) : null]);
   const rows = (data ?? []) as Pharmacy[];
-  const newest = new Map<string, string>();
-  for (const r of ((w?.data ?? rows) as Pick<Pharmacy, "source_url" | "source_label" | "starts_on">[])) {
-    const k = r.source_url ?? r.source_label;
-    if ((newest.get(k) ?? "") < r.starts_on) newest.set(k, r.starts_on);
-  }
-  return rows.filter((r) => newest.get(r.source_url ?? r.source_label) === r.starts_on);
+  return keepNewestWeek(rows, (w?.data ?? rows) as WeekKey[]);
+}
+
+/**
+ * On-duty pharmacies whose name or zone contains `like` (already stripped of PostgREST syntax),
+ * for the search bar. Same rule as the pharmacies page: only the list in force now, so a search
+ * on Saturday never offers last week's pharmacies as "on duty this week".
+ */
+export async function searchPharmacies(supabase: SupabaseClient, like: string, limit = 6) {
+  const [{ data }, w] = await Promise.all([
+    inWindow(supabase.from("pharmacies_garde").select("id, name, zone, phone, commune_id, source_url, source_label, starts_on"))
+      .or(`name.ilike.%${like}%,zone.ilike.%${like}%`)
+      .order("starts_on", { ascending: false })
+      .limit(limit * 4),
+    pharmacyWeeks(supabase),
+  ]);
+  type Hit = WeekKey & { id: string; name: string; zone: string; phone: string | null; commune_id: number | null };
+  return keepNewestWeek((data ?? []) as Hit[], (w.data ?? []) as WeekKey[]).slice(0, limit);
 }
 
 /** Which communes have an on-duty pharmacy in force now (for "nearest town with one"). */

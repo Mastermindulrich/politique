@@ -493,6 +493,29 @@ public class MainActivity extends BridgeActivity {
     void pageStarted() {
         Start.pageStarted();
         if (back != null) back.setEnabled(true);
+        // A new page load means the page that held a call is gone, and its call with it (the call
+        // lives in the page: WebRTC ends with its document). Phone apps tie the call's notification,
+        // microphone service and sound route to the call itself, so a call that no longer exists
+        // never leaves "Ongoing call" with a running timer, a screen kept on, the screen turning off
+        // against the ear or the loudspeaker forced on. The new page starts it again if it calls.
+        // (iPhone counterpart: endStrayNativeCalls in lib/native-call.ts, 2026-12-18.)
+        // A call or live run by the app's own engine is not the page's: it goes on, the way
+        // WhatsApp's call outlives its screen, and the new page shows it again.
+        if (!bubble() && CallService.isRunning() && !nativeOwnsCall()) callGone();
+    }
+
+    /** True while the app's own engine (not the page) runs a call or a live. */
+    private static boolean nativeOwnsCall() {
+        NativeCallEngine engine = NativeCallEngine.peek();
+        NativeLive live = NativeLive.peek();
+        return (engine != null && engine.active()) || (live != null && live.isOpen());
+    }
+
+    /** The page's call ended without the page saying so (page reloaded, renderer died, app closed). */
+    private void callGone() {
+        callState(false, false);
+        CallService.stop(this);
+        PolitiqueShellPlugin.releaseAudio(this);
     }
 
     // ---------------------------------------------------------------------------------------
@@ -586,10 +609,9 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onDestroy() {
         if (current.get() == this) current = new WeakReference<>(null);
-        // The page is gone, and the call with it. (A bubble never holds a call.) A call run by the
-        // app's own engine is not the page's: it goes on, and the next page shows it again.
-        NativeCallEngine engine = NativeCallEngine.peek();
-        if (!bubble() && (engine == null || !engine.active())) CallService.stop(this);
+        // The page is gone, and the call with it (a bubble never holds a call). A call or live
+        // run by the app's own engine is not the page's: it goes on, and the next page shows it.
+        if (!bubble() && CallService.isRunning() && !nativeOwnsCall()) callGone();
         super.onDestroy();
     }
 }

@@ -98,8 +98,19 @@ module.exports = {
   // Security headers everywhere (above). The service worker must always be fresh so fixes to
   // notifications reach every device.
   async headers() {
-    // Stickers and the emoji list change only with a release: phones keep them a day.
+    // Files in public/ are served by name, without the content hash Next puts on its own
+    // scripts, and Vercel's default for them is "max-age=0, must-revalidate": every visit asks
+    // the server again for each icon, guide video, PDF and effects model (a round trip each,
+    // ~0.5 s on a slow Ivorian mobile line). Big apps split their files the same way: a name
+    // that changes with the content is kept for good, a fixed name is kept a day and refreshed
+    // in the background. tests/static-cache.test.mjs checks every folder of public/ has a rule.
+    // Stickers, emoji, icons, guide pictures/videos and library PDFs change only with a release:
+    // phones keep them a day and, for a week after, show the kept copy while fetching the new one.
     const keep = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
+    // The effects runtime and models live under their version (/mediapipe/1.3.0/, MP_VERSION in
+    // lib/call-effects.ts; the models are the pinned ".../1/" files): a new version is a new
+    // address, so a phone never needs to ask again. ~4 MB the camera effects no longer re-check.
+    const forever = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
     return [
       { source: "/:path*", headers: securityHeaders },
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }, { key: "Content-Type", value: "application/javascript; charset=utf-8" }] },
@@ -107,6 +118,12 @@ module.exports = {
       { source: "/.well-known/apple-app-site-association", headers: [{ key: "Content-Type", value: "application/json" }] },
       { source: "/stickers/:path*", headers: keep },
       { source: "/emoji/:path*", headers: keep },
+      { source: "/icons/:path*", headers: keep },
+      { source: "/brand/:path*", headers: keep },
+      { source: "/guide/:path*", headers: keep },
+      // Only the files: /bibliotheque and /bibliotheque/<id> are also pages, which must stay fresh.
+      { source: "/bibliotheque/:file([^/]+\\.(?:pdf|zip))", headers: keep },
+      { source: "/mediapipe/:version(\\d+\\.\\d+\\.\\d+)/:path*", headers: forever },
     ];
   },
 };

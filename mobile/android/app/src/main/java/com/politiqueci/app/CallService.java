@@ -66,6 +66,11 @@ public class CallService extends Service {
         }
     }
 
+    /** True while a page has reported a call (the ongoing-call notification is up). */
+    static boolean isRunning() {
+        return running != null;
+    }
+
     static void stop(Context ctx) {
         if (running == null) return;
         try {
