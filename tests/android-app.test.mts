@@ -60,7 +60,7 @@ function fakeDb(tables: Record<string, (filters: unknown[][]) => unknown>) {
     const q = { table, filters: [] as unknown[][] };
     const b: Record<string, unknown> = {};
     for (const op of ["eq", "neq", "is", "in", "not", "or"]) b[op] = (...a: unknown[]) => (q.filters.push([op, ...a]), b);
-    for (const op of ["select", "limit", "order"]) b[op] = () => b;
+    for (const op of ["select", "limit", "order", "range"]) b[op] = () => b;
     b.then = (ok: (v: unknown) => unknown, ko: (e: unknown) => unknown) => {
       log.push(q);
       return Promise.resolve({ data: tables[table]?.(q.filters) ?? [], error: null }).then(ok, ko);

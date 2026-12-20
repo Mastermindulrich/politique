@@ -1,5 +1,6 @@
 import webpush from "web-push";
 import { createServiceClient } from "@/lib/supabase/server";
+import { readAll } from "@/lib/supabase/read-all";
 import { messagePreview } from "@/lib/dm-media";
 import { eventText, type GroupEvent } from "@/lib/i18n-groups";
 import { apnsConfigured, fcmConfigured, isLiveActivityEndpoint, LA_START, liveActivityPayload, NATIVE_PREFIX, sendLiveActivity, sendNative, type LiveCard } from "@/lib/native-push";
@@ -149,9 +150,10 @@ export async function dispatchNotifications(ids: string[]) {
     svc.from("notification_prefs").select("user_id, previews").in("user_id", users),
     // The newest message per conversation is the one that just arrived.
     convIds.length ? svc.from("messages").select("conversation_id, sender_id, text, media, created_at, kind, meta").in("conversation_id", convIds).is("deleted_at", null).order("created_at", { ascending: false }).limit(convIds.length * 5) : Promise.resolve({ data: [] }),
-    svc.from("notifications").select("user_id").in("user_id", users).is("read_at", null).neq("type", "message").limit(5000),
+    // Whole lists, page by page (one request stops at 1,000 rows): badges must not undercount.
+    readAll((from, to) => svc.from("notifications").select("user_id").in("user_id", users).is("read_at", null).neq("type", "message").order("id").range(from, to), { max: 20_000 }),
     // Unread conversations, counted like unread_counts() so the app icon matches the badges in the app.
-    svc.from("conversation_members").select("user_id, last_read_at, conversations!inner(last_message_at)").in("user_id", users).not("conversations.last_message_at", "is", null).limit(5000),
+    readAll((from, to) => svc.from("conversation_members").select("user_id, last_read_at, conversations!inner(last_message_at)").in("user_id", users).not("conversations.last_message_at", "is", null).order("conversation_id").order("user_id").range(from, to), { max: 20_000 }),
     // Groups: the notification is titled with the group, and says who wrote (WhatsApp's way).
     convIds.length ? svc.from("conversations").select("id, is_group, title").in("id", convIds).eq("is_group", true) : Promise.resolve({ data: [] }),
   ]);

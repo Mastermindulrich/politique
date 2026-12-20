@@ -158,6 +158,11 @@ export function daysLeft(deadline: string | null, now = new Date()) {
   if (!deadline) return null;
   return Math.round((new Date(`${deadline}T12:00:00Z`).getTime() - Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 12)) / 86_400_000);
 }
+/** Still taking applications: open, and its deadline (if any) not passed. */
+export function offerOpen(o: { status: string; deadline: string | null }, now = new Date()) {
+  const left = daysLeft(o.deadline, now);
+  return o.status === "open" && (left === null || left >= 0);
+}
 /** A phone number inside a contact line, as a tel: link, when there is one. */
 export function contactPhone(contact: string | null) {
   const m = (contact ?? "").match(/(?:\+?225[\s.-]?)?(?:\d[\s.-]?){10}/);

@@ -1,4 +1,5 @@
 import type { Db as SupabaseClient } from "@/lib/supabase/schema";
+import { readAll } from "@/lib/supabase/read-all";
 
 /**
  * Replying to a message, or marking a conversation read, straight from a phone notification, with
@@ -87,7 +88,7 @@ export async function markReadFor(db: SupabaseClient, uid: string, cid: string):
 export async function badgeFor(db: SupabaseClient, uid: string): Promise<number | null> {
   const [n, convs] = await Promise.all([
     db.from("notifications").select("id", { count: "exact", head: true }).eq("user_id", uid).is("read_at", null).neq("type", "message"),
-    db.from("conversation_members").select("last_read_at, conversations!inner(last_message_at)").eq("user_id", uid).not("conversations.last_message_at", "is", null).limit(5000),
+    readAll((from, to) => db.from("conversation_members").select("last_read_at, conversations!inner(last_message_at)").eq("user_id", uid).not("conversations.last_message_at", "is", null).order("conversation_id").range(from, to), { max: 10_000 }),
   ]);
   if (n.error || convs.error) return null;
   type Row = { last_read_at: string | null; conversations: { last_message_at: string | null } | { last_message_at: string | null }[] | null };
@@ -144,7 +145,7 @@ export async function shareTargets(db: SupabaseClient, uid: string, opts: { max?
   if (!convs.length) return [];
 
   const ids = convs.map((c) => c.id);
-  const { data: members } = await db.from("conversation_members").select("conversation_id, user_id").in("conversation_id", ids).neq("user_id", uid).is("left_at", null).limit(3000);
+  const { data: members } = await readAll<{ conversation_id: string; user_id: string }>((from, to) => db.from("conversation_members").select("conversation_id, user_id").in("conversation_id", ids).neq("user_id", uid).is("left_at", null).order("conversation_id").order("user_id").range(from, to), { max: 10_000 });
   const others = new Map<string, string[]>();
   for (const m of (members ?? []) as { conversation_id: string; user_id: string }[]) others.set(m.conversation_id, [...(others.get(m.conversation_id) ?? []), m.user_id]);
   const people = new Map<string, { display_name: string; avatar_url: string | null; handle?: string | null }>();

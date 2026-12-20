@@ -3,6 +3,7 @@ import { site } from "@/lib/content";
 import { library } from "@/lib/library";
 import { showcases } from "@/lib/communes";
 import { demarches } from "@/lib/demarches";
+import { readAll } from "@/lib/supabase/read-all";
 import { createPublicClient, supabaseConfigured } from "@/lib/supabase/server";
 
 // Rebuilt at most once an hour: new élus and job offers reach Google without a deploy.
@@ -46,9 +47,12 @@ async function fromDatabase(): Promise<MetadataRoute.Sitemap> {
   if (!supabaseConfigured) return [];
   try {
     const db = createPublicClient();
+    // Abidjan is on UTC: an offer whose deadline was yesterday is out even before the daily close.
+    const today = new Date().toISOString().slice(0, 10);
+    // Read whole, page by page: one request stops at 1,000 rows (600 open offers were missing).
     const [officials, jobs] = await Promise.all([
-      db.from("officials").select("id, updated_at").order("full_name").limit(5000),
-      db.from("opportunities").select("id, created_at").eq("status", "open").eq("is_hidden", false).order("created_at", { ascending: false }).limit(2000),
+      readAll((from, to) => db.from("officials").select("id, updated_at").order("full_name").order("id").range(from, to), { max: 10_000 }),
+      readAll((from, to) => db.from("opportunities").select("id, created_at").eq("status", "open").eq("is_hidden", false).or(`deadline.is.null,deadline.gte.${today}`).order("created_at", { ascending: false }).order("id").range(from, to), { max: 20_000 }),
     ]);
     const out: MetadataRoute.Sitemap = [];
     for (const o of (officials.data ?? []) as { id: string; updated_at: string | null }[])
