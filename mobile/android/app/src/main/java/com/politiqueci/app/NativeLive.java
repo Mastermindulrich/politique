@@ -3,7 +3,6 @@ package com.politiqueci.app;
 import android.Manifest;
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 import androidx.annotation.Nullable;
@@ -80,7 +79,8 @@ final class NativeLive implements PeerConnection.Observer {
     private boolean micOn = true;
     private boolean connected;
     @Nullable private JSONObject tag;
-    private int savedAudioMode = AudioManager.MODE_NORMAL;
+    /** This live holds the phone's call sound (CallAudio) until stop. */
+    private boolean holdsAudio;
 
     private AudioSource audioSource;
     private AudioTrack audioTrack;
@@ -143,11 +143,11 @@ final class NativeLive implements PeerConnection.Observer {
         front = wantFront;
         maxHeight = height == 1080 ? 1080 : 720;
         micOn = mic;
-        AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
-        if (am != null) {
-            savedAudioMode = am.getMode();
-            am.setMode(AudioManager.MODE_IN_COMMUNICATION);
-            am.setSpeakerphoneOn(true);
+        // Communication mode, the phone's sound for the live (other apps' music pauses), and the
+        // loudspeaker unless a headset or wireless mic is connected (then that one is kept).
+        if (!holdsAudio) {
+            CallAudio.begin(ctx, true);
+            holdsAudio = true;
         }
         MediaConstraints ac = new MediaConstraints();
         ac.optional.add(new MediaConstraints.KeyValuePair("googEchoCancellation", "true"));
@@ -441,10 +441,9 @@ final class NativeLive implements PeerConnection.Observer {
         audioSource = null;
         open = false;
         tag = null;
-        AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
-        if (am != null) {
-            am.setSpeakerphoneOn(false);
-            am.setMode(savedAudioMode);
+        if (holdsAudio) {
+            holdsAudio = false;
+            CallAudio.end(ctx);
         }
         CallService.stop(ctx);
         if (tellPage) emit("stopped");
