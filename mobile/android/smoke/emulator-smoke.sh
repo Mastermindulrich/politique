@@ -76,6 +76,10 @@ adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
+# A slow CI runner can make Android's OWN launcher stop responding; its "isn't responding" dialog
+# then takes the focus and swallows every back press (pixel run of 2026-12-20). Test labs hide those
+# dialogs the same way. The app's own ANRs are still caught below (logcat "ANR in" and exit-info).
+adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1 || true
 
 note "== Device"
 note "$(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r')), $(adb shell wm size | tr -d '\r'), $(adb shell wm density | tr -d '\r' | head -1)"
@@ -685,6 +689,9 @@ adb logcat -b crash -d > "$OUT/crash-buffer.txt" 2>/dev/null || true
 grep -A 14 "FATAL EXCEPTION" "$OUT/crash-buffer.txt" "$OUT/logcat.txt" | grep -B1 -A13 "Process: $PKG" > "$OUT/crashes.txt" || true
 grep -E "ANR in $PKG" "$OUT/logcat.txt" >> "$OUT/crashes.txt" || true
 if [ -s "$OUT/crashes.txt" ]; then fail "crash or ANR (crashes.txt)"; head -30 "$OUT/crashes.txt"; fi
+# Other apps that stopped responding (the emulator's launcher on a slow runner): a note, not a failure.
+OTHER_ANR=$(grep -E "ANR in " "$OUT/logcat.txt" | grep -v "ANR in $PKG" | sed -E 's/.*ANR in ([^ ]+).*/\1/' | sort -u | tr '\n' ' ')
+[ -n "$OTHER_ANR" ] && note "other apps not responding during the run (not POLITIQUE): $OTHER_ANR"
 note "web view console errors: $(grep -c 'chromium.*Uncaught' "$OUT/logcat.txt")"
 
 note "== $FAILS problem(s)"
