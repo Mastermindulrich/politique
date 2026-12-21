@@ -125,3 +125,30 @@ test("drafts keep the last words typed before leaving", async () => {
   assert.ok(fired.includes(POST_DRAFTS_EVENT));
   assert.match(readFileSync("app/components/post/post-card.tsx", "utf8"), /useHasPostDraft\(postDraftKey\(post\.id\)\)/);
 });
+
+// A phone has two boxes for a new post (the Publier window and the home page's box) and they swap
+// when it turns sideways: the box that is not being typed in follows the kept draft, so the words
+// are where the person looks. Writing the same words again must not echo between the boxes.
+test("every box of a place shows the same draft, without echoes", async () => {
+  const fired = [];
+  globalThis.dispatchEvent = (e) => fired.push(e.type);
+  const { setPostDraft, getPostDraft, POST_DRAFTS_EVENT } = await import("../lib/post-drafts.ts");
+  setPostDraft("post", "Bonjour Bouaké");
+  const n = fired.filter((t) => t === POST_DRAFTS_EVENT).length;
+  setPostDraft("post", "Bonjour Bouaké");
+  assert.equal(fired.filter((t) => t === POST_DRAFTS_EVENT).length, n, "same words again tell no one");
+  assert.equal(getPostDraft("post"), "Bonjour Bouaké");
+  setPostDraft("post", "");
+  setPostDraft("post", "   ");
+  assert.equal(fired.filter((t) => t === POST_DRAFTS_EVENT).length, n + 1, "clearing twice tells once");
+  const src = readFileSync("app/components/composer.tsx", "utf8");
+  assert.match(src, /addEventListener\(POST_DRAFTS_EVENT, follow\)/);
+  // The box being typed in is never overwritten, nor words typed only in this box.
+  assert.match(src, /if \(typingHere\) return;/);
+  assert.match(src, /cur === before \|\| !cur\.trim\(\)/);
+});
+
+test("a box filled while hidden is not squeezed to nothing", () => {
+  const src = readFileSync("app/components/composer.tsx", "utf8");
+  assert.match(src, /if \(el\.scrollHeight\) el\.style\.height = /);
+});

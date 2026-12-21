@@ -21,7 +21,7 @@ import { I } from "./ui/icons";
 import { useLivesOn } from "./live/lives-flag";
 import { REPLY_POLICIES, replyPolicyLabel, type ReplyPolicy } from "@/lib/reply-policy";
 import { useSafeTransition } from "@/lib/safe-transition";
-import { getPostDraft, postDraftKey, setPostDraft } from "@/lib/post-drafts";
+import { getPostDraft, postDraftKey, setPostDraft, POST_DRAFTS_EVENT, POST_DRAFTS_KEY } from "@/lib/post-drafts";
 import { useDraftSaver } from "@/lib/use-draft-saver";
 import dynamic from "next/dynamic";
 
@@ -95,19 +95,51 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   // What was being written here last time comes back (lib/post-drafts.ts), and is kept as it changes.
   const draftKey = postDraftKey(parentId, quotedId);
   const restoredDraft = useRef(false);
+  // The words this box last had in common with the draft kept for its place.
+  const sharedDraft = useRef("");
+  const growToText = () =>
+    requestAnimationFrame(() => {
+      const el = areaRef.current;
+      if (!el) return;
+      el.style.height = "auto";
+      // A hidden box (the other layout's) measures 0: it keeps its natural height until shown.
+      if (el.scrollHeight) el.style.height = Math.min(el.scrollHeight, 320) + "px";
+    });
   useEffect(() => {
     const saved = getPostDraft(draftKey);
+    sharedDraft.current = saved;
     if (saved) {
       setText((cur) => cur || saved);
       // The box grows to the restored words, as it does while typing.
-      requestAnimationFrame(() => {
-        const el = areaRef.current;
-        if (!el) return;
-        el.style.height = "auto";
-        el.style.height = Math.min(el.scrollHeight, 320) + "px";
-      });
+      growToText();
     }
     restoredDraft.current = true;
+  }, [draftKey]);
+  // One draft per place, whichever box shows it. A phone has two boxes for a new post: the Publier
+  // window and the home page's own box, and they swap when the phone turns sideways (the wider
+  // screen gets the computer layout) or a window is resized. A box that is not being typed in
+  // follows the kept draft, so the words are in the box the person sees, as on X or WhatsApp where
+  // a turned phone keeps the half-written message. Words typed only in this box are never replaced.
+  useEffect(() => {
+    const follow = () => {
+      const saved = getPostDraft(draftKey);
+      const el = areaRef.current;
+      const typingHere = el !== null && document.activeElement === el;
+      const before = sharedDraft.current;
+      sharedDraft.current = saved;
+      if (typingHere) return;
+      setText((cur) => (cur === before || !cur.trim() ? saved.slice(0, 1000) : cur));
+      growToText();
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key === POST_DRAFTS_KEY) follow();
+    };
+    window.addEventListener(POST_DRAFTS_EVENT, follow);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener(POST_DRAFTS_EVENT, follow);
+      window.removeEventListener("storage", onStorage);
+    };
   }, [draftKey]);
   // Published from another box holding the same draft (the computer's home box and the Publier
   // window): this one empties too, so the same words are not posted twice.
