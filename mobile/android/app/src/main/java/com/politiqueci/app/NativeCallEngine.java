@@ -125,6 +125,8 @@ final class NativeCallEngine implements PeerConnection.Observer {
     private VideoTrack videoTrack;
     private CameraVideoCapturer capturer;
     private SurfaceTextureHelper textures;
+    /** Brings the camera back when another app or the phone took it (CameraWatch). */
+    private final CameraWatch camWatch = new CameraWatch("call", () -> o != null && camOn && capturer != null, this::restartCamera);
     private boolean capturing;
     private VideoTrack remoteVideo;
     private RtpTransceiver audioTx;
@@ -346,7 +348,8 @@ final class NativeCallEngine implements PeerConnection.Observer {
             }
             if (pick == null && cams.getDeviceNames().length > 0) pick = cams.getDeviceNames()[0];
             if (pick == null) return;
-            capturer = cams.createCapturer(pick, null);
+            capturer = cams.createCapturer(pick, camWatch);
+            camWatch.reset();
             textures = SurfaceTextureHelper.create("politique-camera", egl().getEglBaseContext());
             capturer.initialize(textures, ctx, videoSource.getCapturerObserver());
         }
@@ -358,6 +361,18 @@ final class NativeCallEngine implements PeerConnection.Observer {
             capturing = false;
         }
         if (video != null) video.local(videoTrack, front);
+    }
+
+    /** The camera was taken away (CameraWatch): same capturer, capture started again. */
+    private void restartCamera() {
+        if (o == null || !camOn || capturer == null) return;
+        try {
+            capturer.stopCapture();
+        } catch (InterruptedException ignored) {
+            Thread.currentThread().interrupt();
+        }
+        capturing = false;
+        startCamera();
     }
 
     private void stopCamera() {

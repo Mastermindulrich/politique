@@ -184,6 +184,8 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onResume() {
         super.onResume();
+        // A native call or live whose camera another app took gets it back now (CameraWatch).
+        CameraWatch.resumeAll();
         // The people Android offers in its share sheet: this account's latest conversations.
         if (!bubble()) Conversations.syncIfStale(this);
     }

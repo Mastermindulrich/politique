@@ -94,6 +94,8 @@ final class NativeLive implements PeerConnection.Observer {
     @Nullable private Runnable gatheredDone;
     @Nullable private Runnable lostTimer;
     @Nullable private Runnable watchTimer;
+    /** Brings the camera back when another app or the phone took it (CameraWatch). */
+    private final CameraWatch camWatch = new CameraWatch("live", () -> open && capturer != null, this::restartCamera);
 
     private NativeLive(Context ctx) {
         this.ctx = ctx;
@@ -177,7 +179,8 @@ final class NativeLive implements PeerConnection.Observer {
             }
             if (pick == null && cams.getDeviceNames().length > 0) pick = cams.getDeviceNames()[0];
             if (pick == null) return;
-            capturer = cams.createCapturer(pick, null);
+            capturer = cams.createCapturer(pick, camWatch);
+            camWatch.reset();
             textures = SurfaceTextureHelper.create("politique-live-camera", engine().egl().getEglBaseContext());
             capturer.initialize(textures, ctx, videoSource.getCapturerObserver());
         }
@@ -189,6 +192,17 @@ final class NativeLive implements PeerConnection.Observer {
         }
         NativeCallEngine.Video v = engine().video;
         if (v != null) v.local(videoTrack, front);
+    }
+
+    /** The camera was taken away (CameraWatch): same capturer, capture started again. */
+    private void restartCamera() {
+        if (!open || capturer == null) return;
+        try {
+            capturer.stopCapture();
+        } catch (InterruptedException ignored) {
+            Thread.currentThread().interrupt();
+        }
+        startCamera();
     }
 
     /** Front or back camera; `done` gets the camera now in use. */
