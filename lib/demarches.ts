@@ -21,6 +21,12 @@ export type Demarche = {
   delay?: string;
   where?: string;
   steps?: string[];
+  /**
+   * Other words people type for this procedure (folded like the search does), when the title and
+   * summary don't hold them: "carte de séjour" for the residence card, "B3" for the criminal record.
+   * Only names of this same procedure, never a neighbouring one, or search sends people to the wrong page.
+   */
+  keys?: string;
   /** Other official links (tracking, mobile app, special cases). */
   links?: { l: string; u: string }[];
   note?: string;
@@ -73,6 +79,7 @@ export const demarches: Demarche[] = [
   },
   {
     id: "casier-judiciaire",
+    keys: "b3 bulletin n3 extrait de casier criminal record",
     title: "Casier judiciaire (bulletin n° 3)",
     theme: "justice",
     summary: "L'extrait de casier judiciaire demandé pour un emploi, un concours, une candidature à une élection ou un visa.",
@@ -164,6 +171,7 @@ export const demarches: Demarche[] = [
   },
   {
     id: "carte-resident",
+    keys: "carte de sejour titre de sejour residence permit resident card etranger etrangers",
     title: "Carte de résident (étrangers)",
     theme: "identite",
     summary: "Pour les étrangers qui vivent en Côte d'Ivoire : timbre en ligne pour les ressortissants CEDEAO, pré-enregistrement en ligne pour les autres.",
@@ -199,6 +207,7 @@ export const demarches: Demarche[] = [
   },
   {
     id: "declarer-naissance",
+    keys: "declaration de naissance",
     title: "Déclarer une naissance",
     theme: "etat-civil",
     summary: "Toute naissance se déclare à la mairie du lieu de naissance, dans les trois mois. C'est gratuit et c'est le premier droit de l'enfant.",
@@ -254,6 +263,7 @@ export const demarches: Demarche[] = [
   },
   {
     id: "legalisation",
+    keys: "copie certifiee conforme certifier conforme",
     title: "Légaliser une signature, certifier une copie",
     theme: "etat-civil",
     summary: "Dans n'importe quelle mairie, ou en ligne par La Poste.",
@@ -344,6 +354,7 @@ export const demarches: Demarche[] = [
   },
   {
     id: "creer-entreprise",
+    keys: "rccm registre du commerce",
     title: "Créer son entreprise",
     theme: "entreprise",
     summary: "Le guichet unique du CEPICI regroupe les formalités de création (registre du commerce, déclaration fiscale, CNPS).",
