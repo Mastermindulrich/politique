@@ -119,7 +119,18 @@ note "== Cold start"
 START=$(adb shell am start -W -n "$PKG/.MainActivity" 2>&1 | tr -d '\r')
 echo "$START" > "$OUT/start.txt"
 note "$(echo "$START" | grep -E 'Status|TotalTime|WaitTime' | tr '\n' ' ')"
-echo "$START" | grep -q "Status: ok" || fail "the app did not start"
+if ! echo "$START" | grep -q "Status: ok"; then
+  # "am start -W" stops waiting after about 10 s. On a busy runner the first launch (WebView set-up,
+  # compiling the app) can pass that while the app does start (pixel run 2026-12-22: timeout at
+  # 11.7 s, site on screen right after). Started = the app is the resumed activity within 20 s.
+  STARTED=""
+  for _ in $(seq 1 20); do
+    if front && [ -n "$(pid)" ]; then STARTED=1; break; fi
+    sleep 1
+  done
+  if [ -n "$STARTED" ]; then note "slow start: am start timed out, but the app was on screen soon after"
+  else fail "the app did not start"; fi
+fi
 sleep 3
 shot 01-launch
 # On a freshly booted emulator the network can come up after the app: then the "no connection"
