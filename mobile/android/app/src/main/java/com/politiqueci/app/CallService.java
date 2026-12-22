@@ -145,12 +145,28 @@ public class CallService extends Service {
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .setStyle(NotificationCompat.CallStyle.forOngoingCall(person, hangUp).setIsVideo(video))
             .build();
+        int wanted = Build.VERSION.SDK_INT >= 30 ? types(video) : 0;
         try {
-            ServiceCompat.startForeground(this, ID, n, Build.VERSION.SDK_INT >= 30 ? types(video) : 0);
+            ServiceCompat.startForeground(this, ID, n, wanted);
         } catch (Exception e) {
-            // Refused (the microphone permission was taken back mid-call): the call goes on while the app is on screen.
-            stopSelf();
-            return;
+            // Android 14 and later refuse to add the camera to a service while the app is not on
+            // screen (a voice call turned video from the floating window, a live resumed behind
+            // another app). Keep the microphone rather than drop the whole call: the camera joins
+            // at the next report from the page with the app back on screen.
+            boolean retried = false;
+            if (Build.VERSION.SDK_INT >= 30 && wanted != ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE) {
+                try {
+                    ServiceCompat.startForeground(this, ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE);
+                    retried = true;
+                } catch (Exception ignored) {
+                    // Microphone refused too: handled below.
+                }
+            }
+            if (!retried) {
+                // Refused (the microphone permission was taken back mid-call): the call goes on while the app is on screen.
+                stopSelf();
+                return;
+            }
         }
         proximity();
     }

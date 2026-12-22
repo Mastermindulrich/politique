@@ -420,6 +420,29 @@ public class PolitiqueShellPlugin extends Plugin {
         return false;
     }
 
+    /**
+     * Loudspeaker on, or off to wherever a call's sound belongs (a headset, earbuds or a car when one
+     * is connected, else the earpiece). The one way every call and live in the app moves its sound:
+     * the page's (callAudio) and the app's own engine (NativeCallEngine, NativeLive via CallAudio).
+     */
+    static void speaker(AudioManager am, boolean on) {
+        if (am == null) return;
+        try {
+            route(am, on ? Route.SPEAKER : (external(am) != null ? Route.EXTERNAL : Route.EARPIECE));
+        } catch (Exception ignored) {
+            // The phone refused the route; the sound stays where it is.
+        }
+    }
+
+    /** A headset, earbuds or a car is connected right now. */
+    static boolean hasExternal(AudioManager am) {
+        try {
+            return external(am) != null;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     static boolean onEarpiece(AudioManager am) {
         return current(am) == Route.EARPIECE && hasEarpiece(am);
     }
@@ -471,7 +494,7 @@ public class PolitiqueShellPlugin extends Plugin {
 
     /** The call is over: the phone's sound goes back to where it was. */
     @SuppressWarnings("deprecation")
-    private static void release(AudioManager am) {
+    static void release(AudioManager am) {
         if (am == null) return;
         try {
             if (Build.VERSION.SDK_INT >= 31) am.clearCommunicationDevice();

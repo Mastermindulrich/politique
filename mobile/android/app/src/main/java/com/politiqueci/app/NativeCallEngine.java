@@ -135,7 +135,8 @@ final class NativeCallEngine implements PeerConnection.Observer {
     private final List<Runnable> repeats = new ArrayList<>();
     private Runnable reconnectTimer;
     private Runnable giveUpTimer;
-    private int savedAudioMode = AudioManager.MODE_NORMAL;
+    /** This call holds the phone's call sound (CallAudio) until teardown. */
+    private boolean holdsAudio;
     private final Map<String, GroupLink> links = new java.util.LinkedHashMap<>();
     private long emptySince;
 
@@ -199,10 +200,11 @@ final class NativeCallEngine implements PeerConnection.Observer {
         remoteAway = false;
         heardPeer = "caller".equals(opts.role) && opts.peerDevice != null;
 
-        AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
-        if (am != null) {
-            savedAudioMode = am.getMode();
-            am.setMode(AudioManager.MODE_IN_COMMUNICATION);
+        // Communication mode and the phone's sound for the call (other apps' music pauses); the
+        // page picks loudspeaker or earpiece once the call is on (callAudio), as for web calls.
+        if (!holdsAudio) {
+            CallAudio.begin(ctx, null);
+            holdsAudio = true;
         }
 
         signal = new RealtimeSignal(opts.realtimeUrl, opts.anonKey, (opts.group ? "gcall-" : "call-") + opts.callId, opts.group ? "g" : "sig", new RealtimeSignal.Listener() {
@@ -424,9 +426,8 @@ final class NativeCallEngine implements PeerConnection.Observer {
     }
 
     void setSpeaker(boolean on) {
-        AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
-        if (am == null) return;
-        am.setSpeakerphoneOn(on);
+        PolitiqueShellPlugin.speaker((AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE), on);
+        CallService.routeChanged(ctx);
     }
 
     // ---------------------------------------------------------------------------------------
@@ -781,10 +782,9 @@ final class NativeCallEngine implements PeerConnection.Observer {
         audioSource = null;
         audioTx = null;
         videoTx = null;
-        AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
-        if (am != null && o != null) {
-            am.setSpeakerphoneOn(false);
-            am.setMode(savedAudioMode);
+        if (holdsAudio) {
+            holdsAudio = false;
+            CallAudio.end(ctx);
         }
         o = null;
         startedAt = 0;
