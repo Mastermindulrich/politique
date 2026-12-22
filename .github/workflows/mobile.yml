@@ -179,6 +179,11 @@ jobs:
         run: |
           echo "POLITIQUE $APP_VERSION_NAME ($ANDROID_VERSION_CODE)"
           ./gradlew bundleRelease --no-daemon
+          # Google Play product requirement (enforced from 2027-02-15): more than 10 MB of DEX
+          # code must be at least 25 % optimized/shrunk (R8). Printed on every build to follow it.
+          dex=$(unzip -l app/build/outputs/bundle/release/app-release.aab | awk '/\.dex$/ {s+=$1} END {print s+0}')
+          echo "DEX code in the Play bundle: $((dex / 1048576)) MB ($dex bytes)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$dex" -gt 10485760 ]; then echo "::warning::DEX code is over 10 MB: Google Play wants it shrunk with R8 by 2027-02-15."; fi
       - uses: actions/upload-artifact@v7
         if: steps.keystore.outputs.path != ''
         with:
