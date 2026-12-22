@@ -137,7 +137,10 @@ final class NativeCallEngine implements PeerConnection.Observer {
     private final List<Runnable> repeats = new ArrayList<>();
     private Runnable reconnectTimer;
     private Runnable giveUpTimer;
-    private int savedAudioMode = AudioManager.MODE_NORMAL;
+    /** When the caller last asked for a new path (ICE restart), 0 when none in this drop. */
+    private long restartedAt;
+    /** This call holds the phone's call sound (CallAudio) until teardown. */
+    private boolean holdsAudio;
     private final Map<String, GroupLink> links = new java.util.LinkedHashMap<>();
     private long emptySince;
 
@@ -201,10 +204,11 @@ final class NativeCallEngine implements PeerConnection.Observer {
         remoteAway = false;
         heardPeer = "caller".equals(opts.role) && opts.peerDevice != null;
 
-        AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
-        if (am != null) {
-            savedAudioMode = am.getMode();
-            am.setMode(AudioManager.MODE_IN_COMMUNICATION);
+        // Communication mode and the phone's sound for the call (other apps' music pauses); the
+        // page picks loudspeaker or earpiece once the call is on (callAudio), as for web calls.
+        if (!holdsAudio) {
+            CallAudio.begin(ctx, null);
+            holdsAudio = true;
         }
 
         signal = new RealtimeSignal(opts.realtimeUrl, opts.anonKey, (opts.group ? "gcall-" : "call-") + opts.callId, opts.group ? "g" : "sig", new RealtimeSignal.Listener() {
@@ -439,9 +443,8 @@ final class NativeCallEngine implements PeerConnection.Observer {
     }
 
     void setSpeaker(boolean on) {
-        AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
-        if (am == null) return;
-        am.setSpeakerphoneOn(on);
+        PolitiqueShellPlugin.speaker((AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE), on);
+        CallService.routeChanged(ctx);
     }
 
     // ---------------------------------------------------------------------------------------
@@ -687,6 +690,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
             case CONNECTED:
                 cancel(reconnectTimer);
                 reconnectTimer = null;
+                restartedAt = 0;
                 cancel(giveUpTimer);
                 giveUpTimer = null;
                 if (startedAt == 0) startedAt = System.currentTimeMillis();
@@ -701,9 +705,23 @@ final class NativeCallEngine implements PeerConnection.Observer {
                 phase = "reconnecting";
                 emitState();
                 if (state == PeerConnection.PeerConnectionState.FAILED) restart();
-                // A moment for the network (lift, tunnel, Wi-Fi to 4G), then a new path, then give up.
+                // A moment for the network (lift, tunnel, Wi-Fi to 4G), then keep looking for a new
+                // path until it is back or we give up: one restart is not enough, its offer or the
+                // answer can be lost (broadcasts are fire and forget) or sent while the network is
+                // still gone. Every 3 s: the pending offer again, or a fresh restart every 8 s.
                 if (reconnectTimer == null) {
-                    reconnectTimer = this::restart;
+                    final String id = o.callId;
+                    reconnectTimer = new Runnable() {
+                        @Override
+                        public void run() {
+                            if (o == null || !o.callId.equals(id) || !"reconnecting".equals(phase)) {
+                                reconnectTimer = null;
+                                return;
+                            }
+                            rescue();
+                            main.postDelayed(this, 3000);
+                        }
+                    };
                     main.postDelayed(reconnectTimer, 4000);
                 }
                 if (giveUpTimer == null) {
@@ -719,7 +737,20 @@ final class NativeCallEngine implements PeerConnection.Observer {
     }
 
     private void restart() {
-        if (pc != null && o != null && "caller".equals(o.role)) pc.restartIce();
+        if (pc == null || o == null || !"caller".equals(o.role)) return;
+        restartedAt = System.currentTimeMillis();
+        pc.restartIce();
+    }
+
+    /** Caller, while reconnecting: repeat a restart offer that got no answer, or restart again. */
+    private void rescue() {
+        if (pc == null || o == null || !"caller".equals(o.role)) return;
+        if (makingOffer) return;
+        if (pc.signalingState() == PeerConnection.SignalingState.HAVE_LOCAL_OFFER) {
+            resend();
+            return;
+        }
+        if (restartedAt == 0 || System.currentTimeMillis() - restartedAt >= 8000) restart();
     }
 
     private void cancel(@Nullable Runnable r) {
@@ -765,6 +796,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
         reconnectTimer = null;
         cancel(giveUpTimer);
         giveUpTimer = null;
+        restartedAt = 0;
         stopCamera();
         if (pc != null) {
             pc.dispose();
@@ -796,10 +828,9 @@ final class NativeCallEngine implements PeerConnection.Observer {
         audioSource = null;
         audioTx = null;
         videoTx = null;
-        AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
-        if (am != null && o != null) {
-            am.setSpeakerphoneOn(false);
-            am.setMode(savedAudioMode);
+        if (holdsAudio) {
+            holdsAudio = false;
+            CallAudio.end(ctx);
         }
         o = null;
         startedAt = 0;

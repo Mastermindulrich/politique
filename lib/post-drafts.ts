@@ -9,6 +9,8 @@
 import { useEffect, useState } from "react";
 
 const KEY = "post-drafts";
+/** The localStorage entry, for screens listening to other tabs. */
+export const POST_DRAFTS_KEY = KEY;
 /** Tells the open screens that a draft changed (localStorage only tells the other tabs). */
 export const POST_DRAFTS_EVENT = "post-drafts-change";
 const MAX = 30;
@@ -41,6 +43,8 @@ export function setPostDraft(key: string, text: string) {
   if (typeof window === "undefined") return;
   try {
     const store = read();
+    // The same words again (another box following this draft) change nothing and tell no one.
+    if ((store[key]?.text ?? "") === (text.trim() ? text : "")) return;
     if (text.trim()) store[key] = { text, at: Date.now() };
     else delete store[key];
     const entries = Object.entries(store).sort((a, b) => b[1].at - a[1].at).slice(0, MAX);

@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const { PHARMACY_SOURCES, parsePharmacyList, OPPORTUNITY_PORTALS, USEFUL_NUMBERS } = await import("../lib/everyday.ts");
+const { fetchSource } = await import("../lib/source-fetch.ts");
 
 const UA = "Mozilla/5.0 (compatible; POLITIQUE source check; +https://www.politique-ci.com)";
 const files = ["lib/demarches.ts", "lib/library.ts", "lib/everyday.ts"];
@@ -24,16 +25,15 @@ for (const f of files) {
 for (const p of OPPORTUNITY_PORTALS) add(p.u, "job portals");
 for (const n of USEFUL_NUMBERS) add(n.source, `number ${n.id}`);
 
+// A link is only reported after three tries spread over ~10 s (see lib/source-fetch.ts): one slow
+// minute on a .ci site is not a broken source. HEAD first (light), then GET for servers that refuse HEAD.
 async function status(url: string): Promise<number | string> {
-  for (const method of ["HEAD", "GET"]) {
-    try {
-      const r = await fetch(url, { method, redirect: "follow", headers: { "user-agent": UA }, signal: AbortSignal.timeout(20_000) });
-      if (r.ok || method === "GET") return r.status;
-    } catch (e) {
-      if (method === "GET") return (e as Error).name === "TimeoutError" ? "timeout" : (e as Error).message;
-    }
-  }
-  return "?";
+  const head = await fetchSource(url, { method: "HEAD", tries: 1, timeoutMs: 20_000, headers: { "user-agent": UA } });
+  if (head.answered && head.response.ok) return head.response.status;
+  const get = await fetchSource(url, { timeoutMs: 20_000, headers: { "user-agent": UA } });
+  if (!get.answered) return get.status ?? get.error;
+  await get.response.body?.cancel().catch(() => {});
+  return get.response.status;
 }
 
 const dead: string[] = [], shaky: string[] = [];
@@ -54,7 +54,9 @@ const today = new Date().toISOString().slice(0, 10);
 const weekAgo = new Date(Date.now() - 9 * 86_400_000).toISOString().slice(0, 10);
 for (const src of PHARMACY_SOURCES) {
   try {
-    const r = await fetch(src.url, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(20_000) });
+    const got = await fetchSource(src.url, { headers: { "user-agent": UA } });
+    if (!got.answered) { listBroken = true; lists.push(`- ❌ ${src.key}: ${got.error} (${got.tries} tries)`); continue; }
+    const r = got.response;
     const parsed = r.ok ? parsePharmacyList(await r.text()) : null;
     if (!parsed) { listBroken = true; lists.push(`- ❌ ${src.key}: ${r.ok ? "page no longer readable (layout changed?)" : `HTTP ${r.status}`}`); continue; }
     const stale = parsed.ends_on < weekAgo;

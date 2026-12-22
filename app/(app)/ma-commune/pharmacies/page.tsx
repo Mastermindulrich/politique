@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import { PharmacyRow, SourceNote } from "@/app/components/everyday";
 import { CommunePicker } from "../commune-picker";
 import { PharmacyImport } from "@/app/components/everyday-forms";
@@ -10,19 +11,29 @@ import { nearestCommunes } from "@/lib/commune-coords";
 import { pharmaciesNow } from "@/lib/data/everyday";
 import { PHARMACY_SOURCE, pharmacyName, type Pharmacy } from "@/lib/everyday";
 import { formatDate } from "@/lib/i18n";
+import { communeParam, pharmacyMeta } from "@/lib/pharmacy-meta";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer, getViewerPrivate } from "@/lib/supabase/server";
 
-// The browser tab says the page's name in the reader's language.
-export async function generateMetadata(): Promise<Metadata> {
+// One town asked = its own title, description and address for search engines and shared links
+// ("Pharmacies de garde à Bouaké"); see lib/pharmacy-meta.ts.
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ commune?: string }> }): Promise<Metadata> {
   const fr = (await getLang()) === "fr";
+  const asked = communeParam((await searchParams).commune, (id) => communeById.has(id));
+  const town = asked ? { id: asked, name: communeById.get(asked)!.name } : null;
+  const count = town ? (await onDutyNow()).filter((p) => p.commune_id === town.id).length : 0;
+  const m = pharmacyMeta(town, count, fr);
   return {
-    title: fr ? "Pharmacies de garde" : "On-duty pharmacies",
-    description: fr
-      ? "Pharmacies de garde de la semaine en Côte d'Ivoire : Abidjan (Cocody, Yopougon, Abobo…) et l'intérieur, avec leurs numéros. Liste relue chaque jour."
-      : "This week's on-duty pharmacies in Côte d'Ivoire: Abidjan (Cocody, Yopougon, Abobo…) and the interior, with phone numbers. List read every day.",
+    title: m.title,
+    description: m.description,
+    alternates: { canonical: m.canonical },
+    openGraph: { title: m.title, description: m.description, url: m.canonical },
+    ...(m.index ? {} : { robots: { index: false, follow: true } }),
   };
 }
+
+// The tab title and the page read the same list once per request.
+const onDutyNow = cache(async () => pharmaciesNow(await createClient(), null));
 
 /** This week's on-duty pharmacies, by commune, with a call button on each. Public page. */
 export default async function PharmaciesPage({ searchParams }: { searchParams: Promise<{ commune?: string }> }) {
@@ -31,10 +42,9 @@ export default async function PharmaciesPage({ searchParams }: { searchParams: P
   const lang = viewer?.lang ?? (await getLang());
   const fr = lang === "fr";
   const priv = viewer ? await getViewerPrivate() : null;
-  const asked = commune === "" ? null : commune && communeById.has(Number(commune)) ? Number(commune) : undefined;
+  const asked = communeParam(commune, (id) => communeById.has(id));
   const cid = asked === undefined ? priv?.vote_commune_id ?? null : asked;
-  const supabase = await createClient();
-  const all = await pharmaciesNow(supabase, null);
+  const all = await onDutyNow();
   let rows = cid ? all.filter((p) => p.commune_id === cid) : all;
   // A town with no list of its own: the nearest towns that have one, with how far they are,
   // rather than the whole country's list.
@@ -59,7 +69,7 @@ export default async function PharmaciesPage({ searchParams }: { searchParams: P
   return (
     <>
       {rows.length > 0 && (
-        <JsonLd data={[pharmaciesLd(rows), breadcrumbLd([{ name: fr ? "Ma commune" : "My commune", path: "/ma-commune" }, { name: fr ? "Pharmacies de garde" : "On-duty pharmacies", path: "/ma-commune/pharmacies" }])]} />
+        <JsonLd data={[pharmaciesLd(rows), breadcrumbLd([{ name: fr ? "Ma commune" : "My commune", path: "/ma-commune" }, { name: fr ? "Pharmacies de garde" : "On-duty pharmacies", path: "/ma-commune/pharmacies" }, ...(asked && name && !fallback ? [{ name, path: `/ma-commune/pharmacies?commune=${asked}` }] : [])])]} />
       )}
       <PageHeader title={fr ? "Pharmacies de garde" : "On-duty pharmacies"} subtitle={name} back="/ma-commune" />
       <div className="space-y-3 border-b border-line px-4 py-3.5">
