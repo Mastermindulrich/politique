@@ -91,6 +91,16 @@ test("group calls run in the apps' engine too, same protocol as lib/group-call.t
   assert.match(read("app/components/call/native-slots.ts"), /nativeRtc\.layout\(remote, local, mini, group\)/);
 });
 
+test("Android 1:1 native call keeps looking for a new path while reconnecting, not a single ICE restart", () => {
+  const e = read("mobile/android/app/src/main/java/com/politiqueci/app/NativeCallEngine.java");
+  // the timer re-arms itself every 3 s while the call is reconnecting
+  assert.match(e, /rescue\(\);\n\s+main\.postDelayed\(this, 3000\);/);
+  // a restart offer with no answer is sent again, otherwise a fresh restart every 8 s
+  assert.match(e, /private void rescue\(\) \{[\s\S]*?HAVE_LOCAL_OFFER\) \{\n\s+resend\(\);[\s\S]*?>= 8000\) restart\(\);/);
+  // still bounded: the 25 s give-up stays
+  assert.match(e, /finish\("failed", true, "reconnect-timeout"\)/);
+});
+
 test("Android: native calls and lives take the phone's sound like a phone call and move it one way only", () => {
   const dir = "mobile/android/app/src/main/java/com/politiqueci/app/";
   const audio = read(dir + "CallAudio.java");
