@@ -10,6 +10,9 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import androidx.annotation.OptIn;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.Lifecycle;
+import androidx.media3.common.AudioAttributes;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Player;
 import androidx.media3.common.VideoSize;
@@ -20,7 +23,9 @@ import androidx.media3.ui.PlayerView;
 /**
  * A video from a post, full screen in Android's own player (Media3, PolitiqueMediaPlugin.playVideo):
  * hardware decoding, the system's controls, and a floating window (picture in picture) when the
- * member leaves while it plays, as YouTube and WhatsApp do.
+ * member leaves while it plays, as YouTube and WhatsApp do. Like them it takes the phone's audio
+ * focus (other apps' music pauses, a ringing call pauses the video), pauses when headphones are
+ * unplugged, and only offers the floating window while the video actually plays.
  */
 public class VideoActivity extends AppCompatActivity {
     private ExoPlayer player;
@@ -46,12 +51,25 @@ public class VideoActivity extends AppCompatActivity {
         root.addView(view, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
 
-        player = new ExoPlayer.Builder(this).build();
+        player = new ExoPlayer.Builder(this)
+                .setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(C.USAGE_MEDIA)
+                        .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
+                        .build(), true)
+                .setHandleAudioBecomingNoisy(true)
+                .build();
         view.setPlayer(player);
         player.setMediaItem(MediaItem.fromUri(url));
         long start = getIntent().getLongExtra("time", 0);
         if (start > 0) player.seekTo(start);
         player.addListener(new Player.Listener() {
+            @Override
+            public void onIsPlayingChanged(boolean playing) {
+                // Android 12+ decides from these params alone whether leaving the app opens the
+                // floating window: on while the video plays, off once paused or finished.
+                pipParams();
+            }
+
             @Override
             public void onVideoSizeChanged(VideoSize size) {
                 if (size.width > 0 && size.height > 0) {
@@ -86,6 +104,9 @@ public class VideoActivity extends AppCompatActivity {
     public void onPictureInPictureModeChanged(boolean pip, Configuration config) {
         super.onPictureInPictureModeChanged(pip, config);
         if (view != null) view.setUseController(!pip);
+        // Window closed with its X (the activity is no longer started): the video is done, as in
+        // Android's own picture-in-picture guide, instead of lingering in the recent apps.
+        if (!pip && !getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) finish();
     }
 
     @Override

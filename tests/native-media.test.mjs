@@ -72,3 +72,15 @@ test("Android: video player with picture in picture, gallery write permission on
   assert.match(m, /WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/);
   assert.match(read("mobile/android/app/build.gradle"), /androidx\.media3:media3-exoplayer:/);
 });
+
+test("Android video player: audio focus, headphones unplugged, floating window only while playing", () => {
+  const v = read("mobile/android/app/src/main/java/com/politiqueci/app/VideoActivity.java");
+  // handleAudioFocus = true: music pauses, a ringing call pauses the video.
+  assert.match(v, /setAudioAttributes\([\s\S]*?USAGE_MEDIA[\s\S]*?,\s*true\)/);
+  assert.match(v, /setHandleAudioBecomingNoisy\(true\)/);
+  // Auto-enter (Android 12+) follows isPlaying, which is false when onCreate runs.
+  assert.match(v, /onIsPlayingChanged\(boolean \w+\)\s*\{[\s\S]*?pipParams\(\)/);
+  assert.match(v, /setAutoEnterEnabled\(player != null && player\.isPlaying\(\)\)/);
+  // Closing the floating window ends the activity.
+  assert.match(v, /onPictureInPictureModeChanged[\s\S]*?isAtLeast\(Lifecycle\.State\.STARTED\)\)\s*finish\(\)/);
+});
