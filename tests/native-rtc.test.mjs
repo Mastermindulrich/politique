@@ -100,3 +100,23 @@ test("Android 1:1 native call keeps looking for a new path while reconnecting, n
   // still bounded: the 25 s give-up stays
   assert.match(e, /finish\("failed", true, "reconnect-timeout"\)/);
 });
+
+test("Android: native calls and lives take the phone's sound like a phone call and move it one way only", () => {
+  const dir = "mobile/android/app/src/main/java/com/politiqueci/app/";
+  const audio = read(dir + "CallAudio.java");
+  // audio focus for a voice call: other apps' music pauses during the call and resumes after it
+  assert.match(audio, /AUDIOFOCUS_GAIN_TRANSIENT/);
+  assert.match(audio, /USAGE_VOICE_COMMUNICATION/);
+  assert.match(audio, /abandonAudioFocusRequest/);
+  // the output moves through the shell's route (setCommunicationDevice on Android 12+), never directly
+  assert.match(audio, /PolitiqueShellPlugin\.speaker\(/);
+  assert.match(audio, /PolitiqueShellPlugin\.release\(am\)/);
+  for (const f of ["NativeCallEngine.java", "NativeLive.java"]) {
+    const src = read(dir + f);
+    assert.match(src, /CallAudio\.begin\(ctx, /, f);
+    assert.match(src, /CallAudio\.end\(ctx\)/, f);
+    assert.doesNotMatch(src, /setSpeakerphoneOn|setMode\(/, f);
+  }
+  // a refused camera type keeps the microphone service instead of dropping the call's notification
+  assert.match(read(dir + "CallService.java"), /startForeground\(this, ID, n, ServiceInfo\.FOREGROUND_SERVICE_TYPE_MICROPHONE\)/);
+});
