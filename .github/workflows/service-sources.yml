@@ -1,7 +1,8 @@
 name: Service sources
 # Every Monday: the links behind démarches, library, job portals and useful numbers still
 # answer, and both on-duty pharmacy lists are still readable. On a problem, one issue
-# "Sources à revérifier" is opened (or updated) with the report. Runs on GitHub because
+# "Sources à revérifier" is opened (or updated) with the report; the next clean run closes it
+# with that run's report, so an open issue always means a source is still wrong. Runs on GitHub because
 # the development container cannot reach most .ci sites.
 on:
   schedule:
@@ -32,5 +33,12 @@ jobs:
         run: |
           n=$(gh issue list --state open --search "Sources à revérifier in:title" --json number -q '.[0].number')
           if [ -n "$n" ]; then gh issue comment "$n" --body-file report.md; else gh issue create --title "Sources à revérifier" --body-file report.md; fi
+      - name: Close the issue once everything answers again
+        if: steps.run.outcome == 'success' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search "Sources à revérifier in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue close "$n" --comment "$(printf 'Tout répond de nouveau.\n\n'; cat report.md)"; fi
       - if: steps.run.outcome == 'failure'
         run: exit 1
