@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The R8 test build only (never sent to a store): Chrome's remote debugging may read the page,
+     as in the debug build, so the emulator test can check what the site shows. -->
+<resources>
+    <bool name="web_inspect">true</bool>
+</resources>

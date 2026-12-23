@@ -33,8 +33,24 @@ android {
     buildTypes {
         release {
             if (signingConfigs.release.storeFile) signingConfig signingConfigs.release
+            // Not shrunk yet. From 15 February 2027 Google Play asks apps with more than 10 MB of
+            // code (ours: about 16 MB) to be at least partly optimized by R8. Switching it on is one
+            // line here, once the "r8check" build below has passed the emulator tests on main.
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        // The release build exactly as Google Play would get it with R8 on (shrunk, optimized,
+        // renamed, unused resources removed), signed with the debug key so an emulator installs
+        // it. CI builds it on every Android change and runs the Pixel emulator test on it, so a
+        // keep rule missing from proguard-rules.pro shows up long before a store upload.
+        // It never goes to a store. Its only difference: the web view can be inspected
+        // (src/r8check/res/values/inspect.xml), which the emulator test needs to read the page.
+        r8check {
+            initWith release
+            signingConfig signingConfigs.debug
+            minifyEnabled true
+            shrinkResources true
+            matchingFallbacks = ['release']
         }
     }
 }
