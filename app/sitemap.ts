@@ -5,6 +5,7 @@ import { showcases } from "@/lib/communes";
 import { demarches } from "@/lib/demarches";
 import { pharmacyCommunes } from "@/lib/data/everyday";
 import { PHARMACIES_PATH } from "@/lib/pharmacy-meta";
+import { PRICES_PATH } from "@/lib/price-meta";
 import { readAll } from "@/lib/supabase/read-all";
 import { createPublicClient, supabaseConfigured } from "@/lib/supabase/server";
 
@@ -36,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/demarches/emplois", 0.8, "daily"),
     page("/demarches/elections", 0.6, "monthly"),
     page(PHARMACIES_PATH, 0.8, "daily"),
+    page(PRICES_PATH, 0.7, "weekly"),
     page("/bibliotheque", 0.7),
     page("/regles", 0.3, "monthly"),
     page("/confidentialite", 0.3, "monthly"),
