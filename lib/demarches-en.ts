@@ -148,6 +148,28 @@ export const DEMARCHES_EN: Record<string, En> = {
     cost: "Free (the civil status law makes registration compulsory and free)",
     delay: "Within 3 months of the birth",
     where: "Town hall of the place of birth",
+    note: "After that, the town hall can no longer register the birth directly: a court order (jugement supplétif) is needed (see \"Late birth registration\").",
+  },
+  "jugement-suppletif": {
+    title: "Late birth registration: birth never registered (jugement supplétif)",
+    summary: "If your birth (or your child's) was not registered within 3 months, the court records it with a supplementary judgment (jugement supplétif); the town hall then enters it in the register and issues the certificate.",
+    urlLabel: OFFICIAL,
+    organisme: "Court of first instance (or court section), then the town hall or sub-prefecture of the place of birth",
+    pieces: [
+      "A request addressed to the President of the court (form available at the court registry)",
+      "The medical birth certificate (doctor or midwife) or, failing that, a medical certificate of physiological age issued by the town hall or sub-prefecture of the place of birth",
+      "A certificate of non-registration of birth (town hall or sub-prefecture of the place of birth)",
+      "Photocopies of the father's and mother's ID documents (ID card or identity attestation)",
+    ],
+    cost: "35,000 CFA francs (adult) or 25,000 CFA francs (minor) according to the official page; ask the court registry for the current fee before paying",
+    where: "Court registry (the registry tells you which court handles your case)",
+    steps: [
+      "Get the certificate of non-registration (and, without a birth certificate, the physiological age certificate) from the town hall or sub-prefecture of the place of birth",
+      "File the request and documents at the court registry",
+      "Attend the hearing with one or both biological parents and two adult witnesses",
+      "Have the judgment transcribed in the town hall's civil register, which then issues the birth certificate extract",
+    ],
+    note: "A free special procedure (law no. 2018-863) existed for people never registered; extended until 4 April 2025 according to the Ministry of Justice (AIP, March 2024). Ask the court whether it is still open. Beware of announcements of paid \"mobile hearings\": the ministry has denied them.",
   },
   "declarer-deces": {
     title: "Registering a death",
