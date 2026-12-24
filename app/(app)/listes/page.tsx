@@ -9,7 +9,13 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
   const fr = (await getLang()) === "fr";
-  return { title: fr ? "Listes à suivre" : "Follow packs" };
+  return {
+    title: fr ? "Listes à suivre" : "Follow packs",
+    description: fr
+      ? "Suivez en un geste le gouvernement, les députés, les sénateurs, les maires d'Abidjan ou les médias ivoiriens, et les listes créées par les membres."
+      : "Follow the Ivorian government, MPs, senators, Abidjan's mayors or media in one tap, and the packs members make.",
+    alternates: { canonical: "/listes" },
+  };
 }
 
 type Person = { id: string; display_name: string; avatar_url: string | null };

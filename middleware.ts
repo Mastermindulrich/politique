@@ -2,7 +2,10 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Explore, the officials directory, profiles, posts and the idea box stay readable signed out.
-const PROTECTED = ["/accueil", "/notifications", "/messages", "/mes-elus", "/parametres", "/admin", "/signets", "/barometre", "/bienvenue"];
+// Members' own pages (their notes, going live, their applications) answer a visitor with a real
+// redirect here instead of a page that only redirects once it streams: search engines saw those as
+// indexable empty pages (tests/page-metadata.test.mjs).
+const PROTECTED = ["/accueil", "/notifications", "/messages", "/mes-elus", "/parametres", "/admin", "/signets", "/barometre", "/bienvenue", "/notes", "/direct/nouveau", "/demarches/emplois/mon-espace"];
 // Members-only pages whose sub-pages stay public (on-duty pharmacies, prices, useful numbers...).
 const PROTECTED_EXACT = ["/ma-commune", "/demarches/rappels"];
 const AUTH_PAGES = ["/connexion", "/inscription", "/rejoindre"];
