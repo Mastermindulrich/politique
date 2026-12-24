@@ -176,30 +176,29 @@ final class RealtimeSignal {
     }
 
     private void handle(JSONObject m) {
-        String event = m.optString("event");
-        if ("phx_reply".equals(event) && joinRef != null && joinRef.equals(m.optString("ref"))) {
-            JSONObject p = m.optJSONObject("payload");
-            if (p != null && "ok".equals(p.optString("status"))) {
+        // SignalFrame holds the rules (tested on the build machine). The channel's own event ("sig" or
+        // "g") is this.event: the frame's outer event is always "broadcast".
+        String kind = SignalFrame.kind(m, topic, joinRef, event);
+        if (kind == null) return;
+        switch (kind) {
+            case SignalFrame.JOINED:
                 joined = true;
                 retries = 0;
                 listener.onState("joined");
                 while (!queue.isEmpty()) push(queue.removeFirst());
                 listener.onJoined();
-            } else {
+                return;
+            case SignalFrame.JOIN_ERROR:
                 listener.onState("join-error");
                 dropped();
-            }
-            return;
+                return;
+            case SignalFrame.DROPPED:
+                dropped();
+                return;
+            default:
+                JSONObject sig = SignalFrame.signal(m, topic, event);
+                if (sig != null) listener.onMessage(sig);
         }
-        if (("phx_error".equals(event) || "phx_close".equals(event)) && topic.equals(m.optString("topic"))) {
-            dropped();
-            return;
-        }
-        if (!"broadcast".equals(event) || !topic.equals(m.optString("topic"))) return;
-        JSONObject p = m.optJSONObject("payload");
-        if (p == null || !event.equals(p.optString("event"))) return;
-        JSONObject sig = p.optJSONObject("payload");
-        if (sig != null) listener.onMessage(sig);
     }
 
     private void dropped() {

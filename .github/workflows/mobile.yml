@@ -140,6 +140,10 @@ jobs:
           ANDROID_VERSION_CODE: ${{ steps.num.outputs.build }}
           APP_VERSION_NAME: ${{ env.APP_VERSION }}
         run: ./gradlew assembleDebug --no-daemon
+      - name: Unit tests (app code that runs without a phone)
+        # app/src/test: e.g. SignalFrameTest reads call signalling frames the way a call does.
+        working-directory: mobile/android
+        run: ./gradlew testDebugUnitTest --no-daemon
       - uses: actions/upload-artifact@v7
         with:
           name: politique-android-test-apk
