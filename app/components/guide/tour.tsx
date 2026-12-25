@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useContext } from "react";
+import { CallFx } from "./call-fx";
 import { setLanguage } from "@/lib/actions";
 import { useBack } from "@/lib/back";
 import { haptic } from "@/lib/haptics";
@@ -88,7 +89,7 @@ function places(fr: boolean): Record<string, string> {
   };
 }
 
-function plan(fr: boolean, name: string, app: boolean): Step[] {
+function plan(fr: boolean, name: string, app: boolean, callFx: boolean): Step[] {
   const t = (f: string, e: string) => (fr ? f : e);
   const steps: Step[] = [
     {
@@ -283,8 +284,8 @@ function plan(fr: boolean, name: string, app: boolean): Step[] {
       path: "/messages",
       title: t("Appelez gratuitement, en voix ou en vidéo", "Call for free, voice or video"),
       body: t(
-        "Depuis une conversation, touchez le téléphone ou la caméra. Réactions en direct, effets vidéo, appels de groupe jusqu'à 8, le tout chiffré de bout en bout. Seules les personnes que vous suivez peuvent vous appeler.",
-        "From a conversation, tap the phone or the camera. Live reactions, video effects, group calls of up to 8, all end-to-end encrypted. Only people you follow can call you.",
+        `Depuis une conversation, touchez le téléphone ou la caméra. Réactions en direct,${callFx ? " effets vidéo," : ""} appels de groupe jusqu'à 8, le tout chiffré de bout en bout. Seules les personnes que vous suivez peuvent vous appeler.`,
+        `From a conversation, tap the phone or the camera. Live reactions,${callFx ? " video effects," : ""} group calls of up to 8, all end-to-end encrypted. Only people you follow can call you.`,
       ),
       film: (p) => <CallScene {...p} />,
     },
@@ -492,13 +493,14 @@ export default function Tour({ lang: start, name, auto, from = 0, onClose, varia
   // Starts in the member's language. The first card's FR / EN switch changes the language of the
   // whole app, not just the tour, so the choice stays everywhere afterwards.
   const [lang, setLang] = useState(start);
+  const callFx = useContext(CallFx);
   useEffect(() => setLang(start), [start]);
   const fr = lang === "fr";
   const router = useRouter();
   const app = useMemo(() => isNativeApp(), []);
   // The office accounts have their own tours (office-tour.tsx); without an office, the citizen's.
   const kind: TourVariant = office ? variant : "citizen";
-  const steps = useMemo(() => (kind === "office" && office ? officePlan(fr, name, office) : kind === "team" && office ? teamPlan(fr, name, office) : plan(fr, name, app)), [kind, office, fr, name, app]);
+  const steps = useMemo(() => (kind === "office" && office ? officePlan(fr, name, office) : kind === "team" && office ? teamPlan(fr, name, office) : plan(fr, name, app, callFx)), [kind, office, fr, name, app, callFx]);
   const chaps = useMemo(() => (kind === "citizen" ? chapters(fr) : officeChapters(fr, kind)), [kind, fr]);
   const names = useMemo(() => (kind !== "citizen" && office ? { ...places(fr), ...officePlaces(fr, office) } : places(fr)), [kind, office, fr]);
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, useContext } from "react";
+import { CallFx } from "./call-fx";
 import { AppleMark, GoogleMark } from "@/app/(auth)/oauth-buttons";
 import { CallIcons, MoreIcons } from "../call/call-parts";
 import { I } from "../ui/icons";
@@ -154,6 +155,7 @@ function Stage({ who = "Awa", look = 0, shirt = "#0A7A4A", bg, filter = "none", 
 
 /** My own picture, in its corner, with the camera-flip and effects buttons. */
 function SelfTile({ buttons = true, hot = false, filter = "none" }: { buttons?: boolean; hot?: boolean; filter?: string }) {
+  const callFx = useContext(CallFx);
   return (
     <div className="absolute z-[5] overflow-hidden rounded-[10px] bg-black shadow-[0_6px_16px_rgba(0,0,0,.45)] ring-1 ring-white/25" style={{ left: TILE.x, top: TILE.y, width: TILE.w, height: TILE.h, filter }}>
       {castPhoto("") ? (
@@ -167,7 +169,7 @@ function SelfTile({ buttons = true, hot = false, filter = "none" }: { buttons?: 
       {buttons && (
         <>
           <span className="absolute right-[3px] top-[3px] flex h-[15px] w-[15px] items-center justify-center rounded-full bg-black/45 text-white"><CallIcons.flip className="h-[9px] w-[9px]" /></span>
-          <span className={`absolute right-[3px] top-[22px] flex h-[15px] w-[15px] items-center justify-center rounded-full transition-colors ${hot ? "bg-white text-[#16181C]" : "bg-black/45 text-white"}`}><MoreIcons.sparkles className="h-[9px] w-[9px]" /></span>
+          {callFx && <span className={`absolute right-[3px] top-[22px] flex h-[15px] w-[15px] items-center justify-center rounded-full transition-colors ${hot ? "bg-white text-[#16181C]" : "bg-black/45 text-white"}`}><MoreIcons.sparkles className="h-[9px] w-[9px]" /></span>}
         </>
       )}
     </div>
@@ -205,8 +207,11 @@ const glass: React.CSSProperties = { background: "rgba(20,22,26,.62)", backdropF
 
 /** The ⋯ panel as on a phone: reactions on top, then Effets, Mode micro, Qualité, Chiffré (the floating window is for computers only). */
 function MorePanel({ open, fr, hot = -1, picked = -1 }: { open: boolean; fr: boolean; hot?: number; picked?: number }) {
+  const callFx = useContext(CallFx);
   const rows: [React.ReactNode, string, string?][] = [
-    [<MoreIcons.sparkles key="i" className="h-[11px] w-[11px]" />, fr ? "Effets" : "Effects"],
+    callFx
+      ? [<MoreIcons.sparkles key="i" className="h-[11px] w-[11px]" />, fr ? "Effets" : "Effects"]
+      : [<CallIcons.flip key="i" className="h-[11px] w-[11px]" />, fr ? "Changer de caméra" : "Switch camera"],
     [<MoreIcons.micMode key="i" className="h-[11px] w-[11px]" />, fr ? "Mode micro" : "Mic mode", fr ? "Isolation de la voix" : "Voice isolation"],
     [<MoreIcons.chart key="i" className="h-[11px] w-[11px]" />, fr ? "Qualité de l'appel" : "Call quality", fr ? "Bonne connexion" : "Good connection"],
     [<MoreIcons.lock key="i" className="h-[11px] w-[11px]" />, fr ? "Chiffré de bout en bout" : "End-to-end encrypted"],
