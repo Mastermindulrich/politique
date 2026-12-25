@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Store builds: the page in the web view cannot be inspected from a computer (the debug build
+     can, by Capacitor's own rule). The R8 test build sets this to true (src/r8check). -->
+<resources>
+    <bool name="web_inspect">false</bool>
+</resources>

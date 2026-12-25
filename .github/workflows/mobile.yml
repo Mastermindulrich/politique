@@ -149,6 +149,33 @@ jobs:
           name: politique-android-test-apk
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+      # The release build with R8 on (build type "r8check", signed with the debug key, never sent
+      # anywhere). It fails here when R8 finds a class missing (missing_rules.txt is printed), and
+      # the Pixel emulator runs the whole smoke test on it ("pixel-r8"). Google Play requires R8
+      # for apps with more than 10 MB of code from 2027-02-15; this proves the rules first.
+      - name: R8 test app (shrunk APK)
+        working-directory: mobile/android
+        env:
+          ANDROID_VERSION_CODE: ${{ steps.num.outputs.build }}
+          APP_VERSION_NAME: ${{ env.APP_VERSION }}
+        run: |
+          if ! ./gradlew assembleR8check --no-daemon; then
+            f=app/build/outputs/mapping/r8check/missing_rules.txt
+            [ -f "$f" ] && { echo "R8 asks for these rules:"; cat "$f"; }
+            exit 1
+          fi
+          size() { unzip -l "$1" | awk '/\.dex$/ {s+=$1} END {print s+0}'; }
+          full=$(size app/build/outputs/apk/debug/app-debug.apk)
+          small=$(size app/build/outputs/apk/r8check/app-r8check.apk)
+          echo "DEX code: debug $((full / 1024)) KB, R8 $((small / 1024)) KB ($(( 100 - small * 100 / (full > 0 ? full : 1) )) % less)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "APK: debug $(( $(stat -c %s app/build/outputs/apk/debug/app-debug.apk) / 1048576 )) MB, R8 $(( $(stat -c %s app/build/outputs/apk/r8check/app-r8check.apk) / 1048576 )) MB" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: politique-android-r8-apk
+          path: |
+            mobile/android/app/build/outputs/apk/r8check/app-r8check.apk
+            mobile/android/app/build/outputs/mapping/r8check/mapping.txt
+          retention-days: 14
       - name: Upload keystore
         id: keystore
         env:
@@ -204,6 +231,7 @@ jobs:
   # Two phones: a recent Pixel, and what most members in Côte d'Ivoire hold (a Tecno, Itel or
   # Infinix class phone): Android 11, a 360 x 640 screen, 2 GB of memory, and the web view the
   # phone came with, never updated. Each is tested on its own; one failing does not stop the other.
+  # The Pixel test also runs on the R8 build ("pixel-r8"), the release code shrunk as on Google Play.
   android-emulator:
     needs: [changes, android]
     if: needs.changes.outputs.emulators == 'true'
@@ -223,6 +251,14 @@ jobs:
             api: 30
             profile: "Nexus 5"
             ram: "2048M"
+          # The same Pixel test on the R8 build (release code shrunk and renamed, as on Google Play
+          # once R8 is on): a missing keep rule shows up as a crash or a dead feature here.
+          - phone: pixel-r8
+            label: "Android 15, Pixel 6 screen, R8 build"
+            api: 35
+            profile: pixel_6
+            ram: ""
+            apk: r8
     name: android-emulator (${{ matrix.phone }})
     steps:
       - uses: actions/checkout@v7
@@ -230,6 +266,11 @@ jobs:
         with:
           name: politique-android-test-apk
           path: apk
+      - uses: actions/download-artifact@v8
+        if: matrix.apk == 'r8'
+        with:
+          name: politique-android-r8-apk
+          path: apk-r8
       # Node 22 has WebSocket built in: page-checks.mjs talks to the web view through it.
       - uses: actions/setup-node@v7
         with:
@@ -249,7 +290,7 @@ jobs:
           ram-size: ${{ matrix.ram }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash mobile/android/smoke/emulator-smoke.sh apk/app-debug.apk smoke
+          script: bash mobile/android/smoke/emulator-smoke.sh ${{ matrix.apk == 'r8' && 'apk-r8/apk/r8check/app-r8check.apk' || 'apk/app-debug.apk' }} smoke
       - uses: actions/upload-artifact@v7
         if: always()
         with:

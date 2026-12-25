@@ -113,6 +113,10 @@ public class MainActivity extends BridgeActivity {
         // While Capacitor builds its bridge, the page it will load is already on its way (Start.java).
         if (!bubble()) Start.ahead(this, savedInstanceState == null ? Shared.SITE + (start == null ? "/accueil" : start) : null);
         super.onCreate(savedInstanceState);
+        // Only the R8 test build (res values web_inspect, never in a store build): Capacitor turned
+        // remote debugging off in super.onCreate since that build is not debuggable; the emulator
+        // test needs it to read the page.
+        if (getResources().getBoolean(R.bool.web_inspect)) WebView.setWebContentsDebuggingEnabled(true);
         if (!bubble()) current = new WeakReference<>(this);
         if (bridge == null) return; // No web view on this phone: Capacitor shows its own message.
         ready = true;
