@@ -96,9 +96,12 @@ final class NativeLive implements PeerConnection.Observer {
     @Nullable private Runnable watchTimer;
     /** Brings the camera back when another app or the phone took it (CameraWatch). */
     private final CameraWatch camWatch = new CameraWatch("live", () -> open && capturer != null, this::restartCamera);
+    /** The size the camera captures at, for this phone and its heat (CaptureSize). */
+    private final CaptureSize size;
 
     private NativeLive(Context ctx) {
         this.ctx = ctx;
+        this.size = new CaptureSize(ctx, "live", this::resizeCamera);
     }
 
     boolean isOpen() {
@@ -143,7 +146,8 @@ final class NativeLive implements PeerConnection.Observer {
         }
         ensureFactory();
         front = wantFront;
-        maxHeight = height == 1080 ? 1080 : 720;
+        // 1080p only where the phone can carry three encoded versions of it (CaptureSize).
+        maxHeight = height == 1080 && !CaptureSize.lowEnd(ctx) ? 1080 : 720;
         micOn = mic;
         // Communication mode, the phone's sound for the live (other apps' music pauses), and the
         // loudspeaker unless a headset or wireless mic is connected (then that one is kept).
@@ -185,13 +189,21 @@ final class NativeLive implements PeerConnection.Observer {
             capturer.initialize(textures, ctx, videoSource.getCapturerObserver());
         }
         try {
-            if (maxHeight == 1080) capturer.startCapture(1920, 1080, 30);
-            else capturer.startCapture(1280, 720, 30);
+            size.start(maxHeight);
+            int[] at = size.now();
+            capturer.startCapture(at[0], at[1], at[2]);
         } catch (Exception e) {
             return;
         }
         NativeCallEngine.Video v = engine().video;
         if (v != null) v.local(videoTrack, front);
+    }
+
+    /** The phone heated up or cooled down (CaptureSize): same camera, new size. */
+    private void resizeCamera() {
+        if (!open || capturer == null) return;
+        int[] at = size.now();
+        capturer.changeCaptureFormat(at[0], at[1], at[2]);
     }
 
     /** The camera was taken away (CameraWatch): same capturer, capture started again. */
@@ -430,6 +442,7 @@ final class NativeLive implements PeerConnection.Observer {
     void stop(boolean tellPage) {
         if (!open) return;
         dropConnection();
+        size.stop();
         if (capturer != null) {
             try {
                 capturer.stopCapture();

@@ -128,6 +128,8 @@ final class NativeCallEngine implements PeerConnection.Observer {
     /** Brings the camera back when another app or the phone took it (CameraWatch). */
     private final CameraWatch camWatch = new CameraWatch("call", () -> o != null && camOn && capturer != null, this::restartCamera);
     private boolean capturing;
+    /** The size the camera captures at, for this phone and its heat (CaptureSize). */
+    private final CaptureSize size;
     private VideoTrack remoteVideo;
     private RtpTransceiver audioTx;
     private RtpTransceiver videoTx;
@@ -146,6 +148,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
 
     private NativeCallEngine(Context ctx) {
         this.ctx = ctx;
+        this.size = new CaptureSize(ctx, "call", this::resizeCamera);
     }
 
     /** One GL context shared by the camera, the encoders and the video views. */
@@ -358,8 +361,11 @@ final class NativeCallEngine implements PeerConnection.Observer {
             capturer.initialize(textures, ctx, videoSource.getCapturerObserver());
         }
         try {
-            // 720p at 30 images per second; the camera picks its closest format.
-            capturer.startCapture(1280, 720, 30);
+            // 720p at 30 images per second (540p on a 2 GB class phone, less when it is hot);
+            // the camera picks its closest format.
+            size.start(720);
+            int[] at = size.now();
+            capturer.startCapture(at[0], at[1], at[2]);
             capturing = true;
         } catch (Exception e) {
             capturing = false;
@@ -379,7 +385,15 @@ final class NativeCallEngine implements PeerConnection.Observer {
         startCamera();
     }
 
+    /** The phone heated up or cooled down (CaptureSize): same camera, new size. */
+    private void resizeCamera() {
+        if (o == null || capturer == null || !capturing) return;
+        int[] at = size.now();
+        capturer.changeCaptureFormat(at[0], at[1], at[2]);
+    }
+
     private void stopCamera() {
+        size.stop();
         if (capturer != null && capturing) {
             try {
                 capturer.stopCapture();
