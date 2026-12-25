@@ -28,3 +28,21 @@ test("the native vaults are device-only and accept one key", () => {
   assert.match(android, /AES\/GCM\/NoPadding/);
   assert.match(read("mobile/android/app/src/main/java/com/politiqueci/app/MainActivity.java"), /registerPlugin\(PolitiqueVaultPlugin\.class\)/);
 });
+
+test("the Android vault keeps the sign-in through a passing Keystore error", () => {
+  const android = read("mobile/android/app/src/main/java/com/politiqueci/app/PolitiqueVaultPlugin.java");
+  // Only a value that can never be read again is erased; anything else is retried and kept.
+  const lost = android.match(/static boolean lost\(Throwable e\) \{([\s\S]*?)\}/)[1];
+  for (const kind of ["AEADBadTagException", "KeyPermanentlyInvalidatedException", "UnrecoverableKeyException", "IllegalArgumentException"]) {
+    assert.match(lost, new RegExp(`instanceof ${kind}`));
+  }
+  assert.doesNotMatch(lost, /instanceof (Exception|ProviderException|KeyStoreException)\b/);
+  const get = android.match(/public void get\(PluginCall call\) \{([\s\S]*?)\n    \}\n/)[1];
+  assert.match(get, /if \(lost\(e\)\) \{[\s\S]*?remove\(k\)/);
+  assert.equal((get.match(/remove\(k\)/g) || []).length, 1, "get() erases only in the lost() branch");
+  // A write remakes a broken key on its second try and is on disk before the page hears "kept".
+  const set = android.match(/public void set\(PluginCall call\) \{([\s\S]*?)\n    \}\n/)[1];
+  assert.match(set, /key\(attempt > 0\)/);
+  assert.match(set, /\.commit\(\)/);
+  assert.match(android, /private static synchronized SecretKey key\(boolean fresh\)/);
+});
