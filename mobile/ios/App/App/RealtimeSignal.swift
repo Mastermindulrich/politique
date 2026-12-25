@@ -143,8 +143,10 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
     }
 
     private func handle(_ m: [String: Any]) {
-        let event = m["event"] as? String
-        if event == "phx_reply", (m["ref"] as? String) == joinRef {
+        // The frame's outer event ("phx_reply", "broadcast"...) is not the channel's own event
+        // (self.event, "sig" or "g"), which a broadcast carries inside its payload.
+        let frameEvent = m["event"] as? String
+        if frameEvent == "phx_reply", (m["ref"] as? String) == joinRef {
             let status = (m["payload"] as? [String: Any])?["status"] as? String
             if status == "ok" {
                 joined = true
@@ -160,12 +162,12 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
             }
             return
         }
-        if event == "phx_error" || event == "phx_close", (m["topic"] as? String) == topic {
+        if frameEvent == "phx_error" || frameEvent == "phx_close", (m["topic"] as? String) == topic {
             dropped()
             return
         }
-        guard event == "broadcast", (m["topic"] as? String) == topic,
-              let p = m["payload"] as? [String: Any], (p["event"] as? String) == event,
+        guard frameEvent == "broadcast", (m["topic"] as? String) == topic,
+              let p = m["payload"] as? [String: Any], (p["event"] as? String) == self.event,
               let sig = p["payload"] as? [String: Any] else { return }
         onMessage?(sig)
     }
