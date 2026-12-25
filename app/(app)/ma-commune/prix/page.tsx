@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import { SourceNote, fcfa } from "@/app/components/everyday";
 
 const MONTHS: Record<string, string> = { janvier: "January", "février": "February", mars: "March", avril: "April", mai: "May", juin: "June", juillet: "July", "août": "August", septembre: "September", octobre: "October", novembre: "November", "décembre": "December" };
@@ -15,14 +16,25 @@ import { PriceForm } from "@/app/components/everyday-forms";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
 import { currentPrices, priceHistory } from "@/lib/data/everyday";
 import { formatDate } from "@/lib/i18n";
+import { priceMeta, PRICES_PATH } from "@/lib/price-meta";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer } from "@/lib/supabase/server";
 
 // The browser tab says the page's name in the reader's language.
+// Search engines and link previews get the month and its prices (lib/price-meta.ts).
 export async function generateMetadata(): Promise<Metadata> {
   const fr = (await getLang()) === "fr";
-  return { title: fr ? "Prix officiels" : "Official prices" };
+  const m = priceMeta(await pricesNow(), fr);
+  return {
+    title: m.title,
+    description: m.description,
+    alternates: { canonical: PRICES_PATH },
+    openGraph: { title: m.title, description: m.description, url: PRICES_PATH },
+  };
 }
+
+// The tab title and the page read the month's notice once per request.
+const pricesNow = cache(async () => currentPrices(await createClient()));
 
 // The notices are published in French; English readers get the usual names for the regulated products.
 const EN_PRODUCT: Record<string, string> = { super: "Unleaded petrol (super)", gasoil: "Diesel", petrole: "Kerosene", butane_6: "Butane gas, 6 kg", butane_12: "Butane gas, 12.5 kg", butane_15: "Butane gas, 15 kg", butane_17: "Butane gas, 17.5 kg", butane_25: "Butane gas, 25 kg", butane_28: "Butane gas, 28 kg" };
@@ -34,7 +46,7 @@ export default async function PricesPage() {
   const lang = viewer?.lang ?? (await getLang());
   const fr = lang === "fr";
   const supabase = await createClient();
-  const [prices, history] = await Promise.all([currentPrices(supabase), priceHistory(supabase)]);
+  const [prices, history] = await Promise.all([pricesNow(), priceHistory(supabase)]);
   const mod = Boolean(viewer && (viewer.is_moderator || viewer.is_admin || viewer.is_owner));
   const before = (product: string, from: string) => [...history].reverse().find((h) => h.product === product && h.valid_from < from);
   // The notice is monthly. Once its month is over and the next one is not entered yet, say so
