@@ -230,6 +230,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
                 emit("signal-state", obj("state", state));
             }
         });
+        signal.watchNetwork(ctx);
         signal.connect();
 
         makeTracks(opts.video);
