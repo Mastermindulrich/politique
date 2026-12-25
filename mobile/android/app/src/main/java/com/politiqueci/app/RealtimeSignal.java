@@ -53,11 +53,7 @@ final class RealtimeSignal {
      * that dropped it): start over, as supabase-js and every Phoenix client do (join timeout 10 s).
      * Without it the call waited forever with every signal held in the queue.
      */
-    private final Runnable joinTimeout = () -> {
-        if (closed || joined || socket == null) return;
-        listener.onState("join-timeout");
-        dropped();
-    };
+    private final Runnable joinTimeout = this::joinTimedOut;
     private ConnectivityManager networks;
     private ConnectivityManager.NetworkCallback networkWatch;
     /** The phone's default network the last time Android told us; null before the first answer. */
@@ -278,6 +274,12 @@ final class RealtimeSignal {
         if (p == null || !event.equals(p.optString("event"))) return;
         JSONObject sig = p.optJSONObject("payload");
         if (sig != null) listener.onMessage(sig);
+    }
+
+    private void joinTimedOut() {
+        if (closed || joined || socket == null) return;
+        listener.onState("join-timeout");
+        dropped();
     }
 
     private void dropped() {
