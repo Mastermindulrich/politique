@@ -48,6 +48,8 @@ export const THEME_ORDER: DemarcheTheme[] = ["justice", "identite", "etat-civil"
 
 const SP = "https://www.servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1";
 const CHECKED = "17 novembre 2026";
+/** servicepublic.gouv.ci, "Demander un jugement supplétif d'acte de naissance" (justice section, page 2/552/13). */
+const SP_JS = "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/2/552/13";
 
 export const demarches: Demarche[] = [
   {
@@ -223,8 +225,36 @@ export const demarches: Demarche[] = [
     cost: "Gratuit (la loi sur l'état civil rend la déclaration obligatoire et gratuite)",
     delay: "Dans les 3 mois suivant la naissance",
     where: "Mairie du lieu de naissance",
+    note: "Passé ce délai, la naissance ne s'inscrit plus directement à la mairie : il faut un jugement supplétif du tribunal (voir « Jugement supplétif : naissance jamais déclarée »).",
     source: `${SP}/269/1`,
     checked: CHECKED,
+  },
+  {
+    id: "jugement-suppletif",
+    title: "Jugement supplétif : naissance jamais déclarée",
+    theme: "etat-civil",
+    summary: "Si votre naissance (ou celle de votre enfant) n'a pas été déclarée dans les 3 mois, le tribunal la constate par un jugement supplétif ; la mairie l'inscrit ensuite au registre et délivre l'acte.",
+    mode: "office",
+    url: SP_JS,
+    urlLabel: "Fiche officielle",
+    organisme: "Tribunal de première instance (ou section de tribunal), puis mairie ou sous-préfecture du lieu de naissance",
+    pieces: [
+      "Une requête adressée au Président du tribunal (imprimé disponible au greffe)",
+      "Le certificat médical de naissance (médecin ou sage-femme) ou, à défaut, un certificat médical d'âge physiologique délivré par la mairie ou la sous-préfecture du lieu de naissance",
+      "Un certificat de non-déclaration de naissance (mairie ou sous-préfecture du lieu de naissance)",
+      "Les photocopies des pièces d'identité (CNI ou attestation d'identité) du père et de la mère",
+    ],
+    cost: "35 000 F CFA (majeur) ou 25 000 F CFA (mineur) selon la fiche officielle ; demandez le tarif en vigueur au greffe avant de payer",
+    where: "Greffe du tribunal (le greffe vous indique le tribunal compétent)",
+    steps: [
+      "Retirez le certificat de non-déclaration (et, sans certificat de naissance, le certificat d'âge physiologique) à la mairie ou sous-préfecture du lieu de naissance",
+      "Déposez la requête et les pièces au greffe du tribunal",
+      "Présentez-vous à l'audience avec un parent biologique (ou les deux) et deux témoins majeurs",
+      "Faites transcrire le jugement sur le registre d'état civil de la mairie, qui délivre ensuite l'extrait d'acte de naissance",
+    ],
+    note: "Une procédure spéciale et gratuite (loi n° 2018-863) a existé pour les personnes jamais déclarées ; prolongée jusqu'au 4 avril 2025 selon le ministère de la Justice (AIP, mars 2024). Demandez au tribunal si elle est encore ouverte. Méfiez-vous des annonces d'« audiences foraines » payantes : le ministère les a démenties.",
+    source: SP_JS,
+    checked: "23 décembre 2026",
   },
   {
     id: "declarer-deces",
