@@ -13,14 +13,14 @@ import { demarches } from "@/lib/demarches";
 import { USEFUL_NUMBERS } from "@/lib/everyday";
 import { articleLabel, library, type Edition } from "@/lib/library";
 import { fold } from "@/lib/search-static";
-import { summons } from "@/lib/summons";
 import { createServiceClient } from "@/lib/supabase/server";
 
 export const ASSISTANT_HANDLE = "politique";
 const MODEL = process.env.ASSISTANT_MODEL || "claude-opus-5-5";
 const PER_DAY = Number(process.env.ASSISTANT_PER_DAY || 10);
 
-export { summons };
+/** "@politique", "@POLITIQUE", "@Politique" anywhere in the text, as its own word. */
+export const summons = (text: string) => /(?:^|[^\w@])@politique(?![\w])/i.test(text);
 
 /** Official and institutional sites the assistant may search. */
 export const OFFICIAL_DOMAINS = [

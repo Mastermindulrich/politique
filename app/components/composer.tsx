@@ -15,8 +15,6 @@ import { uploadDisplayCopy } from "@/lib/display-copy";
 import { thumbHashOf } from "@/lib/thumbhash";
 import { browserClient } from "@/lib/supabase/lazy";
 import type { FeedPost, LinkPreview, Media } from "@/lib/types";
-import { summons } from "@/lib/summons";
-import { useAiConsent } from "./ai-consent";
 import { MentionSuggest, mentionAt } from "./mention-suggest";
 import { LinkCard } from "./post/link-card";
 import { I } from "./ui/icons";
@@ -58,7 +56,6 @@ type Props = {
 };
 
 export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, autoFocus, compact, defaultCommuneId = null, onPosted, actionsSlot, onLeave, initialText = "" }: Props) {
-  const aiOk = useAiConsent(lang);
   const t = dict(lang);
   const livesOn = useLivesOn();
   const [text, setText] = useState(initialText.slice(0, 1000));
@@ -259,10 +256,9 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
     }
   }
 
-  async function submit() {
+  function submit() {
     if (!canPost) return;
     setError(null);
-    if (summons(text) && !(await aiOk("assistant"))) return;
     start(async () => {
       const r = await createPost({
         text,

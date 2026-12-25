@@ -8,7 +8,6 @@ import { translatePost } from "@/lib/translate-actions";
 import type { TextEntity } from "@/lib/types";
 import { PostText } from "./post-text";
 import { useSafeTransition } from "@/lib/safe-transition";
-import { useAiConsent } from "../ai-consent";
 
 type Lang = "fr" | "en";
 const L = {
@@ -27,31 +26,25 @@ export function TranslatableText({ postId, text, lang, className, entities }: { 
   const [translated, setTranslated] = useState<string | null>(null);
   const [showing, setShowing] = useState(false);
   const [note, setNote] = useState<string | null>(null);
-  const [sending, start] = useSafeTransition();
-  const [localWork, setLocalWork] = useState(false);
-  const pending = sending || localWork;
-  const aiOk = useAiConsent(lang);
+  const [pending, start] = useSafeTransition();
 
   const offer = text.trim().length > 0 && detected !== lang;
   if (!offer) return <PostText text={text} className={className} entities={entities} />;
 
-  const toggle = async () => {
+  const toggle = () => {
     setNote(null);
     if (showing) return setShowing(false);
     if (translated) return setShowing(true);
-    // iPhone app with the languages installed: translated on the phone (no network, no cost).
-    if (detected === "fr" || detected === "en") {
-      setLocalWork(true);
-      const local = await translateOnDevice(text, detected, lang).catch(() => null);
-      setLocalWork(false);
-      if (local) {
-        setTranslated(local);
-        return setShowing(true);
-      }
-    }
-    // Asked before the transition starts: a sheet opened inside one only shows once it has ended.
-    if (!(await aiOk("translate"))) return;
     start(async () => {
+      // iPhone app with the languages installed: translated on the phone (no network, no cost).
+      if (detected === "fr" || detected === "en") {
+        const local = await translateOnDevice(text, detected, lang);
+        if (local) {
+          setTranslated(local);
+          setShowing(true);
+          return;
+        }
+      }
       const r = await translatePost(postId, lang).catch(() => null);
       if (!r || !r.ok) {
         haptic("error");
@@ -67,7 +60,7 @@ export function TranslatableText({ postId, text, lang, className, entities }: { 
     <div>
       <button
         type="button"
-        onClick={(e) => { e.stopPropagation(); void toggle(); }}
+        onClick={(e) => { e.stopPropagation(); toggle(); }}
         disabled={pending}
         // Small words still need a finger-sized target: the ring around it is invisible but pressable.
         className="relative mt-1 inline-flex items-center gap-1.5 rounded-full text-[13px] font-semibold text-green-deep before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:underline disabled:opacity-60"
