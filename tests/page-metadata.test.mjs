@@ -18,9 +18,6 @@ const PROTECTED = list("PROTECTED");
 const PROTECTED_EXACT = list("PROTECTED_EXACT");
 const membersOnly = (path) => PROTECTED.some((p) => path === p || path.startsWith(p + "/")) || PROTECTED_EXACT.includes(path);
 
-// Described by a helper in an open change (lib/price-meta.ts); remove once it is on main.
-const PENDING = new Set(["/ma-commune/prix"]);
-
 function pages(dir, out = []) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
@@ -41,7 +38,7 @@ test("the middleware lists were read", () => {
 });
 
 for (const { route, src } of all) {
-  if (membersOnly(route) || PENDING.has(route)) continue;
+  if (membersOnly(route)) continue;
   test(`${route} describes itself or is kept out of search engines`, () => {
     const noindex = /index:\s*false/.test(src);
     const at = src.search(/generateMetadata|export const metadata/);

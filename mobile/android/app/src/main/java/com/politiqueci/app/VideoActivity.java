@@ -18,6 +18,7 @@ import androidx.media3.common.Player;
 import androidx.media3.common.VideoSize;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.session.MediaSession;
 import androidx.media3.ui.PlayerView;
 
 /**
@@ -26,9 +27,14 @@ import androidx.media3.ui.PlayerView;
  * member leaves while it plays, as YouTube and WhatsApp do. Like them it takes the phone's audio
  * focus (other apps' music pauses, a ringing call pauses the video), pauses when headphones are
  * unplugged, and only offers the floating window while the video actually plays.
+ *
+ * A media session tells Android what is playing: the floating window then carries play/pause
+ * (and skip) buttons drawn by the system, and a headset or car button pauses and resumes the
+ * video, as in YouTube. Without it the floating window had no controls at all.
  */
 public class VideoActivity extends AppCompatActivity {
     private ExoPlayer player;
+    private MediaSession session;
     private PlayerView view;
     private Rational ratio = new Rational(16, 9);
 
@@ -59,6 +65,12 @@ public class VideoActivity extends AppCompatActivity {
                 .setHandleAudioBecomingNoisy(true)
                 .build();
         view.setPlayer(player);
+        try {
+            // A unique id: two sessions with the same id in one process throw.
+            session = new MediaSession.Builder(this, player).setId("video-" + System.nanoTime()).build();
+        } catch (RuntimeException e) {
+            session = null; // the video still plays, only the floating window's buttons are missing
+        }
         player.setMediaItem(MediaItem.fromUri(url));
         long start = getIntent().getLongExtra("time", 0);
         if (start > 0) player.seekTo(start);
@@ -118,6 +130,8 @@ public class VideoActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        if (session != null) session.release();
+        session = null;
         if (player != null) player.release();
         player = null;
         super.onDestroy();

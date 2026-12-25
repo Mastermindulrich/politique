@@ -101,3 +101,15 @@ test("an Android voice note keeps its microphone with the screen off (RecordServ
     for (const k of ["ch_recording", "ch_recording_about", "recording_ongoing"]) assert.match(s, new RegExp(`name="${k}"`), `${f} lacks ${k}`);
   }
 });
+
+test("Android video player: a media session gives the floating window its buttons and headset control", () => {
+  const v = read("mobile/android/app/src/main/java/com/politiqueci/app/VideoActivity.java");
+  const g = read("mobile/android/app/build.gradle");
+  // All Media3 modules on one version, or classes clash at run time.
+  const versions = new Set([...g.matchAll(/androidx\.media3:media3-[\w-]+:([\d.]+)/g)].map((m) => m[1]));
+  assert.ok(g.includes("androidx.media3:media3-session:"));
+  assert.equal(versions.size, 1, `one Media3 version, found ${[...versions]}`);
+  // Built on the player, with an id unique per screen, and released before the player.
+  assert.match(v, /new MediaSession\.Builder\(this, player\)\.setId\("video-" \+ System\.nanoTime\(\)\)\.build\(\)/);
+  assert.match(v, /onDestroy\(\)\s*\{\s*if \(session != null\) session\.release\(\);[\s\S]*?player\.release\(\)/);
+});

@@ -85,6 +85,8 @@ dependencies {
     // Full-screen video player with picture in picture (VideoActivity).
     implementation "androidx.media3:media3-exoplayer:1.11.1"
     implementation "androidx.media3:media3-ui:1.11.1"
+    // Media session: play/pause in the floating window, headset and car buttons.
+    implementation "androidx.media3:media3-session:1.11.1"
     testImplementation "junit:junit:$junitVersion"
     // Unit tests on the build machine read real JSON frames (SignalFrameTest): android.jar only has stubs.
     testImplementation "org.json:json:20250517"
