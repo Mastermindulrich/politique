@@ -61,7 +61,9 @@ import okhttp3.Response;
  * in memory, turned the right way up, without its hidden data (GPS position, camera). readFile
  * hands prepared files to the page in slices. saveToPhotos, share (the web view has no
  * navigator.share on Android), playVideo (Media3, full screen, picture in picture) and voice notes
- * with MediaRecorder (AAC), which keep recording with the screen off.
+ * with MediaRecorder (AAC), which keep recording with the screen off or behind another app thanks
+ * to RecordService (a "microphone" foreground service; without it Android hands a background app
+ * only silence).
  */
 @CapacitorPlugin(
     name = "PolitiqueMedia",
@@ -512,6 +514,8 @@ public class PolitiqueMediaPlugin extends Plugin {
                 return;
             }
             recorder = r;
+            // Started now, while the member is on screen (Android refuses it from the background).
+            RecordService.start(getContext());
             recordFile = out;
             recordId = id;
             remember(id, out);
@@ -613,6 +617,7 @@ public class PolitiqueMediaPlugin extends Plugin {
         if (recorder != null) {
             try { recorder.stop(); } catch (Exception ignored) {}
             recorder.release();
+            RecordService.stop(getContext());
         }
         if (!keep && recordFile != null) {
             recordFile.delete();
