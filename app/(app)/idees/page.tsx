@@ -17,7 +17,13 @@ import { CommuneFilter } from "./controls";
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
   const fr = (await getLang()) === "fr";
-  return { title: fr ? "Signalements et idées" : "Reports and ideas" };
+  return {
+    title: fr ? "Signalements et idées" : "Reports and ideas",
+    description: fr
+      ? "Signalez un nid-de-poule, un lampadaire éteint ou des ordures dans votre commune, ou proposez une idée. Les voisins soutiennent, la mairie répond."
+      : "Report a pothole, a broken street light or rubbish in your commune, or suggest an idea. Neighbours support it and the town hall responds.",
+    alternates: { canonical: "/idees" },
+  };
 }
 
 type Tab = "tout" | "signalement" | "idee";

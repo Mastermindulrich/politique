@@ -44,6 +44,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...demarches.map((d) => page(`/demarches/${d.id}`, 0.7, "monthly")),
     ...showcases.map((s) => page(`/decouvertes/${s.slug}`, 0.6, "monthly")),
     ...library.map((e) => page(`/bibliotheque/${e.id}`, 0.5, "monthly")),
+    page("/ma-commune/alertes", 0.6, "daily"),
+    page("/ma-commune/numeros", 0.6, "monthly"),
+    page("/idees", 0.5, "daily"),
+    page("/listes", 0.4),
   ];
   return [...fixed, ...(await fromDatabase())];
 }

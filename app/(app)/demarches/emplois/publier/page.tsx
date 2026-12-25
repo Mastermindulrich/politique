@@ -9,7 +9,13 @@ import { getViewer } from "@/lib/supabase/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const fr = (await getLang()) === "fr";
-  return { title: fr ? "Publier une offre" : "Post an offer" };
+  return {
+    title: fr ? "Publier une offre" : "Post an offer",
+    description: fr
+      ? "Publiez gratuitement vos offres d'emploi et de stage en Côte d'Ivoire, candidatures avec CV. Réservé aux comptes vérifiés, contre les fausses offres."
+      : "Post your job and internship offers in Côte d'Ivoire for free and receive applications with CVs. Verified accounts only, against fake offers.",
+    alternates: { canonical: "/demarches/emplois/publier" },
+  };
 }
 
 /** Posting an offer: the form for verified accounts, and for the others the three steps to the badge. */
