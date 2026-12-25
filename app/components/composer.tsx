@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { pickNative } from "@/lib/native-media";
+import { pickNative, unreadable } from "@/lib/native-media";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -15,6 +15,8 @@ import { uploadDisplayCopy } from "@/lib/display-copy";
 import { thumbHashOf } from "@/lib/thumbhash";
 import { browserClient } from "@/lib/supabase/lazy";
 import type { FeedPost, LinkPreview, Media } from "@/lib/types";
+import { summons } from "@/lib/summons";
+import { useAiConsent } from "./ai-consent";
 import { MentionSuggest, mentionAt } from "./mention-suggest";
 import { LinkCard } from "./post/link-card";
 import { I } from "./ui/icons";
@@ -56,6 +58,7 @@ type Props = {
 };
 
 export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, autoFocus, compact, defaultCommuneId = null, onPosted, actionsSlot, onLeave, initialText = "" }: Props) {
+  const aiOk = useAiConsent(lang);
   const t = dict(lang);
   const livesOn = useLivesOn();
   const [text, setText] = useState(initialText.slice(0, 1000));
@@ -189,9 +192,12 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
    * removed); the page's file picker on the website or an older app. Photos then go to the review.
    */
   async function pickMedia() {
-    const picked = await pickNative({ limit: Math.max(1, 4 - media.length), hd: true, videos: true });
+    let failed = 0;
+    const picked = await pickNative({ limit: Math.max(1, 4 - media.length), hd: true, videos: true, onFailed: (n) => { failed = n; } });
     if (picked === null) fileRef.current?.click();
     else if (picked.length) pickFiles(picked);
+    // After pickFiles, which clears the last message.
+    if (failed) setError(unreadable(failed, lang));
   }
 
   async function onFiles(files: FileList | File[] | null) {
@@ -253,9 +259,10 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
     }
   }
 
-  function submit() {
+  async function submit() {
     if (!canPost) return;
     setError(null);
+    if (summons(text) && !(await aiOk("assistant"))) return;
     start(async () => {
       const r = await createPost({
         text,

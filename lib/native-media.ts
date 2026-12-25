@@ -29,7 +29,7 @@ export type NativeNote = { id: string; mime: string; duration: number; peaks: nu
 type Handle = { remove: () => Promise<void> };
 type MediaPlugin = {
   info: () => Promise<{ version?: number; platform?: string }>;
-  pickMedia: (o: { limit: number; hd: boolean; videos: boolean }) => Promise<{ files: PickedFile[] }>;
+  pickMedia: (o: { limit: number; hd: boolean; videos: boolean }) => Promise<{ files: PickedFile[]; failed?: number }>;
   readFile: (o: { id: string; offset: number }) => Promise<{ data: string; next: number; total: number; done: boolean }>;
   dropFile: (o: { id: string }) => Promise<void>;
   saveToPhotos: (o: { url?: string; data?: string; mime?: string; name?: string }) => Promise<{ saved: boolean; reason?: string }>;
@@ -37,7 +37,7 @@ type MediaPlugin = {
   playVideo: (o: { url: string; time?: number }) => Promise<void>;
   recordStart: () => Promise<{ id: string }>;
   recordPause: () => Promise<{ seconds: number }>;
-  recordResume: () => Promise<void>;
+  recordResume: () => Promise<{ recording?: boolean } | void>;
   recordStop: () => Promise<Partial<NativeNote>>;
   recordCancel: () => Promise<void>;
   addListener: (event: string, cb: (d: never) => void) => Promise<Handle>;
@@ -94,13 +94,17 @@ async function fetchFile(p: MediaPlugin, f: { id: string; mime: string; name: st
 /**
  * Photos (and videos when `videos`) from the phone's own picker, already sized on the phone.
  * null: no app picker here, use the page's <input type=file>. []: the member closed the picker.
+ * `onFailed`: how many of the chosen ones could not be read (still in the cloud, damaged file).
  */
-export async function pickNative(o: { limit: number; hd?: boolean; videos?: boolean }): Promise<File[] | null> {
+export async function pickNative(o: { limit: number; hd?: boolean; videos?: boolean; onFailed?: (count: number) => void }): Promise<File[] | null> {
   const p = (await plugin())?.p;
   if (!p) return null;
   let picked: PickedFile[];
+  let failed = 0;
   try {
-    picked = (await p.pickMedia({ limit: Math.max(1, o.limit), hd: Boolean(o.hd), videos: Boolean(o.videos) })).files ?? [];
+    const r = await p.pickMedia({ limit: Math.max(1, o.limit), hd: Boolean(o.hd), videos: Boolean(o.videos) });
+    picked = r.files ?? [];
+    failed = r.failed ?? 0;
   } catch {
     return null;
   }
@@ -108,8 +112,16 @@ export async function pickNative(o: { limit: number; hd?: boolean; videos?: bool
   for (const f of picked) {
     const file = await fetchFile(p, f);
     if (file) out.push(file);
+    else failed++;
   }
+  if (failed) o.onFailed?.(failed);
   return out;
+}
+
+/** What to tell the member when the picker could not read some of what they chose. */
+export function unreadable(n: number, lang: "fr" | "en"): string {
+  if (lang === "fr") return n === 1 ? "Un élément n'a pas pu être ouvert. S'il est dans le cloud, téléchargez-le d'abord, puis réessayez." : `${n} éléments n'ont pas pu être ouverts. S'ils sont dans le cloud, téléchargez-les d'abord, puis réessayez.`;
+  return n === 1 ? "One item could not be opened. If it is stored in the cloud, download it first, then try again." : `${n} items could not be opened. If they are stored in the cloud, download them first, then try again.`;
 }
 
 async function asData(blobOrUrl: string): Promise<{ url?: string; data?: string; mime?: string }> {
@@ -164,25 +176,33 @@ export async function playNative(url: string, time = 0): Promise<boolean> {
 /** Voice notes recorded by the phone (lib/voice-recorder.ts uses this when it is there). */
 export const nativeVoice = {
   available: nativeMediaAvailable,
-  async start(onLevel: (value: number, seconds: number) => void, onLimit: (note: NativeNote) => void) {
+  async start(onLevel: (value: number, seconds: number) => void, onLimit: (note: NativeNote) => void, onPaused?: (seconds: number) => void) {
     const p = (await plugin())?.p;
     if (!p) throw new Error("unsupported");
     const level = await p.addListener("level", ((d: { value: number; seconds: number }) => onLevel(d.value, d.seconds)) as (d: never) => void);
     const limit = await p.addListener("limit", ((d: NativeNote) => onLimit(d)) as (d: never) => void);
+    // The phone paused by itself: a phone call took the microphone.
+    const paused = await p.addListener("paused", ((d: { seconds: number }) => onPaused?.(d.seconds)) as (d: never) => void);
     try {
       await p.recordStart();
     } catch (e) {
       void level.remove();
       void limit.remove();
+      void paused.remove();
       throw new Error((e as Error)?.message === "denied" ? "denied" : "unsupported");
     }
     return () => {
       void level.remove();
       void limit.remove();
+      void paused.remove();
     };
   },
   pause: async () => (await plugin())?.p.recordPause().catch(() => null),
-  resume: async () => (await plugin())?.p.recordResume().catch(() => {}),
+  /** False when the phone could not go on (still on a phone call): the note stays paused. */
+  async resume() {
+    const r = await (await plugin())?.p.recordResume().catch(() => null);
+    return !r || r.recording !== false;
+  },
   cancel: async () => (await plugin())?.p.recordCancel().catch(() => {}),
   async stop(): Promise<NativeNote | null> {
     const p = (await plugin())?.p;

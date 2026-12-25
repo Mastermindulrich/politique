@@ -16,6 +16,9 @@ final class CallManager: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
     /// Same as RING_TIMEOUT on the site, plus a little margin.
     private let ringSeconds: TimeInterval = 50
 
+    /// Longest a call answered on the CallKit screen may take to start (cold launch on a slow network).
+    private let pickUpSeconds: TimeInterval = 45
+
     private var registry: PKPushRegistry?
     private let provider: CXProvider
     private let controller = CXCallController()
@@ -147,6 +150,24 @@ final class CallManager: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
         pendingAnswer = info
         onAnswer?(info)
         action.fulfill()
+        let uuid = action.callUUID
+        DispatchQueue.main.asyncAfter(deadline: .now() + pickUpSeconds) { [weak self] in self?.neverPickedUp(uuid) }
+    }
+
+    /// Answered on the CallKit screen, but the call never started: the page could not load (no
+    /// network) or the caller had already gone. The system call screen must not stay on a dead call.
+    private func neverPickedUp(_ uuid: UUID) {
+        guard let info = calls[uuid], info["native"] == nil, info["page"] == nil else { return }
+        provider.reportCall(with: uuid, endedAt: nil, reason: .failed)
+        calls[uuid] = nil
+        if (pendingAnswer?["call_id"] as? String) == (info["call_id"] as? String) { pendingAnswer = nil }
+        if let id = info["call_id"] as? String { onEnd?(id) }
+    }
+
+    /// The page runs this call with its own engine (the app's could not take it): it is alive.
+    func pageRuns(callId: String) {
+        guard let uuid = calls.first(where: { ($0.value["call_id"] as? String) == callId })?.key else { return }
+        calls[uuid]?["page"] = true
     }
 
     func provider(_ provider: CXProvider, perform action: CXEndCallAction) {
@@ -217,7 +238,10 @@ final class CallManager: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
             if error != nil {
                 // CallKit refused (a phone call is on, or the system is busy): the call goes on
                 // without the system screen, as the web engine did.
-                DispatchQueue.main.async { self.calls[uuid]?["callkit"] = false }
+                DispatchQueue.main.async {
+                    self.calls[uuid] = nil
+                    if NativeCallEngine.shared.options?.callId == callId { NativeCallEngine.shared.activateOwnAudio() }
+                }
                 return
             }
             let update = CXCallUpdate()

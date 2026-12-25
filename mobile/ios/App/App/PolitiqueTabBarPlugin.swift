@@ -75,6 +75,8 @@ public class PolitiqueTabBarPlugin: CAPPlugin, CAPBridgedPlugin {
             if bar.superview !== host { host.addSubview(bar) }
             host.bringSubviewToFront(bar)
             let zoom = web.pageZoom
+            // A frame is only right on an unscaled view: the scroll fade may have left the bar shrunk.
+            bar.transform = .identity
             bar.frame = CGRect(
                 x: web.frame.minX + css.minX * zoom,
                 y: web.frame.minY + css.minY * zoom,

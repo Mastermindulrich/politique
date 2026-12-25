@@ -22,7 +22,7 @@ import UniformTypeIdentifiers
 /// - record*: voice notes with AVAudioRecorder (AAC), which keeps going when the screen locks and
 ///   does not fight with the call or the ringtone for the audio session.
 @objc(PolitiqueMediaPlugin)
-public class PolitiqueMediaPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewControllerDelegate, AVAudioRecorderDelegate {
+public class PolitiqueMediaPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewControllerDelegate, UIAdaptivePresentationControllerDelegate, AVPlayerViewControllerDelegate, AVAudioRecorderDelegate {
     public let identifier = "PolitiqueMediaPlugin"
     public let jsName = "PolitiqueMedia"
     public let pluginMethods: [CAPPluginMethod] = [
@@ -61,6 +61,28 @@ public class PolitiqueMediaPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewCont
     private var recordedBefore: TimeInterval = 0
     private var runStarted: Date?
 
+    private var videoPlayer: AVPlayerViewController?
+    private var videoInPiP = false
+    private var videoWatch: Timer?
+
+    override public func load() {
+        NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] n in
+            guard let raw = n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  AVAudioSession.InterruptionType(rawValue: raw) == .began else { return }
+            self?.recordingInterrupted()
+        }
+    }
+
+    /// A phone call (or Siri) took the microphone: iOS stops the recording by itself. What was said is
+    /// kept, the clock stops, and the page shows the note as paused, ready to go on or be sent.
+    private func recordingInterrupted() {
+        guard let rec = recorder, runStarted != nil else { return }
+        rec.pause()
+        recordedBefore = elapsed()
+        runStarted = nil
+        notifyListeners("paused", data: ["seconds": recordedBefore])
+    }
+
     /// Emptied once per launch (static lets are created once, safely, from any thread).
     private static let dir: URL = {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("politique-media", isDirectory: true)
@@ -96,8 +118,21 @@ public class PolitiqueMediaPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewCont
             config.preferredAssetRepresentationMode = .current
             let picker = PHPickerViewController(configuration: config)
             picker.delegate = self
-            self.bridge?.viewController?.present(picker, animated: true)
+            guard let vc = self.bridge?.viewController else {
+                self.pickCall = nil
+                call.resolve(["files": []])
+                return
+            }
+            vc.present(picker, animated: true)
+            picker.presentationController?.delegate = self
         }
+    }
+
+    /// The picker was swiped away without a choice: the page is still waiting for its answer.
+    public func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+        guard let call = pickCall else { return }
+        pickCall = nil
+        call.resolve(["files": []])
     }
 
     public func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
@@ -137,7 +172,8 @@ public class PolitiqueMediaPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewCont
             }
         }
         group.notify(queue: .main) {
-            call.resolve(["files": out.compactMap { $0 }])
+            let files = out.compactMap { $0 }
+            call.resolve(["files": files, "failed": results.count - files.count])
         }
     }
 
@@ -213,7 +249,8 @@ public class PolitiqueMediaPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewCont
     private func localCopy(_ call: CAPPluginCall, done: @escaping (URL?) -> Void) {
         let mime = call.getString("mime") ?? ""
         let ext = mime.contains("png") ? "png" : mime.contains("mp4") || mime.hasPrefix("video") ? "mp4" : mime.contains("gif") ? "gif" : "jpg"
-        let name = (call.getString("name") ?? "").replacingOccurrences(of: "/", with: "_")
+        // The page's name is only a file name: no folders, and never ".." or a hidden file.
+        let name = String((call.getString("name") ?? "").replacingOccurrences(of: "/", with: "_").drop(while: { $0 == "." }).suffix(120))
         let target = folder.appendingPathComponent(name.isEmpty || !name.contains(".") ? "\(UUID().uuidString.lowercased()).\(ext)" : name)
         try? FileManager.default.removeItem(at: target)
         if let b64 = call.getString("data"), let data = Data(base64Encoded: b64) {
@@ -268,6 +305,7 @@ public class PolitiqueMediaPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewCont
         guard let s = call.getString("url"), let url = URL(string: s), url.scheme == "https" else { call.reject("bad url"); return }
         let start = call.getDouble("time") ?? 0
         DispatchQueue.main.async {
+            self.closeVideo()
             if !NativeCallEngine.shared.active && !NativeLive.shared.open {
                 try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
                 try? AVAudioSession.sharedInstance().setActive(true)
@@ -279,9 +317,46 @@ public class PolitiqueMediaPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewCont
             vc.allowsPictureInPicturePlayback = true
             vc.canStartPictureInPictureAutomaticallyFromInline = true
             vc.modalPresentationStyle = .fullScreen
-            self.bridge?.viewController?.present(vc, animated: true) { player.play() }
+            vc.delegate = self
+            self.videoPlayer = vc
+            self.bridge?.viewController?.present(vc, animated: true) {
+                player.play()
+                // Apple's player does not say when it is closed: once it is neither on screen nor in a
+                // floating window, the sound goes back to the music or podcast it interrupted.
+                self.videoWatch = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+                    guard let self = self, let open = self.videoPlayer else { return }
+                    if open.presentingViewController == nil && !self.videoInPiP { self.closeVideo() }
+                }
+            }
             call.resolve()
         }
+    }
+
+    private func closeVideo() {
+        videoWatch?.invalidate()
+        videoWatch = nil
+        guard let vc = videoPlayer else { return }
+        videoPlayer = nil
+        videoInPiP = false
+        vc.player?.pause()
+        vc.player = nil
+        releaseAudio()
+    }
+
+    /// Gives the phone's sound back, unless a call, a live or a recording is using it.
+    private func releaseAudio() {
+        guard !NativeCallEngine.shared.active, !NativeLive.shared.open, recorder == nil else { return }
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
+    public func playerViewControllerWillStartPictureInPicture(_ playerViewController: AVPlayerViewController) { videoInPiP = true }
+    public func playerViewController(_ playerViewController: AVPlayerViewController, failedToStartPictureInPictureWithError error: Error) { videoInPiP = false }
+    public func playerViewControllerDidStopPictureInPicture(_ playerViewController: AVPlayerViewController) { videoInPiP = false }
+
+    /// Back from the floating window to the full screen player.
+    public func playerViewController(_ playerViewController: AVPlayerViewController, restoreUserInterfaceForPictureInPictureStopWithCompletionHandler completionHandler: @escaping (Bool) -> Void) {
+        guard playerViewController.presentingViewController == nil, let vc = bridge?.viewController else { completionHandler(true); return }
+        vc.present(playerViewController, animated: true) { completionHandler(true) }
     }
 
     // MARK: voice notes
@@ -351,8 +426,12 @@ public class PolitiqueMediaPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewCont
 
     @objc func recordResume(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
-            if let rec = self.recorder, !rec.isRecording, rec.record() { self.runStarted = Date() }
-            call.resolve()
+            if let rec = self.recorder, !rec.isRecording {
+                // After a phone call the session was taken away: open it again first.
+                if !NativeCallEngine.shared.active && !NativeLive.shared.open { try? AVAudioSession.sharedInstance().setActive(true) }
+                if rec.record() { self.runStarted = Date() }
+            }
+            call.resolve(["recording": self.runStarted != nil])
         }
     }
 

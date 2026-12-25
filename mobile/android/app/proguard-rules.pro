@@ -1,4 +1,4 @@
-# R8 rules for POLITIQUE (used by the "r8check" test build now, by release builds once R8 is on).
+# R8 rules for POLITIQUE (release builds, and their "r8check" twin that the emulator tests).
 #
 # Already kept without a line here:
 #   - every activity, service, receiver, provider and widget named in AndroidManifest.xml (aapt);

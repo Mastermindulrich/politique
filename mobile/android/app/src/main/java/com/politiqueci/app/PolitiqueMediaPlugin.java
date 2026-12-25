@@ -11,6 +11,8 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.ImageDecoder;
 import android.graphics.Matrix;
+import android.media.AudioManager;
+import android.media.AudioRecordingConfiguration;
 import android.media.ExifInterface;
 import android.media.MediaRecorder;
 import android.net.Uri;
@@ -88,6 +90,8 @@ public class PolitiqueMediaPlugin extends Plugin {
     private long recordedBefore = 0;
     private long runStarted = 0;
     private final Runnable levelTick = this::level;
+    /** Hears Android silence our microphone (AudioManager.AudioRecordingCallback, Android 10+). */
+    private Object silenceWatch;
 
     private File folder() {
         File dir = new File(getContext().getCacheDir(), "politique-media");
@@ -170,6 +174,7 @@ public class PolitiqueMediaPlugin extends Plugin {
             }
             JSObject out = new JSObject();
             out.put("files", list);
+            out.put("failed", chosen.size() - list.length());
             call.resolve(out);
         });
     }
@@ -328,7 +333,9 @@ public class PolitiqueMediaPlugin extends Plugin {
         String mime = call.getString("mime", "");
         String ext = mime.contains("png") ? "png" : mime.startsWith("video") ? "mp4" : mime.contains("gif") ? "gif" : "jpg";
         String name = call.getString("name", "");
-        name = name == null ? "" : name.replaceAll("[\\\\/]", "_");
+        // The page's name is only a file name: no folders, and never ".." or a hidden file.
+        name = name == null ? "" : name.replaceAll("[\\\\/]", "_").replaceFirst("^\\.+", "");
+        if (name.length() > 120) name = name.substring(name.length() - 120);
         File out = new File(folder(), name.contains(".") ? name : UUID.randomUUID() + "." + ext);
         String data = call.getString("data");
         if (data != null) {
@@ -516,6 +523,7 @@ public class PolitiqueMediaPlugin extends Plugin {
             recorder = r;
             // Started now, while the member is on screen (Android refuses it from the background).
             RecordService.start(getContext());
+            watchSilence(r);
             recordFile = out;
             recordId = id;
             remember(id, out);
@@ -527,6 +535,44 @@ public class PolitiqueMediaPlugin extends Plugin {
             o.put("id", id);
             call.resolve(o);
         });
+    }
+
+    /**
+     * A phone call takes the microphone: Android keeps our recording going but fills it with silence.
+     * What was said is kept, the clock stops, and the page shows the note as paused, ready to go on or
+     * be sent. (Before Android 10 there is no way to know.)
+     */
+    private void watchSilence(MediaRecorder r) {
+        silenceWatch = null;
+        if (Build.VERSION.SDK_INT < 29) return;
+        AudioManager.AudioRecordingCallback cb = new AudioManager.AudioRecordingCallback() {
+            @Override
+            public void onRecordingConfigChanged(List<AudioRecordingConfiguration> configs) {
+                if (recorder != r || runStarted == 0) return;
+                for (AudioRecordingConfiguration c : configs) {
+                    if (c.isClientSilenced()) {
+                        pauseRecorder();
+                        JSObject o = new JSObject();
+                        o.put("seconds", elapsed());
+                        notifyListeners("paused", o);
+                        return;
+                    }
+                }
+            }
+        };
+        try {
+            r.registerAudioRecordingCallback(getContext().getMainExecutor(), cb);
+            silenceWatch = cb;
+        } catch (RuntimeException ignored) {
+            // The note records as before, only without this pause.
+        }
+    }
+
+    private void pauseRecorder() {
+        if (recorder == null || runStarted == 0) return;
+        try { recorder.pause(); } catch (Exception ignored) {}
+        recordedBefore += System.currentTimeMillis() - runStarted;
+        runStarted = 0;
     }
 
     private double elapsed() {
@@ -555,11 +601,7 @@ public class PolitiqueMediaPlugin extends Plugin {
     @PluginMethod
     public void recordPause(PluginCall call) {
         main.post(() -> {
-            if (recorder != null && runStarted > 0) {
-                try { recorder.pause(); } catch (Exception ignored) {}
-                recordedBefore += System.currentTimeMillis() - runStarted;
-                runStarted = 0;
-            }
+            pauseRecorder();
             JSObject o = new JSObject();
             o.put("seconds", elapsed());
             call.resolve(o);
@@ -575,7 +617,9 @@ public class PolitiqueMediaPlugin extends Plugin {
                     runStarted = System.currentTimeMillis();
                 } catch (Exception ignored) {}
             }
-            call.resolve();
+            JSObject o = new JSObject();
+            o.put("recording", runStarted > 0);
+            call.resolve(o);
         });
     }
 
@@ -615,6 +659,10 @@ public class PolitiqueMediaPlugin extends Plugin {
     private void stopRecorder(boolean keep) {
         main.removeCallbacks(levelTick);
         if (recorder != null) {
+            if (Build.VERSION.SDK_INT >= 29 && silenceWatch != null) {
+                try { recorder.unregisterAudioRecordingCallback((AudioManager.AudioRecordingCallback) silenceWatch); } catch (RuntimeException ignored) {}
+            }
+            silenceWatch = null;
             try { recorder.stop(); } catch (Exception ignored) {}
             recorder.release();
             RecordService.stop(getContext());

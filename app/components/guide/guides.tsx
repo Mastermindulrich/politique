@@ -35,8 +35,10 @@ import { useCalls } from "../call/call-context";
 import { guideOffices } from "@/lib/office-actions";
 
 // Neither guide weighs anything until it opens: their films stay out of every page's first load.
-const WhatsNew = dynamic(() => import("./whats-new"), { ssr: false });
-const Tour = dynamic(() => import("./tour"), { ssr: false });
+const loadWhatsNew = () => import("./whats-new");
+const loadTour = () => import("./tour");
+const WhatsNew = dynamic(loadWhatsNew, { ssr: false });
+const Tour = dynamic(loadTour, { ssr: false });
 
 type Which = "news" | "tour";
 type Open = { which: Which; auto: boolean; from?: number; variant?: TourVariant; office?: GuideOffice | null };
@@ -175,7 +177,11 @@ export function Guides({ lang, name, account, createdAt, acting = null }: { lang
     const firstForAccount = guideUntouched(tourKey);
     if (!next && native && !firstForAccount && guideDue(WHATS_NEW_KEY) && (await appBuild()) >= WHATS_NEW.minBuild) next = { which: "news", auto: true };
     if (!next && guideDue(tourKey)) next = { which: "tour", auto: true };
-    if (!next || !clear() || openingUsed(account)) return;
+    if (!next) return;
+    // Its code comes first: on a slow connection the download takes seconds, and the guide would
+    // land on top of the post the member started writing meanwhile. No code, no guide this time.
+    const ready = await (next.which === "news" ? loadWhatsNew() : loadTour()).then(() => true, () => false);
+    if (!ready || !clear() || openingUsed(account)) return;
     takeOpening(account);
     reportNative("guide", { guide: next.which, variant: next.variant, event: "auto", opening: guideShown(keyOf(next)) });
     setOpen(next);

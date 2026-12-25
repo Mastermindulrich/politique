@@ -1,0 +1,8 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+test("a guide's code is loaded before the last look at what covers the screen", () => {
+  const src = readFileSync(new URL("../app/components/guide/guides.tsx", import.meta.url), "utf8");
+  assert.match(src, /const ready = await [^\n]+\n\s*if \(!ready \|\| !clear\(\) \|\| openingUsed\(account\)\) return;\n\s*takeOpening\(account\)/);
+});

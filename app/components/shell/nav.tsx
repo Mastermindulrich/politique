@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { S } from "@/app/components/ui/icons-social";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { haptic } from "@/lib/haptics";
@@ -633,9 +634,22 @@ export function ComposeFab({ lang }: { lang: Lang }) {
   }, [pathname]);
   // A post page has its own reply box at the bottom; the button would cover it and invite a new post instead of a reply.
   if (pathname.startsWith("/p/") || pathname.startsWith("/messages/") || pathname.startsWith("/parametres") || pathname.startsWith("/controle") || pathname.startsWith("/admin")) return null;
+  const messages = pathname === "/messages";
   return (
     <>
-      <button
+      {/* In the message list the round button starts a conversation, as every Android messenger does;
+          the iPhone has that button at the top, so the list stays clear there (globals.css). */}
+      {messages && (
+        <Link
+          href="/messages/nouveau"
+          aria-label={t.messages.newMessage}
+          className="fab-glass fab-android glass-float tap hide-with-keyboard fixed right-4 z-40 h-14 w-14 items-center justify-center rounded-full text-white active:scale-90 sm:hidden"
+          style={{ bottom: "calc(var(--tabbar-bottom) + var(--tabbar-h) + 14px)" }}
+        >
+          <S.compose className="h-6 w-6" />
+        </Link>
+      )}
+      {!messages && <button
         type="button"
         aria-label={t.nav.post}
         data-tour="compose"
@@ -644,7 +658,7 @@ export function ComposeFab({ lang }: { lang: Lang }) {
         style={{ bottom: "calc(var(--tabbar-bottom) + var(--tabbar-h) + 14px)" }}
       >
         <I.plus className="h-7 w-7" />
-      </button>
+      </button>}
       {open && (
         <div role="dialog" aria-modal="true" aria-label={t.nav.post} className="kb-fit sheet-rise fixed inset-0 z-[70] flex flex-col overflow-hidden bg-card sm:hidden">
           {/* Cancel on the left, Publier on the right, as in X: with the keyboard up, the button to

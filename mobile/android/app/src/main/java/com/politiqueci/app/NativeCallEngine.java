@@ -117,7 +117,8 @@ final class NativeCallEngine implements PeerConnection.Observer {
     private boolean remoteAway;
     private boolean heardPeer;
 
-    private PeerConnection pc;
+    /** Read from WebRTC's threads too (which connection a late event belongs to). */
+    private volatile PeerConnection pc;
     private RealtimeSignal signal;
     private AudioSource audioSource;
     private AudioTrack audioTrack;
@@ -1478,14 +1479,21 @@ final class NativeCallEngine implements PeerConnection.Observer {
 
     @Override
     public void onConnectionChange(PeerConnection.PeerConnectionState state) {
-        main.post(() -> connectionChanged(state));
+        // A late report from a call that just ended must not touch the next one, or leave the engine
+        // "on a call" with none (every later call would then be refused as busy).
+        final PeerConnection p = pc;
+        main.post(() -> {
+            if (o != null && p != null && p == pc) connectionChanged(state);
+        });
     }
 
     @Override
     public void onTrack(RtpTransceiver transceiver) {
         MediaStreamTrack t = transceiver.getReceiver().track();
         if (!(t instanceof VideoTrack)) return;
+        final PeerConnection p = pc;
         main.post(() -> {
+            if (p == null || p != pc) return;
             remoteVideo = (VideoTrack) t;
             if (video != null) video.remote(remoteVideo);
         });

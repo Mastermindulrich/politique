@@ -126,6 +126,11 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
             cleanup();
             void fromNative(n).then((note) => { if (note) limitCb.current?.(note); });
           },
+          (sec) => {
+            paused.current = true;
+            setSeconds(sec);
+            setState("paused");
+          },
         );
       } catch (e) {
         setState("idle");
@@ -248,9 +253,13 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
 
   const resume = useCallback(() => {
     if (nativeOn.current) {
-      void nativeVoice.resume();
       paused.current = false;
       setState("recording");
+      void nativeVoice.resume().then((on) => {
+        if (on || !nativeOn.current) return;
+        paused.current = true;
+        setState("paused");
+      });
       return;
     }
     const r = rec.current;

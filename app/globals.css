@@ -1488,6 +1488,15 @@ html.android .fab-glass {
     0 1px 3px rgb(0 0 0 / 0.3),
     0 4px 8px 3px rgb(0 0 0 / 0.15);
 }
+/* A round button only Android has (new message, in the message list). */
+.fab-android {
+  display: none;
+}
+@media (max-width: 639px) {
+  html.android .fab-android {
+    display: flex;
+  }
+}
 html.android .fab-glass::after {
   display: none;
 }

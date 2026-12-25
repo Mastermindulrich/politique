@@ -89,10 +89,13 @@ export function fileSize(bytes: number, lang: Lang = "fr") {
   return `${Math.max(1, Math.round(bytes / 1024))} ${fr ? "Ko" : "KB"}`;
 }
 
+/** A counter in short: "1,2 k" in French, "1.2K" in English. Never rounded up (999 950 is not "1000 k"). */
 export function formatCount(n: number, lang: Lang = "fr") {
   if (n < 1000) return String(n);
-  if (n < 1_000_000) return (n / 1000).toFixed(n < 10_000 ? 1 : 0).replace(/\.0$/, "") + (lang === "fr" ? " k" : "K");
-  return (n / 1_000_000).toFixed(1).replace(/\.0$/, "") + (lang === "fr" ? " M" : "M");
+  const [unit, size] = n < 1_000_000 ? ["K", 1000] : ["M", 1_000_000];
+  const x = n / size;
+  const short = String(x < 10 ? Math.floor(x * 10) / 10 : Math.floor(x));
+  return lang === "fr" ? `${short.replace(".", ",")}\u00a0${unit === "K" ? "k" : "M"}` : short + unit;
 }
 
 export function formatDate(iso: string, lang: Lang = "fr", withTime = false) {

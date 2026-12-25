@@ -113,3 +113,26 @@ test("Android video player: a media session gives the floating window its button
   assert.match(v, /new MediaSession\.Builder\(this, player\)\.setId\("video-" \+ System\.nanoTime\(\)\)\.build\(\)/);
   assert.match(v, /onDestroy\(\)\s*\{\s*if \(session != null\) session\.release\(\);[\s\S]*?player\.release\(\)/);
 });
+
+test("a phone call during a voice note pauses it on both phones, and the page follows", () => {
+  const ios = read("mobile/ios/App/App/PolitiqueMediaPlugin.swift");
+  const android = read(ANDROID);
+  assert.match(ios, /AVAudioSession\.interruptionNotification/);
+  assert.match(ios, /notifyListeners\("paused", data: \["seconds": recordedBefore\]\)/);
+  assert.match(android, /isClientSilenced\(\)\) \{\s*pauseRecorder\(\);[\s\S]{0,200}notifyListeners\("paused", o\)/);
+  // resuming says whether it worked, so the clock never runs over silence
+  assert.match(ios, /call\.resolve\(\["recording": self\.runStarted != nil\]\)/);
+  assert.match(android, /o\.put\("recording", runStarted > 0\)/);
+  assert.match(read("lib/native-media.ts"), /addListener\("paused"/);
+  assert.match(read("lib/voice-recorder.ts"), /nativeVoice\.resume\(\)\.then\(\(on\) => \{\s*if \(on \|\| !nativeOn\.current\) return;\s*paused\.current = true;/);
+});
+
+test("the photo picker always answers, and says when something could not be opened", () => {
+  const ios = read("mobile/ios/App/App/PolitiqueMediaPlugin.swift");
+  assert.match(ios, /func presentationControllerDidDismiss[\s\S]{0,200}call\.resolve\(\["files": \[\]\]\)/);
+  assert.match(ios, /"failed": results\.count - files\.count/);
+  assert.match(read(ANDROID), /out\.put\("failed", chosen\.size\(\) - list\.length\(\)\)/);
+  for (const f of ["app/components/composer.tsx", "app/(app)/messages/[id]/chat.tsx"]) {
+    assert.match(read(f), /if \(failed\) setError\(unreadable\(failed, lang\)\)/, f);
+  }
+});

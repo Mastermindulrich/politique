@@ -35,6 +35,11 @@ final class NativeLive: NSObject, RTCPeerConnectionDelegate {
     private var gatheredDone: (() -> Void)?
     private var lostTimer: Timer?
     private var watchTimer: Timer?
+    /// The camera size this phone can carry at its present heat.
+    private lazy var heat = CaptureHeat { [weak self] in
+        guard let self = self, self.open else { return }
+        self.startCamera()
+    }
 
     private var factory: RTCPeerConnectionFactory { NativeCallEngine.shared.factory }
 
@@ -50,8 +55,8 @@ final class NativeLive: NSObject, RTCPeerConnectionDelegate {
             audioTrack?.isEnabled = mic
             return nil
         }
-        guard AVCaptureDevice.authorizationStatus(for: .video) != .denied,
-              AVCaptureDevice.authorizationStatus(for: .audio) != .denied else { return "denied" }
+        guard AVCaptureDevice.authorizationStatus(for: .video) == .authorized,
+              AVCaptureDevice.authorizationStatus(for: .audio) == .authorized else { return "denied" }
         self.front = front
         self.maxHeight = maxHeight == 1080 ? 1080 : 720
         self.micOn = mic
@@ -79,12 +84,13 @@ final class NativeLive: NSObject, RTCPeerConnectionDelegate {
         guard let device = devices.first(where: { $0.position == want }) ?? devices.first else { return }
         let formats = RTCCameraVideoCapturer.supportedFormats(for: device)
         func dims(_ f: AVCaptureDevice.Format) -> CMVideoDimensions { CMVideoFormatDescriptionGetDimensions(f.formatDescription) }
-        let tw = maxHeight == 1080 ? 1920 : 1280, th = maxHeight
+        let size = heat.size(lines: maxHeight)
+        let tw = size.width, th = size.height
         let fit = formats.filter { Int(dims($0).width) <= tw && Int(dims($0).height) <= th }
         let format = fit.min(by: { abs(Int(dims($0).width) - tw) + abs(Int(dims($0).height) - th) < abs(Int(dims($1).width) - tw) + abs(Int(dims($1).height) - th) }) ?? formats.last
         guard let fmt = format else { return }
         let maxFps = fmt.videoSupportedFrameRateRanges.map { $0.maxFrameRate }.max() ?? 30
-        cap.startCapture(with: device, format: fmt, fps: Int(min(30, maxFps))) { [weak self] _ in
+        cap.startCapture(with: device, format: fmt, fps: Int(min(Double(size.fps), maxFps))) { [weak self] _ in
             DispatchQueue.main.async {
                 guard let self = self, self.open else { return }
                 NativeCallEngine.shared.onLocalVideo?(self.videoTrack, self.front)
@@ -109,7 +115,15 @@ final class NativeLive: NSObject, RTCPeerConnectionDelegate {
 
     private func activateAudio() {
         let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playAndRecord, mode: .videoChat, options: [.defaultToSpeaker, .allowBluetooth, .allowBluetoothA2DP])
+        let options: AVAudioSession.CategoryOptions = [.defaultToSpeaker, .allowBluetooth, .allowBluetoothA2DP]
+        // WebRTC applies its own settings when it starts the sound: give it the live's, or the
+        // streamer's guests would move to the earpiece.
+        let conf = RTCAudioSessionConfiguration.webRTC()
+        conf.category = AVAudioSession.Category.playAndRecord.rawValue
+        conf.categoryOptions = options
+        conf.mode = AVAudioSession.Mode.videoChat.rawValue
+        RTCAudioSessionConfiguration.setWebRTC(conf)
+        try? session.setCategory(.playAndRecord, mode: .videoChat, options: options)
         try? session.setActive(true)
         let rtc = RTCAudioSession.sharedInstance()
         rtc.audioSessionDidActivate(session)
@@ -255,6 +269,7 @@ final class NativeLive: NSObject, RTCPeerConnectionDelegate {
         dispatchPrecondition(condition: .onQueue(.main))
         guard open else { return }
         dropConnection()
+        heat.stop()
         capturer?.stopCapture()
         capturer = nil
         videoSource = nil

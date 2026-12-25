@@ -76,12 +76,24 @@ public class PolitiqueRTCPlugin: CAPPlugin, CAPBridgedPlugin {
             realtimeURL: realtimeURL, anonKey: anonKey, peerName: call.getString("peerName") ?? "",
             peerAvatar: call.getString("peerAvatar"), conversationId: call.getString("conversationId"),
             group: call.getBool("group") ?? false, me: call.getObject("me").map { $0 as [String: Any] })
-        DispatchQueue.main.async {
+        PolitiqueRTCPlugin.askPermissions(video: o.video) {
             if let err = NativeCallEngine.shared.start(o) {
                 call.reject(err, err)
             } else {
                 call.resolve(NativeCallEngine.shared.snapshot())
             }
+        }
+    }
+
+    /// Asks for the microphone (and the camera) when the member was never asked; `then` runs on the
+    /// main thread whatever they answer, and the engine checks the result.
+    static func askPermissions(video: Bool, then: @escaping () -> Void) {
+        func ask(_ type: AVMediaType, _ next: @escaping () -> Void) {
+            guard AVCaptureDevice.authorizationStatus(for: type) == .notDetermined else { next(); return }
+            AVCaptureDevice.requestAccess(for: type) { _ in next() }
+        }
+        ask(.audio) {
+            if video { ask(.video) { DispatchQueue.main.async(execute: then) } } else { DispatchQueue.main.async(execute: then) }
         }
     }
 
@@ -179,7 +191,7 @@ extension PolitiqueRTCPlugin {
         let front = call.getString("facing") != "environment"
         let maxHeight = call.getInt("maxHeight") ?? 720
         let mic = call.getBool("mic") ?? true
-        DispatchQueue.main.async {
+        PolitiqueRTCPlugin.askPermissions(video: true) {
             if let err = NativeLive.shared.openCapture(front: front, maxHeight: maxHeight, mic: mic) {
                 call.reject(err, err)
             } else {

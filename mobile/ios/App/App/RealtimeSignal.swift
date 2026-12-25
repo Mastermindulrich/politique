@@ -1,4 +1,5 @@
 import Foundation
+import Network
 
 /// The call's signalling channel, held by the app itself so it outlives the web page.
 ///
@@ -12,6 +13,10 @@ import Foundation
 ///   send      {topic, event:"broadcast", payload:{type:"broadcast", event:"sig", payload:{...}}, ref}
 /// The socket reconnects by itself (1, 2, 4, 8 s, then every 10 s) and joins again, as the
 /// JavaScript client does: a tunnel or a Wi-Fi to 4G switch never ends the call on its own.
+/// Three things tell it that a socket is dead before iOS does: a join without an answer for 10 s, a
+/// heartbeat without an answer (URLSession sends no pings by itself, so a half-open socket would
+/// look fine for minutes), and the phone moving to another network, which reconnects at once.
+/// Android twin: RealtimeSignal.java.
 final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
     private let url: URL
     private let topic: String
@@ -26,6 +31,15 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
     private var closed = false
     private var heartbeat: Timer?
     private var retries = 0
+    static let joinTimeout: TimeInterval = 10
+    private var joinTimer: Timer?
+    /// The next connect after a drop; one at a time, so a new network can bring it forward.
+    private var reconnectTimer: Timer?
+    /// The heartbeat still waiting for its answer when the next one is due: the socket is dead.
+    private var pendingBeat: String?
+    private var monitor: NWPathMonitor?
+    /// What the phone is connected through ("wifi:en0"...); nil until iOS says so the first time.
+    private var network: String?
     /// Messages sent while (re)connecting go out as soon as the channel is joined again.
     private var queue: [[String: Any]] = []
 
@@ -50,6 +64,9 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
     func connect() {
         dispatchPrecondition(condition: .onQueue(.main))
         guard !closed else { return }
+        watchNetwork()
+        reconnectTimer?.invalidate()
+        reconnectTimer = nil
         let s = URLSession(configuration: .default, delegate: self, delegateQueue: .main)
         session = s
         let t = s.webSocketTask(with: url)
@@ -62,8 +79,9 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
 
     func close() {
         closed = true
-        heartbeat?.invalidate()
-        heartbeat = nil
+        stopTimers()
+        monitor?.cancel()
+        monitor = nil
         if joined { push(["topic": topic, "event": "phx_leave", "payload": [String: Any]()]) }
         let t = task
         task = nil
@@ -105,11 +123,65 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
         // tokens at all (the apikey in the address is enough for a public channel).
         if anonKey.hasPrefix("eyJ") { payload["access_token"] = anonKey }
         push(["topic": topic, "event": "phx_join", "payload": payload, "ref": r, "join_ref": r])
+        pendingBeat = nil
         heartbeat?.invalidate()
-        heartbeat = Timer.scheduledTimer(withTimeInterval: 25, repeats: true) { [weak self] _ in
-            guard let self = self else { return }
-            self.push(["topic": "phoenix", "event": "heartbeat", "payload": [String: Any](), "ref": self.nextRef()])
+        heartbeat = Timer.scheduledTimer(withTimeInterval: 25, repeats: true) { [weak self] _ in self?.beat() }
+        joinTimer?.invalidate()
+        joinTimer = Timer.scheduledTimer(withTimeInterval: RealtimeSignal.joinTimeout, repeats: false) { [weak self] _ in
+            guard let self = self, !self.closed, !self.joined else { return }
+            self.onState?("join-timeout")
+            self.dropped()
         }
+    }
+
+    private func beat() {
+        guard !closed, task != nil else { return }
+        // The last heartbeat got no answer: the connection is gone even if iOS has not noticed.
+        if pendingBeat != nil {
+            onState?("heartbeat-timeout")
+            dropped()
+            return
+        }
+        let r = nextRef()
+        pendingBeat = r
+        push(["topic": "phoenix", "event": "heartbeat", "payload": [String: Any](), "ref": r])
+    }
+
+    private func stopTimers() {
+        heartbeat?.invalidate()
+        heartbeat = nil
+        joinTimer?.invalidate()
+        joinTimer = nil
+        reconnectTimer?.invalidate()
+        reconnectTimer = nil
+        pendingBeat = nil
+    }
+
+    /// Follows the phone from Wi-Fi to mobile data and back. A socket stays tied to the network it was
+    /// opened on, so a new network replaces it at once instead of waiting for it to time out.
+    private func watchNetwork() {
+        guard monitor == nil else { return }
+        let m = NWPathMonitor()
+        monitor = m
+        m.pathUpdateHandler = { [weak self] path in
+            guard path.status == .satisfied, let first = path.availableInterfaces.first else {
+                // Nothing right now (tunnel, lift): even the same network coming back is a new one.
+                if self?.network != nil { self?.network = "none" }
+                return
+            }
+            self?.networkChanged("\(first.type):\(first.name)")
+        }
+        m.start(queue: .main)
+    }
+
+    private func networkChanged(_ now: String) {
+        guard !closed else { return }
+        let before = network
+        network = now
+        // The first answer is the network we started on.
+        guard let was = before, was != now else { return }
+        retries = 0
+        dropped(at: 0)
     }
 
     private func push(_ msg: [String: Any]) {
@@ -146,8 +218,14 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
         // The frame's outer event ("phx_reply", "broadcast"...) is not the channel's own event
         // (self.event, "sig" or "g"), which a broadcast carries inside its payload.
         let frameEvent = m["event"] as? String
+        if frameEvent == "phx_reply", let beat = pendingBeat, (m["ref"] as? String) == beat {
+            pendingBeat = nil
+            return
+        }
         if frameEvent == "phx_reply", (m["ref"] as? String) == joinRef {
             let status = (m["payload"] as? [String: Any])?["status"] as? String
+            joinTimer?.invalidate()
+            joinTimer = nil
             if status == "ok" {
                 joined = true
                 retries = 0
@@ -172,20 +250,24 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
         onMessage?(sig)
     }
 
-    private func dropped() {
+    /// The connection is gone: a new one after `at` seconds (nil: the usual 1, 2, 4, 8, then 10 s).
+    private func dropped(at: TimeInterval? = nil) {
         guard !closed else { return }
         joined = false
-        heartbeat?.invalidate()
-        heartbeat = nil
+        stopTimers()
         task?.cancel(with: .abnormalClosure, reason: nil)
         task = nil
         // A URLSession keeps its delegate (us) until invalidated: one session per connection.
         session?.invalidateAndCancel()
         session = nil
         onState?("reconnecting")
-        let delay = retries < 4 ? pow(2.0, Double(retries)) : 10
+        if at == 0 {
+            connect()
+            return
+        }
+        let delay = at ?? (retries < 4 ? pow(2.0, Double(retries)) : 10)
         retries += 1
-        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in self?.connect() }
+        reconnectTimer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { [weak self] _ in self?.connect() }
     }
 
     func urlSession(_ session: URLSession, webSocketTask: URLSessionWebSocketTask, didCloseWith closeCode: URLSessionWebSocketTask.CloseCode, reason: Data?) {

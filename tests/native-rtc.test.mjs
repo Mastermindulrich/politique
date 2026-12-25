@@ -111,7 +111,7 @@ test("group calls run in the apps' engine too, same protocol as lib/group-call.t
   const g = read("lib/group-call.ts");
   assert.match(g, /if \(!this\.nativeMembers\) this\.send\("bye"\);/);
   const p = read("app/components/call/call-provider.tsx");
-  assert.match(p, /if \(nativeCapable\.current && \(await goNativeGroup\(g, ice\)\)\) return;/);
+  assert.match(p, /if \(\(nativeCapable\.current \|\| [^\n]*nativeRtcAvailable\(\)\)\)\) && \(await goNativeGroup\(g, ice\)\)\) return;/);
   assert.match(p, /g\.setNativeMembers\(n\.members \?\? \[\]\)/);
   assert.match(read("app/components/call/group-parts.tsx"), /data-native-video=\{tile\.me \? "local" : `g:\$\{tile\.device\}`\}/);
   assert.match(read("app/components/call/native-slots.ts"), /nativeRtc\.layout\(remote, local, mini, group\)/);
@@ -145,4 +145,42 @@ test("Android: native calls and lives take the phone's sound like a phone call a
   }
   // a refused camera type keeps the microphone service instead of dropping the call's notification
   assert.match(read(dir + "CallService.java"), /startForeground\(this, ID, n, ServiceInfo\.FOREGROUND_SERVICE_TYPE_MICROPHONE\)/);
+});
+
+test("a dropped call keeps looking for a new path on the iPhone and on the site too, and heals fully", () => {
+  const ios = read("mobile/ios/App/App/NativeCallEngine.swift");
+  assert.match(ios, /interval: 3, repeats: true\)[\s\S]{0,200}self\.rescue\(\)/);
+  assert.match(ios, /signalingState == \.haveLocalOffer \{ resend\(\); return \}/);
+  assert.match(read("lib/call-session.ts"), /rescue\(\) \{[\s\S]{0,200}"have-local-offer"\) this\.resend\(\);\s*else if \(Date\.now\(\) - this\.restartedAt >= 8000\) this\.restart\(\);/);
+  const p = read("app/components/call/call-provider.tsx");
+  // a recovery cancels the give-up timer: a second drop gets its own 25 s
+  const on = p.slice(p.indexOf("const onConnection = useCallback"), p.indexOf("const handlers = useCallback"));
+  assert.match(on, /if \(state === "connected"\) \{\s*for \(const t of \[failTimer, giveUpTimer\]\)/);
+  assert.doesNotMatch(on, /later\(/);
+});
+
+test("calls start on the headset when one is connected, on every platform", () => {
+  const ios = read("mobile/ios/App/App/NativeCallEngine.swift");
+  assert.match(ios, /let speaker = loud && \(speakerChoice == true \|\| !NativeCallEngine\.onHeadset\)/);
+  // WebRTC re-applies its own settings when it starts the sound: it must hold ours
+  assert.match(ios, /RTCAudioSessionConfiguration\.setWebRTC\(conf\)/);
+  assert.match(read("mobile/android/app/src/main/java/com/politiqueci/app/PolitiqueShellPlugin.java"), /out\.put\("headset", hasExternal\(am\)\)/);
+  assert.match(read("lib/call-audio.ts"), /video && !\(now\.headset \?\? now\.external\)/);
+  assert.match(read("app/components/call/call-provider.tsx"), /startCallAudio\(viewRef\.current\.video\)/);
+});
+
+test("a native call never leaves a dead call on the phone's screen, nor starts without the microphone", () => {
+  const ios = read("mobile/ios/App/App/NativeCallEngine.swift");
+  const start = ios.slice(ios.indexOf('return "busy"'), ios.indexOf("adoptNativeCall(uuid"));
+  assert.match(start, /return "permission"/);
+  assert.match(start, /return "bad-realtime-url"/);
+  const cm = read("mobile/ios/App/App/CallManager.swift");
+  assert.match(cm, /neverPickedUp\(uuid\)/);
+  assert.match(cm, /info\["native"\] == nil, info\["page"\] == nil/);
+  const p = read("app/components/call/call-provider.tsx");
+  assert.match(p, /s\.connect\(r\.ice, stream, "callee"\);\s*pageRunsCall\(call\.id\);/);
+  // moving to a group call: the old call is let go before the system is told it ended
+  assert.match(p, /callRef\.current = null;\s*await nativeRtc\.detach\(\);\s*if \(id\) endNativeCall\(id\);/);
+  // Android: a late report from an ended connection never touches the next call
+  assert.match(read("mobile/android/app/src/main/java/com/politiqueci/app/NativeCallEngine.java"), /if \(o != null && p != null && p == pc\) connectionChanged\(state\);/);
 });

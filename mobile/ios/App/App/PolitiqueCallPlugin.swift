@@ -10,6 +10,7 @@ public class PolitiqueCallPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "getVoipToken", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "consumePendingAnswer", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "endCall", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "pageRuns", returnType: CAPPluginReturnPromise),
     ]
 
     override public func load() {
@@ -29,6 +30,14 @@ public class PolitiqueCallPlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc func consumePendingAnswer(_ call: CAPPluginCall) {
         call.resolve(CallManager.shared.consumePendingAnswer() ?? [:])
+    }
+
+    /// The page took a call answered on the CallKit screen with its own (web) engine.
+    @objc func pageRuns(_ call: CAPPluginCall) {
+        if let id = call.getString("callId") {
+            DispatchQueue.main.async { CallManager.shared.pageRuns(callId: id) }
+        }
+        call.resolve()
     }
 
     @objc func endCall(_ call: CAPPluginCall) {
