@@ -248,6 +248,22 @@ export const DEMARCHES_EN: Record<string, En> = {
     note: "Call centre: 1302. A new licence applicant books an appointment on the platform.",
     links: ["Licence documents and fees (Ministry PDF)"],
   },
+  vignette: {
+    title: "Paying your vehicle tax (vignette)",
+    summary: "The vignette is the yearly tax on motor vehicles (cars, motorbikes, lorries), collected by the General Tax Directorate. The amount depends on the vehicle's power and age.",
+    urlLabel: "General Tax Directorate website",
+    organisme: "General Tax Directorate (DGI)",
+    pieces: ["The vehicle's registration document (carte grise)"],
+    cost: "Depends on the vehicle's power and age: 13,500 to 250,000 CFA francs a year (more than two wheels), 3,500 to 12,000 CFA francs (two-wheelers). The tax office gives you the exact amount.",
+    where: "The tax office you depend on (service des impôts de rattachement)",
+    steps: [
+      "Go to the tax office you depend on with the registration document.",
+      "Ask for your vehicle's amount, then pay.",
+      "Keep the vignette and the proof of payment with the vehicle's papers: they are checked on the road and needed to transfer the registration to a new owner.",
+    ],
+    links: ["Official rates (Taxes in Côte d'Ivoire, DGI PDF)", "Certificate of non-liability for the vignette", "Transferring a vehicle to a new owner"],
+    note: "Some vehicles do not pay the vignette (diplomatic vehicles, unused vehicles, vehicles held by a dealer for sale, article 961 of the General Tax Code): ask the tax office for the certificate of non-liability (copy of the registration document and proof of your status, stated delay 2 days, valid 1 year). DGI free line: 800 88. Public transport vehicles (taxis, ride-hailing, motorbike taxis) also pay the transport licence tax (patente transport).",
+  },
   "creer-entreprise": {
     title: "Starting a business",
     summary: "CEPICI's one-stop shop brings together the formalities for creating a company (trade register, tax registration, CNPS).",
