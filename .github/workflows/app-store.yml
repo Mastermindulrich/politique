@@ -1,0 +1,32 @@
+# Fills and submits the POLITIQUE App Store listing through the App Store Connect API
+# (the API is not reachable from Claude's sandbox). The step is chosen by scripts/asc/mode.txt.
+name: App Store listing
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/asc/**", ".github/workflows/app-store.yml"]
+
+concurrency:
+  group: app-store-listing
+  cancel-in-progress: false
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: App Store Connect
+        env:
+          KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+          KEY_P8: ${{ secrets.APPSTORE_API_KEY_P8 }}
+        run: |
+          export KEY_PATH="$RUNNER_TEMP/asc.p8"
+          printf '%s' "$KEY_P8" > "$KEY_PATH"
+          node scripts/asc/run.mjs

@@ -1,0 +1,5 @@
+Sign-in uses a code sent by e-mail (there is no password). On the login screen, enter review@politique-ci.com, tap "Continuer", then enter the code 36063030. Sign in with Apple and Google are also available.
+
+POLITIQUE is a civic social network for Côte d'Ivoire: posts, verified accounts of elected officials, direct messages, and voice and video calls between members. The voip and audio background modes are used only for these calls (CallKit).
+
+Account deletion: Paramètres (Settings) > "Supprimer mon compte". Report and block are in the "…" menu of every post and profile.
