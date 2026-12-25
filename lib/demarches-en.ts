@@ -240,6 +240,32 @@ export const DEMARCHES_EN: Record<string, En> = {
     organisme: "General Tax Directorate (DGI)",
     links: ["Registration guide (PDF)"],
   },
+  "mutation-carte-grise": {
+    title: "Putting a vehicle registration in your name (mutation)",
+    summary: "Changing a vehicle's owner: after buying a used car or motorbike, the transfer (mutation, change of owner) writes the new owner's name on the registration document (carte grise). It is done at an Integrated Management Centre (CGI) of the Ministry of Transport.",
+    urlLabel: "Official page on servicepublic.gouv.ci",
+    organisme: "Ministry of Transport, Integrated Management Centres (CGI)",
+    pieces: [
+      "The registration document (clear photocopy, original shown), marked « cédé » (sold) with the date of sale, written clearly",
+      "The buyer's valid ID document (clear photocopy; for a company: trade register and the legal representative's ID)",
+      "The seller's ID document, as owner of the vehicle (clear photocopy)",
+      "The certificate of transfer of ownership: the certified sale contract (original)",
+      "The valid vignette (vehicle tax) and roadworthiness certificate (clear photocopies, originals shown)",
+      "The vehicle's valid insurance certificate (clear photocopy)",
+      "A CIE or SODECI bill of the buyer and of the seller, or a certificate of residence (photocopy)",
+    ],
+    cost: "10,000 to 30,000 CFA francs depending on the vehicle, plus 100 CFA francs for the stamp. Motorbike: 10,000 CFA francs; vehicle of 7 HP or less: 20,000 CFA francs; 8 to 15 HP: 25,000 CFA francs; more than 15 HP: 30,000 CFA francs; trailer and semi-trailer: 30,000 CFA francs.",
+    delay: "1 day according to the official page",
+    where: "An Integrated Management Centre (CGI), in the regional transport directorates",
+    steps: [
+      "The seller writes « cédé » and the date of sale on the registration document, then you both sign the sale contract and have it certified (town hall or sub-prefecture).",
+      "Check that the vehicle's vignette, roadworthiness test and insurance are valid.",
+      "Hand in the file at a CGI and pay the fee for the vehicle's power.",
+      "Collect the new registration document in your name.",
+    ],
+    links: ["Registration documents and fees (Ministry of Transport PDF)"],
+    note: "If the registration is not in the seller's name (owner deceased, company in liquidation), you also need the papers naming the seller (death certificate, family council minutes and certificate of inheritance, or the liquidator's appointment). A registration missing from the database needs the original registration extract. A stolen vehicle can be blocked by an « opposition à mutation » (15,000 CFA francs, lifted for the same amount). CGI call centre: 1302.",
+  },
 };
 
 export const THEME_BLURB_EN: Record<string, string> = {

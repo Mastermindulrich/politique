@@ -368,6 +368,40 @@ export const demarches: Demarche[] = [
     source: "https://www.e-impots.gouv.ci/guide/presentation-portail.pdf",
     checked: CHECKED,
   },
+  {
+    id: "mutation-carte-grise",
+    title: "Mettre une carte grise à son nom (mutation)",
+    theme: "transport",
+    summary: "Changer le propriétaire d'un véhicule : après l'achat d'une voiture ou d'une moto d'occasion, la mutation (changement de propriétaire) inscrit le nom du nouveau propriétaire sur la carte grise. Elle se fait dans un Centre de gestion intégrée (CGI) du ministère des Transports.",
+    mode: "office",
+    url: `${SP}/74/24`,
+    urlLabel: "Fiche officielle sur servicepublic.gouv.ci",
+    organisme: "Ministère des Transports, Centres de gestion intégrée (CGI)",
+    pieces: [
+      "La carte grise (photocopie lisible, original présenté), portant la mention « cédé » et la date de la cession, écrites lisiblement",
+      "La pièce d'identité en cours de validité de l'acheteur (photocopie lisible ; pour une société : registre de commerce et pièce d'identité du représentant légal)",
+      "La pièce d'identité du vendeur, propriétaire du véhicule (photocopie lisible)",
+      "Le certificat de transfert de propriété : le contrat de cession légalisé (original)",
+      "La vignette et le certificat de visite technique en cours de validité (photocopies lisibles, originaux présentés)",
+      "L'attestation d'assurance du véhicule en cours de validité (photocopie lisible)",
+      "Une facture CIE ou SODECI de l'acheteur et du vendeur, ou un certificat de résidence (photocopie)",
+    ],
+    cost: "De 10 000 à 30 000 F CFA selon le véhicule, plus 100 F CFA de timbre. Moto : 10 000 F CFA ; véhicule de 7 CV ou moins : 20 000 F CFA ; de 8 à 15 CV : 25 000 F CFA ; plus de 15 CV : 30 000 F CFA ; remorque et semi-remorque : 30 000 F CFA.",
+    delay: "1 jour selon la fiche officielle",
+    where: "Un Centre de gestion intégrée (CGI), dans les directions régionales des Transports",
+    steps: [
+      "Le vendeur écrit « cédé » et la date de la vente sur la carte grise, puis vous signez ensemble le contrat de cession et le faites légaliser (mairie ou sous-préfecture).",
+      "Vérifiez que la vignette, la visite technique et l'assurance du véhicule sont en cours de validité.",
+      "Déposez le dossier dans un CGI et payez les frais selon la puissance du véhicule.",
+      "Retirez la nouvelle carte grise à votre nom.",
+    ],
+    links: [
+      { l: "Pièces et tarifs de la carte grise (PDF du ministère des Transports)", u: "https://www.transports.gouv.ci/sites/default/files/carte_grise.pdf" },
+    ],
+    note: "Si la carte grise n'est pas au nom du vendeur (propriétaire décédé, société en liquidation), il faut aussi les actes qui désignent le vendeur (acte de décès, procès-verbal du conseil de famille et acte d'hérédité, ou acte de nomination du liquidateur). Une carte grise absente de la base de données demande l'original de l'extrait de carte grise. Un véhicule volé peut être bloqué par une « opposition à mutation » (15 000 F CFA, levée au même prix). Centre d'appel des CGI : 1302.",
+    source: "https://www.transports.gouv.ci/sites/default/files/carte_grise.pdf",
+    checked: "25 décembre 2026",
+  },
 ];
 
 export const demarcheById = new Map(demarches.map((d) => [d.id, d]));
