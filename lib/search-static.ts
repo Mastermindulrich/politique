@@ -127,8 +127,8 @@ function searchEvery(q: string, lang: "fr" | "en", limit: number): StaticResults
   const ranked = demarches
     .map((d, i) => {
       const e = demarcheIn(d, "en");
-      if (!matches(q, d.title, d.summary, d.organisme, d.theme, docKeys(d.id), e.title, e.summary)) return null;
-      const score = matches(q, d.title) || matches(q, e.title) ? 2 : matches(q, docKeys(d.id)) ? 1 : 0;
+      if (!matches(q, d.title, d.keys, d.summary, d.organisme, d.theme, docKeys(d.id), e.title, e.summary)) return null;
+      const score = matches(q, d.title) || matches(q, e.title) || matches(q, d.keys) ? 2 : matches(q, docKeys(d.id)) ? 1 : 0;
       return { d, i, score };
     })
     .filter((x): x is { d: (typeof demarches)[number]; i: number; score: number } => x !== null)
