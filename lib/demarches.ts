@@ -21,6 +21,12 @@ export type Demarche = {
   delay?: string;
   where?: string;
   steps?: string[];
+  /**
+   * Other words people type for this procedure (folded like the search does), when the title and
+   * summary don't hold them: "carte de séjour" for the residence card, "B3" for the criminal record.
+   * Only names of this same procedure, never a neighbouring one, or search sends people to the wrong page.
+   */
+  keys?: string;
   /** Other official links (tracking, mobile app, special cases). */
   links?: { l: string; u: string }[];
   note?: string;
@@ -32,7 +38,7 @@ export const THEMES: Record<DemarcheTheme, { fr: string; en: string; blurb: stri
   identite: { fr: "Identité et voyage", en: "Identity and travel", blurb: "Carte d'identité, passeport, carte de résident" },
   justice: { fr: "Justice", en: "Justice", blurb: "Certificat de nationalité, casier judiciaire" },
   "etat-civil": { fr: "État civil", en: "Civil status", blurb: "Naissance, mariage, décès, légalisation" },
-  transport: { fr: "Permis et véhicules", en: "Licences and vehicles", blurb: "Permis de conduire, carte grise" },
+  transport: { fr: "Permis et véhicules", en: "Licences and vehicles", blurb: "Permis de conduire, carte grise, vignette" },
   social: { fr: "Santé et protection sociale", en: "Health and social security", blurb: "CMU, CNPS" },
   entreprise: { fr: "Entreprendre et impôts", en: "Business and taxes", blurb: "Créer son entreprise, déclarer ses impôts" },
   elections: { fr: "Voter", en: "Voting", blurb: "Liste électorale, carte d'électeur" },
@@ -42,6 +48,8 @@ export const THEME_ORDER: DemarcheTheme[] = ["justice", "identite", "etat-civil"
 
 const SP = "https://www.servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1";
 const CHECKED = "17 novembre 2026";
+/** servicepublic.gouv.ci, "Demander un jugement supplétif d'acte de naissance" (justice section, page 2/552/13). */
+const SP_JS = "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/2/552/13";
 
 export const demarches: Demarche[] = [
   {
@@ -73,6 +81,7 @@ export const demarches: Demarche[] = [
   },
   {
     id: "casier-judiciaire",
+    keys: "b3 bulletin n3 extrait de casier criminal record",
     title: "Casier judiciaire (bulletin n° 3)",
     theme: "justice",
     summary: "L'extrait de casier judiciaire demandé pour un emploi, un concours, une candidature à une élection ou un visa.",
@@ -164,6 +173,7 @@ export const demarches: Demarche[] = [
   },
   {
     id: "carte-resident",
+    keys: "carte de sejour titre de sejour residence permit resident card etranger etrangers",
     title: "Carte de résident (étrangers)",
     theme: "identite",
     summary: "Pour les étrangers qui vivent en Côte d'Ivoire : timbre en ligne pour les ressortissants CEDEAO, pré-enregistrement en ligne pour les autres.",
@@ -199,6 +209,7 @@ export const demarches: Demarche[] = [
   },
   {
     id: "declarer-naissance",
+    keys: "declaration de naissance",
     title: "Déclarer une naissance",
     theme: "etat-civil",
     summary: "Toute naissance se déclare à la mairie du lieu de naissance, dans les trois mois. C'est gratuit et c'est le premier droit de l'enfant.",
@@ -214,8 +225,36 @@ export const demarches: Demarche[] = [
     cost: "Gratuit (la loi sur l'état civil rend la déclaration obligatoire et gratuite)",
     delay: "Dans les 3 mois suivant la naissance",
     where: "Mairie du lieu de naissance",
+    note: "Passé ce délai, la naissance ne s'inscrit plus directement à la mairie : il faut un jugement supplétif du tribunal (voir « Jugement supplétif : naissance jamais déclarée »).",
     source: `${SP}/269/1`,
     checked: CHECKED,
+  },
+  {
+    id: "jugement-suppletif",
+    title: "Jugement supplétif : naissance jamais déclarée",
+    theme: "etat-civil",
+    summary: "Si votre naissance (ou celle de votre enfant) n'a pas été déclarée dans les 3 mois, le tribunal la constate par un jugement supplétif ; la mairie l'inscrit ensuite au registre et délivre l'acte.",
+    mode: "office",
+    url: SP_JS,
+    urlLabel: "Fiche officielle",
+    organisme: "Tribunal de première instance (ou section de tribunal), puis mairie ou sous-préfecture du lieu de naissance",
+    pieces: [
+      "Une requête adressée au Président du tribunal (imprimé disponible au greffe)",
+      "Le certificat médical de naissance (médecin ou sage-femme) ou, à défaut, un certificat médical d'âge physiologique délivré par la mairie ou la sous-préfecture du lieu de naissance",
+      "Un certificat de non-déclaration de naissance (mairie ou sous-préfecture du lieu de naissance)",
+      "Les photocopies des pièces d'identité (CNI ou attestation d'identité) du père et de la mère",
+    ],
+    cost: "35 000 F CFA (majeur) ou 25 000 F CFA (mineur) selon la fiche officielle ; demandez le tarif en vigueur au greffe avant de payer",
+    where: "Greffe du tribunal (le greffe vous indique le tribunal compétent)",
+    steps: [
+      "Retirez le certificat de non-déclaration (et, sans certificat de naissance, le certificat d'âge physiologique) à la mairie ou sous-préfecture du lieu de naissance",
+      "Déposez la requête et les pièces au greffe du tribunal",
+      "Présentez-vous à l'audience avec un parent biologique (ou les deux) et deux témoins majeurs",
+      "Faites transcrire le jugement sur le registre d'état civil de la mairie, qui délivre ensuite l'extrait d'acte de naissance",
+    ],
+    note: "Une procédure spéciale et gratuite (loi n° 2018-863) a existé pour les personnes jamais déclarées ; prolongée jusqu'au 4 avril 2025 selon le ministère de la Justice (AIP, mars 2024). Demandez au tribunal si elle est encore ouverte. Méfiez-vous des annonces d'« audiences foraines » payantes : le ministère les a démenties.",
+    source: SP_JS,
+    checked: "23 décembre 2026",
   },
   {
     id: "declarer-deces",
@@ -254,6 +293,7 @@ export const demarches: Demarche[] = [
   },
   {
     id: "legalisation",
+    keys: "copie certifiee conforme certifier conforme",
     title: "Légaliser une signature, certifier une copie",
     theme: "etat-civil",
     summary: "Dans n'importe quelle mairie, ou en ligne par La Poste.",
@@ -343,7 +383,34 @@ export const demarches: Demarche[] = [
     checked: CHECKED,
   },
   {
+    id: "vignette",
+    title: "Payer la vignette automobile",
+    theme: "transport",
+    summary: "La vignette automobile est la taxe annuelle sur les véhicules à moteur (voiture, moto, camion), perçue par la Direction générale des impôts. Son montant dépend de la puissance et de l'âge du véhicule.",
+    mode: "office",
+    url: "https://www.dgi.gouv.ci/",
+    urlLabel: "Site de la Direction générale des impôts",
+    organisme: "Direction générale des impôts (DGI)",
+    pieces: ["La carte grise du véhicule"],
+    cost: "Selon la puissance et l'âge du véhicule : de 13 500 à 250 000 F CFA par an (plus de deux roues), de 3 500 à 12 000 F CFA (deux-roues). Le centre des impôts vous donne le montant exact.",
+    where: "Centre des impôts dont vous dépendez (service des impôts de rattachement)",
+    steps: [
+      "Allez au centre des impôts dont vous dépendez avec la carte grise.",
+      "Demandez le montant pour votre véhicule, puis payez.",
+      "Gardez la vignette et la preuve de paiement avec les papiers du véhicule : elles sont contrôlées sur la route et demandées pour changer le propriétaire de la carte grise (mutation).",
+    ],
+    links: [
+      { l: "Barème officiel (Impôts et taxes en Côte d'Ivoire, PDF de la DGI)", u: "https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D'IVOIRE%20.pdf" },
+      { l: "Attestation de non-assujettissement à la vignette", u: `${SP}/265/18` },
+      { l: "Changer le propriétaire d'un véhicule (mutation)", u: `${SP}/74/24` },
+    ],
+    note: "Certains véhicules ne paient pas la vignette (véhicules diplomatiques, véhicules non utilisés, véhicules détenus par un marchand pour la vente, article 961 du Code général des impôts) : demandez au centre des impôts l'attestation de non-assujettissement (copie de la carte grise et justificatif de votre statut, délai indiqué 2 jours, valable 1 an). Ligne verte de la DGI : 800 88. Les véhicules de transport public (taxis, VTC, motos-taxis) paient aussi la patente transport.",
+    source: "https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D'IVOIRE%20.pdf",
+    checked: "25 décembre 2026",
+  },
+  {
     id: "creer-entreprise",
+    keys: "rccm registre du commerce",
     title: "Créer son entreprise",
     theme: "entreprise",
     summary: "Le guichet unique du CEPICI regroupe les formalités de création (registre du commerce, déclaration fiscale, CNPS).",
@@ -367,6 +434,40 @@ export const demarches: Demarche[] = [
     links: [{ l: "Guide d'adhésion (PDF)", u: "https://www.e-impots.gouv.ci/guide/adhesion-e-impots.pdf" }],
     source: "https://www.e-impots.gouv.ci/guide/presentation-portail.pdf",
     checked: CHECKED,
+  },
+  {
+    id: "mutation-carte-grise",
+    title: "Mettre une carte grise à son nom (mutation)",
+    theme: "transport",
+    summary: "Changer le propriétaire d'un véhicule : après l'achat d'une voiture ou d'une moto d'occasion, la mutation (changement de propriétaire) inscrit le nom du nouveau propriétaire sur la carte grise. Elle se fait dans un Centre de gestion intégrée (CGI) du ministère des Transports.",
+    mode: "office",
+    url: `${SP}/74/24`,
+    urlLabel: "Fiche officielle sur servicepublic.gouv.ci",
+    organisme: "Ministère des Transports, Centres de gestion intégrée (CGI)",
+    pieces: [
+      "La carte grise (photocopie lisible, original présenté), portant la mention « cédé » et la date de la cession, écrites lisiblement",
+      "La pièce d'identité en cours de validité de l'acheteur (photocopie lisible ; pour une société : registre de commerce et pièce d'identité du représentant légal)",
+      "La pièce d'identité du vendeur, propriétaire du véhicule (photocopie lisible)",
+      "Le certificat de transfert de propriété : le contrat de cession légalisé (original)",
+      "La vignette et le certificat de visite technique en cours de validité (photocopies lisibles, originaux présentés)",
+      "L'attestation d'assurance du véhicule en cours de validité (photocopie lisible)",
+      "Une facture CIE ou SODECI de l'acheteur et du vendeur, ou un certificat de résidence (photocopie)",
+    ],
+    cost: "De 10 000 à 30 000 F CFA selon le véhicule, plus 100 F CFA de timbre. Moto : 10 000 F CFA ; véhicule de 7 CV ou moins : 20 000 F CFA ; de 8 à 15 CV : 25 000 F CFA ; plus de 15 CV : 30 000 F CFA ; remorque et semi-remorque : 30 000 F CFA.",
+    delay: "1 jour selon la fiche officielle",
+    where: "Un Centre de gestion intégrée (CGI), dans les directions régionales des Transports",
+    steps: [
+      "Le vendeur écrit « cédé » et la date de la vente sur la carte grise, puis vous signez ensemble le contrat de cession et le faites légaliser (mairie ou sous-préfecture).",
+      "Vérifiez que la vignette, la visite technique et l'assurance du véhicule sont en cours de validité.",
+      "Déposez le dossier dans un CGI et payez les frais selon la puissance du véhicule.",
+      "Retirez la nouvelle carte grise à votre nom.",
+    ],
+    links: [
+      { l: "Pièces et tarifs de la carte grise (PDF du ministère des Transports)", u: "https://www.transports.gouv.ci/sites/default/files/carte_grise.pdf" },
+    ],
+    note: "Si la carte grise n'est pas au nom du vendeur (propriétaire décédé, société en liquidation), il faut aussi les actes qui désignent le vendeur (acte de décès, procès-verbal du conseil de famille et acte d'hérédité, ou acte de nomination du liquidateur). Une carte grise absente de la base de données demande l'original de l'extrait de carte grise. Un véhicule volé peut être bloqué par une « opposition à mutation » (15 000 F CFA, levée au même prix). Centre d'appel des CGI : 1302.",
+    source: "https://www.transports.gouv.ci/sites/default/files/carte_grise.pdf",
+    checked: "25 décembre 2026",
   },
 ];
 

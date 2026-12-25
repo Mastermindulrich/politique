@@ -1,5 +1,8 @@
 package com.politiqueci.app;
 
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.Network;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
@@ -27,6 +30,7 @@ final class RealtimeSignal {
     }
 
     private static OkHttpClient client;
+    static final long JOIN_TIMEOUT_MS = 10_000;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final String url;
@@ -42,6 +46,18 @@ final class RealtimeSignal {
     private boolean joined;
     private boolean closed;
     private int retries;
+    /** The next connect after a drop, kept so a new network can bring it forward. */
+    private final Runnable reconnect = this::connect;
+    /**
+     * No answer to our join within 10 s (a socket that opened but never carried the reply, a server
+     * that dropped it): start over, as supabase-js and every Phoenix client do (join timeout 10 s).
+     * Without it the call waited forever with every signal held in the queue.
+     */
+    private final Runnable joinTimeout = this::joinTimedOut;
+    private ConnectivityManager networks;
+    private ConnectivityManager.NetworkCallback networkWatch;
+    /** The phone's default network the last time Android told us; null before the first answer. */
+    private Network network;
     private final Runnable beat = new Runnable() {
         @Override
         public void run() {
@@ -75,8 +91,54 @@ final class RealtimeSignal {
         return client;
     }
 
+    /**
+     * Follows the phone's default network (Wi-Fi to mobile data and back, a new cell link). A socket
+     * stays tied to the network it was opened on: when that network goes away, the socket only finds
+     * out once a ping goes unanswered (20 to 40 s of a call with no signals). WhatsApp and Signal
+     * reconnect the moment the phone switches; so does this: a new default network replaces the
+     * socket at once, and a reconnect that was waiting its turn (1, 2, 4, 8, 10 s) goes now.
+     * Needs ACCESS_NETWORK_STATE (granted at install); on any failure the ping and the backoff stay.
+     */
+    void watchNetwork(Context ctx) {
+        if (closed || networkWatch != null || ctx == null) return;
+        try {
+            ConnectivityManager cm = (ConnectivityManager) ctx.getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm == null) return;
+            ConnectivityManager.NetworkCallback cb = new ConnectivityManager.NetworkCallback() {
+                @Override
+                public void onAvailable(Network n) {
+                    main.post(() -> networkChanged(n));
+                }
+            };
+            cm.registerDefaultNetworkCallback(cb);
+            networks = cm;
+            networkWatch = cb;
+        } catch (RuntimeException ignored) {
+            // no permission or too many callbacks in this process: ping + backoff remain
+        }
+    }
+
+    private void networkChanged(Network n) {
+        if (closed || networkWatch == null) return;
+        Network before = network;
+        network = n;
+        // The first answer is the network we started on (Android sends it right after registering).
+        if (before == null || before.equals(n)) return;
+        main.removeCallbacks(reconnect);
+        main.removeCallbacks(joinTimeout);
+        main.removeCallbacks(beat);
+        joined = false;
+        retries = 0;
+        WebSocket ws = socket;
+        socket = null;
+        if (ws != null) ws.cancel();
+        listener.onState("reconnecting");
+        connect();
+    }
+
     void connect() {
         if (closed) return;
+        main.removeCallbacks(reconnect);
         joined = false;
         final WebSocket[] mine = new WebSocket[1];
         mine[0] = client().newWebSocket(new Request.Builder().url(url).build(), new WebSocketListener() {
@@ -113,6 +175,16 @@ final class RealtimeSignal {
     void close() {
         closed = true;
         main.removeCallbacks(beat);
+        main.removeCallbacks(joinTimeout);
+        main.removeCallbacks(reconnect);
+        if (networks != null && networkWatch != null) {
+            try {
+                networks.unregisterNetworkCallback(networkWatch);
+            } catch (RuntimeException ignored) {
+                // already gone
+            }
+        }
+        networkWatch = null;
         WebSocket ws = socket;
         if (ws != null && joined) {
             try {
@@ -162,6 +234,8 @@ final class RealtimeSignal {
         }
         main.removeCallbacks(beat);
         main.postDelayed(beat, 25_000);
+        main.removeCallbacks(joinTimeout);
+        main.postDelayed(joinTimeout, JOIN_TIMEOUT_MS);
     }
 
     private void push(JSONObject m) {
@@ -176,42 +250,49 @@ final class RealtimeSignal {
     }
 
     private void handle(JSONObject m) {
-        String event = m.optString("event");
-        if ("phx_reply".equals(event) && joinRef != null && joinRef.equals(m.optString("ref"))) {
-            JSONObject p = m.optJSONObject("payload");
-            if (p != null && "ok".equals(p.optString("status"))) {
+        // SignalFrame holds the rules (tested on the build machine). The channel's own event ("sig" or
+        // "g") is this.event: the frame's outer event is always "broadcast".
+        String kind = SignalFrame.kind(m, topic, joinRef, event);
+        if (kind == null) return;
+        switch (kind) {
+            case SignalFrame.JOINED:
                 joined = true;
                 retries = 0;
                 listener.onState("joined");
                 while (!queue.isEmpty()) push(queue.removeFirst());
                 listener.onJoined();
-            } else {
+                return;
+            case SignalFrame.JOIN_ERROR:
                 listener.onState("join-error");
                 dropped();
-            }
-            return;
+                return;
+            case SignalFrame.DROPPED:
+                dropped();
+                return;
+            default:
+                JSONObject sig = SignalFrame.signal(m, topic, event);
+                if (sig != null) listener.onMessage(sig);
         }
-        if (("phx_error".equals(event) || "phx_close".equals(event)) && topic.equals(m.optString("topic"))) {
-            dropped();
-            return;
-        }
-        if (!"broadcast".equals(event) || !topic.equals(m.optString("topic"))) return;
-        JSONObject p = m.optJSONObject("payload");
-        if (p == null || !event.equals(p.optString("event"))) return;
-        JSONObject sig = p.optJSONObject("payload");
-        if (sig != null) listener.onMessage(sig);
+    }
+
+    private void joinTimedOut() {
+        if (closed || joined || socket == null) return;
+        listener.onState("join-timeout");
+        dropped();
     }
 
     private void dropped() {
         if (closed) return;
         joined = false;
         main.removeCallbacks(beat);
+        main.removeCallbacks(joinTimeout);
+        main.removeCallbacks(reconnect);
         WebSocket ws = socket;
         socket = null;
         if (ws != null) ws.cancel();
         listener.onState("reconnecting");
         long delay = retries < 4 ? (1L << retries) * 1000 : 10_000;
         retries++;
-        main.postDelayed(this::connect, delay);
+        main.postDelayed(reconnect, delay);
     }
 }

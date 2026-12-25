@@ -11,7 +11,13 @@ import { createClient, getViewer, getViewerPrivate } from "@/lib/supabase/server
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
   const fr = (await getLang()) === "fr";
-  return { title: fr ? "Alertes" : "Alerts" };
+  return {
+    title: fr ? "Alertes" : "Alerts",
+    description: fr
+      ? "Coupures d'eau ou d'électricité, inondations, routes fermées en Côte d'Ivoire : les alertes en cours des mairies et services publics, avec leur source."
+      : "Water or power cuts, floods, closed roads in Côte d'Ivoire: current alerts from town halls and public services, always with their source.",
+    alternates: { canonical: "/ma-commune/alertes" },
+  };
 }
 
 /** Current alerts for a commune and the whole country: water and power cuts, floods, roads. */

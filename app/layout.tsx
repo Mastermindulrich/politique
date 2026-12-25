@@ -10,6 +10,7 @@ import { BOOT_PREFS } from "@/lib/boot-prefs";
 import { OfflineStrip } from "./components/shell/offline-strip";
 import { VersionWatch } from "./components/shell/version-watch";
 import { Telemetry } from "./components/shell/telemetry";
+import { VercelInsights } from "./components/shell/vercel-insights";
 import { AppUpdateGate } from "./components/shell/app-update";
 import { KeyboardAware } from "./components/shell/keyboard-aware";
 import { PressGlow } from "./components/shell/press-glow";
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <OfflineStrip />
         <VersionWatch />
         <Telemetry />
+        <VercelInsights />
         <AppUpdateGate />
         <KeyboardAware />
         <PressGlow />

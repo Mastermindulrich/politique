@@ -302,7 +302,7 @@ test("the emulator smoke test runs the test app the android job builds", () => {
   assert.match(pick, /\$ANDROID_ONLY" = "true" \] && \[ "\$UPLOAD" != "true" \]; then\n\s+echo "android=true"[^\n]*"ios=false"[^\n]*"emulators=true"/);
   assert.match(pick, /\*,android-check,\*\) android=true; emulators=true;;/);
   assert.match(job, /name: politique-android-test-apk/);
-  assert.match(job, /bash mobile\/android\/smoke\/emulator-smoke\.sh apk\/app-debug\.apk smoke/);
+  assert.match(job, /bash mobile\/android\/smoke\/emulator-smoke\.sh \$\{\{ matrix\.apk == 'r8' && '[^']+' \|\| 'apk\/app-debug\.apk' \}\} smoke/);
   const script = read("mobile/android/smoke/emulator-smoke.sh");
   // It never signs in, sends, posts or uploads: it only opens and looks.
   assert.doesNotMatch(script, /--es android\.intent\.extra\.TEXT[^\n]*\n[^\n]*input tap|curl -s[^\n]*-X POST|play\.google|upload/i);
@@ -492,4 +492,30 @@ test("the emulator names what React redrew on load (old web views hit #418)", ()
   assert.match(watch, /document\.readyState !== "interactive"/);
   assert.match(watch, /document\.documentElement\.cloneNode\(true\)/);
   assert.match(s, /run\(PARSED_DIFF\)/);
+});
+
+test("the R8 build: release shrunk as on Google Play, tested on the emulator, never inspectable in a store build", () => {
+  const gradle = read("mobile/android/app/build.gradle");
+  const r8 = gradle.slice(gradle.indexOf("r8check {"), gradle.indexOf("}", gradle.indexOf("r8check {")));
+  assert.match(r8, /initWith release/);
+  assert.match(r8, /minifyEnabled true/);
+  assert.match(r8, /shrinkResources true/);
+  assert.match(r8, /signingConfig signingConfigs\.debug/);
+  // The optimizing rules (proguard-android.txt turns optimization off and goes away in AGP 9).
+  assert.match(gradle, /getDefaultProguardFile\('proguard-android-optimize\.txt'\), 'proguard-rules\.pro'/);
+  assert.doesNotMatch(gradle, /'proguard-android\.txt'/);
+  // WebRTC's native code reaches Java by name: the package must survive R8.
+  assert.match(read("mobile/android/app/proguard-rules.pro"), /^-keep class org\.webrtc\.\*\* \{ \*; \}$/m);
+  // Remote inspection of the page: off in store builds, on in the R8 test build only.
+  assert.match(read("mobile/android/app/src/main/res/values/inspect.xml"), /<bool name="web_inspect">false<\/bool>/);
+  assert.match(read("mobile/android/app/src/r8check/res/values/inspect.xml"), /<bool name="web_inspect">true<\/bool>/);
+  assert.match(read("mobile/android/app/src/main/java/com/politiqueci/app/MainActivity.java"),
+    /super\.onCreate\(savedInstanceState\);[\s\S]{0,400}getBoolean\(R\.bool\.web_inspect\)\) WebView\.setWebContentsDebuggingEnabled\(true\)/);
+  // CI builds it on every Android change and runs the Pixel smoke test on it.
+  const wf = read(".github/workflows/mobile.yml");
+  assert.match(wf, /\.\/gradlew assembleR8check/);
+  assert.match(wf, /missing_rules\.txt/);
+  assert.match(wf, /name: politique-android-r8-apk/);
+  assert.match(wf, /phone: pixel-r8[\s\S]{0,300}apk: r8/);
+  assert.match(wf, /apk-r8\/apk\/r8check\/app-r8check\.apk/);
 });

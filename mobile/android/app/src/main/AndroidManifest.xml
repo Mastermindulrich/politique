@@ -138,6 +138,9 @@
         <!-- Keeps the microphone during a call when the member leaves the app (CallService.java).
              Google Play asks what a "microphone" foreground service is for: voice and video calls. -->
         <service android:name=".CallService" android:exported="false" android:foregroundServiceType="microphone|camera" />
+        <!-- Keeps a voice note recording with the screen off or behind another app (RecordService.java).
+             Same "microphone" type: Google Play's answer names voice messages too. -->
+        <service android:name=".RecordService" android:exported="false" android:foregroundServiceType="microphone" />
 
         <!-- Home-screen widgets (Widgets.java), refreshed by WidgetJob. -->
         <receiver android:name=".Widgets$Commune" android:exported="false" android:label="@string/widget_commune_name">

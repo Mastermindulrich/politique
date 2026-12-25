@@ -206,6 +206,11 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
             </div>
           </section>
         )}
+        {found.missing && (
+          <p className="border-b border-line px-4 py-2.5 text-[14px] text-muted">
+            {fr ? <>Rien ne contient tous vos mots. Résultats sans «&nbsp;<s>{found.missing}</s>&nbsp;»&nbsp;:</> : <>Nothing has all your words. Results without “<s>{found.missing}</s>”:</>}
+          </p>
+        )}
         <HitSection title={fr ? "Services" : "Services"} hits={found.services} icon="sparkle" />
         {offs.length > 0 && (
           <section className="border-b border-line">

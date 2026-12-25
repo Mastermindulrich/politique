@@ -68,6 +68,32 @@ test("the Android app runs the same engine contract, kept alive by CallService",
   assert.match(read(dir + "RealtimeSignal.java"), /"sig"/);
 });
 
+test("the apps read the other phone's signals: a broadcast is matched on the channel's own event", () => {
+  // A broadcast frame is {event:"broadcast", payload:{event:"sig"|"g", payload:{...}}}. Both apps once
+  // compared the inner event with the frame's outer one ("broadcast"), so no offer or answer ever
+  // reached a native call (fixed 2026-12-24).
+  const swift = read("mobile/ios/App/App/RealtimeSignal.swift");
+  const handle = swift.slice(swift.indexOf("private func handle("), swift.indexOf("private func dropped("));
+  assert.doesNotMatch(handle, /\blet event\b/, "no local named event shadows the channel's event");
+  assert.match(handle, /\(p\["event"\] as\? String\) == self\.event/);
+  const dir = "mobile/android/app/src/main/java/com/politiqueci/app/";
+  const java = read(dir + "RealtimeSignal.java");
+  const jhandle = java.slice(java.indexOf("private void handle("), java.indexOf("private void dropped("));
+  assert.doesNotMatch(jhandle, /String event\s*=/, "no local named event shadows the channel's event");
+  assert.match(jhandle, /SignalFrame\.kind\(m, topic, joinRef, event\)/);
+  assert.match(jhandle, /SignalFrame\.signal\(m, topic, event\)/);
+  const frame = read(dir + "SignalFrame.java");
+  assert.match(frame, /channelEvent\.equals\(p\.optString\("event"\)\)/);
+  assert.match(frame, /"broadcast"\.equals\(frame\.optString\("event"\)\)/);
+  // the real frames are read on the build machine in the android job
+  const unit = read("mobile/android/app/src/test/java/com/politiqueci/app/SignalFrameTest.java");
+  for (const t of ["offerFromTheOtherPhoneReachesTheCall", "groupCallsListenToTheirOwnEvent", "otherChannelsAndOtherEventsAreLeftAlone", "joinReplyAndErrors"]) assert.ok(unit.includes(t), t);
+  assert.match(read(".github/workflows/mobile.yml"), /gradlew testDebugUnitTest/);
+  assert.match(read("mobile/android/app/build.gradle"), /testImplementation "org\.json:json:/);
+  // and the web engine sends exactly that shape
+  assert.match(read("lib/call-session.ts"), /send\(\{ type: "broadcast", event: "sig", payload \}\)/);
+});
+
 test("group calls run in the apps' engine too, same protocol as lib/group-call.ts", () => {
   const ios = read("mobile/ios/App/App/NativeCallEngine.swift");
   const android = read("mobile/android/app/src/main/java/com/politiqueci/app/NativeCallEngine.java");

@@ -85,6 +85,23 @@ test("Android video player: audio focus, headphones unplugged, floating window o
   assert.match(v, /onPictureInPictureModeChanged[\s\S]*?isAtLeast\(Lifecycle\.State\.STARTED\)\)\s*finish\(\)/);
 });
 
+test("an Android voice note keeps its microphone with the screen off (RecordService, like iOS's audio background mode)", () => {
+  const android = read(ANDROID);
+  const svc = read("mobile/android/app/src/main/java/com/politiqueci/app/RecordService.java");
+  const manifest = read("mobile/android/app/src/main/AndroidManifest.xml");
+  // Started once the recorder runs (the app is on screen then), stopped with it.
+  assert.match(android, /r\.start\(\);[\s\S]*?recorder = r;\s*\n(?:\s*\/\/.*\n)*\s*RecordService\.start\(getContext\(\)\)/);
+  assert.match(android, /recorder\.release\(\);\n\s+RecordService\.stop\(getContext\(\)\)/);
+  assert.match(svc, /startForeground\(this, ID, n, Build\.VERSION\.SDK_INT >= 30 \? ServiceInfo\.FOREGROUND_SERVICE_TYPE_MICROPHONE : 0\)/);
+  assert.match(manifest, /android:name="\.RecordService" android:exported="false" android:foregroundServiceType="microphone"/);
+  assert.match(manifest, /FOREGROUND_SERVICE_MICROPHONE/);
+  assert.match(read("mobile/ios/App/App/Info.plist"), /<string>audio<\/string>/);
+  for (const f of ["values", "values-en"]) {
+    const s = read(`mobile/android/app/src/main/res/${f}/strings.xml`);
+    for (const k of ["ch_recording", "ch_recording_about", "recording_ongoing"]) assert.match(s, new RegExp(`name="${k}"`), `${f} lacks ${k}`);
+  }
+});
+
 test("Android video player: a media session gives the floating window its buttons and headset control", () => {
   const v = read("mobile/android/app/src/main/java/com/politiqueci/app/VideoActivity.java");
   const g = read("mobile/android/app/build.gradle");
