@@ -32,4 +32,22 @@ ok(searchStatic("carte d'identité", "fr").services[0]?.href === "/demarches/car
 ok(searchStatic("passport", "en").services[0]?.title === demTitleEn("passeport"), "English title in English");
 ok(searchStatic("pharmacie bouaké", "fr").services[0]?.href.includes("pharmacies?commune="), "pharmacy + commune still leads");
 ok(searchStatic("concours", "fr").services[0]?.href === "/demarches/emplois", "no procedure named: services unchanged");
+// Word forms (light stemming, as search engines do): the noun finds the page titled with the verb.
+const { stem } = await import("../lib/search-static.ts");
+ok(stem("legalisation") === stem("legaliser") && stem("legaliser") === "legalis", `legalis (${stem("legalisation")}, ${stem("legaliser")})`);
+ok(stem("declaration") === stem("declarer"), "declar");
+ok(stem("renouvellement") === stem("renouveler"), "renouvel");
+ok(stem("carte") === "carte" && stem("cni") === "cni", "short words are never cut");
+const top = (q: string) => { const x = searchStatic(q, "fr"); return x.services[0]?.href ?? x.demarches[0]?.href; };
+ok(top("légalisation") === "/demarches/legalisation", `légalisation (${top("légalisation")})`);
+ok(top("legalisation de signature") === "/demarches/legalisation", "légalisation de signature");
+ok(top("certification de copie") === "/demarches/legalisation", `certification de copie (${top("certification de copie")})`);
+ok(top("copie certifiée") === "/demarches/legalisation", `copie certifiée (${top("copie certifiée")})`);
+ok(top("déclaration de naissance") === "/demarches/declarer-naissance", `déclaration de naissance (${top("déclaration de naissance")})`);
+ok(searchStatic("passeport", "fr").missing === undefined, "a full match never says a word is missing");
+// Nothing has every word: the closest results, and the word they miss.
+const foncier = searchStatic("impôt foncier", "fr");
+ok(foncier.missing === "foncier" && foncier.services.concat(foncier.demarches).some((h) => h.href === "/demarches/impots"), `impôt foncier -> impots without foncier (${foncier.missing})`);
+ok(searchStatic("zzzqx wwwqk", "fr").missing === undefined, "gibberish stays empty");
+ok(searchStatic("pharmacie de garde", "fr").missing === undefined, "small words are not counted");
 console.log(`search-static: ${passed} checks passed`);

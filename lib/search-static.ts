@@ -12,16 +12,55 @@ import { taglineIn } from "@/lib/communes-en";
 
 export type Hit = { href: string; title: string; hint: string; external?: boolean };
 /** `place`: the query is only a commune's name ("Yamoussoukro"), answered with that commune's card first. */
-export type StaticResults = { services: Hit[]; demarches: Hit[]; library: Hit[]; communes: Hit[]; numbers: Hit[]; place: { id: number; name: string } | null };
+/** `missing`: nothing matched every word, so these are the results for all words but this one (as "Missing: x" on the big search engines). */
+export type StaticResults = { services: Hit[]; demarches: Hit[]; library: Hit[]; communes: Hit[]; numbers: Hit[]; place: { id: number; name: string } | null; missing?: string };
 
 export const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-/** Every word of the query appears in the text (accents and case ignored; a word may be a prefix). */
+/**
+ * A light French/English stem, as search engines index words (Elasticsearch's french_light_stem,
+ * Google's word forms): "légalisation", "légaliser" and "légalisée" all become "legalis", so a
+ * query finds the page whatever form of the word either side uses. One suffix at most, and only
+ * when at least 5 letters stay, so short words ("carte", "cni") are never cut; a doubled final
+ * consonant is undoubled ("renouvellement", "renouveler").
+ */
+const SUFFIXES = ["issements", "issement", "ications", "ication", "ations", "ation", "ements", "ement", "ments", "ment", "euses", "euse", "ieres", "iere", "iers", "ier", "eurs", "eur", "ees", "ee", "es", "er", "ez", "e", "s", "x"];
+export function stem(word: string) {
+  for (const suf of SUFFIXES) {
+    if (!word.endsWith(suf) || word.length - suf.length < 5) continue;
+    const s = word.slice(0, -suf.length);
+    return /(ll|nn|tt)$/.test(s) ? s.slice(0, -1) : s; // "renouvell(ement)" = "renouvel(er)"
+  }
+  return word;
+}
+
+/** Folded words of a text and their stems, built once per text. */
+function index(texts: (string | null | undefined)[]) {
+  const words = fold(texts.filter(Boolean).join(" ")).split(" ").filter(Boolean);
+  return { hay: ` ${words.join(" ")}`, stems: words.map(stem) };
+}
+
+function hasWord(ix: ReturnType<typeof index>, w: string) {
+  if (ix.hay.includes(` ${w}`)) return true; // the word, or the start of one (typing "passe" finds "passeport")
+  const s = stem(w);
+  // Same stem, or one a letter or two longer ("certifi(ée)" and "certif(ier)").
+  return s.length >= 5 && ix.stems.some((h) => h.startsWith(s) || (h.length >= 5 && s.startsWith(h) && s.length - h.length <= 2));
+}
+
+/** Little words search engines skip: "certification de copie" must not need a "de" in the title. */
+const STOP = new Set(["le", "la", "les", "un", "une", "de", "du", "des", "en", "au", "aux", "et", "ou", "pour", "sur", "the", "of", "for", "and", "to", "in", "my", "mon", "ma", "mes"]);
+const queryWords = (q: string) => {
+  const all = fold(q).split(" ").filter((w) => w.length > 1);
+  const meaning = all.filter((w) => !STOP.has(w));
+  return meaning.length ? meaning : all;
+};
+
+/** Every word of the query appears in the text (accents and case ignored; a word may be a prefix or another form of the same word). */
 export function matches(q: string, ...texts: (string | null | undefined)[]) {
-  const words = fold(q).split(" ").filter((w) => w.length > 1);
+  const words = queryWords(q);
   if (!words.length) return false;
-  const hay = ` ${fold(texts.filter(Boolean).join(" "))}`;
-  return words.every((w) => hay.includes(` ${w}`));
+  const ix = index(texts);
+  return words.every((w) => hasWord(ix, w));
 }
 
 type Service = { href: string; fr: string; en: string; hint: { fr: string; en: string }; keys: string };
@@ -55,7 +94,25 @@ export function communeInQuery(q: string): { id: number; name: string; rest: str
   return null;
 }
 
+const isEmpty = (r: StaticResults) => !r.place && ![r.services, r.demarches, r.library, r.communes, r.numbers].some((l) => l.length);
+
 export function searchStatic(q: string, lang: "fr" | "en", limit = 6): StaticResults {
+  const exact = searchEvery(q, lang, limit);
+  if (!isEmpty(exact)) return exact;
+  // Nothing has every word ("impôt foncier"): the best results that miss one word, and which word,
+  // rather than an empty page. Only words that carry meaning are dropped, the longest kept longest.
+  const words = queryWords(q);
+  if (words.length < 2 || words.length > 5) return exact;
+  const order = [...words].sort((a, b) => a.length - b.length);
+  for (const drop of order) {
+    const rest = words.filter((w) => w !== drop).join(" ");
+    const r = searchEvery(rest, lang, limit);
+    if (!isEmpty(r)) return { ...r, place: null, missing: q.split(/\s+/).find((t) => fold(t) === drop) ?? drop };
+  }
+  return exact;
+}
+
+function searchEvery(q: string, lang: "fr" | "en", limit: number): StaticResults {
   let services = SERVICES.filter((s) => matches(q, s.fr, s.en, s.keys)).slice(0, 4).map((s) => ({ href: s.href, title: s[lang], hint: s.hint[lang] }));
   // "pharmacie bouake": straight to that commune's on-duty pharmacies, first.
   const place = communeInQuery(q);
