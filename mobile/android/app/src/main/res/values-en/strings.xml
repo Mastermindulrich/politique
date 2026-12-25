@@ -135,4 +135,7 @@ until Fri 11</string>
     </plurals>
     <string name="live_ongoing">Live now</string>
     <string name="live_end">End live</string>
+    <string name="ch_recording">Voice message</string>
+    <string name="ch_recording_about">Shown while a voice message is recording</string>
+    <string name="recording_ongoing">Recording a voice message…</string>
 </resources>

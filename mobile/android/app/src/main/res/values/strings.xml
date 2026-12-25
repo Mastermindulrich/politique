@@ -148,4 +148,7 @@ jusqu\'au ven. 11</string>
     </plurals>
     <string name="live_ongoing">En direct</string>
     <string name="live_end">Terminer le direct</string>
+    <string name="ch_recording">Message vocal</string>
+    <string name="ch_recording_about">Affiché pendant l\'enregistrement d\'un message vocal</string>
+    <string name="recording_ongoing">Enregistrement d\'un message vocal…</string>
 </resources>
