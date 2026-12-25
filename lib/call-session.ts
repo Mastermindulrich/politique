@@ -72,6 +72,7 @@ export class CallSession {
   private pc: RTCPeerConnection | null = null;
   private polite = false;
   private makingOffer = false;
+  private restartedAt = 0;
   private ignoreOffer = false;
   private pendingCandidates: RTCIceCandidateInit[] = [];
   /** Our own candidates, kept so they can be sent again if a broadcast was lost. */
@@ -351,11 +352,23 @@ export class CallSession {
   restart() {
     if (!this.pc || this.polite) return;
     trace(this.callId, "ice-restart");
+    this.restartedAt = Date.now();
     try {
       this.pc.restartIce();
     } catch {
       // older browsers: nothing to do, the call will end on "failed"
     }
+  }
+
+  /**
+   * Caller, while reconnecting: one restart is not enough (its offer or the answer can be lost, or
+   * leave while the network is still gone). Repeats an offer that got no answer, or restarts again
+   * every 8 s. Same as the apps' engines.
+   */
+  rescue() {
+    if (!this.pc || this.polite || this.closed || this.makingOffer) return;
+    if (this.pc.signalingState === "have-local-offer") this.resend();
+    else if (Date.now() - this.restartedAt >= 8000) this.restart();
   }
 
   /** Leaves this link quietly, keeping my tracks alive (the call is moving to a group call). */

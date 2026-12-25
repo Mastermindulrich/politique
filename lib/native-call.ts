@@ -21,6 +21,8 @@ type CallPlugin = {
   getVoipToken: () => Promise<{ token?: string }>;
   consumePendingAnswer: () => Promise<{ call_id?: string }>;
   endCall: (o: { callId: string }) => Promise<void>;
+  /** Builds from 1.0.1 on: older ones answer with an error, which is ignored. */
+  pageRuns: (o: { callId: string }) => Promise<void>;
   addListener: (event: string, cb: (d: { call_id?: string; token?: string }) => void) => Promise<Handle>;
 };
 
@@ -139,6 +141,14 @@ function setOwned(ids: string[]) {
 export function rememberNativeCall(callId: string) {
   if (nativePlatform() !== "ios") return;
   if (!owned().includes(callId)) setOwned([...owned(), callId]);
+}
+
+/**
+ * The page's own engine took a call answered on the CallKit screen. Without this word the app would
+ * close the system call after a while, taking it for one that never started.
+ */
+export function pageRunsCall(callId: string) {
+  void plugin().then((b) => b?.p.pageRuns({ callId }).catch(() => {}));
 }
 
 /** The page ended the call: close the CallKit call too. */

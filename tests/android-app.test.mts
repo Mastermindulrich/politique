@@ -498,8 +498,11 @@ test("the R8 build: release shrunk as on Google Play, tested on the emulator, ne
   const gradle = read("mobile/android/app/build.gradle");
   const r8 = gradle.slice(gradle.indexOf("r8check {"), gradle.indexOf("}", gradle.indexOf("r8check {")));
   assert.match(r8, /initWith release/);
-  assert.match(r8, /minifyEnabled true/);
-  assert.match(r8, /shrinkResources true/);
+  // On in the store release itself (Google Play asks for it from 2027-02-15); r8check inherits it.
+  const release = gradle.slice(gradle.indexOf("release {", gradle.indexOf("buildTypes {")), gradle.indexOf("r8check {"));
+  assert.match(release, /minifyEnabled true/);
+  assert.match(release, /shrinkResources true/);
+  assert.doesNotMatch(gradle, /minifyEnabled false/);
   assert.match(r8, /signingConfig signingConfigs\.debug/);
   // The optimizing rules (proguard-android.txt turns optimization off and goes away in AGP 9).
   assert.match(gradle, /getDefaultProguardFile\('proguard-android-optimize\.txt'\), 'proguard-rules\.pro'/);
@@ -514,6 +517,9 @@ test("the R8 build: release shrunk as on Google Play, tested on the emulator, ne
   // CI builds it on every Android change and runs the Pixel smoke test on it.
   const wf = read(".github/workflows/mobile.yml");
   assert.match(wf, /\.\/gradlew assembleR8check/);
+  // Each store has its own version line: no Android step may take the iPhone's.
+  assert.doesNotMatch(wf, /APP_VERSION_NAME: \$\{\{ env\.APP_VERSION \}\}/);
+  assert.match(wf, /ANDROID_APP_VERSION: "\d+\.\d+(\.\d+)?"/);
   assert.match(wf, /missing_rules\.txt/);
   assert.match(wf, /name: politique-android-r8-apk/);
   assert.match(wf, /phone: pixel-r8[\s\S]{0,300}apk: r8/);

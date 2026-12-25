@@ -33,3 +33,15 @@ test("Android native calls and lives capture at a size the phone can carry, and 
   // a live sends the 1080p set of versions only where the phone is not low-end
   assert.match(read(DIR + "NativeLive.java"), /maxHeight = height == 1080 && !CaptureSize\.lowEnd\(ctx\) \? 1080 : 720;/);
 });
+
+test("iPhone native calls and lives step the camera down when the phone heats up", () => {
+  const e = read("mobile/ios/App/App/NativeCallEngine.swift");
+  assert.match(e, /case \.critical: return Size\(width: 640, height: 360, fps: 20\)/);
+  assert.match(e, /case \.serious: return Size\(width: 960, height: 540, fps: 30\)/);
+  assert.match(e, /thermalStateDidChangeNotification/);
+  for (const [f, wish] of [["NativeCallEngine.swift", "720"], ["NativeLive.swift", "maxHeight"]]) {
+    const src = read("mobile/ios/App/App/" + f);
+    assert.match(src, new RegExp(`heat\\.size\\(lines: ${wish}\\)`), f);
+    assert.match(src, /heat\.stop\(\)/, f);
+  }
+});

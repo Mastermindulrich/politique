@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { pickNative } from "@/lib/native-media";
+import { pickNative, unreadable } from "@/lib/native-media";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -189,9 +189,12 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
    * removed); the page's file picker on the website or an older app. Photos then go to the review.
    */
   async function pickMedia() {
-    const picked = await pickNative({ limit: Math.max(1, 4 - media.length), hd: true, videos: true });
+    let failed = 0;
+    const picked = await pickNative({ limit: Math.max(1, 4 - media.length), hd: true, videos: true, onFailed: (n) => { failed = n; } });
     if (picked === null) fileRef.current?.click();
     else if (picked.length) pickFiles(picked);
+    // After pickFiles, which clears the last message.
+    if (failed) setError(unreadable(failed, lang));
   }
 
   async function onFiles(files: FileList | File[] | null) {

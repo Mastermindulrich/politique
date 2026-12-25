@@ -21,7 +21,7 @@ import type { DmAttachment, DmGif, DmMedia, FeedPost, Message, MessageReaction }
 import { MessageAttachments } from "./attachments";
 import { PhotoViewer } from "@/app/components/ui/photo-viewer";
 import { prepareSave, savePhoto } from "@/lib/save-photo";
-import { nativeMediaAvailable, pickNative } from "@/lib/native-media";
+import { nativeMediaAvailable, pickNative, unreadable } from "@/lib/native-media";
 import { TypingBubble } from "./typing";
 import { ComposerPanel, type PanelTab } from "./composer-panel";
 import { ReactionChips, ReactionDetails, ReactionMenu } from "./reactions";
@@ -580,9 +580,12 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
 
   /** Photos from the app's picker, already sized on the phone, then the review screen; the page's picker without the app. */
   async function pickPhotos(hd: boolean) {
-    const files = await pickNative({ limit: Math.max(1, DM_MAX_FILES - drafts.length), hd });
+    let failed = 0;
+    const files = await pickNative({ limit: Math.max(1, DM_MAX_FILES - drafts.length), hd, onFailed: (n) => { failed = n; } });
     if (files === null) libraryRef.current?.click();
     else if (files.length) void addFiles(files, true);
+    // After addFiles, which clears the last message.
+    if (failed) setError(unreadable(failed, lang));
   }
 
   async function addFiles(list: FileList | File[] | null, review = false) {

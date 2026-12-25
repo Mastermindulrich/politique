@@ -1,6 +1,7 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, useContext } from "react";
+import { CallFx } from "./call-fx";
 import { useBack } from "@/lib/back";
 import { haptic } from "@/lib/haptics";
 import { useScrollLock } from "../ui/sheet";
@@ -38,6 +39,8 @@ type Slide = {
   /** How long it stays before moving on by itself. A film gives its own length when it starts. */
   ms: number;
   sky?: boolean;
+  /** About video effects in calls: left out where calls do not have them. */
+  effects?: boolean;
   glow?: [string, string];
 };
 
@@ -79,6 +82,7 @@ function slides(fr: boolean, name: string): Slide[] {
       glow: ["#F07C00", "#e5484d"],
     },
     {
+      effects: true,
       scene: (p) => <EffectsScene {...p} />,
       kicker: fr ? "Effets vidéo" : "Video effects",
       title: fr ? "Toujours sous votre meilleur jour" : "Always looking your best",
@@ -173,7 +177,8 @@ function useFit(ref: React.RefObject<HTMLDivElement | null>, h = 470) {
 
 export default function WhatsNew({ lang, name, auto, onClose, onTour }: { lang: "fr" | "en"; name: string; /** Opened by itself: offers "Ne plus afficher". */ auto: boolean; onClose: (why: Close, at: number, of: number) => void; onTour: () => void }) {
   const fr = lang === "fr";
-  const list = slides(fr, name);
+  const callFx = useContext(CallFx);
+  const list = slides(fr, name).filter((s) => callFx || !s.effects);
   const [i, setI] = useState(0);
   /** The length the film on screen announced: the bar and the move to the next story follow it. */
   const [len, setLen] = useState<{ i: number; ms: number } | null>(null);

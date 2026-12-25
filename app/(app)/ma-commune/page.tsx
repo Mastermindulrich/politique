@@ -84,8 +84,8 @@ export default async function MyCommunePage() {
         <h1 className="mt-1 font-display text-[26px] font-bold leading-tight">{place ? place.commune : fr ? "Votre commune" : "Your commune"}</h1>
         {placeText ? (
           <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[14px] text-muted">
-            <I.pin className="h-4 w-4 text-green-deep" />
-            <span>{t.myOfficials.yourVotingPlace} <b className="text-ink">{placeText}</b></span>
+            {/* The pin sits in the sentence: on a phone it must never end up alone on its own line. */}
+            <span><I.pin className="mr-1.5 inline h-4 w-4 align-[-3px] text-green-deep" />{t.myOfficials.yourVotingPlace} <b className="text-ink">{placeText}</b></span>
             <span className="chip bg-paper text-muted">{t.myOfficials.privateNote}</span>
             <Link href="/parametres#vote" className="text-action">{t.common.edit}</Link>
           </p>

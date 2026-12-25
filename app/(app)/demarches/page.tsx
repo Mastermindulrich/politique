@@ -39,8 +39,7 @@ export default async function DemarchesPage() {
     <>
       <PageHeader title={fr ? "Démarches" : "Procedures"} notHeading />
       <section className="px-4 pb-4 pt-4">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-orange">{fr ? "Démarches officielles" : "Official procedures"}</p>
-        <h1 className="mt-1 font-display text-[26px] font-bold leading-tight">{fr ? "Vos démarches, au bon endroit" : "Your procedures, in the right place"}</h1>
+        <h1 className="font-display text-[26px] font-bold leading-tight">{fr ? "Vos démarches, au bon endroit" : "Your procedures, in the right place"}</h1>
         <p className="mt-2 text-[15px] leading-relaxed text-muted">
           {fr
             ? `${online} démarches sur ${demarches.length} se font déjà en ligne, au moins en partie. Chaque fiche renvoie au site officiel et dit quoi apporter.`

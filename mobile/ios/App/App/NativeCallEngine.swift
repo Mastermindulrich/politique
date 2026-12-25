@@ -107,6 +107,14 @@ final class NativeCallEngine: NSObject {
     private var heardPeer = false
     private var links: [String: GroupLink] = [:]
     private var emptySince: Date?
+    /// When the caller last asked for a new path (ICE restart), nil when none in this drop.
+    private var restartedAt: Date?
+    /// Loudspeaker (true) or not (false) as the member chose; nil until they choose.
+    private var speakerChoice: Bool?
+    /// CallKit did not take the call: the engine opened the audio session itself and must close it.
+    private var ownsAudio = false
+    /// The camera size this phone can carry at its present heat.
+    private lazy var heat = CaptureHeat { [weak self] in self?.heatChanged() }
     private var isGroup: Bool { options?.group == true }
     /// Group calls: each member's picture (device id, track or nil when it goes).
     var onGroupVideo: ((String, RTCVideoTrack?) -> Void)?
@@ -122,6 +130,7 @@ final class NativeCallEngine: NSObject {
         let nc = NotificationCenter.default
         nc.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in self?.appMoved(background: true) }
         nc.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in self?.appMoved(background: false) }
+        nc.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] n in self?.routeChanged(n) }
     }
 
     /// Set once the camera runs with iOS 16+ multitasking access (Picture in Picture, other apps).
@@ -149,6 +158,12 @@ final class NativeCallEngine: NSObject {
             return "busy"
         }
         guard let uuid = UUID(uuidString: o.callId) else { return "bad-call-id" }
+        // The app opens the microphone (and camera) itself: without the permission the page asks for it
+        // and runs the call, or says what is missing. Checked before CallKit hears of the call.
+        guard AVCaptureDevice.authorizationStatus(for: .audio) == .authorized,
+              !o.video || AVCaptureDevice.authorizationStatus(for: .video) == .authorized else { return "permission" }
+        let channel = o.group ? "gcall-\(o.callId)" : "call-\(o.callId)"
+        guard let s = RealtimeSignal(realtimeURL: o.realtimeURL, anonKey: o.anonKey, channel: channel, event: o.group ? "g" : "sig") else { return "bad-realtime-url" }
         reset()
         options = o
         phase = .connecting
@@ -158,21 +173,21 @@ final class NativeCallEngine: NSObject {
         remoteMic = true
         remoteCam = o.video
         remoteAway = false
+        speakerChoice = nil
         heardPeer = o.role == "caller" && o.peerDevice != nil
 
         // CallKit owns every call (outgoing and answered-in-the-app too): the system knows we are
         // on a call (audio priority, Bluetooth, lock screen, a GSM call arriving), and ending it
-        // anywhere (Dynamic Island, headset, the page) goes through one path.
+        // anywhere (Dynamic Island, headset, the page) goes through one path. The sound is set up
+        // first: CallKit opens the session with whatever is configured at that moment.
+        configureAudio()
         CallManager.shared.adoptNativeCall(uuid: uuid, callId: o.callId, name: o.peerName, video: o.video)
         // Answered on the CallKit screen: the audio session was handed over before we started.
         if CallManager.shared.audioActive {
             RTCAudioSession.sharedInstance().isAudioEnabled = true
-            configureAudio()
         }
         UIApplication.shared.isIdleTimerDisabled = o.video
 
-        let channel = o.group ? "gcall-\(o.callId)" : "call-\(o.callId)"
-        guard let s = RealtimeSignal(realtimeURL: o.realtimeURL, anonKey: o.anonKey, channel: channel, event: o.group ? "g" : "sig") else { return "bad-realtime-url" }
         signal = s
         s.onMessage = { [weak self] sig in self?.received(sig) }
         s.onState = { [weak self] st in self?.emit("signal-state", ["state": st]) }
@@ -280,13 +295,16 @@ final class NativeCallEngine: NSObject {
         let devices = RTCCameraVideoCapturer.captureDevices()
         guard let device = devices.first(where: { $0.position == facing }) ?? devices.first else { return }
         // 720p (1280x720) when the camera has it, else the closest under 1080p; 30 images per second.
+        // Smaller when the phone is hot (CaptureHeat).
+        let want = heat.size(lines: 720)
         let formats = RTCCameraVideoCapturer.supportedFormats(for: device)
         func dims(_ f: AVCaptureDevice.Format) -> CMVideoDimensions { CMVideoFormatDescriptionGetDimensions(f.formatDescription) }
+        func far(_ f: AVCaptureDevice.Format) -> Int { abs(Int(dims(f).width) - want.width) + abs(Int(dims(f).height) - want.height) }
         let fit = formats.filter { dims($0).width <= 1920 && dims($0).height <= 1080 }
-        let format = fit.min(by: { abs(Int(dims($0).width) - 1280) + abs(Int(dims($0).height) - 720) < abs(Int(dims($1).width) - 1280) + abs(Int(dims($1).height) - 720) }) ?? formats.last
+        let format = fit.min(by: { far($0) < far($1) }) ?? formats.last
         guard let fmt = format else { return }
         let maxFps = fmt.videoSupportedFrameRateRanges.map { $0.maxFrameRate }.max() ?? 30
-        let fps = Int(min(30, maxFps))
+        let fps = Int(min(Double(want.fps), maxFps))
         // iOS 18: a calling app (voip background mode) keeps its camera in the background and in
         // Picture in Picture, as FaceTime does.
         if #available(iOS 16.0, *) {
@@ -304,6 +322,12 @@ final class NativeCallEngine: NSObject {
                 self.onLocalVideo?(self.videoTrack, self.facing == .front)
             }
         }
+    }
+
+    /// The phone heated up or cooled down: same camera, new size.
+    private func heatChanged() {
+        guard active, camOn, capturer != nil else { return }
+        startCamera()
     }
 
     private func stopCamera() {
@@ -515,6 +539,7 @@ final class NativeCallEngine: NSObject {
         switch state {
         case .connected:
             reconnectTimer?.invalidate(); reconnectTimer = nil
+            restartedAt = nil
             giveUpTimer?.invalidate(); giveUpTimer = nil
             if startedAt == nil {
                 startedAt = Date()
@@ -529,9 +554,17 @@ final class NativeCallEngine: NSObject {
             phase = .reconnecting
             emitState()
             if state == .failed { restart() }
-            // A moment for the network (lift, tunnel, Wi-Fi to 4G), then a new path, then give up.
+            // A moment for the network (lift, tunnel, Wi-Fi to 4G), then keep looking for a new path
+            // until it is back or we give up: one restart is not enough, its offer or the answer can
+            // be lost (broadcasts are fire and forget) or sent while the network is still gone.
+            // Every 3 s: the pending offer again, or a fresh restart every 8 s (same as Android).
             if reconnectTimer == nil {
-                reconnectTimer = Timer.scheduledTimer(withTimeInterval: 4, repeats: false) { [weak self] _ in self?.restart() }
+                let t = Timer(fire: Date().addingTimeInterval(4), interval: 3, repeats: true) { [weak self] t in
+                    guard let self = self, self.phase == .reconnecting else { t.invalidate(); return }
+                    self.rescue()
+                }
+                RunLoop.main.add(t, forMode: .common)
+                reconnectTimer = t
             }
             if giveUpTimer == nil {
                 giveUpTimer = Timer.scheduledTimer(withTimeInterval: 25, repeats: false) { [weak self] _ in
@@ -546,7 +579,16 @@ final class NativeCallEngine: NSObject {
 
     private func restart() {
         guard let p = pc, options?.role == "caller" else { return }
+        restartedAt = Date()
         p.restartIce()
+    }
+
+    /// Caller, while reconnecting: repeat a restart offer that got no answer, or restart again.
+    private func rescue() {
+        guard let p = pc, options?.role == "caller", !makingOffer else { return }
+        if p.signalingState == .haveLocalOffer { resend(); return }
+        if let at = restartedAt, Date().timeIntervalSince(at) < 8 { return }
+        restart()
     }
 
     // MARK: end
@@ -580,6 +622,8 @@ final class NativeCallEngine: NSObject {
         timers.removeAll()
         reconnectTimer?.invalidate(); reconnectTimer = nil
         giveUpTimer?.invalidate(); giveUpTimer = nil
+        restartedAt = nil
+        heat.stop()
         capturer?.stopCapture()
         pc?.close()
         pc = nil
@@ -599,6 +643,7 @@ final class NativeCallEngine: NSObject {
         audioTx = nil
         videoTx = nil
         RTCAudioSession.sharedInstance().isAudioEnabled = false
+        closeOwnAudio()
         options = nil
         startedAt = nil
         phase = .idle
@@ -616,6 +661,7 @@ final class NativeCallEngine: NSObject {
     // MARK: CallKit audio
 
     func audioActivated(_ session: AVAudioSession) {
+        ownsAudio = false
         RTCAudioSession.sharedInstance().audioSessionDidActivate(session)
         RTCAudioSession.sharedInstance().isAudioEnabled = true
         configureAudio()
@@ -626,22 +672,68 @@ final class NativeCallEngine: NSObject {
         RTCAudioSession.sharedInstance().isAudioEnabled = false
     }
 
-    /// Video calls on the loudspeaker, voice calls on the earpiece (like a phone call).
+    /// CallKit refused the call (the system is busy): nobody will open the audio session for us, and a
+    /// call that connects without it is silent on both sides. The engine opens it itself.
+    func activateOwnAudio() {
+        guard active, !CallManager.shared.audioActive, !ownsAudio else { return }
+        let session = AVAudioSession.sharedInstance()
+        configureAudio()
+        do { try session.setActive(true) } catch { return }
+        ownsAudio = true
+        let rtc = RTCAudioSession.sharedInstance()
+        rtc.audioSessionDidActivate(session)
+        rtc.isAudioEnabled = true
+        configureAudio()
+    }
+
+    private func closeOwnAudio() {
+        guard ownsAudio else { return }
+        ownsAudio = false
+        let session = AVAudioSession.sharedInstance()
+        RTCAudioSession.sharedInstance().audioSessionDidDeactivate(session)
+        try? session.setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
+    static let headsets: Set<AVAudioSession.Port> = [.bluetoothA2DP, .bluetoothHFP, .bluetoothLE, .headphones, .carAudio, .airPlay, .usbAudio]
+
+    /// AirPods, a headset or a car carries the sound right now.
+    static var onHeadset: Bool {
+        AVAudioSession.sharedInstance().currentRoute.outputs.contains { headsets.contains($0.portType) }
+    }
+
+    /// Video calls on the loudspeaker, voice calls on the earpiece (like a phone call), unless a
+    /// headset or a car is connected: then the sound stays there until the member picks the loudspeaker.
+    /// WebRTC applies its own settings when it starts the sound, so it is given the same ones.
     func configureAudio() {
+        let loud = speakerChoice ?? (options?.video == true)
+        let conf = RTCAudioSessionConfiguration.webRTC()
+        conf.category = AVAudioSession.Category.playAndRecord.rawValue
+        conf.categoryOptions = [.allowBluetooth, .allowBluetoothA2DP]
+        conf.mode = (loud ? AVAudioSession.Mode.videoChat : AVAudioSession.Mode.voiceChat).rawValue
+        RTCAudioSessionConfiguration.setWebRTC(conf)
         let rtc = RTCAudioSession.sharedInstance()
         rtc.lockForConfiguration()
         defer { rtc.unlockForConfiguration() }
-        let video = options?.video == true
-        try? rtc.setCategory(.playAndRecord, with: [.allowBluetooth, .allowBluetoothA2DP])
-        try? rtc.setMode(video ? .videoChat : .voiceChat)
-        try? rtc.overrideOutputAudioPort(video ? .speaker : .none)
+        try? rtc.setConfiguration(conf)
+        let speaker = loud && (speakerChoice == true || !NativeCallEngine.onHeadset)
+        try? rtc.overrideOutputAudioPort(speaker ? .speaker : .none)
     }
 
+    /// The member's own choice on the call screen: kept for the rest of the call.
     func setSpeaker(_ on: Bool) {
-        let rtc = RTCAudioSession.sharedInstance()
-        rtc.lockForConfiguration()
-        try? rtc.overrideOutputAudioPort(on ? .speaker : .none)
-        rtc.unlockForConfiguration()
+        speakerChoice = on
+        configureAudio()
+    }
+
+    /// The headset went away mid-call: back to this call's usual output (iOS alone would leave a video
+    /// call in the earpiece). A headset that arrives takes the sound over by itself.
+    private func routeChanged(_ n: Notification) {
+        guard active, let raw = n.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
+              let reason = AVAudioSession.RouteChangeReason(rawValue: raw) else { return }
+        if reason == .newDeviceAvailable { speakerChoice = nil }
+        guard reason == .oldDeviceUnavailable else { return }
+        speakerChoice = nil
+        configureAudio()
     }
 
     // MARK: page
@@ -782,6 +874,53 @@ final class NativeCallEngine: NSObject {
             out.insert("a=fmtp:\(pt) " + want.map { "\($0.0)=\($0.1)" }.joined(separator: ";"), at: i + 1)
         }
         return out.joined(separator: "\r\n")
+    }
+}
+
+/// The size the camera of a native call or live captures at, stepped down while the iPhone is hot, as
+/// FaceTime and WhatsApp do: "serious" heat caps it at 540p, "critical" at 360p 20 fps, and the full
+/// size comes back once the phone has cooled. Android twin: CaptureSize.java. Main thread only.
+final class CaptureHeat {
+    struct Size: Equatable {
+        let width: Int
+        let height: Int
+        let fps: Int
+    }
+
+    private let changed: () -> Void
+    private var observer: NSObjectProtocol?
+    private var lines = 720
+    private var now: Size?
+
+    /// `changed`: the size to capture at is not the same any more.
+    init(changed: @escaping () -> Void) { self.changed = changed }
+
+    static func size(lines: Int, heat: ProcessInfo.ThermalState) -> Size {
+        switch heat {
+        case .critical: return Size(width: 640, height: 360, fps: 20)
+        case .serious: return Size(width: 960, height: 540, fps: 30)
+        default: return lines >= 1080 ? Size(width: 1920, height: 1080, fps: 30) : Size(width: 1280, height: 720, fps: 30)
+        }
+    }
+
+    /// The size for a wish of `lines` (720 or 1080) now; follows the heat until stop().
+    func size(lines: Int) -> Size {
+        self.lines = lines
+        let s = CaptureHeat.size(lines: lines, heat: ProcessInfo.processInfo.thermalState)
+        now = s
+        if observer == nil {
+            observer = NotificationCenter.default.addObserver(forName: ProcessInfo.thermalStateDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
+                guard let self = self else { return }
+                if CaptureHeat.size(lines: self.lines, heat: ProcessInfo.processInfo.thermalState) != self.now { self.changed() }
+            }
+        }
+        return s
+    }
+
+    func stop() {
+        if let o = observer { NotificationCenter.default.removeObserver(o) }
+        observer = nil
+        now = nil
     }
 }
 

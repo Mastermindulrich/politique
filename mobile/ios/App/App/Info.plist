@@ -38,9 +38,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>POLITIQUE utilise l'appareil photo pour les appels vidéo, votre photo de profil et les photos et vidéos que vous publiez.</string>
+	<string>POLITIQUE utilise l'appareil photo pour les appels vidéo, vos directs, votre photo de profil et les photos et vidéos que vous publiez.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>POLITIQUE utilise le micro pour les appels vocaux et vidéo et pour les vidéos que vous publiez.</string>
+	<string>POLITIQUE utilise le micro pour les appels vocaux et vidéo, vos messages vocaux, vos directs et les vidéos que vous publiez.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>POLITIQUE utilise votre position, seulement quand vous le demandez, pour vous montrer ce qui est près de vous : pharmacies de garde, services et élus de votre commune.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

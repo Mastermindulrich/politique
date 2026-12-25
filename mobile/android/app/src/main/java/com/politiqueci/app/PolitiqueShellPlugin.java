@@ -383,6 +383,8 @@ public class PolitiqueShellPlugin extends Plugin {
         JSObject out = new JSObject();
         out.put("speaker", r == Route.SPEAKER);
         out.put("external", r == Route.EXTERNAL);
+        // Connected, even when the sound is not on it yet (Bluetooth has to be asked for).
+        out.put("headset", hasExternal(am));
         AudioDeviceInfo ext = external(am);
         out.put("output", r == Route.EXTERNAL && ext != null && ext.getProductName() != null ? ext.getProductName().toString() : r == Route.SPEAKER ? "speaker" : "receiver");
         call.resolve(out);

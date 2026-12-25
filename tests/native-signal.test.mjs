@@ -34,3 +34,18 @@ test("Android call signalling moves to the new network at once (Wi-Fi <-> mobile
   assert.match(read("mobile/android/app/src/main/java/com/politiqueci/app/NativeCallEngine.java"), /signal\.watchNetwork\(ctx\);\s*signal\.connect\(\);/);
   assert.match(read("mobile/android/app/src/main/AndroidManifest.xml"), /android\.permission\.ACCESS_NETWORK_STATE/);
 });
+
+test("iPhone call signalling: join timeout, unanswered heartbeat, new network and one reconnect at a time", () => {
+  const s = read("mobile/ios/App/App/RealtimeSignal.swift");
+  assert.match(s, /joinTimeout: TimeInterval = 10/);
+  assert.match(s, /!self\.closed, !self\.joined else \{ return \}\s*self\.onState\?\("join-timeout"\)\s*self\.dropped\(\)/);
+  // a heartbeat still unanswered when the next is due means a dead socket
+  assert.match(s, /if pendingBeat != nil \{\s*onState\?\("heartbeat-timeout"\)\s*dropped\(\)/);
+  assert.match(s, /frameEvent == "phx_reply", let beat = pendingBeat, \(m\["ref"\] as\? String\) == beat \{\s*pendingBeat = nil/);
+  // the first answer is the starting network; a later one replaces the socket at once
+  assert.match(s, /guard let was = before, was != now else \{ return \}\s*retries = 0\s*dropped\(at: 0\)/);
+  const stop = s.slice(s.indexOf("private func stopTimers()"), s.indexOf("private func watchNetwork()"));
+  for (const t of ["heartbeat", "joinTimer", "reconnectTimer"]) assert.match(stop, new RegExp(`${t}\\?\\.invalidate\\(\\)`), t);
+  const close = s.slice(s.indexOf("func close()"), s.indexOf("func close()") + 300);
+  assert.match(close, /stopTimers\(\)\s*monitor\?\.cancel\(\)/);
+});

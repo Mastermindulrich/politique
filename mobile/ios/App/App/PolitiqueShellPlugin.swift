@@ -152,7 +152,9 @@ public class PolitiqueShellPlugin: CAPPlugin, CAPBridgedPlugin {
             let session = AVAudioSession.sharedInstance()
             switch action {
             case "speaker":
-                try? session.overrideOutputAudioPort(on ? .speaker : .none)
+                // The app's own engine keeps the choice for the whole call; web calls only move the sound.
+                if NativeCallEngine.shared.active { NativeCallEngine.shared.setSpeaker(on) }
+                else { try? session.overrideOutputAudioPort(on ? .speaker : .none) }
             case "picker":
                 let picker = AVRoutePickerView(frame: .zero)
                 picker.isHidden = true
@@ -169,7 +171,7 @@ public class PolitiqueShellPlugin: CAPPlugin, CAPBridgedPlugin {
                 break
             }
             let outputs = session.currentRoute.outputs.map { $0.portType }
-            let external = outputs.contains { [.bluetoothA2DP, .bluetoothHFP, .bluetoothLE, .headphones, .carAudio, .airPlay, .usbAudio].contains($0) }
+            let external = outputs.contains { NativeCallEngine.headsets.contains($0) }
             var mode = "standard"
             if #available(iOS 15.0, *) {
                 switch AVCaptureDevice.activeMicrophoneMode {
@@ -181,6 +183,7 @@ public class PolitiqueShellPlugin: CAPPlugin, CAPBridgedPlugin {
             call.resolve([
                 "speaker": outputs.contains(.builtInSpeaker),
                 "external": external,
+                "headset": external,
                 "output": session.currentRoute.outputs.first?.portName ?? "",
                 "micMode": mode,
             ])

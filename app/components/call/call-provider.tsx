@@ -9,10 +9,11 @@ import { AUDIO_CONSTRAINTS, CallSession, VIDEO_CONSTRAINTS, callsSupported, newD
 import { currentNativeCall, listenNativeCall, nativeRtc, nativeRtcAvailable, startNativeCall, type NativeSnapshot } from "@/lib/native-rtc";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { flushTrace, trace } from "@/lib/call-trace";
-import { endNativeCall, endStrayNativeCalls, initNativeCalls, rememberNativeCall, takePendingAnswer } from "@/lib/native-call";
+import { endNativeCall, endStrayNativeCalls, initNativeCalls, pageRunsCall, rememberNativeCall, takePendingAnswer } from "@/lib/native-call";
 import { EffectsEngine, forgetSavedEffects, hasEffects, NO_EFFECTS, type EffectsState, type EffectsStatus } from "@/lib/call-effects";
-import { callAudio, type AudioRoute } from "@/lib/call-audio";
+import { callAudio, startCallAudio, type AudioRoute } from "@/lib/call-audio";
 import { androidShell } from "@/lib/android-shell";
+import { nativePlatform } from "@/lib/native";
 import type { FloatingReaction } from "./call-parts";
 import { CallScreen } from "./call-screen";
 import { CallContext, useCalls, type CallsCtx } from "./call-context";
@@ -118,6 +119,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   const seen = useRef<Set<string>>(new Set());
   const wakeLock = useRef<{ release: () => Promise<void> } | null>(null);
   const failTimer = useRef<number | null>(null);
+  const giveUpTimer = useRef<number | null>(null);
   // Apps: a call answered on the phone's own call screen, picked up as soon as its ring arrives.
   const pendingAnswer = useRef<string | null>(null);
   const acceptRef = useRef<() => void>(() => {});
@@ -178,8 +180,10 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       window.clearInterval(id);
     });
     timers.current = [];
-    if (failTimer.current) window.clearTimeout(failTimer.current);
-    failTimer.current = null;
+    for (const t of [failTimer, giveUpTimer]) {
+      if (t.current) window.clearTimeout(t.current);
+      t.current = null;
+    }
   }, []);
 
   const later = useCallback((fn: () => void, ms: number) => {
@@ -202,6 +206,8 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       if (site !== "native-ended") nativeRtc.hangup(site || "page");
     }
     if (cid) endNativeCall(cid);
+    // A call that became a group call was answered under its first id: that one closes too.
+    endStrayNativeCalls(pendingAnswer.current);
     flushTrace(cid);
     // Usage counters only (how long, how it ended); never who was on the call.
     const began = viewRef.current.startedAt;
@@ -379,6 +385,8 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   async function leaveNative() {
     const id = callRef.current?.id;
     nativeOn.current = false;
+    // From here on the old call is nobody's: the system telling us it ended must not end the new one.
+    callRef.current = null;
     await nativeRtc.detach();
     if (id) endNativeCall(id);
     patch({ native: false });
@@ -446,8 +454,10 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
 
   const onConnection = useCallback((state: RTCPeerConnectionState) => {
     if (state === "connected") {
-      if (failTimer.current) window.clearTimeout(failTimer.current);
-      failTimer.current = null;
+      for (const t of [failTimer, giveUpTimer]) {
+        if (t.current) window.clearTimeout(t.current);
+        t.current = null;
+      }
       apply((v) => ({ ...v, phase: "active", reconnecting: false, startedAt: v.startedAt ?? Date.now() }));
       // Tell the other side our mic/camera state now that they surely hear us.
       session.current?.send("media", { mic: viewRef.current.micOn, cam: viewRef.current.camOn }, session.current.peerDevice);
@@ -456,16 +466,27 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     } else if (state === "disconnected" || state === "failed") {
       patch({ reconnecting: true });
       if (state === "failed") session.current?.restart();
-      // Give the network a moment (lift, tunnel, Wi-Fi to 4G) before asking for a new path, then give up.
+      // Give the network a moment (lift, tunnel, Wi-Fi to 4G), then keep asking for a new path until
+      // it is back, or give up after 25 s of this drop (an earlier drop that healed does not count).
+      const s = session.current;
+      const still = () => session.current === s && viewRef.current.reconnecting;
       if (!failTimer.current) {
-        const s = session.current;
-        failTimer.current = window.setTimeout(() => s?.restart(), 4000);
-        later(() => {
-          if (session.current === s && viewRef.current.reconnecting) finish("failed", true, "reconnect-timeout");
+        const again = () => {
+          failTimer.current = null;
+          if (!still()) return;
+          s?.rescue();
+          failTimer.current = window.setTimeout(again, 3000);
+        };
+        failTimer.current = window.setTimeout(again, 4000);
+      }
+      if (!giveUpTimer.current) {
+        giveUpTimer.current = window.setTimeout(() => {
+          giveUpTimer.current = null;
+          if (still()) finish("failed", true, "reconnect-timeout");
         }, 25_000);
       }
     }
-  }, [apply, finish, keepAwake, later, patch]);
+  }, [apply, finish, keepAwake, patch]);
 
   const handlers = useCallback((s: () => CallSession | null) => ({
     onRemoteTrack: (stream: MediaStream) => {
@@ -682,7 +703,9 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     silence();
     patch({ phase: "connecting" });
     // iPhone app: the app's own engine opens the microphone and camera and takes the call.
-    if (nativeCapable.current) {
+    // Answered on the lock screen, the page is only just starting: wait to know what this app can do.
+    if (nativeCapable.current || (nativePlatform() && (await nativeRtcAvailable()))) {
+      if (session.current !== s) return;
       trace(call.id, "answer-tapped", { native: true });
       const r = await answerIce(call.conversationId).catch(() => null);
       if (!r || !r.ok) {
@@ -712,6 +735,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       return;
     }
     s.connect(r.ice, stream, "callee");
+    pageRunsCall(call.id);
     s.send("media", { mic: true, cam: call.video });
     // Say "accept" until the caller's offer comes back (a broadcast can get lost on a weak network).
     let tries = 0;
@@ -759,7 +783,15 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     const answered = (id: string) => {
       rememberNativeCall(id);
       if ((callRef.current?.id ?? groupInfo.current?.id) === id && viewRef.current.phase === "incoming") acceptRef.current();
-      else if (!callRef.current && !groupInfo.current) pendingAnswer.current = id;
+      else if (!callRef.current && !groupInfo.current) {
+        pendingAnswer.current = id;
+        // The caller rings again every 4 s: nothing for 20 s means they gave up before we got here.
+        window.setTimeout(() => {
+          if (gone || pendingAnswer.current !== id) return;
+          pendingAnswer.current = null;
+          endNativeCall(id);
+        }, 20_000);
+      }
     };
     void Promise.all([takePendingAnswer(), currentNativeCall()]).then(([id, live]) => {
       // A call left on the phone's call screen by a page that died mid-call: end it. A call the
@@ -914,10 +946,10 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   useEffect(() => {
     setCanShare(Boolean(navigator.mediaDevices && "getDisplayMedia" in navigator.mediaDevices) && !window.matchMedia("(pointer: coarse)").matches);
   }, []);
-  // Video calls start on the loudspeaker, voice calls on the earpiece, like a phone call (iPhone app).
+  // Video calls start on the loudspeaker, voice calls on the earpiece, headsets first (apps).
   useEffect(() => {
     if (view.phase !== "active") return;
-    void callAudio("speaker", viewRef.current.video).then((r) => r && setAudio(r));
+    void startCallAudio(viewRef.current.video).then((r) => r && setAudio(r));
   }, [view.phase]);
   // Android app: while a call is on, the phone keeps it alive behind other apps (the microphone
   // would otherwise be cut after a minute), shows it in the status bar with a hang-up button, keeps
@@ -1101,7 +1133,9 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   }
 
   async function enterGroup(g: GroupSession, ice: RTCIceServer[]) {
-    if (nativeCapable.current && (await goNativeGroup(g, ice))) return;
+    if ((nativeCapable.current || (nativePlatform() && (await nativeRtcAvailable()))) && (await goNativeGroup(g, ice))) return;
+    if (group.current !== g) return;
+    pageRunsCall(g.callId);
     const stream = local.current;
     if (!stream) return;
     g.start(ice, stream, media());
@@ -1198,6 +1232,12 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   /** Leaves the one-to-one link for a group call, keeping my microphone, camera and effects. */
   async function moveToGroup(gid: string, ice: RTCIceServer[], invited: Peer[], caller: boolean) {
     const v = viewRef.current;
+    if (v.phase === "idle" || v.phase === "ended") {
+      // Hung up while the call was changing over.
+      local.current?.getTracks().forEach((t) => t.stop());
+      local.current = null;
+      return;
+    }
     const peer = v.peer;
     const old = session.current;
     session.current = null;
