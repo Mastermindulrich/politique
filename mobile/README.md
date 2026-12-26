@@ -40,7 +40,7 @@ beyond Google Play's review and update sheets.
 | Notifications drawn by the app: a conversation with the sender's photo, **Répondre** and **Marquer comme lu** on the banner, post photos, one stack per conversation | `Notifier.java`, `NotifyActionReceiver.java`; the server sends data-only messages to devices registered as `native2` (`lib/native-push.ts`), and `/api/app/reply`, `/api/app/read`, `/api/app/delivered` are the ones the iPhone uses |
 | Calls ring full screen with the caller's photo; an answered call lives on behind other apps with a hang-up button in the status bar, the screen goes dark against the ear, a video call floats in a small window | `CallNotifier.java`, `CallService.java` (foreground service, type microphone), `MainActivity` (picture-in-picture) |
 | Back gesture: the screen shrinks under the finger and shows the one behind it; on the home tab Android shows the phone's home screen | `MainActivity.listenBack` hands the gesture to `window.PolitiqueBack` (`app/components/shell/edge-back.tsx`) |
-| Five home-screen widgets (Ma commune with pages, pharmacy on duty, messages, papers, alerts), sized by the launcher, in the wallpaper's colours on Android 12+ | `Widgets.java`, `WidgetData.java`, `WidgetJob.java` (refresh every 30 min, only with a network) |
+| Five home-screen widgets (Ma commune with pages, pharmacy on duty, messages, papers, alerts), sized by the launcher, in the wallpaper's colours on Android 12+ | `Widgets.java`, `WidgetData.java`, `WidgetJob.java` (refresh every 30 min, only with a network; drawn again every 6 h without one), `WidgetRules.java`: a phone left offline stops showing a pharmacy whose turn is over, counts the days itself and says how old the rest is |
 | Quick Settings tiles "Publier" and "Messages"; long-press on the icon for Publier, Messages, Rechercher, Ma commune | `PostTile.java`, `MessagesTile.java`, `Shortcuts.java` |
 | "Share" from Photos, Chrome or any app publishes to POLITIQUE without opening it | `ShareActivity.java` to `/api/app/share` |
 | The member's recent conversations appear as people in every app's share sheet; tapping one sends the text, link or photos straight into that conversation | `Conversations.java` (one long-lived shortcut per conversation, from `/api/app/conversations` and from each message notification), `res/xml/shortcuts.xml`, `ShareActivity.java` to `/api/app/send` |
@@ -94,7 +94,8 @@ GitHub Actions (`.github/workflows/mobile.yml`) builds on every change to `mobil
   `page-checks.mjs`, which also reloads the page and prints every console error in full, plus
   where the server's HTML and the page React built differ: the place to look when React reports
   error #418 on an old web view), a politique-ci.com link, the Publier
-  shortcut, back, a text shared from another app, dark mode, 130 % text, and what the app declares
+  shortcut, back, a text shared from another app, dark mode, 130 % text, the widgets and the share sheet drawn at
+  small sizes with nothing cut (`LayoutsTest`), and what the app declares
   (`mobile/android/smoke/emulator-smoke.sh`). Screenshots, device log and dumps: artifact
   `android-emulator-smoke`. It fails on a crash, an ANR, or a page that is not the site.
 - **iPhone**: compiled for the simulator on every change, including merges to main.

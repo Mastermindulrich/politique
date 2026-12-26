@@ -179,6 +179,10 @@ final class VideoEffects {
             String result = err;
             main.post(() -> {
                 if (n == asked && result == null) {
+                    // Picked again after the graphics chip refused the last one: tried again. Without this the
+                    // page showed the effect as on while the plain picture went out, the room behind included.
+                    failures = 0;
+                    broken = false;
                     look = k;
                     tag = o.optString("tag", "");
                 }
@@ -328,7 +332,7 @@ final class VideoEffects {
 
     /** The graphics chip refused several pictures in a row: the plain camera goes out again. */
     private volatile boolean broken;
-    private int failures;
+    private volatile int failures;
     /** Tells the page the effects stopped (main thread). */
     @Nullable Runnable onFail;
 

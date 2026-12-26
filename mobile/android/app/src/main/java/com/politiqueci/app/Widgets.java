@@ -86,10 +86,11 @@ public final class Widgets {
         }
     }
 
-    private static RemoteViews views(Context ctx, Class<?> kind, int id, Bundle options) {
+    /** One widget as it would be drawn now at this size (also asked by the emulator's LayoutsTest). */
+    static RemoteViews views(Context ctx, Class<?> kind, int id, Bundle options) {
         if (kind == Commune.class) return commune(ctx, id, options);
         if (kind == Messages.class) return messages(ctx);
-        return small(ctx, kind);
+        return small(ctx, kind, options);
     }
 
     // ---------------------------------------------------------------------------------------
@@ -133,7 +134,7 @@ public final class Widgets {
     // Small widgets: Pharmacie de garde, Alertes, Mes papiers
     // ---------------------------------------------------------------------------------------
 
-    private static RemoteViews small(Context ctx, Class<?> kind) {
+    private static RemoteViews small(Context ctx, Class<?> kind, Bundle options) {
         Context text = Shared.localized(ctx);
         JSONObject data = WidgetData.cached(ctx);
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_small);
@@ -159,7 +160,7 @@ public final class Widgets {
             JSONObject first = list.optJSONObject(0);
             if (first == null) {
                 title = text.getString(R.string.w_pharmacies);
-                sub = text.getString(R.string.w_pharmacies_none);
+                sub = text.getString(noPharmacy(data));
             } else {
                 title = WidgetData.pretty(WidgetData.text(first, "name"));
                 String zone = WidgetData.pretty(WidgetData.text(first, "zone"));
@@ -201,10 +202,36 @@ public final class Widgets {
                 sub = WidgetData.expiry(text, reminder.optInt("days", 0));
             }
         }
+        String age = WidgetData.age(ctx, text);
+        if (!age.isEmpty()) sub = sub.isEmpty() ? age : age + "\n" + sub;
         v.setTextViewText(R.id.w_title, title);
         v.setTextViewText(R.id.w_sub, sub);
+        // The call button is never the one pushed out: with a small widget or large text, the lines under the name give way.
+        float scale = scale(ctx);
+        boolean foot = kind == Pharmacy.class && (sizeOf(data, "pharmacies") > 0) || kind == Alerts.class && sizeOf(data, "alerts") > 1;
+        int height = height(options);
+        float fixed = 36 + (16 + (foot ? 18 : 0)) * scale + (foot ? 14 : 0);
+        int titleLines = Math.max(1, WidgetRules.lines(height, fixed, 20, scale, 2));
+        int subLines = WidgetRules.lines(height, fixed + 2 + titleLines * 20 * scale, 16, scale, 3);
+        v.setInt(R.id.w_title, "setMaxLines", titleLines);
+        v.setInt(R.id.w_sub, "setMaxLines", Math.max(1, subLines));
+        v.setViewVisibility(R.id.w_sub, subLines == 0 || sub.isEmpty() ? View.GONE : View.VISIBLE);
         v.setOnClickPendingIntent(android.R.id.background, open(ctx, page));
         return v;
+    }
+
+    private static int sizeOf(JSONObject data, String key) {
+        return list(data, key).length();
+    }
+
+    /** The list was there and its week is over: the phone needs a connection, the list is not late. */
+    private static int noPharmacy(JSONObject data) {
+        return data.optBoolean("pharmaciesOver") ? R.string.w_pharmacies_over : R.string.w_pharmacies_none;
+    }
+
+    /** The phone's text size: 1.3 for 130 %. */
+    private static float scale(Context ctx) {
+        return Math.max(1f, ctx.getResources().getConfiguration().fontScale);
     }
 
     // ---------------------------------------------------------------------------------------
@@ -342,7 +369,7 @@ public final class Widgets {
                     String sub = dialable(phone) ? "☎ " + phone + (zone.isEmpty() ? "" : " · " + zone) : zone;
                     list.add(new Row(WidgetData.pretty(WidgetData.text(p, "name")), sub, dialable(phone) ? dial(ctx, phone) : open(ctx, "/ma-commune/pharmacies")));
                 }
-                empty = text.getString(R.string.w_pharmacies_none);
+                empty = text.getString(noPharmacy(data));
                 break;
             case 3:
                 for (int i = 0; i < prices.length(); i++) {
@@ -365,7 +392,8 @@ public final class Widgets {
         }
 
         v.setTextViewText(R.id.w_page, text.getString(names[page]));
-        v.setTextViewText(R.id.w_place, WidgetData.text(commune, "name") + "  ·  " + (page + 1) + "/" + PAGES);
+        String age = WidgetData.age(ctx, text);
+        v.setTextViewText(R.id.w_place, WidgetData.text(commune, "name") + "  ·  " + (page + 1) + "/" + PAGES + (age.isEmpty() ? "" : "  ·  " + age));
         v.setViewVisibility(R.id.w_prev, View.VISIBLE);
         v.setViewVisibility(R.id.w_next, View.VISIBLE);
         v.setContentDescription(R.id.w_prev, text.getString(R.string.w_prev));
@@ -381,7 +409,8 @@ public final class Widgets {
         }
         // As many lines as the size the member gave the widget can hold. The officials' post is one
         // tall line: it gets the room of two.
-        int fit = Math.max(1, Math.min(rows.length, (height(options) - 64) / 42));
+        float scale = scale(ctx);
+        int fit = Math.max(1, WidgetRules.lines(height(options), 28 + 40 * scale, 42, scale, rows.length));
         boolean tall = page == 4;
         for (int i = 0; i < list.size() && i < fit; i++) {
             Row r = list.get(i);
@@ -389,7 +418,7 @@ public final class Widgets {
             v.setTextViewText(titles[i], r.title);
             v.setTextViewText(subs[i], r.sub);
             v.setViewVisibility(subs[i], r.sub.isEmpty() ? View.GONE : View.VISIBLE);
-            v.setInt(subs[i], "setMaxLines", tall ? Math.max(1, Math.min(4, (height(options) - 80) / 17)) : 1);
+            v.setInt(subs[i], "setMaxLines", tall ? Math.max(1, WidgetRules.lines(height(options), 34 + 60 * scale, 17, scale, 4)) : 1);
             v.setOnClickPendingIntent(rows[i], r.tap);
         }
         return v;

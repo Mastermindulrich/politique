@@ -41,6 +41,8 @@
     <string name="w_papers">Mes papiers</string>
     <string name="w_pharmacies">Pharmacies de garde</string>
     <string name="w_pharmacies_none">La liste de la semaine n\'est pas encore publiée.</string>
+    <string name="w_pharmacies_over">La semaine de garde affichée est terminée. La nouvelle liste s\'affichera dès que le téléphone aura une connexion.</string>
+    <string name="w_updated">mis à jour %1$s</string>
     <string name="w_call">Appeler</string>
     <string name="w_alerts_none">Aucune alerte en cours</string>
     <string name="w_alerts_empty">Coupures, inondations, routes fermées : elles s\'affichent ici dès qu\'elles sont publiées.</string>
