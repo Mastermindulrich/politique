@@ -15,6 +15,8 @@ type Board = (typeof BOARDS)[number];
  * from its newest pages. New offers are added, known ones refreshed, offers past their date or gone from
  * their board for three weeks are closed. A board that refuses our server is read through Firecrawl
  * (FIRECRAWL_API_KEY), within JOBS_FIRECRAWL_BUDGET pages a run. Without ?board, all three, in turn.
+ * Educarriere is read a second time at 11:35 (&run=midday): its server is often too slow at dawn (nothing
+ * came on 5 days out of 7, 19 to 25 December 2026), and reading it again only adds what is new.
  * JOBS_AUTO_IMPORT=off stops it.
  */
 export async function GET(req: Request) {

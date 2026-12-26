@@ -397,15 +397,15 @@ export const demarches: Demarche[] = [
     steps: [
       "Allez au centre des impôts dont vous dépendez avec la carte grise.",
       "Demandez le montant pour votre véhicule, puis payez.",
-      "Gardez la vignette et la preuve de paiement avec les papiers du véhicule : elles sont contrôlées sur la route et demandées pour changer le propriétaire de la carte grise (mutation).",
+      "Gardez la vignette et la preuve de paiement avec les papiers du véhicule : elles sont demandées pour changer le propriétaire de la carte grise (mutation).",
     ],
     links: [
-      { l: "Barème officiel (Impôts et taxes en Côte d'Ivoire, PDF de la DGI)", u: "https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D'IVOIRE%20.pdf" },
+      { l: "Barème officiel (Impôts et taxes en Côte d'Ivoire, PDF de la DGI)", u: "https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D%27IVOIRE%20.pdf" },
       { l: "Attestation de non-assujettissement à la vignette", u: `${SP}/265/18` },
       { l: "Changer le propriétaire d'un véhicule (mutation)", u: `${SP}/74/24` },
     ],
-    note: "Certains véhicules ne paient pas la vignette (véhicules diplomatiques, véhicules non utilisés, véhicules détenus par un marchand pour la vente, article 961 du Code général des impôts) : demandez au centre des impôts l'attestation de non-assujettissement (copie de la carte grise et justificatif de votre statut, délai indiqué 2 jours, valable 1 an). Ligne verte de la DGI : 800 88. Les véhicules de transport public (taxis, VTC, motos-taxis) paient aussi la patente transport.",
-    source: "https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D'IVOIRE%20.pdf",
+    note: "Certains véhicules ne paient pas la vignette (véhicules diplomatiques, véhicules non utilisés, véhicules détenus par un marchand pour la vente, article 961 du Code général des impôts) : demandez au centre des impôts l'attestation de non-assujettissement (copie de la carte grise et justificatif de votre statut, délai indiqué 2 jours, valable 1 an). Ligne verte de la DGI : 800 88.",
+    source: "https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D%27IVOIRE%20.pdf",
     checked: "25 décembre 2026",
   },
   {
