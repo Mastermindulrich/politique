@@ -17,6 +17,7 @@ else if (mode === "release") { await import("./release.mjs"); }
 else if (mode === "resubmit") { await import("./resubmit.mjs"); await read(); }
 else if (["apply", "check", "submit"].includes(mode)) {
   const { apply } = await import("./apply.mjs");
-  await apply({ submit: mode === "submit", check: mode === "check" });
+  const { submitStaged } = await import("./submit-staged.mjs");
+  if (!(mode === "submit" && (await submitStaged()))) await apply({ submit: mode === "submit", check: mode === "check" });
   await read();
 } else throw new Error(`unknown mode ${mode}`);
