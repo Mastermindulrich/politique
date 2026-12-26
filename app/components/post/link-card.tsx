@@ -1,5 +1,5 @@
-/* eslint-disable @next/next/no-img-element */
 import type { LinkPreview } from "@/lib/types";
+import { SmartImg } from "../ui/smart-img";
 
 /** The card under a post that contains a link: picture, site, title, short description. */
 export function LinkCard({ link, lowData = false, onRemove, lang = "fr" }: { link: LinkPreview; lowData?: boolean; onRemove?: () => void; lang?: "fr" | "en" }) {
@@ -7,7 +7,7 @@ export function LinkCard({ link, lowData = false, onRemove, lang = "fr" }: { lin
   return (
     <div className="relative mt-3">
       <a href={link.url} target="_blank" rel="noopener noreferrer nofollow ugc" onClick={(e) => e.stopPropagation()} className="flex overflow-hidden card press">
-        {picture && <img src={link.image} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-auto w-24 flex-none border-r border-line bg-paper object-cover sm:w-32" />}
+        {picture && link.image && <SmartImg src={link.image} fallback={null} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-auto w-24 flex-none border-r border-line bg-paper object-cover sm:w-32" />}
         <span className="flex min-w-0 flex-1 flex-col justify-center gap-0.5 px-3 py-2.5">
           <span className="truncate text-[12px] uppercase tracking-wide text-muted">{link.site}</span>
           <span className="line-clamp-2 text-[14px] font-semibold leading-snug text-ink">{link.title}</span>
