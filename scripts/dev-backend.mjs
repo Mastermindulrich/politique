@@ -151,9 +151,10 @@ async function rest(tx, req, table, q, body) {
   const t = `${SCHEMA}.${ident(table)}`;
   const params = [];
   const prefer = req.headers.prefer || "";
-  const wantRows = req.method === "GET" || /return=representation/.test(prefer);
+  const head = req.method === "HEAD"; // counts: select(…, { count: "exact", head: true })
+  const wantRows = head || req.method === "GET" || /return=representation/.test(prefer);
   let core;
-  if (req.method === "GET") {
+  if (head || req.method === "GET") {
     core = `select ${colsOf(q.get("select"))} from ${t}${whereOf(q, params)}${tailOf(q)}`;
   } else if (req.method === "POST") {
     const rows = Array.isArray(body) ? body : [body];
@@ -183,6 +184,7 @@ async function rest(tx, req, table, q, body) {
   const cut = core.startsWith("with r as (") ? core.lastIndexOf(") select ") + 1 : 0;
   const res = await tx.query(`${core.slice(0, cut)} select coalesce(json_agg(x), '[]'::json) as j from (${core.slice(cut)}) x`, params);
   const rows = res.rows[0].j;
+  if (head) return { status: 200, body: null, headers: { "content-range": `${rows.length ? `0-${rows.length - 1}` : "*"}/${rows.length}` } };
   if (!wantRows) return { status: req.method === "POST" ? 201 : 204, body: null };
   if ((req.headers.accept || "").includes("vnd.pgrst.object")) {
     if (rows.length !== 1) throw httpError(406, "JSON object requested, multiple (or no) rows returned", { code: "PGRST116", details: `The result contains ${rows.length} rows` });
@@ -325,7 +327,7 @@ export async function startBackend({ port = PORT, quiet = false } = {}) {
             });
           } else throw httpError(404, "route");
         }
-        send(out.status, out.body);
+        send(out.status, out.body, out.headers);
       } catch (e) {
         const status = e.status || (/^PT4\d\d$/.test(e.code || "") ? Number(e.code.slice(2)) : e.code === "42501" ? 403 : e.code === "23505" ? 409 : 400);
         if (!quiet && !e.status) console.error(`[dev-backend] ${req.method} ${url.pathname}: ${e.message}`);

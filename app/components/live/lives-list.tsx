@@ -2,7 +2,8 @@ import Link from "next/link";
 import { fetchLivesNow, fetchRecentLives } from "@/lib/data/lives";
 import { livesConfigured } from "@/lib/live";
 import { allowed, getSettings } from "@/lib/settings";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getViewerPrivate } from "@/lib/supabase/server";
+import { isTeen } from "@/lib/age";
 import type { FeedPost, LiveInfo, Profile } from "@/lib/types";
 import { Avatar } from "../ui/avatar";
 import { AutoRefresh } from "./auto-refresh";
@@ -43,7 +44,7 @@ function Tile({ p, lang, className = "" }: { p: FeedPost & { live: LiveInfo }; l
 
 /** The "Passer en direct" button, shown only when going live is possible for this member. */
 export async function GoLiveButton({ viewer, lang, className = "" }: { viewer: Profile | null; lang: Lang; className?: string }) {
-  if (!viewer || !livesConfigured()) return null;
+  if (!viewer || !livesConfigured() || isTeen(await getViewerPrivate())) return null;
   const s = await getSettings();
   const staff = Boolean(viewer.is_admin || viewer.is_owner);
   if (!allowed(s, "lives", staff) || !allowed(s, "posting", staff)) return null;

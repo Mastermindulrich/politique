@@ -146,7 +146,7 @@ export async function dispatchNotifications(ids: string[]) {
     svc.from("push_subscriptions").select("id, user_id, endpoint, p256dh, auth").in("user_id", users),
     svc.from("profiles").select("id, lang").in("id", users),
     actors.length ? svc.from("profiles").select("id, display_name, handle, avatar_url").in("id", actors) : Promise.resolve({ data: [] }),
-    postIds.length ? svc.from("posts").select("id, text, media").in("id", postIds) : Promise.resolve({ data: [] }),
+    postIds.length ? svc.from("posts").select("id, text, media, sensitive, age_held").in("id", postIds) : Promise.resolve({ data: [] }),
     svc.from("notification_prefs").select("user_id, previews").in("user_id", users),
     // The newest message per conversation is the one that just arrived.
     convIds.length ? svc.from("messages").select("conversation_id, sender_id, text, media, created_at, kind, meta").in("conversation_id", convIds).is("deleted_at", null).order("created_at", { ascending: false }).limit(convIds.length * 5) : Promise.resolve({ data: [] }),
@@ -163,7 +163,7 @@ export async function dispatchNotifications(ids: string[]) {
   const lang = new Map(((recipRes.data ?? []) as { id: string; lang: Lang }[]).map((p) => [p.id, p.lang]));
   const actor = new Map(((actorRes.data ?? []) as { id: string; display_name: string; handle: string; avatar_url: string | null }[]).map((p) => [p.id, p]));
   const post = new Map(((postRes.data ?? []) as { id: string; text: string }[]).map((p) => [p.id, p.text]));
-  const postPhoto = new Map(((postRes.data ?? []) as { id: string; media: { type: string; url: string }[] | null }[]).map((p) => [p.id, (p.media ?? []).find((m) => m.type === "image")?.url ?? null]));
+  const postPhoto = new Map(((postRes.data ?? []) as { id: string; media: { type: string; url: string }[] | null; sensitive: boolean; age_held: boolean }[]).map((p) => [p.id, (p.sensitive || p.age_held ? [] : (p.media ?? [])).find((m) => m.type === "image")?.url ?? null]));
   const previews = new Map(((prefRes.data ?? []) as { user_id: string; previews: boolean }[]).map((p) => [p.user_id, p.previews]));
   const msgs = (msgRes.data ?? []) as { conversation_id: string; sender_id: string; text: string; media: unknown; kind?: string; meta?: GroupEvent | null }[];
   const unread = new Map<string, number>();

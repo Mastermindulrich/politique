@@ -18,6 +18,7 @@ import type { FeedPost, LinkPreview, Media } from "@/lib/types";
 import { MentionSuggest, mentionAt } from "./mention-suggest";
 import { LinkCard } from "./post/link-card";
 import { I } from "./ui/icons";
+import { useProtected } from "./shell/protected-flag";
 import { useLivesOn } from "./live/lives-flag";
 import { REPLY_POLICIES, replyPolicyLabel, type ReplyPolicy } from "@/lib/reply-policy";
 import { useSafeTransition } from "@/lib/safe-transition";
@@ -58,6 +59,9 @@ type Props = {
 export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, autoFocus, compact, defaultCommuneId = null, onPosted, actionsSlot, onLeave, initialText = "" }: Props) {
   const t = dict(lang);
   const livesOn = useLivesOn();
+  const guarded = useProtected();
+  const fr = lang === "fr";
+  const [sensitive, setSensitive] = useState(false);
   const [text, setText] = useState(initialText.slice(0, 1000));
   const [media, setMedia] = useState<Media[]>([]);
   const [uploading, setUploading] = useState(false);
@@ -270,6 +274,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         link: link && link.preview.url === url ? link : null,
         noLink: Boolean(url && url === noCard),
         replyPolicy: parentId ? undefined : replyPolicy,
+        sensitive: sensitive && media.length > 0,
       });
       if (!r.ok) {
         haptic("error");
@@ -283,6 +288,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
       window.dispatchEvent(new CustomEvent("politique:posted", { detail: { key: draftKey, text } }));
       setText("");
       setMedia([]);
+      setSensitive(false);
       setPoll(null);
       setReplyPolicy("everyone");
       if (areaRef.current) areaRef.current.style.height = "auto";
@@ -367,6 +373,13 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         </ul>
       )}
 
+      {media.length > 0 && (
+        // As on X: the author says it first, readers then choose to look, and under-18s never get it.
+        <label className="mb-2 flex w-fit max-w-full cursor-pointer items-center gap-2 px-1 py-1 text-[14px] font-semibold text-ink">
+          <input type="checkbox" className="h-5 w-5 flex-none accent-[#0A7A4A]" checked={sensitive} onChange={(e) => { haptic("selection"); setSensitive(e.target.checked); }} />
+          <span>{fr ? "Contenu sensible (nudité, violence)" : "Sensitive content (nudity, violence)"}</span>
+        </label>
+      )}
       {link && url && (
         <div className="mb-2">
           <LinkCard link={link.preview} lang={lang} onRemove={() => { setNoCard(url); setLink(null); }} />
@@ -442,6 +455,9 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         </label>
       )}
 
+      {guarded && !parentId && (text.length > 0 || media.length > 0) && (
+        <p className="mb-2 flex items-center gap-1.5 px-1 text-[13px] text-muted"><I.lock className="h-3.5 w-3.5 flex-none" /> {fr ? "Visible par vos abonnés : vos publications sont protégées." : "Your followers will see this: your posts are protected."}</p>
+      )}
       {error && <p role="alert" className="mb-2 text-[13px] font-medium text-orange">{error}</p>}
 
       <div className="flex items-center justify-between gap-2 border-t border-line pt-2">

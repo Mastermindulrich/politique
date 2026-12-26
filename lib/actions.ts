@@ -15,9 +15,13 @@ import { DM_MAX_FILES } from "@/lib/dm-media";
 import { stickerFile } from "@/lib/stickers";
 import { attachLink } from "@/lib/social-actions";
 import { endLiveOfPost } from "@/lib/live-server";
+import { ageOf, MIN_AGE, TOO_YOUNG_COOKIE } from "@/lib/age";
 import { cleanName, nameOk } from "@/lib/names";
 import { cleanWebsite, isSiteMedia } from "@/lib/site-media";
-import type { DmMedia, Media } from "@/lib/types";
+import type { DmMedia, DmPolicy, Media } from "@/lib/types";
+
+/** What a follow button shows. */
+export type FollowState = "none" | "requested" | "following";
 
 type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
 
@@ -51,13 +55,15 @@ const postSchema = z.object({
   noLink: z.boolean().optional(),
   /** Who may reply, on a post that starts a conversation (0022_conversation_controls.sql). */
   replyPolicy: z.enum(["everyone", "following", "mentioned", "nobody"]).optional(),
+  /** The photos or video need a warning, and are kept from members under 18 (0036). */
+  sensitive: z.boolean().optional(),
 });
 
 export async function createPost(input: z.infer<typeof postSchema>): Promise<Result<{ id: string }>> {
   const viewer = await viewerOrFail();
   const parsed = postSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid" };
-  const { text, parentId, quotedId, media, communeId, poll, visibility, link, noLink, replyPolicy } = parsed.data;
+  const { text, parentId, quotedId, media, communeId, poll, visibility, link, noLink, replyPolicy, sensitive } = parsed.data;
   if (!text.trim() && !(media && media.length)) return { ok: false, error: "empty" };
   // …uploaded by the author, into their own folder.
   if (media?.some((m) => !isSiteMedia(m.url, viewer.id) || (m.poster !== undefined && !isSiteMedia(m.poster, viewer.id)))) return { ok: false, error: "invalid" };
@@ -65,7 +71,7 @@ export async function createPost(input: z.infer<typeof postSchema>): Promise<Res
   const kind = parentId ? "reply" : quotedId ? "quote" : "post";
   const { data, error } = await supabase
     .from("posts")
-    .insert({ author_id: viewer.id, kind, text: text.trim(), parent_id: parentId ?? null, quoted_id: quotedId ?? null, media: (media ?? []) as Media[], commune_id: communeId ?? null, visibility: visibility ?? "public", lang: viewer.lang, ...(replyPolicy && replyPolicy !== "everyone" && !parentId ? { reply_policy: replyPolicy } : {}) })
+    .insert({ author_id: viewer.id, kind, text: text.trim(), parent_id: parentId ?? null, quoted_id: quotedId ?? null, media: (media ?? []) as Media[], commune_id: communeId ?? null, visibility: visibility ?? "public", lang: viewer.lang, ...(replyPolicy && replyPolicy !== "everyone" && !parentId ? { reply_policy: replyPolicy } : {}), ...(sensitive && media?.length ? { sensitive: true } : {}) })
     .select("id")
     .single();
   if (error || !data) return { ok: false, error: error?.message ?? "insert" };
@@ -136,7 +142,8 @@ export async function recordViews(ids: string[]) {
 // ---------------------------------------------------------------------------
 // Graph
 // ---------------------------------------------------------------------------
-export async function toggleFollow(userId: string, on: boolean): Promise<Result> {
+/** Answers where things stand: a protected account is asked first ("requested", 0036). */
+export async function toggleFollow(userId: string, on: boolean): Promise<Result<FollowState>> {
   const viewer = await viewerOrFail();
   if (!isId(userId) || userId === viewer.id) return { ok: false, error: "invalid" };
   const supabase = await createClient();
@@ -144,7 +151,12 @@ export async function toggleFollow(userId: string, on: boolean): Promise<Result>
     ? await supabase.from("follows").insert({ follower_id: viewer.id, followee_id: userId })
     : await supabase.from("follows").delete().eq("follower_id", viewer.id).eq("followee_id", userId);
   if (error && !error.message.includes("duplicate")) return { ok: false, error: error.message };
-  return { ok: true };
+  if (!on) {
+    await supabase.from("follow_requests").delete().eq("follower_id", viewer.id).eq("followee_id", userId);
+    return { ok: true, data: "none" };
+  }
+  const { data: asked } = await supabase.from("follow_requests").select("follower_id").eq("follower_id", viewer.id).eq("followee_id", userId).maybeSingle();
+  return { ok: true, data: asked ? "requested" : "following" };
 }
 export async function toggleBlock(userId: string, on: boolean): Promise<Result> {
   const viewer = await viewerOrFail();
@@ -177,7 +189,7 @@ const reportSchema = z.object({
   postId: z.string().uuid().optional(),
   profileId: z.string().uuid().optional(),
   messageId: z.string().uuid().optional(),
-  reason: z.enum(["haine", "harcelement", "desinformation", "spam", "violence", "usurpation", "contenu_adulte", "autre"]),
+  reason: z.enum(["haine", "harcelement", "desinformation", "spam", "violence", "usurpation", "contenu_adulte", "moins_de_16", "autre"]),
   details: z.string().max(1000).optional(),
 });
 export async function submitReport(input: z.infer<typeof reportSchema>): Promise<Result> {
@@ -188,6 +200,89 @@ export async function submitReport(input: z.infer<typeof reportSchema>): Promise
   const { error } = await supabase.from("reports").insert({ reporter_id: viewer.id, post_id: parsed.data.postId ?? null, profile_id: parsed.data.profileId ?? null, message_id: parsed.data.messageId ?? null, reason: parsed.data.reason, details: parsed.data.details ?? null });
   if (error) return { ok: false, error: error.message };
   return { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// Protected posts, follow requests, who can write (0036)
+// ---------------------------------------------------------------------------
+export async function setProtected(on: boolean): Promise<Result> {
+  const viewer = await viewerOrFail();
+  if (viewer.acting || viewer.account_type !== "citoyen") return { ok: false, error: "public_role" };
+  const supabase = await createClient();
+  const { error } = await supabase.from("profiles").update({ protected: Boolean(on) }).eq("id", viewer.id);
+  if (error) return { ok: false, error: error.message };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function setDmPolicy(policy: DmPolicy): Promise<Result> {
+  const viewer = await viewerOrFail();
+  if (!["everyone", "following", "nobody"].includes(policy)) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("private_profiles").update({ dm_policy: policy }).eq("user_id", viewer.id).select("dm_policy").maybeSingle();
+  if (error) return { ok: false, error: error.message };
+  // The database keeps "everyone" for adults.
+  if ((data as { dm_policy: string } | null)?.dm_policy !== policy) return { ok: false, error: "not_allowed" };
+  revalidatePath("/parametres");
+  return { ok: true };
+}
+
+export async function answerFollowRequest(followerId: string, accept: boolean): Promise<Result> {
+  await viewerOrFail();
+  if (!isId(followerId)) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("answer_follow_request", { follower: followerId, accept: Boolean(accept) });
+  if (error) return { ok: false, error: error.message };
+  revalidatePath("/abonnes/demandes");
+  return { ok: true };
+}
+
+export async function removeFollower(followerId: string): Promise<Result> {
+  await viewerOrFail();
+  if (!isId(followerId)) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("remove_follower", { follower: followerId });
+  return error ? { ok: false, error: error.message } : { ok: true };
+}
+
+export async function setPostSensitive(postId: string, on: boolean): Promise<Result> {
+  await viewerOrFail();
+  if (!isId(postId)) return { ok: false, error: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_post_sensitive", { pid: postId, mark: Boolean(on) });
+  if (error) return { ok: false, error: error.message };
+  revalidatePath(`/p/${postId}`);
+  return { ok: true };
+}
+
+/**
+ * The birth date of an account that has not given one (Google and Apple sign-ins, a phone that
+ * says "under 18"), once. Under 16, an account made in the last day is deleted on the spot with
+ * everything in it; an older one is closed (the app then offers deletion or support).
+ */
+export async function submitBirthDate(date: string): Promise<Result<"adult" | "teen" | "too_young">> {
+  const viewer = await getViewerNotActing();
+  if (!viewer) return { ok: false, error: "unauthenticated" };
+  const age = ageOf(String(date ?? ""));
+  if (age === null) return { ok: false, error: "invalid_date" };
+  const store = await cookies();
+  const fresh = Date.now() - Date.parse(viewer.created_at) < 86_400_000 && !viewer.is_owner;
+  // Refused a moment ago on this phone: typing another date does not open the door.
+  if (fresh && store.has(TOO_YOUNG_COOKIE)) return { ok: true, data: "too_young" };
+  if (age < MIN_AGE) store.set(TOO_YOUNG_COOKIE, "1", { path: "/", maxAge: 86_400, httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
+  if (age < MIN_AGE && fresh) {
+    const admin = createServiceClient();
+    if (admin && !(await eraseMember(admin, viewer.id)).error) {
+      await signOutHere();
+      // The sign-up page keeps its door closed while the cookie lasts, and says why.
+      redirect("/inscription");
+    }
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("set_birth_date", { d: date });
+  if (error) return { ok: false, error: error.message };
+  revalidatePath("/", "layout");
+  return { ok: true, data: data === "already" ? "adult" : (data as "adult" | "teen" | "too_young") };
 }
 
 // ---------------------------------------------------------------------------
@@ -363,6 +458,26 @@ async function deleteLoginIfOnlyPolitique(admin: NonNullable<ReturnType<typeof c
   } catch {}
 }
 
+/** Removes a member and everything they made here. */
+async function eraseMember(admin: NonNullable<ReturnType<typeof createServiceClient>>, uid: string): Promise<{ error?: string }> {
+  // The login is shared with the other site in this Supabase project, so only the
+  // POLITIQUE data is removed (everything cascades from the profile).
+  // Records this person created for others (directory entries, moderation decisions) stay,
+  // handed to the owner, so they do not block the deletion.
+  const { data: owner } = await admin.from("profiles").select("id").eq("is_owner", true).limit(1).maybeSingle();
+  if (owner) await admin.rpc("detach_member", { uid: uid, heir: owner.id });
+  const { data: joined } = await admin.from("profiles").select("created_at").eq("id", uid).maybeSingle();
+  const { error } = await admin.from("profiles").delete().eq("id", uid);
+  if (error) return { error: error.message };
+  // Sign in with Apple: Apple requires the app to revoke its tokens when the account goes. Done
+  // once the deletion went through (the token is kept on the login, not the profile), so a
+  // deletion that fails leaves Apple sign-in working.
+  const apple = await revokeApple(admin, uid);
+  if (apple !== "none") console.log(`account-delete apple=${apple}`);
+  await deleteLoginIfOnlyPolitique(admin, uid, (joined as { created_at: string } | null)?.created_at ?? null);
+  return {};
+}
+
 export async function deleteAccount(confirmHandle: string): Promise<Result> {
   // Never the office account a member works for: only its own login can close it.
   const viewer = await getViewerNotActing();
@@ -370,22 +485,9 @@ export async function deleteAccount(confirmHandle: string): Promise<Result> {
   if (confirmHandle.replace(/^@/, "").toLowerCase() !== viewer.handle.toLowerCase()) return { ok: false, error: "confirm" };
   const admin = createServiceClient();
   if (!admin) return { ok: false, error: "unavailable" };
-  // The login is shared with the other site in this Supabase project, so only the
-  // POLITIQUE data is removed (everything cascades from the profile).
   if (viewer.is_owner) return { ok: false, error: "owner" };
-  // Records this person created for others (directory entries, moderation decisions) stay,
-  // handed to the owner, so they do not block the deletion.
-  const { data: owner } = await admin.from("profiles").select("id").eq("is_owner", true).limit(1).maybeSingle();
-  if (owner) await admin.rpc("detach_member", { uid: viewer.id, heir: owner.id });
-  const { data: joined } = await admin.from("profiles").select("created_at").eq("id", viewer.id).maybeSingle();
-  const { error } = await admin.from("profiles").delete().eq("id", viewer.id);
-  if (error) return { ok: false, error: error.message };
-  // Sign in with Apple: Apple requires the app to revoke its tokens when the account goes. Done
-  // once the deletion went through (the token is kept on the login, not the profile), so a
-  // deletion that fails leaves Apple sign-in working.
-  const apple = await revokeApple(admin, viewer.id);
-  if (apple !== "none") console.log(`account-delete apple=${apple}`);
-  await deleteLoginIfOnlyPolitique(admin, viewer.id, (joined as { created_at: string } | null)?.created_at ?? null);
+  const { error } = await eraseMember(admin, viewer.id);
+  if (error) return { ok: false, error };
   await signOutHere();
   redirect("/");
 }
@@ -613,7 +715,11 @@ export async function sendMessage(conversationId: string, text: string, media: D
     // The database refused. When it is because one of the two blocked the other (dm_open,
     // migration 0027), say so; anything else stays a plain error.
     const { data: open } = await supabase.rpc("dm_open", { cid: conversationId });
-    return { ok: false, error: open === false ? "blocked" : error.message };
+    if (open !== false) return { ok: false, error: error.message };
+    // Blocked, or this person only takes messages from some accounts (0036)?
+    const { data: other } = await supabase.from("conversation_members").select("user_id").eq("conversation_id", conversationId).neq("user_id", viewer.id).limit(1).maybeSingle();
+    const { data: state } = other ? await supabase.rpc("dm_state", { other: (other as { user_id: string }).user_id }) : { data: null };
+    return { ok: false, error: state === "closed" ? "dm_closed" : "blocked" };
   }
   return { ok: true, data: { id: (data as { id: string }).id } };
 }

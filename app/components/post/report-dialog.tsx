@@ -8,7 +8,7 @@ import { Sheet } from "../ui/sheet";
 import { I } from "../ui/icons";
 import { useSafeTransition } from "@/lib/safe-transition";
 
-type Reason = "haine" | "harcelement" | "desinformation" | "spam" | "violence" | "usurpation" | "contenu_adulte" | "autre";
+type Reason = "haine" | "harcelement" | "desinformation" | "spam" | "violence" | "usurpation" | "contenu_adulte" | "moins_de_16" | "autre";
 
 export function ReportDialog({ postId, profileId, messageId, t, onClose }: { postId?: string; profileId?: string; messageId?: string; t: Dict; onClose: () => void }) {
   const [reason, setReason] = useState<Reason>("desinformation");
@@ -42,7 +42,7 @@ export function ReportDialog({ postId, profileId, messageId, t, onClose }: { pos
               {/* Full-width rows with a check at the end, like a native list, rather than small
                   web radio dots: the radio itself stays for the keyboard and screen readers. */}
               <div className="flex flex-col">
-                {(Object.keys(t.report.reasons) as Reason[]).map((r) => (
+                {(Object.keys(t.report.reasons) as Reason[]).filter((r) => r !== "moins_de_16" || profileId).map((r) => (
                   <div key={r}>
                     <input
                       type="radio"

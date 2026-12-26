@@ -111,23 +111,27 @@ public class PolitiqueApplePlugin: CAPPlugin, CAPBridgedPlugin {
         call.reject("unavailable")
     }
 
-    /// -> { status: "adult" | "minor" | "declined" | "unknown" | "unsupported" | "error" }
-    /// Asks iOS whether the person is 18 or over, without a birth date (Apple shows its own sheet).
+    /// -> { status: "adult" | "teen" (16 or 17) | "under16" | "declined" | "unknown" | "unsupported" | "error" }
+    /// Asks iOS where the person stands against 16 (the minimum age) and 18 (the age the protections
+    /// end), without a birth date (Apple shows its own sheet). Builds before 1.0.2 asked about 18
+    /// only and answered "minor": the site still understands it.
     @objc func ageRange(_ call: CAPPluginCall) {
         #if canImport(DeclaredAgeRange)
         if #available(iOS 26.0, *) {
             Task { @MainActor in
                 guard let controller = self.bridge?.viewController else { return call.resolve(["status": "error"]) }
                 do {
-                    let response = try await AgeRangeService.shared.requestAgeRange(ageGates: 18, in: controller)
+                    let response = try await AgeRangeService.shared.requestAgeRange(ageGates: 16, 18, in: controller)
                     switch response {
                     case .declinedSharing:
                         call.resolve(["status": "declined"])
                     case .sharing(let range):
                         if let low = range.lowerBound, low >= 18 {
                             call.resolve(["status": "adult"])
+                        } else if let high = range.upperBound, high < 16 {
+                            call.resolve(["status": "under16"])
                         } else if let high = range.upperBound, high < 18 {
-                            call.resolve(["status": "minor"])
+                            call.resolve(["status": "teen"])
                         } else {
                             call.resolve(["status": "unknown"])
                         }

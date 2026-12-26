@@ -8,13 +8,13 @@ import { I } from "@/app/components/ui/icons";
 import { ActionSheet, useConfirm, type SheetAction } from "@/app/components/ui/sheet";
 import { useToast } from "@/app/components/ui/toast";
 import { haptic } from "@/lib/haptics";
-import { moderate, startConversation, toggleBlock, toggleMute } from "@/lib/actions";
+import { moderate, removeFollower, startConversation, toggleBlock, toggleMute } from "@/lib/actions";
 import { t as dict } from "@/lib/i18n";
 import { useSafeTransition } from "@/lib/safe-transition";
 
-type Props = { userId: string; lang: "fr" | "en"; signedIn: boolean; following: boolean; blocked: boolean; muted: boolean; isModerator: boolean; suspended: boolean; blockedMe?: boolean };
+type Props = { userId: string; lang: "fr" | "en"; signedIn: boolean; following: boolean | "requested"; /** They follow the viewer: offers to take them off. */ followsMe?: boolean; /** They only take messages from some accounts (0036). */ dmClosed?: boolean; blocked: boolean; muted: boolean; isModerator: boolean; suspended: boolean; blockedMe?: boolean };
 
-export function ProfileActions({ userId, lang, signedIn, following, blocked: b0, muted: m0, isModerator, suspended, blockedMe = false }: Props) {
+export function ProfileActions({ userId, lang, signedIn, following, blocked: b0, muted: m0, isModerator, suspended, blockedMe = false, followsMe = false, dmClosed = false }: Props) {
   const t = dict(lang);
   const fr = lang === "fr";
   const router = useRouter();
@@ -72,6 +72,22 @@ export function ProfileActions({ userId, lang, signedIn, following, blocked: b0,
       }, () => setBlocked(!on));
     })();
 
+  const askThenRemove = () =>
+    void (async () => {
+      if (!(await ask({
+        title: fr ? "Retirer cet abonné ?" : "Remove this follower?",
+        body: fr ? "Il ne vous suivra plus et n'en sera pas prévenu." : "They will no longer follow you, and are not told.",
+        confirm: fr ? "Retirer" : "Remove",
+        cancel: t.common.cancel,
+      }))) return;
+      start(async () => {
+        const r = await removeFollower(userId);
+        if (!r.ok) return void toast({ text: fr ? "Ça n'a pas marché. Réessayez." : "That didn't work. Try again.", error: true });
+        toast({ text: fr ? "Abonné retiré" : "Follower removed" });
+        router.refresh();
+      });
+    })();
+
   const askThenModerate = (action: "suspend" | "ban" | "unban") =>
     void (async () => {
       if (action !== "unban") {
@@ -94,6 +110,7 @@ export function ProfileActions({ userId, lang, signedIn, following, blocked: b0,
 
   const actions: SheetAction[] = [
     { label: muted ? t.profile.unmute : t.profile.mute, onSelect: toggleMuted },
+    ...(followsMe && !blocked ? [{ label: fr ? "Retirer cet abonné" : "Remove this follower", onSelect: askThenRemove }] : []),
     { label: blocked ? t.profile.unblock : t.profile.block, onSelect: askThenBlock, danger: !blocked },
     { label: t.profile.report, icon: <I.flag className="h-[18px] w-[18px]" />, onSelect: () => setReport(true) },
     ...(isModerator
@@ -151,12 +168,17 @@ export function ProfileActions({ userId, lang, signedIn, following, blocked: b0,
           type="button"
           aria-label={t.profile.message}
           disabled={pending}
-          className="icon-btn text-ink"
+          className={`icon-btn text-ink ${dmClosed ? "opacity-40" : ""}`}
+          aria-disabled={dmClosed || undefined}
           onClick={() =>
             start(async () => {
               haptic("light");
+              const closed = () => toast({ text: fr ? "Cette personne ne reçoit que les messages de certains comptes." : "This person only takes messages from some accounts." });
+              if (dmClosed) return closed();
               const r = await startConversation(userId);
               if (r.ok && r.data) router.push(`/messages/${r.data.id}`);
+              else if (!r.ok && r.error.includes("dm_closed")) closed();
+              else toast({ text: t.common.error, error: true });
             })
           }
         >

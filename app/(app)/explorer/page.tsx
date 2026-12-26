@@ -160,8 +160,14 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
     const profiles = (people.data ?? []) as Profile[];
     // So the button says "Abonné" for the accounts the viewer already follows.
     const followed = new Set<string>();
+    const asked = new Set<string>();
     if (viewer && profiles.length) {
-      const { data: f } = await supabase.from("follows").select("followee_id").eq("follower_id", viewer.id).in("followee_id", profiles.map((p) => p.id));
+      const ids = profiles.map((p) => p.id);
+      const [{ data: f }, { data: q }] = await Promise.all([
+        supabase.from("follows").select("followee_id").eq("follower_id", viewer.id).in("followee_id", ids),
+        supabase.from("follow_requests").select("followee_id").eq("follower_id", viewer.id).in("followee_id", ids),
+      ]);
+      for (const r of (q ?? []) as { followee_id: string }[]) asked.add(r.followee_id);
       for (const r of (f ?? []) as { followee_id: string }[]) followed.add(r.followee_id);
     }
     const local = (placeOfficials.data ?? []) as Official[];
@@ -243,7 +249,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
                       <span className="block truncate text-[13px] text-muted">@{p.handle}{p.bio ? ` · ${p.bio}` : ""}</span>
                     </span>
                   </Link>
-                  {viewer?.id !== p.id && <FollowButton userId={p.id} initial={followed.has(p.id)} lang={lang} signedIn={Boolean(viewer)} />}
+                  {viewer?.id !== p.id && <FollowButton userId={p.id} initial={asked.has(p.id) ? "requested" : followed.has(p.id)} lang={lang} signedIn={Boolean(viewer)} />}
                 </li>
               ))}
             </ul>

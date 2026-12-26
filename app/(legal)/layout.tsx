@@ -22,6 +22,7 @@ export default async function LegalLayout({ children }: { children: React.ReactN
           <nav className="flex gap-4 text-[14px] font-semibold text-muted [html.in-app_&]:hidden">
             <Link href="/regles" className="hover:text-ink">{lang === "fr" ? "Règles" : "Rules"}</Link>
             <Link href="/confidentialite" className="hover:text-ink">{lang === "fr" ? "Confidentialité" : "Privacy"}</Link>
+            <Link href="/jeunes" className="hidden hover:text-ink sm:inline">{lang === "fr" ? "Jeunes et parents" : "Teens and parents"}</Link>
           </nav>
         </div>
       </header>

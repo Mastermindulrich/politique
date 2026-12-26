@@ -35,6 +35,8 @@ export type Profile = {
   onboarded_at: string | null;
   /** Joined without a real name: the app asks for it (0012). */
   needs_name?: boolean;
+  /** Posts for followers only, and followers accepted one by one (0036). Missing before that migration runs. */
+  protected?: boolean;
   created_at: string;
   /** Set while a member works for this office account (lib/office-acting.ts). */
   acting?: import("./office-acting").Acting;
@@ -49,7 +51,16 @@ export type PrivateProfile = {
   is_registered_voter: boolean | null;
   phone: string | null;
   birth_year: number | null;
+  /** 0036, all missing before that migration runs. The birth date is only ever the member's own to read. */
+  birth_date?: string | null;
+  needs_birth_date?: boolean;
+  minor_declared?: boolean;
+  underage?: boolean;
+  dm_policy?: DmPolicy;
 };
+
+/** Who may start a conversation with this member (0036). */
+export type DmPolicy = "everyone" | "following" | "nobody";
 
 export type Media = {
   type: "image" | "video";
@@ -103,6 +114,14 @@ export type Post = {
   hidden_by_author?: boolean;
   /** The live this post announces (0028). Missing before that migration runs. */
   live_id?: string | null;
+  /** Photos or video behind a warning (0036). Missing before that migration runs. */
+  sensitive?: boolean;
+  /** Reported as adult content, not looked at yet: kept from members under 18. */
+  age_held?: boolean;
+  /** A moderator put the mark on: the author cannot take it off. */
+  sensitive_by_staff?: boolean;
+  /** Set by the server for signed-out visitors: there are photos, and they need an account to see them. */
+  media_withheld?: boolean;
   created_at: string;
   edited_at: string | null;
   deleted_at: string | null;
@@ -243,7 +262,7 @@ export type Notification = {
     | "like" | "reply" | "repost" | "quote" | "follow" | "mention" | "poll_end"
     | "interpellation_answer" | "official_post" | "verification" | "moderation" | "message" | "following_post"
     | "alert" | "reminder" | "report_update" | "live"
-    | "pharmacy" | "price" | "opportunity" | "job_application" | "application_update" | "interpellation_new" | "proposition_new" | "permanence" | "context_note" | "message_reaction" | "office_team";
+    | "pharmacy" | "price" | "opportunity" | "job_application" | "application_update" | "interpellation_new" | "proposition_new" | "permanence" | "context_note" | "message_reaction" | "office_team" | "follow_request" | "follow_accepted";
   post_id: string | null;
   ref_id: string | null;
   read_at: string | null;

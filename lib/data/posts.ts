@@ -10,6 +10,8 @@ export const LIVE_COLS = "id, post_id, author_id, status, started_at, ended_at, 
 
 type Author = FeedPost["author"];
 
+const withoutSensitiveMedia = (p: Post): Post => ((p.sensitive || p.age_held) && p.media.length ? { ...p, media: [], link: null, media_withheld: true } : p);
+
 /**
  * Turns raw post rows into FeedPost objects: author, poll, quoted post, labels
  * and the viewer's own like/repost/bookmark/vote state. Five small queries,
@@ -23,7 +25,9 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
   const [quotedRes] = await Promise.all([
     quotedIds.length ? supabase.from("posts").select("*").in("id", quotedIds) : Promise.resolve({ data: [] as Post[] }),
   ]);
-  const quotedRows = (quotedRes.data ?? []) as Post[];
+  // Sensitive photos need an account: a signed-out visitor's page does not even carry their address.
+  if (!viewerId) rows = rows.map(withoutSensitiveMedia);
+  const quotedRows = ((quotedRes.data ?? []) as Post[]).map((q) => (viewerId ? q : withoutSensitiveMedia(q)));
   const authorIds = Array.from(new Set([...rows.map((r) => r.author_id), ...quotedRows.map((r) => r.author_id)]));
   const allIds = [...ids, ...quotedRows.map((q) => q.id)];
 

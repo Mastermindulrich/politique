@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 
 const TITLES: Record<string, { fr: string; en: string }> = {
   "/regles": { fr: "Règles", en: "Rules" },
+  "/jeunes": { fr: "Jeunes et parents", en: "Teens and parents" },
   "/confidentialite": { fr: "Confidentialité", en: "Privacy" },
 };
 

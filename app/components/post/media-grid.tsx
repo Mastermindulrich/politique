@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Media } from "@/lib/types";
 import { haptic } from "@/lib/haptics";
+import { I } from "../ui/icons";
 import { PhotoViewer } from "../ui/photo-viewer";
 import { thumbHashUrl } from "@/lib/thumbhash";
 import { SmartImg } from "../ui/smart-img";
@@ -17,6 +18,10 @@ const L = {
     mute: "Couper le son",
     photo: "Agrandir la photo",
     full: "Regarder en plein écran",
+    sensitive: "Contenu sensible",
+    warn: "Ces images peuvent choquer.",
+    look: "Afficher",
+    signIn: "Connectez-vous pour voir ces images.",
   },
   en: {
     show: (n: number) => `${n} item${n > 1 ? "s" : ""} · tap to load`,
@@ -24,14 +29,33 @@ const L = {
     mute: "Turn sound off",
     photo: "Open photo",
     full: "Watch full screen",
+    sensitive: "Sensitive content",
+    warn: "These images may be upsetting.",
+    look: "Show",
+    signIn: "Sign in to see these images.",
   },
 };
 
-export function MediaGrid({ media, lowData = false, compact = false, lang = "fr" }: { media: Media[]; lowData?: boolean; compact?: boolean; lang?: Lang }) {
+/** The cover over a sensitive photo or video: nothing of it is loaded before "Show" is touched. */
+export function SensitiveCover({ lang, onShow }: { lang: Lang; onShow?: () => void }) {
+  const l = L[lang];
+  return (
+    <div className="mt-3 flex min-h-[150px] flex-col items-center justify-center gap-1 rounded-2xl border border-line bg-paper px-4 py-5 text-center">
+      <I.eyeOff className="h-6 w-6 text-muted" />
+      <p className="text-[15px] font-bold">{l.sensitive}</p>
+      <p className="text-[13px] text-muted">{onShow ? l.warn : l.signIn}</p>
+      {onShow && <button type="button" className="btn-ghost btn-sm mt-2" onClick={(e) => { e.stopPropagation(); haptic("light"); onShow(); }}>{l.look}</button>}
+    </div>
+  );
+}
+
+export function MediaGrid({ media, lowData = false, compact = false, lang = "fr", sensitive = false }: { sensitive?: boolean; media: Media[]; lowData?: boolean; compact?: boolean; lang?: Lang }) {
   const l = L[lang];
   const [open, setOpen] = useState<number | null>(null);
   const [loaded, setLoaded] = useState(!lowData);
+  const [shown, setShown] = useState(false);
   if (!media.length) return null;
+  if (sensitive && !shown) return <SensitiveCover lang={lang} onShow={() => { setShown(true); setLoaded(true); }} />;
 
   if (!loaded) {
     return (
