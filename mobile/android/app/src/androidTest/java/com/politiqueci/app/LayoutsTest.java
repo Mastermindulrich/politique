@@ -189,12 +189,15 @@ public class LayoutsTest {
                     // 640 dp less the status bar and a keyboard, or less the bars alone.
                     int height = keyboard ? 350 : 568;
                     {
-                        lay(root, px(ctx, 360), px(ctx, height));
-                        if (chats) {
-                            if (keyboard) assertTrue(root.findViewById("note".equals(how) ? R.id.share_text : R.id.share_search).requestFocus());
-                            ShareActivity.fit(root, keyboard, px(ctx, height), true);
-                            lay(root, px(ctx, 360), px(ctx, height));
+                        // As on a phone: the sheet stands with the keyboard closed, a tap puts the
+                        // cursor in a field, and only then does the keyboard take its room.
+                        if (chats) ShareActivity.fit(root, false, px(ctx, 568), true);
+                        lay(root, px(ctx, 360), px(ctx, 568));
+                        if (chats && keyboard) {
+                            assertTrue(how + ", text " + scale + ": the field takes the cursor", root.findViewById("note".equals(how) ? R.id.share_text : R.id.share_search).requestFocus());
+                            ShareActivity.fit(root, true, px(ctx, height), true);
                         }
+                        lay(root, px(ctx, 360), px(ctx, height));
                         String what = how + ", " + height + " dp, text " + scale;
                         Log.i("LayoutsTest", what + ": list " + list.getHeight() + " px, note " + note.getHeight() + " px");
                         for (View v : new View[] { error, end }) {
