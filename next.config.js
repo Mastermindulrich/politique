@@ -121,6 +121,7 @@ module.exports = {
       { source: "/icons/:path*", headers: keep },
       { source: "/brand/:path*", headers: keep },
       { source: "/guide/:path*", headers: keep },
+      { source: "/get-app/:path*", headers: keep },
       // Only the files: /bibliotheque and /bibliotheque/<id> are also pages, which must stay fresh.
       { source: "/bibliotheque/:file([^/]+\\.(?:pdf|zip))", headers: keep },
       { source: "/mediapipe/:version(\\d+\\.\\d+\\.\\d+)/:path*", headers: forever },

@@ -3,6 +3,7 @@ import { LangSwitch } from "./lang-switch";
 import { content, site, type Lang } from "@/lib/content";
 import { Check, Icon } from "./icons";
 import { LandingCtaBar } from "./landing-cta-bar";
+import { GetAppCard, GetAppSection } from "./get-app";
 import { SocialLinks } from "./social-links";
 import MockFeed from "./mock-feed";
 
@@ -29,6 +30,7 @@ export default function Landing({ lang }: { lang: Lang }) {
         {lang === "fr" ? "Aller au contenu" : "Skip to content"}
       </a>
 
+      <GetAppCard lang={lang} />
       <header className="bar sticky top-0 z-40 border-b" style={{ paddingTop: "env(safe-area-inset-top)" }}>
         <div className="container-x flex h-14 items-center justify-between gap-2 sm:h-16 sm:gap-3">
           <Link href={home} className="tap rounded-lg" aria-label={`${site.name} — ${lang === "fr" ? "accueil" : "home"}`}>
@@ -148,6 +150,8 @@ export default function Landing({ lang }: { lang: Lang }) {
             ))}
           </ul>
         </section>
+
+        <GetAppSection lang={lang} />
 
         {/* How it works */}
         <section id="how" className="relative isolate scroll-mt-16 overflow-hidden bg-ink py-14 text-white md:py-24">

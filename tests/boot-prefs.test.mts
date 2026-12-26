@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { BOOT_PREFS } from "../lib/boot-prefs.ts";
+import { BOOT_PREFS, GET_APP_KEY } from "../lib/boot-prefs.ts";
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -86,4 +86,31 @@ test("takes out the blank text the Android bridge leaves in <head> (React #418 o
   const q = fakePage(APP);
   q.run();
   assert.ok(q.classes.has("in-app"));
+});
+
+const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 Version/18.2 Mobile/15E148 Safari/604.1";
+const ANDROID = "Mozilla/5.0 (Linux; Android 14; SM-A155F) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36";
+
+test("get-app: phones in a browser, not the app, not the home screen, not a computer", () => {
+  const marks = (ua: string, extra = {}) => { const p = fakePage(ua, "", { deviceMemory: 8, hardwareConcurrency: 8, ...extra }); p.run(); return [...p.classes].sort(); };
+  assert.deepEqual(marks(IPHONE), ["get-app", "os-ios"]);
+  assert.deepEqual(marks(ANDROID), ["android", "get-app"]);
+  assert.deepEqual(marks("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Version/18.2 Safari/605.1.15", { maxTouchPoints: 5 }), ["get-app", "os-ios"]);
+  assert.deepEqual(marks("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Version/18.2 Safari/605.1.15", { maxTouchPoints: 0 }), []);
+  assert.deepEqual(marks(IPHONE, { standalone: true }), ["os-ios"]);
+  assert.deepEqual(marks(`${IPHONE} PolitiqueApp/1.0`), ["in-app", "os-ios"]);
+});
+
+test("get-app: closed once stays away 30 days, closed twice for good", () => {
+  const shown = (note: string | null) => {
+    const p = fakePage(IPHONE);
+    const store = { getItem: (k: string) => (k === GET_APP_KEY ? note : null) };
+    new Function("document", "navigator", "localStorage", BOOT_PREFS)(p.doc, { userAgent: IPHONE }, store);
+    return p.classes.has("get-app");
+  };
+  const day = 86400000;
+  assert.equal(shown(null), true);
+  assert.equal(shown(`1:${Date.now() - day}`), false);
+  assert.equal(shown(`1:${Date.now() - 31 * day}`), true);
+  assert.equal(shown(`2:${Date.now() - 400 * day}`), false);
 });

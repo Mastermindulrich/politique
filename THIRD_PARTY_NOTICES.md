@@ -20,6 +20,7 @@ projects is used in POLITIQUE.
 | [VasSonic](https://github.com/Tencent/VasSonic), Tencent (BSD-3-Clause) | The idea of fetching the page while the web view is still starting (`mobile/android/.../Start.java`); done with AndroidX WebKit's own prefetch, none of VasSonic's code is used. |
 | [capacitor-skills](https://github.com/Cap-go/capacitor-skills), Capgo (MIT) and [Android skills](https://github.com/android/skills), Google LLC (Apache-2.0) | Four checklists for Claude, copied unmodified into `.claude/skills/` with their licences; not part of the website or the apps. |
 | [Simple Icons](https://github.com/simple-icons/simple-icons) | The Facebook, Instagram and TikTok marks beside the links to POLITIQUE's own accounts (`app/components/social-links.tsx`); the marks belong to their owners | CC0-1.0 |
+| App Store and Google Play badges, Apple Inc. and Google LLC | The official "Download on the App Store" and "Get it on Google Play" artwork, unchanged, linking to POLITIQUE's own pages in the stores (`public/get-app/`) | Trademarks of their owners, used under their badge guidelines |
 
 MIT licence: Copyright (c) 2023 Evan Wallace; Copyright 2015-present Chen Fengyuan; Copyright (C) THL A29 Limited, a Tencent company; Copyright 2023–2026 Bluesky Social PBC. Permission is
 hereby granted, free of charge, to any person obtaining a copy of this software and associated
