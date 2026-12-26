@@ -137,7 +137,7 @@ final class Shared {
     }
 
     /** "k:" + base64(iv + ciphertext). A phone whose keystore fails keeps it as is ("p:"), in the app's private storage. */
-    private static String seal(String plain) {
+    static String seal(String plain) {
         try {
             Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
             c.init(Cipher.ENCRYPT_MODE, key());
@@ -153,7 +153,7 @@ final class Shared {
         }
     }
 
-    private static String open(String stored) {
+    static String open(String stored) {
         if (stored.startsWith("p:")) return stored.substring(2);
         if (!stored.startsWith("k:")) return null;
         try {

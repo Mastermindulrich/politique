@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { appTokenUser } from "@/lib/app-token";
-import { canSend, markReadFor, MAX_TEXT, UUID } from "@/lib/app-messages";
+import { canSend, markReadFor, MAX_TEXT, messageIdFor, TAKEN, UUID } from "@/lib/app-messages";
 import { DM_BUCKET } from "@/lib/dm-media";
 import { withinLimits } from "@/lib/rate-limit";
 import { createServiceClient } from "@/lib/supabase/server";
@@ -21,7 +21,8 @@ const MAX_TARGETS = 5;
  * and both phones' share sheets let the member pick up to five conversations or groups
  * (ShareActivity, and mobile/ios/App/PolitiqueShare). A text, a link and up to four photos become
  * one message of the member signed in to the app in each of them. Form fields: conversation
- * (repeated, up to five), text, photo (repeated), w0..w3 and h0..h3.
+ * (repeated, up to five), text, photo (repeated), w0..w3 and h0..h3, and key (Android): the same key
+ * sent again does not make a second message (messageIdFor).
  *
  * Called with the app's device token (lib/app-token.ts). The service role writes the message, so
  * lib/app-messages.ts canSend checks first what the database's insert policies would, at the pace
@@ -81,7 +82,15 @@ export async function POST(req: NextRequest) {
       failed.push({ conversation: cid, error: "upload" });
       continue;
     }
-    const { data, error } = await db.from("messages").insert({ conversation_id: cid, sender_id: uid, text, media }).select("id").single();
+    const mine = messageIdFor(uid, cid, form.get("key"));
+    const { data, error } = await db.from("messages").insert({ ...(mine ? { id: mine } : {}), conversation_id: cid, sender_id: uid, text, media }).select("id").single();
+    if (mine && error?.code === TAKEN) {
+      // This conversation has it already (only the answer was lost): the copies just made go.
+      if (media.length) await db.storage.from(DM_BUCKET).remove(media.map((m) => m.path));
+      sent.push(cid);
+      firstId ??= mine;
+      continue;
+    }
     if (error || !data) {
       console.error("app-send refused", error?.code, error?.message);
       if (media.length) await db.storage.from(DM_BUCKET).remove(media.map((m) => m.path));

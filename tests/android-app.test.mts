@@ -268,7 +268,7 @@ test("the settings screen does not read the app flag while it is first drawn", (
 
 test("every address the native code calls is a route of the site, with the method it uses", () => {
   const dir = "mobile/android/app/src/main/java/com/politiqueci/app";
-  const java = ["Conversations", "Notifier", "NotifyActionReceiver", "ShareActivity", "WidgetData"].map((f) => read(`${dir}/${f}.java`)).join("\n");
+  const java = ["Conversations", "Notifier", "NotifyActionReceiver", "ReplyQueue", "ShareActivity", "WidgetData"].map((f) => read(`${dir}/${f}.java`)).join("\n");
   const calls = [...java.matchAll(/Shared\.(get|postJson)\([^"]*"(\/api\/app\/[a-z-]+)"/g)].map(([, how, path]) => [path, how === "get" ? "GET" : "POST"]);
   // The share sheet sends with its own request (multipart), to one of two addresses.
   calls.push(["/api/app/send", "POST"], ["/api/app/share", "POST"]);

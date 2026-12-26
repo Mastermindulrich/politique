@@ -1,0 +1,36 @@
+package com.politiqueci.app;
+
+/**
+ * What a reply typed in a notification becomes after one try (ReplyQueue.java). Pure Java with no
+ * Android class, so app/src/test runs it on the build machine (ReplyRulesTest).
+ */
+final class ReplyRules {
+
+    enum Next { SENT, REFUSED, LATER }
+
+    /** A reply older than this is not sent any more: the conversation has moved on, the member is told instead. */
+    static final long KEEP_MS = 24 * 60 * 60 * 1000L;
+
+    private ReplyRules() {}
+
+    /**
+     * 0 is no answer (no connection, a timeout). The site's own refusals (not a member any more,
+     * blocked, signed out, unreadable) will not change by asking again; everything else will.
+     */
+    static Next after(int code) {
+        if (code >= 200 && code < 300) return Next.SENT;
+        if (code == 400 || code == 401 || code == 403 || code == 404 || code == 413 || code == 422) return Next.REFUSED;
+        return Next.LATER;
+    }
+
+    static boolean tooOld(long typedAt, long now) {
+        return now - typedAt > KEEP_MS;
+    }
+
+    /** The account a device token stands for ("pq1.<user id>.<expiry>.<signature>"), or "". */
+    static String account(String token) {
+        if (token == null) return "";
+        String[] parts = token.split("\\.");
+        return parts.length == 4 && "pq1".equals(parts[0]) ? parts[1] : "";
+    }
+}

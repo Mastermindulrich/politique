@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type { Db as SupabaseClient } from "@/lib/supabase/schema";
 import { readAll } from "@/lib/supabase/read-all";
 
@@ -15,6 +16,22 @@ export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{1
 export const MAX_TEXT = 4000;
 
 export type Refusal = { status: 400 | 401 | 403 | 404 | 503; error: string };
+
+/**
+ * The id of the message a phone sends from outside the page, made from the key the phone gave it
+ * when it was typed. The same key always gives the same id, so when the answer was lost on a weak
+ * network and the phone sends again, the database refuses the twin (its id is taken: 23505) and
+ * nobody receives the message twice. The member and the conversation are part of it: a key can only
+ * ever stand for one's own message. Null without a key (the iPhone, older Android builds).
+ */
+export function messageIdFor(uid: string, cid: string, key: unknown): string | null {
+  if (typeof key !== "string" || !UUID.test(key)) return null;
+  const h = createHash("sha256").update(`app-message:${uid}:${cid}:${key}`.toLowerCase()).digest("hex");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-8${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+
+/** Postgres: this id is already in the table. */
+export const TAKEN = "23505";
 
 /** The body's conversation id and (for a reply) its text, or why not. */
 export function readBody(body: unknown, needText: boolean): { cid: string; text: string } | Refusal {

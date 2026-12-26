@@ -135,6 +135,9 @@
         <!-- "Reply" and "Mark as read" on a message notification. -->
         <receiver android:name=".NotifyActionReceiver" android:exported="false" />
 
+        <!-- Sends a reply typed in a notification once the connection is back (ReplyQueue.java). -->
+        <service android:name=".ReplyQueue" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- Keeps the microphone during a call when the member leaves the app (CallService.java).
              Google Play asks what a "microphone" foreground service is for: voice and video calls. -->
         <service android:name=".CallService" android:exported="false" android:foregroundServiceType="microphone|camera" />
