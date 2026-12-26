@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/mediapipe.mjs && next dev",
-    "build": "node scripts/mediapipe.mjs && next build",
+    "dev": "node scripts/mediapipe.mjs && node scripts/react-hydration-fix.mjs && next dev",
+    "build": "node scripts/mediapipe.mjs && node scripts/react-hydration-fix.mjs && next build && node scripts/react-hydration-fix.mjs --check",
     "start": "next start",
     "lint": "eslint app lib --max-warnings=0",
     "type-check": "tsc --noEmit",

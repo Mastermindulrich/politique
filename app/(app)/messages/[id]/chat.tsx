@@ -7,6 +7,7 @@ import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
 import { ActionSheet, Sheet, useConfirm } from "@/app/components/ui/sheet";
 import { useToast } from "@/app/components/ui/toast";
+import { useReaderZone } from "@/app/components/ui/rel-time";
 import { markConversationRead, sendMessage, toggleBlock } from "@/lib/actions";
 import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, pathsToSign, stickerOf } from "@/lib/dm-media";
 import { prepare, removeUploaded, signPaths, tooBig, upload } from "@/lib/dm-upload";
@@ -171,6 +172,7 @@ function KeyboardIcon() {
 export function Chat({ conversationId, viewerId, lang, initial, initialUrls, initialReactions, gifs, members, lastReadAt, initialReads, receipts, initialDelivered, isGroup: groupProp, canSend: mayWrite = true, closedNote = null }: Props) {
   const t = dict(lang);
   const [messages, setMessages] = useState(initial);
+  const timeZone = useReaderZone();
   const [urls, setUrls] = useState<Record<string, string>>(initialUrls);
   const urlsRef = useRef(urls);
   urlsRef.current = urls;
@@ -1131,8 +1133,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     }
   };
 
-  const fmtDay = (iso: string) => new Date(iso).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long" });
-  const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString(lang === "fr" ? "fr-FR" : "en-GB", { hour: "2-digit", minute: "2-digit" });
+  const fmtDay = (iso: string) => new Date(iso).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", timeZone });
+  const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString(lang === "fr" ? "fr-FR" : "en-GB", { hour: "2-digit", minute: "2-digit", timeZone });
   // Messages from the same person within 5 minutes form one group: tight spacing,
   // joined corners, one timestamp under the last one, like iMessage and X.
   const sameGroup = (a?: Message, b?: Message) =>

@@ -259,10 +259,10 @@ export const DEMARCHES_EN: Record<string, En> = {
     steps: [
       "Go to the tax office you depend on with the registration document.",
       "Ask for your vehicle's amount, then pay.",
-      "Keep the vignette and the proof of payment with the vehicle's papers: they are checked on the road and needed to transfer the registration to a new owner.",
+      "Keep the vignette and the proof of payment with the vehicle's papers: they are needed to transfer the registration to a new owner.",
     ],
     links: ["Official rates (Taxes in Côte d'Ivoire, DGI PDF)", "Certificate of non-liability for the vignette", "Transferring a vehicle to a new owner"],
-    note: "Some vehicles do not pay the vignette (diplomatic vehicles, unused vehicles, vehicles held by a dealer for sale, article 961 of the General Tax Code): ask the tax office for the certificate of non-liability (copy of the registration document and proof of your status, stated delay 2 days, valid 1 year). DGI free line: 800 88. Public transport vehicles (taxis, ride-hailing, motorbike taxis) also pay the transport licence tax (patente transport).",
+    note: "Some vehicles do not pay the vignette (diplomatic vehicles, unused vehicles, vehicles held by a dealer for sale, article 961 of the General Tax Code): ask the tax office for the certificate of non-liability (copy of the registration document and proof of your status, stated delay 2 days, valid 1 year). DGI free line: 800 88.",
   },
   "creer-entreprise": {
     title: "Starting a business",

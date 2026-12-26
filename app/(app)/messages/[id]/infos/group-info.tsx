@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useReaderZone } from "@/app/components/ui/rel-time";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { useCalls } from "@/app/components/call/call-context";
@@ -59,6 +60,7 @@ export function GroupInfo({ lang, viewerId, conversation: c, members, mute, medi
   const [draft, setDraft] = useState("");
   const [sheet, setSheet] = useState<null | "photo" | "mute" | "info" | "send" | "add">(null);
   const [member, setMember] = useState<Member | null>(null);
+  const timeZone = useReaderZone();
   const [cropping, setCropping] = useState<File | null>(null);
   const [viewing, setViewing] = useState<number | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -79,8 +81,8 @@ export function GroupInfo({ lang, viewerId, conversation: c, members, mute, medi
     return a.display_name.localeCompare(b.display_name, lang);
   });
   const photos = media.filter((m) => m.kind === "image" && m.url);
-  const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
-  const fmtUntil = (iso: string) => new Date(iso).toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone });
+  const fmtUntil = (iso: string) => new Date(iso).toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone });
   const creator = members.find((m) => m.id === c.createdBy);
 
   function save() {

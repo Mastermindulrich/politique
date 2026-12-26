@@ -42,6 +42,17 @@ export function useNowTick() {
   return useSyncExternalStore(subscribe, () => now, () => 0);
 }
 
+const never = () => () => {};
+/**
+ * The zone to write clock times in: UTC (Abidjan's own time) in the server's page and while React
+ * takes it over, so both write the same words; then `undefined`, the reader's own zone. For lists
+ * whose layout depends on the day (a conversation's date separators), where hiding the warning on
+ * one element is not enough.
+ */
+export function useReaderZone(): "UTC" | undefined {
+  return useSyncExternalStore(never, () => undefined, () => "UTC" as const);
+}
+
 const full = (iso: string, lang: Lang) =>
   new Date(iso).toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { dateStyle: "long", timeStyle: "short" });
 

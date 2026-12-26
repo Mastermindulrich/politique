@@ -30,4 +30,13 @@ assert.match(rel, /suppressHydrationWarning/);
 assert.match(rel, /useSyncExternalStore\(subscribe, \(\) => now, \(\) => 0\)/);
 assert.match(rel, /clearInterval/);
 assert.equal((rel.match(/key=\{t \? "c" : "s"\}/g) || []).length, 2, "RelTime and FullTime must remount after hydration");
+
+// Conversations write the hour under each message and cut the list by day: same zone on the server
+// and while React takes the page over, then the reader's (seen 2026-12-25: every conversation
+// opened from outside UTC was drawn twice).
+for (const f of ["app/(app)/messages/[id]/chat.tsx", "app/(app)/messages/[id]/infos/group-info.tsx"]) {
+  const src = readFileSync(f, "utf8");
+  assert.match(src, /const timeZone = useReaderZone\(\);/, f);
+  for (const line of src.split("\n").filter((l) => /toLocale(Date|Time)?String\(/.test(l) && /iso/.test(l))) assert.match(line, /timeZone \}\)/, `${f}: ${line.trim()}`);
+}
 console.log("hydration-times: ok,", files.length, "files");
