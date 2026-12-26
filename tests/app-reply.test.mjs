@@ -17,6 +17,20 @@ assert.deepEqual(m.readBody({ conversation: "x' or 1=1" }, false), { status: 400
 assert.deepEqual(m.readBody(null, true), { status: 400, error: "invalid" });
 assert.equal(m.readBody({ conversation: CID, text: "a".repeat(5000) }, true).text.length, 4000);
 
+// ---- the id made from a phone's key: the same key again is the same message ----
+{
+  const KEY = "44444444-4444-4444-8444-444444444444";
+  const id = m.messageIdFor(ME, CID, KEY);
+  assert.match(id, /^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-a[0-9a-f]{3}-[0-9a-f]{12}$/);
+  assert.equal(m.messageIdFor(ME, CID, KEY.toUpperCase()), id);
+  // Somebody else's key, or the same share sent to another conversation, never meets it.
+  assert.notEqual(m.messageIdFor(YOU, CID, KEY), id);
+  assert.notEqual(m.messageIdFor(ME, YOU, KEY), id);
+  // The iPhone and older Android builds send none: the database picks the id, as before.
+  for (const none of [undefined, null, "", "x", 7, {}]) assert.equal(m.messageIdFor(ME, CID, none), null);
+  assert.equal(m.TAKEN, "23505");
+}
+
 // ---- a fake service-role client: each table answers from `rows`, filters are recorded ----
 function fake(state) {
   const log = [];

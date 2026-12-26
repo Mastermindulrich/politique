@@ -289,6 +289,7 @@ public class PolitiqueShellPlugin extends Plugin {
             // Signed out: nothing of the account stays on the home screen or in the shade.
             WidgetData.clear(ctx);
             Notifier.clearAll(ctx);
+            ReplyQueue.clear(ctx);
         }
         if (changed || langChanged) {
             Shortcuts.refresh(ctx);
@@ -298,6 +299,7 @@ public class PolitiqueShellPlugin extends Plugin {
         // Signed in (or another account): the phone's share sheet gets this account's conversations.
         if (changed && token != null && !token.isEmpty()) Conversations.forget(ctx);
         Conversations.syncIfStale(ctx);
+        ReplyQueue.resume(ctx);
         call.resolve(new JSObject().put("changed", changed));
     }
 

@@ -99,9 +99,16 @@ public class PolitiqueMediaPlugin extends Plugin {
         return dir;
     }
 
+    /** Emptied once per launch of the app (see load). */
+    private static boolean emptied = false;
+
     @Override
     public void load() {
-        // A fresh start: last launch's prepared files are of no use any more.
+        // A fresh start: last launch's prepared files are of no use any more. Once per process only:
+        // a conversation's bubble is a second page of the same app, and opening one while the app
+        // recorded a voice note or held picked photos used to erase them.
+        if (emptied) return;
+        emptied = true;
         File[] old = folder().listFiles();
         if (old != null) for (File f : old) f.delete();
     }
@@ -380,6 +387,8 @@ public class PolitiqueMediaPlugin extends Plugin {
         work.execute(() -> {
             JSObject out = new JSObject();
             File f = null;
+            Uri item = null;
+            boolean written = false;
             try {
                 f = localCopy(call);
                 if (f == null) {
@@ -405,7 +414,7 @@ public class PolitiqueMediaPlugin extends Plugin {
                     v.put(MediaStore.MediaColumns.DATA, new File(dir, f.getName()).getAbsolutePath());
                     collection = video ? MediaStore.Video.Media.EXTERNAL_CONTENT_URI : MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
                 }
-                Uri item = cr.insert(collection, v);
+                item = cr.insert(collection, v);
                 if (item == null) throw new IllegalStateException("insert");
                 try (OutputStream os = cr.openOutputStream(item); InputStream in = new java.io.FileInputStream(f)) {
                     byte[] buf = new byte[256 * 1024];
@@ -417,11 +426,20 @@ public class PolitiqueMediaPlugin extends Plugin {
                     done.put(MediaStore.MediaColumns.IS_PENDING, 0);
                     cr.update(item, done, null, null);
                 }
+                written = true;
                 out.put("saved", true);
             } catch (Exception e) {
                 out.put("saved", false);
                 out.put("reason", "write");
             } finally {
+                // Memory full halfway: no half photo stays behind in the gallery.
+                if (!written && item != null) {
+                    try {
+                        getContext().getContentResolver().delete(item, null, null);
+                    } catch (Exception ignored) {
+                        // Android clears unfinished entries itself after a week.
+                    }
+                }
                 if (f != null) f.delete();
             }
             call.resolve(out);

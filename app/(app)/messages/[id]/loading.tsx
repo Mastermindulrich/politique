@@ -1,7 +1,11 @@
-/** The conversation's own shape while it loads: a header, a few bubbles, the message box. */
+/**
+ * The conversation's own shape while it loads: a header, a few bubbles, the message box. The tab bar
+ * leaves at once, as it does for the conversation itself (lib/bar-cover.ts): on a slow network it
+ * used to sit over the message box until the conversation arrived.
+ */
 export default function Loading() {
   return (
-    <div aria-busy="true" aria-live="polite" className="flex h-[100dvh] flex-col">
+    <div data-covers-bar aria-busy="true" aria-live="polite" className="flex h-[100dvh] flex-col">
       <span className="sr-only">Chargement…</span>
       <div className="bar flex-none border-b" style={{ paddingTop: "env(safe-area-inset-top)" }}>
         <div className="flex min-h-[54px] items-center gap-3 px-3 py-1.5">

@@ -58,6 +58,14 @@ function rememberScroll(path: string) {
     sessionStorage.setItem(SCROLL + path, String(window.scrollY));
   } catch {}
 }
+/**
+ * How far down each of them was when it was last on screen, whatever way it was left (a post opened
+ * from the feed, a profile from the search). Back to it returns there. The browser puts the place
+ * back by itself too, but at a moment of its own choosing, before or after the page is drawn: the
+ * first way back after opening the app landed at the top of the feed (2026-12-26).
+ */
+const lastPlace = new Map<string, number>();
+
 function takeScroll(path: string): number {
   try {
     const v = sessionStorage.getItem(SCROLL + path);
@@ -212,12 +220,37 @@ export function MobileNav({ lang, handle, name, avatar, unread: initial, signedI
 
   // Coming back to a tab puts you where you had got to, as in X or Instagram, instead of at the
   // top of a page that has to load its list again.
+  const cameBack = useRef(false);
+  const shownPath = useRef(pathname);
+  shownPath.current = pathname;
   useEffect(() => {
+    // A sheet closing is a step back in the history as well, but on the same screen.
+    const onPop = () => {
+      cameBack.current = window.location.pathname !== shownPath.current;
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  useEffect(() => {
+    const back = cameBack.current;
+    cameBack.current = false;
     if (!TAB_ROOTS.has(pathname)) return;
     // Always place the page, even at zero: the links do not scroll by themselves any more, so a
     // tab opened for the first time would otherwise keep the previous screen's offset.
-    const y = takeScroll(pathname);
-    requestAnimationFrame(() => window.scrollTo(0, y));
+    const tab = takeScroll(pathname);
+    const y = tab || (back ? (lastPlace.get(pathname) ?? 0) : 0);
+    const frame = requestAnimationFrame(() => {
+      window.scrollTo(0, y);
+      window.addEventListener("scroll", note, { passive: true });
+    });
+    // The address changes before the next screen is drawn and scrolled: what comes then is not ours.
+    function note() {
+      if (window.location.pathname === pathname) lastPlace.set(pathname, window.scrollY);
+    }
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", note);
+    };
   }, [pathname]);
 
   const list: Item[] = signedIn

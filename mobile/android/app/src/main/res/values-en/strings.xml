@@ -14,6 +14,7 @@
     <string name="reply">Reply</string>
     <string name="reply_hint">Message</string>
     <string name="mark_read">Mark as read</string>
+    <string name="reply_waiting">Waiting for a connection. It will be sent by itself.</string>
     <string name="reply_failed">Not sent. Open POLITIQUE to try again.</string>
     <string name="sc_post">Post</string>
     <string name="sc_post_long">Post on POLITIQUE</string>
