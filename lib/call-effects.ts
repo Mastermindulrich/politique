@@ -190,6 +190,38 @@ function paintBackground(id: BgId, w: number, h: number): HTMLCanvasElement {
   return c;
 }
 
+// ---------- the same looks in the apps' own engine ----------
+/** Long side of the background sent to the app: it sits behind a person, 960 is plenty. */
+const NATIVE_BG = { w: 540, h: 960 };
+
+/**
+ * The look as the apps draw it themselves in native calls and lives (EffectsRenderer.swift and
+ * VideoEffects.java, plugin PolitiqueRTC). Numbers and pictures, not names, wherever possible: a
+ * filter or background added here works in the apps already installed. Only face effects are named.
+ */
+export type NativeLook = {
+  matrix: number[]; style: number; touch: boolean; low: boolean;
+  /** Radius of the background blur, 0 for none. */
+  blur: number;
+  /** Names the background picture ("" for none); the app keeps the last picture it was given. */
+  imageKey: string;
+  face: FaceId;
+};
+export function nativeLook(s: EffectsState, photoKey = ""): NativeLook {
+  const blur = s.bg === "blurLight" ? 3.5 : s.bg === "blur" ? 7 : 0;
+  return {
+    matrix: MATRICES[s.filter] ?? ID,
+    style: STYLE[s.filter] ?? 0,
+    touch: s.touch,
+    low: s.lowLight,
+    blur,
+    imageKey: s.bg === "none" || blur ? "" : s.bg === "photo" ? photoKey : s.bg,
+    face: s.face,
+  };
+}
+/** A painted background as a JPEG data address, for the app. */
+export const nativeBackground = (id: BgId) => paintBackground(id, NATIVE_BG.w, NATIVE_BG.h).toDataURL("image/jpeg", 0.88);
+
 // ---------- MediaPipe (lazy) ----------
 type Vision = typeof import("@mediapipe/tasks-vision");
 type Segmenter = import("@mediapipe/tasks-vision").ImageSegmenter;
@@ -438,7 +470,7 @@ function lenses(face: FaceId, p: Pt[] | null, w: number, h: number): Float32Arra
 // ---------- particles (fire, hearts, confetti), drawn over the picture ----------
 type Part = { k: "fire" | "heart" | "confetti"; x: number; y: number; vx: number; vy: number; age: number; life: number; size: number; rot: number; vr: number; col: string };
 const MAX_PARTS = 220;
-class Particles {
+export class Particles {
   private list: Part[] = [];
   private last = 0;
   clear() {
@@ -903,7 +935,7 @@ function heart(c: CanvasRenderingContext2D, s: number) {
   c.fill();
 }
 
-function drawFace(c: CanvasRenderingContext2D, id: FaceId, p: Pt[], t: number, ex: Expr, parts: Particles) {
+export function drawFace(c: CanvasRenderingContext2D, id: FaceId, p: Pt[], t: number, ex: Expr, parts: Particles) {
   const L = p[234];
   const R = p[454];
   const w = dist(L, R);

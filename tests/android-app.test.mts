@@ -302,7 +302,7 @@ test("the emulator smoke test runs the test app the android job builds", () => {
   assert.match(pick, /\$ANDROID_ONLY" = "true" \] && \[ "\$UPLOAD" != "true" \]; then\n\s+echo "android=true"[^\n]*"ios=false"[^\n]*"emulators=true"/);
   assert.match(pick, /\*,android-check,\*\) android=true; emulators=true;;/);
   assert.match(job, /name: politique-android-test-apk/);
-  assert.match(job, /bash mobile\/android\/smoke\/emulator-smoke\.sh \$\{\{ matrix\.apk == 'r8' && '[^']+' \|\| 'apk\/app-debug\.apk' \}\} smoke/);
+  assert.match(job, /bash mobile\/android\/smoke\/emulator-smoke\.sh \$\{\{ matrix\.apk == 'r8' && '[^']+' \|\| 'apk\/debug\/app-debug\.apk' \}\} smoke \$\{\{ matrix\.apk == 'r8' && '[^']+' \|\| 'apk\/androidTest\/debug\/app-debug-androidTest\.apk' \}\}/);
   const script = read("mobile/android/smoke/emulator-smoke.sh");
   // It never signs in, sends, posts or uploads: it only opens and looks.
   assert.doesNotMatch(script, /--es android\.intent\.extra\.TEXT[^\n]*\n[^\n]*input tap|curl -s[^\n]*-X POST|play\.google|upload/i);
@@ -516,7 +516,7 @@ test("the R8 build: release shrunk as on Google Play, tested on the emulator, ne
     /super\.onCreate\(savedInstanceState\);[\s\S]{0,400}getBoolean\(R\.bool\.web_inspect\)\) WebView\.setWebContentsDebuggingEnabled\(true\)/);
   // CI builds it on every Android change and runs the Pixel smoke test on it.
   const wf = read(".github/workflows/mobile.yml");
-  assert.match(wf, /\.\/gradlew assembleR8check/);
+  assert.match(wf, /\.\/gradlew :app:assembleR8check/);
   // Each store has its own version line: no Android step may take the iPhone's.
   assert.doesNotMatch(wf, /APP_VERSION_NAME: \$\{\{ env\.APP_VERSION \}\}/);
   assert.match(wf, /ANDROID_APP_VERSION: "\d+\.\d+(\.\d+)?"/);

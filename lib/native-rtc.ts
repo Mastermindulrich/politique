@@ -20,6 +20,7 @@
  */
 
 import { nativePlatform } from "./native";
+import type { NativeLook } from "./call-effects";
 import type { NativeMember } from "./group-call";
 
 export const NATIVE_RTC_VERSION = 1;
@@ -81,7 +82,8 @@ export type Slot = { x: number; y: number; w: number; h: number; r: number; fill
 
 type Handle = { remove: () => Promise<void> };
 export type RtcPlugin = {
-  info: () => Promise<{ version?: number; pip?: boolean; live?: boolean }>;
+  /** `effects`: the app draws video effects itself (builds older than January 2027 do not). */
+  info: () => Promise<{ version?: number; pip?: boolean; live?: boolean; effects?: number }>;
   start: (o: Record<string, unknown>) => Promise<NativeSnapshot>;
   current: () => Promise<NativeSnapshot>;
   hangup: (o: { reason?: string; site?: string }) => Promise<void>;
@@ -92,6 +94,9 @@ export type RtcPlugin = {
   send: (o: { k: string; d?: unknown }) => Promise<void>;
   layout: (o: { remote: Slot | null; local: Slot | null; top: boolean; group?: Record<string, Slot> }) => Promise<void>;
   stats: () => Promise<Record<string, number>>;
+  setEffects: (o: NativeLook & { image?: string; tag: string }) => Promise<void>;
+  /** The `tag` of the look being shown, if any. */
+  effects: () => Promise<{ tag?: string }>;
   // Lives (lib/native-live.ts)
   liveOpen: (o: { facing: "user" | "environment"; maxHeight: number; mic: boolean; title?: string }) => Promise<NativeLiveSnapshot>;
   liveOffer: (o: { ice: { urls: string | string[]; username?: string; credential?: string }[]; role: "host" | "guest" }) => Promise<{ sdp: string; tracks: { mid: string; kind: "video" | "audio" }[] }>;
@@ -104,9 +109,10 @@ export type RtcPlugin = {
 };
 
 // Boxed: a Capacitor plugin is a thenable Proxy (see lib/native-call.ts).
-let cached: Promise<{ p: RtcPlugin; live: boolean } | null> | null = null;
+type Box = { p: RtcPlugin; live: boolean; effects: boolean };
+let cached: Promise<Box | null> | null = null;
 
-function plugin(): Promise<{ p: RtcPlugin; live: boolean } | null> {
+function plugin(): Promise<Box | null> {
   if (process.env.NEXT_PUBLIC_NATIVE_CALLS === "off") return Promise.resolve(null);
   if (!nativePlatform()) return Promise.resolve(null);
   cached ??= import("@capacitor/core")
@@ -115,7 +121,7 @@ function plugin(): Promise<{ p: RtcPlugin; live: boolean } | null> {
       if (!Capacitor.isPluginAvailable("PolitiqueRTC")) return null;
       const p = registerPlugin<RtcPlugin>("PolitiqueRTC");
       const info = await p.info().catch(() => null);
-      return info && (info.version ?? 0) >= NATIVE_RTC_VERSION ? { p, live: info.live === true } : null;
+      return info && (info.version ?? 0) >= NATIVE_RTC_VERSION ? { p, live: info.live === true, effects: (info.effects ?? 0) >= 1 } : null;
     })
     .catch(() => null);
   return cached;
@@ -124,6 +130,30 @@ function plugin(): Promise<{ p: RtcPlugin; live: boolean } | null> {
 /** True when this app can take 1:1 calls over natively. */
 export async function nativeRtcAvailable() {
   return Boolean(await plugin());
+}
+
+/** True when the app draws the effects of its own calls and lives (older builds do not: no button). */
+export async function nativeEffectsAvailable() {
+  return Boolean((await plugin())?.effects);
+}
+
+/** Shows a look on the picture the app sends. Resolves true once it is ready to show, false when it could not. */
+export async function setNativeEffects(look: NativeLook & { image?: string; tag: string }): Promise<boolean> {
+  const b = await plugin();
+  if (!b?.effects) return false;
+  return b.p.setEffects(look).then(() => true, () => false);
+}
+
+/** What the page wrote with the look the app is showing now, or null. */
+export async function currentNativeEffects(): Promise<string | null> {
+  const b = await plugin();
+  return b?.effects ? ((await b.p.effects().catch(() => null))?.tag ?? null) : null;
+}
+
+/** Hears that the app had to stop drawing effects (the plain camera is sent again). */
+export function listenNativeEffects(failed: () => void): () => void {
+  const h = plugin().then((b) => b?.p.addListener("effects", ((d: { state?: string }) => d.state === "failed" && failed()) as (d: never) => void));
+  return () => void h.then((x) => x?.remove()).catch(() => {});
 }
 
 function supabaseRealtime() {
@@ -193,11 +223,13 @@ export async function listenNativeCall(on: {
 /**
  * The app's live publisher, when this app has one (and NEXT_PUBLIC_NATIVE_LIVES is not "off"):
  * lib/native-live.ts wraps it. Null on the web and in builds without it.
+ *
+ * Boxed too: a promise that resolves with the plugin itself waits for ever, and with it "Go live".
  */
-export async function nativeLivePlugin(): Promise<RtcPlugin | null> {
+export async function nativeLivePlugin(): Promise<{ p: RtcPlugin } | null> {
   if (process.env.NEXT_PUBLIC_NATIVE_LIVES === "off") return null;
   const b = await plugin();
-  return b?.live ? b.p : null;
+  return b?.live ? { p: b.p } : null;
 }
 
 /** Reads a slot element's place on screen (CSS pixels of the page) for the native video view. */

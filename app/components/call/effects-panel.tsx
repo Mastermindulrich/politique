@@ -32,8 +32,11 @@ type Tab = "filters" | "styles" | "faces" | "bg";
  * below (filters, face effects, background), low light and touch-up at the top. Every change is
  * applied to the call at once: the other person sees it live.
  */
-export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onPhoto, onFlip, canFlip, onClose }: {
-  t: CallDict; stream: MediaStream | null; mirrored: boolean; state: EffectsState; status: EffectsStatus;
+export function EffectsPanel({ t, stream, mirrored, native = false, state, status, onChange, onPhoto, onFlip, canFlip, onClose }: {
+  t: CallDict; stream: MediaStream | null; mirrored: boolean;
+  /** The app draws my picture under the page (native calls and lives): it fills the screen, see-through panel. */
+  native?: boolean;
+  state: EffectsState; status: EffectsStatus;
   onChange: (s: EffectsState) => void; onPhoto: (f: File) => void; onFlip: () => void; canFlip: boolean; onClose: () => void;
 }) {
   const [tab, setTab] = useState<Tab>(state.face !== "none" ? "faces" : state.bg !== "none" ? "bg" : isStyle(state.filter) ? "styles" : "filters");
@@ -74,7 +77,9 @@ export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onP
           }));
 
   return (
-    <div className="absolute inset-0 z-40 flex flex-col bg-[#0E1012]/85 text-white backdrop-blur-2xl">
+    <div data-fx-panel className={`absolute inset-0 z-40 flex flex-col text-white ${native ? "" : "bg-[#0E1012]/85 backdrop-blur-2xl"}`}>
+      {native && <div data-fx-stage aria-hidden="true" className="absolute inset-0" />}
+      <div className={native ? "relative z-10 bg-gradient-to-b from-black/60 to-transparent pb-6" : ""}>
       <div className="flex items-center gap-2 px-4 pt-[max(env(safe-area-inset-top),14px)]">
         <button type="button" onClick={onClose} aria-label={t.back} title={t.back} className="press flex h-11 w-11 items-center justify-center rounded-full bg-white/15 backdrop-blur-xl">
           <MoreIcons.back className="h-6 w-6" />
@@ -88,12 +93,13 @@ export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onP
         <Toggle on={state.lowLight} label={t.lowLight} onClick={() => set({ lowLight: !state.lowLight })}><MoreIcons.bulb className="h-6 w-6" /></Toggle>
         <Toggle on={state.touch} label={t.touchUp} onClick={() => set({ touch: !state.touch })}><MoreIcons.wand className="h-6 w-6" /></Toggle>
       </div>
+      </div>
 
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-8 py-5">
         {/* The frame has the size; the video only fills it (Safari can mis-size a video sized by its own aspect ratio). */}
-        <div className="call-vclip relative aspect-[3/4] h-full max-h-full max-w-full overflow-hidden rounded-[26px] bg-black shadow-2xl">
+        {!native && <div className="call-vclip relative aspect-[3/4] h-full max-h-full max-w-full overflow-hidden rounded-[26px] bg-black shadow-2xl">
           <FitVideo stream={stream} tick={trackId} mirrored={mirrored} label={t.you} className="absolute inset-0 h-full w-full" />
-        </div>
+        </div>}
         {status === "loading" && (
           <p className="absolute bottom-8 flex items-center gap-2 rounded-full bg-black/60 px-3.5 py-1.5 text-[13px]">
             <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
@@ -108,8 +114,9 @@ export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onP
         {status === "error" && <p className="absolute bottom-8 max-w-[80%] rounded-full bg-black/60 px-3.5 py-1.5 text-center text-[13px]">{t.effectsError}</p>}
       </div>
 
-      <div className="relative">
-        <div className="flex snap-x gap-3 overflow-x-auto px-5 pb-3 pt-1 [scrollbar-width:none]" role="listbox" aria-label={tab === "filters" ? t.tabFilters : tab === "styles" ? t.tabStyles : tab === "faces" ? t.tabFaces : t.tabBackgrounds}>
+      <div className={`relative ${native ? "bg-gradient-to-t from-black/75 to-black/0 pt-8" : ""}`}>
+        {/* key: each tab starts at its first choice, not where the last one was scrolled to. */}
+        <div key={tab} className="flex snap-x gap-3 overflow-x-auto px-5 pb-3 pt-1 [scrollbar-width:none]" role="listbox" aria-label={tab === "filters" ? t.tabFilters : tab === "styles" ? t.tabStyles : tab === "faces" ? t.tabFaces : t.tabBackgrounds}>
           {items.map((it) => (
             <button key={it.id} type="button" role="option" aria-selected={it.selected} onClick={it.onPick} className="flex w-[72px] shrink-0 snap-center flex-col items-center gap-1.5">
               <span className={`flex h-[62px] w-[62px] items-center justify-center overflow-hidden rounded-full bg-white/10 p-[3px] transition ${it.selected ? "ring-[3px] ring-white" : "ring-1 ring-white/15"}`}>
@@ -132,7 +139,7 @@ export function EffectsPanel({ t, stream, mirrored, state, status, onChange, onP
         />
       </div>
 
-      <div className="flex items-center justify-center gap-1 border-t border-white/10 bg-black/40 px-4 pb-[max(env(safe-area-inset-bottom),14px)] pt-3">
+      <div className={`flex items-center justify-center gap-1 border-t border-white/10 ${native ? "bg-black/75" : "bg-black/40"} px-4 pb-[max(env(safe-area-inset-bottom),14px)] pt-3`}>
         {([["filters", t.tabFilters], ["styles", t.tabStyles], ["faces", t.tabFaces], ["bg", t.tabBackgrounds]] as [Tab, string][]).map(([id, label]) => (
           <button key={id} type="button" onClick={() => setTab(id)} aria-pressed={tab === id} className={`relative whitespace-nowrap px-2.5 py-2 text-[12.5px] font-semibold uppercase tracking-normal transition ${tab === id ? "text-[#F5B042]" : "text-white/80"}`}>
             {label}

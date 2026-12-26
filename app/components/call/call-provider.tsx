@@ -6,6 +6,7 @@ import { answerIce, endGroupRing, endRing, groupIce, inviteToCall, reportCallEnd
 import { GroupSession, GROUP_MAX, type Member } from "@/lib/group-call";
 import { callText } from "@/lib/call-i18n";
 import { AUDIO_CONSTRAINTS, CallSession, VIDEO_CONSTRAINTS, callsSupported, newDeviceId, type CallStats, type Sig } from "@/lib/call-session";
+import { NativeEffects } from "@/lib/native-effects";
 import { currentNativeCall, listenNativeCall, nativeRtc, nativeRtcAvailable, startNativeCall, type NativeSnapshot } from "@/lib/native-rtc";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { flushTrace, trace } from "@/lib/call-trace";
@@ -136,6 +137,23 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   const [effects, setEffects] = useState<EffectsState>(NO_EFFECTS);
   const effectsRef = useRef<EffectsState>(NO_EFFECTS);
   const [fxStatus, setFxStatus] = useState<EffectsStatus>("idle");
+  /** The member's own background photo, for a call that moves between the page and the app. */
+  const fxPhoto = useRef<Blob | null>(null);
+  /** Calls run by the app: it draws the effects, the page keeps the choice. */
+  const natFxRef = useRef<NativeEffects | null>(null);
+  const natFx = () =>
+    (natFxRef.current ??= new NativeEffects((s, status) => {
+      effectsRef.current = s;
+      setEffects(s);
+      setFxStatus(status);
+    }));
+  /** The app just took the call: the look picked while it was ringing (or in the call before) goes with it. */
+  const carryFx = () => {
+    const s = effectsRef.current;
+    if (!hasEffects(s)) return;
+    natFx().state = NO_EFFECTS;
+    void (s.bg === "photo" && fxPhoto.current ? natFx().setPhoto(fxPhoto.current, s) : natFx().apply(s));
+  };
   const [reactions, setReactions] = useState<FloatingReaction[]>([]);
   const reactionId = useRef(0);
   const [audio, setAudio] = useState<AudioRoute | null>(null);
@@ -234,6 +252,8 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     screenTrack.current = null;
     fx.current?.stop();
     fx.current?.forgetPhoto();
+    fxPhoto.current = null;
+    natFxRef.current?.forget();
     // Effects and background last for this call only: the next call starts with the plain camera.
     effectsRef.current = NO_EFFECTS;
     setEffects(NO_EFFECTS);
@@ -378,6 +398,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     trace(call.id, "native-handoff", { role });
     flushTrace(call.id, false);
     apply((x) => ({ ...x, native: true, ...fromSnapshot(snap, x) }));
+    carryFx();
     return true;
   }
 
@@ -385,6 +406,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   async function leaveNative() {
     const id = callRef.current?.id;
     nativeOn.current = false;
+    natFxRef.current?.forget();
     // From here on the old call is nobody's: the system telling us it ended must not end the new one.
     callRef.current = null;
     await nativeRtc.detach();
@@ -861,6 +883,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       stop = s;
       const live = await currentNativeCall();
       if (gone || !live?.callId || viewRef.current.phase !== "idle") return;
+      void natFx().restore();
       if (live.group) {
         // A group call the app kept going while the page reloaded.
         nativeOn.current = true;
@@ -1129,6 +1152,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     trace(g.callId, "native-handoff", { group: true });
     apply((x) => ({ ...x, native: true, micOn: snap.micOn ?? x.micOn, camOn: snap.camOn ?? x.camOn }));
     g.setNativeMembers(snap.members ?? []);
+    carryFx();
     return true;
   }
 
@@ -1275,6 +1299,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
 
   // ---- effects ----
   async function applyEffects(next: EffectsState) {
+    if (nativeOn.current) return void (await natFx().apply(next));
     effectsRef.current = next;
     setEffects(next);
     const cam = rawCam.current;
@@ -1288,6 +1313,8 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     if (local.current?.getVideoTracks()[0] !== out) await sendVideo(out);
   }
   async function pickPhoto(f: File) {
+    fxPhoto.current = f;
+    if (nativeOn.current) return void (await natFx().setPhoto(f));
     try {
       await engine().setPhoto(f);
       await applyEffects({ ...effectsRef.current, bg: "photo" });

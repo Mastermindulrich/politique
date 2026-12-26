@@ -93,6 +93,8 @@ final class NativeCallEngine: NSObject {
     private var videoSource: RTCVideoSource?
     private var videoTrack: RTCVideoTrack?
     private var capturer: RTCCameraVideoCapturer?
+    /// Video effects, between the camera and `videoSource`.
+    private var effects: RTCVideoCapturerDelegate?
     private(set) var remoteVideo: RTCVideoTrack?
     private var audioTx: RTCRtpTransceiver?
     private var videoTx: RTCRtpTransceiver?
@@ -247,7 +249,9 @@ final class NativeCallEngine: NSObject {
         let src = factory.videoSource()
         videoSource = src
         videoTrack = factory.videoTrack(with: src, trackId: "v0")
-        capturer = RTCCameraVideoCapturer(delegate: src)
+        let through = VideoEffects.shared.link(to: src)
+        effects = through
+        capturer = RTCCameraVideoCapturer(delegate: through)
         if video { startCamera() }
     }
 
@@ -640,6 +644,8 @@ final class NativeCallEngine: NSObject {
         videoTrack = nil
         videoSource = nil
         capturer = nil
+        effects = nil
+        VideoEffects.shared.clear()
         audioTx = nil
         videoTx = nil
         RTCAudioSession.sharedInstance().isAudioEnabled = false

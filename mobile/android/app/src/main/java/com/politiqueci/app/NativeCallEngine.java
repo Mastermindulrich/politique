@@ -306,6 +306,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
         audioTrack = factory.createAudioTrack("a0", audioSource);
         audioTrack.setEnabled(true);
         videoSource = factory.createVideoSource(false);
+        videoSource.setVideoProcessor(VideoEffects.get(ctx).processor());
         videoTrack = factory.createVideoTrack("v0", videoSource);
         if (withVideo) startCamera();
     }
@@ -826,6 +827,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
         emptySince = 0;
         if (video != null) video.remote(null);
         remoteVideo = null;
+        VideoEffects.get(ctx).clear();
         if (capturer != null) {
             capturer.dispose();
             capturer = null;

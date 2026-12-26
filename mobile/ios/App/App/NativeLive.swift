@@ -29,6 +29,8 @@ final class NativeLive: NSObject, RTCPeerConnectionDelegate {
     private var videoSource: RTCVideoSource?
     private var videoTrack: RTCVideoTrack?
     private var capturer: RTCCameraVideoCapturer?
+    /// Video effects, between the camera and `videoSource`.
+    private var effects: RTCVideoCapturerDelegate?
     private var pc: RTCPeerConnection?
     private var videoTx: RTCRtpTransceiver?
     private var audioTx: RTCRtpTransceiver?
@@ -70,7 +72,9 @@ final class NativeLive: NSObject, RTCPeerConnectionDelegate {
         let src = factory.videoSource()
         videoSource = src
         videoTrack = factory.videoTrack(with: src, trackId: "lv0")
-        capturer = RTCCameraVideoCapturer(delegate: src)
+        let through = VideoEffects.shared.link(to: src)
+        effects = through
+        capturer = RTCCameraVideoCapturer(delegate: through)
         open = true
         UIApplication.shared.isIdleTimerDisabled = true
         startCamera()
@@ -272,6 +276,8 @@ final class NativeLive: NSObject, RTCPeerConnectionDelegate {
         heat.stop()
         capturer?.stopCapture()
         capturer = nil
+        effects = nil
+        VideoEffects.shared.clear()
         videoSource = nil
         videoTrack = nil
         audioTrack = nil

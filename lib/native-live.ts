@@ -14,7 +14,7 @@ import { nativeLivePlugin, type NativeLiveSnapshot, type RtcPlugin } from "./nat
  * finds its live again with `NativePublisher.resume()` (the tag stored with the offer says which).
  *
  * The picture is drawn by the app under the see-through page, in the [data-native-video="local"]
- * slot (useNativeSlots). Effects are not offered on a native live (they need the camera in the page).
+ * slot (useNativeSlots). Effects are drawn by the app too (lib/native-effects.ts).
  *
  * Off switch: NEXT_PUBLIC_NATIVE_LIVES=off (or NEXT_PUBLIC_NATIVE_CALLS=off).
  */
@@ -58,8 +58,9 @@ export class NativePublisher {
 
   /** Camera and microphone on in the app. Null when the app cannot (the web Publisher is used). */
   static async open(o: Opts & { facing: Facing; mic: boolean; title?: string }): Promise<NativePublisher | null> {
-    const p = await nativeLivePlugin();
-    if (!p) return null;
+    const box = await nativeLivePlugin();
+    if (!box) return null;
+    const { p } = box;
     try {
       const s = await p.liveOpen({ facing: o.facing, maxHeight: o.maxHeight, mic: o.mic, title: o.title });
       return new NativePublisher(p, { role: o.role, maxHeight: o.maxHeight, ice: o.ice }, s.facing ?? o.facing);
@@ -70,8 +71,9 @@ export class NativePublisher {
 
   /** The live this app is still sending (the page was reloaded), or null. */
   static async resume(): Promise<{ publisher: NativePublisher; snapshot: NativeLiveSnapshot; tag: LiveTag | null } | null> {
-    const p = await nativeLivePlugin();
-    if (!p) return null;
+    const box = await nativeLivePlugin();
+    if (!box) return null;
+    const { p } = box;
     const s = await p.liveCurrent().catch(() => null);
     if (!s?.open) return null;
     const tag = readTag(s.tag);

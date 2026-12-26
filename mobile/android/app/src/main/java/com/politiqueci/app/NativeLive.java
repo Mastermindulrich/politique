@@ -163,6 +163,7 @@ final class NativeLive implements PeerConnection.Observer {
         audioTrack = factory.createAudioTrack("la0", audioSource);
         audioTrack.setEnabled(mic);
         videoSource = factory.createVideoSource(false);
+        videoSource.setVideoProcessor(VideoEffects.get(ctx).processor());
         videoTrack = factory.createVideoTrack("lv0", videoSource);
         open = true;
         startCamera();
@@ -442,6 +443,7 @@ final class NativeLive implements PeerConnection.Observer {
     void stop(boolean tellPage) {
         if (!open) return;
         dropConnection();
+        VideoEffects.get(ctx).clear();
         size.stop();
         if (capturer != null) {
             try {

@@ -142,7 +142,7 @@ jobs:
         env:
           ANDROID_VERSION_CODE: ${{ steps.num.outputs.build }}
           APP_VERSION_NAME: ${{ env.ANDROID_APP_VERSION }}
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon
       - name: Unit tests (app code that runs without a phone)
         # app/src/test: e.g. SignalFrameTest reads call signalling frames the way a call does.
         working-directory: mobile/android
@@ -150,7 +150,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: politique-android-test-apk
-          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          path: |
+            mobile/android/app/build/outputs/apk/debug/app-debug.apk
+            mobile/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           retention-days: 30
       # The release build with R8 on (build type "r8check", signed with the debug key, never sent
       # anywhere). It fails here when R8 finds a class missing (missing_rules.txt is printed), and
@@ -162,7 +164,7 @@ jobs:
           ANDROID_VERSION_CODE: ${{ steps.num.outputs.build }}
           APP_VERSION_NAME: ${{ env.ANDROID_APP_VERSION }}
         run: |
-          if ! ./gradlew assembleR8check --no-daemon; then
+          if ! ./gradlew :app:assembleR8check :app:assembleR8checkAndroidTest -PtestBuildType=r8check --no-daemon; then
             f=app/build/outputs/mapping/r8check/missing_rules.txt
             [ -f "$f" ] && { echo "R8 asks for these rules:"; cat "$f"; }
             exit 1
@@ -177,6 +179,7 @@ jobs:
           name: politique-android-r8-apk
           path: |
             mobile/android/app/build/outputs/apk/r8check/app-r8check.apk
+            mobile/android/app/build/outputs/apk/androidTest/r8check/app-r8check-androidTest.apk
             mobile/android/app/build/outputs/mapping/r8check/mapping.txt
           retention-days: 14
       - name: Upload keystore
@@ -293,7 +296,7 @@ jobs:
           ram-size: ${{ matrix.ram }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash mobile/android/smoke/emulator-smoke.sh ${{ matrix.apk == 'r8' && 'apk-r8/apk/r8check/app-r8check.apk' || 'apk/app-debug.apk' }} smoke
+          script: bash mobile/android/smoke/emulator-smoke.sh ${{ matrix.apk == 'r8' && 'apk-r8/apk/r8check/app-r8check.apk' || 'apk/debug/app-debug.apk' }} smoke ${{ matrix.apk == 'r8' && 'apk-r8/apk/androidTest/r8check/app-r8check-androidTest.apk' || 'apk/androidTest/debug/app-debug-androidTest.apk' }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -317,6 +320,11 @@ jobs:
         # Same rule as the Android job: run number plus the BUILD_NUMBER_OFFSET repository variable.
         run: echo "build=$(( ${{ github.run_number }} + ${{ vars.BUILD_NUMBER_OFFSET || 0 }} ))" >> "$GITHUB_OUTPUT"
       - run: xcodebuild -version
+      - name: Video effects against the website's
+        # First, and in a minute: the shaders are compiled when the app runs, so only running them shows a mistake.
+        run: |
+          swiftc -O ios/App/App/FaceArt.swift ios/App/App/EffectsRenderer.swift ios/checks/effects/main.swift -o "$RUNNER_TEMP/effects"
+          "$RUNNER_TEMP/effects" ios/checks/effects
       - uses: actions/setup-node@v7
         with:
           node-version: 22
