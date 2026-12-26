@@ -83,10 +83,29 @@ system, with the screen as a remote control. That is the design below.
 
 - Browsers (website): unchanged.
 - Group calls: native too (see below). Watching a live (Receiver): web view.
-- Video effects (MediaPipe filters, backgrounds, faces): they need the page's camera. In native
-  calls the effects button is hidden until they are rebuilt natively (Vision person segmentation +
-  Core Image on iPhone, ML Kit selfie segmentation on Android).
 - Screen sharing: computers only, as today.
+
+## Video effects
+
+Filters, drawn styles, touch-up, low light, backgrounds and face effects are drawn by the app, between
+the camera and WebRTC, in calls (1:1 and group) and lives. The page keeps the panel and the choice
+(`lib/native-effects.ts`) and sends numbers, not names: `nativeLook()` in `lib/call-effects.ts` gives
+the colour matrix, the style, the blur and the background picture, so a new colour filter needs no new
+app. Only a new style or a new face drawing does.
+
+- iPhone: `VideoEffects.swift` (between camera and WebRTC), `EffectsRenderer.swift` (Metal, Apple's
+  Vision for the person's outline and the face points: no model in the app), `FaceArt.swift`.
+- Android: `VideoEffects.java`, `EffectsShader.java`, `FaceArt.java`; MediaPipe Tasks 0.10.35 with the
+  website's two models in `assets/effects` (selfie_segmenter, face_landmarker). 0.10.35 because later
+  versions need Android 9. Its usage reports to Google are cut out by `proguard-rules.pro`.
+- No picture leaves the phone. With no effect on, the camera's pictures pass untouched.
+- A chosen background never gives way to the room: when the outline is missing, the image is dropped.
+  An iPhone app in the background may not draw, so the others then keep the last picture.
+- Five pictures in a row that cannot be drawn: the plain camera goes out again and the page gets the
+  `effects` event `{state: "failed"}`.
+- The page offers the button when `PolitiqueRTC.info().effects >= 1`; older builds keep it hidden.
+- The website is the reference. `tests/native-effects.test.mts`, `FaceArtTest.java` and
+  `mobile/ios/checks/effects` (run on the Mac in "Mobile apps") compare shaders and drawings with it.
 
 ## Rollout
 
@@ -152,5 +171,5 @@ guests, comments, and the viewers' `Receiver` (watching stays on the web).
 - Android: `CallService` shows "En direct" with "Terminer le direct" and keeps camera and microphone
   when the streamer switches apps; that button stops the camera and the page ends the live.
 - A live and a call never share the camera: each engine answers "busy" while the other is on.
-- Effects (filters, backgrounds) are not offered on a native live yet (they need the camera in the page).
+- Effects: as in calls, see "Video effects".
 - Off switch: `NEXT_PUBLIC_NATIVE_LIVES=off` (or `NEXT_PUBLIC_NATIVE_CALLS=off`).

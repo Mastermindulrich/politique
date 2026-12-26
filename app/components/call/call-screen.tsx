@@ -15,6 +15,7 @@ import { haptic } from "@/lib/haptics";
 import type { CallView } from "./call-provider";
 import { Bars, CallIcons, MORE_REACTIONS, MoreIcons, QUICK_REACTIONS, ReactionsLayer, useCallQuality, useDragToCorner, type Corner, type FloatingReaction } from "./call-parts";
 import { EffectsPanel } from "./effects-panel";
+import { useEffectsOffered } from "@/lib/native-effects";
 import { useMediaEl } from "./use-media-el";
 import { FitVideo } from "./fit-video";
 import { useNativeSlots } from "./native-slots";
@@ -256,6 +257,7 @@ export function CallScreen(p: CallScreenProps) {
 
   const mirrorLocal = view.facing === "user" && !view.sharing;
   const fxOn = hasEffects(p.effects);
+  const fxOffered = useEffectsOffered(nat);
   const shown = chrome || !videoMode || view.phase !== "active";
 
   // ---------- layout classes (the same elements move between layouts, so streams never restart) ----------
@@ -392,7 +394,7 @@ export function CallScreen(p: CallScreenProps) {
                           <CallIcons.flip className="h-[18px] w-[18px]" />
                         </button>
                       )}
-                      {!nat && <button type="button" onClick={() => setSheet("effects")} aria-label={t.effects} title={t.effects} className={`press flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md ${fxOn ? "bg-white text-[#16181C]" : "bg-black/45"}`}>
+                      {fxOffered && <button type="button" onClick={() => setSheet("effects")} aria-label={t.effects} title={t.effects} className={`press flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md ${fxOn ? "bg-white text-[#16181C]" : "bg-black/45"}`}>
                         <MoreIcons.sparkles className="h-[18px] w-[18px]" />
                       </button>}
                     </div>
@@ -430,7 +432,7 @@ export function CallScreen(p: CallScreenProps) {
                     </div>
                   ) : (
                     <div className="call-glass overflow-hidden rounded-[26px] py-1.5 text-white shadow-xl">
-                      {view.camOn && !nat && (
+                      {view.camOn && fxOffered && (
                         <MenuRow icon={<MoreIcons.sparkles className="h-5 w-5" />} label={t.effects} onClick={() => setSheet("effects")} />
                       )}
                       {floatOk && !nat && !group && showRemoteVideo && view.phase === "active" && (
@@ -528,6 +530,7 @@ export function CallScreen(p: CallScreenProps) {
                     t={t}
                     stream={local}
                     mirrored={mirrorLocal}
+                    native={nat}
                     state={p.effects}
                     status={p.effectsStatus}
                     onChange={p.onEffects}

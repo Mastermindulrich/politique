@@ -10,13 +10,14 @@ import { useWakeLock } from "@/app/components/live/room-parts";
 import { I } from "@/app/components/ui/icons";
 import { Spinner } from "@/app/components/ui/spinner";
 import { useScrollLock } from "@/app/components/ui/sheet";
-import { hasEffects, NO_EFFECTS, type EffectsState } from "@/lib/call-effects";
+import { hasEffects, NO_EFFECTS, type EffectsState, type EffectsStatus } from "@/lib/call-effects";
 import { callText } from "@/lib/call-i18n";
 import { haptic } from "@/lib/haptics";
 import { liveApi } from "@/lib/live-api";
 import { livesSupported, openCamera, Publisher, streamFx, switchCamera, type Facing, type Jwk } from "@/lib/live-client";
 import { liveFx } from "@/lib/live-effects";
 import { liveText } from "@/lib/live-i18n";
+import { NativeEffects, useEffectsOffered } from "@/lib/native-effects";
 import { isNative, NativePublisher } from "@/lib/native-live";
 import { useNativeSlots } from "@/app/components/call/native-slots";
 import type { LiveError, LivePerson, LiveState } from "@/lib/live-server";
@@ -105,7 +106,25 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
     }
     setFxTick((n) => n + 1);
   };
+  // The app sends the camera: it draws the effects too, and the room finds the look again there.
+  const natFx = useRef<NativeEffects | null>(null);
+  const [natFxStatus, setNatFxStatus] = useState<EffectsStatus>("idle");
+  const fxOffered = useEffectsOffered(nat);
+  useEffect(() => {
+    if (!nat || air) return;
+    const f = new NativeEffects((s, status) => {
+      setFx(s);
+      setNatFxStatus(status);
+    });
+    natFx.current = f;
+    void f.restore();
+    return () => {
+      f.forget();
+      natFx.current = null;
+    };
+  }, [nat, air]);
   const applyFx = async (next: EffectsState) => {
+    if (natFx.current) return void (await natFx.current.apply(next));
     const s = cam.current;
     if (!s) return;
     setFx(next);
@@ -307,23 +326,25 @@ export function GoLive({ lang, maxHeight, me, jwk, resume }: { lang: Lang; maxHe
             <button type="button" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? t.unmute : t.mute} className={`${round} ${muted ? "bg-white text-black" : "bg-black/40"}`}>
               <I.mic className="h-5 w-5" />
             </button>
-            {!nat && <button type="button" onClick={() => (haptic("selection"), setFxOpen(true))} disabled={starting} aria-label={tc.effects} title={tc.effects} className={`${round} ${fxOn ? "bg-white text-black" : "bg-black/40"}`}>
+            {fxOffered && <button type="button" onClick={() => (haptic("selection"), setFxOpen(true))} disabled={starting} aria-label={tc.effects} title={tc.effects} className={`${round} ${fxOn ? "bg-white text-black" : "bg-black/40"}`}>
               <MoreIcons.sparkles className="h-5 w-5" />
             </button>}
           </div>
         )}
       </div>
 
-      {fxOpen && cam.current && (
+      {fxOpen && (nat || cam.current) && (
         <div className="absolute inset-0 z-50">
           <EffectsPanel
             t={tc}
             stream={cam.current}
             mirrored={facing === "user"}
+            native={nat}
             state={fx}
-            status={liveFx(cam.current).status}
+            status={nat || !cam.current ? natFxStatus : liveFx(cam.current).status}
             onChange={(n) => void applyFx(n)}
             onPhoto={(file) => {
+              if (natFx.current) return void natFx.current.setPhoto(file);
               const s = cam.current;
               if (!s) return;
               setFx((x) => ({ ...x, bg: "photo" }));

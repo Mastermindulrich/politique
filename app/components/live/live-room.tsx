@@ -24,6 +24,7 @@ import { addComments, CommentStream, REACTIONS, Tile, useClock, useDoubleTapHear
 import { MoreIcons } from "../call/call-parts";
 import { SendToChatSheet } from "../share/send-to-chat";
 import { useNativeSlots } from "../call/native-slots";
+import { NativeEffects, useEffectsOffered } from "@/lib/native-effects";
 import { isNative, NativePublisher, type AnyPublisher } from "@/lib/native-live";
 
 // Only the people on screen open the effects: viewers never download them.
@@ -152,7 +153,26 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
   }, [local]);
   // A track swapped inside the stream is not always picked up by the player: show a fresh stream of it.
   const localView = useMemo(() => (local && viewTick ? new MediaStream(local.getVideoTracks()) : local), [local, viewTick]);
+  // Lives sent by the app: it draws the effects, the page keeps the panel and the choice.
+  const natFx = useRef<NativeEffects | null>(null);
+  const fxOffered = useEffectsOffered(natOn);
+  useEffect(() => {
+    if (!natOn) return;
+    const f = new NativeEffects((s, status) => {
+      setFx(s);
+      setFxStatus(status);
+    });
+    natFx.current = f;
+    // The look of the go-live screen carries on here.
+    void f.restore();
+    return () => {
+      f.forget();
+      natFx.current = null;
+      setFx(NO_EFFECTS);
+    };
+  }, [natOn]);
   const applyFx = async (next: EffectsState) => {
+    if (natFx.current) return void (await natFx.current.apply(next));
     const p = pub.current;
     if (!p || !local) return;
     setFx(next);
@@ -978,7 +998,7 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
                   </button>
                 )
               )}
-              {onScreen && !nat ? (
+              {onScreen && fxOffered ? (
                 // On screen, the effects take the place of the reactions picker (the heart stays).
                 <button type="button" onClick={openFx} aria-label={tc.effects} title={tc.effects} className={`${round} ${hasEffects(fx) ? "bg-white text-black" : "bg-black/50"}`}>
                   <MoreIcons.sparkles className="h-5 w-5" />
@@ -1029,10 +1049,12 @@ export function LiveRoom({ liveId, postId, lang, me, initial, initialComments, j
             t={tc}
             stream={localView}
             mirrored={facing === "user"}
+            native={natOn}
             state={fx}
             status={fxStatus}
             onChange={(n) => void applyFx(n)}
             onPhoto={(file) => {
+              if (natFx.current) return void natFx.current.setPhoto(file);
               const p = pub.current;
               if (!p || !local) return;
               setFx((x) => ({ ...x, bg: "photo" }));

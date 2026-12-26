@@ -16,3 +16,14 @@
 # file inside the bundle turns renamed classes back into ours).
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
+
+# Video effects (MediaPipe): its native library calls Java and reads protobuf fields by name.
+-keep class com.google.mediapipe.** { *; }
+-keepclassmembers class * extends com.google.protobuf.GeneratedMessageLite { <fields>; }
+-dontwarn com.google.mediapipe.**
+-dontwarn com.google.auto.value.**
+-dontwarn javax.lang.model.**
+# MediaPipe would report how often its models run to Google. Nothing about an effect leaves the
+# phone: the call that sends it is taken out.
+-assumenosideeffects interface com.google.mediapipe.tasks.core.logging.LoggingClient { void logEvent(...); }
+-assumenosideeffects class com.google.mediapipe.tasks.core.logging.RemoteLoggingClient { void logEvent(...); }

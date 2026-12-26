@@ -41,6 +41,9 @@
 		C0FFEE00000000000000B002 /* NativeCallEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE00000000000000A002 /* NativeCallEngine.swift */; };
 		C0FFEE00000000000000B003 /* NativeCallViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE00000000000000A003 /* NativeCallViews.swift */; };
 		C0FFEE00000000000000B007 /* NativeLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE00000000000000A007 /* NativeLive.swift */; };
+		C0FFEE00000000000000B010 /* VideoEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE00000000000000A010 /* VideoEffects.swift */; };
+		C0FFEE00000000000000B009 /* EffectsRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE00000000000000A009 /* EffectsRenderer.swift */; };
+		C0FFEE00000000000000B008 /* FaceArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE00000000000000A008 /* FaceArt.swift */; };
 		C0FFEE00000000000000B004 /* PolitiqueRTCPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE00000000000000A004 /* PolitiqueRTCPlugin.swift */; };
 		C0FFEE00000000000000B100 /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = C0FFEE00000000000000D100 /* WebRTC */; };
 		C0FFEE00000000000000B005 /* PolitiqueVaultPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE00000000000000A005 /* PolitiqueVaultPlugin.swift */; };
@@ -163,6 +166,9 @@
 		C0FFEE00000000000000A002 /* NativeCallEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeCallEngine.swift; sourceTree = "<group>"; };
 		C0FFEE00000000000000A003 /* NativeCallViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeCallViews.swift; sourceTree = "<group>"; };
 		C0FFEE00000000000000A007 /* NativeLive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeLive.swift; sourceTree = "<group>"; };
+		C0FFEE00000000000000A010 /* VideoEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoEffects.swift; sourceTree = "<group>"; };
+		C0FFEE00000000000000A009 /* EffectsRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectsRenderer.swift; sourceTree = "<group>"; };
+		C0FFEE00000000000000A008 /* FaceArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceArt.swift; sourceTree = "<group>"; };
 		C0FFEE00000000000000A004 /* PolitiqueRTCPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueRTCPlugin.swift; sourceTree = "<group>"; };
 		C0FFEE00000000000000A005 /* PolitiqueVaultPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueVaultPlugin.swift; sourceTree = "<group>"; };
 		C0FFEE00000000000000A006 /* PolitiqueMediaPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolitiqueMediaPlugin.swift; sourceTree = "<group>"; };
@@ -281,6 +287,9 @@
 				C0FFEE00000000000000A002 /* NativeCallEngine.swift */,
 				C0FFEE00000000000000A003 /* NativeCallViews.swift */,
 				C0FFEE00000000000000A007 /* NativeLive.swift */,
+				C0FFEE00000000000000A010 /* VideoEffects.swift */,
+				C0FFEE00000000000000A009 /* EffectsRenderer.swift */,
+				C0FFEE00000000000000A008 /* FaceArt.swift */,
 				C0FFEE00000000000000A004 /* PolitiqueRTCPlugin.swift */,
 				A1C0DE0000000000000000A3 /* MainViewController.swift */,
 				A1C0DE0000000000000000A4 /* PolitiqueShellPlugin.swift */,
@@ -591,6 +600,9 @@
 				C0FFEE00000000000000B002 /* NativeCallEngine.swift in Sources */,
 				C0FFEE00000000000000B003 /* NativeCallViews.swift in Sources */,
 				C0FFEE00000000000000B007 /* NativeLive.swift in Sources */,
+				C0FFEE00000000000000B010 /* VideoEffects.swift in Sources */,
+				C0FFEE00000000000000B009 /* EffectsRenderer.swift in Sources */,
+				C0FFEE00000000000000B008 /* FaceArt.swift in Sources */,
 				C0FFEE00000000000000B004 /* PolitiqueRTCPlugin.swift in Sources */,
 				A1C0DE0000000000000000B3 /* MainViewController.swift in Sources */,
 				A1C0DE0000000000000000B4 /* PolitiqueShellPlugin.swift in Sources */,

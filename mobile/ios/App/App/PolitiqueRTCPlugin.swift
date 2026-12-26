@@ -24,6 +24,8 @@ public class PolitiqueRTCPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "send", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "layout", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stats", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setEffects", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "effects", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "liveOpen", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "liveOffer", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "liveAnswer", returnType: CAPPluginReturnPromise),
@@ -51,10 +53,11 @@ public class PolitiqueRTCPlugin: CAPPlugin, CAPBridgedPlugin {
                 self?.notifyListeners("live", data: data)
             }
         }
+        VideoEffects.shared.onFail = { [weak self] in self?.notifyListeners("effects", data: ["state": "failed"]) }
     }
 
     @objc func info(_ call: CAPPluginCall) {
-        call.resolve(["version": NativeCallEngine.version, "pip": AVPictureInPictureSupport.supported, "live": true])
+        call.resolve(["version": NativeCallEngine.version, "pip": AVPictureInPictureSupport.supported, "live": true, "effects": 1])
     }
 
     @objc func start(_ call: CAPPluginCall) {
@@ -183,6 +186,23 @@ extension PolitiqueRTCPlugin {
             guard !urls.isEmpty else { return nil }
             return RTCIceServer(urlStrings: urls, username: s["username"] as? String, credential: s["credential"] as? String)
         }
+    }
+
+    // MARK: video effects (VideoEffects), for the camera of the call or the live
+
+    /// {matrix, style, touch, low, blur, imageKey, image?, face, tag}: nativeLook in lib/call-effects.ts.
+    @objc func setEffects(_ call: CAPPluginCall) {
+        let o = (call.options as? [String: Any]) ?? [:]
+        DispatchQueue.main.async {
+            VideoEffects.shared.set(o) { err in
+                if let err = err { call.reject(err, err) } else { call.resolve() }
+            }
+        }
+    }
+
+    /// The effect being shown, for a page that was reloaded.
+    @objc func effects(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { call.resolve(["tag": VideoEffects.shared.tag]) }
     }
 
     // MARK: lives (NativeLive): the streamer's or a guest's camera, sent from the app

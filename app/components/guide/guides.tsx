@@ -42,7 +42,7 @@ const WhatsNew = dynamic(loadWhatsNew, { ssr: false });
 const Tour = dynamic(loadTour, { ssr: false });
 
 /** False in the app builds that run calls themselves, without video effects. */
-const callsHaveEffects = () => import("@/lib/native-rtc").then((m) => m.nativeRtcAvailable()).then((native) => !native, () => true);
+const callsHaveEffects = () => import("@/lib/native-rtc").then(async (m) => !(await m.nativeRtcAvailable()) || (await m.nativeEffectsAvailable())).catch(() => true);
 
 type Which = "news" | "tour";
 type Open = { which: Which; auto: boolean; from?: number; variant?: TourVariant; office?: GuideOffice | null };

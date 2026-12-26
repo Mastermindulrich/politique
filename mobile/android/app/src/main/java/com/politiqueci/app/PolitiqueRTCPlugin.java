@@ -39,6 +39,7 @@ public class PolitiqueRTCPlugin extends Plugin {
             if ("stopped".equals(data.optString("state")) && views != null) getActivity().runOnUiThread(views::hideAll);
             notifyListeners("live", toJS(data));
         };
+        VideoEffects.get(getContext()).onFail = () -> notifyListeners("effects", new JSObject().put("state", "failed"));
         views = new NativeCallViews(
             (android.view.ViewGroup) bridge.getWebView().getParent(),
             bridge.getWebView(),
@@ -69,7 +70,24 @@ public class PolitiqueRTCPlugin extends Plugin {
         r.put("version", NativeCallEngine.VERSION);
         r.put("pip", true);
         r.put("live", true);
+        // Filters, backgrounds and face effects drawn by the app (VideoEffects): the page shows their button.
+        r.put("effects", 1);
         call.resolve(r);
+    }
+
+    /** The look of my picture in this call or live, as nativeLook (lib/call-effects.ts) describes it. */
+    @PluginMethod
+    public void setEffects(PluginCall call) {
+        getActivity().runOnUiThread(() -> VideoEffects.get(getContext()).set(call.getData(), err -> {
+            if (err == null) call.resolve();
+            else call.reject(err, err);
+        }));
+    }
+
+    /** The look being shown, as the page named it (a page loaded again shows it as chosen). */
+    @PluginMethod
+    public void effects(PluginCall call) {
+        getActivity().runOnUiThread(() -> call.resolve(new JSObject().put("tag", VideoEffects.get(getContext()).tag())));
     }
 
     @PluginMethod

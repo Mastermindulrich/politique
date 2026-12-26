@@ -14,7 +14,7 @@ import { nativeLivePlugin, type NativeLiveSnapshot, type RtcPlugin } from "./nat
  * finds its live again with `NativePublisher.resume()` (the tag stored with the offer says which).
  *
  * The picture is drawn by the app under the see-through page, in the [data-native-video="local"]
- * slot (useNativeSlots). Effects are not offered on a native live (they need the camera in the page).
+ * slot (useNativeSlots). Effects are drawn by the app too (lib/native-effects.ts).
  *
  * Off switch: NEXT_PUBLIC_NATIVE_LIVES=off (or NEXT_PUBLIC_NATIVE_CALLS=off).
  */

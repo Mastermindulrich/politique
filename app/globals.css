@@ -2195,3 +2195,13 @@ html.native-call-under [data-over-call],
 html.native-call-under [data-over-call] * {
   visibility: visible;
 }
+/* The effects panel of a native call or live: my picture (native, under the page) fills the screen,
+   so what is behind the panel steps aside. */
+html.native-call-under:has([data-fx-stage]) [data-call-root],
+html.native-call-under:has([data-fx-stage]) [data-call-root] * {
+  visibility: hidden;
+}
+html.native-call-under:has([data-fx-stage]) [data-call-root] [data-fx-panel],
+html.native-call-under:has([data-fx-stage]) [data-call-root] [data-fx-panel] * {
+  visibility: visible;
+}

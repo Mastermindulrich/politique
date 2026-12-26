@@ -24,11 +24,13 @@ export function useNativeSlots(nat: boolean, mini: boolean, under: boolean) {
         const el = document.querySelector(`[data-native-video="${who}"]`);
         return slotOf(el, el?.getAttribute("data-fit") !== "contain");
       };
-      const remote = pick("remote");
-      const local = pick("local");
+      // The effects panel is open: only my own picture, filling its stage.
+      const stage = document.querySelector("[data-fx-stage]");
+      const remote = stage ? null : pick("remote");
+      const local = stage ? slotOf(stage) : pick("local");
       // Group calls: one slot per member, data-native-video="g:<device id>".
       const group: Record<string, Slot> = {};
-      document.querySelectorAll('[data-native-video^="g:"]').forEach((el) => {
+      if (!stage) document.querySelectorAll('[data-native-video^="g:"]').forEach((el) => {
         const s = slotOf(el, el.getAttribute("data-fit") !== "contain");
         if (s) group[(el.getAttribute("data-native-video") ?? "").slice(2)] = s;
       });

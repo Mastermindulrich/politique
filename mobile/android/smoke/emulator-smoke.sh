@@ -8,7 +8,8 @@
 # lack of memory, the page's own process ended, how Android saw the app's processes end, and what
 # the app declares to Android.
 #
-# usage: emulator-smoke.sh <app-debug.apk> <output folder>
+# usage: emulator-smoke.sh <app-debug.apk> <output folder> [<its test apk>]
+# The test apk (src/androidTest) runs the video effects of calls on the phone's graphics chip.
 # Everything it sees goes to the output folder (screenshots, device log, dumps), kept as the
 # run's artifact. It fails on a crash, an ANR, an app that does not start, or a page that is not
 # the site.
@@ -721,6 +722,23 @@ if [ -s "$OUT/crashes.txt" ]; then fail "crash or ANR (crashes.txt)"; head -30 "
 OTHER_ANR=$(grep -E "ANR in " "$OUT/logcat.txt" | grep -v "ANR in $PKG" | sed -E 's/.*ANR in ([^ ]+).*/\1/' | sort -u | tr '\n' ' ')
 [ -n "$OTHER_ANR" ] && note "other apps not responding during the run (not POLITIQUE): $OTHER_ANR"
 note "web view console errors: $(grep -c 'chromium.*Uncaught' "$OUT/logcat.txt")"
+
+if [ -n "${3:-}" ]; then
+  note "== Video effects of calls and lives"
+  # After the checks above: this ends the app's process and starts it again without a screen.
+  adb logcat -c || true
+  adb install -r -t "$3" > "$OUT/install-test.txt" 2>&1 || fail "install of the test: $(tail -1 "$OUT/install-test.txt")"
+  timeout 240 adb shell am instrument -w -e class "$PKG.VideoEffectsTest" "$PKG.test/androidx.test.runner.AndroidJUnitRunner" 2>&1 | tr -d '\r' > "$OUT/effects.txt"
+  adb logcat -d > "$OUT/effects-logcat.txt" 2>&1 || true
+  grep -h "EffectsTest" "$OUT/effects-logcat.txt" | sed 's/.*EffectsTest *: //' | tee -a "$OUT/summary.txt"
+  if grep -qE '^OK \([0-9]+ tests\)' "$OUT/effects.txt"; then
+    note "$(grep -E '^OK ' "$OUT/effects.txt")"
+  else
+    fail "the video effects are not right (effects.txt)"
+    head -60 "$OUT/effects.txt"
+    grep -E "PolitiqueEffects|AndroidRuntime|DEBUG  |tflite|mediapipe" "$OUT/effects-logcat.txt" | tail -60
+  fi
+fi
 
 note "== $FAILS problem(s)"
 exit $((FAILS > 0))
