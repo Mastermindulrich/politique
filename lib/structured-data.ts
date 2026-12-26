@@ -5,7 +5,7 @@
 // Only public, fixed content goes here (procedures, library texts), never members' data.
 import type { Showcase } from "./communes";
 import type { Demarche } from "./demarches";
-import { site } from "./content";
+import { site, social } from "./content";
 import { pharmacyName, type Pharmacy } from "./everyday";
 import { communeById } from "./ci-geo";
 
@@ -31,6 +31,7 @@ export function websiteLd(): Ld[] {
       url: abs("/"),
       logo: abs("/icons/icon-512.png"),
       email: site.contact,
+      sameAs: social.map((s) => s.url),
       areaServed: { "@type": "Country", name: "Côte d'Ivoire" },
     },
   ];

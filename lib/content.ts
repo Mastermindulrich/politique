@@ -7,6 +7,13 @@ export const site = {
   contact: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@politique-ci.com",
 };
 
+/** POLITIQUE's official accounts: the footer links and the Organization data Google reads. */
+export const social = [
+  { id: "facebook", name: "Facebook", url: "https://www.facebook.com/1474890885713015" },
+  { id: "instagram", name: "Instagram", url: "https://www.instagram.com/politique_ci" },
+  { id: "tiktok", name: "TikTok", url: "https://www.tiktok.com/@politiqueci225" },
+] as const;
+
 
 type Feature = { title: string; body: string; icon: IconName };
 export type IconName =

@@ -56,3 +56,12 @@ test("on-duty pharmacies: named places with phone, town and the week of duty", (
   assert.ok(!("telephone" in b) && !("streetAddress" in b.address));
   assert.equal((pharmaciesLd(Array(300).fill(row)) as { itemListElement: unknown[] }).itemListElement.length, 250);
 });
+
+test("the home page data names POLITIQUE's own social accounts", () => {
+  const org = websiteLd().find((l) => l["@type"] === "Organization");
+  assert.deepEqual(org?.sameAs, [
+    "https://www.facebook.com/1474890885713015",
+    "https://www.instagram.com/politique_ci",
+    "https://www.tiktok.com/@politiqueci225",
+  ]);
+});

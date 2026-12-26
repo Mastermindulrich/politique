@@ -3,6 +3,7 @@ import { LangSwitch } from "./lang-switch";
 import { content, site, type Lang } from "@/lib/content";
 import { Check, Icon } from "./icons";
 import { LandingCtaBar } from "./landing-cta-bar";
+import { SocialLinks } from "./social-links";
 import MockFeed from "./mock-feed";
 
 function Wordmark({ compact = false }: { compact?: boolean }) {
@@ -214,6 +215,7 @@ export default function Landing({ lang }: { lang: Lang }) {
             <p>
               © {new Date().getFullYear()} POLITIQUE. {t.footer.rights}
             </p>
+            <SocialLinks lang={lang} />
           </div>
           <nav aria-label={lang === "fr" ? "Liens du pied de page" : "Footer links"} className="grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:gap-y-2">
             <Link href="/elus" className="hover:text-ink">{t.footer.directory}</Link>
@@ -221,7 +223,7 @@ export default function Landing({ lang }: { lang: Lang }) {
             <Link href="/confidentialite" className="hover:text-ink">{t.footer.privacy}</Link>
             <a href={`mailto:${site.contact}`} className="hover:text-ink">{t.footer.contact}</a>
           </nav>
-          <LangSwitch lang={lang} hrefs={{ fr: "/", en: "/en" }} className="self-start" />
+          <LangSwitch lang={lang} hrefs={{ fr: "/", en: "/en" }} className="self-start sm:self-auto" />
         </div>
       </footer>
 
