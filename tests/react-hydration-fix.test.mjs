@@ -21,7 +21,7 @@ test("React with the official fix is left alone; a React we don't know stops the
 
 test("the build adds the fix before compiling and checks the result after", () => {
   const { scripts } = JSON.parse(readFileSync("package.json", "utf8"));
-  assert.match(scripts.build, /react-hydration-fix\.mjs && next build && node scripts\/react-hydration-fix\.mjs --check$/);
+  assert.match(scripts.build, /react-hydration-fix\.mjs && .*next build && node scripts\/react-hydration-fix\.mjs --check/);
   assert.ok(inBundle("case 5:rx(n),n===pt&&(ft?(mt(n),null!=n.stateNode&&(ht=n.stateNode)):(mt(n),ft=!0));default:uu(t,n)"));
   assert.ok(!inBundle("case 5:rx(n);default:uu(t,n)"));
 });

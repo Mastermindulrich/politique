@@ -1,5 +1,6 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
 import { appTokenUser } from "@/lib/app-token";
+import { closeOverCards } from "@/lib/live-activity";
 import { LA_LIVE, LA_START } from "@/lib/native-push";
 import { withinLimits } from "@/lib/rate-limit";
 import { createServiceClient } from "@/lib/supabase/server";
@@ -35,5 +36,15 @@ export async function POST(req: NextRequest) {
     .from("push_subscriptions")
     .upsert({ user_id: uid, endpoint, p256dh: "ios-la", auth: "native", user_agent: "PolitiqueApp/1.0 LiveActivity" }, { onConflict: "endpoint" });
   if (error) return no("unavailable", 503);
+  if (typeof body?.live === "string") {
+    // The live may have ended before this card could give its token: close it now. Read after the
+    // token is kept, so an ending at this very moment is seen by one side or the other. `over` lets
+    // the app close the card by itself, without waiting for the push.
+    const { data: live, error: unknown } = await db.from("lives").select("status").eq("id", body.live.toLowerCase()).maybeSingle();
+    if (!unknown && (live as { status: string } | null)?.status !== "live") {
+      after(() => closeOverCards(uid));
+      return NextResponse.json({ ok: true, over: true });
+    }
+  }
   return NextResponse.json({ ok: true });
 }

@@ -1,5 +1,6 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
 import { issueAppToken } from "@/lib/app-token";
+import { closeOverCards } from "@/lib/live-activity";
 import { clientNetwork, withinLimits } from "@/lib/rate-limit";
 import { getSettings } from "@/lib/settings";
 import { isTestDevice } from "@/lib/test-device";
@@ -43,6 +44,9 @@ export async function POST(req: NextRequest) {
       );
     }
   }
+
+  // A live's card left on this iPhone after the live ended leaves now.
+  if (viewer && platform === "ios") after(() => closeOverCards(viewer.id).catch(() => 0));
 
   return NextResponse.json({
     required: min > 0 && build < min,
