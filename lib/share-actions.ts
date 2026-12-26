@@ -33,8 +33,9 @@ export async function chatTargets(): Promise<{ ok: true; items: ShareTarget[] } 
  * One message in each conversation picked (up to five): the text the member wrote, then what is
  * shared, on its own line. sendMessage applies every rule of sending from the conversation itself
  * (membership, blocks, admins-only groups, the messages switch), conversation by conversation.
+ * `key`: the same key sent again (the answer was lost) does not make second messages.
  */
-export async function sendToChats(ids: string[], note: string, shared: string): Promise<Sent> {
+export async function sendToChats(ids: string[], note: string, shared: string, key?: string): Promise<Sent> {
   const viewer = await getViewer();
   if (!viewer) return { ok: false, error: "signed_out" };
   const list = z.array(z.string().uuid()).min(1).max(MAX_CHATS).safeParse(Array.from(new Set(ids)));
@@ -45,7 +46,7 @@ export async function sendToChats(ids: string[], note: string, shared: string): 
   const sent: string[] = [];
   const failed: { id: string; error: string }[] = [];
   for (const id of list.data) {
-    const r = await sendMessage(id, text).catch(() => ({ ok: false as const, error: "network" }));
+    const r = await sendMessage(id, text, [], null, [], key).catch(() => ({ ok: false as const, error: "network" }));
     if (r.ok) sent.push(id);
     else failed.push({ id, error: r.error ?? "error" });
   }

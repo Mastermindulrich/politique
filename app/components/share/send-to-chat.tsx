@@ -7,6 +7,7 @@ import { GroupAvatar } from "@/app/components/ui/group-avatar";
 import { I } from "@/app/components/ui/icons";
 import { useToast } from "@/app/components/ui/toast";
 import { haptic } from "@/lib/haptics";
+import { newSendKey } from "@/lib/send-key";
 import { chatTargets, sendToChats } from "@/lib/share-actions";
 import type { ShareTarget } from "@/lib/app-messages";
 
@@ -38,6 +39,8 @@ export function SendToChatSheet({ shared, lang, onClose, onSent }: { shared: Sha
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const noteRef = useRef<HTMLInputElement>(null);
+  /** Trying again with the same words is the same message; other words make another one. */
+  const sending = useRef({ words: "", key: "" });
 
   useEffect(() => {
     let live = true;
@@ -80,7 +83,9 @@ export function SendToChatSheet({ shared, lang, onClose, onSent }: { shared: Sha
   const send = async () => {
     if (busy || !picked.length) return;
     setBusy(true);
-    const r = await sendToChats(picked, note, shared.text).catch(() => ({ ok: false as const, error: "network" }));
+    const words = JSON.stringify([note, shared.text]);
+    if (sending.current.words !== words) sending.current = { words, key: newSendKey() };
+    const r = await sendToChats(picked, note, shared.text, sending.current.key).catch(() => ({ ok: false as const, error: "network" }));
     setBusy(false);
     if (!r.ok) {
       haptic("error");
