@@ -8,8 +8,13 @@
 #   - Firebase, OkHttp, Media3 and AndroidX (rules inside their own libraries).
 
 # WebRTC's native library calls Java methods and reads fields by name (JNI, @CalledByNative):
-# renaming or removing any of them crashes a call, not the build. The whole package stays.
+# renaming or removing any of them crashes a call, not the build. Both packages stay whole:
+# org.jni_zero holds the helpers the library looks up as it loads (without them the app closes on the
+# first call or live).
 -keep class org.webrtc.** { *; }
+-keep class org.jni_zero.** { *; }
+# Named by the library, not shipped in it, never called (its own class loader hook).
+-dontwarn org.jni_zero.JniZeroJni
 -keepclasseswithmembernames,includedescriptorclasses class * { native <methods>; }
 
 # Crash reports and Play Console's Android vitals show real file names and lines (the mapping

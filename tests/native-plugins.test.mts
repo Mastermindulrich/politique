@@ -56,3 +56,9 @@ test("no function promises a plugin itself: it goes in a box", () => {
     assert.doesNotMatch(s, /then\(\([^)]*registerPlugin[^)]*\) => registerPlugin/, `${f}: resolve with { p } instead`);
   }
 });
+
+test("the shrunk Android app keeps what WebRTC's library looks up by name as it loads", () => {
+  // Without org.jni_zero the store build closed on the first call or live; debug builds did not.
+  const rules = readFileSync("mobile/android/app/proguard-rules.pro", "utf8");
+  for (const p of ["org.webrtc", "org.jni_zero"]) assert.match(rules, new RegExp(`^-keep class ${p.replace(".", "\\.")}\\.\\*\\* \\{ \\*; \\}`, "m"));
+});

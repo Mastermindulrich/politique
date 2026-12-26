@@ -16,6 +16,8 @@
 set -u
 APK="$1"
 OUT="$2"
+# Kept by name: "set --" further down reuses the positional ones.
+TEST_APK="${3:-}"
 PKG=com.politiqueci.app
 mkdir -p "$OUT"
 # aapt2 from the runner's Android SDK, when there is one.
@@ -723,11 +725,11 @@ OTHER_ANR=$(grep -E "ANR in " "$OUT/logcat.txt" | grep -v "ANR in $PKG" | sed -E
 [ -n "$OTHER_ANR" ] && note "other apps not responding during the run (not POLITIQUE): $OTHER_ANR"
 note "web view console errors: $(grep -c 'chromium.*Uncaught' "$OUT/logcat.txt")"
 
-if [ -n "${3:-}" ]; then
+if [ -n "$TEST_APK" ]; then
   note "== Video effects of calls and lives"
   # After the checks above: this ends the app's process and starts it again without a screen.
   adb logcat -c || true
-  adb install -r -t "$3" > "$OUT/install-test.txt" 2>&1 || fail "install of the test: $(tail -1 "$OUT/install-test.txt")"
+  adb install -r -t "$TEST_APK" > "$OUT/install-test.txt" 2>&1 || fail "install of the test: $(tail -1 "$OUT/install-test.txt")"
   timeout 240 adb shell am instrument -w -e class "$PKG.VideoEffectsTest" "$PKG.test/androidx.test.runner.AndroidJUnitRunner" 2>&1 | tr -d '\r' > "$OUT/effects.txt"
   adb logcat -d > "$OUT/effects-logcat.txt" 2>&1 || true
   grep -h "EffectsTest" "$OUT/effects-logcat.txt" | sed 's/.*EffectsTest *: //' | tee -a "$OUT/summary.txt"
