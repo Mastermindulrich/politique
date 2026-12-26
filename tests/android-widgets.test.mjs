@@ -38,3 +38,10 @@ test("the emulator runs the layout test of the widgets and the share sheet", () 
   assert.match(read("mobile/android/smoke/emulator-smoke.sh"), /\$PKG\.LayoutsTest/);
   assert.match(read("mobile/android/app/r8check-rules.pro"), /class com\.politiqueci\.app\.Widget\* /);
 });
+
+test("a face too old to draw is read again at once, in the browser and on Android", () => {
+  const web = read("lib/call-effects.ts"), phone = read(`${DIR}/VideoEffects.java`);
+  assert.match(web, /ts - this\.ptsAt >= FACE_KEPT\)\) \{/);
+  assert.match(phone, /ms - ptsAt >= FACE_KEPT\);/);
+  assert.equal(web.match(/FACE_KEPT = (\d+)/)[1], phone.match(/FACE_KEPT = (\d+)/)[1]);
+});
