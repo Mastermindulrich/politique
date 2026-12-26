@@ -11,6 +11,7 @@ import { useReaderZone } from "@/app/components/ui/rel-time";
 import { markConversationRead, sendMessage, toggleBlock } from "@/lib/actions";
 import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, pathsToSign, stickerOf } from "@/lib/dm-media";
 import { prepare, removeUploaded, signPaths, tooBig, upload } from "@/lib/dm-upload";
+import { newSendKey } from "@/lib/send-key";
 import { copyPath } from "@/lib/display-copy";
 import { t as dict } from "@/lib/i18n";
 import { errorText } from "@/lib/i18n-social";
@@ -95,8 +96,9 @@ const EDIT_WINDOW = 15 * 60_000;
 const reached = (at: string | null | undefined, iso: string) => Boolean(at && Date.parse(at) >= Date.parse(iso));
 
 /** A name for a message on screen before the server has given it one; never twice the same. */
-let tmpSeq = 0;
-const nextTmpId = () => `tmp-${Date.now()}-${++tmpSeq}`;
+const nextTmpId = () => `tmp-${newSendKey()}`;
+/** What tells the server that a second try is the same message. */
+const sendKeyOf = (tmp: Message) => tmp.id.slice("tmp-".length);
 
 /** A "sending…" copy that this stored row replaces. */
 const isEcho = (tmp: Message, row: Message) => tmp.id.startsWith("tmp-") && tmp.sender_id === row.sender_id && tmp.text === row.text && samePaths(tmp.media, row.media);
@@ -232,7 +234,6 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const [typing, setTyping] = useState<Record<string, Typing>>({});
   const [canVoice, setCanVoice] = useState(false);
-  const [sendingVoice, setSendingVoice] = useState(false);
   const channelRef = useRef<ReturnType<ReturnType<typeof supabaseBrowser>["channel"]> | null>(null);
   const lastTyping = useRef(0);
   const byId = new Map(members.map((m) => [m.id, m]));
@@ -648,7 +649,22 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const ready = drafts.filter((d) => d.status === "done" && d.att);
   const canSend = editing ? text.trim().length > 0 : !uploading && (text.trim().length > 0 || ready.length > 0);
 
-  async function sendVoice(note: VoiceNote | null) {
+  /** Voice notes on screen whose sound is not on the server yet. */
+  const toUpload = useRef(new Map<string, { note: VoiceNote; name: string; local: DmAttachment; peaks: ReturnType<typeof measurePeaks> }>());
+  /** The message with its voice note uploaded (once: a later retry finds it already there). */
+  async function uploaded(tmp: Message): Promise<Message> {
+    const v = toUpload.current.get(tmp.id);
+    if (!v) return tmp;
+    const base = await upload(conversationId, viewerId, { blob: v.note.blob, name: v.name, mime: v.note.mime, kind: "file" });
+    const att: DmAttachment = { ...v.local, ...base, peaks: (await v.peaks) ?? v.note.peaks };
+    toUpload.current.delete(tmp.id);
+    const full = { ...tmp, media: [att] };
+    setUrls((u) => ({ ...u, [att.path]: u[v.local.path] }));
+    setMessages((m) => m.map((x) => (x.id === tmp.id ? { ...x, media: full.media } : x)));
+    return full;
+  }
+
+  function sendVoice(note: VoiceNote | null) {
     signal("stop");
     // Never fail in silence: say why nothing was sent.
     if (!note) {
@@ -659,31 +675,19 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       setError(t.messages.voiceShort);
       return;
     }
-    setSendingVoice(true);
     setError(null);
-    try {
-      const ext = note.mime.includes("mp4") || note.mime.includes("aac") ? "m4a" : note.mime.includes("ogg") ? "ogg" : "webm";
-      // The bars come from the recorded sound itself, read while it uploads (lib/voice-peaks.ts).
-      const measured = measurePeaks(note.blob);
-      const base = await upload(conversationId, viewerId, { blob: note.blob, name: `vocal-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")}.${ext}`, mime: note.mime, kind: "file" });
-      const att: DmAttachment = { ...base, voice: true, duration: Math.round(note.duration * 10) / 10, peaks: (await measured) ?? note.peaks };
-      setUrls((u) => ({ ...u, [att.path]: URL.createObjectURL(note.blob) }));
-      const tmp: Message = { id: nextTmpId(), conversation_id: conversationId, sender_id: viewerId, text: "", media: [att], created_at: new Date().toISOString(), deleted_at: null };
-      setMessages((m) => [...m, tmp]);
-      const r = await sendMessage(conversationId, "", [att]).catch(() => ({ ok: false as const, error: "network" }));
-      if (!r.ok) {
-        setMessages((m) => m.filter((x) => x.id !== tmp.id));
-        void removeUploaded(att.path);
-        setError(errorText(r.error, lang, t.common.error));
-        return;
-      }
-      const id = r.data!.id;
-      setMessages((m) => (m.some((x) => x.id === id) ? m.filter((x) => x.id !== tmp.id) : m.map((x) => (x.id === tmp.id ? { ...x, id } : x))));
-    } catch {
-      setError(t.messages.uploadFailed);
-    } finally {
-      setSendingVoice(false);
-    }
+    const ext = note.mime.includes("mp4") || note.mime.includes("aac") ? "m4a" : note.mime.includes("ogg") ? "ogg" : "webm";
+    const name = `vocal-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")}.${ext}`;
+    // On screen at once, playing from the phone, like a photo or a text: it goes up behind, and if
+    // the network fails it stays there with "Not sent, retry" instead of being lost.
+    const id = nextTmpId();
+    const local: DmAttachment = { type: "file", path: id, name, size: note.blob.size, mime: note.mime, voice: true, duration: Math.round(note.duration * 10) / 10, peaks: note.peaks };
+    setUrls((u) => ({ ...u, [id]: URL.createObjectURL(note.blob) }));
+    // The bars come from the recorded sound itself, read while it uploads (lib/voice-peaks.ts).
+    toUpload.current.set(id, { note, name, local, peaks: measurePeaks(note.blob) });
+    const tmp: Message = { id, conversation_id: conversationId, sender_id: viewerId, text: "", media: [local], created_at: new Date().toISOString(), deleted_at: null };
+    setMessages((m) => [...m, tmp]);
+    deliver(tmp);
   }
 
   const voice = useVoiceRecorder((note) => void sendVoice(note));
@@ -713,17 +717,28 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
    * hands the words back through `refused`.
    */
   function deliver(tmp: Message, refused?: () => void) {
+    // A tap on "retry" while the connection coming back already sends it.
+    if (leaving.current.has(tmp.id)) return;
+    leaving.current.add(tmp.id);
     setUnsent((u) => { if (!(tmp.id in u)) return u; const n = { ...u }; delete n[tmp.id]; return n; });
     start(async () => {
-      const r = await sendMessage(conversationId, tmp.text, (tmp.media ?? []) as DmMedia[], tmp.reply_to ?? null, tmp.mentions ?? []).catch(() => ({ ok: false as const, error: "network" }));
+      let msg = tmp;
+      const r = await uploaded(tmp)
+        .then((full) => {
+          msg = full;
+          return sendMessage(conversationId, msg.text, (msg.media ?? []) as DmMedia[], msg.reply_to ?? null, msg.mentions ?? [], sendKeyOf(msg));
+        })
+        .catch(() => ({ ok: false as const, error: "network" }));
+      leaving.current.delete(tmp.id);
       if (!r.ok) {
         haptic("error");
         if (r.error === "network") {
-          setUnsent((u) => ({ ...u, [tmp.id]: tmp }));
+          setUnsent((u) => ({ ...u, [tmp.id]: msg }));
           return;
         }
         setError(errorText(r.error, lang, t.common.error));
         setMessages((m) => m.filter((x) => x.id !== tmp.id));
+        for (const a of attachmentsOf(msg.media)) if (a.voice) void removeUploaded(a.path);
         refused?.();
         return;
       }
@@ -731,6 +746,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
       setMessages((m) => (m.some((x) => x.id === id) ? m.filter((x) => x.id !== tmp.id) : m.map((x) => (x.id === tmp.id ? { ...x, id } : x))));
     });
   }
+  const leaving = useRef(new Set<string>());
   const unsentRef = useRef(unsent);
   unsentRef.current = unsent;
   // Back online: what did not leave goes now, in the order it was written.
@@ -745,11 +761,14 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Leaving with words that never left: they wait in the message box of this conversation.
   useEffect(() => () => {
-    const lost = Object.values(unsentRef.current).filter((m) => m.text.trim()).map((m) => m.text.trim());
+    // Still on screen only: one whose stored copy came in did arrive, and one let go was let go.
+    const shown = new Set(messagesRef.current.map((m) => m.id));
+    const lost = Object.values(unsentRef.current).filter((m) => shown.has(m.id) && m.text.trim()).map((m) => m.text.trim());
     if (lost.length) setDraft(conversationId, [...lost, getDraft(conversationId)].filter((x) => x.trim()).join("\n"));
   }, [conversationId]);
   function dropUnsent(id: string) {
     haptic("light");
+    toUpload.current.delete(id);
     setUnsent((u) => { const n = { ...u }; delete n[id]; return n; });
     setMessages((m) => m.filter((x) => x.id !== id));
   }
@@ -762,12 +781,16 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     send();
   });
 
+  const spent = useRef(false);
+  spent.current = false;
   function send() {
-    if (!canSend) return;
+    // Two taps before the screen has redrawn (a busy phone) both see the same words: once is enough.
+    if (!canSend || spent.current) return;
     if (editing) {
       void saveEdit();
       return;
     }
+    spent.current = true;
     haptic("light");
     const body = text.trim();
     const media = ready.map((d) => d.att!);
@@ -923,17 +946,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     setReplyTo(null);
     const tmp: Message = { id: nextTmpId(), conversation_id: conversationId, sender_id: viewerId, text: "", media: [item], created_at: new Date().toISOString(), deleted_at: null, reply_to: quoted?.id ?? null };
     setMessages((m) => [...m, tmp]);
-    start(async () => {
-      const r = await sendMessage(conversationId, "", [item], quoted?.id).catch(() => ({ ok: false as const, error: "network" }));
-      if (!r.ok) {
-        setError(errorText(r.error, lang, t.common.error));
-        setMessages((m) => m.filter((x) => x.id !== tmp.id));
-        setReplyTo(quoted);
-        return;
-      }
-      const id = r.data!.id;
-      setMessages((m) => (m.some((x) => x.id === id) ? m.filter((x) => x.id !== tmp.id) : m.map((x) => (x.id === tmp.id ? { ...x, id } : x))));
-    });
+    deliver(tmp, () => setReplyTo((r) => r ?? quoted));
   }
 
   /** Put an emoji where the cursor was. On phones the keyboard stays closed while the panel is open. */
@@ -1505,8 +1518,8 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
                 {panel && touch ? <KeyboardIcon /> : <I.smile className="h-[22px] w-[22px]" />}
               </button>
               {canVoice && !editing && !text.trim() && !drafts.length ? (
-                <button type="button" aria-label={t.messages.record} onPointerDown={(e) => e.preventDefault()} onClick={startVoice} disabled={sendingVoice} className="relative mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full text-green-deep transition before:absolute before:-inset-1 before:content-[''] hover:bg-green-soft active:scale-90">
-                  {sendingVoice ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-green/30 border-t-green" /> : <I.mic className="h-[22px] w-[22px]" />}
+                <button type="button" aria-label={t.messages.record} onPointerDown={(e) => e.preventDefault()} onClick={startVoice} className="relative mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full text-green-deep transition before:absolute before:-inset-1 before:content-[''] hover:bg-green-soft active:scale-90">
+                  <I.mic className="h-[22px] w-[22px]" />
                 </button>
               ) : (
                 <button type="submit" aria-label={editing ? t.messages.saveEdit : t.messages.send} onPointerDown={(e) => e.preventDefault()} disabled={!canSend} className="send-pop relative mb-[5px] flex h-9 w-9 flex-none items-center justify-center rounded-full bg-green text-white shadow-sm transition before:absolute before:-inset-1 before:content-[''] active:scale-90 disabled:bg-green/40">

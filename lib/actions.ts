@@ -3,6 +3,7 @@
 import { revokeApple } from "@/lib/apple-revoke";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
+import { messageIdFor, TAKEN } from "@/lib/app-messages";
 import { answerSummons, summons } from "@/lib/assistant";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
@@ -572,7 +573,11 @@ const dmGif = z.object({
   title: z.string().max(140).optional(),
 });
 
-export async function sendMessage(conversationId: string, text: string, media: DmMedia[] = [], replyTo?: string | null, mentions: string[] = []): Promise<Result<{ id: string }>> {
+/**
+ * `key` is the name the message got on the phone when it was written (lib/send-key.ts): the same
+ * key sent again, because the answer to the first try was lost, is the same message, not a second.
+ */
+export async function sendMessage(conversationId: string, text: string, media: DmMedia[] = [], replyTo?: string | null, mentions: string[] = [], key?: string): Promise<Result<{ id: string }>> {
   const viewer = await viewerOrFail();
   // Photos and files (up to 10), or exactly one sticker or one GIF.
   const parsed = z.union([z.array(dmAttachment).max(DM_MAX_FILES), z.tuple([dmSticker]), z.tuple([dmGif])]).safeParse(media);
@@ -582,9 +587,11 @@ export async function sendMessage(conversationId: string, text: string, media: D
   if (parsed.data.some((m) => "path" in m && (!m.path.startsWith(prefix) || m.path.slice(prefix.length).includes("/")))) return { ok: false, error: "invalid" };
   if (!text.trim() && !parsed.data.length) return { ok: false, error: "empty" };
   const supabase = await createClient();
+  const mine = messageIdFor(viewer.id, conversationId, key);
   const { data, error } = await supabase
     .from("messages")
     .insert({
+      ...(mine ? { id: mine } : {}),
       conversation_id: conversationId,
       sender_id: viewer.id,
       text: text.trim().slice(0, 4000),
@@ -601,6 +608,7 @@ export async function sendMessage(conversationId: string, text: string, media: D
     })
     .select("id")
     .single();
+  if (mine && error?.code === TAKEN) return { ok: true, data: { id: mine } }; // it had arrived
   if (error) {
     // The database refused. When it is because one of the two blocked the other (dm_open,
     // migration 0027), say so; anything else stays a plain error.

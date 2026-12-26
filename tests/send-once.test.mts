@@ -1,0 +1,58 @@
+// A message sent again because the answer to the first try was lost must not arrive twice, a slow
+// database must not empty the sitemap, and nothing on the way may drop the key that makes it safe.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { messageIdFor } from "@/lib/app-messages";
+import { newSendKey } from "@/lib/send-key";
+import { withRetries } from "@/lib/with-retries";
+
+const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+const uid = "11111111-1111-4111-8111-111111111111";
+const cid = "22222222-2222-4222-8222-222222222222";
+
+test("a message's name is one the server accepts, and never the same twice", () => {
+  const keys = Array.from({ length: 200 }, newSendKey);
+  assert.equal(new Set(keys).size, 200);
+  assert.ok(keys.every((k) => messageIdFor(uid, cid, k)));
+});
+
+test("phones without crypto.randomUUID get a valid name too", () => {
+  const real = crypto.randomUUID;
+  Object.defineProperty(crypto, "randomUUID", { value: undefined, configurable: true });
+  try {
+    const k = newSendKey();
+    assert.match(k, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  } finally {
+    Object.defineProperty(crypto, "randomUUID", { value: real, configurable: true });
+  }
+});
+
+test("the same key is the same message; another member or conversation is not", () => {
+  const k = newSendKey();
+  assert.equal(messageIdFor(uid, cid, k), messageIdFor(uid, cid, k));
+  assert.notEqual(messageIdFor(uid, cid, k), messageIdFor(cid, cid, k));
+  assert.notEqual(messageIdFor(uid, cid, k), messageIdFor(uid, uid, k));
+});
+
+test("every message the page sends carries its key", () => {
+  const chat = read("app/(app)/messages/[id]/chat.tsx");
+  // One way out for texts, photos, voice notes, stickers and GIFs: deliver(), with the key.
+  assert.equal(chat.match(/\bsendMessage\(/g)?.length, 1);
+  assert.match(chat, /sendMessage\([^\n]*sendKeyOf\(msg\)\)/);
+  assert.match(read("app/components/share/send-to-chat.tsx"), /sendToChats\([^\n]*sending\.current\.key\)/);
+  assert.match(read("lib/share-actions.ts"), /sendMessage\([^\n]*, key\)/);
+});
+
+test("a read that fails is tried again, and gives up with its error", async () => {
+  let n = 0;
+  assert.equal(await withRetries(async () => { if (++n < 3) throw new Error("slow"); return "ok"; }, [1, 1]), "ok");
+  assert.equal(n, 3);
+  await assert.rejects(withRetries(async () => { throw new Error("down"); }, [1]), /down/);
+});
+
+test("the sitemap never answers with a short list when the database is slow", () => {
+  const s = read("app/sitemap.ts");
+  assert.match(s, /officials\.error \?\? jobs\.error/);
+  assert.match(s, /NEXT_PHASE !== "phase-production-build"\) throw/);
+});
