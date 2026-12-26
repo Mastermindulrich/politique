@@ -233,20 +233,37 @@ public class VideoEffectsTest {
         show(look("face", "crown"));
         int[] p = null;
         for (int i = 0; i < 4; i++) p = draw(270);
-        // Gold above the forehead (website.json gives the top of the face at 207, 88), nothing by the chin.
-        int gold = 0, chin = 0;
-        for (int y = 40; y < 80; y++) {
-            for (int x = 170; x < 245; x++) {
-                int c = p[y * w + x];
-                if (Color.red(c) > 170 && Color.green(c) > 120 && Color.blue(c) < 140 && Color.red(c) - Color.blue(c) > 80) gold++;
-            }
-        }
+        int gold = gold(p), chin = 0;
         for (int y = 200; y < 215; y++) {
             for (int x = 190; x < 215; x++) chin += Math.abs(Color.green(p[y * w + x]) - Color.green(photo.getPixel(x, y)));
         }
         Log.i(TAG, "gold points " + gold + ", chin changed by " + chin / 375.0);
         assertTrue("a crown above the forehead: " + gold, gold > 600);
         assertTrue("the chin is untouched: " + chin / 375.0, chin / 375.0 < 12);
+    }
+
+    /** A phone that stalls between two pictures: the crown must not blink off on either of the next ones. */
+    @Test
+    public void theCrownStaysWhenThePhoneStalls() throws Exception {
+        show(look("face", "crown"));
+        for (int i = 0; i < 4; i++) draw(0);
+        for (int i = 0; i < 4; i++) {
+            Thread.sleep(450);
+            int gold = gold(draw(0));
+            assertTrue("a crown on picture " + i + " after a stall: " + gold, gold > 600);
+        }
+    }
+
+    /** Gold points above the forehead (website.json gives the top of the face at 207, 88). */
+    private int gold(int[] p) {
+        int gold = 0;
+        for (int y = 40; y < 80; y++) {
+            for (int x = 170; x < 245; x++) {
+                int c = p[y * w + x];
+                if (Color.red(c) > 170 && Color.green(c) > 120 && Color.blue(c) < 140 && Color.red(c) - Color.blue(c) > 80) gold++;
+            }
+        }
+        return gold;
     }
 
     @Test

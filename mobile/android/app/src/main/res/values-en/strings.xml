@@ -35,6 +35,8 @@
     <string name="w_papers">My documents</string>
     <string name="w_pharmacies">On-duty pharmacies</string>
     <string name="w_pharmacies_none">This week\'s list is not out yet.</string>
+    <string name="w_pharmacies_over">The on-duty week shown here is over. The new list will appear as soon as the phone is connected.</string>
+    <string name="w_updated">updated %1$s</string>
     <string name="w_call">Call</string>
     <string name="w_alerts_none">No alert right now</string>
     <string name="w_alerts_empty">Outages, floods, closed roads show up here as soon as they are published.</string>

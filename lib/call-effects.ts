@@ -381,6 +381,8 @@ type Pt = { x: number; y: number };
 const OUT_LONG = 960;
 /** Long side of the small copy the blurs and the face and background models work on. */
 const SMALL_LONG = 320;
+/** How long a face that is no longer found keeps its effect, in ms (VideoEffects.java too). */
+const FACE_KEPT = 400;
 
 /** iPhone and Mac Safari run MediaPipe more reliably on the processor than on the graphics chip. */
 function preferCpu() {
@@ -847,7 +849,9 @@ export class EffectsEngine {
       this.parts.clear();
     }
     const faceOn = s.face !== "none" && this.face;
-    if (faceOn && (this.frameNo % 2 === 0 || !this.pts)) {
+    // A position too old to draw is read again at once: without it a picture that took long (a busy
+    // phone, a page in the background) made the crown blink off on the next one.
+    if (faceOn && (this.frameNo % 2 === 0 || !this.pts || ts - this.ptsAt >= FACE_KEPT)) {
       try {
         const r = this.face!.detectForVideo(small, ts);
         const lm = r.faceLandmarks?.[0];
@@ -860,7 +864,7 @@ export class EffectsEngine {
         console.warn("effects: face tracking failed", e);
       }
     }
-    const pts = faceOn && this.pts && ts - this.ptsAt < 400 ? this.pts : null;
+    const pts = faceOn && this.pts && ts - this.ptsAt < FACE_KEPT ? this.pts : null;
     if (!pts) this.expr = NO_EXPR;
 
     gl.activeTexture(gl.TEXTURE0);

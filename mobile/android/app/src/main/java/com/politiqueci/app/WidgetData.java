@@ -17,6 +17,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.TimeZone;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
@@ -43,15 +44,70 @@ final class WidgetData {
         return ctx.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
-    /** The last answer, or null (never fetched, signed out, unreadable). */
+    /**
+     * The last answer without what is over since (WidgetRules), or null (never fetched, signed out,
+     * unreadable).
+     */
     static JSONObject cached(Context ctx) {
         String body = prefs(ctx).getString(KEY_BODY, null);
         if (body == null) return null;
         try {
-            return new JSONObject(body);
+            return current(new JSONObject(body), at(ctx), System.currentTimeMillis());
         } catch (Exception e) {
             return null;
         }
+    }
+
+    /** When the answer shown was given, 0 when unknown. */
+    static long at(Context ctx) {
+        return prefs(ctx).getLong(KEY_AT, 0);
+    }
+
+    /** The answer as it stands now: pharmacies no longer on duty and finished alerts leave, days left are counted again. */
+    static JSONObject current(JSONObject data, long at, long now) throws JSONException {
+        JSONArray pharmacies = data.optJSONArray("pharmacies");
+        if (pharmacies != null) {
+            JSONArray on = new JSONArray();
+            for (int i = 0; i < pharmacies.length(); i++) {
+                JSONObject p = pharmacies.optJSONObject(i);
+                if (p != null && WidgetRules.inForce(text(p, "until"), now)) on.put(p);
+            }
+            // "Not published yet" would be wrong: the phone simply has not seen the new list.
+            if (on.length() == 0 && pharmacies.length() > 0) data.put("pharmaciesOver", true);
+            data.put("pharmacies", on);
+        }
+        JSONArray alerts = data.optJSONArray("alerts");
+        if (alerts != null) {
+            JSONArray on = new JSONArray();
+            for (int i = 0; i < alerts.length(); i++) {
+                JSONObject a = alerts.optJSONObject(i);
+                if (a != null && WidgetRules.running(moment(text(a, "ends")), now)) on.put(a);
+            }
+            data.put("alerts", on);
+        }
+        JSONObject reminder = data.optJSONObject("reminder");
+        if (reminder != null) reminder.put("days", WidgetRules.daysLeft(reminder.optInt("days", 0), at, now));
+        return data;
+    }
+
+    /** "2026-12-26T09:00:00+00:00" (the site writes UTC) as milliseconds, 0 when empty or unreadable. */
+    private static long moment(String iso) {
+        if (iso.length() < 19) return 0;
+        try {
+            SimpleDateFormat in = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
+            in.setTimeZone(TimeZone.getTimeZone("UTC"));
+            Date d = in.parse(iso.substring(0, 19));
+            return d == null ? 0 : d.getTime();
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    /** "Mis à jour il y a 2 j" when the phone has not reached the site for hours, else empty. */
+    static String age(Context ctx, Context text) {
+        long at = at(ctx);
+        if (!WidgetRules.old(at, System.currentTimeMillis())) return "";
+        return text.getString(R.string.w_updated, since(text, at));
     }
 
     static int state(Context ctx) {
@@ -64,10 +120,13 @@ final class WidgetData {
         return prefs(ctx).getLong(KEY_TRIED, 0);
     }
 
-    /** Asks the server. Runs on a background thread. True when what the widgets show may have changed. */
+    /** Asks the server. Runs on a background thread. False when it gave no usable answer: worth asking again. */
     static boolean fetch(Context ctx) {
         prefs(ctx).edit().putLong(KEY_TRIED, System.currentTimeMillis()).apply();
-        if (!Shared.signedIn(ctx)) return clear(ctx);
+        if (!Shared.signedIn(ctx)) {
+            clear(ctx);
+            return true;
+        }
         Shared.Response r = Shared.get(ctx, "/api/app/widget", 12000);
         if (r.code == 401) {
             // The token is no longer accepted (signed out elsewhere, account closed): nothing of the account stays.
@@ -89,13 +148,10 @@ final class WidgetData {
         return true;
     }
 
-    /** True when there was something to forget. */
-    static boolean clear(Context ctx) {
-        boolean had = prefs(ctx).contains(KEY_BODY);
+    static void clear(Context ctx) {
         prefs(ctx).edit().remove(KEY_BODY).remove(KEY_AT).apply();
         File[] files = dir(ctx).listFiles();
         if (files != null) for (File f : files) f.delete();
-        return had;
     }
 
     // ---------------------------------------------------------------------------------------
@@ -185,12 +241,13 @@ final class WidgetData {
 
     /** "il y a 3 h" */
     static String ago(Context text, String iso) {
+        long at = moment(iso);
+        return at == 0 ? "" : since(text, at);
+    }
+
+    private static String since(Context text, long at) {
         try {
-            String s = iso.length() > 19 ? iso.substring(0, 19) : iso;
-            SimpleDateFormat in = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
-            in.setTimeZone(TimeZone.getTimeZone("UTC"));
-            Date d = in.parse(s);
-            if (d == null) return "";
+            Date d = new Date(at);
             Locale l = text.getResources().getConfiguration().getLocales().get(0);
             Locale before = Locale.getDefault();
             // DateUtils words its answer in the default locale; ask in the member's language.

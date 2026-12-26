@@ -120,6 +120,9 @@ public class ShareActivity extends Activity {
             Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
             v.setPadding(bars.left, bars.top, bars.right, 0);
             sheet.setPadding(sheet.getPaddingLeft(), sheet.getPaddingTop(), sheet.getPaddingRight(), pad + Math.max(bars.bottom, ime.bottom));
+            keyboard = ime.bottom > bars.bottom;
+            inset = bars.top + Math.max(bars.bottom, ime.bottom);
+            fit();
             return WindowInsetsCompat.CONSUMED;
         });
 
@@ -146,6 +149,7 @@ public class ShareActivity extends Activity {
             input.setHint(text.getString(R.string.share_note_hint));
             input.setMinLines(2);
             input.setMaxLines(4);
+            input.setOnFocusChangeListener((v, on) -> fit());
             setUpChooser();
         } else {
             post.setText(text.getString(R.string.sc_post));
@@ -210,12 +214,53 @@ public class ShareActivity extends Activity {
     // Where it goes: the feed, or up to five chats and groups
     // ---------------------------------------------------------------------------------------
 
+    /** The keyboard is open, and what it (or the navigation bar) and the status bar take of the screen. */
+    private boolean keyboard;
+    private int inset;
+
+    private void fit() {
+        View root = findViewById(R.id.share_scrim);
+        int height = root.getRootView().getHeight();
+        if (chooser && height > 0) fit(root, keyboard, height - inset, !photos.isEmpty());
+    }
+
+    /**
+     * A small phone leaves about half its screen above the keyboard: the note, the photos and the
+     * chats do not fit together there. As in WhatsApp, what is being written stays and the rest
+     * waits for the keyboard to close: the chats while the note is typed, the note and the photos
+     * while a chat is searched. `room` is the height left, in pixels.
+     */
+    static void fit(View root, boolean keyboard, int room, boolean photos) {
+        View note = root.findViewById(R.id.share_text);
+        float dp = root.getResources().getDisplayMetrics().density;
+        float scale = Math.max(1f, root.getResources().getConfiguration().fontScale);
+        boolean tight = keyboard && room < 520 * dp * scale;
+        boolean writing = tight && note.hasFocus();
+        boolean searching = tight && root.findViewById(R.id.share_search).hasFocus();
+        show(root.findViewById(R.id.share_targets), !writing);
+        show(note, !searching);
+        show(root.findViewById(R.id.share_photos), photos && !searching);
+        // What gets shorter when even that is too tall: the list when it is there, else the note.
+        LinearLayout.LayoutParams p = (LinearLayout.LayoutParams) note.getLayoutParams();
+        float weight = writing ? 1 : 0;
+        if (p.weight != weight) {
+            p.weight = weight;
+            note.setLayoutParams(p);
+        }
+    }
+
+    private static void show(View v, boolean on) {
+        int want = on ? View.VISIBLE : View.GONE;
+        if (v.getVisibility() != want) v.setVisibility(want);
+    }
+
     private void setUpChooser() {
         findViewById(R.id.share_targets).setVisibility(View.VISIBLE);
         ((TextView) findViewById(R.id.share_to_label)).setText(text.getString(R.string.share_to));
         list = findViewById(R.id.share_list);
         EditText search = findViewById(R.id.share_search);
         search.setHint(text.getString(R.string.share_search));
+        search.setOnFocusChangeListener((v, on) -> fit());
         search.addTextChangedListener(
             new TextWatcher() {
                 @Override

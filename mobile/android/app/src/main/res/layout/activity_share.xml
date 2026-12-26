@@ -90,10 +90,14 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- The weights below never make anything taller (the sheet wraps its content): when the
+             sheet is taller than what the keyboard leaves of a small screen, they say what gets
+             shorter and scrolls, so the error line and the footer stay in sight. -->
         <EditText
             android:id="@+id/share_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:layout_marginTop="6dp"
             android:background="@null"
             android:gravity="top|start"
@@ -126,6 +130,7 @@
             android:id="@+id/share_targets"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:layout_marginTop="8dp"
             android:orientation="vertical"
             android:visibility="gone">
@@ -163,6 +168,7 @@
                 android:id="@+id/share_list_scroll"
                 android:layout_width="match_parent"
                 android:layout_height="248dp"
+                android:layout_weight="1"
                 android:layout_marginTop="6dp"
                 android:fadeScrollbars="true">
 

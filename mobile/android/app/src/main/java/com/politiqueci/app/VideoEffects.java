@@ -179,6 +179,10 @@ final class VideoEffects {
             String result = err;
             main.post(() -> {
                 if (n == asked && result == null) {
+                    // Picked again after the graphics chip refused the last one: tried again. Without this the
+                    // page showed the effect as on while the plain picture went out, the room behind included.
+                    failures = 0;
+                    broken = false;
                     look = k;
                     tag = o.optString("tag", "");
                 }
@@ -328,7 +332,7 @@ final class VideoEffects {
 
     /** The graphics chip refused several pictures in a row: the plain camera goes out again. */
     private volatile boolean broken;
-    private int failures;
+    private volatile int failures;
     /** Tells the page the effects stopped (main thread). */
     @Nullable Runnable onFail;
 
@@ -366,6 +370,8 @@ final class VideoEffects {
     private final FaceArt.Expr expr = new FaceArt.Expr();
     @Nullable private double[] pts;
     private long ptsAt, lastMs, frameNo;
+    /** How long a face that is no longer found keeps its effect, in ms (as lib/call-effects.ts). */
+    private static final long FACE_KEPT = 400;
     private String lastFace = "none";
     /** How long the person mask takes on this phone, in ms (moving average): a slow phone reuses it for a frame or two. */
     private double maskCost;
@@ -479,8 +485,9 @@ final class VideoEffects {
             // A slow phone keeps the last mask for a frame or two instead of sending fewer images.
             int every = maskCost > 45 ? 3 : maskCost > 24 ? 2 : 1;
             boolean newMask = k.background != 0 && segmenter != null && (mask == null || frameNo % every == 0);
-            // The face every other frame, kept and steadied in between.
-            boolean newFace = face && faces != null && (frameNo % 2 == 0 || pts == null);
+            // The face every other frame, kept and steadied in between. A place too old to draw is read
+            // again at once: without it a picture that took long made the crown blink off on the next one.
+            boolean newFace = face && faces != null && (frameNo % 2 == 0 || pts == null || ms - ptsAt >= FACE_KEPT);
             if (newMask || newFace) {
                 readSmall(sw, sh);
                 if (newMask) readMask(sw, sh, ms);
@@ -493,7 +500,7 @@ final class VideoEffects {
             if (mask == null || (k.background == 2 && !loadBackground(k))) throw new IllegalStateException("no outline or no picture");
             bg = k.background;
         }
-        if (face && pts != null && ms - ptsAt < 400) seen = pts;
+        if (face && pts != null && ms - ptsAt < FACE_KEPT) seen = pts;
         else expr.clear();
 
         boolean drawn = drawFace(k.face, seen, w, h, ms);
