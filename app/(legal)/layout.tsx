@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SocialLinks } from "../components/social-links";
 import { Wordmark } from "../components/wordmark";
 import { getLang } from "@/lib/lang";
 import { site } from "@/lib/content";
@@ -26,10 +27,13 @@ export default async function LegalLayout({ children }: { children: React.ReactN
       </header>
       <main className="mx-auto max-w-3xl px-4 pt-10 pb-[calc(env(safe-area-inset-bottom)+2.5rem)] sm:pt-14">{children}</main>
       <footer className="border-t border-line [html.in-app_&]:hidden">
-        <p className="mx-auto max-w-3xl px-4 py-6 text-[13px] text-muted">
-          © {new Date().getFullYear()} POLITIQUE ·{" "}
-          <a href={`mailto:${site.contact}`} className="hover:underline">{site.contact}</a>
-        </p>
+        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-4 text-[13px] text-muted">
+          <p>
+            © {new Date().getFullYear()} POLITIQUE ·{" "}
+            <a href={`mailto:${site.contact}`} className="hover:underline">{site.contact}</a>
+          </p>
+          <SocialLinks lang={lang} />
+        </div>
       </footer>
     </div>
   );
