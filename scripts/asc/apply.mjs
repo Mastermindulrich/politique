@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { api, all, log } from "./lib.mjs";
 import { APP_ID, state } from "./read.mjs";
 import { ensureVersion, target } from "./version.mjs";
+import { clipCard } from "./clip.mjs";
 
 const here = (p) => new URL(p, import.meta.url);
 const listing = JSON.parse(readFileSync(here("./listing.json"), "utf8"));
@@ -81,6 +82,8 @@ export async function apply({ submit, check }) {
   });
   await step("price free", async () => { try { await api(`/v1/apps/${APP_ID}/appPriceSchedule`); console.log("  already set"); } catch { await pricing(); } });
   await step("availability (all but China mainland)", async () => { try { await api(`/v1/apps/${APP_ID}/appAvailabilityV2`); console.log("  already set"); } catch { await availability(); } });
+
+  if (target.build) await step("app clip card", () => clipCard(version));
 
   log("problems", problems);
   if (check) { await step("submission check (not submitted)", () => submitForReview(s.version.id, { dryRun: true })); log("problems after check", problems); return; }
