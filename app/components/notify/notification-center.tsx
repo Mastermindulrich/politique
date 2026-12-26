@@ -6,7 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { messagePreview } from "@/lib/dm-media";
 import { describe, hrefFor, type Lang, type NotifType } from "@/lib/notify";
 import { loadDetails } from "@/lib/notify-detail";
-import { type ForegroundPush, clearDelivered, initNative, isNativeApp, setNativeBadge } from "@/lib/native";
+import { isSeen, POST_NEWS, postsOnScreen } from "@/lib/seen";
+import { type ForegroundPush, clearDelivered, clearReadDelivered, initNative, isNativeApp, setNativeBadge } from "@/lib/native";
 import { forgetDevice, registerWorker, syncPush } from "@/lib/push-client";
 import { browserClient } from "@/lib/supabase/lazy";
 import { onSignedOut, realtimeAuthReady } from "@/lib/supabase/realtime-auth";
@@ -19,6 +20,8 @@ type Row = { id: string; user_id: string; actor_id: string | null; type: NotifTy
 type Toast = { id: string; title: string; body: string; href: string; avatar: string | null; name: string; type: NotifType };
 
 const TOAST_MS = 6000;
+/** How long something stays in front of the member before it counts as seen. */
+const SEEN_MS = 1000;
 
 /**
  * Messages have reached this phone or browser: the senders' second tick (migration 0026). Once
@@ -241,23 +244,96 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
     };
   }, [viewerId, show, router]);
 
+  // What the unread notifications are about, to know when the member has it in front of them
+  // (lib/seen.ts). Read again when their number changes: most pages then cost no request at all.
+  const waiting = useRef<{ count: number; rows: (Row & { href: string })[] }>({ count: 0, rows: [] });
+  const seeing = useRef(false);
+  const see = useCallback(async () => {
+    const count = unreadStore.get().notifications;
+    if (!count) waiting.current = { count: 0, rows: [] };
+    // The Notifications page marks everything read itself.
+    if (!count || seeing.current || path.current === "/notifications" || document.visibilityState !== "visible") return;
+    seeing.current = true;
+    try {
+      const supabase = await browserClient();
+      if (waiting.current.count !== count) {
+        const { data, error } = await supabase.from("notifications").select("id, user_id, actor_id, type, post_id, ref_id").eq("user_id", viewerId).is("read_at", null).neq("type", "message").order("created_at", { ascending: false }).limit(200);
+        if (error) return;
+        const rows = (data ?? []) as Row[];
+        const actors = Array.from(new Set(rows.filter((r) => r.type === "follow" && r.actor_id).map((r) => r.actor_id as string)));
+        const [details, people] = await Promise.all([
+          loadDetails(supabase, rows),
+          actors.length ? supabase.from("profiles").select("id, handle").in("id", actors) : Promise.resolve({ data: [] }),
+        ]);
+        const handle = new Map(((people.data ?? []) as { id: string; handle: string }[]).map((p) => [p.id, p.handle]));
+        waiting.current = { count, rows: rows.map((r) => ({ ...r, href: hrefFor({ ...r, actorHandle: r.actor_id ? handle.get(r.actor_id) : null, refHref: r.ref_id ? details.get(r.ref_id)?.href : null }) })) };
+      }
+      const shown = waiting.current.rows.some((r) => POST_NEWS.includes(r.type)) ? postsOnScreen() : undefined;
+      const seen = waiting.current.rows.filter((r) => isSeen(r, r.href, location.href, shown));
+      if (!seen.length) return;
+      const { error } = await supabase.from("notifications").update({ read_at: new Date().toISOString() }).in("id", seen.map((r) => r.id)).is("read_at", null);
+      if (error) return;
+      waiting.current = { count: -1, rows: [] };
+      await refreshRef.current();
+      void clearReadDelivered(supabase);
+    } catch {
+      /* no network: seen again at the next page */
+    } finally {
+      seeing.current = false;
+    }
+  }, [viewerId]);
+
+  useEffect(() => {
+    let timer = 0;
+    const later = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => void see(), SEEN_MS);
+    };
+    later();
+    // The page under the finger scrolls inside its own box on some screens: listen on the way down.
+    document.addEventListener("scroll", later, { capture: true, passive: true });
+    document.addEventListener("visibilitychange", later);
+    window.addEventListener("hashchange", later);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("scroll", later, { capture: true });
+      document.removeEventListener("visibilitychange", later);
+      window.removeEventListener("hashchange", later);
+    };
+  }, [see, pathname, unread.notifications]);
+
+  // In the apps, what was read elsewhere, or is on screen again after the phone was put away, leaves
+  // the phone's notification list when the app opens or comes back.
+  const tidy = useCallback(() => {
+    const here = path.current;
+    if (here === "/notifications") void clearDelivered((_, type) => type !== "message");
+    else if (here.startsWith("/messages/")) void clearDelivered((url) => url === here || url.startsWith(`${here}?`));
+    if (isNativeApp()) void browserClient().then((supabase) => clearReadDelivered(supabase)).catch(() => {});
+  }, []);
+
   // Phones pause the live connection in the background: recount when the page comes back, and
   // whatever arrived meanwhile has now reached this device.
   useEffect(() => {
     delivered();
+    // Later than the first paint: the app's own plugins are awake by then.
+    const first = window.setTimeout(tidy, 3000);
     const onVisible = () => {
       if (document.visibilityState !== "visible") return;
       void refresh();
       delivered();
+      tidy();
+      // The list is on screen: it takes in, and marks read, what arrived meanwhile.
+      if (path.current === "/notifications") router.refresh();
     };
     const onOnline = () => void refresh();
     document.addEventListener("visibilitychange", onVisible);
     window.addEventListener("online", onOnline);
     return () => {
+      window.clearTimeout(first);
       document.removeEventListener("visibilitychange", onVisible);
       window.removeEventListener("online", onOnline);
     };
-  }, [refresh]);
+  }, [refresh, tidy, router]);
 
   // Opening a page clears its badge locally; the server marks rows read.
   useEffect(() => {

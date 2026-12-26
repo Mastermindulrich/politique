@@ -11,6 +11,7 @@
  */
 
 import type { PushState } from "./push-client";
+import type { Db } from "./supabase/schema";
 
 type Platform = "android" | "ios";
 type CapGlobal = {
@@ -381,6 +382,43 @@ export async function clearDelivered(match: (url: string, type: string) => boole
       const d = (n.data ?? {}) as { url?: unknown; type?: unknown };
       return typeof d.url === "string" && match(d.url, typeof d.type === "string" ? d.type : "");
     });
+    if (done.length) await P.removeDeliveredNotifications({ notifications: done });
+  } catch {}
+}
+
+const ROW = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i;
+
+/**
+ * Removes the notifications whose subject was already seen, here or on another phone or computer.
+ * Each one carries the tag the server gave it (lib/push.ts): the notification's row, "conv-<id>"
+ * for a conversation, "pharmacy" / "price". Only what the database says is read leaves.
+ */
+export async function clearReadDelivered(db: Db) {
+  if (!nativePlatform() || inBubble()) return;
+  try {
+    const P = (await pushPlugin()).P;
+    const { notifications } = await P.getDeliveredNotifications();
+    // iPhone: the tag is the notification's identifier (apns-collapse-id). Android: its tag.
+    const tagOf = (n: { id: string; tag?: string }) => n.tag || String(n.id ?? "");
+    const tags = Array.from(new Set(notifications.map(tagOf)));
+    const rows = tags.filter((t) => ROW.test(t));
+    const convs = tags.filter((t) => t.startsWith("conv-") && ROW.test(t.slice(5))).map((t) => t.slice(5));
+    const kinds = tags.filter((t) => t === "pharmacy" || t === "price");
+    if (!rows.length && !convs.length && !kinds.length) return;
+    const none = Promise.resolve({ data: [] as unknown[], error: null });
+    const [read, conv, open] = await Promise.all([
+      rows.length ? db.from("notifications").select("id").in("id", rows).not("read_at", "is", null) : none,
+      convs.length ? db.from("conversation_members").select("conversation_id, last_read_at, marked_unread, conversations!inner(last_message_at)").in("conversation_id", convs).eq("user_id", (await db.auth.getSession()).data.session?.user.id ?? "") : none,
+      kinds.length ? db.from("notifications").select("type").in("type", kinds).is("read_at", null).limit(200) : none,
+    ]);
+    const seen = new Set(((read.data ?? []) as { id: string }[]).map((r) => r.id));
+    type Conv = { conversation_id: string; last_read_at: string | null; marked_unread: boolean | null; conversations: { last_message_at: string | null } | { last_message_at: string | null }[] | null };
+    for (const c of (conv.data ?? []) as Conv[]) {
+      const last = (Array.isArray(c.conversations) ? c.conversations[0] : c.conversations)?.last_message_at;
+      if (!c.marked_unread && c.last_read_at && last && Date.parse(c.last_read_at) >= Date.parse(last)) seen.add(`conv-${c.conversation_id}`);
+    }
+    if (!open.error) for (const k of kinds) if (!((open.data ?? []) as { type: string }[]).some((r) => r.type === k)) seen.add(k);
+    const done = notifications.filter((n) => seen.has(tagOf(n)));
     if (done.length) await P.removeDeliveredNotifications({ notifications: done });
   } catch {}
 }

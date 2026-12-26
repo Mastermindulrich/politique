@@ -696,7 +696,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     </>
   );
 
-  if (detail) return <article className="px-4 pt-3">{content}</article>;
+  if (detail) return <article data-post-id={post.id} className="px-4 pt-3">{content}</article>;
 
   /**
    * `:active` on the card tinted the whole post the moment a finger landed anywhere on it, even on
@@ -710,6 +710,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   };
   return (
     <article
+      data-post-id={post.id}
       data-pressed={pressed ? "" : undefined}
       data-press-manual=""
       className={`relative cursor-pointer px-4 py-3 tap-row ${variant === "thread" ? "" : "border-b border-line"} ${variant === "feed" ? "feed-item" : ""}`}

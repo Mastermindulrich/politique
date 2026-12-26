@@ -390,8 +390,8 @@ export function liveActivityPayload(
           }
         : {}),
       ...(opts.alert ? { alert: { title: opts.alert.title, body: opts.alert.body }, sound: "default" } : {}),
-      // Once over, the card stays 10 minutes on the Lock Screen, then iOS removes it.
-      ...(event === "end" ? { "dismissal-date": now + 600 } : {}),
+      // Once over, it leaves the Dynamic Island at once and the Lock Screen after a minute ("Terminé").
+      ...(event === "end" ? { "dismissal-date": now + 60 } : {}),
     },
   };
 }
@@ -406,7 +406,8 @@ export async function sendLiveActivity(endpoint: string, payload: ReturnType<typ
       "apns-push-type": "liveactivity",
       // Viewer counts are low priority (iOS budgets them); starting and ending are shown at once.
       "apns-priority": payload.aps.event === "update" ? "5" : "10",
-      "apns-expiration": String(Math.floor(Date.now() / 1000) + 3600),
+      // The end must reach a phone that was off for the night; a start or a count is soon worthless.
+      "apns-expiration": String(Math.floor(Date.now() / 1000) + (payload.aps.event === "end" ? 24 * 3600 : payload.aps.event === "start" ? 600 : 3600)),
     },
     payload,
   );
