@@ -500,6 +500,13 @@ struct FaceReader {
             Point(x: eyeMid.x + ux * x * span - uy * y * tall, y: eyeMid.y + uy * x * span + ux * y * tall)
         }
 
+        // Vision's lips have two peaks: the middle of the mouth, at that height.
+        let middleOfMouth = across(middle(outer))
+        func centred(_ q: Point) -> Point {
+            let a = middleOfMouth, d = down(q)
+            return Point(x: a * ux - d * uy, y: a * uy + d * ux)
+        }
+
         let mouth = (across(most(outer, across)) - across(least(outer, across))) / span
         smile = FaceReader.lift(mouth, &restMouth, from: 1.06, over: 0.16)
         let high = browPoints.filter { !$0.isEmpty }.map { down(eyeMid) - down(middle($0)) }
@@ -518,9 +525,9 @@ struct FaceReader {
         set(.eyeLowR, most(pair[1], down))
         set(.top, place(0, -0.88))
         set(.nose, most(crest, down))
-        set(.lipUp, least(inner, down))
-        set(.lipLow, most(inner, down))
-        set(.mouthTop, mouthTop)
+        set(.lipUp, centred(least(inner, down)))
+        set(.lipLow, centred(most(inner, down)))
+        set(.mouthTop, centred(mouthTop))
         set(.cheekL1, place(-0.52, 0.585))
         set(.cheekL2, place(-0.52, 0.585))
         set(.cheekR1, place(0.52, 0.585))

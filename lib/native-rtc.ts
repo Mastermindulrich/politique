@@ -223,11 +223,13 @@ export async function listenNativeCall(on: {
 /**
  * The app's live publisher, when this app has one (and NEXT_PUBLIC_NATIVE_LIVES is not "off"):
  * lib/native-live.ts wraps it. Null on the web and in builds without it.
+ *
+ * Boxed too: a promise that resolves with the plugin itself waits for ever, and with it "Go live".
  */
-export async function nativeLivePlugin(): Promise<RtcPlugin | null> {
+export async function nativeLivePlugin(): Promise<{ p: RtcPlugin } | null> {
   if (process.env.NEXT_PUBLIC_NATIVE_LIVES === "off") return null;
   const b = await plugin();
-  return b?.live ? b.p : null;
+  return b?.live ? { p: b.p } : null;
 }
 
 /** Reads a slot element's place on screen (CSS pixels of the page) for the native video view. */

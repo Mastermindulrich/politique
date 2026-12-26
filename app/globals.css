@@ -2186,6 +2186,8 @@ html.native-call-under,
 html.native-call-under body {
   background: transparent !important;
 }
+html.native-call-under body::before,
+html.native-call-under body::after,
 html.native-call-under body * {
   visibility: hidden;
 }

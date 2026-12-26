@@ -115,7 +115,8 @@ export function EffectsPanel({ t, stream, mirrored, native = false, state, statu
       </div>
 
       <div className={`relative ${native ? "bg-gradient-to-t from-black/75 to-black/0 pt-8" : ""}`}>
-        <div className="flex snap-x gap-3 overflow-x-auto px-5 pb-3 pt-1 [scrollbar-width:none]" role="listbox" aria-label={tab === "filters" ? t.tabFilters : tab === "styles" ? t.tabStyles : tab === "faces" ? t.tabFaces : t.tabBackgrounds}>
+        {/* key: each tab starts at its first choice, not where the last one was scrolled to. */}
+        <div key={tab} className="flex snap-x gap-3 overflow-x-auto px-5 pb-3 pt-1 [scrollbar-width:none]" role="listbox" aria-label={tab === "filters" ? t.tabFilters : tab === "styles" ? t.tabStyles : tab === "faces" ? t.tabFaces : t.tabBackgrounds}>
           {items.map((it) => (
             <button key={it.id} type="button" role="option" aria-selected={it.selected} onClick={it.onPick} className="flex w-[72px] shrink-0 snap-center flex-col items-center gap-1.5">
               <span className={`flex h-[62px] w-[62px] items-center justify-center overflow-hidden rounded-full bg-white/10 p-[3px] transition ${it.selected ? "ring-[3px] ring-white" : "ring-1 ring-white/15"}`}>

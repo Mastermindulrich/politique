@@ -58,8 +58,9 @@ export class NativePublisher {
 
   /** Camera and microphone on in the app. Null when the app cannot (the web Publisher is used). */
   static async open(o: Opts & { facing: Facing; mic: boolean; title?: string }): Promise<NativePublisher | null> {
-    const p = await nativeLivePlugin();
-    if (!p) return null;
+    const box = await nativeLivePlugin();
+    if (!box) return null;
+    const { p } = box;
     try {
       const s = await p.liveOpen({ facing: o.facing, maxHeight: o.maxHeight, mic: o.mic, title: o.title });
       return new NativePublisher(p, { role: o.role, maxHeight: o.maxHeight, ice: o.ice }, s.facing ?? o.facing);
@@ -70,8 +71,9 @@ export class NativePublisher {
 
   /** The live this app is still sending (the page was reloaded), or null. */
   static async resume(): Promise<{ publisher: NativePublisher; snapshot: NativeLiveSnapshot; tag: LiveTag | null } | null> {
-    const p = await nativeLivePlugin();
-    if (!p) return null;
+    const box = await nativeLivePlugin();
+    if (!box) return null;
+    const { p } = box;
     const s = await p.liveCurrent().catch(() => null);
     if (!s?.open) return null;
     const tag = readTag(s.tag);
