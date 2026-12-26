@@ -17,6 +17,7 @@ import { TelemetryUser } from "./telemetry";
 import { SearchBox } from "./search-box";
 import { NotificationCenter } from "../notify/notification-center";
 import { I } from "../ui/icons";
+import { GetAppCard } from "../get-app";
 import { LangSwitch } from "../lang-switch";
 import { DesktopSwitcher } from "./accounts";
 
@@ -105,7 +106,10 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
       </header>
 
       {/* Main column */}
-      <MainColumn className={`min-h-[100dvh] w-full min-w-0 border-line sm:border-r sm:pb-0 ${viewer ? "pb-[calc(4.5rem+env(safe-area-inset-bottom))]" : "pb-[calc(8.5rem+env(safe-area-inset-bottom))]"}`}>{children}</MainColumn>
+      <MainColumn className={`min-h-[100dvh] w-full min-w-0 border-line sm:border-r sm:pb-0 ${viewer ? "pb-[calc(4.5rem+env(safe-area-inset-bottom))]" : "pb-[calc(8.5rem+env(safe-area-inset-bottom))]"}`}>
+        <GetAppCard lang={lang} />
+        {children}
+      </MainColumn>
 
       {/* Right rail: streamed in after the page, so a slow list never holds the page back. */}
       {!hideRight && (

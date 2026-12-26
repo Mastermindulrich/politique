@@ -2207,3 +2207,13 @@ html.native-call-under:has([data-fx-stage]) [data-call-root] [data-fx-panel],
 html.native-call-under:has([data-fx-stage]) [data-call-root] [data-fx-panel] * {
   visibility: visible;
 }
+
+/* "Get the app" on the website (app/components/get-app-bar.tsx): only in a phone's browser, only that
+   phone's store, and out of the way during the guided tour. The marks are set before the first paint. */
+.get-app-bar {
+  display: none;
+}
+html.get-app.os-ios:not(.guide-open) .get-app-bar[data-os="ios"],
+html.get-app.android:not(.guide-open) .get-app-bar[data-os="android"] {
+  display: flex;
+}
