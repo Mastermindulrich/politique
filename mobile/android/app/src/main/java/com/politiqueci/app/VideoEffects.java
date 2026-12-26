@@ -523,7 +523,8 @@ final class VideoEffects {
         set("uBlur", k.blur);
         set("uTouch", k.touch ? 0.7f : 0);
         set("uLow", k.low ? 1 : 0);
-        set("uTime", (ms % 1_000_000) / 1000f);
+        // The camera's own clock: what moves in a look moves with the pictures.
+        set("uTime", (frame.getTimestampNs() / 1_000_000 % 1_000_000) / 1000f);
         set("uAspect", ratio);
         set("uDraw", drawn ? 1 : 0);
         set("uFlip", 1);

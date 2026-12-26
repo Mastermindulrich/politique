@@ -193,6 +193,8 @@ public class VideoEffectsTest {
             JSONObject look = looks.getJSONObject(name).getJSONObject("look");
             if (!look.getString("imageKey").isEmpty()) continue; // another picture behind: see the wall below
             show(look);
+            // Neon and the video tape move: the website's pictures were taken at 12.34 s (shot() adds 33 ms).
+            clock = (clock / 1_000_000_000_000L + 1) * 1_000_000_000_000L + 12_307_000_000L;
             double d = apart(website(name), grid(draw(0)));
             Log.i(TAG, String.format("%s: %.2f of 255 from the website", name, d));
             if (d > 3) wrong.append(name).append(' ').append(d).append('\n');

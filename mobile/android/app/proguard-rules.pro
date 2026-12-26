@@ -25,6 +25,9 @@
 # Video effects (MediaPipe): its native library calls Java and reads protobuf fields by name.
 -keep class com.google.mediapipe.** { *; }
 -keepclassmembers class * extends com.google.protobuf.GeneratedMessageLite { <fields>; }
+# MediaPipe's logger finds who logs by looking for its own class on the call stack: merged into its
+# caller, it throws and no outline or face is ever found.
+-keep class com.google.common.flogger.** { *; }
 -dontwarn com.google.mediapipe.**
 -dontwarn com.google.auto.value.**
 -dontwarn javax.lang.model.**
