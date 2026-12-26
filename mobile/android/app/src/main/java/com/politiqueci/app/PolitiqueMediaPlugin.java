@@ -398,7 +398,7 @@ public class PolitiqueMediaPlugin extends Plugin {
                     return;
                 }
                 boolean video = call.getString("mime", "").startsWith("video") || f.getName().endsWith(".mp4");
-                String mime = video ? "video/mp4" : f.getName().endsWith(".png") ? "image/png" : f.getName().endsWith(".gif") ? "image/gif" : "image/jpeg";
+                String mime = video ? "video/mp4" : f.getName().endsWith(".png") ? "image/png" : f.getName().endsWith(".gif") ? "image/gif" : f.getName().endsWith(".webp") ? "image/webp" : "image/jpeg";
                 ContentResolver cr = getContext().getContentResolver();
                 ContentValues v = new ContentValues();
                 v.put(MediaStore.MediaColumns.DISPLAY_NAME, f.getName());
