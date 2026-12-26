@@ -17,6 +17,7 @@ import { errorText } from "@/lib/i18n-social";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { realtimeAuthReady } from "@/lib/supabase/realtime-auth";
 import { type VoiceNote, useVoiceRecorder, voiceSupported } from "@/lib/voice-recorder";
+import { measurePeaks } from "@/lib/voice-peaks";
 import { VoicePanel } from "./voice-panel";
 import type { DmAttachment, DmGif, DmMedia, FeedPost, Message, MessageReaction } from "@/lib/types";
 import { MessageAttachments } from "./attachments";
@@ -662,8 +663,10 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     setError(null);
     try {
       const ext = note.mime.includes("mp4") || note.mime.includes("aac") ? "m4a" : note.mime.includes("ogg") ? "ogg" : "webm";
+      // The bars come from the recorded sound itself, read while it uploads (lib/voice-peaks.ts).
+      const measured = measurePeaks(note.blob);
       const base = await upload(conversationId, viewerId, { blob: note.blob, name: `vocal-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")}.${ext}`, mime: note.mime, kind: "file" });
-      const att: DmAttachment = { ...base, voice: true, duration: Math.round(note.duration * 10) / 10, peaks: note.peaks };
+      const att: DmAttachment = { ...base, voice: true, duration: Math.round(note.duration * 10) / 10, peaks: (await measured) ?? note.peaks };
       setUrls((u) => ({ ...u, [att.path]: URL.createObjectURL(note.blob) }));
       const tmp: Message = { id: nextTmpId(), conversation_id: conversationId, sender_id: viewerId, text: "", media: [att], created_at: new Date().toISOString(), deleted_at: null };
       setMessages((m) => [...m, tmp]);

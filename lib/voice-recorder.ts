@@ -6,9 +6,9 @@
 // fights a call or a ringtone for the audio. Same hook, same note.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { nativeVoice, type NativeNote } from "./native-media";
+import { bars } from "./voice-peaks";
 
 export const VOICE_MAX_SECONDS = 5 * 60;
-const PEAKS = 48;
 
 /** First format this browser can record that every other browser can also play. */
 function pickMime() {
@@ -36,20 +36,17 @@ function setAudioSession(type: "auto" | "play-and-record") {
 
 export type VoiceNote = { blob: Blob; mime: string; duration: number; peaks: number[] };
 
-/** Squeeze any number of loudness samples into `n` bars scaled 8-100. */
-function bars(samples: number[], n = PEAKS) {
-  if (!samples.length) return Array(n).fill(8);
-  const out: number[] = [];
-  for (let i = 0; i < n; i++) {
-    const a = Math.floor((i * samples.length) / n), b = Math.max(a + 1, Math.floor(((i + 1) * samples.length) / n));
-    out.push(Math.max(...samples.slice(a, b)));
-  }
-  const top = Math.max(...out, 0.01);
-  return out.map((v) => Math.max(8, Math.min(100, Math.round((v / top) * 100))));
-}
-
 /** How many bars the live waveform shows while recording (newest on the right). */
 export const LIVE_BARS = 64;
+
+function newContext(): AudioContext | null {
+  try {
+    const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    return new AC();
+  } catch {
+    return null; // the waveform is a nicety
+  }
+}
 
 /** `onLimit` gets the note when recording stops by itself at the time limit. */
 export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
@@ -73,6 +70,12 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
   limitCb.current = onLimit;
   /** Set while the phone records (app): removes the level listeners. */
   const nativeOn = useRef<null | (() => void)>(null);
+
+  /** Known before the first tap: this page records by itself (website, or an app without the plugin). */
+  const pageRecords = useRef(false);
+  useEffect(() => {
+    void nativeVoice.available().then((yes) => { pageRecords.current = !yes; });
+  }, []);
 
   const elapsed = useCallback(() => banked.current + (paused.current || !runStart.current ? 0 : (Date.now() - runStart.current) / 1000), []);
 
@@ -114,6 +117,13 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
 
   /** Ask for the microphone and start. Throws "denied" or "unsupported". */
   const start = useCallback(async () => {
+    // The level meter must be born inside the tap: created after the microphone question, iPhone can
+    // leave it asleep, and the bars stay flat while the voice is recorded.
+    if (pageRecords.current && voiceSupported()) {
+      setAudioSession("play-and-record");
+      void ctx.current?.close().catch(() => {});
+      ctx.current = newContext();
+    }
     if (await nativeVoice.available()) {
       setState("starting");
       try {
@@ -149,8 +159,7 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
     try {
       s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
     } catch (e) {
-      setState("idle");
-      setAudioSession("auto");
+      cleanup();
       const name = (e as { name?: string })?.name;
       throw new Error(name === "NotAllowedError" || name === "SecurityError" ? "denied" : name === "NotFoundError" ? "unsupported" : "denied");
     }
@@ -193,15 +202,20 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
     r.onstop = () => finalize();
     // Loudness, ~12 times a second: the live waveform and the one stored with the note.
     try {
-      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      const ac = new AC();
+      const ac = ctx.current ?? newContext();
+      if (!ac) throw new Error("no meter");
       ctx.current = ac;
+      // Asleep at birth, or interrupted by a call or a ringtone: wake it, and keep trying below.
+      const wake = () => { if (ac.state !== "running" && ac.state !== "closed") void ac.resume().catch(() => {}); };
+      wake();
+      let ticks = 0;
       const an = ac.createAnalyser();
       an.fftSize = 1024;
       ac.createMediaStreamSource(s).connect(an);
       const buf = new Uint8Array(an.fftSize);
       const tick = () => {
-        if (!ctx.current) return;
+        if (ctx.current !== ac) return;
+        if (ac.state !== "running" && ++ticks % 6 === 0) wake();
         if (!paused.current) {
           an.getByteTimeDomainData(buf);
           // Peak of the window, so syllables show as sharp highs and silences as lows.
@@ -213,7 +227,8 @@ export function useVoiceRecorder(onLimit?: (note: VoiceNote) => void) {
           }
           const rms = Math.sqrt(sum / buf.length);
           const loud = Math.min(1, Math.pow(rms * 0.6 + peak * 0.4, 0.6) * 1.6);
-          samples.current.push(rms);
+          // A sleeping meter reads zero: that is not a silence.
+          if (ac.state === "running") samples.current.push(rms);
           setLive((l) => (l.length >= LIVE_BARS ? [...l.slice(l.length - LIVE_BARS + 1), loud] : [...l, loud]));
         }
         window.setTimeout(tick, 80);

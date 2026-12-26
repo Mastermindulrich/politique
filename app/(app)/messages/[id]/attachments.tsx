@@ -6,6 +6,7 @@ import { I } from "@/app/components/ui/icons";
 import { bubbleUrl, formatDuration, formatSize, withDownload } from "@/lib/dm-media";
 import { t as dict } from "@/lib/i18n";
 import type { DmAttachment } from "@/lib/types";
+import { isFlat, repairPeaks } from "@/lib/voice-peaks";
 
 type Lang = "fr" | "en";
 
@@ -122,7 +123,16 @@ function VoiceNotePlayer({ a, url, mine, lang }: { a: DmAttachment; url?: string
   const [on, setOn] = useState(false);
   const [pos, setPos] = useState(0);
   const [total, setTotal] = useState(a.duration ?? 0);
-  const peaks = a.peaks?.length ? a.peaks : Array.from({ length: 48 }, (_, i) => 20 + ((i * 37) % 60));
+  // A note sent with a flat bar: read its sound and draw what is really in it.
+  const flat = isFlat(a.peaks);
+  const [found, setFound] = useState<number[] | null>(null);
+  useEffect(() => {
+    if (!flat || !url) return;
+    let here = true;
+    void repairPeaks(a.path, url).then((p) => { if (here && p) setFound(p); });
+    return () => { here = false; };
+  }, [flat, url, a.path]);
+  const peaks = found ?? (a.peaks?.length ? a.peaks : null) ?? Array.from({ length: 48 }, (_, i) => 20 + ((i * 37) % 60));
   const progress = total ? Math.min(1, pos / total) : 0;
 
   function toggle() {
