@@ -659,6 +659,12 @@ public class ShareActivity extends Activity {
      */
     private final List<String> missed = new ArrayList<>();
 
+    /**
+     * One key per share sheet: when the answer got lost on a weak network and the member taps again,
+     * the site knows the message it already has (lib/app-messages.ts, messageIdFor).
+     */
+    private final String sendKey = UUID.randomUUID().toString();
+
     /** The HTTP status, or 0 when the site could not be reached. */
     private int upload(String body, List<Bitmap> send) {
         HttpURLConnection c = null;
@@ -673,6 +679,7 @@ public class ShareActivity extends Activity {
             try (OutputStream out = c.getOutputStream()) {
                 if (conversation != null) field(out, boundary, "conversation", conversation);
                 else if (message) for (String id : picked) field(out, boundary, "conversation", id);
+                if (message) field(out, boundary, "key", sendKey);
                 field(out, boundary, "text", body.length() > maxText ? body.substring(0, maxText) : body);
                 for (int i = 0; i < send.size(); i++) {
                     Bitmap b = send.get(i);

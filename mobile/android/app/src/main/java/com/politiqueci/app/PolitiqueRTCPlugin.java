@@ -27,15 +27,23 @@ import org.webrtc.PeerConnection;
 public class PolitiqueRTCPlugin extends Plugin {
 
     private NativeCallViews views;
+    private NativeCallEngine.Events callEvents;
+    private NativeLive.Events liveEvents;
+
+    /** A conversation's bubble is a second page of the app: the call, its events and its pictures stay with the app's own. */
+    private boolean inBubble() {
+        return getActivity() instanceof MainActivity && ((MainActivity) getActivity()).bubble();
+    }
 
     @Override
     public void load() {
+        if (inBubble()) return;
         NativeCallEngine engine = NativeCallEngine.get(getContext());
-        engine.events = (name, data) -> {
+        engine.events = callEvents = (name, data) -> {
             if ("ended".equals(name) && views != null) views.hideAll();
             notifyListeners(name, toJS(data), "ended".equals(name));
         };
-        NativeLive.get(getContext()).events = data -> {
+        NativeLive.get(getContext()).events = liveEvents = data -> {
             if ("stopped".equals(data.optString("state")) && views != null) getActivity().runOnUiThread(views::hideAll);
             notifyListeners("live", toJS(data));
         };
@@ -52,6 +60,18 @@ public class PolitiqueRTCPlugin extends Plugin {
         );
     }
 
+    /** The screen is gone for good: the engines stop talking to its page, unless a newer one took over. */
+    @Override
+    protected void handleOnDestroy() {
+        if (callEvents != null) {
+            NativeCallEngine engine = NativeCallEngine.get(getContext());
+            if (engine.events == callEvents) engine.events = null;
+            NativeLive live = NativeLive.get(getContext());
+            if (live.events == liveEvents) live.events = null;
+        }
+        super.handleOnDestroy();
+    }
+
     private static JSObject toJS(JSONObject o) {
         try {
             return JSObject.fromJSONObject(o);
@@ -66,6 +86,10 @@ public class PolitiqueRTCPlugin extends Plugin {
 
     @PluginMethod
     public void info(PluginCall call) {
+        if (inBubble()) {
+            call.reject("bubble", "bubble");
+            return;
+        }
         JSObject r = new JSObject();
         r.put("version", NativeCallEngine.VERSION);
         r.put("pip", true);

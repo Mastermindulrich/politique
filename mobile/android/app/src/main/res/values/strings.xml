@@ -20,6 +20,7 @@
     <string name="reply">Répondre</string>
     <string name="reply_hint">Message</string>
     <string name="mark_read">Marquer comme lu</string>
+    <string name="reply_waiting">En attente de connexion. Envoi automatique dès son retour.</string>
     <string name="reply_failed">Non envoyé. Ouvrez POLITIQUE pour réessayer.</string>
     <string name="sc_post">Publier</string>
     <string name="sc_post_long">Publier sur POLITIQUE</string>

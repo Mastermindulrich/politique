@@ -112,8 +112,30 @@ final class Notifier {
         } catch (SecurityException e) {
             return; // Notifications are switched off for POLITIQUE on this phone.
         }
+        // A message came in, so there is a network: replies that were waiting for one go too.
+        ReplyQueue.resume(ctx);
         // The sender's second tick: the message reached this phone.
         if (conversation != null && Shared.signedIn(ctx)) Shared.postJson(ctx, "/api/app/delivered", "{\"conversation\":\"" + conversation + "\"}", 6000);
+    }
+
+    /**
+     * A reply that waited for the network (ReplyQueue) was refused in the end, and the notification it
+     * was typed in is gone: said on its own, with the text, and a tap opens the conversation.
+     */
+    static void notSent(Context ctx, String conversation, String tag, String text) {
+        ensureChannels(ctx);
+        String title = Shared.text(ctx, R.string.reply_failed);
+        Notification n = base(ctx, CH_MESSAGES, Conversations.path(conversation), "message", tag)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
+            .setCategory(NotificationCompat.CATEGORY_ERROR)
+            .build();
+        try {
+            NotificationManagerCompat.from(ctx).notify(tag, 0, n);
+        } catch (SecurityException ignored) {
+            // Notifications are switched off for POLITIQUE on this phone.
+        }
     }
 
     private static Bitmap face(Context ctx, String avatarUrl, String name) {
