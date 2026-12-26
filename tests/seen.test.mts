@@ -49,4 +49,7 @@ test("a live's card is closed even when its token comes after the end", () => {
   assert.match(route, /over: true/);
   assert.match(read("app/api/app/open/route.ts"), /platform === "ios"\) after\(\(\) => closeOverCards\(viewer\.id\)/);
   assert.match(read("app/api/cron/daily/route.ts"), /closeOverCards\(\)/);
+  const swift = read("mobile/ios/App/App/LiveActivities.swift");
+  assert.match(swift, /beginBackgroundTask/);
+  assert.match(swift, /json\["over"\] as\? Bool == true \{ over\(\) \}/);
 });
