@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { BarometerVote } from "@/app/components/civic";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
 import { colon, formatDate, percent, plural, t as dict } from "@/lib/i18n";
-import { createClient, getViewer } from "@/lib/supabase/server";
+import { isTeen } from "@/lib/age";
+import { createClient, getViewer, getViewerPrivate } from "@/lib/supabase/server";
 import type { Barometer } from "@/lib/types";
 
 // The browser tab says the page's name in the reader's language.
@@ -57,6 +58,7 @@ export default async function BarometerPage() {
 
   const closed = new Date(b.closes_at) < new Date();
   const { data: myVote } = await supabase.from("barometer_votes").select("option_idx").eq("barometer_id", b.id).eq("user_id", viewer.id).maybeSingle();
+  const teen = isTeen(await getViewerPrivate());
   const showResults = Boolean(myVote) || closed;
   let rows: Row[] = [];
   if (showResults) {
@@ -85,6 +87,10 @@ export default async function BarometerPage() {
                 </>
               )}
             </>
+          ) : teen ? (
+            <p className="rounded-2xl bg-paper px-4 py-3 text-[14px] leading-relaxed text-muted">
+              {lang === "fr" ? "Le baromètre recueille l'avis des personnes en âge de voter : vous pourrez y répondre à 18 ans. Les résultats s'affichent ici à la clôture." : "The barometer asks people of voting age: you can answer it when you turn 18. The results show here once it closes."}
+            </p>
           ) : (
             <BarometerVote id={b.id} options={b.options} lang={lang} />
           )}

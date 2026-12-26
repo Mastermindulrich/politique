@@ -44,11 +44,16 @@ export default async function PackPage({ params }: { params: Promise<{ id: strin
 
   const { data: peopleData } = await supabase.rpc("follow_pack_people", { pack: id });
   const people = (peopleData ?? []) as Profile[];
-  const { data: f } = viewer && people.length
-    ? await supabase.from("follows").select("followee_id").eq("follower_id", viewer.id).in("followee_id", people.map((p) => p.id))
-    : { data: [] };
+  const ids = people.map((p) => p.id);
+  const [{ data: f }, { data: r }] = viewer && ids.length
+    ? await Promise.all([
+        supabase.from("follows").select("followee_id").eq("follower_id", viewer.id).in("followee_id", ids),
+        supabase.from("follow_requests").select("followee_id").eq("follower_id", viewer.id).in("followee_id", ids),
+      ])
+    : [{ data: [] }, { data: [] }];
+  const asked = new Set(((r ?? []) as { followee_id: string }[]).map((x) => x.followee_id));
   const following = new Set(((f ?? []) as { followee_id: string }[]).map((x) => x.followee_id));
-  const left = people.filter((p) => !following.has(p.id)).length;
+  const left = people.filter((p) => !following.has(p.id) && !asked.has(p.id)).length;
 
   return (
     <>
@@ -80,7 +85,7 @@ export default async function PackPage({ params }: { params: Promise<{ id: strin
                   {p.bio && <span className="line-clamp-1 text-[13px] text-muted">{p.bio}</span>}
                 </span>
               </Link>
-              {viewer?.id !== p.id && <FollowButton userId={p.id} initial={following.has(p.id)} lang={lang} signedIn={Boolean(viewer)} />}
+              {viewer?.id !== p.id && <FollowButton userId={p.id} initial={asked.has(p.id) ? "requested" : following.has(p.id)} lang={lang} signedIn={Boolean(viewer)} />}
             </li>
           ))}
         </ul>

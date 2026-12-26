@@ -260,7 +260,7 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
         const { data, error } = await supabase.from("notifications").select("id, user_id, actor_id, type, post_id, ref_id").eq("user_id", viewerId).is("read_at", null).neq("type", "message").order("created_at", { ascending: false }).limit(200);
         if (error) return;
         const rows = (data ?? []) as Row[];
-        const actors = Array.from(new Set(rows.filter((r) => r.type === "follow" && r.actor_id).map((r) => r.actor_id as string)));
+        const actors = Array.from(new Set(rows.filter((r) => (r.type === "follow" || r.type === "follow_accepted") && r.actor_id).map((r) => r.actor_id as string)));
         const [details, people] = await Promise.all([
           loadDetails(supabase, rows),
           actors.length ? supabase.from("profiles").select("id, handle").in("id", actors) : Promise.resolve({ data: [] }),

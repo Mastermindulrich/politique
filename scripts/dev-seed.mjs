@@ -15,8 +15,8 @@ export async function seed(db, files, base = "http://localhost:54321") {
   const yop = await commune("Yopougon");
   const bouake = await commune("Bouaké");
 
-  const mk = async (handle, name, place, extra = {}) => {
-    const r = await q(`insert into auth.users (email, raw_user_meta_data) values ($1, $2) returning id`, [`${handle.split("_")[0]}@demo.ci`, { app: "politique", handle, display_name: name, vote_region_id: String(place.region_id), vote_department_id: String(place.department_id), vote_commune_id: String(place.id), is_registered_voter: true }]);
+  const mk = async (handle, name, place, { birth_date = "1990-01-01", ...extra } = {}) => {
+    const r = await q(`insert into auth.users (email, raw_user_meta_data) values ($1, $2) returning id`, [`${handle.split("_")[0]}@demo.ci`, { app: "politique", birth_date, handle, display_name: name, vote_region_id: String(place.region_id), vote_department_id: String(place.department_id), vote_commune_id: String(place.id), is_registered_voter: true }]);
     const id = r.rows[0].id;
     await as(id, () => q(`select politique.join_politique()`));
     const sets = Object.entries({ onboarded_at: new Date().toISOString(), ...extra });
@@ -113,6 +113,17 @@ export async function seed(db, files, base = "http://localhost:54321") {
   for (const [who, action, ago] of [[mairie, "posts:insert", "20 hours"], [mariam, "commune_showcases:update", "5 hours"], [koffi, "interpellations:update", "3 hours"], [mariam, "posts:insert", "40 minutes"]])
     await q(`insert into politique.office_log (official_id, actor_id, action, created_at) values ($1, $2, $3, now() - $4::interval)`, [oKone, who, action, ago]);
 
-  console.log("seeded demo data: aya@demo.ci, awa@demo.ci, yao@demo.ci, mairie@demo.ci (any 6-digit code)");
+  // A member of 16 (ines@demo.ci): protected posts, two follow requests waiting, and a sensitive
+  // photo that Yao sees behind its cover and Inès never sees (0036).
+  const ines = await mk("ines_a", "Inès Aka", cocody, { bio: "Lycéenne à Cocody.", shown_commune_id: cocody.id });
+  await q(`update politique.private_profiles set birth_date = (current_date - interval '16 years 3 months')::date where user_id = $1`, [ines]);
+  await q(`select politique.apply_teen_defaults($1)`, [ines]);
+  await post(ines, "Au lycée, on prépare un débat sur le budget de la commune. Vos idées de questions ?", { ago: "2 hours" });
+  await as(ines, () => q(`insert into politique.follows (follower_id, followee_id) values ($1, $2)`, [ines, awa]));
+  for (const who of [yao, koffi]) await as(who, () => q(`insert into politique.follows (follower_id, followee_id) values ($1, $2)`, [who, ines]));
+  const shock = await post(koffi, "Accident au carrefour de la Riviera ce matin. Prudence. Images difficiles.", { ago: "1 hours", media: [{ type: "image", url: pub("route.svg"), width: 1200, height: 800 }] });
+  await q(`update politique.posts set sensitive = true where id = $1`, [shock]);
+
+  console.log("seeded demo data: aya@demo.ci, awa@demo.ci, yao@demo.ci, ines@demo.ci (16 years old), mairie@demo.ci (any 6-digit code)");
   return { aya, awa, yao, infos, mariam, kone, p1, p3, p6, dm, grp, ip };
 }

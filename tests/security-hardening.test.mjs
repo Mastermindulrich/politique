@@ -49,7 +49,7 @@ const fails = async (fn, m, like) => {
 };
 const one = async (s, p) => (await sql(s, p)).rows[0];
 const join = async (email, handle) => {
-  const id = (await one(`insert into auth.users (email, raw_user_meta_data) values ($1, $2) returning id`, [email, { app: "politique", handle, display_name: handle, vote_region_id: "1", vote_department_id: "1" }])).id;
+  const id = (await one(`insert into auth.users (email, raw_user_meta_data) values ($1, $2) returning id`, [email, { app: "politique", birth_date: "1990-01-01", handle, display_name: handle, vote_region_id: "1", vote_department_id: "1" }])).id;
   await as(id, () => sql(`select join_politique()`));
   return id;
 };

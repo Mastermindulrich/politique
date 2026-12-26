@@ -15,6 +15,8 @@ import { Guides } from "../components/guide/guides";
 import { ActivityPing } from "../components/shell/activity-ping";
 import { DebugConsole } from "../components/shell/debug-console";
 import { WebVitals } from "../components/shell/web-vitals";
+import { isTeen } from "@/lib/age";
+import { ProtectedFlag } from "../components/shell/protected-flag";
 import { LivesFlag } from "../components/live/lives-flag";
 import { livesConfigured } from "@/lib/live";
 
@@ -29,6 +31,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // Every person must say where they vote before using the app. Institution and media
   // accounts (such as the platform's editorial account) don't vote anywhere.
   if (viewer && !priv?.vote_region_id && viewer.account_type !== "institution" && viewer.account_type !== "media") redirect("/bienvenue");
+  // The birth date, for accounts that have not given it (0036); an account closed for being under 16
+  // finds the way out (support, deletion) on the same page.
+  if (viewer && !acting && (priv?.needs_birth_date || priv?.underage)) redirect("/bienvenue");
   // Everyone has a real name: accounts that joined without one are asked for it first.
   if (viewer?.needs_name) redirect("/bienvenue");
   if (!supabaseConfigured) {
@@ -89,11 +94,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       {viewer ? (
         <CallProvider viewerId={viewer.id} me={{ id: viewer.id, display_name: viewer.display_name, handle: viewer.handle, avatar_url: viewer.avatar_url }} inbox={inboxTopic(viewer.id)} enabled={!bubble && !acting && callsConfigured() && allowed(settings, "messages", staff)} lang={lang}>
           {/* Calls and lives are the person's own: not while working for an office account. */}
-          <LivesFlag on={!acting && livesConfigured() && allowed(settings, "lives", staff) && allowed(settings, "posting", staff)}>
-            <Shell viewer={viewer} lang={lang}>{children}</Shell>
+          <LivesFlag on={!acting && !isTeen(priv) && livesConfigured() && allowed(settings, "lives", staff) && allowed(settings, "posting", staff)}>
+            <ProtectedFlag on={Boolean(viewer.protected)}><Shell viewer={viewer} lang={lang}>{children}</Shell></ProtectedFlag>
           </LivesFlag>
           {!bubble && <AppSetup viewerId={viewer.id} lang={lang} />}
-          {!bubble && <AgeCheck viewerId={viewer.id} lang={lang} />}
+          {!bubble && <AgeCheck viewerId={viewer.id} />}
           {!bubble && <Guides key={`${self?.id ?? viewer.id}:${acting?.officialId ?? ""}`} lang={lang} name={(self ?? viewer).display_name.trim().split(/\s+/)[0] ?? ""} account={(self ?? viewer).id} createdAt={(self ?? viewer).created_at ?? null} acting={acting} />}
           <ActivityPing />
           <DebugConsole owner={Boolean(viewer.is_owner)} />

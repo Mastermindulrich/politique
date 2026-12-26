@@ -76,6 +76,11 @@ export async function canSend(db: SupabaseClient, uid: string, cid: string): Pro
     .select("blocker_id", { count: "exact", head: true })
     .or(`and(blocker_id.eq.${uid},blocked_id.in.(${list})),and(blocked_id.eq.${uid},blocker_id.in.(${list}))`);
   if ((count ?? 0) > 0) return { status: 403, error: "blocked" };
+  // …and this person takes messages from this member (0036: everyone, accounts they follow, nobody).
+  for (const other of ids) {
+    const { data: ok } = await db.rpc("dm_allowed", { sender: uid, recipient: other });
+    if (ok === false) return { status: 403, error: "dm_closed" };
+  }
   return null;
 }
 

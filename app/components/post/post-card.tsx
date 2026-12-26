@@ -6,7 +6,7 @@ import Link from "next/link";
 import { joinHref } from "@/lib/join";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { deletePost, toggleBlock, toggleBookmark, toggleLike, toggleRepost } from "@/lib/actions";
+import { deletePost, setPostSensitive, toggleBlock, toggleBookmark, toggleLike, toggleRepost } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { postDraftKey, useHasPostDraft } from "@/lib/post-drafts";
 import { pinPost } from "@/lib/social-actions";
@@ -26,7 +26,7 @@ import { RollingCount } from "./rolling-count";
 import { S } from "../ui/icons-social";
 import { EditDialog, HistoryDialog } from "./edit-dialog";
 import { LinkCard } from "./link-card";
-import { MediaGrid } from "./media-grid";
+import { MediaGrid, SensitiveCover } from "./media-grid";
 import { LiveCard } from "../live/live-card";
 import { PollCard } from "./poll-card";
 import { TranslatableText } from "./translatable-text";
@@ -44,8 +44,8 @@ const EDIT_WINDOW = 5 * 60_000;
 
 /** Words this card needs that are not in the shared dictionaries yet. */
 const L = {
-  fr: { saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment.", notInterested: "Pas intéressé par ce post", dismissed: "Merci. Vous verrez moins de posts comme celui-ci.", undo: "Annuler", newVoice: "Nouvelle voix sur POLITIQUE", whoReplies: "Qui peut répondre", hideReply: "Masquer cette réponse", showReply: "Réafficher cette réponse", replyHidden: "Réponse masquée. Elle reste visible sous « Réponses masquées ».", replyShown: "Réponse réaffichée", policySaved: "Réglage enregistré", addNote: "Proposer une note de contexte", addLabel: "Ajouter une étiquette de vérification", replyDraft: "réponse en brouillon", block: (h: string) => `Bloquer @${h}`, blockTitle: (h: string) => `Bloquer @${h} ?`, blockBody: "Vous ne verrez plus ses publications et ce compte ne pourra plus vous suivre ni vous écrire. Vous pouvez le débloquer dans Paramètres.", blockGo: "Bloquer", blocked: (h: string) => `@${h} est bloqué. Ses publications ne s'affichent plus.` },
-  en: { saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again.", notInterested: "Not interested in this post", dismissed: "Thanks. You'll see fewer posts like this.", undo: "Undo", newVoice: "New voice on POLITIQUE", whoReplies: "Who can reply", hideReply: "Hide this reply", showReply: "Unhide this reply", replyHidden: "Reply hidden. It stays under “Hidden replies”.", replyShown: "Reply shown again", policySaved: "Setting saved", addNote: "Propose a context note", addLabel: "Add a fact-check label", replyDraft: "unsent reply", block: (h: string) => `Block @${h}`, blockTitle: (h: string) => `Block @${h}?`, blockBody: "You will no longer see their posts, and they cannot follow you or write to you. You can unblock them in Settings.", blockGo: "Block", blocked: (h: string) => `@${h} is blocked. Their posts are hidden.` },
+  fr: { mark: "Marquer comme contenu sensible", unmark: "Retirer « contenu sensible »", nowSensitive: "Images masquées derrière un avertissement", notSensitive: "Images affichées normalement", protectedPost: "Ce compte protège ses publications : on ne peut ni les citer ni les republier.", followersOnly: "Pour ses abonnés seulement", saved: "Ajouté aux signets", unsaved: "Retiré des signets", see: "Voir", deleteTitle: "Supprimer cette publication ?", deleteBody: "Elle disparaîtra pour tout le monde. C'est définitif.", failed: "Action impossible pour le moment.", notInterested: "Pas intéressé par ce post", dismissed: "Merci. Vous verrez moins de posts comme celui-ci.", undo: "Annuler", newVoice: "Nouvelle voix sur POLITIQUE", whoReplies: "Qui peut répondre", hideReply: "Masquer cette réponse", showReply: "Réafficher cette réponse", replyHidden: "Réponse masquée. Elle reste visible sous « Réponses masquées ».", replyShown: "Réponse réaffichée", policySaved: "Réglage enregistré", addNote: "Proposer une note de contexte", addLabel: "Ajouter une étiquette de vérification", replyDraft: "réponse en brouillon", block: (h: string) => `Bloquer @${h}`, blockTitle: (h: string) => `Bloquer @${h} ?`, blockBody: "Vous ne verrez plus ses publications et ce compte ne pourra plus vous suivre ni vous écrire. Vous pouvez le débloquer dans Paramètres.", blockGo: "Bloquer", blocked: (h: string) => `@${h} est bloqué. Ses publications ne s'affichent plus.` },
+  en: { mark: "Mark as sensitive", unmark: "Remove “sensitive” mark", nowSensitive: "Images are now behind a warning", notSensitive: "Images show normally", protectedPost: "This account protects its posts: they can't be quoted or reposted.", followersOnly: "For followers only", saved: "Added to saved", unsaved: "Removed from saved", see: "View", deleteTitle: "Delete this post?", deleteBody: "It will disappear for everyone. This cannot be undone.", failed: "That did not work. Try again.", notInterested: "Not interested in this post", dismissed: "Thanks. You'll see fewer posts like this.", undo: "Undo", newVoice: "New voice on POLITIQUE", whoReplies: "Who can reply", hideReply: "Hide this reply", showReply: "Unhide this reply", replyHidden: "Reply hidden. It stays under “Hidden replies”.", replyShown: "Reply shown again", policySaved: "Setting saved", addNote: "Propose a context note", addLabel: "Add a fact-check label", replyDraft: "unsent reply", block: (h: string) => `Block @${h}`, blockTitle: (h: string) => `Block @${h}?`, blockBody: "You will no longer see their posts, and they cannot follow you or write to you. You can unblock them in Settings.", blockGo: "Block", blocked: (h: string) => `@${h} is blocked. Their posts are hidden.` },
 };
 
 type Props = {
@@ -113,6 +113,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   useEffect(() => {
     if (startNote && variant === "detail") setNoteSheet(true);
   }, [startNote, variant]);
+  const [sensitive, setSensitive] = useState(Boolean(post.sensitive));
   const [, start] = useSafeTransition();
   const w = L[lang];
   const toast = useToast();
@@ -171,8 +172,25 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
       }
     }, undo);
   }
+  // Meant for followers only (0036): passing it on is for its author alone, as on X.
+  const closed = post.visibility === "followers" && !mine;
+  const canMark = post.media.length > 0 && (isModerator || (mine && !post.sensitive_by_staff));
+  function markSensitive() {
+    setMenu(false);
+    const on = !sensitive;
+    setSensitive(on);
+    start(async () => {
+      const r = await setPostSensitive(post.id, on);
+      if (!r.ok) {
+        setSensitive(!on);
+        haptic("error");
+        toast({ text: w.failed, error: true });
+      } else toast({ text: on ? w.nowSensitive : w.notSensitive });
+    }, () => setSensitive(!on));
+  }
   function repost() {
     if (!canAct) return router.push(joinHref());
+    if (closed && !reposted) return toast({ text: w.protectedPost });
     haptic();
     const on = !reposted;
     fire("repost");
@@ -344,6 +362,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     ...(body.edited_at ? [{ label: s.post.history, onSelect: () => setHistory(true), icon: <S.clock className="h-[18px] w-[18px]" /> }] : []),
     ...(mine && startsConversation ? [{ label: w.whoReplies, hint: replyPolicyLabel(policy, lang, "menu"), onSelect: () => setPolicySheet(true), icon: <I.reply className="h-[18px] w-[18px]" /> }] : []),
     ...(canHideReply ? [{ label: tucked ? w.showReply : w.hideReply, onSelect: toggleTucked, icon: <I.eye className="h-[18px] w-[18px]" /> }] : []),
+    ...(canMark ? [{ label: sensitive ? w.unmark : w.mark, onSelect: markSensitive, icon: <I.eyeOff className="h-[18px] w-[18px]" /> }] : []),
     ...(canDismiss ? [{ label: w.notInterested, onSelect: notInterested, icon: <I.x className="h-[18px] w-[18px]" /> }] : []),
     ...(canNote ? [{ label: w.addNote, onSelect: openNote, icon: <I.people className="h-[18px] w-[18px]" /> }] : []),
     ...(canLabelHere ? [{ label: w.addLabel, onSelect: () => setLabelSheet(true), icon: <I.shield className="h-[18px] w-[18px]" /> }] : []),
@@ -400,6 +419,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               <Link href={`/u/${post.author.handle}`} className={`relative inline-flex min-w-0 items-center gap-1 font-bold before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:underline ${detail ? "max-w-full" : "max-w-[72%] flex-none"}`}>
                 <span className="truncate">{post.author.display_name}</span>
                 <NameBadge p={post.author} lang={lang} verifiedTitle={t.profile.verified} />
+                {post.visibility === "followers" && <span role="img" aria-label={w.followersOnly} title={w.followersOnly} className="flex-none text-muted"><I.lock className="h-3.5 w-3.5" /></span>}
               </Link>
               <Link href={`/u/${post.author.handle}`} className="relative min-w-0 shrink truncate text-muted before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:underline">@{post.author.handle}</Link>
               {!detail && (
@@ -475,6 +495,11 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
                         <I.eye className="h-[18px] w-[18px]" /> {tucked ? w.showReply : w.hideReply}
                       </button>
                     )}
+                    {canMark && (
+                      <button role="menuitem" type="button" onClick={markSensitive} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
+                        <I.eyeOff className="h-[18px] w-[18px]" /> {sensitive ? w.unmark : w.mark}
+                      </button>
+                    )}
                     {canDismiss && (
                       <button role="menuitem" type="button" onClick={notInterested} className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold tap-row">
                         <I.x className="h-[18px] w-[18px]" /> {w.notInterested}
@@ -542,7 +567,8 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
             </p>
           )}
 
-          {post.media.length > 0 && !post.is_hidden && <MediaGrid media={post.media} lowData={lowData} compact={variant === "compact"} lang={lang} />}
+          {post.media.length > 0 && !post.is_hidden && <MediaGrid key={sensitive ? "cover" : "open"} media={post.media} lowData={lowData} compact={variant === "compact"} lang={lang} sensitive={sensitive && !mine} />}
+          {post.media_withheld && !post.is_hidden && <SensitiveCover lang={lang} />}
           {body.link && !post.is_hidden && post.media.length === 0 && !post.poll && !post.quoted && !post.live && <LinkCard link={body.link} lowData={lowData} />}
           {post.live && !post.is_hidden && <LiveCard post={{ id: post.id, author: post.author, live: post.live }} lang={lang} />}
           {post.poll && <PollCard poll={post.poll} voted={post.voted} canVote={canAct} t={t.post} lang={lang} />}
@@ -604,7 +630,7 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
               <RollingCount value={reposts} text={formatCount(reposts, lang)} />
             </button>
             {canAct && (
-              <button data-row type="button" onClick={() => { haptic("medium"); fire("quote"); setQuote(true); }} className="group relative flex min-h-[44px] items-center gap-1 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep" aria-label={t.post.quote}>
+              <button data-row type="button" aria-disabled={closed || undefined} onClick={() => { if (closed) return toast({ text: w.protectedPost }); haptic("medium"); fire("quote"); setQuote(true); }} className="group relative flex min-h-[44px] items-center gap-1 px-1 text-[13px] transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-green-deep" aria-label={t.post.quote}>
                 <span className="flex h-[32px] w-[32px] flex-none items-center justify-center rounded-full transition-colors group-hover:bg-green-soft group-active:bg-green-soft">
                   <span key={fxKey("quote")} className={fxClass("quote", "fx-quote")}><PostIcon.quote /></span>
                 </span>

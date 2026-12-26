@@ -9,6 +9,7 @@ import type { OfficeRole } from "@/lib/office-acting";
 import type { OfficeTeamData, TeamActivity, TeamMember } from "./office-team";
 import type { AccountType, VerificationRequest } from "@/lib/types";
 import { toPrefs, type Prefs } from "@/lib/notify";
+import { isTeen } from "@/lib/age";
 import { phoneLoginEnabled } from "@/lib/sms";
 import { enabledProviders } from "@/lib/oauth-config";
 import { SettingsView } from "./settings-view";
@@ -31,7 +32,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   if (!viewer) redirect("/connexion?stale=1");
   const supabase = await createClient();
 
-  const [priv, userRes, verifRes, officialsRes, blocksRes, mutesRes, notifRes, wordsRes, hoodRes] = await Promise.all([
+  const [priv, userRes, verifRes, officialsRes, blocksRes, mutesRes, notifRes, wordsRes, hoodRes, reqRes] = await Promise.all([
     getMyPrivate(),
     supabase.auth.getUser(),
     supabase.from("verification_requests").select("*").eq("user_id", viewer.id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
@@ -41,6 +42,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
     supabase.from("notification_prefs").select("*").eq("user_id", viewer.id).maybeSingle(),
     supabase.from("muted_words").select("word").eq("user_id", viewer.id).order("created_at", { ascending: false }).limit(200),
     supabase.rpc("my_visibility_report"),
+    supabase.from("follow_requests").select("follower_id", { count: "exact", head: true }).eq("followee_id", viewer.id),
   ]);
   // Office accounts (0034): the offices this member works for, and the teams they can see.
   const own = await createOwnClient();
@@ -84,6 +86,10 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         vote_locality: priv?.vote_locality ?? "",
         is_registered_voter: priv?.is_registered_voter ?? true,
       }}
+      birthDate={priv?.birth_date ?? null}
+      teen={isTeen(priv)}
+      dmPolicy={priv?.dm_policy ?? "everyone"}
+      requests={reqRes.count ?? 0}
       request={request}
       officials={(officialsRes.data ?? []) as OfficeOption[]}
       wanted={wanted}

@@ -60,7 +60,7 @@ const fails = async (fn, m, re) => {
   if (re) assert(re.test(err.message), `${m}: unexpected error ${err.message}`);
 };
 const join = async (email, meta) => {
-  const id = (await one(`insert into auth.users (email, raw_user_meta_data) values ($1, $2) returning id`, [email, { app: "politique", vote_region_id: "1", vote_department_id: "1", ...meta }])).id;
+  const id = (await one(`insert into auth.users (email, raw_user_meta_data) values ($1, $2) returning id`, [email, { app: "politique", birth_date: "1990-01-01", vote_region_id: "1", vote_department_id: "1", ...meta }])).id;
   await as(id, () => sql(`select join_politique()`));
   return id;
 };

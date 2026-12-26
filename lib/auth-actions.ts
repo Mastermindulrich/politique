@@ -9,9 +9,10 @@ import { getSettings } from "@/lib/settings";
 import { cleanName, nameOk } from "@/lib/names";
 import { normalizePhone } from "@/lib/phone";
 import { phoneAllowed, phoneLoginEnabled } from "@/lib/sms";
+import { ageOf, MIN_AGE, TOO_YOUNG_COOKIE } from "@/lib/age";
 import { clientNetwork, withinLimits } from "@/lib/rate-limit";
 
-type Result = { ok: true } | { ok: false; error: "invalid" | "closed" | "handle_taken" | "no_account" | "rate" | "code" | "config" | "failed" };
+type Result = { ok: true } | { ok: false; error: "invalid" | "closed" | "handle_taken" | "no_account" | "rate" | "code" | "config" | "failed" | "too_young" };
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -50,6 +51,8 @@ const signupSchema = z.object({
   display_name: z.string().transform(cleanName).refine(nameOk),
   handle: z.string().regex(/^[a-z0-9_]{3,20}$/),
   lang: z.enum(["fr", "en"]),
+  /** Private: goes to private_profiles when the account is made, never to the sign-up metadata. */
+  birth_date: z.string().refine((d) => ageOf(d) !== null),
   vote_region_id: z.number().int(),
   vote_department_id: z.number().int(),
   vote_commune_id: z.number().int().nullable(),
@@ -60,6 +63,16 @@ const signupSchema = z.object({
 /** Step 1 of sign-up: store the identity and the private voting place as sign-up metadata, then email a code. */
 export async function requestSignupCode(input: z.infer<typeof signupSchema>): Promise<Result> {
   if (!supabaseConfigured) return { ok: false, error: "config" };
+  // Before any code is sent: nothing is kept about somebody under 16, and going back to type
+  // another date does not work for a day (as X does). Read first: the form stops at the birth date,
+  // with the rest still empty.
+  const store = await cookies();
+  if (store.has(TOO_YOUNG_COOKIE)) return { ok: false, error: "too_young" };
+  const age = typeof input?.birth_date === "string" ? ageOf(input.birth_date) : null;
+  if (age !== null && age < MIN_AGE) {
+    store.set(TOO_YOUNG_COOKIE, "1", { path: "/", maxAge: 86_400, httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
+    return { ok: false, error: "too_young" };
+  }
   const p = signupSchema.safeParse(input);
   if (!p.success) return { ok: false, error: "invalid" };
   const d = p.data;
@@ -208,6 +221,7 @@ async function joinAfterVerify(supabase: Awaited<ReturnType<typeof createClient>
         handle: s.data.handle,
         display_name: s.data.display_name,
         lang: s.data.lang,
+        birth_date: s.data.birth_date,
         vote_region_id: String(s.data.vote_region_id),
         vote_department_id: String(s.data.vote_department_id),
         vote_commune_id: s.data.vote_commune_id ? String(s.data.vote_commune_id) : "",
@@ -216,7 +230,12 @@ async function joinAfterVerify(supabase: Awaited<ReturnType<typeof createClient>
       }
     : null;
   // No-op for existing members. Without meta, the function reads the sign-up metadata itself.
-  await supabase.rpc("join_politique", { meta });
+  const { error } = await supabase.rpc("join_politique", { meta });
+  if (error?.message.includes("too_young")) {
+    // The form refuses this before sending a code: only a request made by hand gets here.
+    await supabase.auth.signOut().catch(() => undefined);
+    return { ok: false, error: "too_young" };
+  }
   return { ok: true };
 }
 

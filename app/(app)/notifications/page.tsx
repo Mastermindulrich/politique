@@ -52,6 +52,8 @@ const ICON: Record<Notification["type"], { icon: keyof typeof I; tone: string }>
   context_note: { icon: "flag", tone: "text-orange" },
   message_reaction: { icon: "smile", tone: "text-muted" },
   office_team: { icon: "people", tone: "text-green-deep" },
+  follow_request: { icon: "user", tone: "text-orange" },
+  follow_accepted: { icon: "user", tone: "text-green-deep" },
 };
 
 export default async function NotificationsPage() {

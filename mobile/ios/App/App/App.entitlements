@@ -27,7 +27,7 @@
 	<!-- Apple App Attest (App/AppAttester.swift): proves to the site this is the genuine app. -->
 	<key>com.apple.developer.devicecheck.appattest-environment</key>
 	<string>production</string>
-	<!-- Declared Age Range (App/PolitiqueApplePlugin.swift ageRange): 18 and over, without a birth date. -->
+	<!-- Declared Age Range (App/PolitiqueApplePlugin.swift ageRange): under 16, 16 to 17, or 18 and over, without a birth date. -->
 	<key>com.apple.developer.declared-age-range</key>
 	<true/>
 </dict>

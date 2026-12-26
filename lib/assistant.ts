@@ -156,8 +156,12 @@ export async function answerSummons(postId: string): Promise<void> {
   const svc = createServiceClient();
   if (!svc) return;
   try {
-    const { data: post } = await svc.from("posts").select("id, author_id, text, parent_id, quoted_id, created_at, deleted_at").eq("id", postId).maybeSingle<PostRow>();
+    const { data: post } = await svc.from("posts").select("id, author_id, text, parent_id, quoted_id, created_at, deleted_at, visibility").eq("id", postId).maybeSingle<PostRow & { visibility: string }>();
     if (!post || post.deleted_at || !summons(post.text)) return;
+    // The answer is public: never about a post meant for followers, and never for a member under 18
+    // (their words are not sent to the service that writes the answers).
+    if (post.visibility !== "public") return;
+    if ((await svc.rpc("is_teen", { uid: post.author_id })).data === true) return;
     const { data: bot } = await svc.from("profiles").select("id").eq("handle", ASSISTANT_HANDLE).maybeSingle<{ id: string }>();
     if (!bot || bot.id === post.author_id) return;
     // One answer per post; a second call for the same post stops here.
