@@ -109,7 +109,7 @@ public final class CallNotifier {
         int id = idFor(callId);
         PendingIntent answer = activity(ctx, ACTION_ANSWER, callId, url, id);
         PendingIntent show = activity(ctx, ACTION_SHOW, callId, url, id + 1);
-        Intent declineIntent = new Intent(ctx, CallActionReceiver.class).setAction(ACTION_DECLINE).putExtra("call_id", callId);
+        Intent declineIntent = new Intent(ctx, CallActionReceiver.class).setAction(ACTION_DECLINE).putExtra("call_id", callId).putExtra("url", url);
         PendingIntent decline = PendingIntent.getBroadcast(ctx, id + 2, declineIntent, piFlags());
 
         Person.Builder who = new Person.Builder().setName(caller).setImportant(true);

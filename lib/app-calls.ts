@@ -1,0 +1,36 @@
+import type { Db as SupabaseClient } from "@/lib/supabase/schema";
+import { UUID } from "@/lib/app-messages";
+
+type Refusal = { status: 400 | 403 | 503; error: string };
+type Broadcast = (topic: string, event: string, payload: Record<string, unknown>) => Promise<boolean>;
+
+/** The body's call id and conversation id, or why not. */
+export function readDecline(body: unknown): { call: string; cid: string } | Refusal {
+  const b = (body && typeof body === "object" ? body : {}) as { call?: unknown; conversation?: unknown };
+  if (typeof b.call !== "string" || !UUID.test(b.call) || typeof b.conversation !== "string" || !UUID.test(b.conversation)) return { status: 400, error: "invalid" };
+  return { call: b.call.toLowerCase(), cid: b.conversation };
+}
+
+/**
+ * "Decline" on the phone's own ringing screen, with the app closed: the caller's screen says "Call
+ * declined" at once, as when the member declines inside the app (lib/call-session.ts, "decline"),
+ * instead of ringing on for 45 seconds. The caller's page then stops the member's other phones
+ * (endRing). A group call goes on for the others: only this member's open pages stop ringing.
+ *
+ * Only for a conversation the member is in. The call id is random and only known to the two phones,
+ * and a caller who is already talking to another of the member's phones ignores it.
+ */
+export async function declineCall(db: SupabaseClient, uid: string, ids: { call: string; cid: string }, topics: { broadcast: Broadcast; inbox: string }): Promise<Refusal | null> {
+  const [member, conv] = await Promise.all([
+    db.from("conversation_members").select("user_id").eq("conversation_id", ids.cid).eq("user_id", uid).is("left_at", null).maybeSingle(),
+    db.from("conversations").select("id, is_group").eq("id", ids.cid).maybeSingle(),
+  ]);
+  if (member.error || conv.error) return { status: 503, error: "unavailable" };
+  if (!member.data || !conv.data) return { status: 403, error: "not_member" };
+  const told = await Promise.all([
+    topics.broadcast(topics.inbox, "cancel", { call_id: ids.call }),
+    (conv.data as { is_group: boolean }).is_group ? true : topics.broadcast(`call-${ids.call}`, "sig", { k: "decline", f: `notification-${uid}`, u: uid }),
+  ]);
+  // Not heard: the phone tries again (CallActionReceiver.java). Hearing it twice changes nothing.
+  return told[1] ? null : { status: 503, error: "unavailable" };
+}

@@ -349,15 +349,10 @@ final class NativeCallEngine implements PeerConnection.Observer {
         if (capturing) return;
         if (capturer == null) {
             Camera2Enumerator cams = new Camera2Enumerator(ctx);
-            String pick = null;
-            for (String name : cams.getDeviceNames()) {
-                if (cams.isFrontFacing(name) == front) {
-                    pick = name;
-                    break;
-                }
-            }
-            if (pick == null && cams.getDeviceNames().length > 0) pick = cams.getDeviceNames()[0];
+            String pick = CameraPick.any(cams.getDeviceNames(), cams::isFrontFacing, front);
             if (pick == null) return;
+            // A phone with a camera on one side only: say which one it is (the front one is mirrored).
+            front = cams.isFrontFacing(pick);
             capturer = cams.createCapturer(pick, camWatch);
             camWatch.reset();
             textures = SurfaceTextureHelper.create("politique-camera", egl().getEglBaseContext());
@@ -408,15 +403,36 @@ final class NativeCallEngine implements PeerConnection.Observer {
         if (video != null) video.local(null, false);
     }
 
+    /** The camera is let go of; startCamera opens one again. */
+    private void dropCapturer() {
+        if (capturer != null) {
+            capturer.dispose();
+            capturer = null;
+        }
+        capturing = false;
+        if (textures != null) {
+            textures.dispose();
+            textures = null;
+        }
+    }
+
     void setCamera(boolean on, @Nullable Boolean wantFront) {
         if (o == null) return;
         boolean flip = wantFront != null && wantFront != front && capturer != null && capturing;
-        if (wantFront != null) front = wantFront;
+        // While it films, `front` follows the camera itself (onCameraSwitchDone): a refused switch
+        // must not leave the picture mirrored the wrong way.
+        if (wantFront != null && wantFront != front && !flip) {
+            front = wantFront;
+            // The camera is off: the other one is opened when it comes back on.
+            dropCapturer();
+        }
         camOn = on;
         if (on) {
             if (videoTx != null && videoTx.getSender().track() == null) videoTx.getSender().setTrack(videoTrack, false);
             for (GroupLink l : links.values()) if (l.videoTx != null) l.videoTx.getSender().setTrack(videoTrack, false);
-            if (flip) {
+            Camera2Enumerator cams = flip ? new Camera2Enumerator(ctx) : null;
+            String other = flip ? CameraPick.side(cams.getDeviceNames(), cams::isFrontFacing, wantFront) : null;
+            if (other != null) {
                 capturer.switchCamera(new CameraVideoCapturer.CameraSwitchHandler() {
                     @Override
                     public void onCameraSwitchDone(boolean isFront) {
@@ -428,8 +444,10 @@ final class NativeCallEngine implements PeerConnection.Observer {
                     }
 
                     @Override
-                    public void onCameraSwitchError(String error) {}
-                });
+                    public void onCameraSwitchError(String error) {
+                        main.post(NativeCallEngine.this::emitState);
+                    }
+                }, other);
             } else {
                 startCamera();
             }
@@ -586,6 +604,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
                                 @Override
                                 public void onSetSuccess() {
                                     main.post(() -> {
+                                        if (p != pc) return; // this call ended meanwhile
                                         send("desc", describe(tuned), null);
                                         // A repeated offer means the caller may have missed our earlier messages.
                                         for (JSONObject c : sentCandidates) send("cand", c, null);
@@ -643,6 +662,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
                     @Override
                     public void onSetSuccess() {
                         main.post(() -> {
+                            if (p != pc) return; // this call ended meanwhile
                             makingOffer = false;
                             send("desc", describe(tuned), null);
                         });
@@ -650,14 +670,18 @@ final class NativeCallEngine implements PeerConnection.Observer {
 
                     @Override
                     public void onSetFailure(String error) {
-                        main.post(() -> makingOffer = false);
+                        main.post(() -> {
+                            if (p == pc) makingOffer = false;
+                        });
                     }
                 }, tuned);
             }
 
             @Override
             public void onCreateFailure(String error) {
-                main.post(() -> makingOffer = false);
+                main.post(() -> {
+                    if (p == pc) makingOffer = false;
+                });
             }
         }, new MediaConstraints());
     }
@@ -828,14 +852,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
         if (video != null) video.remote(null);
         remoteVideo = null;
         VideoEffects.get(ctx).clear();
-        if (capturer != null) {
-            capturer.dispose();
-            capturer = null;
-        }
-        if (textures != null) {
-            textures.dispose();
-            textures = null;
-        }
+        dropCapturer();
         if (videoTrack != null) videoTrack.dispose();
         videoTrack = null;
         if (videoSource != null) videoSource.dispose();
