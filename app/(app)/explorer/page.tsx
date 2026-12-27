@@ -9,6 +9,7 @@ import { Empty, Tabs } from "@/app/components/shell/shell";
 import { Avatar } from "@/app/components/ui/avatar";
 import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
+import { SmartImg } from "@/app/components/ui/smart-img";
 import { communeById, communes, placeName } from "@/lib/ci-geo";
 import { communePlace, communeSlug, coverTone, photoUrl, showcaseById, showcases } from "@/lib/communes";
 import { fetchByCommune, searchPosts } from "@/lib/data/posts";
@@ -178,8 +179,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
             <Link href={`/decouvertes/${placeShow?.slug ?? communeSlug(found.place.id)}`} className="tap block">
               <span className="relative flex h-[132px] items-end overflow-hidden rounded-2xl" style={{ background: coverTone(placeShow?.district ?? placeWhere) }}>
                 {placeShow?.photos[0] && !viewer?.low_data && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={photoUrl(placeShow.photos[0], 500)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                  <SmartImg fallback={null} src={photoUrl(placeShow.photos[0], 500)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                 )}
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
                 <span className="relative p-3 text-white">
@@ -286,8 +286,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
         <Link href={`/decouvertes/${disc.slug}`} className="tap block border-b border-line px-4 py-3">
           <span className="relative flex h-[120px] items-end overflow-hidden rounded-2xl" style={{ background: coverTone(disc.district) }}>
             {disc.photos[0] && !viewer?.low_data && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={photoUrl(disc.photos[0], 500)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <SmartImg fallback={null} src={photoUrl(disc.photos[0], 500)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             )}
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
             <span className="relative p-3 text-white">

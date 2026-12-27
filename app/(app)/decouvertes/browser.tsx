@@ -2,6 +2,7 @@ import Form from "next/form";
 import Link from "next/link";
 import { Empty } from "@/app/components/shell/shell";
 import { I } from "@/app/components/ui/icons";
+import { SmartImg } from "@/app/components/ui/smart-img";
 import { coverTone, districts, fold, photoUrl, showcaseById, showcases, type Showcase } from "@/lib/communes";
 import { taglineIn } from "@/lib/communes-en";
 import { getMyPrivate } from "@/lib/data/people";
@@ -9,16 +10,17 @@ import type { Profile } from "@/lib/types";
 // The pill row is shared with the other browse pages, where it lives.
 import { Pills } from "@/app/(app)/explorer/pills";
 
+const PIN = <I.pin className="absolute right-3 top-3 h-5 w-5 text-white/50" />;
+
 /** The cover of a commune: its first photo, or the colours of its district when it has none yet. */
 function Cover({ s, lowData, className = "" }: { s: Showcase; lowData: boolean; className?: string }) {
   const p = s.photos[0];
   return (
     <span className={`relative block overflow-hidden ${className}`} style={{ background: coverTone(s.district) }}>
       {p && !lowData ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={photoUrl(p, 500)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <SmartImg src={photoUrl(p, 500)} fallback={PIN} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       ) : (
-        <I.pin className="absolute right-3 top-3 h-5 w-5 text-white/50" />
+        PIN
       )}
       <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
     </span>
@@ -82,7 +84,7 @@ export async function DiscoveriesBrowser({ viewer, lang, path, fil, district: ra
               name="q"
               type="search"
               defaultValue={rawQ ?? ""}
-              placeholder={fr ? "Chercher une commune, une région…" : "Search a commune, a region…"}
+              placeholder={fr ? "Commune ou région…" : "Commune or region…"}
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
