@@ -1,4 +1,5 @@
 import { after, NextResponse, type NextRequest } from "next/server";
+import { postIdFor, TAKEN } from "@/lib/app-messages";
 import { appTokenUser } from "@/lib/app-token";
 import { fetchPreview, firstUrl } from "@/lib/link-preview";
 import { withinLimits } from "@/lib/rate-limit";
@@ -22,6 +23,9 @@ const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png",
  * pace as posting from the app (8 a minute, 60 an hour), the word filter and the "same text twice"
  * check (trg_posts_before). The extension re-encodes photos as JPEG, which drops their location
  * and other hidden data.
+ *
+ * `key` (Android) names the post: the same key again, because the answer was lost on a weak network,
+ * answers with the post that exists instead of a second one or "you already posted this".
  */
 export async function POST(req: NextRequest) {
   const uid = appTokenUser(req);
@@ -34,6 +38,11 @@ export async function POST(req: NextRequest) {
   const text = String(form.get("text") ?? "").trim().slice(0, 1000);
   const photos = form.getAll("photo").filter((f): f is File => typeof f !== "string").slice(0, MAX_PHOTOS);
   if (!text && !photos.length) return NextResponse.json({ error: "empty" }, { status: 400 });
+  const mine = postIdFor(uid, form.get("key"));
+  if (mine) {
+    const { data: there } = await db.from("posts").select("id").eq("id", mine).eq("author_id", uid).is("deleted_at", null).maybeSingle();
+    if (there) return NextResponse.json({ id: mine, url: `/p/${mine}` });
+  }
 
   const [{ data: profile }, suspended, allowed] = await Promise.all([
     db.from("profiles").select("id, lang").eq("id", uid).maybeSingle(),
@@ -69,9 +78,10 @@ export async function POST(req: NextRequest) {
 
   const { data, error } = await db
     .from("posts")
-    .insert({ author_id: uid, kind: "post", text, media, visibility: "public", lang: (profile as { lang?: string }).lang === "en" ? "en" : "fr" })
+    .insert({ ...(mine ? { id: mine } : {}), author_id: uid, kind: "post", text, media, visibility: "public", lang: (profile as { lang?: string }).lang === "en" ? "en" : "fr" })
     .select("id")
     .single();
+  if (mine && error?.code === TAKEN) return NextResponse.json({ id: mine, url: `/p/${mine}` }); // it had arrived
   if (error || !data) return NextResponse.json({ error: "insert" }, { status: 500 });
   const id = (data as { id: string }).id;
   console.log(`app-share u=${uid.slice(0, 8)} post=${id.slice(0, 8)} photos=${media.length}`);

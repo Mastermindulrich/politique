@@ -727,19 +727,19 @@ OTHER_ANR=$(grep -E "ANR in " "$OUT/logcat.txt" | grep -v "ANR in $PKG" | sed -E
 note "web view console errors: $(grep -c 'chromium.*Uncaught' "$OUT/logcat.txt")"
 
 if [ -n "$TEST_APK" ]; then
-  note "== Widgets and share sheet at small sizes, video effects of calls and lives"
+  note "== Widgets and share sheet at small sizes, video effects, calls and lives ended in a hurry"
   # After the checks above: this ends the app's process and starts it again without a screen.
   adb logcat -c || true
   adb install -r -t "$TEST_APK" > "$OUT/install-test.txt" 2>&1 || fail "install of the test: $(tail -1 "$OUT/install-test.txt")"
-  timeout 240 adb shell am instrument -w -e class "$PKG.LayoutsTest,$PKG.VideoEffectsTest" "$PKG.test/androidx.test.runner.AndroidJUnitRunner" 2>&1 | tr -d '\r' > "$OUT/effects.txt"
+  timeout 300 adb shell am instrument -w -e class "$PKG.LayoutsTest,$PKG.VideoEffectsTest,$PKG.CallsTest" "$PKG.test/androidx.test.runner.AndroidJUnitRunner" 2>&1 | tr -d '\r' > "$OUT/effects.txt"
   adb logcat -d > "$OUT/effects-logcat.txt" 2>&1 || true
-  grep -hE "(Effects|Layouts)Test *: " "$OUT/effects-logcat.txt" | sed -E 's/.*(Effects|Layouts)Test *: //' | tee -a "$OUT/summary.txt"
+  grep -hE "(Effects|Layouts|Calls)Test *: " "$OUT/effects-logcat.txt" | sed -E 's/.*(Effects|Layouts|Calls)Test *: //' | tee -a "$OUT/summary.txt"
   if grep -qE '^OK \([0-9]+ tests\)' "$OUT/effects.txt"; then
     note "$(grep -E '^OK ' "$OUT/effects.txt")"
   else
-    fail "the drawn screens or the video effects are not right (effects.txt)"
+    fail "the drawn screens, the video effects or the calls are not right (effects.txt)"
     head -60 "$OUT/effects.txt"
-    grep -E "PolitiqueEffects|AndroidRuntime|DEBUG  |tflite|mediapipe" "$OUT/effects-logcat.txt" | tail -60
+    grep -E "PolitiqueEffects|PolitiqueCamera|AndroidRuntime|DEBUG  |tflite|mediapipe" "$OUT/effects-logcat.txt" | tail -60
   fi
 fi
 

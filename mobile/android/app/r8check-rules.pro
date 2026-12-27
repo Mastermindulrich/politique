@@ -9,3 +9,7 @@
 -keep class androidx.tracing.Trace { *; }
 -keep class kotlin.Lazy { *; }
 -keep class kotlin.LazyKt { *; }
+# Lives and calls ended in a hurry (CallsTest).
+-keep,allowobfuscation class com.politiqueci.app.NativeLive* { *; }
+-keep,allowobfuscation class com.politiqueci.app.CallService { *; }
+-keep,allowobfuscation class com.politiqueci.app.CameraPick { *; }

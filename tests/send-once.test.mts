@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { messageIdFor } from "@/lib/app-messages";
+import { messageIdFor, postIdFor } from "@/lib/app-messages";
 import { newSendKey } from "@/lib/send-key";
 import { withRetries } from "@/lib/with-retries";
 
@@ -55,4 +55,24 @@ test("the sitemap never answers with a short list when the database is slow", ()
   const s = read("app/sitemap.ts");
   assert.match(s, /officials\.error \?\? jobs\.error/);
   assert.match(s, /NEXT_PHASE !== "phase-production-build"\) throw/);
+});
+
+test("a post published again after a lost answer is the same post", () => {
+  const k = newSendKey();
+  assert.equal(postIdFor(uid, k), postIdFor(uid, k));
+  assert.notEqual(postIdFor(uid, k), postIdFor(cid, k));
+  assert.notEqual(postIdFor(uid, k), postIdFor(uid, newSendKey()));
+  assert.equal(postIdFor(uid, "not-a-key"), null);
+  assert.equal(postIdFor(uid, undefined), null);
+  assert.match(postIdFor(uid, k)!, /^[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-a[0-9a-f]{3}-[0-9a-f]{12}$/);
+});
+
+test("every way to publish carries the key, and a second tap waits for the first", () => {
+  const composer = read("app/components/composer.tsx");
+  assert.equal(composer.match(/\bcreatePost\(/g)?.length, 1);
+  assert.match(composer, /createPost\(\{ \.\.\.post, key: sendKey\.current\.key \}\)/);
+  assert.match(composer, /if \(!canPost \|\| sending\.current\) return;\s*sending\.current = true;/);
+  assert.match(read("app/api/app/share/route.ts"), /postIdFor\(uid, form\.get\("key"\)\)/);
+  const share = read("mobile/android/app/src/main/java/com/politiqueci/app/ShareActivity.java");
+  assert.match(share, /\n\s*field\(out, boundary, "key", sendKey\);/);
 });

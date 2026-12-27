@@ -16,6 +16,8 @@ What is native:
     notification with Answer / Decline and the ringtone (`CallNotifier.java`,
     `CallMessagingService.java`). "Answer" opens the conversation with `?call=<id>&answer=1` and
     the site picks the call up (`lib/native-call.ts`, `call-provider.tsx`). `call_cancel` stops it.
+    "Decline" tells the caller at once, with the app closed (`CallActionReceiver.java`,
+    `/api/app/decline`).
   - iPhone: a **VoIP push** (PushKit) wakes the app and **CallKit** shows the native call screen
     (`CallManager.swift`, plugin `PolitiqueCall`). The VoIP token is saved as
     `https://native.invalid/ios-voip/<token>`; it is used for calls only (one push to ring, one to
