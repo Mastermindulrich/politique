@@ -15,9 +15,23 @@ export async function signOutAndLeave() {
   forgetSavedSession();
   try {
     await fetch("/auth/signout", { method: "POST", credentials: "same-origin", cache: "no-store", signal: AbortSignal.timeout(10_000) });
+    await forgetOutbox();
   } catch {
     // Offline: the next screen tells the truth (still signed in), and the member can try again.
   }
   const app = typeof navigator !== "undefined" && navigator.userAgent.includes("PolitiqueApp");
   window.location.replace(app ? "/rejoindre" : "/");
+}
+
+/** Messages still waiting to leave (lib/dm-outbox.ts) belong to the account that wrote them. */
+function forgetOutbox(): Promise<void> {
+  return new Promise((ok) => {
+    window.setTimeout(ok, 800);
+    try {
+      const r = indexedDB.deleteDatabase("pq-outbox");
+      r.onsuccess = r.onerror = () => ok();
+    } catch {
+      ok();
+    }
+  });
 }

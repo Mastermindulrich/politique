@@ -37,9 +37,10 @@ test("the same key is the same message; another member or conversation is not", 
 
 test("every message the page sends carries its key", () => {
   const chat = read("app/(app)/messages/[id]/chat.tsx");
-  // One way out for texts, photos, voice notes, stickers and GIFs: deliver(), with the key.
-  assert.equal(chat.match(/\bsendMessage\(/g)?.length, 1);
-  assert.match(chat, /sendMessage\([^\n]*sendKeyOf\(msg\)\)/);
+  // One way out for texts, photos, voice notes, stickers and GIFs: the outbox, with the key.
+  assert.doesNotMatch(chat, /\bsendMessage\b/);
+  assert.equal(chat.match(/\bsendKept\(/g)?.length, 1);
+  assert.match(read("lib/dm-outbox.ts"), /sendMessage\([^\n]*sendKeyOf\(m\)\)/);
   assert.match(read("app/components/share/send-to-chat.tsx"), /sendToChats\([^\n]*sending\.current\.key\)/);
   assert.match(read("lib/share-actions.ts"), /sendMessage\([^\n]*, key\)/);
 });
@@ -75,4 +76,13 @@ test("every way to publish carries the key, and a second tap waits for the first
   assert.match(read("app/api/app/share/route.ts"), /postIdFor\(uid, form\.get\("key"\)\)/);
   const share = read("mobile/android/app/src/main/java/com/politiqueci/app/ShareActivity.java");
   assert.match(share, /\n\s*field\(out, boundary, "key", sendKey\);/);
+});
+
+test("what has not left is kept on the phone, leaves from any screen, and goes with the account", () => {
+  assert.match(read("app/(app)/layout.tsx"), /<OutboxSender viewerId=\{viewer\.id\} \/>/);
+  assert.match(read("lib/sign-out.ts"), /deleteDatabase\("pq-outbox"\)/);
+  const box = read("lib/dm-outbox.ts");
+  assert.match(box, /const DB = "pq-outbox"/);
+  // Taken out only once the server has answered.
+  assert.match(box, /if \(r\.ok\) \{\s*await letGo\(k\.id\);/);
 });
