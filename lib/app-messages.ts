@@ -26,7 +26,17 @@ export type Refusal = { status: 400 | 401 | 403 | 404 | 503; error: string };
  */
 export function messageIdFor(uid: string, cid: string, key: unknown): string | null {
   if (typeof key !== "string" || !UUID.test(key)) return null;
-  const h = createHash("sha256").update(`app-message:${uid}:${cid}:${key}`.toLowerCase()).digest("hex");
+  return idFrom(`app-message:${uid}:${cid}:${key}`);
+}
+
+/** The same for a post, a reply or a quote: published once however often the phone has to ask. */
+export function postIdFor(uid: string, key: unknown): string | null {
+  if (typeof key !== "string" || !UUID.test(key)) return null;
+  return idFrom(`app-post:${uid}:${key}`);
+}
+
+function idFrom(name: string): string {
+  const h = createHash("sha256").update(name.toLowerCase()).digest("hex");
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-8${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 

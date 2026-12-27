@@ -36,6 +36,8 @@ public class CallService extends Service {
     private static final int ID = 0x70C411;
 
     private static CallService running;
+    /** Between start and stop. Android starts a service a moment later: the call may already be over. */
+    private static boolean wanted;
 
     private PowerManager.WakeLock nearEar;
     private boolean video;
@@ -59,6 +61,7 @@ public class CallService extends Service {
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return false;
         try {
             ctx.startService(new Intent(ctx, CallService.class).putExtra("name", name).putExtra("video", video).putExtra("url", path).putExtra("live", live));
+            wanted = true;
             return true;
         } catch (Exception e) {
             // The app is not on screen right now: Android does not let a service start. The next report from the page tries again.
@@ -72,7 +75,11 @@ public class CallService extends Service {
     }
 
     static void stop(Context ctx) {
-        if (running == null) return;
+        if (running == null && !wanted) return;
+        wanted = false;
+        // Forgotten now, not when Android gets round to onDestroy: a call starting right after this one
+        // must start the service again, not write on the notification that is being taken down.
+        running = null;
         try {
             ctx.stopService(new Intent(ctx, CallService.class));
         } catch (Exception ignored) {
@@ -88,8 +95,9 @@ public class CallService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent == null) {
-            // Restarted by Android without the page: there is no call any more.
+        if (intent == null || !wanted) {
+            // Restarted by Android without the page, or the call ended before the service was up:
+            // there is no call any more.
             stopSelf();
             return START_NOT_STICKY;
         }

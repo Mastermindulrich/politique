@@ -323,6 +323,9 @@ export async function startBackend({ port = PORT, quiet = false } = {}) {
               }
               return name.startsWith("rpc/") ? rpc(tx, req, name.slice(4), body) : rest(tx, req, name, url.searchParams, body);
             });
+          } else if (url.pathname === "/realtime/v1/api/broadcast" && req.method === "POST") {
+            // No live channels here: accepted and dropped, as for a channel nobody listens to.
+            out = { status: 202, body: null };
           } else throw httpError(404, "route");
         }
         send(out.status, out.body);

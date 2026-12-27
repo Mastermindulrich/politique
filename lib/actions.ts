@@ -3,7 +3,7 @@
 import { revokeApple } from "@/lib/apple-revoke";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
-import { messageIdFor, TAKEN } from "@/lib/app-messages";
+import { messageIdFor, postIdFor, TAKEN } from "@/lib/app-messages";
 import { answerSummons, summons } from "@/lib/assistant";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
@@ -51,23 +51,32 @@ const postSchema = z.object({
   noLink: z.boolean().optional(),
   /** Who may reply, on a post that starts a conversation (0022_conversation_controls.sql). */
   replyPolicy: z.enum(["everyone", "following", "mentioned", "nobody"]).optional(),
+  /** The name this post got on the phone (lib/send-key.ts): a second try is the same post. */
+  key: z.string().uuid().optional(),
 });
 
 export async function createPost(input: z.infer<typeof postSchema>): Promise<Result<{ id: string }>> {
   const viewer = await viewerOrFail();
   const parsed = postSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid" };
-  const { text, parentId, quotedId, media, communeId, poll, visibility, link, noLink, replyPolicy } = parsed.data;
+  const { text, parentId, quotedId, media, communeId, poll, visibility, link, noLink, replyPolicy, key } = parsed.data;
   if (!text.trim() && !(media && media.length)) return { ok: false, error: "empty" };
   // …uploaded by the author, into their own folder.
   if (media?.some((m) => !isSiteMedia(m.url, viewer.id) || (m.poster !== undefined && !isSiteMedia(m.poster, viewer.id)))) return { ok: false, error: "invalid" };
   const supabase = await createClient();
   const kind = parentId ? "reply" : quotedId ? "quote" : "post";
+  const mine = postIdFor(viewer.id, key);
   const { data, error } = await supabase
     .from("posts")
-    .insert({ author_id: viewer.id, kind, text: text.trim(), parent_id: parentId ?? null, quoted_id: quotedId ?? null, media: (media ?? []) as Media[], commune_id: communeId ?? null, visibility: visibility ?? "public", lang: viewer.lang, ...(replyPolicy && replyPolicy !== "everyone" && !parentId ? { reply_policy: replyPolicy } : {}) })
+    .insert({ ...(mine ? { id: mine } : {}), author_id: viewer.id, kind, text: text.trim(), parent_id: parentId ?? null, quoted_id: quotedId ?? null, media: (media ?? []) as Media[], commune_id: communeId ?? null, visibility: visibility ?? "public", lang: viewer.lang, ...(replyPolicy && replyPolicy !== "everyone" && !parentId ? { reply_policy: replyPolicy } : {}) })
     .select("id")
     .single();
+  if (mine && error) {
+    // Already published by the first try, whose answer was lost. The database may say so by the id
+    // (TAKEN) or, sooner, by its "same words twice" rule: the post itself settles it.
+    const { data: there } = await supabase.from("posts").select("id").eq("id", mine).eq("author_id", viewer.id).is("deleted_at", null).maybeSingle();
+    if (there) return { ok: true, data: { id: mine } };
+  }
   if (error || !data) return { ok: false, error: error?.message ?? "insert" };
   if (poll) {
     const ends = new Date(Date.now() + poll.days * 86400_000).toISOString();

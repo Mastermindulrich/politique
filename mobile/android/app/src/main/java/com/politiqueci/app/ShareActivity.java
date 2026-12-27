@@ -706,7 +706,7 @@ public class ShareActivity extends Activity {
 
     /**
      * One key per share sheet: when the answer got lost on a weak network and the member taps again,
-     * the site knows the message it already has (lib/app-messages.ts, messageIdFor).
+     * the site knows the message or the post it already has (lib/app-messages.ts).
      */
     private final String sendKey = UUID.randomUUID().toString();
 
@@ -724,7 +724,7 @@ public class ShareActivity extends Activity {
             try (OutputStream out = c.getOutputStream()) {
                 if (conversation != null) field(out, boundary, "conversation", conversation);
                 else if (message) for (String id : picked) field(out, boundary, "conversation", id);
-                if (message) field(out, boundary, "key", sendKey);
+                field(out, boundary, "key", sendKey);
                 field(out, boundary, "text", body.length() > maxText ? body.substring(0, maxText) : body);
                 for (int i = 0; i < send.size(); i++) {
                     Bitmap b = send.get(i);

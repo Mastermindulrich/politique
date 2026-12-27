@@ -20,6 +20,7 @@ import { LinkCard } from "./post/link-card";
 import { I } from "./ui/icons";
 import { useLivesOn } from "./live/lives-flag";
 import { REPLY_POLICIES, replyPolicyLabel, type ReplyPolicy } from "@/lib/reply-policy";
+import { newSendKey } from "@/lib/send-key";
 import { useSafeTransition } from "@/lib/safe-transition";
 import { getPostDraft, postDraftKey, setPostDraft, POST_DRAFTS_EVENT, POST_DRAFTS_KEY } from "@/lib/post-drafts";
 import { useDraftSaver } from "@/lib/use-draft-saver";
@@ -71,6 +72,12 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   const [replyPolicy, setReplyPolicy] = useState<ReplyPolicy>("everyone");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useSafeTransition();
+  // Held from the tap itself: the button only turns off at the next drawing, and a second tap can
+  // come before it on a slow phone.
+  const sending = useRef(false);
+  // The name of the post being sent. Sent again unchanged, because the answer was lost on a weak
+  // network, it is the same post for the server (postIdFor); changed, it is a new one.
+  const sendKey = useRef<{ of: string; key: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const [mention, setMention] = useState<{ start: number; q: string } | null>(null);
@@ -257,10 +264,11 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   }
 
   function submit() {
-    if (!canPost) return;
+    if (!canPost || sending.current) return;
+    sending.current = true;
     setError(null);
     start(async () => {
-      const r = await createPost({
+      const post = {
         text,
         parentId: parentId ?? null,
         quotedId: quotedId ?? null,
@@ -270,7 +278,14 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         link: link && link.preview.url === url ? link : null,
         noLink: Boolean(url && url === noCard),
         replyPolicy: parentId ? undefined : replyPolicy,
+      };
+      // The link card may arrive between two tries: it does not make another post.
+      const of = JSON.stringify({ ...post, link: null });
+      if (sendKey.current?.of !== of) sendKey.current = { of, key: newSendKey() };
+      const r = await createPost({ ...post, key: sendKey.current.key }).finally(() => {
+        sending.current = false;
       });
+      sendKey.current = null; // the server answered: whatever comes next is another post
       if (!r.ok) {
         haptic("error");
         setError(errorText(r.error, lang, t.common.error));
