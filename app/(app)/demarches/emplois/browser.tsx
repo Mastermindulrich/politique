@@ -8,6 +8,7 @@ import { canPublishService } from "@/app/components/everyday";
 import { SaveJob } from "@/app/components/jobs";
 import { I } from "@/app/components/ui/icons";
 import { communeById } from "@/lib/ci-geo";
+import { dateText } from "@/lib/dates";
 import { openOpportunitiesCounted } from "@/lib/data/everyday";
 import { CONTRACT_EN, OPPORTUNITY_KINDS, OPPORTUNITY_LABEL, OPPORTUNITY_PORTALS, daysLeft, postedAgo, type Opportunity, type OpportunityKind } from "@/lib/everyday";
 import { createClient, getViewerPrivate } from "@/lib/supabase/server";
@@ -34,7 +35,7 @@ export function DeadlineChip({ deadline, lang }: { deadline: string | null; lang
   if (left === null || left < 0) return null;
   const fr = lang === "fr";
   const label = left === 0 ? (fr ? "Dernier jour" : "Last day") : left === 1 ? (fr ? "Jusqu'à demain" : "Until tomorrow") : left <= 14 ? (fr ? `Encore ${left} jours` : `${left} days left`)
-    : `${fr ? "Jusqu'au" : "Until"} ${new Date(`${deadline}T12:00:00Z`).toLocaleDateString(fr ? "fr-FR" : "en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}`;
+    : `${fr ? "Jusqu'au" : "Until"} ${dateText(`${deadline}T12:00:00Z`, fr ? "fr" : "en", { day: "numeric", month: "short", timeZone: "UTC" })}`;
   return <span className={`chip ${left <= 7 ? "bg-orange-soft text-orange" : "bg-line/50 text-muted"}`}><I.clock className="h-3 w-3" />{label}</span>;
 }
 
