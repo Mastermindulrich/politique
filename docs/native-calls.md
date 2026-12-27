@@ -116,6 +116,17 @@ app. Only a new style or a new face drawing does.
   the page opens its own camera and the web engine takes it, for that call only.
 - Needs one new iPhone build and one new Android build (never uploaded without Ulrich's OK).
 
+## Ending and ringing, on a bad network and with several devices
+
+- Hanging up: the goodbye ("hangup", or "bye" in a group) leaves even when the channel is not open at
+  that moment (slow 3G, Wi-Fi to mobile data). Android keeps the channel up to 20 s for that one
+  message, without a sound (`RealtimeSignal.leave`). iPhone: still to do (it closes after 0.5 s).
+- Answered on one device: the caller's page tells the member's Android phones to stop ringing
+  (`stopOtherPhones`). Never sent to iPhones, where CallKit shows every VoIP push as a call.
+- A call that is over never rings again, even if Google delivers its last ring late (`CallNotifier.over`).
+- A second call during a call or a live run by the app: no ringtone; the caller hears "busy" and the
+  member gets a missed call (`CallRules.onRing`, `/api/app/decline` with `busy`).
+
 ## Photos (same change, WhatsApp's model)
 
 - Sending: photos are resized on the phone before upload (standard: 2048 px long side, JPEG/WebP

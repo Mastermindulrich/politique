@@ -2,7 +2,7 @@
 
 import { onAir } from "@/lib/live-busy";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { answerIce, endGroupRing, endRing, groupIce, inviteToCall, reportCallEnd, ringAgain, ringGroupAgain, startCall, startGroupCall, type GroupRing, type Peer } from "@/lib/call-actions";
+import { answerIce, endGroupRing, endRing, groupIce, inviteToCall, reportCallEnd, ringAgain, ringGroupAgain, startCall, startGroupCall, stopOtherPhones, type GroupRing, type Peer } from "@/lib/call-actions";
 import { GroupSession, GROUP_MAX, type Member } from "@/lib/group-call";
 import { callText } from "@/lib/call-i18n";
 import { AUDIO_CONSTRAINTS, CallSession, VIDEO_CONSTRAINTS, callsSupported, newDeviceId, type CallStats, type Sig } from "@/lib/call-session";
@@ -531,6 +531,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
           }
           me.peerDevice = sig.f;
           me.send("taken", undefined, sig.f);
+          void stopOtherPhones(call.id, call.conversationId).catch(() => undefined);
           silence();
           clearTimers();
           patch({ phase: "connecting" });
@@ -563,7 +564,8 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
         }
         if (me.peerDevice && sig.f !== me.peerDevice) return;
         if (!me.peerDevice && (sig.k === "decline" || sig.k === "busy")) {
-          void endRing(call.id, call.conversationId, false).catch(() => undefined);
+          // Busy: they never saw this call, so it is left as a missed one, like any phone does.
+          void endRing(call.id, call.conversationId, sig.k === "busy").catch(() => undefined);
           finish(sig.k === "decline" ? "declined" : "busy", false);
           return;
         }

@@ -31,6 +31,10 @@ final class RealtimeSignal {
 
     private static OkHttpClient client;
     static final long JOIN_TIMEOUT_MS = 10_000;
+    /** How long a goodbye may look for a way out; the other phone gives up by itself after 25 s. */
+    static final long GOODBYE_MS = 20_000;
+    /** Time for a message handed to an open socket to leave before the socket closes. */
+    private static final long FLUSH_MS = 500;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final String url;
@@ -45,6 +49,8 @@ final class RealtimeSignal {
     private String joinRef;
     private boolean joined;
     private boolean closed;
+    /** The call is over here: only the goodbye still has to leave (leave()). */
+    private boolean leaving;
     private int retries;
     /** The next connect after a drop, kept so a new network can bring it forward. */
     private final Runnable reconnect = this::connect;
@@ -122,8 +128,10 @@ final class RealtimeSignal {
         if (closed || networkWatch == null) return;
         Network before = network;
         network = n;
-        // The first answer is the network we started on (Android sends it right after registering).
-        if (before == null || before.equals(n)) return;
+        // The first answer is the network we started on (Android sends it right after registering),
+        // unless we started without one: then a retry is waiting its turn, and it goes now.
+        boolean waiting = socket == null;
+        if (before == null ? !waiting : before.equals(n)) return;
         main.removeCallbacks(reconnect);
         main.removeCallbacks(joinTimeout);
         main.removeCallbacks(beat);
@@ -132,7 +140,7 @@ final class RealtimeSignal {
         WebSocket ws = socket;
         socket = null;
         if (ws != null) ws.cancel();
-        listener.onState("reconnecting");
+        state("reconnecting");
         connect();
     }
 
@@ -172,7 +180,30 @@ final class RealtimeSignal {
         join();
     }
 
+    /** What the page hears; nothing once the call is over (a new one may already be running). */
+    private void state(String s) {
+        if (!leaving) listener.onState(s);
+    }
+
+    /**
+     * The call ended here: `goodbye` ("hangup" or "bye") is the last word, then the channel closes.
+     *
+     * On an open channel it leaves at once. On a slow 3G, or while the phone moves from Wi-Fi to
+     * mobile data, the channel is not joined yet: closing it then threw the goodbye away, and the
+     * other phone stayed on "Connecting" or "Reconnecting" for up to 25 seconds. WhatsApp and
+     * Signal keep trying to deliver a hangup after the screen is gone; so does this, for 20 s at
+     * most, silently: whatever else was waiting is dropped and nothing more is heard.
+     */
+    void leave(JSONObject goodbye) {
+        if (closed || leaving) return;
+        leaving = true;
+        queue.clear();
+        send(goodbye);
+        main.postDelayed(this::close, joined ? FLUSH_MS : GOODBYE_MS);
+    }
+
     void close() {
+        if (closed) return;
         closed = true;
         main.removeCallbacks(beat);
         main.removeCallbacks(joinTimeout);
@@ -258,12 +289,14 @@ final class RealtimeSignal {
             case SignalFrame.JOINED:
                 joined = true;
                 retries = 0;
-                listener.onState("joined");
+                main.removeCallbacks(joinTimeout);
+                state("joined");
                 while (!queue.isEmpty()) push(queue.removeFirst());
-                listener.onJoined();
+                if (leaving) main.postDelayed(this::close, FLUSH_MS);
+                else listener.onJoined();
                 return;
             case SignalFrame.JOIN_ERROR:
-                listener.onState("join-error");
+                state("join-error");
                 dropped();
                 return;
             case SignalFrame.DROPPED:
@@ -271,13 +304,13 @@ final class RealtimeSignal {
                 return;
             default:
                 JSONObject sig = SignalFrame.signal(m, topic, event);
-                if (sig != null) listener.onMessage(sig);
+                if (sig != null && !leaving) listener.onMessage(sig);
         }
     }
 
     private void joinTimedOut() {
         if (closed || joined || socket == null) return;
-        listener.onState("join-timeout");
+        state("join-timeout");
         dropped();
     }
 
@@ -290,7 +323,7 @@ final class RealtimeSignal {
         WebSocket ws = socket;
         socket = null;
         if (ws != null) ws.cancel();
-        listener.onState("reconnecting");
+        state("reconnecting");
         long delay = retries < 4 ? (1L << retries) * 1000 : 10_000;
         retries++;
         main.postDelayed(reconnect, delay);

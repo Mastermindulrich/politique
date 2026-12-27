@@ -46,7 +46,7 @@ export type PushPayload = {
   /** "X est en direct": also starts the live's card on iPhones that can show it (Live Activity). */
   live?: LiveCard;
 };
-export type CallInfo = { id: string; caller: string; video: boolean; first?: boolean; cancelOnly?: boolean };
+export type CallInfo = { id: string; caller: string; video: boolean; first?: boolean; cancelOnly?: boolean; answered?: boolean };
 
 /** Safari / iPhone web push (web.push.apple.com). */
 export const isApple = (endpoint: string) => /^https:\/\/web\.push\.apple\.com\//.test(endpoint);
@@ -81,6 +81,9 @@ async function sendTo(subs: Sub[], payload: PushPayload) {
       if (call && hasVoip && s.endpoint.startsWith(`${NATIVE_PREFIX}ios/`) && (call.ringing || call.cancelOnly)) return;
       // "Stop ringing" only means something to the apps that ring natively.
       if (call?.cancelOnly && !voip(s) && !s.endpoint.startsWith(`${NATIVE_PREFIX}android/`)) return;
+      // Answered on one device, so the others stop ringing. Android phones only: an iPhone shows every
+      // VoIP push as a call, and one of these phones is the one talking.
+      if (call?.answered && !s.endpoint.startsWith(`${NATIVE_PREFIX}android/`)) return;
       // Android and iOS apps: native push (FCM / APNs).
       if (s.endpoint.startsWith(NATIVE_PREFIX)) {
         const r = await sendNative(s.endpoint, {

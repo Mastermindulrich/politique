@@ -144,6 +144,23 @@ export async function endRing(callId: string, conversationId: string, missed: bo
   return { ok: true };
 }
 
+/**
+ * The other member answered on one device (their computer, say): their Android phones stop ringing,
+ * as with WhatsApp. An open page already hears it on the call's channel ("taken"); a phone ringing
+ * with the app closed only hears a push, and rang on for up to 50 seconds after the call was taken.
+ */
+export async function stopOtherPhones(callId: string, conversationId: string) {
+  if (!UUID.test(callId)) return { ok: false };
+  const c = await check(conversationId);
+  if (!c.ok) return { ok: false };
+  if (!(await withinLimits(["end-ring", c.viewer.id, 30, 600]))) return { ok: false };
+  await pushCall(c.other.id, {
+    title: "", body: "", url: `/messages/${conversationId}`, tag: `call-${callId}`, ringing: false,
+    call: { id: callId, caller: c.viewer.display_name, video: false, cancelOnly: true, answered: true },
+  }).catch(() => {});
+  return { ok: true };
+}
+
 /** Relay credentials for the person answering. */
 export async function answerIce(conversationId: string): Promise<{ ok: true; ice: RTCIceServer[] } | Fail> {
   const c = await check(conversationId);

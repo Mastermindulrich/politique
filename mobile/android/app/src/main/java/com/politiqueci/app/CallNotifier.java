@@ -38,7 +38,7 @@ public final class CallNotifier {
     /** Same as RING_TIMEOUT on the site, plus a little margin. */
     static final long RING_MS = 50_000;
 
-    /** Calls this phone already answered or declined: later rings of the same call stay silent. */
+    /** Calls this phone answered or declined, and calls that are over: later rings of the same call stay silent. */
     private static final Set<String> done = Collections.synchronizedSet(new HashSet<>());
 
     private CallNotifier() {}
@@ -151,6 +151,16 @@ public final class CallNotifier {
     static void cancel(Context ctx, String callId) {
         if (callId == null) return;
         NotificationManagerCompat.from(ctx).cancel(idFor(callId));
+    }
+
+    /**
+     * The caller gave up, or the call was answered on another device. Google does not deliver
+     * messages in order: a ring sent just before the end can arrive after it, and without this mark
+     * the phone started ringing again, for 50 seconds, for a call that no longer existed.
+     */
+    static void over(Context ctx, String callId) {
+        markDone(callId);
+        cancel(ctx, callId);
     }
 
     /** The page to open for a call, on the same site the app is showing. */
