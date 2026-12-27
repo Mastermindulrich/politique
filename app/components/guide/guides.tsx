@@ -83,7 +83,10 @@ async function appBuild(): Promise<number> {
 function covered(): boolean {
   const html = document.documentElement;
   if (html.classList.contains("overlay-open") || html.classList.contains("chat-open")) return true;
-  return Boolean(document.querySelector('[role="dialog"][aria-modal="true"]'));
+  if (document.querySelector('[role="dialog"][aria-modal="true"]')) return true;
+  // Writing in the box of the home page itself (a computer): the tour does not land on the words.
+  const f = document.activeElement as HTMLTextAreaElement | HTMLInputElement | null;
+  return Boolean(f && (f.isContentEditable || /^(TEXTAREA|INPUT)$/.test(f.tagName))) || Array.from(document.querySelectorAll("textarea")).some((x) => x.value.trim() && x.offsetParent);
 }
 
 /**
