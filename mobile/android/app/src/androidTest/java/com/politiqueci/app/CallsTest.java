@@ -63,8 +63,12 @@ public class CallsTest {
     /** Asks for an offer; every answer it gets is added to the list ("" for a failure). */
     private List<String> offer() {
         List<String> answers = Collections.synchronizedList(new ArrayList<>());
-        phone.runOnMainSync(() -> live.offer(NOBODY, "host", (sdp, tracks) -> answers.add(sdp == null ? "" : sdp + "\ntracks:" + tracks.length())));
+        phone.runOnMainSync(() -> ask(answers));
         return answers;
+    }
+
+    private void ask(List<String> answers) {
+        live.offer(NOBODY, "host", (sdp, tracks) -> answers.add(sdp == null ? "" : sdp + "\ntracks:" + tracks.length()));
     }
 
     @Test
@@ -73,9 +77,16 @@ public class CallsTest {
             goLive();
             List<String> answers = offer();
             Thread.sleep(wait);
-            phone.runOnMainSync(() -> live.stop(false));
+            // The offer may be ready before the end on a quick phone: that answer stands, alone.
+            List<String> before = new ArrayList<>();
+            phone.runOnMainSync(() -> {
+                before.addAll(answers);
+                live.stop(false);
+            });
             Thread.sleep(1900);
-            assertEquals("ended after " + wait + " ms: one answer, a failure", Collections.singletonList(""), answers);
+            assertEquals("answered once", 1, answers.size());
+            assertEquals("ended after " + wait + " ms: one answer, a failure unless it was ready", before.isEmpty() ? Collections.singletonList("") : before, answers);
+            Log.i(TAG, "ended after " + wait + " ms, offer " + (before.isEmpty() ? "still on its way" : "already there"));
         }
         Log.i(TAG, "a live ended while it connects: the page is told, the app stays open");
     }
@@ -87,8 +98,11 @@ public class CallsTest {
         Thread.sleep(100);
         // A quick phone may already have finished the first one: that answer was right then.
         List<String> before = new ArrayList<>();
-        phone.runOnMainSync(() -> before.addAll(first));
-        List<String> second = offer();
+        List<String> second = Collections.synchronizedList(new ArrayList<>());
+        phone.runOnMainSync(() -> {
+            before.addAll(first);
+            ask(second);
+        });
         Thread.sleep(2200);
         assertEquals("the first try is answered once, as a failure when it was cut", before.isEmpty() ? Collections.singletonList("") : before, first);
         assertEquals("the second try is answered once", 1, second.size());
