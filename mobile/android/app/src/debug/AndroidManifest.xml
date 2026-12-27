@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Test build only: the phone may talk to itself without encryption (SignalTest's own little server). -->
+    <application android:networkSecurityConfig="@xml/test_network" />
+</manifest>

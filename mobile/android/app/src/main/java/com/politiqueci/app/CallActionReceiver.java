@@ -36,16 +36,21 @@ public class CallActionReceiver extends BroadcastReceiver {
         }
     }
 
-    /** The caller is waiting: a few quick tries, none once the ringing would be over anyway. */
+    /** Declined on the notification: Android gives its button about ten seconds, the tries carry on after. */
     private void tellCaller(Context ctx, String body) {
         if (body == null) return;
         final PendingResult pending = goAsync();
-        // Android gives a notification's button about ten seconds: let go in time, the tries carry on.
         final AtomicBoolean finished = new AtomicBoolean();
         final Runnable letGo = () -> {
             if (finished.compareAndSet(false, true)) pending.finish();
         };
         new Handler(Looper.getMainLooper()).postDelayed(letGo, 9000);
+        tellCaller(ctx, body, letGo);
+    }
+
+    /** The caller is waiting: a few quick tries, none once the ringing would be over anyway. */
+    static void tellCaller(Context ctx, String body, Runnable then) {
+        if (body == null) return;
         final long until = System.currentTimeMillis() + 20_000;
         Shared.IO.execute(() -> {
             try {
@@ -55,7 +60,7 @@ public class CallActionReceiver extends BroadcastReceiver {
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             } finally {
-                letGo.run();
+                if (then != null) then.run();
             }
         });
     }

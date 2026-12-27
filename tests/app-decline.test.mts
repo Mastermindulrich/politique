@@ -55,6 +55,25 @@ test("the caller hears \"decline\" as if it were pressed in the app, my open pag
   assert.match(read("app/components/call/call-provider.tsx"), /!me\.peerDevice && \(sig\.k === "decline"/);
 });
 
+test("already on another call: the caller hears \"busy\", and leaves a missed call", async () => {
+  assert.deepEqual(readDecline({ call: CALL, conversation: CID, busy: true }), { call: CALL, cid: CID, busy: true });
+  assert.deepEqual(readDecline({ call: CALL, conversation: CID, busy: "yes" }), { call: CALL, cid: CID });
+  const { heard, topics } = ears();
+  assert.equal(await declineCall(db(here, oneToOne).client, ME, { call: CALL, cid: CID, busy: true }, topics), null);
+  assert.deepEqual(heard[1], [`call-${CALL}`, "sig", { k: "busy", f: `notification-${ME}`, u: ME }]);
+  const page = read("app/components/call/call-provider.tsx");
+  assert.match(page, /sig\.k === "decline" \|\| sig\.k === "busy"/);
+  assert.match(page, /endRing\(call\.id, call\.conversationId, sig\.k === "busy"\)/);
+});
+
+test("answered on one device, the member's Android phones stop ringing, and only those", () => {
+  const page = read("app/components/call/call-provider.tsx");
+  assert.match(page, /send\("taken", undefined, sig\.f\);\s+void stopOtherPhones\(call\.id, call\.conversationId\)/);
+  assert.match(read("lib/call-actions.ts"), /cancelOnly: true, answered: true/);
+  // An iPhone shows every VoIP push as a call, even on the phone that is talking.
+  assert.match(read("lib/push.ts"), /call\?\.answered && !s\.endpoint\.startsWith\(`\$\{NATIVE_PREFIX\}android\/`\)\) return;/);
+});
+
 test("a group call goes on for the others", async () => {
   const { heard, topics } = ears();
   assert.equal(await declineCall(db(here, { data: { id: CID, is_group: true }, error: null }).client, ME, { call: CALL, cid: CID }, topics), null);

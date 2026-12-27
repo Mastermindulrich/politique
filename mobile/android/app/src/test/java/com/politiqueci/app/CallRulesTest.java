@@ -18,6 +18,16 @@ public class CallRulesTest {
     }
 
     @Test
+    public void alreadyOnACall() {
+        assertEquals("{\"call\":\"" + CALL + "\",\"conversation\":\"" + CONV + "\",\"busy\":true}", CallRules.busyBody(CALL, "/messages/" + CONV));
+        assertNull(CallRules.busyBody(CALL, "/messages"));
+        assertEquals(CallRules.Ring.RING, CallRules.onRing(CALL, null, false));
+        assertEquals("on air in a live", CallRules.Ring.BUSY, CallRules.onRing(CALL, null, true));
+        assertEquals("another call", CallRules.Ring.BUSY, CallRules.onRing(CALL, CONV, false));
+        assertEquals("a late ring of the call we are in", CallRules.Ring.SAME_CALL, CallRules.onRing(CALL, CALL.toUpperCase(), false));
+    }
+
+    @Test
     public void nothingWithoutAConversationOrWithAnOddId() {
         assertNull(CallRules.declineBody(CALL, "/messages"));
         assertNull(CallRules.declineBody(CALL, null));

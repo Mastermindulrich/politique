@@ -10,7 +10,7 @@ test("Android call signalling gives up on an unanswered join after 10 s and reco
   assert.match(sig, /JOIN_TIMEOUT_MS = 10_000/);
   assert.match(sig, /postDelayed\(joinTimeout, JOIN_TIMEOUT_MS\)/);
   // the timeout only acts while the join is still unanswered, and ends in the normal backoff
-  assert.match(sig, /if \(closed \|\| joined \|\| socket == null\) return;\s*listener\.onState\("join-timeout"\);\s*dropped\(\);/);
+  assert.match(sig, /if \(closed \|\| joined \|\| socket == null\) return;\s*state\("join-timeout"\);\s*dropped\(\);/);
   // a drop or a close never leaves a timeout or a second reconnect behind
   const dropped = sig.slice(sig.indexOf("private void dropped()"));
   assert.match(dropped, /removeCallbacks\(joinTimeout\)/);
@@ -24,8 +24,8 @@ test("Android call signalling gives up on an unanswered join after 10 s and reco
 test("Android call signalling moves to the new network at once (Wi-Fi <-> mobile data)", () => {
   assert.match(sig, /registerDefaultNetworkCallback\(cb\)/);
   const changed = sig.slice(sig.indexOf("private void networkChanged("), sig.indexOf("void connect()"));
-  // the first answer is the starting network: no reconnect for it
-  assert.match(changed, /if \(before == null \|\| before\.equals\(n\)\) return;/);
+  // the first answer is the starting network: no reconnect for it, unless a retry is waiting for one
+  assert.match(changed, /boolean waiting = socket == null;\s*if \(before == null \? !waiting : before\.equals\(n\)\) return;/);
   // a real switch: old socket cancelled (ignored from then on), backoff reset, connect now
   assert.match(changed, /socket = null;\s*if \(ws != null\) ws\.cancel\(\);/);
   assert.match(changed, /retries = 0;/);

@@ -178,7 +178,8 @@ final class NativeCallEngine implements PeerConnection.Observer {
 
     @Nullable
     String callId() {
-        return o == null ? null : o.callId;
+        Options now = o; // asked from the push thread too (CallMessagingService)
+        return now == null ? null : now.callId;
     }
 
     boolean isVideo() {
@@ -488,6 +489,10 @@ final class NativeCallEngine implements PeerConnection.Observer {
 
     void send(String k, @Nullable Object d, @Nullable String to) {
         if (o == null || signal == null) return;
+        signal.send(message(k, d, to));
+    }
+
+    private JSONObject message(String k, @Nullable Object d, @Nullable String to) {
         JSONObject sig = obj("k", k);
         put(sig, "f", o.deviceId);
         put(sig, "u", o.userId);
@@ -497,7 +502,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
         } else if (t == null && o.peerDevice != null && ("desc".equals(k) || "cand".equals(k) || "media".equals(k) || "react".equals(k) || "upgrade".equals(k))) t = o.peerDevice;
         if (t != null) put(sig, "t", t);
         if (d != null) put(sig, "d", d);
-        signal.send(sig);
+        return sig;
     }
 
     private void sendMedia() {
@@ -805,7 +810,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
     /** The page, the notification's "Hang up" or the other side ended the call. */
     void finish(String reason, boolean sendHangup, String site) {
         if (o == null || "ended".equals(phase) || "idle".equals(phase)) return;
-        if (sendHangup) send(o.group ? "bye" : "hangup", null, null);
+        final JSONObject goodbye = sendHangup ? message(o.group ? "bye" : "hangup", null, null) : null;
         long duration = startedAt == 0 ? 0 : (System.currentTimeMillis() - startedAt) / 1000;
         String id = o.callId;
         phase = "ended";
@@ -816,7 +821,9 @@ final class NativeCallEngine implements PeerConnection.Observer {
         emit("ended", e);
         final RealtimeSignal s = signal;
         signal = null;
-        if (s != null) main.postDelayed(s::close, sendHangup ? 500 : 0);
+        // The goodbye leaves even when the channel is not open right now (RealtimeSignal.leave).
+        if (s != null && goodbye != null) s.leave(goodbye);
+        else if (s != null) main.post(s::close);
         teardown();
         CallService.stop(ctx);
     }

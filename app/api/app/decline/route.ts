@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * "Refuser" on a ringing call's notification, with the app closed (Android: CallActionReceiver.java).
- * Body { call, conversation }. Tells the caller (lib/app-calls.ts).
+ * Body { call, conversation, busy? } (`busy`: the phone was already on a call). Tells the caller (lib/app-calls.ts).
  *
  * 200 { ok }; errors { error } with 400, 401, 403, 429 or 503.
  */
