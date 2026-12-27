@@ -104,12 +104,17 @@ public class CallsTest {
         boolean back = CameraPick.side(names, cams::isFrontFacing, false) != null;
         goLive();
         Thread.sleep(3000);
-        AtomicReference<Boolean> now = new AtomicReference<>();
-        phone.runOnMainSync(() -> live.flip(!front, now::set));
-        for (int i = 0; i < 100 && now.get() == null; i++) Thread.sleep(100);
-        assertNotNull("the flip is answered", now.get());
-        if (!front || !back) assertEquals("a phone with one side stays on it", front, now.get());
-        Log.i(TAG, "flip camera: " + names.length + " camera(s) " + Arrays.toString(names) + ", front " + front + ", back " + back + ", now " + (now.get() ? "front" : "back"));
+        // With both sides, there and back; with one, it stays; with none, only the answer counts.
+        for (boolean want : new boolean[] { false, true }) {
+            AtomicReference<Boolean> now = new AtomicReference<>();
+            phone.runOnMainSync(() -> live.flip(want, now::set));
+            for (int i = 0; i < 150 && now.get() == null; i++) Thread.sleep(100);
+            assertNotNull("the flip is answered", now.get());
+            if (front && back) assertEquals("the side asked for", want, now.get());
+            else if (front || back) assertEquals("a phone with one side stays on it", front, now.get());
+            Thread.sleep(1000);
+        }
+        Log.i(TAG, "flip camera: " + names.length + " camera(s) " + Arrays.toString(names) + ", front " + front + ", back " + back);
     }
 
     @Test
