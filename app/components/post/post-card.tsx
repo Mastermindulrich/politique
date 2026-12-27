@@ -5,7 +5,7 @@ import { ContextNoteBox } from "./context-note";
 import Link from "next/link";
 import { joinHref } from "@/lib/join";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { deletePost, toggleBlock, toggleBookmark, toggleLike, toggleRepost } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { postDraftKey, useHasPostDraft } from "@/lib/post-drafts";
@@ -36,7 +36,9 @@ import { NoteForm } from "../notes/note-list";
 import { LabelForm } from "./label-form";
 import { ActionSheet, Sheet, useConfirm, type SheetAction } from "../ui/sheet";
 import { useToast } from "../ui/toast";
+import { knowPost } from "@/lib/known";
 import { useSafeTransition } from "@/lib/safe-transition";
+import { corrected, didNow, useServerValue } from "@/lib/server-value";
 import { SendToChatSheet } from "../share/send-to-chat";
 
 /** How long after publishing a post can still be edited. */
@@ -73,11 +75,21 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   const t = dict(lang);
   const s = social(lang);
   const router = useRouter();
-  const [liked, setLiked] = useState(post.liked);
-  const [likes, setLikes] = useState(post.like_count);
-  const [reposted, setReposted] = useState(post.reposted);
-  const [reposts, setReposts] = useState(post.repost_count);
-  const [bookmarked, setBookmarked] = useState(post.bookmarked);
+  // The server's copy of this post, read once per copy: see lib/server-value.ts.
+  const sent = useMemo(
+    () => ({
+      like: corrected(`like:${post.id}`, post.liked, post.like_count),
+      repost: corrected(`repost:${post.id}`, post.reposted, post.repost_count),
+      saved: corrected(`save:${post.id}`, post.bookmarked).on,
+      body: { text: post.text, edited_at: post.edited_at, link: post.link ?? null },
+    }),
+    [post],
+  );
+  const [liked, setLiked] = useServerValue(sent.like.on);
+  const [likes, setLikes] = useServerValue(sent.like.count);
+  const [reposted, setReposted] = useServerValue(sent.repost.on);
+  const [reposts, setReposts] = useServerValue(sent.repost.count);
+  const [bookmarked, setBookmarked] = useServerValue(sent.saved);
   const [menu, setMenu] = useState(false);
   // On a phone the "…" opens a sheet from the bottom; from a mouse it stays a dropdown.
   const [sheet, setSheet] = useState(false);
@@ -93,6 +105,10 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   const replies = post.reply_count + replyDelta;
   // A reply begun here and not sent: the reply button turns green with a dot until it is sent or emptied.
   const replyDraft = useHasPostDraft(postDraftKey(post.id)) && !replying && variant !== "detail";
+  // Opening it, or its author, draws at once from what is on screen here (lib/known.ts).
+  useEffect(() => {
+    if (variant !== "compact") knowPost({ post, viewerId, lang, lowData, isModerator });
+  }, [post, viewerId, lang, lowData, isModerator, variant]);
   const [gone, setGone] = useState(false);
   // The last action touched, with a counter: its icon is remounted on every tap so its move replays.
   const [fx, setFx] = useState<{ k: string; n: number } | null>(null);
@@ -100,11 +116,11 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
   const fxKey = (k: string) => `${k}${fx?.k === k ? fx.n : 0}`;
   const fxClass = (k: string, cls: string) => `flex ${fx?.k === k ? cls : ""}`;
   const [dismissed, setDismissed] = useState(false);
-  const [policy, setPolicy] = useState<ReplyPolicy>(post.reply_policy ?? "everyone");
+  const [policy, setPolicy] = useServerValue<ReplyPolicy>(post.reply_policy ?? "everyone");
   const [policySheet, setPolicySheet] = useState(false);
-  const [tucked, setTucked] = useState(Boolean(post.hidden_by_author));
-  const [body, setBody] = useState({ text: post.text, edited_at: post.edited_at, link: post.link ?? null });
-  const [pinned, setPinned] = useState(post.is_pinned);
+  const [tucked, setTucked] = useServerValue(Boolean(post.hidden_by_author));
+  const [body, setBody] = useServerValue(sent.body);
+  const [pinned, setPinned] = useServerValue(post.is_pinned);
   const [editing, setEditing] = useState(false);
   const [history, setHistory] = useState(false);
   // On the post's own page, notes and labels open in a sheet from ⋯ instead of sitting on the page.
@@ -159,7 +175,9 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     fire("like");
     setLiked(on);
     setLikes((n) => n + (on ? 1 : -1));
+    didNow(`like:${post.id}`, on);
     const undo = () => {
+      didNow(`like:${post.id}`, !on);
       setLiked(!on);
       setLikes((n) => n + (on ? -1 : 1));
     };
@@ -178,7 +196,9 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     fire("repost");
     setReposted(on);
     setReposts((n) => n + (on ? 1 : -1));
+    didNow(`repost:${post.id}`, on);
     const undo = () => {
+      didNow(`repost:${post.id}`, !on);
       setReposted(!on);
       setReposts((n) => n + (on ? -1 : 1));
     };
@@ -195,13 +215,18 @@ export function PostCard({ post, viewerId, lang, lowData = false, variant = "fee
     haptic();
     const on = !bookmarked;
     setBookmarked(on);
+    didNow(`save:${post.id}`, on);
+    const undo = () => {
+      didNow(`save:${post.id}`, !on);
+      setBookmarked(!on);
+    };
     start(async () => {
       const r = await toggleBookmark(post.id, on);
       if (!r.ok) {
-        setBookmarked(!on);
+        undo();
         toast({ text: w.failed, error: true });
       }
-    }, () => setBookmarked(!on));
+    }, undo);
     setMenu(false);
     // The strip says what happened and offers the way to the list, instead of a silent change.
     toast(on ? { text: w.saved, action: { label: w.see, href: "/signets" } } : { text: w.unsaved });

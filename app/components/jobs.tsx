@@ -10,6 +10,7 @@ import { publishOpportunity } from "@/lib/everyday-actions";
 import { haptic } from "@/lib/haptics";
 import { applyToOpportunity, cvLink, reportOpportunity, saveOpportunity, setApplicationStatus, setOpportunityOpen, withdrawApplication } from "@/lib/jobs-actions";
 import { joinHref } from "@/lib/join";
+import { useServerValue } from "@/lib/server-value";
 import { useSafeTransition } from "@/lib/safe-transition";
 import { browserClient } from "@/lib/supabase/lazy";
 import { I } from "./ui/icons";
@@ -23,7 +24,7 @@ const CV_MAX = 5 * 1024 * 1024;
 /** Keeps an offer for later. The mark changes at once and goes back if the save fails. */
 export function SaveJob({ id, saved, signedIn, lang, wide = false }: { id: string; saved: boolean; signedIn: boolean; lang: Lang; wide?: boolean }) {
   const router = useRouter();
-  const [on, setOn] = useState(saved);
+  const [on, setOn] = useServerValue(saved);
   const [pending, start] = useSafeTransition();
   const fr = lang === "fr";
   const label = on ? (fr ? "Enregistrée" : "Saved") : fr ? "Enregistrer" : "Save";
@@ -199,7 +200,7 @@ export function ReportJob({ id, reported, signedIn, lang }: { id: string; report
   const router = useRouter();
   const fr = lang === "fr";
   const [open, setOpen] = useState(false);
-  const [done, setDone] = useState<JobReportReason | null>(reported);
+  const [done, setDone] = useServerValue<JobReportReason | null>(reported);
   const [failed, setFailed] = useState(false);
   const [pending, start] = useSafeTransition();
   if (done) {

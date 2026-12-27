@@ -2,17 +2,22 @@
 
 import { useRouter } from "next/navigation";
 import { joinHref } from "@/lib/join";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { toggleFollow } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
 import { useSafeTransition } from "@/lib/safe-transition";
+import { corrected, didNow, useServerValue } from "@/lib/server-value";
 import { useToast } from "./ui/toast";
 
 export function FollowButton({ userId, initial, lang, signedIn, size = "sm" }: { userId: string; initial: boolean; lang: "fr" | "en"; signedIn: boolean; size?: "sm" | "md" }) {
   const t = dict(lang);
   const router = useRouter();
-  const [on, setOn] = useState(initial);
+  const [on, setOnly] = useServerValue(useMemo(() => corrected(`follow:${userId}`, initial).on, [userId, initial]));
+  const setOn = (v: boolean) => {
+    setOnly(v);
+    didNow(`follow:${userId}`, v);
+  };
   const [hover, setHover] = useState(false);
   const [, start] = useSafeTransition();
   const toast = useToast();

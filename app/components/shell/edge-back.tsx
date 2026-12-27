@@ -1,13 +1,13 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { androidShell } from "@/lib/android-shell";
 import { backLayers, closeTopLayer, watchBackLayers } from "@/lib/back";
 import { haptic } from "@/lib/haptics";
 import { settle } from "@/lib/html-settle";
 import { androidBuild, inBubble, isNativeApp } from "@/lib/native";
-import { backTarget, goBack } from "./back-button";
+import { backTarget, goBack, onGoingBack } from "./back-button";
 
 /**
  * Swipe from the left edge to go back, inside the iPhone app: the screen follows the finger and the
@@ -308,6 +308,8 @@ type Swipe = {
   shade: HTMLElement | null;
 };
 
+const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export function EdgeBack() {
   const router = useRouter();
   const pathname = usePathname();
@@ -318,6 +320,14 @@ export function EdgeBack() {
   // notification, a button that navigates), unless it was reached by going back.
   const last = useRef<string | null>(null);
   const wentBack = useRef(false);
+  // The move from one screen to the next, drawn before the new one is first painted.
+  useIsoLayout(() => {
+    const now = here();
+    if (last.current && last.current !== now) {
+      if (wentBack.current) leaveByTheSide();
+      else slideIn(last.current);
+    }
+  }, [pathname]);
   useEffect(() => {
     const now = here();
     if (last.current && last.current !== now && !wentBack.current) cameFrom.set(now, last.current);
@@ -339,8 +349,9 @@ export function EdgeBack() {
   }, [pathname]);
 
   useEffect(() => {
+    // A sheet closing is a step back in the history as well, but on the same screen.
     const onPop = () => {
-      wentBack.current = true;
+      if (here() !== last.current) wentBack.current = true;
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -397,6 +408,7 @@ export function EdgeBack() {
   // iPhone: the swipe from the left edge.
   useEffect(() => {
     if (!edgeBackOn()) return;
+    onGoingBack(holdForBack);
     document.documentElement.classList.add("edge-back");
 
     let s: Swipe | null = null;
@@ -670,6 +682,90 @@ export function EdgeBack() {
   }, [pathname]);
 
   return null;
+}
+
+/* ------------------------------------------------------------------ *
+ * The move from one screen to the next, in the apps
+ * ------------------------------------------------------------------ */
+
+/** Screens the bar leads to: they take each other's place, they do not slide (as on X, WhatsApp). */
+const FLAT = new Set(["/accueil", "/explorer", "/ma-commune", "/messages", "/rejoindre", "/connexion", "/bienvenue", "/"]);
+
+function canMove(): boolean {
+  return picturesOn() && window.innerWidth < 640 && !matchMedia("(prefers-reduced-motion: reduce)").matches && !swiping;
+}
+
+/**
+ * A screen opened from another one comes in the way the phone's own apps do it. iPhone: it slides
+ * over from the right while the one it covers drifts left and darkens. Android: a short step in from
+ * the right as it appears (Material's shared axis). It starts with the tap, on the outline or the
+ * known content if the rest is not there yet, and never holds anything back: the new screen is live
+ * from its first frame.
+ */
+function slideIn(from: string) {
+  if (FLAT.has(window.location.pathname) || !canMove()) return;
+  const main = document.querySelector<HTMLElement>("main");
+  if (!main?.animate) return;
+  if (!edgeBackOn()) {
+    main.animate(
+      [
+        { transform: "translate3d(36px,0,0)", opacity: 0.2 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: 210, easing: "cubic-bezier(.05,.7,.1,1)" },
+    );
+    return;
+  }
+  const pic = pictures.get(from);
+  // Only the picture taken by this very tap: an older one would show the wrong place.
+  if (!pic || Date.now() - pic.at > 2500) return;
+  clean();
+  const under = layer(0, pic.box.cloneNode(true) as HTMLElement);
+  restoreScrolls(under);
+  const shade = document.createElement("div");
+  shade.className = "edge-shade";
+  shade.style.opacity = "0.18";
+  under.appendChild(shade);
+  main.classList.add("screen-over");
+  const how = { duration: 340, easing: "cubic-bezier(.32,.72,0,1)" };
+  under.animate([{ transform: "none" }, { transform: `translate3d(${-PARALLAX * 100}%,0,0)` }], how);
+  shade.animate([{ opacity: 0 }, { opacity: 0.18 }], how);
+  const over = main.animate([{ transform: "translate3d(100%,0,0)" }, { transform: "none" }], how);
+  let ended = false;
+  const end = () => {
+    if (ended) return;
+    ended = true;
+    main.classList.remove("screen-over");
+    under.remove();
+  };
+  over.onfinish = over.oncancel = end;
+  window.setTimeout(end, how.duration + 200);
+}
+
+/** iPhone, back arrow tapped: the screen being left, held as a picture until the one behind is there. */
+let leavingBy: HTMLElement | null = null;
+function holdForBack() {
+  if (!edgeBackOn() || !canMove() || document.querySelector(".edge-layer:not(.edge-shelf)")) return;
+  const front = picture();
+  if (!front) return;
+  keepScrolls(front);
+  const el = layer(2147483601, front);
+  el.classList.add("edge-front");
+  restoreScrolls(front);
+  leavingBy = el;
+  // Never left over a screen that did not change.
+  window.setTimeout(() => {
+    if (leavingBy === el) leaveByTheSide();
+  }, 700);
+}
+
+function leaveByTheSide() {
+  const el = leavingBy;
+  leavingBy = null;
+  if (!el?.isConnected) return;
+  const out = el.animate([{ transform: "none" }, { transform: "translate3d(100%,0,0)" }], { duration: 320, easing: "cubic-bezier(.32,.72,0,1)", fill: "forwards" });
+  out.onfinish = () => el.remove();
+  window.setTimeout(() => el.remove(), 520);
 }
 
 /** True while a way back is being drawn: the pictures are not retaken under it. */

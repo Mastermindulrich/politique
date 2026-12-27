@@ -11,6 +11,7 @@ import { communes, placeName } from "@/lib/ci-geo";
 import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
 import { I } from "./ui/icons";
+import { useServerValue } from "@/lib/server-value";
 import { useSafeTransition } from "@/lib/safe-transition";
 
 type Lang = "fr" | "en";
@@ -83,8 +84,8 @@ export function InterpellationForm({ officialId, lang, signedIn }: { officialId:
 export function InterpellationVote({ id, initial, count, lang, signedIn, disabled }: { id: string; initial: boolean; count: number; lang: Lang; signedIn: boolean; disabled?: boolean }) {
   const t = dict(lang);
   const router = useRouter();
-  const [on, setOn] = useState(initial);
-  const [n, setN] = useState(count);
+  const [on, setOn] = useServerValue(initial);
+  const [n, setN] = useServerValue(count);
   const [, start] = useSafeTransition();
   return (
     <button
@@ -287,8 +288,8 @@ export function PropositionForm({ communeId, lang, signedIn }: { communeId: numb
 export function PropositionVote({ id, initial, count, lang, signedIn }: { id: string; initial: boolean; count: number; lang: Lang; signedIn: boolean }) {
   const t = dict(lang);
   const router = useRouter();
-  const [on, setOn] = useState(initial);
-  const [n, setN] = useState(count);
+  const [on, setOn] = useServerValue(initial);
+  const [n, setN] = useServerValue(count);
   const [, start] = useSafeTransition();
   return (
     <button

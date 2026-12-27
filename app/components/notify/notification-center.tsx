@@ -1,5 +1,6 @@
 "use client";
 
+import { refreshQuietly } from "@/lib/fresh-screens";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -216,10 +217,10 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
             if (!openChat && !path.current.startsWith("/messages")) unreadStore.set((u) => ({ ...u, messages: u.messages + 1 }));
             if (openChat) return;
             // The conversation list on screen shows the new message at once.
-            if (path.current === "/messages") router.refresh();
+            if (path.current === "/messages") refreshQuietly(router, "/messages", 0);
           } else if (path.current === "/notifications") {
             // Already looking at the list: it refreshes, no badge.
-            router.refresh();
+            refreshQuietly(router, "/notifications", 0);
           } else {
             unreadStore.set((u) => ({ ...u, notifications: u.notifications + 1 }));
           }
@@ -323,7 +324,7 @@ export function NotificationCenter({ lang, viewerId, initial }: { lang: Lang; vi
       delivered();
       tidy();
       // The list is on screen: it takes in, and marks read, what arrived meanwhile.
-      if (path.current === "/notifications") router.refresh();
+      if (path.current === "/notifications") refreshQuietly(router, "/notifications", 0);
     };
     const onOnline = () => void refresh();
     document.addEventListener("visibilitychange", onVisible);

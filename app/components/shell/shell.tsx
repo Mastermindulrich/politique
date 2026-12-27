@@ -14,6 +14,7 @@ import { FollowButton } from "../follow-button";
 import { NavLinks, MobileNav, ComposeFab } from "./nav";
 import { BackButton } from "./back-button";
 import { TelemetryUser } from "./telemetry";
+import { KeepScreensFresh } from "./keep-screens-fresh";
 import { SearchBox } from "./search-box";
 import { NotificationCenter } from "../notify/notification-center";
 import { I } from "../ui/icons";
@@ -130,6 +131,9 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
 
       <MobileNav lang={lang} handle={viewer?.handle ?? null} name={viewer?.display_name} avatar={viewer?.avatar_url} unread={unread} signedIn={Boolean(viewer)} isModerator={Boolean(viewer?.is_moderator || staff)} isStaff={staff} self={self} current={current} />
       {viewer ? <ComposeFab lang={lang} /> : <JoinBar lang={lang} />}
+      <Suspense fallback={null}>
+        <KeepScreensFresh tabs={viewer ? ["/accueil", "/ma-commune", "/messages", "/explorer", `/u/${viewer.handle}`] : ["/explorer", "/decouvertes", "/elus"]} />
+      </Suspense>
       <TelemetryUser id={viewer?.id ?? null} />
       {viewer && supabaseConfigured && <NotificationCenter lang={lang} viewerId={viewer.id} initial={unread} />}
     </div>

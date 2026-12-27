@@ -75,12 +75,11 @@ module.exports = {
   basePath,
   images: { formats: ["image/avif", "image/webp"] },
   experimental: {
-    // Going back to a page seen in the last 30 s (feed -> post -> back) shows it instantly
-    // from the browser's memory instead of asking the server again across the ocean.
-    // Anything a member changes (post, like, follow...) still refreshes it right away,
-    // because the server actions call revalidatePath, which empties this memory.
-    // "static" also covers the main tabs fetched ahead of time (prefetch in shell/nav.tsx).
-    staleTimes: { dynamic: 30, static: 30 },
+    // A screen the phone has already seen opens from its memory for half an hour instead of
+    // waiting for the server across the ocean, and is refreshed quietly right after when it is more
+    // than a few seconds old. lib/fresh-screens.ts decides which screens may be shown this way and
+    // keeps the others at 30 s: do not change one without the other.
+    staleTimes: { dynamic: 1800, static: 1800 },
   },
   // Share images read their fonts from disk; make sure the files ship with those functions.
   outputFileTracingIncludes: { "/**/*": ["./lib/og/fonts/*.ttf"] },

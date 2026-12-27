@@ -10,7 +10,6 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { createClient, createOwnClient, createServiceClient, getSelfViewer, getViewer, getViewerNotActing } from "@/lib/supabase/server";
 import { ACT_COOKIE } from "@/lib/office-acting";
-import { markRead } from "@/lib/data/messages";
 import { DM_MAX_FILES } from "@/lib/dm-media";
 import { stickerFile } from "@/lib/stickers";
 import { attachLink } from "@/lib/social-actions";
@@ -133,13 +132,6 @@ export async function votePoll(postId: string, optionIdx: number): Promise<Resul
   const { error } = await supabase.from("poll_votes").insert({ post_id: postId, user_id: viewer.id, option_idx: optionIdx });
   if (error) return { ok: false, error: error.message };
   return { ok: true };
-}
-
-export async function recordViews(ids: string[]) {
-  const valid = Array.isArray(ids) ? ids.filter(isId).slice(0, 50) : [];
-  if (!valid.length) return;
-  const supabase = await createClient();
-  await supabase.rpc("record_views", { ids: valid });
 }
 
 // ---------------------------------------------------------------------------
@@ -710,10 +702,6 @@ export async function setConversationFlags(
   if (error) return { ok: false, error: error.message };
   revalidatePath("/messages");
   return { ok: true };
-}
-export async function markConversationRead(conversationId: string) {
-  const viewer = await viewerOrFail();
-  await markRead(await createClient(), conversationId, viewer.id, viewer.read_receipts !== false);
 }
 
 /**
