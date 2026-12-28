@@ -41,6 +41,8 @@ public class CallService extends Service {
 
     private PowerManager.WakeLock nearEar;
     private boolean video;
+    private String name;
+    private String path;
     /** On air in a live (NativeLive) rather than in a call: "Live in progress" and "End live". */
     private boolean live;
     private long since;
@@ -93,6 +95,18 @@ public class CallService extends Service {
         if (s != null) s.proximity();
     }
 
+    /**
+     * My camera went on or off in a call that already had a picture (the other person's): the page has
+     * nothing new to report, but the service must now hold the camera too, or Android cuts it as
+     * soon as the app is behind another one, and the screen must stay lit away from the ear.
+     */
+    static void cameraChanged() {
+        CallService s = running;
+        if (s == null || s.live) return;
+        NativeCallEngine engine = NativeCallEngine.peek();
+        s.show(s.name, s.video || (engine != null && engine.isVideo()), s.path);
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent == null || !wanted) {
@@ -110,6 +124,8 @@ public class CallService extends Service {
 
     private void show(String name, boolean video, String path) {
         this.video = video;
+        this.name = name;
+        this.path = path;
         Context text = Shared.localized(this);
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationManager nm = getSystemService(NotificationManager.class);
@@ -194,10 +210,16 @@ public class CallService extends Service {
         return t;
     }
 
-    /** Screen off against the ear: only for a voice call heard in the earpiece. */
+    /**
+     * Screen off against the ear: for a call heard in the earpiece in which I am not filming myself.
+     * The other person turning their camera on does not count: the phone may still be against my ear,
+     * and a screen lighting up there lets a cheek hang up.
+     */
     private void proximity() {
         AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-        boolean want = !video && am != null && PolitiqueShellPlugin.onEarpiece(am);
+        NativeCallEngine engine = NativeCallEngine.peek();
+        boolean filming = engine != null && engine.active() ? engine.isVideo() : video;
+        boolean want = !live && !filming && am != null && PolitiqueShellPlugin.onEarpiece(am);
         try {
             if (want) {
                 if (nearEar == null) {

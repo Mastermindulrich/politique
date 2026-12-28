@@ -50,6 +50,8 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.BooleanSupplier;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
@@ -88,6 +90,8 @@ public class PolitiqueMediaPlugin extends Plugin {
     private String recordId;
     private final List<Float> samples = new ArrayList<>();
     private long recordedBefore = 0;
+    /** The choice being prepared: another one, or stopPreparing, ends the work on the one before. */
+    private final AtomicInteger choice = new AtomicInteger();
     private long runStarted = 0;
     private final Runnable levelTick = this::level;
     /** Hears Android silence our microphone (AudioManager.AudioRecordingCallback, Android 10+). */
@@ -172,12 +176,15 @@ public class PolitiqueMediaPlugin extends Plugin {
         long maxVideo = call.getData().optLong("maxVideo", 0);
         long maxImage = call.getData().optLong("maxImage", 0);
         List<Uri> chosen = uris.subList(0, Math.min(uris.size(), limit));
+        int mine = choice.incrementAndGet();
+        BooleanSupplier dropped = () -> choice.get() != mine;
         work.execute(() -> {
             JSArray list = new JSArray();
             int tooLarge = 0;
             for (Uri uri : chosen) {
+                if (dropped.getAsBoolean()) break;
                 try {
-                    JSObject item = prepare(uri, edge, maxVideo, maxImage);
+                    JSObject item = prepare(uri, edge, maxVideo, maxImage, dropped);
                     if (item != null) list.put(item);
                 } catch (TooLarge t) {
                     tooLarge++;
@@ -186,6 +193,17 @@ public class PolitiqueMediaPlugin extends Plugin {
                 }
             }
             JSObject out = new JSObject();
+            if (dropped.getAsBoolean()) {
+                // Nobody will read them.
+                for (int i = 0; i < list.length(); i++) {
+                    File f = forget(list.optJSONObject(i).optString("id"));
+                    if (f != null) f.delete();
+                }
+                out.put("files", new JSArray());
+                out.put("stopped", true);
+                call.resolve(out);
+                return;
+            }
             out.put("files", list);
             out.put("failed", chosen.size() - list.length() - tooLarge);
             out.put("tooLarge", tooLarge);
@@ -225,13 +243,15 @@ public class PolitiqueMediaPlugin extends Plugin {
         return 0;
     }
 
-    private JSObject prepare(Uri uri, int edge, long maxVideo, long maxImage) throws Exception {
+    private JSObject prepare(Uri uri, int edge, long maxVideo, long maxImage, BooleanSupplier dropped) throws Exception {
         ContentResolver cr = getContext().getContentResolver();
         String mime = cr.getType(uri);
         if (mime == null) mime = "";
         String name = displayName(uri);
         if (mime.startsWith("video/")) {
-            // Videos go as they are (Android records MP4). One the page would refuse is not copied.
+            JSObject light = lighten(uri, name, maxVideo, dropped);
+            if (light != null || dropped.getAsBoolean()) return light;
+            // The phone could not work on it: it goes as it is. One the page would refuse is not copied.
             if (maxVideo > 0 && announced(uri) > maxVideo) throw new TooLarge();
             String ext = mime.contains("webm") ? "webm" : mime.contains("3gpp") ? "3gp" : "mp4";
             String id = UUID.randomUUID().toString();
@@ -289,6 +309,49 @@ public class PolitiqueMediaPlugin extends Plugin {
         bmp.recycle();
         remember(id, out);
         return o;
+    }
+
+    /** The video as VideoRules wants it, null when the original is the one to send. */
+    private JSObject lighten(Uri uri, String name, long max, BooleanSupplier dropped) throws TooLarge {
+        VideoLight.Facts facts = VideoLight.look(getContext(), uri);
+        if (facts.bytes <= 0) facts.bytes = announced(uri);
+        VideoRules rules = VideoRules.of(facts.bytes, facts.durationMs, facts.width, facts.height, facts.plain, max);
+        if (rules.action == VideoRules.TOO_LARGE) throw new TooLarge();
+        if (rules.action == VideoRules.COPY) return null;
+        String id = UUID.randomUUID().toString();
+        File out = new File(folder(), id + ".mp4");
+        preparing(0);
+        boolean made = VideoLight.make(getContext(), uri, facts, rules, out, new VideoLight.Watch() {
+            @Override public void percent(int percent) { preparing(percent); }
+            @Override public boolean stopped() { return dropped.getAsBoolean(); }
+        });
+        if (!made || dropped.getAsBoolean() || !rules.keep(out.length(), facts.bytes, max)) {
+            out.delete();
+            return null;
+        }
+        remember(id, out);
+        JSObject o = new JSObject();
+        o.put("id", id);
+        o.put("mime", "video/mp4");
+        o.put("name", (name != null ? name.replaceAll("\\.[A-Za-z0-9]{2,5}$", "").replaceAll("[\\\\/]", "_") : "video") + ".mp4");
+        o.put("size", out.length());
+        o.put("duration", facts.durationMs / 1000.0);
+        o.put("kind", "video");
+        return o;
+    }
+
+    /** How far the current video is, for the page ("preparing", lib/native-media.ts). */
+    private void preparing(int percent) {
+        JSObject o = new JSObject();
+        o.put("percent", percent);
+        notifyListeners("preparing", o);
+    }
+
+    /** The member no longer wants the videos being prepared: pickMedia then answers with none. */
+    @PluginMethod
+    public void stopPreparing(PluginCall call) {
+        choice.incrementAndGet();
+        call.resolve();
     }
 
     /** The photo at no more than `edge` pixels on its longest side, the right way up. */

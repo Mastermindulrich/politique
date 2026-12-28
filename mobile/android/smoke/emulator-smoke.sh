@@ -734,13 +734,13 @@ if [ -n "$TEST_APK" ]; then
   # After the checks above: this ends the app's process and starts it again without a screen.
   adb logcat -c || true
   adb install -r -t "$TEST_APK" > "$OUT/install-test.txt" 2>&1 || fail "install of the test: $(tail -1 "$OUT/install-test.txt")"
-  timeout 300 adb shell am instrument -w -e class "$PKG.LayoutsTest,$PKG.VideoEffectsTest,$PKG.CallsTest,$PKG.SignalTest" "$PKG.test/androidx.test.runner.AndroidJUnitRunner" 2>&1 | tr -d '\r' > "$OUT/effects.txt"
+  timeout 420 adb shell am instrument -w -e class "$PKG.LayoutsTest,$PKG.VideoEffectsTest,$PKG.CallsTest,$PKG.SignalTest,$PKG.VideoTest" "$PKG.test/androidx.test.runner.AndroidJUnitRunner" 2>&1 | tr -d '\r' > "$OUT/effects.txt"
   adb logcat -d > "$OUT/effects-logcat.txt" 2>&1 || true
-  grep -hE "(Effects|Layouts|Calls|Signal)Test *: " "$OUT/effects-logcat.txt" | sed -E 's/.*(Effects|Layouts|Calls|Signal)Test *: //' | tee -a "$OUT/summary.txt"
+  grep -hE "(Effects|Layouts|Calls|Signal|Video)Test *: " "$OUT/effects-logcat.txt" | sed -E 's/.*(Effects|Layouts|Calls|Signal|Video)Test *: //' | tee -a "$OUT/summary.txt"
   if grep -qE '^OK \([0-9]+ tests\)' "$OUT/effects.txt"; then
     note "$(grep -E '^OK ' "$OUT/effects.txt")"
   else
-    fail "the drawn screens, the video effects or the calls are not right (effects.txt)"
+    fail "the drawn screens, the video effects, the calls or the videos are not right (effects.txt)"
     head -60 "$OUT/effects.txt"
     grep -E "PolitiqueEffects|PolitiqueCamera|AndroidRuntime|DEBUG  |tflite|mediapipe" "$OUT/effects-logcat.txt" | tail -60
   fi

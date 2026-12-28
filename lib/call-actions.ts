@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { after } from "next/server";
 import { broadcast, callsConfigured, iceServers, inboxTopic } from "@/lib/calls";
 import { callText } from "@/lib/call-i18n";
-import { pushCall } from "@/lib/push";
+import { pushCall, silenceOwnPhones } from "@/lib/push";
 import { withinLimits } from "@/lib/rate-limit";
 import { allowed, getSettings } from "@/lib/settings";
 import { createClient, createServiceClient, getViewerNotActing as getViewer } from "@/lib/supabase/server";
@@ -158,6 +158,22 @@ export async function stopOtherPhones(callId: string, conversationId: string) {
     title: "", body: "", url: `/messages/${conversationId}`, tag: `call-${callId}`, ringing: false,
     call: { id: callId, caller: c.viewer.display_name, video: false, cancelOnly: true, answered: true },
   }).catch(() => {});
+  return { ok: true };
+}
+
+/**
+ * Group calls: I joined, or said no, on one device, so my other devices stop ringing, as with
+ * WhatsApp. In a call between two the caller's page does it (stopOtherPhones, endRing); a group has
+ * no such page. `declined`: my other open pages close too (when I join they hear it on the call's channel).
+ * Only ever reaches the viewer's own devices.
+ */
+export async function stopMyPhones(callId: string, declined: boolean) {
+  if (typeof callId !== "string" || !UUID.test(callId)) return { ok: false };
+  const viewer = await getViewer();
+  if (!viewer) return { ok: false };
+  if (!(await withinLimits(["end-ring", viewer.id, 30, 600]))) return { ok: false };
+  if (declined === true) await broadcast(inboxTopic(viewer.id), "cancel", { call_id: callId });
+  await silenceOwnPhones(viewer.id, callId).catch(() => {});
   return { ok: true };
 }
 

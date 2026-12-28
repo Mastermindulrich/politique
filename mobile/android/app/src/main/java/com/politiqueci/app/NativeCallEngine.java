@@ -461,6 +461,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
         if (o.group) tuneGroup();
         sendMedia();
         emitState();
+        CallService.cameraChanged();
     }
 
     void setMic(boolean on) {

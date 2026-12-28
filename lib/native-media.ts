@@ -9,7 +9,8 @@
  * restart the page (2026-12-17). WhatsApp and Instagram size photos down in the picker, on the
  * phone, before anything else sees them. Here too: the app picks, sizes (standard 2048 px or HD
  * 4096 px), removes hidden data, converts iPhone videos to MP4, and the page only receives the
- * finished file, in 2 MB slices.
+ * finished file, in 2 MB slices. Videos too since 2026-12-28 on Android (720p, VideoLight.java; the
+ * iPhone app always did): a minute filmed at 1080p is 100 MB and more.
  *
  * Also: saving to the Photos library / gallery, the share sheet (Android's web view has no
  * navigator.share), the phone's own video player with picture in picture, and voice notes recorded
@@ -29,7 +30,9 @@ export type NativeNote = { id: string; mime: string; duration: number; peaks: nu
 type Handle = { remove: () => Promise<void> };
 type MediaPlugin = {
   info: () => Promise<{ version?: number; platform?: string }>;
-  pickMedia: (o: { limit: number; hd: boolean; videos: boolean; maxVideo?: number; maxImage?: number }) => Promise<{ files: PickedFile[]; failed?: number; tooLarge?: number }>;
+  pickMedia: (o: { limit: number; hd: boolean; videos: boolean; maxVideo?: number; maxImage?: number }) => Promise<{ files: PickedFile[]; failed?: number; tooLarge?: number; stopped?: boolean }>;
+  /** Newer Android builds: ends the work on the videos being prepared. */
+  stopPreparing: () => Promise<void>;
   readFile: (o: { id: string; offset: number }) => Promise<{ data: string; next: number; total: number; done: boolean }>;
   dropFile: (o: { id: string }) => Promise<void>;
   saveToPhotos: (o: { url?: string; data?: string; mime?: string; name?: string }) => Promise<{ saved: boolean; reason?: string }>;
@@ -99,21 +102,29 @@ async function fetchFile(p: MediaPlugin, f: { id: string; mime: string; name: st
  * (`onTooLarge`) and never brought into the page: a one-minute video in high quality is 100 MB and
  * more, enough for the phone to close the page of a small one. (Newer
  * Android builds do not even copy it; the size is checked here for every build.)
+ * `onPreparing`: how far the phone is with the video it is making lighter, 0 to 100 (builds that
+ * say it); null once nothing is being prepared. stopPreparing() ends it: the answer is then [].
  */
-export async function pickNative(o: { limit: number; hd?: boolean; videos?: boolean; max?: { video: number; image: number }; onFailed?: (count: number) => void; onTooLarge?: (count: number, kind: "video" | "image") => void }): Promise<File[] | null> {
+export async function pickNative(o: { limit: number; hd?: boolean; videos?: boolean; max?: { video: number; image: number }; onFailed?: (count: number) => void; onTooLarge?: (count: number, kind: "video" | "image") => void; onPreparing?: (percent: number | null) => void }): Promise<File[] | null> {
   const p = (await plugin())?.p;
   if (!p) return null;
   let picked: PickedFile[];
   let failed = 0;
   const tooLarge = { video: 0, image: 0 };
+  let ears: Handle | undefined;
+  if (o.videos && o.onPreparing) ears = await p.addListener("preparing", (d: { percent?: number }) => o.onPreparing?.(d.percent ?? 0)).catch(() => undefined);
   try {
     const r = await p.pickMedia({ limit: Math.max(1, o.limit), hd: Boolean(o.hd), videos: Boolean(o.videos), maxVideo: o.max?.video, maxImage: o.max?.image });
+    if (r.stopped) return [];
     picked = r.files ?? [];
     failed = r.failed ?? 0;
     // Photos are sized down on the phone: what the app refused is a video, or a GIF when only photos were asked for.
     tooLarge[o.videos ? "video" : "image"] = r.tooLarge ?? 0;
   } catch {
     return null;
+  } finally {
+    void ears?.remove().catch(() => {});
+    o.onPreparing?.(null);
   }
   const out: File[] = [];
   for (const f of picked) {
@@ -129,6 +140,11 @@ export async function pickNative(o: { limit: number; hd?: boolean; videos?: bool
   if (failed) o.onFailed?.(failed);
   for (const kind of ["image", "video"] as const) if (tooLarge[kind]) o.onTooLarge?.(tooLarge[kind], kind);
   return out;
+}
+
+/** The member gave up on the videos being prepared, or left the page. */
+export async function stopPreparing() {
+  await (await plugin())?.p.stopPreparing().catch(() => {});
 }
 
 /** What to tell the member when the picker could not read some of what they chose. */

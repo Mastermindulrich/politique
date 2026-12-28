@@ -264,6 +264,11 @@ export async function pushCall(userId: string, p: { title: string; body: string;
   return sendTo((subs ?? []) as Sub[], { title: p.title, body: p.body, url: p.url, tag: p.tag, icon: p.icon || "/icons/icon-192.png", badge: "/icons/badge-96.png", ts: Date.now(), type: p.ringing ? "call" : "message", call: p.call ? { ...p.call, ringing: p.ringing } : undefined });
 }
 
+/** One member's own Android phones stop ringing for a call dealt with on another device. */
+export function silenceOwnPhones(userId: string, callId: string) {
+  return pushCall(userId, { title: "", body: "", url: "/messages", tag: `call-${callId}`, ringing: false, call: { id: callId, caller: "", video: false, cancelOnly: true, answered: true } });
+}
+
 /** Quiet hours (Abidjan time, UTC+0) or a pause in progress. Mirrors notif_push_ok() in the database. */
 export function isHeld(p: Prefs, now = new Date()) {
   if (p.paused_until && Date.parse(p.paused_until) > now.getTime()) return true;
