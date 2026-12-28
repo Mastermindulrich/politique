@@ -142,6 +142,7 @@ final class VideoLight {
             Thread.currentThread().interrupt();
         }
         if (!ok[0]) out.delete();
+        else Mp4Tidy.tidy(out);
         return ok[0];
     }
 
