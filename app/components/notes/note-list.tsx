@@ -9,6 +9,7 @@ import { haptic } from "@/lib/haptics";
 import type { NoteKind } from "@/lib/types";
 import { I } from "../ui/icons";
 import { useToast } from "../ui/toast";
+import { useServerValue } from "@/lib/server-value";
 import { useSafeTransition } from "@/lib/safe-transition";
 
 type Lang = "fr" | "en";
@@ -32,7 +33,7 @@ export function NoteItem({ note, lang, postId, showStatus = true }: { note: Note
   const n = NOTE_TEXT[lang];
   const toast = useToast();
   const router = useRouter();
-  const [mine, setMine] = useState<number | null>(note.my_rating ?? null);
+  const [mine, setMine] = useServerValue<number | null>(note.my_rating ?? null);
   const [gone, setGone] = useState(false);
   const [, start] = useSafeTransition();
   if (gone) return null;

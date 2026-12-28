@@ -1,16 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import { votePoll } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import type { Poll } from "@/lib/types";
 import type { Dict } from "@/lib/i18n";
+import { useServerValue } from "@/lib/server-value";
 import { useSafeTransition } from "@/lib/safe-transition";
 import { useToast } from "../ui/toast";
 
 export function PollCard({ poll, voted, canVote, t, lang }: { poll: Poll; voted: number | null; canVote: boolean; t: Dict["post"]; lang: "fr" | "en" }) {
-  const [choice, setChoice] = useState<number | null>(voted);
-  const [counts, setCounts] = useState<number[]>(poll.counts);
+  const [choice, setChoice] = useServerValue<number | null>(voted);
+  const [counts, setCounts] = useServerValue<number[]>(poll.counts);
   const [pending, start] = useSafeTransition();
   const toast = useToast();
   const ended = new Date(poll.ends_at).getTime() < Date.now();

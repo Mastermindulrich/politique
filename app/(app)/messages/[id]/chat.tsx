@@ -8,7 +8,8 @@ import { I } from "@/app/components/ui/icons";
 import { ActionSheet, Sheet, useConfirm } from "@/app/components/ui/sheet";
 import { useToast } from "@/app/components/ui/toast";
 import { useReaderZone } from "@/app/components/ui/rel-time";
-import { markConversationRead, toggleBlock } from "@/lib/actions";
+import { toggleBlock } from "@/lib/actions";
+import { tellSeen } from "@/lib/tell-seen";
 import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, pathsToSign, stickerOf } from "@/lib/dm-media";
 import { prepare, removeUploaded, signPaths, tooBig, upload } from "@/lib/dm-upload";
 import { newSendKey } from "@/lib/send-key";
@@ -562,7 +563,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
         if (row.sender_id !== viewerId) {
           // Reading further up: the list stays where it is, and the button says how many arrived.
           if (!atBottomRef.current) setBehind((n) => n + 1);
-          void markConversationRead(conversationId).catch(() => undefined);
+          tellSeen({ conversation: conversationId });
           setTyping((t) => {
             if (!t[row.sender_id]) return t;
             const next = { ...t };
@@ -589,17 +590,17 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     };
   }, [conversationId, viewerId, catchUp, applyRow, refetchOne]);
 
-  // Coming back to the conversation (the browser keeps pages for 30 s, see next.config.js) or
+  // Coming back to the conversation (it opens from memory, see lib/fresh-screens.ts) or
   // back to the app after the phone was locked: the page on screen can be older than the
   // conversation, so read the latest messages again instead of trusting it.
   useEffect(() => {
     void catchUp();
     // The kept page did not mark the conversation read on the server this time.
-    void markConversationRead(conversationId).catch(() => undefined);
+    tellSeen({ conversation: conversationId });
     const onShow = () => {
       if (document.visibilityState !== "visible") return;
       void catchUp();
-      void markConversationRead(conversationId).catch(() => undefined);
+      tellSeen({ conversation: conversationId });
     };
     document.addEventListener("visibilitychange", onShow);
     window.addEventListener("pageshow", onShow);

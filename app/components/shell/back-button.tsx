@@ -37,6 +37,10 @@ export function NavDepth() {
 let target: string | null = null;
 export const backTarget = () => target;
 
+let beforeBack: (() => void) | null = null;
+/** Called just before the back arrow changes the screen (edge-back.tsx draws the move). */
+export const onGoingBack = (run: () => void) => void (beforeBack = run);
+
 /**
  * One screen back, the same way the back arrow and the swipe from the edge both go: a real back
  * inside a visit, or, when there is nothing behind (a notification or a shared link opened this
@@ -79,6 +83,7 @@ export function BackButton({
       className={className}
       onClick={() => {
         haptic("light");
+        beforeBack?.();
         goBack(router, to);
       }}
     >

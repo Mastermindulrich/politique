@@ -2103,6 +2103,14 @@ html.android .press::after {
 .edge-front {
   box-shadow: -10px 0 28px rgb(0 0 0 / 0.18);
 }
+/* The screen sliding in over the one it was opened from (slideIn in edge-back.tsx). */
+main.screen-over {
+  position: relative;
+  z-index: 1;
+  background-color: rgb(var(--bg));
+  box-shadow: -10px 0 28px rgb(0 0 0 / 0.14);
+  will-change: transform;
+}
 .edge-shade {
   position: absolute;
   inset: 0;

@@ -9,6 +9,7 @@ import { I } from "@/app/components/ui/icons";
 import { allDrafts, DRAFTS_EVENT } from "@/lib/dm-drafts";
 import { setConversationFlags } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
+import { knowChat } from "@/lib/known";
 import { t as dict } from "@/lib/i18n";
 
 /** Conversations opened during this visit, so their dot goes at once. */
@@ -93,6 +94,11 @@ export function ConversationList({ rows, lang }: { rows: Row[]; lang: "fr" | "en
     window.addEventListener("pageshow", load);
     return () => window.removeEventListener("pageshow", load);
   }, []);
+
+  // Opening one draws its name and picture at once (lib/known.ts).
+  useEffect(() => {
+    for (const r of rows) knowChat(r.id, { title: r.title, avatar: r.avatar, badge: r.badge });
+  }, [rows]);
 
   const markSeen = (id: string) => {
     setSeen((s) => {
