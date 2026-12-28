@@ -1,5 +1,7 @@
 import type { Db as SupabaseClient } from "@/lib/supabase/schema";
 import type { CommuneAlert, Opportunity, Pharmacy, PriceNotice } from "@/lib/everyday";
+import { zoneCommune } from "@/lib/everyday";
+import { must } from "@/lib/must-read";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -8,7 +10,7 @@ export async function activeAlerts(supabase: SupabaseClient, communeId: number |
   const now = new Date().toISOString();
   let q = supabase.from("commune_alerts").select("*").is("cancelled_at", null).lte("starts_at", now).or(`ends_at.is.null,ends_at.gt.${now}`).gte("starts_at", new Date(Date.now() - 14 * 86_400_000).toISOString());
   q = communeId ? q.or(`commune_id.is.null,commune_id.eq.${communeId}`) : q.is("commune_id", null);
-  const { data } = await q.order("starts_at", { ascending: false }).limit(limit);
+  const { data } = must(await q.order("starts_at", { ascending: false }).limit(limit), "alerts");
   return (data ?? []) as CommuneAlert[];
 }
 
@@ -48,10 +50,16 @@ function pharmacyWeeks(supabase: SupabaseClient) {
  */
 export async function pharmaciesNow(supabase: SupabaseClient, communeId: number | null): Promise<Pharmacy[]> {
   let q = inWindow(supabase.from("pharmacies_garde").select("*"));
-  if (communeId) q = q.eq("commune_id", communeId);
+  // Rows stored without a commune are placed again here: a town the list spelled in a way the
+  // import did not know yet appears as soon as the code knows it, not the week after.
+  if (communeId) q = q.or(`commune_id.eq.${communeId},commune_id.is.null`);
   // A commune with no pharmacy on duty this week must show none, not last week's.
-  const [{ data }, w] = await Promise.all([q.order("zone").order("name").limit(600), communeId ? pharmacyWeeks(supabase) : null]);
-  const rows = (data ?? []) as Pharmacy[];
+  const [res, w] = await Promise.all([q.order("zone").order("name").limit(600), communeId ? pharmacyWeeks(supabase) : null]);
+  const { data } = must(res, "pharmacies");
+  if (w) must(w, "pharmacy weeks");
+  const rows = ((data ?? []) as Pharmacy[])
+    .map((r) => (r.commune_id ? r : { ...r, commune_id: zoneCommune(r.zone) }))
+    .filter((r) => !communeId || r.commune_id === communeId);
   return keepNewestWeek(rows, (w?.data ?? rows) as WeekKey[]);
 }
 
@@ -61,13 +69,15 @@ export async function pharmaciesNow(supabase: SupabaseClient, communeId: number 
  * on Saturday never offers last week's pharmacies as "on duty this week".
  */
 export async function searchPharmacies(supabase: SupabaseClient, like: string, limit = 6) {
-  const [{ data }, w] = await Promise.all([
+  const [res, w] = await Promise.all([
     inWindow(supabase.from("pharmacies_garde").select("id, name, zone, phone, commune_id, source_url, source_label, starts_on"))
       .or(`name.ilike.%${like}%,zone.ilike.%${like}%`)
       .order("starts_on", { ascending: false })
       .limit(limit * 4),
     pharmacyWeeks(supabase),
   ]);
+  const { data } = must(res, "pharmacy search");
+  must(w, "pharmacy weeks");
   type Hit = WeekKey & { id: string; name: string; zone: string; phone: string | null; commune_id: number | null };
   return keepNewestWeek((data ?? []) as Hit[], (w.data ?? []) as WeekKey[]).slice(0, limit);
 }
@@ -82,7 +92,7 @@ export async function pharmacyCommunes(supabase: SupabaseClient): Promise<Map<nu
 
 /** The latest official price of each product. */
 export async function currentPrices(supabase: SupabaseClient): Promise<PriceNotice[]> {
-  const { data } = await supabase.from("price_notices").select("*").lte("valid_from", today()).order("valid_from", { ascending: false }).limit(60);
+  const { data } = must(await supabase.from("price_notices").select("*").lte("valid_from", today()).order("valid_from", { ascending: false }).limit(60), "prices");
   const seen = new Set<string>();
   const out: PriceNotice[] = [];
   for (const r of (data ?? []) as PriceNotice[]) {
@@ -96,7 +106,7 @@ export async function currentPrices(supabase: SupabaseClient): Promise<PriceNoti
 
 /** Price history of the main products, for the trend on the prices page. */
 export async function priceHistory(supabase: SupabaseClient): Promise<PriceNotice[]> {
-  const { data } = await supabase.from("price_notices").select("*").order("valid_from", { ascending: true }).limit(400);
+  const { data } = must(await supabase.from("price_notices").select("*").order("valid_from", { ascending: true }).limit(400), "price history");
   return ((data ?? []) as PriceNotice[]).map((r) => ({ ...r, price_fcfa: Number(r.price_fcfa) }));
 }
 
@@ -118,17 +128,17 @@ function jobsQuery(supabase: SupabaseClient, opts: JobFilters, count: boolean) {
 }
 /** Open opportunities (open, no deadline or not past), for a commune and the whole country, newest first. */
 export async function openOpportunities(supabase: SupabaseClient, opts: JobFilters = {}): Promise<Opportunity[]> {
-  const { data } = await jobsQuery(supabase, opts, false);
+  const { data } = must(await jobsQuery(supabase, opts, false), "offers");
   return (data ?? []) as unknown as Opportunity[];
 }
 /** The same list with how many offers match in all (for "552 offres ouvertes" and "Voir plus"). */
 export async function openOpportunitiesCounted(supabase: SupabaseClient, opts: JobFilters = {}): Promise<{ rows: Opportunity[]; total: number }> {
-  const { data, count } = await jobsQuery(supabase, opts, true);
+  const { data, count } = must(await jobsQuery(supabase, opts, true), "offers");
   const rows = (data ?? []) as unknown as Opportunity[];
   return { rows, total: count ?? rows.length };
 }
 export async function opportunityById(supabase: SupabaseClient, id: string): Promise<Opportunity | null> {
   if (!/^[0-9a-f-]{36}$/.test(id)) return null;
-  const { data } = await supabase.from("opportunities").select("*").eq("id", id).maybeSingle();
+  const { data } = must(await supabase.from("opportunities").select("*").eq("id", id).maybeSingle(), "offer");
   return (data as unknown as Opportunity) ?? null;
 }

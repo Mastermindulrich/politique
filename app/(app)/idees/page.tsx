@@ -13,6 +13,7 @@ import { t as dict, timeAgo } from "@/lib/i18n";
 import { createClient, getViewer, getViewerPrivate } from "@/lib/supabase/server";
 import type { Proposition } from "@/lib/types";
 import { CommuneFilter } from "./controls";
+import { must } from "@/lib/must-read";
 
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
@@ -51,7 +52,7 @@ export default async function IdeasPage({ searchParams }: { searchParams: Promis
   if (communeId) {
     let q = supabase.from("propositions").select("*").eq("commune_id", communeId);
     if (tab !== "tout") q = q.eq("kind", tab);
-    const { data } = await q.order("votes_count", { ascending: false }).order("created_at", { ascending: false }).limit(60);
+    const { data } = must(await q.order("votes_count", { ascending: false }).order("created_at", { ascending: false }).limit(60), "ideas");
     rows = (data ?? []) as Proposition[];
     if (viewer) {
       const [v, o] = await Promise.all([

@@ -131,8 +131,41 @@ test("the photo picker always answers, and says when something could not be open
   const ios = read("mobile/ios/App/App/PolitiqueMediaPlugin.swift");
   assert.match(ios, /func presentationControllerDidDismiss[\s\S]{0,200}call\.resolve\(\["files": \[\]\]\)/);
   assert.match(ios, /"failed": results\.count - files\.count/);
-  assert.match(read(ANDROID), /out\.put\("failed", chosen\.size\(\) - list\.length\(\)\)/);
+  assert.match(read(ANDROID), /out\.put\("failed", chosen\.size\(\) - list\.length\(\) - tooLarge\)/);
   for (const f of ["app/components/composer.tsx", "app/(app)/messages/[id]/chat.tsx"]) {
     assert.match(read(f), /if \(failed\) setError\(unreadable\(failed, lang\)\)/, f);
   }
+});
+
+test("a video the page cannot send never enters the page, and leaves nothing on the phone", () => {
+  const lib = read("lib/native-media.ts");
+  const pick = lib.slice(lib.indexOf("export async function pickNative"), lib.indexOf("export function unreadable"));
+  // Checked before the slices are read, on every build; the app's copy is dropped.
+  assert.ok(pick.indexOf("f.size > o.max[f.kind]") > 0 && pick.indexOf("f.size > o.max[f.kind]") < pick.indexOf("fetchFile(p, f)"));
+  assert.match(pick, /tooLarge\[f\.kind\]\+\+;\s*void p\.dropFile/);
+  assert.match(read("app/components/composer.tsx"), /max: \{ video: VIDEO_MAX, image: IMAGE_MAX \}/);
+  const java = read(ANDROID);
+  assert.match(java, /if \(maxVideo > 0 && announced\(uri\) > maxVideo\) throw new TooLarge\(\)/);
+  assert.match(java, /if \(!whole\) out\.delete\(\)/);
+  // One copy routine for the picker and the downloads: no second loop that leaves half a file.
+  assert.equal(java.match(/new FileOutputStream\(out\)/g).length, 3);
+});
+
+test("Android makes a chosen video light before it is sent, says how far it is, and can be stopped", () => {
+  const java = read(ANDROID);
+  // Before the copy of the original, which stays the way out when the phone cannot do it.
+  assert.ok(java.indexOf("lighten(uri, name, maxVideo, dropped)") > 0 && java.indexOf("lighten(uri, name, maxVideo, dropped)") < java.indexOf("copy(in, out, maxVideo)"));
+  assert.match(java, /notifyListeners\("preparing", o\)/);
+  assert.match(java, /public void stopPreparing\(PluginCall call\)/);
+  const light = read("mobile/android/app/src/main/java/com/politiqueci/app/VideoLight.java");
+  // The place where it was filmed never goes out.
+  assert.match(light, /removeIf\(e -> e instanceof Mp4LocationData\)/);
+  const gradle = read("mobile/android/app/build.gradle");
+  const versions = new Set([...gradle.matchAll(/androidx\.media3:media3-\w+:([\d.]+)/g)].map((m) => m[1]));
+  assert.equal(versions.size, 1, "one version for every Media3 library");
+  const lib = read("lib/native-media.ts");
+  assert.match(lib, /addListener\("preparing"/);
+  assert.match(lib, /if \(r\.stopped\) return \[\]/);
+  assert.match(read("app/components/composer.tsx"), /const canPost = !pending && !uploading && !isPreparing &&/);
+  assert.match(read("mobile/android/smoke/emulator-smoke.sh"), /\$PKG\.VideoTest/);
 });

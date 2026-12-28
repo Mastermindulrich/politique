@@ -168,7 +168,7 @@ test("calls start on the headset when one is connected, on every platform", () =
   assert.match(ios, /RTCAudioSessionConfiguration\.setWebRTC\(conf\)/);
   assert.match(read("mobile/android/app/src/main/java/com/politiqueci/app/PolitiqueShellPlugin.java"), /out\.put\("headset", hasExternal\(am\)\)/);
   assert.match(read("lib/call-audio.ts"), /video && !\(now\.headset \?\? now\.external\)/);
-  assert.match(read("app/components/call/call-provider.tsx"), /startCallAudio\(viewRef\.current\.video\)/);
+  assert.match(read("app/components/call/call-provider.tsx"), /startCallAudio\(v\.video \|\| v\.camOn\)/);
 });
 
 test("a native call never leaves a dead call on the phone's screen, nor starts without the microphone", () => {
@@ -185,4 +185,31 @@ test("a native call never leaves a dead call on the phone's screen, nor starts w
   assert.match(p, /callRef\.current = null;\s*await nativeRtc\.detach\(\);\s*if \(id\) endNativeCall\(id\);/);
   // Android: a late report from an ended connection never touches the next call
   assert.match(read("mobile/android/app/src/main/java/com/politiqueci/app/NativeCallEngine.java"), /if \(o != null && p != null && p == pc\) connectionChanged\(state\);/);
+});
+
+test("Android: a page that loads again does not end the app's own call, and the end does not need the page", () => {
+  const dir = "mobile/android/app/src/main/java/com/politiqueci/app/";
+  const shell = read(dir + "PolitiqueShellPlugin.java");
+  assert.match(shell, /if \(!active && MainActivity\.nativeOwnsCall\(\)\) return true;/);
+  for (const f of ["NativeCallEngine.java", "NativeLive.java"]) assert.match(read(dir + f), /CallService\.stop\(ctx\);\s*MainActivity\.callOver\(\);/, f);
+  // A picture decides, not what the call began as (camera turned on in a voice call, a member of a group).
+  const p = read("app/components/call/call-provider.tsx");
+  assert.match(p, /const callPicture = view\.camOn \|\| view\.remoteCam \|\| Boolean\(view\.group\?\.members\.some\(\(m\) => m\.media\.cam\)\);/);
+  assert.match(p, /callState\(onCall \? \{ active: true, video: callPicture,/);
+  assert.match(read(dir + "NativeCallEngine.java"), /return o != null && \(o\.video \|\| camOn\);/);
+  // The screen's video views are given back with the screen.
+  assert.match(read(dir + "PolitiqueRTCPlugin.java"), /views\.release\(\);\s*views = null;/);
+});
+
+test("a voice call that becomes a video call moves to the loudspeaker, unless the member chose", () => {
+  const page = read("app/components/call/call-provider.tsx");
+  // My own camera only: when just the other person's comes on, my phone may still be at my ear.
+  assert.match(page, /if \(!view\.camOn \|\| viewRef\.current\.phase !== "active" \|\| soundChoice\.current\) return;\s*void startCallAudio\(true\)/);
+  assert.match(page, /\}, \[view\.camOn\]\);/);
+  assert.match(page, /soundChoice\.current = null;/);
+  const svc = read("mobile/android/app/src/main/java/com/politiqueci/app/CallService.java");
+  const engine = read("mobile/android/app/src/main/java/com/politiqueci/app/NativeCallEngine.java");
+  // The service learns that my camera is on, or Android cuts it behind other apps.
+  assert.match(svc, /static void cameraChanged\(\)/);
+  assert.match(engine, /CallService\.cameraChanged\(\)/);
 });

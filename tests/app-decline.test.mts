@@ -80,6 +80,26 @@ test("a group call goes on for the others", async () => {
   assert.deepEqual(heard.map((h) => h[1]), ["cancel"]);
 });
 
+test("a group call declined or answered on one device stops the member's other phones", async () => {
+  const group = { data: { id: CID, is_group: true }, error: null };
+  const stopped: string[] = [];
+  const silence = async (call: string) => void stopped.push(call);
+  assert.equal(await declineCall(db(here, group).client, ME, { call: CALL, cid: CID }, { ...ears().topics, silence }), null);
+  assert.deepEqual(stopped, [CALL]);
+  // One phone being busy says nothing for the others; between two, the caller's page does it.
+  await declineCall(db(here, group).client, ME, { call: CALL, cid: CID, busy: true }, { ...ears().topics, silence });
+  await declineCall(db(here, oneToOne).client, ME, { call: CALL, cid: CID }, { ...ears().topics, silence });
+  assert.equal(await declineCall(db(none, group).client, ME, { call: CALL, cid: CID }, { ...ears().topics, silence }).then((r) => r?.status), 403);
+  assert.equal(stopped.length, 1);
+  // A push that fails does not make the phone send its "no" again.
+  assert.equal(await declineCall(db(here, group).client, ME, { call: CALL, cid: CID }, { ...ears().topics, silence: async () => { throw new Error("fcm"); } }), null);
+  assert.match(read("app/api/app/decline/route.ts"), /silence: \(call\) => silenceOwnPhones\(uid, call\)/);
+  const page = read("app/components/call/call-provider.tsx");
+  assert.match(page, /stopMyPhones\(groupInfo\.current\.id, true\)/);
+  assert.match(page, /stopMyPhones\(gi\.id, false\)[\s\S]{0,80}await enterGroup/);
+  assert.match(read("lib/push.ts"), /function silenceOwnPhones[\s\S]{0,250}cancelOnly: true, answered: true/);
+});
+
 test("someone outside the conversation says nothing to anyone; a busy server asks the phone to try again", async () => {
   const quiet = ears();
   assert.deepEqual(await declineCall(db(none, oneToOne).client, ME, { call: CALL, cid: CID }, quiet.topics), { status: 403, error: "not_member" });

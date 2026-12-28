@@ -241,11 +241,19 @@ const ABIDJAN_ZONES: [RegExp, string][] = [
   [/^AGNIBILEKROU?$/, "Agnibilékrou"],
 ];
 const byName = new Map(communes.map((c) => [slugify(c.name), c.id]));
-/** The commune of a zone as the weekly list writes it ("COCODY - II PLATEAUX" is Cocody). */
+/**
+ * The commune of a zone as the weekly list writes it ("COCODY - II PLATEAUX" is Cocody). The list
+ * does not always start with the commune ("SONGON + KM 17" one week, "KM 17 + SONGON" the next),
+ * so each place it names is tried in turn, the first one first.
+ */
 export function zoneCommune(zone: string): number | null {
   const z = zone.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().trim();
-  for (const [re, name] of ABIDJAN_ZONES) if (re.test(z)) return byName.get(slugify(name)) ?? null;
-  return byName.get(slugify(z.split(/\s+-\s+|\s+\+\s+/)[0])) ?? null;
+  for (const part of [z, ...z.split(/\s+-\s+|\s*\+\s*/)]) {
+    const known = ABIDJAN_ZONES.find(([re]) => re.test(part))?.[1];
+    const id = byName.get(slugify(known ?? part));
+    if (id) return id;
+  }
+  return null;
 }
 
 const MONTHS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"];

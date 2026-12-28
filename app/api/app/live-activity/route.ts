@@ -29,7 +29,8 @@ export async function POST(req: NextRequest) {
   if (!(await withinLimits(["app-live-activity", uid, 60, 3600]))) return no("rate", 429);
   const db = createServiceClient();
   if (!db) return no("unavailable", 503);
-  const { data: me } = await db.from("profiles").select("id").eq("id", uid).maybeSingle();
+  const { data: me, error: meError } = await db.from("profiles").select("id").eq("id", uid).maybeSingle();
+  if (meError) return no("unavailable", 503);
   if (!me) return no("signed_out", 401);
   // An old start token (iOS replaced it) is removed the first time Apple refuses it (lib/push.ts).
   const { error } = await db

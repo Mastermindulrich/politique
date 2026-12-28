@@ -182,8 +182,9 @@ final class NativeCallEngine implements PeerConnection.Observer {
         return now == null ? null : now.callId;
     }
 
+    /** A video call, or a voice call in which my camera is on: the phone's camera is part of it. */
     boolean isVideo() {
-        return o != null && o.video;
+        return o != null && (o.video || camOn);
     }
 
     // ---------------------------------------------------------------------------------------
@@ -460,6 +461,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
         if (o.group) tuneGroup();
         sendMedia();
         emitState();
+        CallService.cameraChanged();
     }
 
     void setMic(boolean on) {
@@ -826,6 +828,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
         else if (s != null) main.post(s::close);
         teardown();
         CallService.stop(ctx);
+        MainActivity.callOver();
     }
 
     /** The call is becoming a group call (lib/group-call.ts): stop this link without a hangup. */
@@ -1288,6 +1291,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
                     public void onSetSuccess() {
                         main.post(() -> {
                             l.makingOffer = false;
+                            if (links.get(l.device) != l) return; // they left meanwhile
                             send("desc", describe(tuned), l.device);
                         });
                     }
@@ -1331,6 +1335,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
                                 @Override
                                 public void onSetSuccess() {
                                     main.post(() -> {
+                                        if (links.get(f) != l) return; // they left meanwhile
                                         send("desc", describe(tuned), f);
                                         for (JSONObject c : l.sent) send("cand", c, f);
                                     });
