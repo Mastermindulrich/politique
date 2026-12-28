@@ -7,7 +7,8 @@ import { closeTracks, hostTopic, KBPS, liveIce, livesConfigured, LIVE_MAX_GUESTS
 import { endLiveCards, updateLiveCards } from "@/lib/live-activity";
 import { clientNetwork, withinLimits } from "@/lib/rate-limit";
 import { allowed, getSettings } from "@/lib/settings";
-import { createClient, createServiceClient, getViewerNotActing as getViewer } from "@/lib/supabase/server";
+import { isTeen } from "@/lib/age";
+import { createClient, createServiceClient, getViewerNotActing as getViewer, getViewerPrivate } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
 
 /**
@@ -33,7 +34,7 @@ import type { Profile } from "@/lib/types";
  */
 
 type Svc = NonNullable<ReturnType<typeof createServiceClient>>;
-export type LiveError = "unauthenticated" | "unavailable" | "forbidden" | "suspended" | "cap" | "limit" | "ended" | "blocked" | "invalid" | "failed" | "full" | "words";
+export type LiveError = "unauthenticated" | "unavailable" | "forbidden" | "suspended" | "cap" | "limit" | "ended" | "blocked" | "invalid" | "failed" | "full" | "words" | "adults_only" | "not_available";
 type Fail = { ok: false; error: LiveError };
 
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -128,6 +129,8 @@ export async function liveAvailability(): Promise<{ ok: true; maxHeight: 720 | 1
   const staff = Boolean(viewer.is_admin || viewer.is_owner);
   if (!allowed(settings, "lives", staff) || !allowed(settings, "posting", staff)) return { ok: false, error: "unavailable" };
   if (suspended(viewer)) return { ok: false, error: "suspended" };
+  // Kept for adults (0036; the database refuses the row too).
+  if (isTeen(await getViewerPrivate())) return { ok: false, error: "adults_only" };
   const svc = createServiceClient();
   if (!svc) return { ok: false, error: "unavailable" };
   const cap = settings.live_limits.monthly_gb;
@@ -568,6 +571,7 @@ export async function requestStage(liveId: string): Promise<{ ok: true } | Fail>
   if (!viewer) return { ok: false, error: "unauthenticated" };
   if (!UUID.test(liveId)) return { ok: false, error: "invalid" };
   if (suspended(viewer)) return { ok: false, error: "suspended" };
+  if (isTeen(await getViewerPrivate())) return { ok: false, error: "adults_only" };
   if (!(await withinLimits(["live-request", viewer.id, 8, 600]))) return { ok: false, error: "limit" };
   const svc = createServiceClient();
   if (!svc) return { ok: false, error: "unavailable" };
@@ -617,7 +621,8 @@ export async function inviteToStage(liveId: string, userId: string): Promise<{ o
   const rows = await guestRows(svc, liveId, ["live", "invited"]);
   if (rows.some((g) => g.user_id === userId && g.status === "live")) return { ok: true };
   if (rows.filter((g) => g.user_id !== userId).length >= LIVE_MAX_GUESTS) return { ok: false, error: "full" };
-  await setGuest(svc, liveId, userId, { status: "invited" });
+  // Refused for an account that cannot come on screen: the host is not told why.
+  if ((await setGuest(svc, liveId, userId, { status: "invited" })).error) return { ok: false, error: "not_available" };
   await announce(svc, liveId, { i: userId });
   return { ok: true };
 }

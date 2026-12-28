@@ -1,6 +1,6 @@
 import type { OfficeOption } from "./settings-forms";
 import { t as dict } from "@/lib/i18n";
-import type { AccountType, Profile, VerificationRequest } from "@/lib/types";
+import type { AccountType, DmPolicy, Profile, VerificationRequest } from "@/lib/types";
 import { CATEGORIES, CATEGORY_LABELS, type Prefs } from "@/lib/notify";
 import { communeLabel } from "@/lib/ci-geo";
 import { Avatar } from "@/app/components/ui/avatar";
@@ -12,7 +12,7 @@ import { UnderTheHood, type VisibilityReport } from "./under-the-hood";
 import { PhoneLink } from "./phone-link";
 import { LinkedAccounts } from "./linked-accounts";
 import type { Provider } from "@/lib/oauth";
-import { DeleteAccount, DisplayForm, PeopleList, ProfileForm, ReadReceiptsRow, SignOutButton, VerificationForm, VoteForm } from "./settings-forms";
+import { DeleteAccount, DisplayForm, DmPolicyRows, PeopleList, ProfileForm, ProtectedRow, ReadReceiptsRow, SignOutButton, VerificationForm, VoteForm } from "./settings-forms";
 import { PageHeader } from "@/app/components/shell/shell";
 import { SettingsApp, type Panel } from "./settings-app";
 import { Chevron, Group, GroupNote, GroupTitle, InfoRow, LinkRow, PanelIntro, StatusChip } from "./ui";
@@ -35,6 +35,12 @@ export type SettingsData = {
   identities: { provider: string; email: string | null }[];
   canDelete: boolean;
   votingPlace: VotingPlace;
+  /** The member's own birth date and what follows from it (0036). */
+  birthDate: string | null;
+  teen: boolean;
+  dmPolicy: DmPolicy;
+  /** Follow requests waiting for an answer. */
+  requests: number;
   request: VerificationRequest | null;
   officials: OfficeOption[];
   wanted: AccountType;
@@ -52,7 +58,7 @@ export type SettingsData = {
 };
 
 /** The settings list and its screens, from data already fetched (page.tsx). */
-export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities, canDelete, votingPlace, request, officials, wanted, fonction, lien, blocked, muted, notifPrefs, mutedWords, visibility, offices, teams }: SettingsData) {
+export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities, canDelete, votingPlace, birthDate, teen, dmPolicy, requests, request, officials, wanted, fonction, lien, blocked, muted, notifPrefs, mutedWords, visibility, offices, teams }: SettingsData) {
   const lang = viewer.lang;
   const fr = lang === "fr";
   const t = dict(lang);
@@ -150,7 +156,7 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
 
       <GroupTitle>{fr ? "Confidentialité et sécurité" : "Privacy and safety"}</GroupTitle>
       <Group>
-        <LinkRow href="#confidentialite" icon={I.eye({ className: ic })} title={fr ? "Confidentialité" : "Privacy"} help={fr ? "Confirmations de lecture, appels, messages" : "Read receipts, calls, messages"} />
+        <LinkRow href="#confidentialite" icon={I.eye({ className: ic })} title={fr ? "Confidentialité" : "Privacy"} help={fr ? "Qui voit vos publications et peut vous écrire" : "Who sees your posts and can message you"} value={requests > 0 ? <StatusChip tone="orange">{requests}</StatusChip> : undefined} />
         <LinkRow href="#bloques" icon={I.people({ className: ic })} title={fr ? "Comptes bloqués et masqués" : "Blocked and muted accounts"} value={hiddenCount > 0 ? String(hiddenCount) : undefined} />
         <LinkRow href="#mots-masques" icon={I.x({ className: ic })} title={fr ? "Mots masqués" : "Muted words"} help={fr ? "Ne plus voir certains mots ou #hashtags" : "Stop seeing some words or #hashtags"} value={mutedWords.length > 0 ? String(mutedWords.length) : undefined} />
         <LinkRow href="#sous-le-capot" icon={I.sparkle({ className: ic })} title={fr ? "Sous le capot" : "Under the hood"} help={fr ? "Limites sur votre compte et vos publications" : "Limits on your account and posts"} />
@@ -166,6 +172,7 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
       <Group>
         <GuideRows lang={lang} tours={tours} />
         <LinkRow href="/regles" icon={I.book({ className: ic })} title={fr ? "Règles de la communauté" : "Community rules"} />
+        <LinkRow href="/jeunes" icon={I.people({ className: ic })} title={fr ? "Jeunes et parents" : "Teens and parents"} />
         <LinkRow href="/confidentialite" icon={I.clipboard({ className: ic })} title={fr ? "Politique de confidentialité" : "Privacy policy"} />
       </Group>
 
@@ -206,6 +213,7 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
           <GroupTitle>{fr ? "Connexion" : "Sign-in"}</GroupTitle>
           <Group>
             <InfoRow icon={I.mail({ className: ic })} title={t.settings.email} help={<span className="break-all">{email || (fr ? "Aucune" : "None")}</span>} />
+            {birthDate && <InfoRow icon={I.calendar({ className: ic })} title={fr ? "Date de naissance" : "Date of birth"} help={`${new Date(`${birthDate}T00:00:00Z`).toLocaleDateString(fr ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })} · ${fr ? "visible par vous seul" : "only you can see it"}`} />}
             {phoneOn && (
               <div className="px-4 py-3.5">
                 <PhoneLink lang={lang} current={phone} />
@@ -253,6 +261,7 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
             <VoteForm
               lang={lang}
               initial={votingPlace}
+              teen={teen}
             />
           </div>
         </>
@@ -291,13 +300,32 @@ export function SettingsView({ viewer, email, phone, phoneOn, oauth, identities,
       title: fr ? "Confidentialité" : "Privacy",
       content: (
         <>
+          {teen && (
+            <div className="mx-4 mb-1 mt-3 rounded-2xl bg-green-soft px-4 py-3.5 text-[14px] leading-relaxed text-green-deep">
+              <p className="flex items-center gap-2 font-semibold">{I.shield({ className: "h-[18px] w-[18px] flex-none" })} {fr ? "Compte protégé jusqu'à vos 18 ans" : "Protected until you turn 18"}</p>
+              <p className="mt-1">
+                {fr ? "Ces réglages ont été choisis pour vous. Certains ne peuvent pas être ouverts à tout le monde avant 18 ans. " : "These settings were chosen for you. Some cannot be opened to everyone before 18. "}
+                <a href="/jeunes" className="font-semibold underline underline-offset-2">{fr ? "Voir toutes les protections" : "See all protections"}</a>
+              </p>
+            </div>
+          )}
+          {viewer.account_type === "citoyen" && (
+            <>
+              <GroupTitle>{fr ? "Vos publications" : "Your posts"}</GroupTitle>
+              <Group>
+                <ProtectedRow lang={lang} on={Boolean(viewer.protected)} />
+                {(viewer.protected || requests > 0) && <LinkRow href="/abonnes/demandes" title={fr ? "Demandes d'abonnement" : "Follow requests"} value={requests > 0 ? <StatusChip tone="orange">{requests}</StatusChip> : undefined} />}
+              </Group>
+              <GroupNote>{fr ? "Vos questions aux élus et vos directs restent publics." : "Your questions to officials and your lives stay public."}</GroupNote>
+            </>
+          )}
           <GroupTitle>{fr ? "Messages et appels" : "Messages and calls"}</GroupTitle>
           <Group>
             <ReadReceiptsRow lang={lang} on={viewer.read_receipts !== false} />
-            <InfoRow title={fr ? "Qui peut vous écrire" : "Who can message you"} value={fr ? "Tout le monde" : "Everyone"} />
+            <DmPolicyRows lang={lang} policy={dmPolicy} teen={teen} />
             <InfoRow title={fr ? "Qui peut vous appeler" : "Who can call you"} help={fr ? "Seuls les comptes que vous suivez. Un inconnu ne peut pas faire sonner votre téléphone." : "Only accounts you follow. A stranger can't ring your phone."} value={fr ? "Abonnements" : "Following"} />
           </Group>
-          <GroupNote>{fr ? "Pour qu'une personne puisse vous appeler, abonnez-vous à elle. Pour ne plus recevoir ses messages, bloquez-la." : "To let someone call you, follow them. To stop their messages, block them."}</GroupNote>
+          <GroupNote>{fr ? "Les conversations où vous avez déjà répondu restent ouvertes. Pour ne plus recevoir les messages d'une personne, bloquez-la." : "Conversations you have already replied in stay open. To stop someone's messages, block them."}</GroupNote>
 
           <GroupTitle>{fr ? "Vos informations" : "Your information"}</GroupTitle>
           <Group>

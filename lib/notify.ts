@@ -34,7 +34,9 @@ export function categoryOf(t: NotifType): Category | "account" {
     case "reply":
     case "quote": return "replies";
     case "mention": return "mentions";
-    case "follow": return "follows";
+    case "follow":
+    case "follow_request":
+    case "follow_accepted": return "follows";
     case "following_post": return "following_posts";
     case "live": return "lives";
     case "official_post":
@@ -146,6 +148,8 @@ const COPY = {
     context_note: "Une note de contexte a été ajoutée à une publication que vous avez partagée",
     message_reaction: "a réagi à votre message",
     office_team: "vous invite à rejoindre son équipe",
+    follow_request: "demande à vous suivre",
+    follow_accepted: "a accepté votre demande",
     newMessage: "Nouveau message",
     someone: "Quelqu'un",
   },
@@ -178,6 +182,8 @@ const COPY = {
     context_note: "A context note was added to a post you shared",
     message_reaction: "reacted to your message",
     office_team: "invites you to join its team",
+    follow_request: "asked to follow you",
+    follow_accepted: "accepted your follow request",
     newMessage: "New message",
     someone: "Someone",
   },
@@ -292,7 +298,8 @@ export function hrefFor(n: { type: NotifType; post_id: string | null; ref_id: st
   if (n.type === "opportunity") return "/demarches/emplois";
   if (n.type === "interpellation_new" && n.ref_id) return `/interpellations/${n.ref_id}`;
   if (n.type === "proposition_new") return "/idees";
-  if (n.type === "follow" && n.actorHandle) return `/u/${n.actorHandle}`;
+  if (n.type === "follow_request") return "/abonnes/demandes";
+  if ((n.type === "follow" || n.type === "follow_accepted") && n.actorHandle) return `/u/${n.actorHandle}`;
   if (n.type === "interpellation_answer" && n.ref_id) return `/interpellations/${n.ref_id}`;
   if (n.type === "verification") return "/parametres#verification";
   if (n.type === "office_team") return "/parametres#fonctions";

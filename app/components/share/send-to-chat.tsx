@@ -91,6 +91,7 @@ export function SendToChatSheet({ shared, lang, onClose, onSent }: { shared: Sha
       haptic("error");
       toast({
         text:
+          r.error === "dm_closed" ? (fr ? "Cette personne ne reçoit que les messages de certains comptes." : "This person only takes messages from some accounts.") :
           r.error === "blocked" ? (fr ? "Vous ne pouvez pas écrire à cette personne." : "You can't message this person.")
           : r.error === "rate" ? (fr ? "Trop d'envois d'un coup. Réessayez dans une minute." : "Too many at once. Try again in a minute.")
           : r.error === "network" ? (fr ? "Pas de connexion. Réessayez." : "No connection. Try again.")

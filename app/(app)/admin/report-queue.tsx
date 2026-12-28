@@ -11,7 +11,7 @@ type Lang = "fr" | "en";
 type Kind = "post" | "compte" | "message";
 
 /** How serious each reason is, to put the worst first (as Ozone's priority queue). */
-const WEIGHT: Record<string, number> = { violence: 4, haine: 3, harcelement: 3, contenu_adulte: 2, usurpation: 2, desinformation: 2, spam: 1, autre: 1 };
+const WEIGHT: Record<string, number> = { violence: 4, moins_de_16: 4, haine: 3, harcelement: 3, contenu_adulte: 2, usurpation: 2, desinformation: 2, spam: 1, autre: 1 };
 
 type Group = {
   key: string;

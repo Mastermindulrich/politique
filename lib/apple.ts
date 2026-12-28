@@ -15,7 +15,7 @@ type ApplePlugin = {
   translate(o: { text: string; from: string; to: string }): Promise<{ text: string }>;
   ageRange(): Promise<{ status: AgeStatus }>;
 };
-export type AgeStatus = "adult" | "minor" | "declined" | "unknown" | "unsupported" | "error";
+export type AgeStatus = "adult" | "teen" | "under16" | /** builds before 1.0.2: under 18 */ "minor" | "declined" | "unknown" | "unsupported" | "error";
 
 type Cap = { isNativePlatform?: () => boolean; getPlatform?: () => string; isPluginAvailable?: (n: string) => boolean };
 const cap = () => (typeof window === "undefined" ? undefined : (window as unknown as { Capacitor?: Cap }).Capacitor);

@@ -42,7 +42,7 @@ export function CodeStep({ email, lang, onDone, onResend, onBack, signup }: { em
       const r = await verifyCode(email, code, signup).catch((err) => { busy.current = false; throw err; });
       // Signed in: stays busy while the next page opens.
       if (!r.ok) busy.current = false;
-      if (!r.ok) return setError(r.error === "rate" ? (fr ? "Trop de tentatives. Patientez quelques minutes avant de réessayer." : "Too many attempts. Wait a few minutes before trying again.") : t.auth.invalidCode);
+      if (!r.ok) return setError(r.error === "too_young" ? (fr ? "Il faut avoir 16 ans pour s'inscrire." : "You need to be 16 to join.") : r.error === "rate" ? (fr ? "Trop de tentatives. Patientez quelques minutes avant de réessayer." : "Too many attempts. Wait a few minutes before trying again.") : t.auth.invalidCode);
       onDone();
     });
   };

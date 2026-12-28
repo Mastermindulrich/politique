@@ -25,7 +25,7 @@ const sorted = [...regions].sort((a, b) => (a.id === 34 ? 1 : b.id === 34 ? -1 :
  * Region, department, commune and locality where the person votes.
  * This is private data: it is only ever written to private_profiles.
  */
-export function VotingPlaceFields({ value, onChange, lang, showNotice = true }: { value: VotingPlace; onChange: (v: VotingPlace) => void; lang: "fr" | "en"; showNotice?: boolean }) {
+export function VotingPlaceFields({ value, onChange, lang, showNotice = true, teen = false }: { value: VotingPlace; onChange: (v: VotingPlace) => void; lang: "fr" | "en"; showNotice?: boolean; /** Under 18: nobody can be on the electoral roll yet, so it is not asked. */ teen?: boolean }) {
   const t = dict(lang);
   const deps = value.vote_region_id ? departments.filter((d) => d.regionId === value.vote_region_id) : [];
   const coms = value.vote_department_id ? communes.filter((c) => c.departmentId === value.vote_department_id) : [];
@@ -82,10 +82,10 @@ export function VotingPlaceFields({ value, onChange, lang, showNotice = true }: 
         <span className="label">{t.auth.locality}</span>
         <input className="input" maxLength={100} value={value.vote_locality} onChange={(e) => onChange({ ...value, vote_locality: e.target.value })} autoComplete="off" />
       </label>
-      <label className="flex items-center gap-3 text-[14px]">
+      {!teen && <label className="flex items-center gap-3 text-[14px]">
         <input type="checkbox" className="h-5 w-5 accent-[#0A7A4A]" checked={value.is_registered_voter} onChange={(e) => onChange({ ...value, is_registered_voter: e.target.checked })} />
         {t.auth.registered}
-      </label>
+      </label>}
     </div>
   );
 }

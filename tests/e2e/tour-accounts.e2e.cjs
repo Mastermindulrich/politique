@@ -24,7 +24,7 @@ async function newMember(handle) {
   const [yao] = await json(await fetch(`${BACKEND}/rest/v1/profiles?select=id&handle=eq.yao_k`, { headers: SERVICE }));
   const [ref] = await json(await fetch(`${BACKEND}/rest/v1/private_profiles?select=vote_region_id,vote_department_id,vote_commune_id&user_id=eq.${yao.id}`, { headers: SERVICE }));
   const email = `${handle}@demo.ci`;
-  const data = { app: "politique", handle, display_name: `Test ${handle}`, vote_region_id: String(ref.vote_region_id), vote_department_id: String(ref.vote_department_id), vote_commune_id: String(ref.vote_commune_id), is_registered_voter: true };
+  const data = { app: "politique", handle, display_name: `Test ${handle}`, vote_region_id: String(ref.vote_region_id), vote_department_id: String(ref.vote_department_id), vote_commune_id: String(ref.vote_commune_id), is_registered_voter: true, birth_date: "1990-01-01" };
   await json(await fetch(`${BACKEND}/auth/v1/otp`, { method: "POST", headers: { "content-type": "application/json", apikey: "dev-anon" }, body: JSON.stringify({ email, data, create_user: true }) }));
   return signIn(email, true);
 }

@@ -9,8 +9,11 @@ import { requestSignupCode } from "@/lib/auth-actions";
 import { slugify } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
 import type { AccountType } from "@/lib/types";
+import { BirthDateField } from "@/app/components/birth-date";
+import { ADULT_AGE, ageOf, MIN_AGE } from "@/lib/age";
 import { CodeStep } from "../code-step";
 import { ContactField } from "../contact-field";
+import { TeenNote, TooYoung } from "@/app/components/teen-notes";
 import { LegalLink } from "../legal-link";
 import { normalizePhone } from "@/lib/phone";
 import { Spinner } from "@/app/components/ui/spinner";
@@ -35,6 +38,11 @@ export function SignupForm({ lang, phoneEnabled = false, quick }: { lang: "fr" |
   const phone = contactMode === "phone" ? normalizePhone(email) : null;
   const [type, setType] = useState<AccountType>("citoyen");
   const [place, setPlace] = useState<VotingPlace>(emptyVotingPlace);
+  const [birth, setBirth] = useState("");
+  const age = birth ? ageOf(birth) : null;
+  const teen = age !== null && age < ADULT_AGE;
+  // Under 16: a closed door, said kindly, with no way back to the question.
+  const [tooYoung, setTooYoung] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useSafeTransition();
   const seq = useRef(0);
@@ -71,16 +79,21 @@ export function SignupForm({ lang, phoneEnabled = false, quick }: { lang: "fr" |
     display_name: displayName.trim(),
     handle,
     lang,
+    birth_date: birth,
     vote_region_id: place.vote_region_id as number,
     vote_department_id: place.vote_department_id as number,
     vote_commune_id: place.vote_commune_id,
     vote_locality: place.vote_locality,
-    is_registered_voter: place.is_registered_voter,
+    is_registered_voter: place.is_registered_voter && !teen,
   });
 
   const send = async () => {
     const r = await requestSignupCode(form());
     if (!r.ok) {
+      if (r.error === "too_young") {
+        setTooYoung(true);
+        return false;
+      }
       setError(
         r.error === "handle_taken" ? t.auth.handleTaken
           : r.error === "rate" ? (lang === "fr" ? "Trop de tentatives. Patientez une minute avant de réessayer." : "Too many attempts. Wait a minute.")
@@ -92,6 +105,8 @@ export function SignupForm({ lang, phoneEnabled = false, quick }: { lang: "fr" |
     }
     return true;
   };
+
+  if (tooYoung) return <TooYoung lang={lang} />;
 
   const steps = [t.auth.step1, t.auth.step2, t.auth.step3];
 
@@ -117,9 +132,18 @@ export function SignupForm({ lang, phoneEnabled = false, quick }: { lang: "fr" |
             setError(null);
             if (!nameOk(displayName)) return setError(nameHelp(lang));
             if (!handleValid || handleFree === false) return;
+            if (!birth) return setError(lang === "fr" ? "Indiquez votre date de naissance." : "Enter your date of birth.");
             const problem = emailProblem();
             if (problem) return setError(problem);
             if (contactMode === "phone" && !phone) return setError(lang === "fr" ? "Numéro non valide. Exemple : 07 01 02 03 04." : "Invalid number. Example: 07 01 02 03 04.");
+            if (age !== null && age < MIN_AGE) {
+              // The server remembers the answer for a day before the form closes.
+              start(async () => {
+                await send();
+                setTooYoung(true);
+              });
+              return;
+            }
             setStep(2);
           }}
         >
@@ -150,6 +174,7 @@ export function SignupForm({ lang, phoneEnabled = false, quick }: { lang: "fr" |
             {handleValid && handleFree === false && <span role="alert" className="mt-1 block text-[13px] font-medium text-orange">{t.auth.handleTaken}</span>}
             {handleValid && handleFree === true && <span className="mt-1 block text-[13px] font-medium text-green-deep">{lang === "fr" ? "Disponible" : "Available"}</span>}
           </label>
+          <BirthDateField lang={lang} onChange={setBirth} />
           <ContactField lang={lang} phoneEnabled={phoneEnabled} mode={contactMode} setMode={setContactMode} value={email} setValue={setEmail} />
           {contactMode === "phone" && email.trim().length >= 8 && !phone && <span role="alert" className="-mt-3 block text-[13px] font-medium text-orange">{lang === "fr" ? "Numéro non valide. Exemple : 07 01 02 03 04." : "Invalid number. Example: 07 01 02 03 04."}</span>}
           <fieldset>
@@ -188,7 +213,8 @@ export function SignupForm({ lang, phoneEnabled = false, quick }: { lang: "fr" |
             });
           }}
         >
-          <VotingPlaceFields value={place} onChange={setPlace} lang={lang} />
+          <VotingPlaceFields value={place} onChange={setPlace} lang={lang} teen={teen} />
+          {teen && <TeenNote lang={lang} />}
           {error && <p role="alert" className="text-[14px] font-medium text-orange">{error}</p>}
           <p className="text-[13px] leading-relaxed text-muted">
             {lang === "fr" ? "En créant un compte, vous acceptez les " : "By creating an account you accept the "}

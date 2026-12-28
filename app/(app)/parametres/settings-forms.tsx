@@ -14,13 +14,13 @@ import { Group, GroupNote, GroupTitle, SwitchRow } from "./ui";
 import { haptic, hapticsAvailable } from "@/lib/haptics";
 import { signOutAndLeave } from "@/lib/sign-out";
 import { VotingPlaceFields, votingPlaceComplete, type VotingPlace } from "@/app/components/voting-place";
-import { deleteAccount, requestVerification, setReadReceipts, toggleBlock, toggleMute, updatePrefs, updatePrivateProfile, updateProfile, updateProfileImage } from "@/lib/actions";
+import { deleteAccount, requestVerification, setDmPolicy, setProtected, setReadReceipts, toggleBlock, toggleMute, updatePrefs, updatePrivateProfile, updateProfile, updateProfileImage } from "@/lib/actions";
 import { communes, placeName } from "@/lib/ci-geo";
 import { t as dict } from "@/lib/i18n";
 import { prepareImage } from "@/lib/image-shrink";
 import { uploadDisplayCopy } from "@/lib/display-copy";
 import { supabaseBrowser } from "@/lib/supabase/client";
-import type { AccountType, Official, Profile } from "@/lib/types";
+import type { AccountType, DmPolicy, Official, Profile } from "@/lib/types";
 import { useSafeTransition } from "@/lib/safe-transition";
 import { officialTitle, officialNote } from "@/lib/official-title";
 
@@ -194,7 +194,7 @@ export function ProfileForm({ viewer, lang, lockHandle = false }: { viewer: Prof
 // ---------------------------------------------------------------------------
 // Private voting place
 // ---------------------------------------------------------------------------
-export function VoteForm({ initial, lang }: { initial: VotingPlace; lang: Lang }) {
+export function VoteForm({ initial, teen, lang }: { initial: VotingPlace; teen: boolean; lang: Lang }) {
   const t = dict(lang);
   const { pending, state, run } = useSave();
   const [place, setPlace] = useState<VotingPlace>(initial);
@@ -208,7 +208,7 @@ export function VoteForm({ initial, lang }: { initial: VotingPlace; lang: Lang }
         run(() => updatePrivateProfile({ ...place, vote_locality: place.vote_locality.trim() || null }));
       }}
     >
-      <VotingPlaceFields value={place} onChange={setPlace} lang={lang} showNotice={false} />
+      <VotingPlaceFields value={place} onChange={setPlace} lang={lang} showNotice={false} teen={teen} />
       <SaveRow pending={pending} state={state} label={t.settings.save} lang={lang} />
     </form>
   );
@@ -343,6 +343,72 @@ export function ReadReceiptsRow({ lang, on }: { lang: Lang; on: boolean }) {
         run(() => setReadReceipts(next));
       }}
     />
+  );
+}
+
+/** Protected posts (0036), the same switch as on X. Turning it off shows older posts to everyone: asked first. */
+export function ProtectedRow({ lang, on }: { lang: Lang; on: boolean }) {
+  const t = dict(lang);
+  const fr = lang === "fr";
+  const toast = useToast();
+  const ask = useConfirm();
+  const { state, run } = useSave();
+  const [value, setValue] = useState(on);
+  useEffect(() => {
+    if (state !== "idle" && state !== "saved") {
+      toast({ text: t.common.error, error: true });
+      setValue(on);
+    }
+  }, [state, toast, t.common.error, on]);
+  return (
+    <SwitchRow
+      title={fr ? "Publications protégées" : "Protected posts"}
+      help={fr ? "Seuls les abonnés que vous acceptez voient vos publications. Personne d'autre ne peut les republier." : "Only followers you accept see your posts. Nobody else can repost them."}
+      checked={value}
+      onChange={(next) =>
+        void (async () => {
+          if (!next && !(await ask({
+            title: fr ? "Rendre vos publications publiques ?" : "Make your posts public?",
+            body: fr ? "Tout le monde pourra voir vos publications, les anciennes aussi, et s'abonner sans demander." : "Anyone will be able to see your posts, older ones included, and follow you without asking.",
+            confirm: fr ? "Rendre publiques" : "Make public",
+            cancel: t.common.cancel,
+          }))) return;
+          setValue(next);
+          run(() => setProtected(next));
+        })()
+      }
+    />
+  );
+}
+
+/** Who can start a conversation (0036). Under 18, "everyone" is not on offer, as on X. */
+export function DmPolicyRows({ lang, policy, teen }: { lang: Lang; policy: DmPolicy; teen: boolean }) {
+  const t = dict(lang);
+  const fr = lang === "fr";
+  const toast = useToast();
+  const { state, run } = useSave();
+  const [value, setValue] = useState(policy);
+  useEffect(() => {
+    if (state !== "idle" && state !== "saved") {
+      toast({ text: t.common.error, error: true });
+      setValue(policy);
+    }
+  }, [state, toast, t.common.error, policy]);
+  const choices: [DmPolicy, string][] = [
+    ...(teen ? [] : [["everyone", fr ? "Tout le monde" : "Everyone"] as [DmPolicy, string]]),
+    ["following", fr ? "Les comptes que vous suivez" : "Accounts you follow"],
+    ["nobody", fr ? "Personne" : "Nobody"],
+  ];
+  return (
+    <div role="radiogroup" aria-labelledby="dm-policy-title">
+      <p id="dm-policy-title" className="px-4 pb-1 pt-3.5 text-[15px] font-semibold text-ink">{fr ? "Qui peut vous écrire" : "Who can message you"}</p>
+      {choices.map(([k, label]) => (
+        <label key={k} className="tap-row flex min-h-[48px] cursor-pointer items-center gap-3 px-4 py-2.5 text-[15px]">
+          <input type="radio" name="dm-policy" className="h-5 w-5 flex-none accent-[#0A7A4A]" checked={value === k} onChange={() => { haptic("selection"); setValue(k); run(() => setDmPolicy(k)); }} />
+          {label}
+        </label>
+      ))}
+    </div>
   );
 }
 

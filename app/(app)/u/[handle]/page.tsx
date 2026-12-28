@@ -104,7 +104,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
   const isMe = viewer?.id === profile.id;
   // An office account that changed hands: the earlier terms' posts are in its archives (0034).
   const terms = await officeTerms(supabase, profile.id);
-  const [followRes, followsMeRes, blockRes, muteRes, officialsRes, posts, liveRes] = await Promise.all([
+  const [followRes, followsMeRes, blockRes, muteRes, officialsRes, posts, liveRes, askedRes, dmRes] = await Promise.all([
     viewer && !isMe ? supabase.from("follows").select("follower_id").eq("follower_id", viewer.id).eq("followee_id", profile.id).maybeSingle() : Promise.resolve({ data: null }),
     viewer && !isMe ? supabase.from("follows").select("follower_id").eq("follower_id", profile.id).eq("followee_id", viewer.id).maybeSingle() : Promise.resolve({ data: null }),
     // Like X: "i_blocked", "blocked_me", "both" or "none", only ever about the viewer.
@@ -114,7 +114,12 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
     fetchProfilePosts(supabase, profile.id, tab, viewer?.id ?? null, undefined, terms.length > 0),
     // On air right now? (Nothing before migration 0028.)
     supabase.from("lives").select("post_id, viewers_now").eq("author_id", profile.id).eq("status", "live").not("post_id", "is", null).limit(1).maybeSingle(),
+    // 0036: a follow request waiting for an answer, and whether this person takes messages from the viewer.
+    viewer && !isMe && profile.protected ? supabase.from("follow_requests").select("follower_id").eq("follower_id", viewer.id).eq("followee_id", profile.id).maybeSingle() : Promise.resolve({ data: null }),
+    viewer && !isMe ? supabase.rpc("dm_state", { other: profile.id }) : Promise.resolve({ data: null }),
   ]);
+  // Protected posts: the page says so in place of the feed, to anyone the account has not accepted.
+  const locked = Boolean(profile.protected) && !isMe && !followRes.data && !(viewer?.is_moderator || viewer?.is_admin);
   const onAir = (liveRes.data as { post_id: string; viewers_now: number } | null) ?? null;
   const officials = (officialsRes.data ?? []) as Official[];
   const blockState = (blockRes.data as string | null) ?? "none";
@@ -147,7 +152,9 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
                   userId={profile.id}
                   lang={lang}
                   signedIn={Boolean(viewer)}
-                  following={Boolean(followRes.data)}
+                  following={followRes.data ? true : askedRes.data ? "requested" : false}
+                  followsMe={Boolean(followsMeRes.data)}
+                  dmClosed={dmRes.data === "closed"}
                   blocked={iBlocked}
                   blockedMe={blockedMe}
                   muted={Boolean(muteRes.data)}
@@ -161,6 +168,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
             <h2 className="flex items-center gap-1.5 font-display text-[22px] font-bold leading-tight">
               {profile.display_name}
               <NameBadge p={profile} size={22} lang={lang} verifiedTitle={t.profile.verified} profileHeader />
+              {profile.protected && <span role="img" aria-label={lang === "fr" ? "Publications protégées" : "Protected posts"} title={lang === "fr" ? "Publications protégées" : "Protected posts"} className="text-muted"><I.lock className="h-[18px] w-[18px]" /></span>}
             </h2>
             <div className="flex flex-wrap items-center gap-2 text-[15px] text-muted">
               <span>@{profile.handle}</span>
@@ -234,6 +242,16 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
           <p className="font-display text-[22px] font-bold">{lang === "fr" ? `Vous avez bloqué @${profile.handle}` : `You blocked @${profile.handle}`}</p>
           <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-muted">
             {lang === "fr" ? "Ce compte ne peut plus vous suivre, vous écrire, vous mentionner ni voir vos publications. Débloquez-le depuis le menu ⋯ pour voir les siennes." : "This account can no longer follow you, message you, mention you or see your posts. Unblock it from the ⋯ menu to see theirs."}
+          </p>
+        </div>
+      ) : locked ? (
+        <div className="px-4 py-10 text-center">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-paper text-ink"><I.lock className="h-6 w-6" /></span>
+          <p className="mt-4 font-display text-[22px] font-bold">{lang === "fr" ? "Ces publications sont protégées" : "These posts are protected"}</p>
+          <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-muted">
+            {askedRes.data
+              ? lang === "fr" ? `Votre demande est envoyée. Vous verrez ses publications dès que @${profile.handle} l'aura acceptée.` : `Your request is sent. You'll see their posts as soon as @${profile.handle} accepts it.`
+              : lang === "fr" ? `Seuls les abonnés acceptés par @${profile.handle} voient ses publications. Touchez « Suivre » pour faire une demande.` : `Only followers @${profile.handle} has accepted can see their posts. Tap “Follow” to send a request.`}
           </p>
         </div>
       ) : (
