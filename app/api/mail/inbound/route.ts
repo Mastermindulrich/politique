@@ -6,7 +6,14 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 const DOMAIN = "politique-ci.com";
-const onDomain = (addr: string) => addr.trim().toLowerCase().replace(/>$/, "").endsWith(`@${DOMAIN}`);
+/**
+ * Every domain whose received mail this webhook forwards, with the name shown in "… via NAME".
+ * Resend webhooks are account-wide (and the plan allows only two), so mail for Ulrich's other
+ * domains in the same Resend account arrives here too: prototypex.org (admin@, social@, …).
+ */
+const BRANDS: Record<string, string> = { [DOMAIN]: "POLITIQUE", "prototypex.org": "Prototype X" };
+const domainOf = (addr: string) => addr.trim().toLowerCase().replace(/>$/, "").split("@").pop() || "";
+const onDomain = (addr: string) => domainOf(addr) in BRANDS;
 const bare = (addr: string) => (addr.match(/<([^>]+)>/)?.[1] || addr).trim();
 const nameOf = (addr: string) => {
   const m = addr.match(/^\s*"?([^"<]*?)"?\s*</);
@@ -14,7 +21,7 @@ const nameOf = (addr: string) => {
 };
 
 /**
- * Mail sent to any address @politique-ci.com is received by Resend (MX receive.forge.rmta.net).
+ * Mail sent to any address @politique-ci.com (or another domain in BRANDS) is received by Resend (MX receive.forge.rmta.net).
  * Resend posts an `email.received` webhook here and we forward the message, with its attachments,
  * to the owner's personal mailbox (MAIL_FORWARD_TO, comma-separated).
  *
@@ -72,12 +79,13 @@ export async function POST(req: NextRequest) {
 
   const addressedTo = [...(mail.received_for || []), ...(mail.to || []), ...(mail.cc || [])].map(bare).find(onDomain);
   const via = (addressedTo || `boite@${DOMAIN}`).toLowerCase();
+  const brand = BRANDS[domainOf(via)] || BRANDS[DOMAIN];
   const sender = nameOf(mail.from) || "Expéditeur";
   const replyTo = mail.reply_to?.length ? mail.reply_to : [mail.from];
 
   const sent = await resend.emails.send(
     {
-      from: `"${sender} via POLITIQUE" <${via}>`,
+      from: `"${sender} via ${brand}" <${via}>`,
       to,
       replyTo,
       subject: mail.subject || "(sans objet)",
