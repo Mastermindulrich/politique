@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { appTokenUser } from "@/lib/app-token";
 import { recentConversations, shareTargets } from "@/lib/app-messages";
+import { orNull } from "@/lib/must-read";
 import { createServiceClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -22,11 +23,14 @@ export async function GET(req: NextRequest) {
   if (!uid) return NextResponse.json({ error: "signed_out" }, { status: 401 });
   const db = createServiceClient();
   if (!db) return NextResponse.json({ error: "unavailable" }, { status: 503 });
-  const { data: me } = await db.from("profiles").select("id").eq("id", uid).maybeSingle();
+  const { data: me, error } = await db.from("profiles").select("id").eq("id", uid).maybeSingle();
+  // "signed_out" makes the phone forget the account: never the answer to a database that is slow.
+  if (error) return NextResponse.json({ error: "unavailable" }, { status: 503 });
   if (!me) return NextResponse.json({ error: "signed_out" }, { status: 401 });
   const params = req.nextUrl.searchParams;
   const limit = Number(params.get("limit"));
   const q = (params.get("q") ?? "").slice(0, 60);
-  const conversations = limit > 0 || q ? await shareTargets(db, uid, { max: Math.min(100, Math.max(1, Math.floor(limit) || 50)), q }) : await recentConversations(db, uid);
+  const conversations = await orNull(limit > 0 || q ? shareTargets(db, uid, { max: Math.min(100, Math.max(1, Math.floor(limit) || 50)), q }) : recentConversations(db, uid));
+  if (!conversations) return NextResponse.json({ error: "unavailable" }, { status: 503 });
   return NextResponse.json({ conversations }, { headers: { "Cache-Control": "private, no-store" } });
 }

@@ -178,11 +178,13 @@ final class NativeCallEngine implements PeerConnection.Observer {
 
     @Nullable
     String callId() {
-        return o == null ? null : o.callId;
+        Options now = o; // asked from the push thread too (CallMessagingService)
+        return now == null ? null : now.callId;
     }
 
+    /** A video call, or a voice call in which my camera is on: the phone's camera is part of it. */
     boolean isVideo() {
-        return o != null && o.video;
+        return o != null && (o.video || camOn);
     }
 
     // ---------------------------------------------------------------------------------------
@@ -349,15 +351,10 @@ final class NativeCallEngine implements PeerConnection.Observer {
         if (capturing) return;
         if (capturer == null) {
             Camera2Enumerator cams = new Camera2Enumerator(ctx);
-            String pick = null;
-            for (String name : cams.getDeviceNames()) {
-                if (cams.isFrontFacing(name) == front) {
-                    pick = name;
-                    break;
-                }
-            }
-            if (pick == null && cams.getDeviceNames().length > 0) pick = cams.getDeviceNames()[0];
+            String pick = CameraPick.any(cams.getDeviceNames(), cams::isFrontFacing, front);
             if (pick == null) return;
+            // A phone with a camera on one side only: say which one it is (the front one is mirrored).
+            front = cams.isFrontFacing(pick);
             capturer = cams.createCapturer(pick, camWatch);
             camWatch.reset();
             textures = SurfaceTextureHelper.create("politique-camera", egl().getEglBaseContext());
@@ -408,15 +405,36 @@ final class NativeCallEngine implements PeerConnection.Observer {
         if (video != null) video.local(null, false);
     }
 
+    /** The camera is let go of; startCamera opens one again. */
+    private void dropCapturer() {
+        if (capturer != null) {
+            capturer.dispose();
+            capturer = null;
+        }
+        capturing = false;
+        if (textures != null) {
+            textures.dispose();
+            textures = null;
+        }
+    }
+
     void setCamera(boolean on, @Nullable Boolean wantFront) {
         if (o == null) return;
         boolean flip = wantFront != null && wantFront != front && capturer != null && capturing;
-        if (wantFront != null) front = wantFront;
+        // While it films, `front` follows the camera itself (onCameraSwitchDone): a refused switch
+        // must not leave the picture mirrored the wrong way.
+        if (wantFront != null && wantFront != front && !flip) {
+            front = wantFront;
+            // The camera is off: the other one is opened when it comes back on.
+            dropCapturer();
+        }
         camOn = on;
         if (on) {
             if (videoTx != null && videoTx.getSender().track() == null) videoTx.getSender().setTrack(videoTrack, false);
             for (GroupLink l : links.values()) if (l.videoTx != null) l.videoTx.getSender().setTrack(videoTrack, false);
-            if (flip) {
+            Camera2Enumerator cams = flip ? new Camera2Enumerator(ctx) : null;
+            String other = flip ? CameraPick.side(cams.getDeviceNames(), cams::isFrontFacing, wantFront) : null;
+            if (other != null) {
                 capturer.switchCamera(new CameraVideoCapturer.CameraSwitchHandler() {
                     @Override
                     public void onCameraSwitchDone(boolean isFront) {
@@ -428,8 +446,10 @@ final class NativeCallEngine implements PeerConnection.Observer {
                     }
 
                     @Override
-                    public void onCameraSwitchError(String error) {}
-                });
+                    public void onCameraSwitchError(String error) {
+                        main.post(NativeCallEngine.this::emitState);
+                    }
+                }, other);
             } else {
                 startCamera();
             }
@@ -441,6 +461,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
         if (o.group) tuneGroup();
         sendMedia();
         emitState();
+        CallService.cameraChanged();
     }
 
     void setMic(boolean on) {
@@ -470,6 +491,10 @@ final class NativeCallEngine implements PeerConnection.Observer {
 
     void send(String k, @Nullable Object d, @Nullable String to) {
         if (o == null || signal == null) return;
+        signal.send(message(k, d, to));
+    }
+
+    private JSONObject message(String k, @Nullable Object d, @Nullable String to) {
         JSONObject sig = obj("k", k);
         put(sig, "f", o.deviceId);
         put(sig, "u", o.userId);
@@ -479,7 +504,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
         } else if (t == null && o.peerDevice != null && ("desc".equals(k) || "cand".equals(k) || "media".equals(k) || "react".equals(k) || "upgrade".equals(k))) t = o.peerDevice;
         if (t != null) put(sig, "t", t);
         if (d != null) put(sig, "d", d);
-        signal.send(sig);
+        return sig;
     }
 
     private void sendMedia() {
@@ -586,6 +611,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
                                 @Override
                                 public void onSetSuccess() {
                                     main.post(() -> {
+                                        if (p != pc) return; // this call ended meanwhile
                                         send("desc", describe(tuned), null);
                                         // A repeated offer means the caller may have missed our earlier messages.
                                         for (JSONObject c : sentCandidates) send("cand", c, null);
@@ -643,6 +669,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
                     @Override
                     public void onSetSuccess() {
                         main.post(() -> {
+                            if (p != pc) return; // this call ended meanwhile
                             makingOffer = false;
                             send("desc", describe(tuned), null);
                         });
@@ -650,14 +677,18 @@ final class NativeCallEngine implements PeerConnection.Observer {
 
                     @Override
                     public void onSetFailure(String error) {
-                        main.post(() -> makingOffer = false);
+                        main.post(() -> {
+                            if (p == pc) makingOffer = false;
+                        });
                     }
                 }, tuned);
             }
 
             @Override
             public void onCreateFailure(String error) {
-                main.post(() -> makingOffer = false);
+                main.post(() -> {
+                    if (p == pc) makingOffer = false;
+                });
             }
         }, new MediaConstraints());
     }
@@ -781,7 +812,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
     /** The page, the notification's "Hang up" or the other side ended the call. */
     void finish(String reason, boolean sendHangup, String site) {
         if (o == null || "ended".equals(phase) || "idle".equals(phase)) return;
-        if (sendHangup) send(o.group ? "bye" : "hangup", null, null);
+        final JSONObject goodbye = sendHangup ? message(o.group ? "bye" : "hangup", null, null) : null;
         long duration = startedAt == 0 ? 0 : (System.currentTimeMillis() - startedAt) / 1000;
         String id = o.callId;
         phase = "ended";
@@ -792,9 +823,12 @@ final class NativeCallEngine implements PeerConnection.Observer {
         emit("ended", e);
         final RealtimeSignal s = signal;
         signal = null;
-        if (s != null) main.postDelayed(s::close, sendHangup ? 500 : 0);
+        // The goodbye leaves even when the channel is not open right now (RealtimeSignal.leave).
+        if (s != null && goodbye != null) s.leave(goodbye);
+        else if (s != null) main.post(s::close);
         teardown();
         CallService.stop(ctx);
+        MainActivity.callOver();
     }
 
     /** The call is becoming a group call (lib/group-call.ts): stop this link without a hangup. */
@@ -828,14 +862,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
         if (video != null) video.remote(null);
         remoteVideo = null;
         VideoEffects.get(ctx).clear();
-        if (capturer != null) {
-            capturer.dispose();
-            capturer = null;
-        }
-        if (textures != null) {
-            textures.dispose();
-            textures = null;
-        }
+        dropCapturer();
         if (videoTrack != null) videoTrack.dispose();
         videoTrack = null;
         if (videoSource != null) videoSource.dispose();
@@ -1264,6 +1291,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
                     public void onSetSuccess() {
                         main.post(() -> {
                             l.makingOffer = false;
+                            if (links.get(l.device) != l) return; // they left meanwhile
                             send("desc", describe(tuned), l.device);
                         });
                     }
@@ -1307,6 +1335,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
                                 @Override
                                 public void onSetSuccess() {
                                     main.post(() -> {
+                                        if (links.get(f) != l) return; // they left meanwhile
                                         send("desc", describe(tuned), f);
                                         for (JSONObject c : l.sent) send("cand", c, f);
                                     });

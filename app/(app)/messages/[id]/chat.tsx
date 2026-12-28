@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ReportDialog } from "@/app/components/post/report-dialog";
 import { NameBadge } from "@/app/components/ui/badge";
@@ -8,17 +8,19 @@ import { I } from "@/app/components/ui/icons";
 import { ActionSheet, Sheet, useConfirm } from "@/app/components/ui/sheet";
 import { useToast } from "@/app/components/ui/toast";
 import { useReaderZone } from "@/app/components/ui/rel-time";
-import { markConversationRead, sendMessage, toggleBlock } from "@/lib/actions";
+import { toggleBlock } from "@/lib/actions";
+import { tellSeen } from "@/lib/tell-seen";
 import { DM_MAX_FILES, DM_URL_TTL, attachmentsOf, gifOf, isJumboEmoji, isVideo, pathsToSign, stickerOf } from "@/lib/dm-media";
 import { prepare, removeUploaded, signPaths, tooBig, upload } from "@/lib/dm-upload";
 import { newSendKey } from "@/lib/send-key";
+import { type KeptSound, UPLOADED, isKept, leavesAlone, letGo, openChats, sendKept, waiting } from "@/lib/dm-outbox";
 import { copyPath } from "@/lib/display-copy";
+import { dateText } from "@/lib/dates";
 import { t as dict } from "@/lib/i18n";
 import { errorText } from "@/lib/i18n-social";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { realtimeAuthReady } from "@/lib/supabase/realtime-auth";
 import { type VoiceNote, useVoiceRecorder, voiceSupported } from "@/lib/voice-recorder";
-import { measurePeaks } from "@/lib/voice-peaks";
 import { VoicePanel } from "./voice-panel";
 import type { DmAttachment, DmGif, DmMedia, FeedPost, Message, MessageReaction } from "@/lib/types";
 import { MessageAttachments } from "./attachments";
@@ -97,8 +99,6 @@ const reached = (at: string | null | undefined, iso: string) => Boolean(at && Da
 
 /** A name for a message on screen before the server has given it one; never twice the same. */
 const nextTmpId = () => `tmp-${newSendKey()}`;
-/** What tells the server that a second try is the same message. */
-const sendKeyOf = (tmp: Message) => tmp.id.slice("tmp-".length);
 
 /** A "sending…" copy that this stored row replaces. */
 const isEcho = (tmp: Message, row: Message) => tmp.id.startsWith("tmp-") && tmp.sender_id === row.sender_id && tmp.text === row.text && samePaths(tmp.media, row.media);
@@ -172,6 +172,157 @@ function KeyboardIcon() {
   );
 }
 
+type ListProps = {
+  messages: Message[];
+  viewerId: string;
+  lang: "fr" | "en";
+  timeZone: "UTC" | undefined;
+  isGroup: boolean;
+  byId: Map<string, FeedPost["author"]>;
+  handles: Set<string>;
+  reactions: MessageReaction[];
+  unsent: Record<string, Message>;
+  firstUnread: string | null;
+  touch: boolean;
+  urls: Record<string, string>;
+  tickOf: (iso: string) => TickState;
+  onMenu: (id: string) => void;
+  onDetails: (id: string) => void;
+  onView: (v: { items: DmAttachment[]; at: DmAttachment }) => void;
+  onLoaded: () => void;
+  onRetry: (m: Message) => void;
+  onDrop: (m: Message) => void;
+};
+
+/**
+ * The messages. Apart from the message box and remembered (memo): a letter typed, "is typing…" or an
+ * open sheet changes nothing here, and drawing 100 messages again at each key made the letters late
+ * on ordinary phones. Everything handed to it must keep the same identity until it really changes.
+ */
+const MessageList = memo(function MessageList({ messages, viewerId, lang, timeZone, isGroup, byId, handles, reactions, unsent, firstUnread, touch, urls, tickOf, onMenu, onDetails, onView, onLoaded, onRetry, onDrop }: ListProps) {
+  const t = dict(lang);
+  const fmtDay = (iso: string) => dateText(iso, lang, { day: "numeric", month: "long", timeZone });
+  const fmtTime = (iso: string) => dateText(iso, lang, { hour: "2-digit", minute: "2-digit", timeZone });
+  // Messages from the same person within 5 minutes form one group: tight spacing,
+  // joined corners, one timestamp under the last one, like iMessage and X.
+  const sameGroup = (a?: Message, b?: Message) =>
+    Boolean(a && b && a.kind !== "system" && b.kind !== "system" && a.sender_id === b.sender_id && fmtDay(a.created_at) === fmtDay(b.created_at) && Math.abs(Date.parse(b.created_at) - Date.parse(a.created_at)) < 5 * 60_000);
+  return (
+    <ul className="flex min-w-0 flex-col">
+      {messages.map((m, i) => {
+        const mine = m.sender_id === viewerId;
+        const prev = messages[i - 1], next = messages[i + 1];
+        const showDay = !prev || fmtDay(prev.created_at) !== fmtDay(m.created_at);
+        const first = !sameGroup(prev, m);
+        const last = !sameGroup(m, next);
+        const atts = attachmentsOf(m.media);
+        const sticker = stickerOf(m.media);
+        const gif = gifOf(m.media);
+        const jumbo = !atts.length && isJumboEmoji(m.text);
+        const rx = reactions.filter((r) => r.message_id === m.id);
+        const failed = m.id in unsent;
+        const pending = m.id.startsWith("tmp-") && !failed;
+        // Corner on the sender's side: round at the top of a group, flat in the middle, tail at the end.
+        const corner = mine
+          ? `${first ? "" : "rounded-tr-lg"} ${last ? "rounded-br-md" : "rounded-br-lg"}`
+          : `${first ? "" : "rounded-tl-lg"} ${last ? "rounded-bl-md" : "rounded-bl-lg"}`;
+        if (m.kind === "system") {
+          // What happened in the group, centred between the messages, as on WhatsApp.
+          return (
+            <li key={m.id} className="flex flex-col">
+              {showDay && <span className="my-4 self-center rounded-full bg-paper px-3 py-1 text-[12px] font-semibold text-muted">{fmtDay(m.created_at)}</span>}
+              <span className="my-2 max-w-[86%] self-center rounded-2xl bg-paper/90 px-3 py-1.5 text-center text-[12.5px] font-medium leading-snug text-muted">
+                {eventText(m.meta, eventActor(m.meta, m.sender_id, viewerId, (id) => byId.get(id)?.display_name, lang), lang, viewerId, m.sender_id)}
+              </span>
+            </li>
+          );
+        }
+        return (
+          <li key={m.id} className={`flex flex-col ${showDay ? "" : first ? "mt-3" : "mt-0.5"}`}>
+            {showDay && (
+              <span className="my-4 self-center rounded-full bg-paper px-3 py-1 text-[12px] font-semibold text-muted">{fmtDay(m.created_at)}</span>
+            )}
+            {m.id === firstUnread && (
+              <span className="my-3 self-center rounded-full bg-green-soft px-3 py-1 text-[12px] font-bold text-green-deep">{t.messages.unreadHere}</span>
+            )}
+            <div className={`group/msg relative flex min-w-0 max-w-[78%] flex-col gap-0.5 ${mine ? "items-end self-end" : "items-start self-start"} ${pending ? "opacity-60" : ""} ${rx.length && !last ? "mb-1.5" : ""}`}>
+              {isGroup && !mine && first && byId.get(m.sender_id) && <span className="mb-0.5 ml-3 inline-flex items-center gap-1 text-[12px] font-medium text-muted">{byId.get(m.sender_id)!.display_name}<NameBadge p={byId.get(m.sender_id)!} size={12} lang={lang} /></span>}
+              <div
+                data-mid={m.id}
+                className={`relative flex min-w-0 max-w-full flex-col gap-0.5 ${mine ? "items-end" : "items-start"} ${touch ? "no-callout" : ""}`}
+                // Up and down still belongs to the list; sideways and the long press are handled
+                // by the gestures above.
+                style={{ touchAction: "pan-y" }}
+                onContextMenu={(e) => { if (touch) e.preventDefault(); else if (!pending) { e.preventDefault(); onMenu(m.id); } }}
+              >
+                {m.reply_to && (
+                  <Quote
+                    message={messages.find((x) => x.id === m.reply_to) ?? null}
+                    people={byId}
+                    viewerId={viewerId}
+                    lang={lang}
+                    tone={mine ? "mine" : "theirs"}
+                    onTap={() => { if (m.reply_to) revealMessage(m.reply_to); }}
+                  />
+                )}
+                {sticker && <StickerView id={sticker.id} size={136} />}
+                {gif && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={gif.url} alt={gif.title || t.messages.gif} loading="lazy" draggable={false} onLoad={onLoaded} className={`max-w-full rounded-[20px] bg-paper object-cover ${corner}`} style={{ width: Math.min(240, gif.width ?? 200), aspectRatio: gif.width && gif.height ? `${gif.width} / ${gif.height}` : undefined }} />
+                )}
+                {atts.length > 0 && <MessageAttachments items={atts} urls={urls} mine={mine} lang={lang} onOpen={(a) => onView({ items: atts, at: a })} onLoaded={onLoaded} />}
+                {/* On a phone the text is not selectable: holding a message opens its reactions, and
+                    the phone's own Copy / Look up menu used to open over them. Copy is in the menu. */}
+                {m.text && (jumbo ? (
+                  <p className={`${touch ? "" : "selectable "}max-w-full px-1 text-[46px] leading-[1.15] [overflow-wrap:anywhere]`}>{m.text.trim()}</p>
+                ) : (
+                  <p className={`${touch ? "" : "selectable "}max-w-full whitespace-pre-wrap [overflow-wrap:anywhere] rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}><MentionText text={m.text} handles={handles} mine={mine} /></p>
+                ))}
+                {m.text && !jumbo && !pending && /https?:\/\//i.test(m.text) && <ChatLinkCard text={m.text} mine={mine} onLoaded={onLoaded} />}
+                {/* On a computer: a smiley beside the message on hover opens the reactions. */}
+                {!touch && !pending && (
+                  <button
+                    type="button"
+                    aria-label={t.messages.react}
+                    title={t.messages.react}
+                    onClick={() => onMenu(m.id)}
+                    className={`absolute top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-bg text-muted opacity-0 shadow-sm ring-1 ring-line/70 transition hover:text-ink focus:opacity-100 group-hover/msg:opacity-100 ${mine ? "right-full mr-2" : "left-full ml-2"}`}
+                  >
+                    <I.smile className="h-[18px] w-[18px]" />
+                  </button>
+                )}
+              </div>
+              {rx.length > 0 && <ReactionChips items={rx} viewerId={viewerId} mine={mine} lang={lang} onOpen={() => onDetails(m.id)} />}
+              {failed ? (
+                <span className="mt-0.5 flex items-center gap-1 px-1 text-[12px] font-medium text-orange">
+                  <button type="button" onClick={() => onRetry(m)} className="tap inline-flex items-center gap-1 rounded-full py-1 pl-1 pr-2 active:scale-95">
+                    <span aria-hidden="true" className="flex h-4 w-4 items-center justify-center rounded-full bg-orange text-[11px] font-bold leading-none text-white">!</span>
+                    {lang === "fr" ? "Non envoyé · Réessayer" : "Not sent · Retry"}
+                  </button>
+                  <button type="button" aria-label={t.messages.delete} onClick={() => onDrop(m)} className="tap rounded-full p-1 text-muted active:scale-90">
+                    <I.x className="h-3.5 w-3.5" />
+                  </button>
+                </span>
+              ) : last ? (
+                <span className={`mt-0.5 px-1 text-[11px] text-muted ${mine ? "text-right" : ""}`}>
+                  {pending ? t.messages.sending : fmtTime(m.created_at)}
+                  {m.edited_at && !pending && <> · {t.messages.edited}</>}
+                  {mine && !pending && (() => {
+                    const st = tickOf(m.created_at);
+                    return <Ticks state={st} label={st === "read" ? t.messages.readByAll : st === "delivered" ? t.messages.delivered : t.messages.sent} />;
+                  })()}
+                </span>
+              ) : (
+                m.edited_at && <span className="mt-0.5 px-1 text-[11px] text-muted">{t.messages.edited}</span>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+});
+
 export function Chat({ conversationId, viewerId, lang, initial, initialUrls, initialReactions, gifs, members, lastReadAt, initialReads, receipts, initialDelivered, isGroup: groupProp, canSend: mayWrite = true, closedNote = null }: Props) {
   const t = dict(lang);
   const [messages, setMessages] = useState(initial);
@@ -236,14 +387,14 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const [canVoice, setCanVoice] = useState(false);
   const channelRef = useRef<ReturnType<ReturnType<typeof supabaseBrowser>["channel"]> | null>(null);
   const lastTyping = useRef(0);
-  const byId = new Map(members.map((m) => [m.id, m]));
+  const byId = useMemo(() => new Map(members.map((m) => [m.id, m])), [members]);
   const isGroup = groupProp ?? members.length > 2;
   const g = groupWords(lang);
   // The message whose "Info" (read by, delivered to) is open.
   const [infoFor, setInfoFor] = useState<Message | null>(null);
   // "@ya" being typed in a group: the members it could be, above the message box.
   const [mentionQ, setMentionQ] = useState<string | null>(null);
-  const handles = new Set(isGroup ? members.map((m) => m.handle.toLowerCase()) : []);
+  const handles = useMemo(() => new Set(isGroup ? members.map((m) => m.handle.toLowerCase()) : []), [isGroup, members]);
   const mentionable = mentionQ === null ? [] : members
     .filter((m) => m.id !== viewerId)
     .filter((m) => {
@@ -412,7 +563,7 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
         if (row.sender_id !== viewerId) {
           // Reading further up: the list stays where it is, and the button says how many arrived.
           if (!atBottomRef.current) setBehind((n) => n + 1);
-          void markConversationRead(conversationId).catch(() => undefined);
+          tellSeen({ conversation: conversationId });
           setTyping((t) => {
             if (!t[row.sender_id]) return t;
             const next = { ...t };
@@ -439,17 +590,17 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     };
   }, [conversationId, viewerId, catchUp, applyRow, refetchOne]);
 
-  // Coming back to the conversation (the browser keeps pages for 30 s, see next.config.js) or
+  // Coming back to the conversation (it opens from memory, see lib/fresh-screens.ts) or
   // back to the app after the phone was locked: the page on screen can be older than the
   // conversation, so read the latest messages again instead of trusting it.
   useEffect(() => {
     void catchUp();
     // The kept page did not mark the conversation read on the server this time.
-    void markConversationRead(conversationId).catch(() => undefined);
+    tellSeen({ conversation: conversationId });
     const onShow = () => {
       if (document.visibilityState !== "visible") return;
       void catchUp();
-      void markConversationRead(conversationId).catch(() => undefined);
+      tellSeen({ conversation: conversationId });
     };
     document.addEventListener("visibilitychange", onShow);
     window.addEventListener("pageshow", onShow);
@@ -570,17 +721,17 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     requestAnimationFrame(() => areaRef.current?.focus());
   }, []);
 
-  const others = members.filter((m) => m.id !== viewerId).map((m) => m.id);
+  const others = useMemo(() => members.filter((m) => m.id !== viewerId).map((m) => m.id), [members, viewerId]);
   /**
    * Where a message of the viewer's stands for everyone else. Reading counts as receiving. Read
    * shows only to a member who sends receipts of their own, as on WhatsApp.
    */
-  const tickOf = (iso: string): TickState => {
+  const tickOf = useCallback((iso: string): TickState => {
     if (!others.length) return "sent";
     if (receipts && others.every((id) => reached(reads[id], iso))) return "read";
     if (others.every((id) => reached(delivered[id], iso) || reached(reads[id], iso))) return "delivered";
     return "sent";
-  };
+  }, [others, receipts, reads, delivered]);
 
   /** Photos from the app's picker, already sized on the phone, then the review screen; the page's picker without the app. */
   async function pickPhotos(hd: boolean) {
@@ -649,21 +800,6 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   const ready = drafts.filter((d) => d.status === "done" && d.att);
   const canSend = editing ? text.trim().length > 0 : !uploading && (text.trim().length > 0 || ready.length > 0);
 
-  /** Voice notes on screen whose sound is not on the server yet. */
-  const toUpload = useRef(new Map<string, { note: VoiceNote; name: string; local: DmAttachment; peaks: ReturnType<typeof measurePeaks> }>());
-  /** The message with its voice note uploaded (once: a later retry finds it already there). */
-  async function uploaded(tmp: Message): Promise<Message> {
-    const v = toUpload.current.get(tmp.id);
-    if (!v) return tmp;
-    const base = await upload(conversationId, viewerId, { blob: v.note.blob, name: v.name, mime: v.note.mime, kind: "file" });
-    const att: DmAttachment = { ...v.local, ...base, peaks: (await v.peaks) ?? v.note.peaks };
-    toUpload.current.delete(tmp.id);
-    const full = { ...tmp, media: [att] };
-    setUrls((u) => ({ ...u, [att.path]: u[v.local.path] }));
-    setMessages((m) => m.map((x) => (x.id === tmp.id ? { ...x, media: full.media } : x)));
-    return full;
-  }
-
   function sendVoice(note: VoiceNote | null) {
     signal("stop");
     // Never fail in silence: say why nothing was sent.
@@ -683,11 +819,9 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     const id = nextTmpId();
     const local: DmAttachment = { type: "file", path: id, name, size: note.blob.size, mime: note.mime, voice: true, duration: Math.round(note.duration * 10) / 10, peaks: note.peaks };
     setUrls((u) => ({ ...u, [id]: URL.createObjectURL(note.blob) }));
-    // The bars come from the recorded sound itself, read while it uploads (lib/voice-peaks.ts).
-    toUpload.current.set(id, { note, name, local, peaks: measurePeaks(note.blob) });
     const tmp: Message = { id, conversation_id: conversationId, sender_id: viewerId, text: "", media: [local], created_at: new Date().toISOString(), deleted_at: null };
     setMessages((m) => [...m, tmp]);
-    deliver(tmp);
+    void note.blob.arrayBuffer().then((bytes) => deliver(tmp, undefined, { bytes, mime: note.mime, name }));
   }
 
   const voice = useVoiceRecorder((note) => void sendVoice(note));
@@ -711,42 +845,40 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
   }
 
   /**
-   * Sends a message already shown in the list. When the network fails, the bubble stays with
-   * "Not sent, tap to retry" (as WhatsApp and iMessage do) instead of vanishing, and it goes out by
-   * itself when the connection comes back. A refusal from the server takes the bubble away and
-   * hands the words back through `refused`.
+   * Sends a message already shown in the list. It is kept on this phone until the server has it
+   * (lib/dm-outbox.ts). When the network fails, the bubble stays with "Not sent, tap to retry" (as
+   * WhatsApp and iMessage do) instead of vanishing, and it goes out by itself when the connection
+   * comes back, here or from any other screen. A refusal from the server hands the words back
+   * through `refused`; without it (a voice note, a message from an earlier visit) the bubble stays.
    */
-  function deliver(tmp: Message, refused?: () => void) {
-    // A tap on "retry" while the connection coming back already sends it.
-    if (leaving.current.has(tmp.id)) return;
-    leaving.current.add(tmp.id);
+  function deliver(tmp: Message, refused?: () => void, sound?: KeptSound) {
     setUnsent((u) => { if (!(tmp.id in u)) return u; const n = { ...u }; delete n[tmp.id]; return n; });
     start(async () => {
-      let msg = tmp;
-      const r = await uploaded(tmp)
-        .then((full) => {
-          msg = full;
-          return sendMessage(conversationId, msg.text, (msg.media ?? []) as DmMedia[], msg.reply_to ?? null, msg.mentions ?? [], sendKeyOf(msg));
-        })
-        .catch(() => ({ ok: false as const, error: "network" }));
-      leaving.current.delete(tmp.id);
+      const r = await sendKept({ id: tmp.id, viewer: viewerId, conversation: conversationId, message: tmp, sound, at: Date.now() });
       if (!r.ok) {
         haptic("error");
-        if (r.error === "network") {
-          setUnsent((u) => ({ ...u, [tmp.id]: msg }));
-          return;
+        if (r.error !== "network") {
+          setError(errorText(r.error, lang, t.common.error));
+          if (refused) {
+            void letGo(tmp.id);
+            setMessages((m) => m.filter((x) => x.id !== tmp.id));
+            refused();
+            return;
+          }
         }
-        setError(errorText(r.error, lang, t.common.error));
-        setMessages((m) => m.filter((x) => x.id !== tmp.id));
-        for (const a of attachmentsOf(msg.media)) if (a.voice) void removeUploaded(a.path);
-        refused?.();
+        setUnsent((u) => ({ ...u, [tmp.id]: tmp }));
         return;
       }
-      const id = r.data!.id;
+      const id = r.id;
+      if (!id) {
+        // Another tab had sent it: its stored copy comes in.
+        setMessages((m) => m.filter((x) => x.id !== tmp.id));
+        void catchUp();
+        return;
+      }
       setMessages((m) => (m.some((x) => x.id === id) ? m.filter((x) => x.id !== tmp.id) : m.map((x) => (x.id === tmp.id ? { ...x, id } : x))));
     });
   }
-  const leaving = useRef(new Set<string>());
   const unsentRef = useRef(unsent);
   unsentRef.current = unsent;
   // Back online: what did not leave goes now, in the order it was written.
@@ -759,18 +891,57 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     window.addEventListener("online", again);
     return () => window.removeEventListener("online", again);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  // Leaving with words that never left: they wait in the message box of this conversation.
+  // What was written here on an earlier visit and never left: back on screen, and on its way again.
+  useEffect(() => {
+    let gone = false;
+    openChats.add(conversationId);
+    // A voice note is up: its bubble keeps playing from the phone, under its stored name.
+    const onUp = (e: Event) => {
+      const { id, from, media } = (e as CustomEvent<{ id: string; from: string; media: DmAttachment[] }>).detail;
+      setUrls((u) => (u[from] ? { ...u, [media[0].path]: u[from] } : u));
+      setMessages((m) => m.map((x) => (x.id === id ? { ...x, media } : x)));
+    };
+    window.addEventListener(UPLOADED, onUp);
+    void waiting(viewerId, conversationId).then((all) => {
+      if (gone) return;
+      const shown = new Set(messagesRef.current.map((m) => m.id));
+      const back = all.filter((k) => !shown.has(k.id));
+      if (!back.length) return;
+      const local: Record<string, string> = {};
+      for (const k of back) if (k.sound) local[(k.message.media as DmAttachment[])[0].path] = URL.createObjectURL(new Blob([k.sound.bytes], { type: k.sound.mime }));
+      setUrls((u) => ({ ...local, ...u }));
+      // At the end, where it will be once it leaves.
+      const now = Date.now();
+      const items = back.map((k, i) => ({ kept: k, m: { ...k.message, created_at: new Date(now + i).toISOString() } }));
+      setMessages((m) => [...m, ...items.map((x) => x.m)]);
+      const paths = back.filter((k) => !k.sound).flatMap((k) => pathsToSign(k.message.media)).filter((p) => !urlsRef.current[p]);
+      if (paths.length) void signPaths(paths, DM_URL_TTL).then((signed) => setUrls((u) => ({ ...signed, ...u })), () => undefined);
+      for (const { kept, m } of items) {
+        if (leavesAlone(kept) && navigator.onLine) deliver(m);
+        else setUnsent((u) => ({ ...u, [m.id]: m }));
+      }
+    });
+    return () => {
+      gone = true;
+      openChats.delete(conversationId);
+      window.removeEventListener(UPLOADED, onUp);
+    };
+  }, [conversationId, viewerId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Leaving with words this phone could not keep (private browsing): they wait in the message box.
   useEffect(() => () => {
     // Still on screen only: one whose stored copy came in did arrive, and one let go was let go.
     const shown = new Set(messagesRef.current.map((m) => m.id));
-    const lost = Object.values(unsentRef.current).filter((m) => shown.has(m.id) && m.text.trim()).map((m) => m.text.trim());
-    if (lost.length) setDraft(conversationId, [...lost, getDraft(conversationId)].filter((x) => x.trim()).join("\n"));
+    const lost = Object.values(unsentRef.current).filter((m) => shown.has(m.id) && !isKept(m.id) && m.text.trim());
+    if (lost.length) setDraft(conversationId, [...lost.map((m) => m.text.trim()), getDraft(conversationId)].filter((x) => x.trim()).join("\n"));
+    for (const m of lost) void letGo(m.id);
   }, [conversationId]);
-  function dropUnsent(id: string) {
+  function dropUnsent(m: Message) {
     haptic("light");
-    toUpload.current.delete(id);
-    setUnsent((u) => { const n = { ...u }; delete n[id]; return n; });
-    setMessages((m) => m.filter((x) => x.id !== id));
+    void letGo(m.id);
+    // A voice note that was already up has no message to belong to any more.
+    for (const a of attachmentsOf(m.media)) if (a.voice && !a.path.startsWith("tmp-")) void removeUploaded(a.path);
+    setUnsent((u) => { const n = { ...u }; delete n[m.id]; return n; });
+    setMessages((list) => list.filter((x) => x.id !== m.id));
   }
 
   useEffect(() => {
@@ -1149,12 +1320,12 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
     }
   };
 
-  const fmtDay = (iso: string) => new Date(iso).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", timeZone });
-  const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString(lang === "fr" ? "fr-FR" : "en-GB", { hour: "2-digit", minute: "2-digit", timeZone });
-  // Messages from the same person within 5 minutes form one group: tight spacing,
-  // joined corners, one timestamp under the last one, like iMessage and X.
-  const sameGroup = (a?: Message, b?: Message) =>
-    Boolean(a && b && a.kind !== "system" && b.kind !== "system" && a.sender_id === b.sender_id && fmtDay(a.created_at) === fmtDay(b.created_at) && Math.abs(Date.parse(b.created_at) - Date.parse(a.created_at)) < 5 * 60_000);
+  // The list is handed the same two functions for good (they call the newest version), so it is not
+  // drawn again for what does not concern it.
+  const latest = useRef({ deliver, dropUnsent });
+  useLayoutEffect(() => { latest.current = { deliver, dropUnsent }; });
+  const retryUnsent = useCallback((m: Message) => { haptic("light"); void latest.current.deliver(m); }, []);
+  const forgetUnsent = useCallback((m: Message) => { void latest.current.dropUnsent(m); }, []);
   return (
     <>
       {/* The list runs the full height, under the floating header and message box (Liquid Glass):
@@ -1165,118 +1336,11 @@ export function Chat({ conversationId, viewerId, lang, initial, initialUrls, ini
         </span>
         <span ref={burstRef} aria-hidden="true" className="heart-burst pointer-events-none absolute z-10 h-11 w-11 text-[40px] leading-[44px]">❤️</span>
         {messages.length === 0 && <p className="py-10 text-center text-[15px] text-muted">{t.messages.noMessages}</p>}
-        <ul className="flex min-w-0 flex-col">
-          {messages.map((m, i) => {
-            const mine = m.sender_id === viewerId;
-            const prev = messages[i - 1], next = messages[i + 1];
-            const showDay = !prev || fmtDay(prev.created_at) !== fmtDay(m.created_at);
-            const first = !sameGroup(prev, m);
-            const last = !sameGroup(m, next);
-            const atts = attachmentsOf(m.media);
-            const sticker = stickerOf(m.media);
-            const gif = gifOf(m.media);
-            const jumbo = !atts.length && isJumboEmoji(m.text);
-            const rx = reactions.filter((r) => r.message_id === m.id);
-            const failed = m.id in unsent;
-            const pending = m.id.startsWith("tmp-") && !failed;
-            // Corner on the sender's side: round at the top of a group, flat in the middle, tail at the end.
-            const corner = mine
-              ? `${first ? "" : "rounded-tr-lg"} ${last ? "rounded-br-md" : "rounded-br-lg"}`
-              : `${first ? "" : "rounded-tl-lg"} ${last ? "rounded-bl-md" : "rounded-bl-lg"}`;
-            if (m.kind === "system") {
-              // What happened in the group, centred between the messages, as on WhatsApp.
-              return (
-                <li key={m.id} className="flex flex-col">
-                  {showDay && <span className="my-4 self-center rounded-full bg-paper px-3 py-1 text-[12px] font-semibold text-muted">{fmtDay(m.created_at)}</span>}
-                  <span className="my-2 max-w-[86%] self-center rounded-2xl bg-paper/90 px-3 py-1.5 text-center text-[12.5px] font-medium leading-snug text-muted">
-                    {eventText(m.meta, eventActor(m.meta, m.sender_id, viewerId, (id) => byId.get(id)?.display_name, lang), lang, viewerId, m.sender_id)}
-                  </span>
-                </li>
-              );
-            }
-            return (
-              <li key={m.id} className={`flex flex-col ${showDay ? "" : first ? "mt-3" : "mt-0.5"}`}>
-                {showDay && (
-                  <span className="my-4 self-center rounded-full bg-paper px-3 py-1 text-[12px] font-semibold text-muted">{fmtDay(m.created_at)}</span>
-                )}
-                {m.id === firstUnread && (
-                  <span className="my-3 self-center rounded-full bg-green-soft px-3 py-1 text-[12px] font-bold text-green-deep">{t.messages.unreadHere}</span>
-                )}
-                <div className={`group/msg relative flex min-w-0 max-w-[78%] flex-col gap-0.5 ${mine ? "items-end self-end" : "items-start self-start"} ${pending ? "opacity-60" : ""} ${rx.length && !last ? "mb-1.5" : ""}`}>
-                  {isGroup && !mine && first && byId.get(m.sender_id) && <span className="mb-0.5 ml-3 inline-flex items-center gap-1 text-[12px] font-medium text-muted">{byId.get(m.sender_id)!.display_name}<NameBadge p={byId.get(m.sender_id)!} size={12} lang={lang} /></span>}
-                  <div
-                    data-mid={m.id}
-                    className={`relative flex min-w-0 max-w-full flex-col gap-0.5 ${mine ? "items-end" : "items-start"} ${touch ? "no-callout" : ""}`}
-                    // Up and down still belongs to the list; sideways and the long press are handled
-                    // by the gestures above.
-                    style={{ touchAction: "pan-y" }}
-                    onContextMenu={(e) => { if (touch) e.preventDefault(); else if (!pending) { e.preventDefault(); setMenuFor(m.id); } }}
-                  >
-                    {m.reply_to && (
-                      <Quote
-                        message={messages.find((x) => x.id === m.reply_to) ?? null}
-                        people={byId}
-                        viewerId={viewerId}
-                        lang={lang}
-                        tone={mine ? "mine" : "theirs"}
-                        onTap={() => { if (m.reply_to) revealMessage(m.reply_to); }}
-                      />
-                    )}
-                    {sticker && <StickerView id={sticker.id} size={136} />}
-                    {gif && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={gif.url} alt={gif.title || t.messages.gif} loading="lazy" draggable={false} onLoad={onMediaLoaded} className={`max-w-full rounded-[20px] bg-paper object-cover ${corner}`} style={{ width: Math.min(240, gif.width ?? 200), aspectRatio: gif.width && gif.height ? `${gif.width} / ${gif.height}` : undefined }} />
-                    )}
-                    {atts.length > 0 && <MessageAttachments items={atts} urls={urls} mine={mine} lang={lang} onOpen={(a) => setViewing({ items: atts, at: a })} onLoaded={onMediaLoaded} />}
-                    {/* On a phone the text is not selectable: holding a message opens its reactions, and
-                        the phone's own Copy / Look up menu used to open over them. Copy is in the menu. */}
-                    {m.text && (jumbo ? (
-                      <p className={`${touch ? "" : "selectable "}max-w-full px-1 text-[46px] leading-[1.15] [overflow-wrap:anywhere]`}>{m.text.trim()}</p>
-                    ) : (
-                      <p className={`${touch ? "" : "selectable "}max-w-full whitespace-pre-wrap [overflow-wrap:anywhere] rounded-[22px] px-4 py-2 text-[15.5px] leading-[1.35] ${corner} ${mine ? "bg-green text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)]" : "bg-paper text-ink"}`}><MentionText text={m.text} handles={handles} mine={mine} /></p>
-                    ))}
-                    {m.text && !jumbo && !pending && /https?:\/\//i.test(m.text) && <ChatLinkCard text={m.text} mine={mine} onLoaded={onMediaLoaded} />}
-                    {/* On a computer: a smiley beside the message on hover opens the reactions. */}
-                    {!touch && !pending && (
-                      <button
-                        type="button"
-                        aria-label={t.messages.react}
-                        title={t.messages.react}
-                        onClick={() => setMenuFor(m.id)}
-                        className={`absolute top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-bg text-muted opacity-0 shadow-sm ring-1 ring-line/70 transition hover:text-ink focus:opacity-100 group-hover/msg:opacity-100 ${mine ? "right-full mr-2" : "left-full ml-2"}`}
-                      >
-                        <I.smile className="h-[18px] w-[18px]" />
-                      </button>
-                    )}
-                  </div>
-                  {rx.length > 0 && <ReactionChips items={rx} viewerId={viewerId} mine={mine} lang={lang} onOpen={() => setDetailsFor(m.id)} />}
-                  {failed ? (
-                    <span className="mt-0.5 flex items-center gap-1 px-1 text-[12px] font-medium text-orange">
-                      <button type="button" onClick={() => { haptic("light"); deliver(m); }} className="tap inline-flex items-center gap-1 rounded-full py-1 pl-1 pr-2 active:scale-95">
-                        <span aria-hidden="true" className="flex h-4 w-4 items-center justify-center rounded-full bg-orange text-[11px] font-bold leading-none text-white">!</span>
-                        {lang === "fr" ? "Non envoyé · Réessayer" : "Not sent · Retry"}
-                      </button>
-                      <button type="button" aria-label={t.messages.delete} onClick={() => dropUnsent(m.id)} className="tap rounded-full p-1 text-muted active:scale-90">
-                        <I.x className="h-3.5 w-3.5" />
-                      </button>
-                    </span>
-                  ) : last ? (
-                    <span className={`mt-0.5 px-1 text-[11px] text-muted ${mine ? "text-right" : ""}`}>
-                      {pending ? t.messages.sending : fmtTime(m.created_at)}
-                      {m.edited_at && !pending && <> · {t.messages.edited}</>}
-                      {mine && !pending && (() => {
-                        const st = tickOf(m.created_at);
-                        return <Ticks state={st} label={st === "read" ? t.messages.readByAll : st === "delivered" ? t.messages.delivered : t.messages.sent} />;
-                      })()}
-                    </span>
-                  ) : (
-                    m.edited_at && <span className="mt-0.5 px-1 text-[11px] text-muted">{t.messages.edited}</span>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <MessageList
+          messages={messages} viewerId={viewerId} lang={lang} timeZone={timeZone} isGroup={isGroup} byId={byId} handles={handles}
+          reactions={reactions} unsent={unsent} firstUnread={firstUnread} touch={touch} urls={urls} tickOf={tickOf}
+          onMenu={setMenuFor} onDetails={setDetailsFor} onView={setViewing} onLoaded={onMediaLoaded} onRetry={retryUnsent} onDrop={forgetUnsent}
+        />
         {typingNow.length > 0 && (
           <TypingBubble
             names={isGroup ? typingNow.map(([id]) => byId.get(id)?.display_name ?? "").filter(Boolean) : []}

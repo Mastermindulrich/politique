@@ -44,7 +44,9 @@ export async function POST(req: NextRequest) {
   const db = createServiceClient();
   if (!db) return no("unavailable", 503);
   const { data, error } = await db.auth.admin.getUserById(uid);
-  if (error || !data?.user) return no("signed_out", 401);
+  // Only "no such account" is signed out; an auth server that did not answer is not.
+  if (error && error.status !== 404) return no("unavailable", 503);
+  if (!data?.user) return no("signed_out", 401);
   const meta = (data.user.app_metadata ?? {}) as Record<string, unknown>;
   const prev = (meta.app_attest ?? {}) as { keys?: { id: string; pub: string; at: string }[] };
   // A few installs per member (new phone, reinstall): the newest five keys are kept.

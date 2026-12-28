@@ -7,6 +7,7 @@ import { colon, formatDate, percent, plural, t as dict } from "@/lib/i18n";
 import { isTeen } from "@/lib/age";
 import { createClient, getViewer, getViewerPrivate } from "@/lib/supabase/server";
 import type { Barometer } from "@/lib/types";
+import { must } from "@/lib/must-read";
 
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
@@ -43,7 +44,7 @@ export default async function BarometerPage() {
   const t = dict(lang);
   const supabase = await createClient();
   const now = new Date().toISOString();
-  const { data: current } = await supabase.from("barometers").select("*").lte("opens_at", now).order("month", { ascending: false }).limit(1).maybeSingle();
+  const { data: current } = must(await supabase.from("barometers").select("*").lte("opens_at", now).order("month", { ascending: false }).limit(1).maybeSingle(), "barometer");
   const b = current as Barometer | null;
 
   if (!b) {
@@ -57,12 +58,12 @@ export default async function BarometerPage() {
   }
 
   const closed = new Date(b.closes_at) < new Date();
-  const { data: myVote } = await supabase.from("barometer_votes").select("option_idx").eq("barometer_id", b.id).eq("user_id", viewer.id).maybeSingle();
+  const { data: myVote } = must(await supabase.from("barometer_votes").select("option_idx").eq("barometer_id", b.id).eq("user_id", viewer.id).maybeSingle(), "my vote");
   const teen = isTeen(await getViewerPrivate());
   const showResults = Boolean(myVote) || closed;
   let rows: Row[] = [];
   if (showResults) {
-    const { data } = await supabase.rpc("barometer_results", { bid: b.id });
+    const { data } = must(await supabase.rpc("barometer_results", { bid: b.id }), "barometer results");
     rows = (data ?? []) as Row[];
   }
   const national = rows.find((r) => r.commune_id === null);

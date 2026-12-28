@@ -13,6 +13,7 @@ import { hrefFor } from "@/lib/notify";
 import { loadDetails } from "@/lib/notify-detail";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Notification } from "@/lib/types";
+import { must } from "@/lib/must-read";
 
 export const metadata: Metadata = { title: "Notifications" };
 
@@ -62,13 +63,13 @@ export default async function NotificationsPage() {
   const lang = viewer.lang;
   const t = dict(lang);
   const supabase = await createClient();
-  const { data } = await supabase.from("notifications").select("*").eq("user_id", viewer.id).not("type", "in", "(message,message_reaction)").order("created_at", { ascending: false }).limit(80);
+  const { data } = must(await supabase.from("notifications").select("*").eq("user_id", viewer.id).not("type", "in", "(message,message_reaction)").order("created_at", { ascending: false }).limit(80), "notifications");
   const all = (data ?? []) as Notification[];
   const postIds = Array.from(new Set(all.map((r) => r.post_id).filter((x): x is string => Boolean(x))));
   // Only posts that still exist: a deleted or hidden post (moderators and the author can
   // still read those rows) takes its notifications with it.
   const postsRes = postIds.length
-    ? await supabase.from("posts").select("id, text").in("id", postIds).is("deleted_at", null).eq("is_hidden", false)
+    ? must(await supabase.from("posts").select("id, text").in("id", postIds).is("deleted_at", null).eq("is_hidden", false), "posts of notifications") // else they would be hidden, then marked read
     : { data: [] };
   const posts = new Map(((postsRes.data ?? []) as { id: string; text: string }[]).map((p) => [p.id, p]));
   const rows = all.filter((r) => !r.post_id || posts.has(r.post_id));

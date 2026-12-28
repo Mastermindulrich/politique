@@ -46,7 +46,7 @@ export type PushPayload = {
   /** "X est en direct": also starts the live's card on iPhones that can show it (Live Activity). */
   live?: LiveCard;
 };
-export type CallInfo = { id: string; caller: string; video: boolean; first?: boolean; cancelOnly?: boolean };
+export type CallInfo = { id: string; caller: string; video: boolean; first?: boolean; cancelOnly?: boolean; answered?: boolean };
 
 /** Safari / iPhone web push (web.push.apple.com). */
 export const isApple = (endpoint: string) => /^https:\/\/web\.push\.apple\.com\//.test(endpoint);
@@ -81,6 +81,9 @@ async function sendTo(subs: Sub[], payload: PushPayload) {
       if (call && hasVoip && s.endpoint.startsWith(`${NATIVE_PREFIX}ios/`) && (call.ringing || call.cancelOnly)) return;
       // "Stop ringing" only means something to the apps that ring natively.
       if (call?.cancelOnly && !voip(s) && !s.endpoint.startsWith(`${NATIVE_PREFIX}android/`)) return;
+      // Answered on one device, so the others stop ringing. Android phones only: an iPhone shows every
+      // VoIP push as a call, and one of these phones is the one talking.
+      if (call?.answered && !s.endpoint.startsWith(`${NATIVE_PREFIX}android/`)) return;
       // Android and iOS apps: native push (FCM / APNs).
       if (s.endpoint.startsWith(NATIVE_PREFIX)) {
         const r = await sendNative(s.endpoint, {
@@ -259,6 +262,11 @@ export async function pushCall(userId: string, p: { title: string; body: string;
   ]);
   if (!p.call?.cancelOnly && pref && !callAllowed(toPrefs(pref as Partial<Prefs>))) return { sent: 0, removed: 0 };
   return sendTo((subs ?? []) as Sub[], { title: p.title, body: p.body, url: p.url, tag: p.tag, icon: p.icon || "/icons/icon-192.png", badge: "/icons/badge-96.png", ts: Date.now(), type: p.ringing ? "call" : "message", call: p.call ? { ...p.call, ringing: p.ringing } : undefined });
+}
+
+/** One member's own Android phones stop ringing for a call dealt with on another device. */
+export function silenceOwnPhones(userId: string, callId: string) {
+  return pushCall(userId, { title: "", body: "", url: "/messages", tag: `call-${callId}`, ringing: false, call: { id: callId, caller: "", video: false, cancelOnly: true, answered: true } });
 }
 
 /** Quiet hours (Abidjan time, UTC+0) or a pause in progress. Mirrors notif_push_ok() in the database. */

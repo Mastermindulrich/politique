@@ -1,4 +1,5 @@
 import { unstable_cache } from "next/cache";
+import { must, orNull } from "@/lib/must-read";
 import { cache } from "react";
 import { createPublicClient, supabaseConfigured } from "@/lib/supabase/server";
 
@@ -46,7 +47,9 @@ export const SETTINGS_TAG = "site-settings";
  */
 const readSettings = unstable_cache(
   async (): Promise<SiteSettings> => {
-    const { data } = await createPublicClient().from("site_settings").select("key, value");
+    // A failed read must not switch back on what the owner switched off: throwing keeps the last
+    // settings read (unstable_cache serves them while it cannot renew them).
+    const { data } = must(await createPublicClient().from("site_settings").select("key, value"), "site settings");
     const out: SiteSettings = { ...DEFAULTS, announcement: { ...DEFAULTS.announcement }, app_update: { ...DEFAULTS.app_update }, live_limits: { ...DEFAULTS.live_limits } };
     for (const row of (data ?? []) as { key: string; value: unknown }[]) {
       if (row.key === "announcement" && row.value && typeof row.value === "object") {
@@ -73,7 +76,7 @@ const readSettings = unstable_cache(
   { revalidate: 30, tags: [SETTINGS_TAG] },
 );
 
-export const getSettings = cache(async (): Promise<SiteSettings> => (supabaseConfigured ? readSettings() : DEFAULTS));
+export const getSettings = cache(async (): Promise<SiteSettings> => (supabaseConfigured ? ((await orNull(readSettings())) ?? DEFAULTS) : DEFAULTS));
 
 /** Whether a feature is usable by this viewer: staff keep everything, like the database rules. */
 export function allowed(s: SiteSettings, f: Feature, staff: boolean) {

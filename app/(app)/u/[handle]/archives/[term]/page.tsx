@@ -12,6 +12,7 @@ import { loadArchive } from "@/lib/feed-actions";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
+import { must } from "@/lib/must-read";
 
 /**
  * An office account's archived term (migration 0034): the posts its previous holder made, kept
@@ -21,12 +22,12 @@ import type { Profile } from "@/lib/types";
 async function load(handle: string, termId: string) {
   if (!/^[0-9a-f-]{36}$/i.test(termId) || !/^[a-z0-9_]{3,20}$/i.test(handle)) return null;
   const supabase = await createClient();
-  const [{ data: profile }, { data: term }] = await Promise.all([
+  const [profileRes, termRes] = await Promise.all([
     supabase.from("profiles").select("*").eq("handle", handle.toLowerCase()).maybeSingle(),
     supabase.from("office_terms").select("id, holder_name, started_at, ended_at, posts_count, profile_id").eq("id", termId).maybeSingle(),
   ]);
-  const p = profile as Profile | null;
-  const tm = term as (OfficeTerm & { profile_id: string | null }) | null;
+  const p = must(profileRes, "profile").data as Profile | null;
+  const tm = must(termRes, "term").data as (OfficeTerm & { profile_id: string | null }) | null;
   if (!p || !tm || tm.profile_id !== p.id) return null;
   return { supabase, profile: p, term: tm };
 }

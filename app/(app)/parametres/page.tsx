@@ -4,6 +4,7 @@ import { getLang } from "@/lib/lang";
 import type { OfficeOption } from "./settings-forms";
 import { redirect } from "next/navigation";
 import { fetchAuthors, getMyPrivate } from "@/lib/data/people";
+import { must } from "@/lib/must-read";
 import { createClient, createOwnClient, getMyOffices, getViewer } from "@/lib/supabase/server";
 import type { OfficeRole } from "@/lib/office-acting";
 import type { OfficeTeamData, TeamActivity, TeamMember } from "./office-team";
@@ -44,6 +45,12 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
     supabase.rpc("my_visibility_report"),
     supabase.from("follow_requests").select("follower_id", { count: "exact", head: true }).eq("followee_id", viewer.id),
   ]);
+  // Settings drawn as "off" or "nobody blocked" because the read failed would be believed, then saved.
+  must(verifRes, "badge request");
+  must(blocksRes, "blocked accounts");
+  must(mutesRes, "muted accounts");
+  must(notifRes, "notification settings");
+  must(wordsRes, "muted words");
   // Office accounts (0034): the offices this member works for, and the teams they can see.
   const own = await createOwnClient();
   const [offices, loginRes] = await Promise.all([

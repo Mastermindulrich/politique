@@ -24,10 +24,11 @@ import { AccountsList } from "./accounts";
 type Unread = { notifications: number; messages: number };
 /**
  * Main tabs whose whole page is fetched ahead of time, so a tap shows it at once instead of
- * waiting on the server (300-700 ms per tap from Canada or Abidjan). Kept at most 30 s old
- * (next.config staleTimes). Notifications and messages are left out: they must be live.
+ * waiting on the server (300-700 ms per tap from Canada or Abidjan). A copy that is no longer fresh
+ * is refreshed right after it is shown (lib/fresh-screens.ts). Notifications are left out: asking
+ * for that page marks them read.
  */
-const warm = (href: string) => href === "/accueil" || href === "/explorer" || href === "/decouvertes" || href === "/ma-commune" || href === "/elus" || href.startsWith("/u/");
+const warm = (href: string) => href === "/accueil" || href === "/messages" || href === "/explorer" || href === "/decouvertes" || href === "/ma-commune" || href === "/elus" || href.startsWith("/u/");
 
 type Item = {
   href: string;

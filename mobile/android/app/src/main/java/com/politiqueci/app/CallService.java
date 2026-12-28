@@ -35,10 +35,14 @@ public class CallService extends Service {
     private static final String CHANNEL = "ongoing_call";
     private static final int ID = 0x70C411;
 
-    private static CallService running;
+    static CallService running;
+    /** Between start and stop. Android starts a service a moment later: the call may already be over. */
+    private static boolean wanted;
 
     private PowerManager.WakeLock nearEar;
     private boolean video;
+    private String name;
+    private String path;
     /** On air in a live (NativeLive) rather than in a call: "Live in progress" and "End live". */
     private boolean live;
     private long since;
@@ -59,6 +63,7 @@ public class CallService extends Service {
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return false;
         try {
             ctx.startService(new Intent(ctx, CallService.class).putExtra("name", name).putExtra("video", video).putExtra("url", path).putExtra("live", live));
+            wanted = true;
             return true;
         } catch (Exception e) {
             // The app is not on screen right now: Android does not let a service start. The next report from the page tries again.
@@ -72,7 +77,11 @@ public class CallService extends Service {
     }
 
     static void stop(Context ctx) {
-        if (running == null) return;
+        if (running == null && !wanted) return;
+        wanted = false;
+        // Forgotten now, not when Android gets round to onDestroy: a call starting right after this one
+        // must start the service again, not write on the notification that is being taken down.
+        running = null;
         try {
             ctx.stopService(new Intent(ctx, CallService.class));
         } catch (Exception ignored) {
@@ -86,10 +95,23 @@ public class CallService extends Service {
         if (s != null) s.proximity();
     }
 
+    /**
+     * My camera went on or off in a call that already had a picture (the other person's): the page has
+     * nothing new to report, but the service must now hold the camera too, or Android cuts it as
+     * soon as the app is behind another one, and the screen must stay lit away from the ear.
+     */
+    static void cameraChanged() {
+        CallService s = running;
+        if (s == null || s.live) return;
+        NativeCallEngine engine = NativeCallEngine.peek();
+        s.show(s.name, s.video || (engine != null && engine.isVideo()), s.path);
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent == null) {
-            // Restarted by Android without the page: there is no call any more.
+        if (intent == null || !wanted) {
+            // Restarted by Android without the page, or the call ended before the service was up:
+            // there is no call any more.
             stopSelf();
             return START_NOT_STICKY;
         }
@@ -102,6 +124,8 @@ public class CallService extends Service {
 
     private void show(String name, boolean video, String path) {
         this.video = video;
+        this.name = name;
+        this.path = path;
         Context text = Shared.localized(this);
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationManager nm = getSystemService(NotificationManager.class);
@@ -186,10 +210,16 @@ public class CallService extends Service {
         return t;
     }
 
-    /** Screen off against the ear: only for a voice call heard in the earpiece. */
+    /**
+     * Screen off against the ear: for a call heard in the earpiece in which I am not filming myself.
+     * The other person turning their camera on does not count: the phone may still be against my ear,
+     * and a screen lighting up there lets a cheek hang up.
+     */
     private void proximity() {
         AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-        boolean want = !video && am != null && PolitiqueShellPlugin.onEarpiece(am);
+        NativeCallEngine engine = NativeCallEngine.peek();
+        boolean filming = engine != null && engine.active() ? engine.isVideo() : video;
+        boolean want = !live && !filming && am != null && PolitiqueShellPlugin.onEarpiece(am);
         try {
             if (want) {
                 if (nearEar == null) {

@@ -252,11 +252,14 @@ jobs:
             api: 35
             profile: pixel_6
             ram: ""
+            camera: emulated
           - phone: small
             label: "Android 11, small 2 GB phone, 360 x 640"
             api: 30
             profile: "Nexus 5"
             ram: "2048M"
+            # No camera at all: a live and its buttons must cope with that too.
+            camera: none
           # The same Pixel test on the R8 build (release code shrunk and renamed, as on Google
           # Play): a missing keep rule shows up as a crash or a dead feature here.
           - phone: pixel-r8
@@ -264,6 +267,7 @@ jobs:
             api: 35
             profile: pixel_6
             ram: ""
+            camera: emulated
             apk: r8
     name: android-emulator (${{ matrix.phone }})
     steps:
@@ -295,7 +299,7 @@ jobs:
           profile: ${{ matrix.profile }}
           ram-size: ${{ matrix.ram }}
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back ${{ matrix.camera }} -camera-front ${{ matrix.camera }}
           script: bash mobile/android/smoke/emulator-smoke.sh ${{ matrix.apk == 'r8' && 'apk-r8/apk/r8check/app-r8check.apk' || 'apk/debug/app-debug.apk' }} smoke ${{ matrix.apk == 'r8' && 'apk-r8/apk/androidTest/r8check/app-r8check-androidTest.apk' || 'apk/androidTest/debug/app-debug-androidTest.apk' }}
       - uses: actions/upload-artifact@v7
         if: always()

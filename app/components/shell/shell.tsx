@@ -1,19 +1,20 @@
-import { unstable_cache } from "next/cache";
 import { HideOnWide, MainColumn } from "./wide-route";
 import Link from "next/link";
 import { Suspense } from "react";
 import { plural, t as dict } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { site } from "@/lib/content";
-import { createClient, createPublicClient, supabaseConfigured } from "@/lib/supabase/server";
+import { createClient, supabaseConfigured } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
 import { communeById } from "@/lib/ci-geo";
+import { type Trend, trendsIn, visitorSuggestions } from "@/lib/data/shared-lists";
 import { Avatar } from "../ui/avatar";
 import { NameBadge } from "../ui/badge";
 import { FollowButton } from "../follow-button";
 import { NavLinks, MobileNav, ComposeFab } from "./nav";
 import { BackButton } from "./back-button";
 import { TelemetryUser } from "./telemetry";
+import { KeepScreensFresh } from "./keep-screens-fresh";
 import { SearchBox } from "./search-box";
 import { NotificationCenter } from "../notify/notification-center";
 import { I } from "../ui/icons";
@@ -31,7 +32,6 @@ function Wordmark() {
 }
 
 type Unread = { notifications: number; messages: number };
-type Trend = { tag: string; posts_24h: number; posts_total: number };
 
 /** Unread badge counts. Not awaited by the shell: the menus render first and the badges fill in. */
 async function unreadCounts(): Promise<Unread> {
@@ -41,18 +41,16 @@ async function unreadCounts(): Promise<Unread> {
   return { notifications: Number(u?.notifications ?? 0), messages: Number(u?.messages ?? 0) };
 }
 
-/** Trends are the same for everyone in a commune, so one read serves every visitor for a minute. */
-const trendsFor = unstable_cache(
-  async (cid: number | null): Promise<Trend[]> => {
-    const supabase = createPublicClient();
-    const { data } = await supabase.rpc("trending_hashtags", { cid, lim: 6 });
-    let tr = (data ?? []) as Trend[];
-    if (tr.length === 0 && cid) tr = ((await supabase.rpc("trending_hashtags", { cid: null, lim: 6 })).data ?? []) as Trend[];
-    return tr;
-  },
-  ["trends"],
-  { revalidate: 60 },
-);
+/** The commune's trends, or the country's when nothing is talked about there. */
+async function trendsFor(cid: number | null): Promise<Trend[]> {
+  const tr = await trendsIn(cid, 6);
+  return tr.length || !cid ? tr : trendsIn(null, 6);
+}
+
+async function suggestionsFor(viewer: Profile | null): Promise<Profile[]> {
+  if (!viewer) return visitorSuggestions();
+  return ((await (await createClient()).rpc("suggested_profiles", { lim: 4 })).data ?? []) as Profile[];
+}
 
 /** Three-column app shell: nav rail, main column, right rail. Bottom nav on phones. */
 export function Shell({ viewer, lang, children, hideRight = false }: { viewer: Profile | null; lang: "fr" | "en"; children: React.ReactNode; hideRight?: boolean }) {
@@ -130,6 +128,9 @@ export function Shell({ viewer, lang, children, hideRight = false }: { viewer: P
 
       <MobileNav lang={lang} handle={viewer?.handle ?? null} name={viewer?.display_name} avatar={viewer?.avatar_url} unread={unread} signedIn={Boolean(viewer)} isModerator={Boolean(viewer?.is_moderator || staff)} isStaff={staff} self={self} current={current} />
       {viewer ? <ComposeFab lang={lang} /> : <JoinBar lang={lang} />}
+      <Suspense fallback={null}>
+        <KeepScreensFresh tabs={viewer ? ["/accueil", "/ma-commune", "/messages", "/explorer", `/u/${viewer.handle}`] : ["/explorer", "/decouvertes", "/elus"]} />
+      </Suspense>
       <TelemetryUser id={viewer?.id ?? null} />
       {viewer && supabaseConfigured && <NotificationCenter lang={lang} viewerId={viewer.id} initial={unread} />}
     </div>
@@ -185,12 +186,10 @@ function RailSkeleton() {
 async function RightRail({ viewer, lang }: { viewer: Profile | null; lang: "fr" | "en" }) {
   const t = dict(lang);
   if (!supabaseConfigured) return null;
-  const supabase = await createClient();
-  const [trends, sugg] = await Promise.all([
+  const [trends, suggestions] = await Promise.all([
     trendsFor(viewer?.shown_commune_id ?? null).catch(() => [] as Trend[]),
-    supabase.rpc("suggested_profiles", { lim: 4 }),
+    suggestionsFor(viewer).catch(() => [] as Profile[]),
   ]);
-  const suggestions = (sugg.data ?? []) as Profile[];
   const city = viewer?.shown_commune_id ? communeById.get(viewer.shown_commune_id)?.name : null;
   return (
     <>

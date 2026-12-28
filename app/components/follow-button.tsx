@@ -2,19 +2,33 @@
 
 import { useRouter } from "next/navigation";
 import { joinHref } from "@/lib/join";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { toggleFollow, type FollowState } from "@/lib/actions";
 import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
 import { useSafeTransition } from "@/lib/safe-transition";
+import { corrected, didNow, useServerValue } from "@/lib/server-value";
 import { useToast } from "./ui/toast";
+
+/** What the server said, unless the member followed or unfollowed since that copy was taken. */
+function known(userId: string, initial: boolean | "requested"): FollowState {
+  const server: FollowState = initial === "requested" ? "requested" : initial ? "following" : "none";
+  const { on } = corrected(`follow:${userId}`, server !== "none");
+  if (on === (server !== "none")) return server;
+  return on ? (corrected(`ask:${userId}`, false).on ? "requested" : "following") : "none";
+}
 
 /** `initial`: following or not; "requested" when a protected account has not answered yet (0036). */
 export function FollowButton({ userId, initial, lang, signedIn, size = "sm" }: { userId: string; initial: boolean | "requested"; lang: "fr" | "en"; signedIn: boolean; size?: "sm" | "md" }) {
   const t = dict(lang);
   const router = useRouter();
-  const [state, setState] = useState<FollowState>(initial === "requested" ? "requested" : initial ? "following" : "none");
+  const [state, setOnly] = useServerValue(useMemo(() => known(userId, initial), [userId, initial]));
   const on = state !== "none";
+  const setState = (v: FollowState) => {
+    setOnly(v);
+    didNow(`follow:${userId}`, v !== "none");
+    didNow(`ask:${userId}`, v === "requested");
+  };
   const [hover, setHover] = useState(false);
   const [, start] = useSafeTransition();
   const toast = useToast();

@@ -2,7 +2,7 @@
 
 import { onAir } from "@/lib/live-busy";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { answerIce, endGroupRing, endRing, groupIce, inviteToCall, reportCallEnd, ringAgain, ringGroupAgain, startCall, startGroupCall, type GroupRing, type Peer } from "@/lib/call-actions";
+import { answerIce, endGroupRing, endRing, groupIce, inviteToCall, reportCallEnd, ringAgain, ringGroupAgain, startCall, startGroupCall, stopMyPhones, stopOtherPhones, type GroupRing, type Peer } from "@/lib/call-actions";
 import { GroupSession, GROUP_MAX, type Member } from "@/lib/group-call";
 import { callText } from "@/lib/call-i18n";
 import { AUDIO_CONSTRAINTS, CallSession, VIDEO_CONSTRAINTS, callsSupported, newDeviceId, type CallStats, type Sig } from "@/lib/call-session";
@@ -157,6 +157,8 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   const [reactions, setReactions] = useState<FloatingReaction[]>([]);
   const reactionId = useRef(0);
   const [audio, setAudio] = useState<AudioRoute | null>(null);
+  /** What the member chose with the sound button in this call: from then on nothing moves the sound by itself. */
+  const soundChoice = useRef<"speaker" | "quiet" | "picker" | null>(null);
   // Group calls: the mesh session, and what the call is about (for ringing and the screen).
   const group = useRef<GroupSession | null>(null);
   const groupInfo = useRef<{ id: string; conversationId: string | null; title: string | null; invited: Peer[]; video: boolean; caller: boolean; ice?: RTCIceServer[] } | null>(null);
@@ -258,6 +260,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     effectsRef.current = NO_EFFECTS;
     setEffects(NO_EFFECTS);
     setAudio(null);
+    soundChoice.current = null;
     remote.current = null;
     setStreams({ local: null, remote: null });
     void wakeLock.current?.release().catch(() => {});
@@ -531,6 +534,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
           }
           me.peerDevice = sig.f;
           me.send("taken", undefined, sig.f);
+          void stopOtherPhones(call.id, call.conversationId).catch(() => undefined);
           silence();
           clearTimers();
           patch({ phase: "connecting" });
@@ -563,7 +567,8 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
         }
         if (me.peerDevice && sig.f !== me.peerDevice) return;
         if (!me.peerDevice && (sig.k === "decline" || sig.k === "busy")) {
-          void endRing(call.id, call.conversationId, false).catch(() => undefined);
+          // Busy: they never saw this call, so it is left as a missed one, like any phone does.
+          void endRing(call.id, call.conversationId, sig.k === "busy").catch(() => undefined);
           finish(sig.k === "decline" ? "declined" : "busy", false);
           return;
         }
@@ -774,7 +779,11 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   }, [finish, later, patch, silence]);
 
   const decline = useCallback(() => {
-    if (group.current) return finish(null, false);
+    if (group.current) {
+      // The group rings on for the others; my own other devices stop.
+      if (groupInfo.current) void stopMyPhones(groupInfo.current.id, true).catch(() => undefined);
+      return finish(null, false);
+    }
     session.current?.send("decline");
     finish(null, false);
   }, [finish]);
@@ -969,27 +978,41 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   useEffect(() => {
     setCanShare(Boolean(navigator.mediaDevices && "getDisplayMedia" in navigator.mediaDevices) && !window.matchMedia("(pointer: coarse)").matches);
   }, []);
-  // Video calls start on the loudspeaker, voice calls on the earpiece, headsets first (apps).
+  // Video calls start on the loudspeaker, voice calls on the earpiece, headsets first (apps). A call
+  // that becomes a group call opens its sound again: what the member chose comes back with it.
   useEffect(() => {
     if (view.phase !== "active") return;
-    void startCallAudio(viewRef.current.video).then((r) => r && setAudio(r));
+    const v = viewRef.current;
+    const chosen = soundChoice.current;
+    if (chosen === "picker") return;
+    void (chosen ? callAudio("speaker", chosen === "speaker") : startCallAudio(v.video || v.camOn)).then((r) => r && setAudio(r));
   }, [view.phase]);
+  // My camera comes on in a voice call: I hold the phone in front of me now, so the sound leaves the
+  // earpiece for the loudspeaker, as in WhatsApp. Never when only the other person's camera
+  // comes on: the phone may still be against my ear. Off again, the sound stays where it is.
+  useEffect(() => {
+    if (!view.camOn || viewRef.current.phase !== "active" || soundChoice.current) return;
+    void startCallAudio(true).then((r) => r && setAudio(r));
+  }, [view.camOn]);
   // Android app: while a call is on, the phone keeps it alive behind other apps (the microphone
   // would otherwise be cut after a minute), shows it in the status bar with a hang-up button, keeps
   // the screen on and lets a video call float in a small window (mobile/android CallService).
   const onCall = view.phase === "outgoing" || view.phase === "connecting" || view.phase === "active";
   const callName = view.group ? view.group.title || "" : view.peer?.display_name ?? "";
+  // A picture is on, whatever the call began as: a camera turned on in a voice call keeps the phone's
+  // camera behind other apps and the floating window, and the screen never goes dark against the ear.
+  const callPicture = view.camOn || view.remoteCam || Boolean(view.group?.members.some((m) => m.media.cam));
   useEffect(() => {
     let stale = false;
     void androidShell().then((a) => {
       if (!a || stale) return;
       const url = view.conversationId ? `/messages/${view.conversationId}` : "/messages";
-      void a.shell.callState(onCall ? { active: true, video: view.video && (view.camOn || view.remoteCam), name: callName, url } : { active: false }).catch(() => {});
+      void a.shell.callState(onCall ? { active: true, video: callPicture, name: callName, url } : { active: false }).catch(() => {});
     });
     return () => {
       stale = true;
     };
-  }, [onCall, view.video, view.camOn, view.remoteCam, view.conversationId, callName]);
+  }, [onCall, callPicture, view.conversationId, callName]);
   // "Raccrocher" on that status-bar notification, pressed while the app is behind another one.
   useEffect(() => {
     const onHangup = () => endRef.current();
@@ -1218,6 +1241,8 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     if (!r || !r.ok) return finish("unavailable", false);
     if (group.current !== g) return;
     gi.ice = r.ice;
+    // My other open pages hear me join on the call's channel; my phones ringing with the app closed do not.
+    void stopMyPhones(gi.id, false).catch(() => undefined);
     await enterGroup(g, r.ice);
     later(() => {
       if (group.current === g && !g.connectedCount()) finish("failed", false, "group-no-connect");
@@ -1356,7 +1381,14 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
 
   // ---- sound output (iPhone app) ----
   async function speaker() {
-    const r = await callAudio("speaker", !audio?.speaker);
+    const on = !audio?.speaker;
+    soundChoice.current = on ? "speaker" : "quiet";
+    const r = await callAudio("speaker", on);
+    if (r) setAudio(r);
+  }
+  async function audioOut() {
+    soundChoice.current = "picker";
+    const r = await callAudio("picker");
     if (r) setAudio(r);
   }
 
@@ -1388,7 +1420,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
           onShare={() => void toggleShare()}
           audio={audio}
           onSpeaker={() => void speaker()}
-          onAudioOut={() => void callAudio("picker").then((r) => r && setAudio(r))}
+          onAudioOut={() => void audioOut()}
           onMicModes={() => void callAudio("micModes").then((r) => r && setAudio(r))}
           readStats={readStats}
           onAddPerson={addPerson}

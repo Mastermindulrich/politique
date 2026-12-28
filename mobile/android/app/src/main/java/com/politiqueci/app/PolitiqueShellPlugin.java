@@ -337,14 +337,27 @@ public class PolitiqueShellPlugin extends Plugin {
             call.resolve(new JSObject().put("background", false));
             return;
         }
-        if (a != null) a.runOnUiThread(() -> a.callState(active, video));
-        boolean kept = true;
-        if (active) kept = CallService.start(getContext(), name, video, path);
-        else {
-            CallService.stop(getContext());
-            release(audio());
-        }
-        call.resolve(new JSObject().put("background", kept));
+        // In the order the page asked (its hang-up goes through the main thread too).
+        bridge.executeOnMainThread(() -> call.resolve(new JSObject().put("background", callState(getContext(), a, active, video, name, path))));
+    }
+
+    /**
+     * What the page says about its call, on the main thread. True when the call keeps its microphone
+     * behind other apps.
+     *
+     * A page that has just loaded says "no call" before it has asked the app whether one is on. When
+     * the app's own engine runs a call or a live, that call is not the page's to end: its
+     * notification, its microphone and its sound stay (from behind another app Android would not
+     * give the microphone back). The engine puts everything away itself when its call ends
+     * (MainActivity.callOver).
+     */
+    static boolean callState(Context ctx, MainActivity a, boolean active, boolean video, String name, String path) {
+        if (!active && MainActivity.nativeOwnsCall()) return true;
+        if (a != null) a.callState(active, video);
+        if (active) return CallService.start(ctx, name, video, path);
+        CallService.stop(ctx);
+        releaseAudio(ctx);
+        return true;
     }
 
     private AudioManager audio() {

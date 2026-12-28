@@ -1,7 +1,7 @@
 // The Android app's side of the site: the App Links file, and that the page and the native code
 // still agree on the names they exchange. Run: node --experimental-strip-types --test tests/android-app.test.mts
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fingerprints } from "../lib/assetlinks.ts";
 
@@ -268,7 +268,7 @@ test("the settings screen does not read the app flag while it is first drawn", (
 
 test("every address the native code calls is a route of the site, with the method it uses", () => {
   const dir = "mobile/android/app/src/main/java/com/politiqueci/app";
-  const java = ["Conversations", "Notifier", "NotifyActionReceiver", "ReplyQueue", "ShareActivity", "WidgetData"].map((f) => read(`${dir}/${f}.java`)).join("\n");
+  const java = ["CallActionReceiver", "Conversations", "Notifier", "NotifyActionReceiver", "ReplyQueue", "ShareActivity", "WidgetData"].map((f) => read(`${dir}/${f}.java`)).join("\n");
   const calls = [...java.matchAll(/Shared\.(get|postJson)\([^"]*"(\/api\/app\/[a-z-]+)"/g)].map(([, how, path]) => [path, how === "get" ? "GET" : "POST"]);
   // The share sheet sends with its own request (multipart), to one of two addresses.
   calls.push(["/api/app/send", "POST"], ["/api/app/share", "POST"]);
@@ -524,4 +524,17 @@ test("the R8 build: release shrunk as on Google Play, tested on the emulator, ne
   assert.match(wf, /name: politique-android-r8-apk/);
   assert.match(wf, /phone: pixel-r8[\s\S]{0,300}apk: r8/);
   assert.match(wf, /apk-r8\/apk\/r8check\/app-r8check\.apk/);
+});
+
+test("every app class an emulator test uses is kept in the R8 test build", () => {
+  // Without its line, R8 inlines or drops the method and the test fails there only, 20 minutes later.
+  const rules = [...read("mobile/android/app/r8check-rules.pro").matchAll(/^-keep\S* class com\.politiqueci\.app\.([\w*]+) \{ \*; \}/gm)]
+    .map((m) => new RegExp(`^${m[1].replace(/\*/g, "\\w*")}$`));
+  const src = (kind: string) => new URL(`../mobile/android/app/src/${kind}/java/com/politiqueci/app/`, import.meta.url);
+  const ours = readdirSync(src("main")).filter((f) => f.endsWith(".java")).map((f) => f.slice(0, -5));
+  assert.ok(rules.length > 5 && ours.length > 20);
+  for (const f of readdirSync(src("androidTest"))) {
+    const code = readFileSync(new URL(f, src("androidTest")), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+    for (const c of ours) if (new RegExp(`\\b${c}\\b`).test(code)) assert.ok(rules.some((r) => r.test(c)), `${f} uses ${c}: add it to r8check-rules.pro`);
+  }
 });

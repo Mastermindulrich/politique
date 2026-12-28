@@ -10,6 +10,7 @@ import { getLang } from "@/lib/lang";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
 import { FollowAll, DeletePack } from "./pack-actions";
+import { must } from "@/lib/must-read";
 
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,7 +34,7 @@ export default async function PackPage({ params }: { params: Promise<{ id: strin
   if (builtIn) {
     ({ title, description } = packText(id, lang));
   } else {
-    const { data } = await supabase.from("follow_packs").select("title, description, created_by").eq("id", id).maybeSingle();
+    const { data } = must(await supabase.from("follow_packs").select("title, description, created_by").eq("id", id).maybeSingle(), "list");
     if (!data) notFound();
     title = data.title;
     description = data.description ?? "";
@@ -42,7 +43,7 @@ export default async function PackPage({ params }: { params: Promise<{ id: strin
     owner = o;
   }
 
-  const { data: peopleData } = await supabase.rpc("follow_pack_people", { pack: id });
+  const { data: peopleData } = must(await supabase.rpc("follow_pack_people", { pack: id }), "people of the list");
   const people = (peopleData ?? []) as Profile[];
   const ids = people.map((p) => p.id);
   const [{ data: f }, { data: r }] = viewer && ids.length

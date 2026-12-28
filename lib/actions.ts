@@ -3,14 +3,13 @@
 import { revokeApple } from "@/lib/apple-revoke";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
-import { messageIdFor, TAKEN } from "@/lib/app-messages";
+import { messageIdFor, postIdFor, TAKEN } from "@/lib/app-messages";
 import { answerSummons, summons } from "@/lib/assistant";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { z } from "zod";
 import { createClient, createOwnClient, createServiceClient, getSelfViewer, getViewer, getViewerNotActing } from "@/lib/supabase/server";
 import { ACT_COOKIE } from "@/lib/office-acting";
-import { markRead } from "@/lib/data/messages";
 import { DM_MAX_FILES } from "@/lib/dm-media";
 import { stickerFile } from "@/lib/stickers";
 import { attachLink } from "@/lib/social-actions";
@@ -57,23 +56,32 @@ const postSchema = z.object({
   replyPolicy: z.enum(["everyone", "following", "mentioned", "nobody"]).optional(),
   /** The photos or video need a warning, and are kept from members under 18 (0036). */
   sensitive: z.boolean().optional(),
+  /** The name this post got on the phone (lib/send-key.ts): a second try is the same post. */
+  key: z.string().uuid().optional(),
 });
 
 export async function createPost(input: z.infer<typeof postSchema>): Promise<Result<{ id: string }>> {
   const viewer = await viewerOrFail();
   const parsed = postSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid" };
-  const { text, parentId, quotedId, media, communeId, poll, visibility, link, noLink, replyPolicy, sensitive } = parsed.data;
+  const { text, parentId, quotedId, media, communeId, poll, visibility, link, noLink, replyPolicy, sensitive, key } = parsed.data;
   if (!text.trim() && !(media && media.length)) return { ok: false, error: "empty" };
   // …uploaded by the author, into their own folder.
   if (media?.some((m) => !isSiteMedia(m.url, viewer.id) || (m.poster !== undefined && !isSiteMedia(m.poster, viewer.id)))) return { ok: false, error: "invalid" };
   const supabase = await createClient();
   const kind = parentId ? "reply" : quotedId ? "quote" : "post";
+  const mine = postIdFor(viewer.id, key);
   const { data, error } = await supabase
     .from("posts")
-    .insert({ author_id: viewer.id, kind, text: text.trim(), parent_id: parentId ?? null, quoted_id: quotedId ?? null, media: (media ?? []) as Media[], commune_id: communeId ?? null, visibility: visibility ?? "public", lang: viewer.lang, ...(replyPolicy && replyPolicy !== "everyone" && !parentId ? { reply_policy: replyPolicy } : {}), ...(sensitive && media?.length ? { sensitive: true } : {}) })
+    .insert({ ...(mine ? { id: mine } : {}), author_id: viewer.id, kind, text: text.trim(), parent_id: parentId ?? null, quoted_id: quotedId ?? null, media: (media ?? []) as Media[], commune_id: communeId ?? null, visibility: visibility ?? "public", lang: viewer.lang, ...(replyPolicy && replyPolicy !== "everyone" && !parentId ? { reply_policy: replyPolicy } : {}), ...(sensitive && media?.length ? { sensitive: true } : {}) })
     .select("id")
     .single();
+  if (mine && error) {
+    // Already published by the first try, whose answer was lost. The database may say so by the id
+    // (TAKEN) or, sooner, by its "same words twice" rule: the post itself settles it.
+    const { data: there } = await supabase.from("posts").select("id").eq("id", mine).eq("author_id", viewer.id).is("deleted_at", null).maybeSingle();
+    if (there) return { ok: true, data: { id: mine } };
+  }
   if (error || !data) return { ok: false, error: error?.message ?? "insert" };
   if (poll) {
     const ends = new Date(Date.now() + poll.days * 86400_000).toISOString();
@@ -130,13 +138,6 @@ export async function votePoll(postId: string, optionIdx: number): Promise<Resul
   const { error } = await supabase.from("poll_votes").insert({ post_id: postId, user_id: viewer.id, option_idx: optionIdx });
   if (error) return { ok: false, error: error.message };
   return { ok: true };
-}
-
-export async function recordViews(ids: string[]) {
-  const valid = Array.isArray(ids) ? ids.filter(isId).slice(0, 50) : [];
-  if (!valid.length) return;
-  const supabase = await createClient();
-  await supabase.rpc("record_views", { ids: valid });
 }
 
 // ---------------------------------------------------------------------------
@@ -807,10 +808,6 @@ export async function setConversationFlags(
   if (error) return { ok: false, error: error.message };
   revalidatePath("/messages");
   return { ok: true };
-}
-export async function markConversationRead(conversationId: string) {
-  const viewer = await viewerOrFail();
-  await markRead(await createClient(), conversationId, viewer.id, viewer.read_receipts !== false);
 }
 
 /**

@@ -22,6 +22,7 @@ import { Pills } from "@/app/(app)/explorer/pills";
 import { JsonLd } from "@/app/components/json-ld";
 import { breadcrumbLd } from "@/lib/structured-data";
 import { officialNote, officialSource, officialTitle } from "@/lib/official-title";
+import { must } from "@/lib/must-read";
 
 type Tab = "interpellations" | "promesses" | "permanences" | "posts";
 type PromiseUpdate = { id: string; promise_id: string; author_id: string; new_status: Promise_["status"] | null; text: string; source_url: string | null; created_at: string };
@@ -36,7 +37,7 @@ function fitDescription(head: string, tail: string, shortTail: string, max = 160
 async function getOfficial(id: string) {
   if (!/^[0-9a-f-]{36}$/.test(id)) return null;
   const supabase = await createClient();
-  const { data } = await supabase.from("officials").select("*").eq("id", id).maybeSingle();
+  const { data } = must(await supabase.from("officials").select("*").eq("id", id).maybeSingle(), "official");
   if (!data) return null;
   const [o] = await attachProfiles(supabase, [data as Official]);
   return o;
@@ -95,7 +96,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
     const sortNew = tri === "recentes";
     let q = supabase.from("interpellations").select("*").eq("official_id", o.id).limit(50);
     q = sortNew ? q.order("created_at", { ascending: false }) : q.order("status").order("upvotes_count", { ascending: false });
-    const { data } = await q;
+    const { data } = must(await q, "questions");
     const rows = (data ?? []) as Interpellation[];
     const [authors, votesRes] = await Promise.all([
       fetchAuthors(supabase, rows.map((r) => r.author_id)),
@@ -141,7 +142,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
   }
 
   if (tab === "promesses") {
-    const { data } = await supabase.from("promises").select("*").eq("official_id", o.id).order("created_at", { ascending: false }).limit(50);
+    const { data } = must(await supabase.from("promises").select("*").eq("official_id", o.id).order("created_at", { ascending: false }).limit(50), "promises");
     const rows = (data ?? []) as Promise_[];
     const { data: upd } = rows.length ? await supabase.from("promise_updates").select("*").in("promise_id", rows.map((r) => r.id)).order("created_at", { ascending: false }).limit(200) : { data: [] };
     const updates = (upd ?? []) as PromiseUpdate[];
@@ -192,7 +193,7 @@ export default async function OfficialPage({ params, searchParams }: { params: P
   }
 
   if (tab === "permanences") {
-    const { data } = await supabase.from("permanences").select("*").eq("official_id", o.id).order("starts_at", { ascending: false }).limit(30);
+    const { data } = must(await supabase.from("permanences").select("*").eq("official_id", o.id).order("starts_at", { ascending: false }).limit(30), "office hours");
     const rows = (data ?? []) as Permanence[];
     body = (
       <>

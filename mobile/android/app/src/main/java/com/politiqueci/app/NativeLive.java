@@ -47,7 +47,7 @@ import org.webrtc.audio.JavaAudioDeviceModule;
  * Same versions of the picture as lib/live-client.ts (simulcast a/b/c), made by
  * SimulcastVideoEncoderFactory (hardware encoder per version, software when it cannot).
  */
-final class NativeLive implements PeerConnection.Observer {
+final class NativeLive {
 
     interface Events {
         void emit(JSONObject data);
@@ -175,15 +175,10 @@ final class NativeLive implements PeerConnection.Observer {
     private void startCamera() {
         if (capturer == null) {
             Camera2Enumerator cams = new Camera2Enumerator(ctx);
-            String pick = null;
-            for (String name : cams.getDeviceNames()) {
-                if (cams.isFrontFacing(name) == front) {
-                    pick = name;
-                    break;
-                }
-            }
-            if (pick == null && cams.getDeviceNames().length > 0) pick = cams.getDeviceNames()[0];
+            String pick = CameraPick.any(cams.getDeviceNames(), cams::isFrontFacing, front);
             if (pick == null) return;
+            // A phone with a camera on one side only: say which one it is (the front one is mirrored).
+            front = cams.isFrontFacing(pick);
             capturer = cams.createCapturer(pick, camWatch);
             camWatch.reset();
             textures = SurfaceTextureHelper.create("politique-live-camera", engine().egl().getEglBaseContext());
@@ -224,6 +219,12 @@ final class NativeLive implements PeerConnection.Observer {
             done.accept(front);
             return;
         }
+        Camera2Enumerator cams = new Camera2Enumerator(ctx);
+        String other = CameraPick.side(cams.getDeviceNames(), cams::isFrontFacing, wantFront);
+        if (other == null) {
+            done.accept(front);
+            return;
+        }
         capturer.switchCamera(new CameraVideoCapturer.CameraSwitchHandler() {
             @Override
             public void onCameraSwitchDone(boolean isFront) {
@@ -239,7 +240,7 @@ final class NativeLive implements PeerConnection.Observer {
             public void onCameraSwitchError(String error) {
                 main.post(() -> done.accept(front));
             }
-        });
+        }, other);
     }
 
     void setMic(boolean on) {
@@ -255,7 +256,11 @@ final class NativeLive implements PeerConnection.Observer {
         void done(@Nullable String sdp, JSONArray tracks);
     }
 
-    /** Our offer for Cloudflare, once the phone has listed its network paths (at most 1.5 s). */
+    /**
+     * Our offer for Cloudflare, once the phone has listed its network paths (at most 1.5 s). `done` is
+     * always answered, once: with null when it failed, or when the live ended or connected again
+     * meanwhile. That connection no longer exists then, and touching it would close the app.
+     */
     void offer(List<PeerConnection.IceServer> ice, String asRole, OfferDone done) {
         if (!open || videoTrack == null || audioTrack == null) {
             done.done(null, new JSONArray());
@@ -268,11 +273,13 @@ final class NativeLive implements PeerConnection.Observer {
         config.rtcpMuxPolicy = PeerConnection.RtcpMuxPolicy.REQUIRE;
         config.sdpSemantics = PeerConnection.SdpSemantics.UNIFIED_PLAN;
         config.continualGatheringPolicy = PeerConnection.ContinualGatheringPolicy.GATHER_ONCE;
-        final PeerConnection p = factory.createPeerConnection(config, this);
+        final Link link = new Link();
+        final PeerConnection p = factory.createPeerConnection(config, link);
         if (p == null) {
             done.done(null, new JSONArray());
             return;
         }
+        link.p = p;
         pc = p;
         List<String> streams = Collections.singletonList("live");
         videoTx = p.addTransceiver(videoTrack, new RtpTransceiver.RtpTransceiverInit(RtpTransceiver.RtpTransceiverDirection.SEND_ONLY, streams, layers()));
@@ -281,7 +288,10 @@ final class NativeLive implements PeerConnection.Observer {
             @Override
             public void onCreateSuccess(SessionDescription sdp) {
                 main.post(() -> {
-                    if (pc != p) return;
+                    if (pc != p) {
+                        done.done(null, new JSONArray());
+                        return;
+                    }
                     p.setLocalDescription(new Sdp() {
                         @Override
                         public void onSetSuccess() {
@@ -291,6 +301,10 @@ final class NativeLive implements PeerConnection.Observer {
                                     return;
                                 }
                                 whenGathered(p, () -> {
+                                    if (pc != p) {
+                                        done.done(null, new JSONArray());
+                                        return;
+                                    }
                                     JSONArray tracks = new JSONArray();
                                     try {
                                         if (videoTx != null && videoTx.getMid() != null) tracks.put(new JSONObject().put("mid", videoTx.getMid()).put("kind", "video"));
@@ -475,7 +489,18 @@ final class NativeLive implements PeerConnection.Observer {
             CallAudio.end(ctx);
         }
         CallService.stop(ctx);
+        MainActivity.callOver();
         if (tellPage) emit("stopped");
+    }
+
+    /** My picture while on air, for a screen built during the live (null otherwise). */
+    @Nullable
+    VideoTrack localVideo() {
+        return open ? videoTrack : null;
+    }
+
+    boolean frontCamera() {
+        return front;
     }
 
     /** What the page needs to pick the live up again after a reload. */
@@ -496,52 +521,66 @@ final class NativeLive implements PeerConnection.Observer {
     }
 
     // ---------------------------------------------------------------------------------------
-    // PeerConnection.Observer
+    // what the connection reports
     // ---------------------------------------------------------------------------------------
 
-    @Override
-    public void onConnectionChange(PeerConnection.PeerConnectionState state) {
-        main.post(() -> {
-            if (pc == null) return;
-            cancel(lostTimer);
-            lostTimer = null;
-            if (state == PeerConnection.PeerConnectionState.CONNECTED) {
-                connected = true;
-                cancel(watchTimer);
-                emit("connected");
-            } else if (state == PeerConnection.PeerConnectionState.FAILED) {
-                lost();
-            } else if (state == PeerConnection.PeerConnectionState.DISCONNECTED) {
-                // Often heals by itself (a tunnel, a lift): give it a few seconds.
-                final PeerConnection p = pc;
-                lostTimer = () -> {
-                    if (pc == p && p.connectionState() == PeerConnection.PeerConnectionState.DISCONNECTED) lost();
-                };
-                main.postDelayed(lostTimer, 6000);
-            }
-        });
-    }
+    /**
+     * Listens to one connection (WebRTC's threads: hops to the main one). A late report from the
+     * connection before must not touch the present one: "failed" would cut a live that just came
+     * back, "paths listed" would send its offer without any path.
+     */
+    private final class Link implements PeerConnection.Observer {
+        /** Set and read on the main thread. */
+        @Nullable PeerConnection p;
 
-    @Override
-    public void onIceGatheringChange(PeerConnection.IceGatheringState state) {
-        if (state != PeerConnection.IceGatheringState.COMPLETE) return;
-        main.post(() -> {
-            Runnable go = gatheredDone;
-            gatheredDone = null;
-            if (go != null) go.run();
-        });
-    }
+        private boolean current() {
+            return p != null && p == pc;
+        }
 
-    @Override public void onSignalingChange(PeerConnection.SignalingState state) {}
-    @Override public void onIceConnectionChange(PeerConnection.IceConnectionState state) {}
-    @Override public void onIceConnectionReceivingChange(boolean receiving) {}
-    @Override public void onIceCandidate(IceCandidate candidate) {}
-    @Override public void onIceCandidatesRemoved(IceCandidate[] candidates) {}
-    @Override public void onAddStream(MediaStream stream) {}
-    @Override public void onRemoveStream(MediaStream stream) {}
-    @Override public void onDataChannel(DataChannel channel) {}
-    @Override public void onRenegotiationNeeded() {}
-    @Override public void onAddTrack(RtpReceiver receiver, MediaStream[] streams) {}
+        @Override
+        public void onConnectionChange(PeerConnection.PeerConnectionState state) {
+            main.post(() -> {
+                if (!current()) return;
+                cancel(lostTimer);
+                lostTimer = null;
+                if (state == PeerConnection.PeerConnectionState.CONNECTED) {
+                    connected = true;
+                    cancel(watchTimer);
+                    emit("connected");
+                } else if (state == PeerConnection.PeerConnectionState.FAILED) {
+                    lost();
+                } else if (state == PeerConnection.PeerConnectionState.DISCONNECTED) {
+                    // Often heals by itself (a tunnel, a lift): give it a few seconds.
+                    lostTimer = () -> {
+                        if (current() && p.connectionState() == PeerConnection.PeerConnectionState.DISCONNECTED) lost();
+                    };
+                    main.postDelayed(lostTimer, 6000);
+                }
+            });
+        }
+
+        @Override
+        public void onIceGatheringChange(PeerConnection.IceGatheringState state) {
+            if (state != PeerConnection.IceGatheringState.COMPLETE) return;
+            main.post(() -> {
+                if (!current()) return;
+                Runnable go = gatheredDone;
+                gatheredDone = null;
+                if (go != null) go.run();
+            });
+        }
+
+        @Override public void onSignalingChange(PeerConnection.SignalingState state) {}
+        @Override public void onIceConnectionChange(PeerConnection.IceConnectionState state) {}
+        @Override public void onIceConnectionReceivingChange(boolean receiving) {}
+        @Override public void onIceCandidate(IceCandidate candidate) {}
+        @Override public void onIceCandidatesRemoved(IceCandidate[] candidates) {}
+        @Override public void onAddStream(MediaStream stream) {}
+        @Override public void onRemoveStream(MediaStream stream) {}
+        @Override public void onDataChannel(DataChannel channel) {}
+        @Override public void onRenegotiationNeeded() {}
+        @Override public void onAddTrack(RtpReceiver receiver, MediaStream[] streams) {}
+    }
 
     /** SdpObserver with nothing to do by default. */
     private abstract static class Sdp implements SdpObserver {

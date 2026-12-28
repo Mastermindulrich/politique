@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import type { Db as SupabaseClient } from "@/lib/supabase/schema";
 import { readAll } from "@/lib/supabase/read-all";
+import { must } from "@/lib/must-read";
 
 /**
  * Replying to a message, or marking a conversation read, straight from a phone notification, with
@@ -26,7 +27,17 @@ export type Refusal = { status: 400 | 401 | 403 | 404 | 503; error: string };
  */
 export function messageIdFor(uid: string, cid: string, key: unknown): string | null {
   if (typeof key !== "string" || !UUID.test(key)) return null;
-  const h = createHash("sha256").update(`app-message:${uid}:${cid}:${key}`.toLowerCase()).digest("hex");
+  return idFrom(`app-message:${uid}:${cid}:${key}`);
+}
+
+/** The same for a post, a reply or a quote: published once however often the phone has to ask. */
+export function postIdFor(uid: string, key: unknown): string | null {
+  if (typeof key !== "string" || !UUID.test(key)) return null;
+  return idFrom(`app-post:${uid}:${key}`);
+}
+
+function idFrom(name: string): string {
+  const h = createHash("sha256").update(name.toLowerCase()).digest("hex");
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-8${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
@@ -56,6 +67,9 @@ export async function canSend(db: SupabaseClient, uid: string, cid: string): Pro
     db.from("conversation_members").select("user_id, role").eq("conversation_id", cid).eq("user_id", uid).is("left_at", null).maybeSingle(),
     db.from("conversations").select("id, is_group, send_admins_only").eq("id", cid).maybeSingle(),
   ]);
+  // Not known is none of the answers below: 401 makes the phone forget the account, and "not a
+  // member" throws the message away. With 503 the phone keeps it and tries again.
+  if ([profile, suspended, allowed, member, conv].some((r) => r.error)) return { status: 503, error: "unavailable" };
   if (!profile.data) return { status: 401, error: "signed_out" };
   if (suspended.data === true) return { status: 403, error: "suspended" };
   if (allowed.data === false) return { status: 403, error: "messages_off" };
@@ -67,14 +81,16 @@ export async function canSend(db: SupabaseClient, uid: string, cid: string): Pro
     return null;
   }
   // One to one: nobody blocked anybody, either way.
-  const { data: others } = await db.from("conversation_members").select("user_id").eq("conversation_id", cid).neq("user_id", uid);
+  const { data: others, error: othersError } = await db.from("conversation_members").select("user_id").eq("conversation_id", cid).neq("user_id", uid);
+  if (othersError) return { status: 503, error: "unavailable" };
   const ids = ((others ?? []) as { user_id: string }[]).map((o) => o.user_id);
   if (!ids.length) return { status: 403, error: "not_member" };
   const list = ids.join(",");
-  const { count } = await db
+  const { count, error: blocksError } = await db
     .from("blocks")
     .select("blocker_id", { count: "exact", head: true })
     .or(`and(blocker_id.eq.${uid},blocked_id.in.(${list})),and(blocked_id.eq.${uid},blocker_id.in.(${list}))`);
+  if (blocksError) return { status: 503, error: "unavailable" };
   if ((count ?? 0) > 0) return { status: 403, error: "blocked" };
   // …and this person takes messages from this member (0036: everyone, accounts they follow, nobody).
   for (const other of ids) {
@@ -147,17 +163,18 @@ export async function shareTargets(db: SupabaseClient, uid: string, opts: { max?
   const withArchived = Boolean(q || opts.archived);
   let mineQuery = db.from("conversation_members").select("conversation_id, role, archived_at").eq("user_id", uid).is("left_at", null);
   if (!withArchived) mineQuery = mineQuery.is("archived_at", null);
-  const { data: mine } = await mineQuery.limit(300);
+  const { data: mine } = must(await mineQuery.limit(300), "my conversations");
   type Mine = { conversation_id: string; role?: string | null; archived_at?: string | null };
   const role = new Map(((mine ?? []) as Mine[]).map((m) => [m.conversation_id, m.role ?? "member"]));
   const archived = new Set(((mine ?? []) as Mine[]).filter((m) => m.archived_at).map((m) => m.conversation_id));
   if (!role.size) return [];
-  const { data: found } = await db
+  const foundRes = await db
     .from("conversations")
     .select("id, is_group, title, last_message_at, send_admins_only")
     .in("id", Array.from(role.keys()))
     .order("last_message_at", { ascending: false, nullsFirst: false })
     .limit(300);
+  const { data: found } = must(foundRes, "conversations");
   const at = (c: Conv) => (c.last_message_at ? Date.parse(c.last_message_at) : 0);
   const convs = ((found ?? []) as Conv[])
     // A one-to-one conversation counts from its first message; a group as soon as it exists.

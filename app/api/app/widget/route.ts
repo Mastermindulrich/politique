@@ -5,6 +5,7 @@ import { activeAlerts, currentPrices, pharmaciesNow } from "@/lib/data/everyday"
 import { pharmacyName } from "@/lib/everyday";
 import { ALERT_LABEL, DOC_LABEL, daysUntil, type DocType } from "@/lib/everyday";
 import { createServiceClient } from "@/lib/supabase/server";
+import { orNull } from "@/lib/must-read";
 
 export const dynamic = "force-dynamic";
 
@@ -22,16 +23,19 @@ export async function GET(req: NextRequest) {
   const db = createServiceClient();
   if (!db) return NextResponse.json({ error: "unavailable" }, { status: 503 });
 
-  const [{ data: me }, { data: priv }] = await Promise.all([
+  const [{ data: me, error }, { data: priv, error: privError }] = await Promise.all([
     db.from("profiles").select("id, lang").eq("id", uid).maybeSingle(),
     db.from("private_profiles").select("vote_commune_id").eq("user_id", uid).maybeSingle(),
   ]);
+  // A widget that is told "signed out" erases itself, and one told "no pharmacy" shows none. With
+  // 503 it keeps what it showed last (WidgetData.swift, WidgetData.java).
+  if (error || privError) return NextResponse.json({ error: "unavailable" }, { status: 503 });
   if (!me) return NextResponse.json({ error: "signed_out" }, { status: 401 });
   const lang: "fr" | "en" = (me as { lang?: string }).lang === "en" ? "en" : "fr";
   const cid = (priv as { vote_commune_id: number | null } | null)?.vote_commune_id ?? null;
   const place = communeLabel(cid);
 
-  const [alerts, pharmacies, prices, remindRes, convRes, notifRes, officialsRes] = await Promise.all([
+  const read = await orNull(Promise.all([
     activeAlerts(db, cid, 3),
     cid ? pharmaciesNow(db, cid) : Promise.resolve([]),
     currentPrices(db),
@@ -39,7 +43,9 @@ export async function GET(req: NextRequest) {
     db.from("conversation_members").select("conversation_id, last_read_at, conversations!inner(last_message_at)").eq("user_id", uid).is("archived_at", null).not("conversations.last_message_at", "is", null).limit(400),
     db.from("notifications").select("id", { count: "exact", head: true }).eq("user_id", uid).is("read_at", null).neq("type", "message"),
     cid ? db.from("officials").select("profile_id, personal_profile_id, mandate").eq("commune_id", cid).eq("vacant", false).limit(10) : Promise.resolve({ data: [] }),
-  ]);
+  ]));
+  if (!read) return NextResponse.json({ error: "unavailable" }, { status: 503 });
+  const [alerts, pharmacies, prices, remindRes, convRes, notifRes, officialsRes] = read;
 
   // Unread conversations, counted like unread_counts(), and who wrote last in them.
   type Conv = { conversation_id: string; last_read_at: string | null; conversations: { last_message_at: string } | { last_message_at: string }[] };

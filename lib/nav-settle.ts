@@ -3,10 +3,11 @@
 import { useRouter } from "next/navigation";
 import { PrefetchKind } from "next/dist/client/components/router-reducer/router-reducer-types";
 import { useCallback, useEffect, useRef } from "react";
+import { holdsServerError } from "./screen-memory";
 
 type Router = ReturnType<typeof useRouter>;
 
-/** Fetch a whole screen ahead of the tap, and keep the answer in the router's memory (30 s). */
+/** Fetch a whole screen ahead of the tap, and keep the answer in the router's memory (lib/fresh-screens.ts). */
 export function warmRoute(router: Router, href: string) {
   try {
     router.prefetch(href, { kind: PrefetchKind.FULL });
@@ -23,6 +24,39 @@ const flying = new Map<string, number[]>();
 let actions = 0;
 const idle = new Set<() => void>();
 const answered = new Map<string, Set<() => void>>();
+/** The last time a finger or a mouse touched the page. */
+let touchedAt = 0;
+type Asked = (key: string, whole: boolean) => void;
+const askedListeners = new Set<Asked>();
+const actionListeners = new Set<() => void>();
+/** Told of each screen asked from the server; `whole` is false when only its outline is. */
+export const onScreenAsked = (run: Asked) => void askedListeners.add(run);
+/** Told when a server action (something the member did) leaves and when it is answered. */
+export const onServerAction = (run: () => void) => void actionListeners.add(run);
+const landedListeners = new Set<(key: string) => void>();
+/** Told when everything asked for a screen has fully arrived. */
+export const onScreenLanded = (run: (key: string) => void) => void landedListeners.add(run);
+/** Answers being read for a server error, and the screens whose last answer held one. */
+const reading = new Map<string, number>();
+const broken = new Set<string>();
+const brokenListeners = new Set<(key: string) => void>();
+/** Told when a screen's answer arrived whole but with a failed read inside (lib/must-read.ts). */
+export const onScreenBroken = (run: (key: string) => void) => void brokenListeners.add(run);
+export const lastAnswerBroken = (key: string): boolean => broken.has(key);
+
+function readForErrors(key: string, res: Response) {
+  reading.set(key, (reading.get(key) ?? 0) + 1);
+  const done = (bad: boolean) => {
+    const left = (reading.get(key) ?? 1) - 1;
+    if (left > 0) reading.set(key, left);
+    else reading.delete(key);
+    if (!bad) return void broken.delete(key);
+    broken.add(key);
+    brokenListeners.forEach((f) => f(key));
+  };
+  res.clone().text().then((t) => done(res.status >= 500 || holdsServerError(t)), () => done(true));
+}
+
 /** A request that never reports its end (cut off in mid-air) stops counting after this long. */
 const FLIGHT_MAX = 12_000;
 
@@ -37,7 +71,8 @@ function keyOf(input: string): string | null {
   }
 }
 
-const hrefKey = (href: string) => {
+/** The address of a screen as the router's memory names it here: path and query. */
+export const hrefKey = (href: string) => {
   const u = new URL(href, window.location.href);
   u.searchParams.delete("_rsc");
   return u.pathname + u.search;
@@ -50,6 +85,7 @@ function land(key: string) {
 }
 
 /** True while a request for this screen is still in the air. */
+export const inFlight = (key: string): boolean => busy(key);
 function busy(key: string): boolean {
   const list = flying.get(key);
   if (!list) return false;
@@ -59,12 +95,32 @@ function busy(key: string): boolean {
   return list.length > 0;
 }
 
+/** A finger was on the screen in the last seconds: what is sent now is the member's doing. */
+export const justTouched = (): boolean => touchedAt > 0 && performance.now() - touchedAt < 10_000;
+
+/** Nothing is on its way to or from the server, and no finger is on the screen or just left it. */
+export function quietNow(): boolean {
+  if (actions || performance.now() - touchedAt < 300) return false;
+  for (const key of Array.from(flying.keys())) if (busy(key)) return false;
+  return true;
+}
+
+/** Runs `run` once everything asked for this screen has fully arrived (or stopped counting). */
+export function whenLanded(key: string, run: () => void) {
+  const look = () => (busy(key) || reading.has(key) ? void window.setTimeout(look, 60) : run());
+  look();
+}
+
+function header(init: RequestInit | undefined, name: string): boolean {
+  const h = init?.headers;
+  if (!h) return false;
+  if (h instanceof Headers) return h.has(name);
+  if (Array.isArray(h)) return h.some(([k]) => k.toLowerCase() === name);
+  return Object.keys(h).some((k) => k.toLowerCase() === name);
+}
+
 function isAction(init?: RequestInit): boolean {
-  if (!init || String(init.method ?? "GET").toUpperCase() !== "POST" || !init.headers) return false;
-  const h = init.headers;
-  if (h instanceof Headers) return h.has("next-action");
-  if (Array.isArray(h)) return h.some(([k]) => k.toLowerCase() === "next-action");
-  return Object.keys(h).some((k) => k.toLowerCase() === "next-action");
+  return String(init?.method ?? "GET").toUpperCase() === "POST" && header(init, "next-action");
 }
 
 /**
@@ -83,10 +139,12 @@ function hook() {
     try {
       if (isAction(init)) {
         actions++;
+        actionListeners.forEach((f) => f());
         const done = () => {
           // The router is done with an action a moment after its answer has begun to arrive.
           window.setTimeout(() => {
             actions = Math.max(0, actions - 1);
+            actionListeners.forEach((f) => f());
             if (!actions) for (const run of Array.from(idle)) run();
           }, 40);
         };
@@ -95,13 +153,16 @@ function hook() {
         const key = keyOf(typeof input === "string" ? input : input instanceof URL ? input.href : input.url);
         if (key) {
           flying.set(key, [...(flying.get(key) ?? []), performance.now()]);
+          askedListeners.forEach((f) => f(key, !header(init, "next-router-prefetch")));
           // Never left, or cut before any answer: there will be no report of its end.
-          sent.catch(() => land(key));
+          sent.then((r) => readForErrors(key, r), () => land(key));
         }
       }
     } catch {}
     return sent;
   } as typeof window.fetch;
+  const touch = () => (touchedAt = performance.now());
+  for (const e of ["pointerdown", "pointerup", "touchmove"]) window.addEventListener(e, touch, { capture: true, passive: true });
   try {
     new PerformanceObserver((list) => {
       for (const e of list.getEntries()) {
@@ -109,6 +170,7 @@ function hook() {
         if (!key) continue;
         land(key);
         answered.get(key)?.forEach((run) => run());
+        landedListeners.forEach((run) => run(key));
       }
     }).observe({ type: "resource" });
   } catch {}

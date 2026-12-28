@@ -131,9 +131,12 @@ function whereOf(q, params) {
   }
   return out.length ? ` where ${out.join(" and ")}` : "";
 }
-// One embedded resource is understood, the one the app uses to read the signed-in member:
+// Two embedded resources are understood, the ones the app uses: the signed-in member, and the
+// number of members of a list.
 // private_profiles?select=*,profile:profiles!inner(*)
+// follow_packs?select=id,follow_pack_members(count)
 const embed = (c) => {
+  if (c === "follow_pack_members(count)") return `(select json_build_array(json_build_object('count', count(*))) from ${SCHEMA}.follow_pack_members m where m.pack_id = follow_packs.id) as follow_pack_members`;
   const m = /^(\w+):profiles(?:!inner)?\(\*\)$/.exec(c);
   return m ? `(select to_json(p) from ${SCHEMA}.profiles p where p.id = user_id) as ${ident(m[1])}` : null;
 };
@@ -151,10 +154,18 @@ async function rest(tx, req, table, q, body) {
   const t = `${SCHEMA}.${ident(table)}`;
   const params = [];
   const prefer = req.headers.prefer || "";
-  const head = req.method === "HEAD"; // counts: select(…, { count: "exact", head: true })
-  const wantRows = head || req.method === "GET" || /return=representation/.test(prefer);
+  // select("id", { count: "exact", head: true }): how many, without the rows. Refused until 2026-12-28,
+  // which made every reply from a notification fail here (and only here).
+  let range = null;
+  if ((req.method === "GET" || req.method === "HEAD") && /count=(exact|planned|estimated)/.test(prefer)) {
+    const some = [];
+    const n = await tx.query(`select count(*)::int as n from ${t}${whereOf(q, some)}`, some);
+    range = { "content-range": `*/${n.rows[0].n}` };
+  }
+  if (req.method === "HEAD") return { status: 200, body: null, headers: range ?? {} };
+  const wantRows = req.method === "GET" || /return=representation/.test(prefer);
   let core;
-  if (head || req.method === "GET") {
+  if (req.method === "GET") {
     core = `select ${colsOf(q.get("select"))} from ${t}${whereOf(q, params)}${tailOf(q)}`;
   } else if (req.method === "POST") {
     const rows = Array.isArray(body) ? body : [body];
@@ -184,13 +195,12 @@ async function rest(tx, req, table, q, body) {
   const cut = core.startsWith("with r as (") ? core.lastIndexOf(") select ") + 1 : 0;
   const res = await tx.query(`${core.slice(0, cut)} select coalesce(json_agg(x), '[]'::json) as j from (${core.slice(cut)}) x`, params);
   const rows = res.rows[0].j;
-  if (head) return { status: 200, body: null, headers: { "content-range": `${rows.length ? `0-${rows.length - 1}` : "*"}/${rows.length}` } };
   if (!wantRows) return { status: req.method === "POST" ? 201 : 204, body: null };
   if ((req.headers.accept || "").includes("vnd.pgrst.object")) {
     if (rows.length !== 1) throw httpError(406, "JSON object requested, multiple (or no) rows returned", { code: "PGRST116", details: `The result contains ${rows.length} rows` });
     return { status: 200, body: rows[0] };
   }
-  return { status: req.method === "POST" ? 201 : 200, body: rows };
+  return { status: req.method === "POST" ? 201 : 200, body: rows, headers: range ?? {} };
 }
 
 async function rpc(tx, req, fn, args) {
@@ -296,7 +306,7 @@ export async function startBackend({ port = PORT, quiet = false } = {}) {
     const chunks = [];
     req.on("data", (c) => chunks.push(c));
     req.on("end", () => serial(async () => {
-      const cors = { "access-control-allow-origin": req.headers.origin || "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,POST,PATCH,PUT,DELETE,OPTIONS", "access-control-expose-headers": "*" };
+      const cors = { "access-control-allow-origin": req.headers.origin || "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,HEAD,POST,PATCH,PUT,DELETE,OPTIONS", "access-control-expose-headers": "*" };
       const send = (status, body, extra = {}) => {
         res.writeHead(status, { ...cors, ...(body === null || body === undefined ? {} : { "content-type": "application/json" }), ...extra });
         res.end(body === null || body === undefined ? undefined : JSON.stringify(body));
@@ -325,6 +335,9 @@ export async function startBackend({ port = PORT, quiet = false } = {}) {
               }
               return name.startsWith("rpc/") ? rpc(tx, req, name.slice(4), body) : rest(tx, req, name, url.searchParams, body);
             });
+          } else if (url.pathname === "/realtime/v1/api/broadcast" && req.method === "POST") {
+            // No live channels here: accepted and dropped, as for a channel nobody listens to.
+            out = { status: 202, body: null };
           } else throw httpError(404, "route");
         }
         send(out.status, out.body, out.headers);

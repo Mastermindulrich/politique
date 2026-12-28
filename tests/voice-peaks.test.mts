@@ -20,10 +20,10 @@ test("a voice draws tall and short bars, a sleeping meter is recognised as flat"
 });
 
 test("the bars sent with a voice note come from its sound, whoever recorded it", () => {
-  const chat = read("app/(app)/messages/[id]/chat.tsx");
+  const box = read("lib/dm-outbox.ts");
   // Measured from the recording while it uploads, and what is sent is that measure.
-  assert.match(chat, /peaks: measurePeaks\(note\.blob\) \}\);/);
-  assert.match(chat, /peaks: \(await v\.peaks\) \?\? v\.note\.peaks/);
+  assert.match(box, /Promise\.all\(\[upload\([^\n]*, measurePeaks\(blob\)/);
+  assert.match(box, /peaks: peaks \?\? local\.peaks/);
   // A note already sent flat is measured when it is shown.
   assert.match(read("app/(app)/messages/[id]/attachments.tsx"), /if \(!flat \|\| !url\) return;[\s\S]*?repairPeaks\(a\.path, url\)/);
 });

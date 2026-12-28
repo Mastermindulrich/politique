@@ -9,9 +9,11 @@ import { Empty, Tabs } from "@/app/components/shell/shell";
 import { Avatar } from "@/app/components/ui/avatar";
 import { NameBadge } from "@/app/components/ui/badge";
 import { I } from "@/app/components/ui/icons";
+import { SmartImg } from "@/app/components/ui/smart-img";
 import { communeById, communes, placeName } from "@/lib/ci-geo";
 import { communePlace, communeSlug, coverTone, photoUrl, showcaseById, showcases } from "@/lib/communes";
 import { fetchByCommune, searchPosts } from "@/lib/data/posts";
+import { type Trend, trendsIn, visitorSuggestions } from "@/lib/data/shared-lists";
 import { searchPharmacies } from "@/lib/data/everyday";
 import { loadCommune } from "@/lib/feed-actions";
 import { plural, t as dict } from "@/lib/i18n";
@@ -24,6 +26,7 @@ import { CityPicker } from "./city-picker";
 import { Pills } from "./pills";
 import { officialTitle, officialNote } from "@/lib/official-title";
 import { taglineIn } from "@/lib/communes-en";
+import { must, orNull } from "@/lib/must-read";
 
 /** One block of search results that are not people or posts. */
 /**
@@ -148,10 +151,13 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       all || focus === "posts" ? searchPosts(supabase, q, viewer?.id ?? null) : Promise.resolve([]),
       all || focus === "elus" ? supabase.from("officials").select("*").or(`full_name.ilike.%${like}%,title.ilike.%${like}%,party.ilike.%${like}%`).limit(all ? 5 : 30) : none,
       // One search bar for everything: this week's pharmacies and open offers too.
-      all && like.length >= 3 ? searchPharmacies(supabase, like) : Promise.resolve([]),
+      all && like.length >= 3 ? orNull(searchPharmacies(supabase, like)).then((r) => r ?? []) : Promise.resolve([]),
       all && like.length >= 3 ? supabase.from("opportunities").select("id, title, organisation, kind").eq("status", "open").or(`deadline.is.null,deadline.gte.${today}`).or(`title.ilike.%${like}%,organisation.ilike.%${like}%`).limit(5) : Promise.resolve({ data: [] }),
       placeId ? supabase.from("officials").select("*").eq("commune_id", placeId).limit(4) : none,
     ]);
+    // The accounts and officials asked for: a failed read is not "no result".
+    must(people, "search people");
+    must(officials, "search officials");
     const found = all ? searchStatic(q, lang) : { services: [], demarches: [], library: [], communes: [], numbers: [], place: null };
     const pharm = pharmRes.map((p) => ({ href: `/ma-commune/pharmacies?commune=${p.commune_id ?? ""}`, title: pharmacyName(p.name), hint: `${pharmacyName(p.zone)}${p.phone ? ` · ${p.phone}` : ""}` }));
     const jobs = ((jobsRes.data ?? []) as { id: string; title: string; organisation: string; kind: OpportunityKind }[]).map((o) => ({ href: `/demarches/emplois/${o.id}`, title: o.title, hint: `${OPPORTUNITY_LABEL[o.kind]?.[lang] ?? ""} · ${o.organisation}` }));
@@ -184,8 +190,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
             <Link href={`/decouvertes/${placeShow?.slug ?? communeSlug(found.place.id)}`} className="tap block">
               <span className="relative flex h-[132px] items-end overflow-hidden rounded-2xl" style={{ background: coverTone(placeShow?.district ?? placeWhere) }}>
                 {placeShow?.photos[0] && !viewer?.low_data && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={photoUrl(placeShow.photos[0], 500)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                  <SmartImg fallback={null} src={photoUrl(placeShow.photos[0], 500)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                 )}
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
                 <span className="relative p-3 text-white">
@@ -268,15 +273,18 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
   }
 
   // --- City view or default -----------------------------------------------------
-  const [trendsRes, cityPosts, officialsRes, suggRes] = await Promise.all([
-    supabase.rpc("trending_hashtags", { cid: cityId, lim: 10 }),
+  const [trends, cityPosts, officialsRes, suggested] = await Promise.all([
+    trendsIn(cityId, 10).catch(() => [] as Trend[]),
     cityId ? fetchByCommune(supabase, cityId, viewer?.id ?? null) : Promise.resolve([]),
     cityId ? supabase.from("officials").select("*").eq("commune_id", cityId).limit(6) : supabase.from("officials").select("*").not("profile_id", "is", null).limit(6),
     // "Who to follow" lives in the right rail on wide screens; phones and tablets get it here.
-    cityId ? Promise.resolve({ data: [] }) : supabase.rpc("suggested_profiles", { lim: 4 }),
+    cityId
+      ? Promise.resolve([] as Profile[])
+      : viewer
+        ? supabase.rpc("suggested_profiles", { lim: 4 }).then((r) => (r.data ?? []) as Profile[])
+        : visitorSuggestions().catch(() => [] as Profile[]),
   ]);
-  const suggestions = ((suggRes.data ?? []) as Profile[]).filter((p) => p.id !== viewer?.id);
-  const trends = (trendsRes.data ?? []) as { tag: string; posts_24h: number; posts_total: number }[];
+  const suggestions = suggested.filter((p) => p.id !== viewer?.id);
   const officials = (officialsRes.data ?? []) as Official[];
   const cityName = cityId ? communeById.get(cityId)?.name : null;
   const show = cityId ? showcaseById.get(cityId) : null;
@@ -292,8 +300,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
         <Link href={`/decouvertes/${disc.slug}`} className="tap block border-b border-line px-4 py-3">
           <span className="relative flex h-[120px] items-end overflow-hidden rounded-2xl" style={{ background: coverTone(disc.district) }}>
             {disc.photos[0] && !viewer?.low_data && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={photoUrl(disc.photos[0], 500)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <SmartImg fallback={null} src={photoUrl(disc.photos[0], 500)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             )}
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
             <span className="relative p-3 text-white">

@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { pickNative, unreadable } from "@/lib/native-media";
+import { pickNative, stopPreparing, unreadable } from "@/lib/native-media";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -21,6 +21,7 @@ import { I } from "./ui/icons";
 import { useProtected } from "./shell/protected-flag";
 import { useLivesOn } from "./live/lives-flag";
 import { REPLY_POLICIES, replyPolicyLabel, type ReplyPolicy } from "@/lib/reply-policy";
+import { newSendKey } from "@/lib/send-key";
 import { useSafeTransition } from "@/lib/safe-transition";
 import { getPostDraft, postDraftKey, setPostDraft, POST_DRAFTS_EVENT, POST_DRAFTS_KEY } from "@/lib/post-drafts";
 import { useDraftSaver } from "@/lib/use-draft-saver";
@@ -32,6 +33,7 @@ const PhotoReview = dynamic(() => import("./media/photo-review").then((m) => m.P
 const MAX = 500;
 const IMAGE_MAX = 15 * 1024 * 1024;
 const VIDEO_MAX = 50 * 1024 * 1024;
+const tooHeavy = (video: boolean, lang: string) => (lang === "fr" ? `Fichier trop lourd (max ${video ? "50" : "15"} Mo).` : `File too large (max ${video ? "50" : "15"} MB).`);
 const URL_RE = /https?:\/\/[^\s<]+[^\s<.,;:!?)"']/i;
 
 type Props = {
@@ -65,6 +67,10 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   const [text, setText] = useState(initialText.slice(0, 1000));
   const [media, setMedia] = useState<Media[]>([]);
   const [uploading, setUploading] = useState(false);
+  // The phone is making a chosen video lighter: how far it is, 0 to 100.
+  const [preparing, setPreparing] = useState<number | null>(null);
+  const isPreparing = preparing !== null;
+  useEffect(() => (isPreparing ? () => void stopPreparing() : undefined), [isPreparing]);
   // Photos just picked: full-screen review and markup (draw, text, crop) before they are attached.
   const [reviewing, setReviewing] = useState<File[] | null>(null);
   // The photos chosen a moment ago, shown from the phone's own copy while they travel.
@@ -75,6 +81,12 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   const [replyPolicy, setReplyPolicy] = useState<ReplyPolicy>("everyone");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useSafeTransition();
+  // Held from the tap itself: the button only turns off at the next drawing, and a second tap can
+  // come before it on a slow phone.
+  const sending = useRef(false);
+  // The name of the post being sent. Sent again unchanged, because the answer was lost on a weak
+  // network, it is the same post for the server (postIdFor); changed, it is a new one.
+  const sendKey = useRef<{ of: string; key: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const [mention, setMention] = useState<{ start: number; q: string } | null>(null);
@@ -175,7 +187,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
 
   const left = MAX - text.length;
   const pollOk = !poll || poll.options.filter((o) => o.trim()).length >= 2;
-  const canPost = !pending && !uploading && left >= 0 && pollOk && (text.trim().length > 0 || media.length > 0);
+  const canPost = !pending && !uploading && !isPreparing && left >= 0 && pollOk && (text.trim().length > 0 || media.length > 0);
 
   /** Photos (not GIFs) open the review screen first; videos and GIFs are attached at once. */
   function pickFiles(files: FileList | File[] | null) {
@@ -194,11 +206,13 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
    */
   async function pickMedia() {
     let failed = 0;
-    const picked = await pickNative({ limit: Math.max(1, 4 - media.length), hd: true, videos: true, onFailed: (n) => { failed = n; } });
+    let large = null as "video" | "image" | null;
+    const picked = await pickNative({ limit: Math.max(1, 4 - media.length), hd: true, videos: true, max: { video: VIDEO_MAX, image: IMAGE_MAX }, onFailed: (n) => { failed = n; }, onTooLarge: (_, kind) => { large = kind; }, onPreparing: setPreparing });
     if (picked === null) fileRef.current?.click();
     else if (picked.length) pickFiles(picked);
     // After pickFiles, which clears the last message.
-    if (failed) setError(unreadable(failed, lang));
+    if (large) setError(tooHeavy(large === "video", lang));
+    else if (failed) setError(unreadable(failed, lang));
   }
 
   async function onFiles(files: FileList | File[] | null) {
@@ -226,7 +240,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         const file: Blob = small?.blob ?? original;
         const type = small?.mime ?? original.type;
         if (file.size > (isVideo ? VIDEO_MAX : IMAGE_MAX)) {
-          setError(lang === "fr" ? `Fichier trop lourd (max ${isVideo ? "50" : "15"} Mo).` : `File too large (max ${isVideo ? "50" : "15"} MB).`);
+          setError(tooHeavy(isVideo, lang));
           continue;
         }
         const ext = small?.ext ?? ((original.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, ""));
@@ -261,10 +275,11 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
   }
 
   function submit() {
-    if (!canPost) return;
+    if (!canPost || sending.current) return;
+    sending.current = true;
     setError(null);
     start(async () => {
-      const r = await createPost({
+      const post = {
         text,
         parentId: parentId ?? null,
         quotedId: quotedId ?? null,
@@ -275,7 +290,14 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         noLink: Boolean(url && url === noCard),
         replyPolicy: parentId ? undefined : replyPolicy,
         sensitive: sensitive && media.length > 0,
+      };
+      // The link card may arrive between two tries: it does not make another post.
+      const of = JSON.stringify({ ...post, link: null });
+      if (sendKey.current?.of !== of) sendKey.current = { of, key: newSendKey() };
+      const r = await createPost({ ...post, key: sendKey.current.key }).finally(() => {
+        sending.current = false;
       });
+      sendKey.current = null; // the server answered: whatever comes next is another post
       if (!r.ok) {
         haptic("error");
         setError(errorText(r.error, lang, t.common.error));
@@ -340,6 +362,18 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         <div className="mb-2 rounded-2xl border border-line p-3 text-[14px]">
           <span className="font-bold">{quotedPreview.author.display_name}</span> <span className="text-muted">@{quotedPreview.author.handle}</span>
           <p className="mt-1 line-clamp-3 whitespace-pre-wrap">{quotedPreview.text}</p>
+        </div>
+      )}
+
+      {isPreparing && (
+        <div className="mb-2 rounded-2xl border border-line bg-paper px-3 py-2">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-[14px] tabular-nums">{t.composer.preparing} {preparing} %</span>
+            <button type="button" onClick={() => void stopPreparing()} className="min-h-11 shrink-0 px-2 text-[14px] font-semibold text-green-deep">{t.common.cancel}</button>
+          </div>
+          <div role="progressbar" aria-label={t.composer.preparing} aria-valuemin={0} aria-valuemax={100} aria-valuenow={preparing} className="mb-1 h-1 overflow-hidden rounded-full bg-line">
+            <div className="h-full origin-left bg-green-deep transition-transform duration-300" style={{ transform: `scaleX(${preparing / 100})` }} />
+          </div>
         </div>
       )}
 
@@ -476,7 +510,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
               }}
             />
           )}
-          <button type="button" aria-label={t.composer.addImage} disabled={media.length >= 4 || Boolean(poll) || uploading} onClick={() => void pickMedia()} className="icon-btn text-green-deep hover:bg-green-soft hover:text-green-deep disabled:opacity-40">
+          <button type="button" aria-label={t.composer.addImage} disabled={media.length >= 4 || Boolean(poll) || uploading || isPreparing} onClick={() => void pickMedia()} className="icon-btn text-green-deep hover:bg-green-soft hover:text-green-deep disabled:opacity-40">
             <I.image className="h-5 w-5" />
           </button>
           {!parentId && !quotedId && (

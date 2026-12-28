@@ -511,10 +511,19 @@ public class MainActivity extends BridgeActivity {
     }
 
     /** True while the app's own engine (not the page) runs a call or a live. */
-    private static boolean nativeOwnsCall() {
+    static boolean nativeOwnsCall() {
         NativeCallEngine engine = NativeCallEngine.peek();
         NativeLive live = NativeLive.peek();
         return (engine != null && engine.active()) || (live != null && live.isOpen());
+    }
+
+    /**
+     * The app's own engine ended its call or live: the screen may sleep and lock again even when no
+     * page is there to say so (it is loading again, or its renderer was taken for memory).
+     */
+    static void callOver() {
+        MainActivity a = current();
+        if (a != null) a.runOnUiThread(() -> a.callState(false, false));
     }
 
     /** The page's call ended without the page saying so (page reloaded, renderer died, app closed). */

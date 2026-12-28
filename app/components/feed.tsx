@@ -3,7 +3,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect;
-import { recordViews } from "@/lib/actions";
+import { refreshedQuietly } from "@/lib/fresh-screens";
+import { mergeFeed } from "@/lib/merge-feed";
+import { tellSeen } from "@/lib/tell-seen";
 import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
 import type { FeedPost } from "@/lib/types";
@@ -30,13 +32,16 @@ type Props = {
   cacheKey?: string;
 };
 
-type Kept = { posts: FeedPost[]; done: boolean; scrollY: number };
+type Kept = { posts: FeedPost[]; done: boolean; scrollY: number; /** The server's first post when they were kept. */ base: string | undefined; at: number };
 
 /**
  * Survives the feed being taken off the screen and put back, which is what going into a post and
  * coming back does. It lives beside the component, not in it, and holds one entry per named feed.
  */
 const kept = new Map<string, Kept>();
+
+/** A feed seen again after this long starts over, as X does. */
+const LONG_AWAY = 10 * 60_000;
 
 const L = {
   fr: { retry: "Réessayer", failed: "Impossible de charger la suite." },
@@ -46,12 +51,12 @@ const L = {
 export function Feed({ initial, viewerId, lang, lowData, isModerator, showReason, showPinned, empty, loadMore, cacheKey }: Props) {
   const t = dict(lang);
   const l = L[lang];
-  // Only the pages belonging to this very first post are worth keeping: anything else means the
-  // server has sent a different feed since.
+  // Only the pages belonging to this very answer are worth keeping: anything else means the server
+  // has sent a different feed since.
   const restored = useRef<Kept | null>(null);
   const [posts, setPosts] = useState(() => {
     const k = cacheKey ? kept.get(cacheKey) : undefined;
-    if (k && k.posts[0]?.id && k.posts[0].id === initial[0]?.id) restored.current = k;
+    if (k && k.base && k.base === initial[0]?.id) restored.current = k;
     return restored.current?.posts ?? initial;
   });
   const [done, setDone] = useState(restored.current ? restored.current.done : !loadMore || initial.length < 10);
@@ -62,14 +67,16 @@ export function Feed({ initial, viewerId, lang, lowData, isModerator, showReason
 
   // What to put back in the cache when this feed leaves the screen, kept up to date without
   // re-running the effect that saves it.
-  const live = useRef({ posts, done });
-  live.current = { posts, done };
+  const live = useRef({ posts, done, base: initial[0]?.id });
+  live.current = { posts, done, base: initial[0]?.id };
+  // When this list was last drawn afresh rather than caught up.
+  const drawnAt = useRef(restored.current?.at ?? Date.now());
   useEffect(() => {
     if (!cacheKey) return;
     return () => {
       // Left by a swipe or a tap on the page's tabs, the place is the one the tabs noted: the page
       // has already moved on to the next tab's by now.
-      kept.set(cacheKey, { posts: live.current.posts, done: live.current.done, scrollY: leaving.y ?? window.scrollY });
+      kept.set(cacheKey, { ...live.current, at: drawnAt.current, scrollY: leaving.y ?? window.scrollY });
     };
   }, [cacheKey]);
 
@@ -86,6 +93,15 @@ export function Feed({ initial, viewerId, lang, lowData, isModerator, showReason
       fresh.current = false;
       return;
     }
+    // The screen catching up by itself (lib/fresh-screens.ts): the reader keeps their place, their
+    // pages and the order of the posts. Posts already there take their new counts; newer ones come
+    // on top, only if the reader is up there. A list left for long is drawn afresh, from the top.
+    const top = window.scrollY < 120;
+    if (refreshedQuietly() && !(top && Date.now() - drawnAt.current > LONG_AWAY)) {
+      setPosts((cur) => mergeFeed(cur, initial, top));
+      return;
+    }
+    drawnAt.current = Date.now();
     // A new first page from the server: a pull-to-refresh, or another feed. What was kept is stale.
     if (cacheKey) kept.delete(cacheKey);
     setPosts(initial);
@@ -98,7 +114,7 @@ export function Feed({ initial, viewerId, lang, lowData, isModerator, showReason
     const unseen = posts.map((p) => p.id).filter((id) => !seen.current.has(id));
     if (!unseen.length) return;
     unseen.forEach((id) => seen.current.add(id));
-    const timer = setTimeout(() => void recordViews(unseen).catch(() => undefined), 1500);
+    const timer = setTimeout(() => tellSeen({ posts: unseen }), 1500);
     return () => clearTimeout(timer);
   }, [posts]);
 

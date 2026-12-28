@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { pingActivity } from "@/lib/activity-actions";
 import { nativePlatform } from "@/lib/native";
+import { tellSeen } from "@/lib/tell-seen";
 
 const EVERY = 4 * 60_000;
 const KEY = "activity-ping";
@@ -18,7 +18,7 @@ export function ActivityPing() {
       } catch {
         // storage refused (private browsing): the interval below still keeps it rare
       }
-      void pingActivity(nativePlatform() ?? "web").catch(() => undefined);
+      tellSeen({ here: nativePlatform() ?? "web" });
     };
     ping();
     const id = window.setInterval(ping, 60_000);

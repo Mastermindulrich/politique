@@ -1,8 +1,8 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { SmartImg } from "@/app/components/ui/smart-img";
 import { chatLinkPreview } from "@/lib/share-actions";
 import type { LinkPreview } from "@/lib/types";
 
@@ -48,7 +48,7 @@ export function ChatLinkCard({ text, mine, lowData = false, onLoaded }: { text: 
   const own = OWN_HOST.exec(url);
   const body = (
     <>
-      {card.image && !lowData && <img src={card.image} alt="" loading="lazy" referrerPolicy="no-referrer" className="aspect-[1.91/1] w-full bg-paper object-cover" />}
+      {card.image && !lowData && <SmartImg src={card.image} fallback={null} alt="" loading="lazy" referrerPolicy="no-referrer" className="aspect-[1.91/1] w-full bg-paper object-cover" />}
       <span className="flex flex-col gap-0.5 px-3 py-2">
         <span className="truncate text-[12px] uppercase tracking-wide text-muted">{own ? "POLITIQUE" : card.site}</span>
         <span className="line-clamp-2 text-[14px] font-semibold leading-snug text-ink">{card.title}</span>
