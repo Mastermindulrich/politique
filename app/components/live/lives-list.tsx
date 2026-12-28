@@ -8,6 +8,7 @@ import { Avatar } from "../ui/avatar";
 import { AutoRefresh } from "./auto-refresh";
 import { I } from "../ui/icons";
 import { LivePill, liveLength } from "./live-card";
+import { orNull } from "@/lib/must-read";
 
 type Lang = "fr" | "en";
 const n = (x: number, lang: Lang) => x.toLocaleString(lang === "fr" ? "fr-FR" : "en-US");
@@ -101,7 +102,8 @@ export async function LiveRail({ viewer, lang, q }: { viewer: Profile | null; la
   const fr = lang === "fr";
   const supabase = await createClient();
   const words = fold(q ?? "").replace(/^[@#]/, "").split(/\s+/).filter(Boolean);
-  const list = (await fetchLivesNow(supabase, viewer?.id ?? null, 12))
+  // An extra on someone else's page: when it cannot be read, that page goes on without it.
+  const list = ((await orNull(fetchLivesNow(supabase, viewer?.id ?? null, 12))) ?? [])
     .filter((p): p is FeedPost & { live: LiveInfo } => Boolean(p.live))
     .filter((p) => {
       if (!words.length) return true;

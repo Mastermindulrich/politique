@@ -5,6 +5,7 @@ import { Avatar } from "@/app/components/ui/avatar";
 import { BUILT_IN_PACKS, packText } from "@/lib/follow-packs";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer } from "@/lib/supabase/server";
+import { must } from "@/lib/must-read";
 
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
@@ -34,7 +35,7 @@ export default async function PacksPage() {
     Promise.all(keys.map(async (k) => ((await supabase.rpc("follow_pack_people", { pack: k })).data ?? []) as Person[])),
     supabase.from("follow_packs").select("id, title, description, created_by, created_at, follow_pack_members(count)").order("created_at", { ascending: false }).limit(30),
   ]);
-  const packs = (packsRes.data ?? []) as { id: string; title: string; description: string | null; created_by: string; follow_pack_members: { count: number }[] }[];
+  const packs = (must(packsRes, "lists").data ?? []) as { id: string; title: string; description: string | null; created_by: string; follow_pack_members: { count: number }[] }[];
 
   return (
     <>

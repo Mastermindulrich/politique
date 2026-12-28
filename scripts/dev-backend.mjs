@@ -131,9 +131,12 @@ function whereOf(q, params) {
   }
   return out.length ? ` where ${out.join(" and ")}` : "";
 }
-// One embedded resource is understood, the one the app uses to read the signed-in member:
+// Two embedded resources are understood, the ones the app uses: the signed-in member, and the
+// number of members of a list.
 // private_profiles?select=*,profile:profiles!inner(*)
+// follow_packs?select=id,follow_pack_members(count)
 const embed = (c) => {
+  if (c === "follow_pack_members(count)") return `(select json_build_array(json_build_object('count', count(*))) from ${SCHEMA}.follow_pack_members m where m.pack_id = follow_packs.id) as follow_pack_members`;
   const m = /^(\w+):profiles(?:!inner)?\(\*\)$/.exec(c);
   return m ? `(select to_json(p) from ${SCHEMA}.profiles p where p.id = user_id) as ${ident(m[1])}` : null;
 };

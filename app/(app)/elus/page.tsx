@@ -12,6 +12,7 @@ import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Institution, Official } from "@/lib/types";
 // The pill row is shared with the other browse pages, where it lives.
 import { Pills } from "@/app/(app)/explorer/pills";
+import { must } from "@/lib/must-read";
 
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
@@ -66,7 +67,7 @@ export default async function OfficialsPage({ searchParams }: { searchParams: Pr
       if (rIds.length) parts.push(`region_id.in.(${rIds.join(",")})`);
       query = query.or(parts.join(","));
     }
-    const { data } = await query;
+    const { data } = must(await query, "officials");
     const rows = (data ?? []) as Official[];
     more = rows.length > PAGE;
     officials = await attachProfiles(supabase, rows.slice(0, PAGE));
@@ -77,6 +78,7 @@ export default async function OfficialsPage({ searchParams }: { searchParams: Pr
       ...SECTIONS.map((s) => supabase.from("officials").select("id", { count: "exact", head: true }).in("institution", s.match)),
     ]);
     const order = ["president-republique", "vice-president-republique", "premier-ministre", "president-assemblee-nationale", "president-senat"];
+    must(headRes, "heads of institutions");
     heads = await attachProfiles(supabase, ((headRes.data ?? []) as Official[]).sort((a, b) => order.indexOf(a.office_key ?? "") - order.indexOf(b.office_key ?? "")));
     counts = Object.fromEntries(SECTIONS.map((s, i) => [s.key, countRes[i].count ?? 0]));
   }

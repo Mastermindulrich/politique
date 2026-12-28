@@ -25,6 +25,7 @@ import { CityPicker } from "./city-picker";
 import { Pills } from "./pills";
 import { officialTitle, officialNote } from "@/lib/official-title";
 import { taglineIn } from "@/lib/communes-en";
+import { must, orNull } from "@/lib/must-read";
 
 /** One block of search results that are not people or posts. */
 /**
@@ -149,10 +150,13 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       all || focus === "posts" ? searchPosts(supabase, q, viewer?.id ?? null) : Promise.resolve([]),
       all || focus === "elus" ? supabase.from("officials").select("*").or(`full_name.ilike.%${like}%,title.ilike.%${like}%,party.ilike.%${like}%`).limit(all ? 5 : 30) : none,
       // One search bar for everything: this week's pharmacies and open offers too.
-      all && like.length >= 3 ? searchPharmacies(supabase, like) : Promise.resolve([]),
+      all && like.length >= 3 ? orNull(searchPharmacies(supabase, like)).then((r) => r ?? []) : Promise.resolve([]),
       all && like.length >= 3 ? supabase.from("opportunities").select("id, title, organisation, kind").eq("status", "open").or(`deadline.is.null,deadline.gte.${today}`).or(`title.ilike.%${like}%,organisation.ilike.%${like}%`).limit(5) : Promise.resolve({ data: [] }),
       placeId ? supabase.from("officials").select("*").eq("commune_id", placeId).limit(4) : none,
     ]);
+    // The accounts and officials asked for: a failed read is not "no result".
+    must(people, "search people");
+    must(officials, "search officials");
     const found = all ? searchStatic(q, lang) : { services: [], demarches: [], library: [], communes: [], numbers: [], place: null };
     const pharm = pharmRes.map((p) => ({ href: `/ma-commune/pharmacies?commune=${p.commune_id ?? ""}`, title: pharmacyName(p.name), hint: `${pharmacyName(p.zone)}${p.phone ? ` · ${p.phone}` : ""}` }));
     const jobs = ((jobsRes.data ?? []) as { id: string; title: string; organisation: string; kind: OpportunityKind }[]).map((o) => ({ href: `/demarches/emplois/${o.id}`, title: o.title, hint: `${OPPORTUNITY_LABEL[o.kind]?.[lang] ?? ""} · ${o.organisation}` }));

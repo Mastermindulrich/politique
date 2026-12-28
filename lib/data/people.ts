@@ -2,13 +2,14 @@ import type { Db as SupabaseClient } from "@/lib/supabase/schema";
 import { getViewerPrivate } from "@/lib/supabase/server";
 import type { FeedPost, Official, PrivateProfile } from "@/lib/types";
 import { AUTHOR_COLS } from "./posts";
+import { must } from "@/lib/must-read";
 
 type Author = FeedPost["author"];
 
 export async function fetchAuthors(supabase: SupabaseClient, ids: (string | null | undefined)[]) {
   const uniq = Array.from(new Set(ids.filter((x): x is string => Boolean(x))));
   if (!uniq.length) return new Map<string, Author>();
-  const { data } = await supabase.from("profiles").select(AUTHOR_COLS).in("id", uniq);
+  const { data } = must(await supabase.from("profiles").select(AUTHOR_COLS).in("id", uniq), "authors");
   return new Map(((data ?? []) as Author[]).map((a) => [a.id, a]));
 }
 

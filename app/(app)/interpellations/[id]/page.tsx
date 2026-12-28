@@ -13,6 +13,7 @@ import { fetchPost, fetchThread } from "@/lib/data/posts";
 import { formatDate, percent, t as dict } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Interpellation, Official } from "@/lib/types";
+import { must } from "@/lib/must-read";
 
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,10 +28,10 @@ export default async function InterpellationPage({ params }: { params: Promise<{
   const lang = viewer?.lang ?? (await getLang());
   const t = dict(lang);
   const supabase = await createClient();
-  const { data } = await supabase.from("interpellations").select("*").eq("id", id).maybeSingle();
+  const { data } = must(await supabase.from("interpellations").select("*").eq("id", id).maybeSingle(), "question");
   if (!data) notFound();
   const it = data as Interpellation;
-  const { data: offRow } = await supabase.from("officials").select("*").eq("id", it.official_id).maybeSingle();
+  const { data: offRow } = must(await supabase.from("officials").select("*").eq("id", it.official_id).maybeSingle(), "official");
   if (!offRow) notFound();
   const [official] = await attachProfiles(supabase, [offRow as Official]);
   const isOfficial = Boolean(viewer && official.profile_id === viewer.id);
