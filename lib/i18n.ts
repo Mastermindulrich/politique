@@ -1,5 +1,6 @@
 import type { Lang } from "@/lib/content";
 import type { Mandate } from "@/lib/types";
+import { dateText } from "@/lib/dates";
 
 const fr = {
   nav: { home: "Accueil", explore: "Explorer", notifications: "Notifications", messages: "Messages", myOfficials: "Mes élus", officials: "Les élus", bookmarks: "Enregistrés", profile: "Profil", settings: "Paramètres", admin: "Modération", post: "Publier", logout: "Se déconnecter", login: "Se connecter", signup: "Créer un compte", more: "Plus" },
@@ -67,7 +68,7 @@ export function timeAgo(iso: string, lang: Lang = "fr", now = Date.now()) {
   const d = Math.floor(h / 24);
   if (d < 7) return lang === "fr" ? `${d} j` : `${d}d`;
   const date = new Date(iso);
-  return date.toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "short", year: date.getFullYear() !== new Date(now).getFullYear() ? "numeric" : undefined });
+  return dateText(date, lang, { day: "numeric", month: "short", year: date.getFullYear() !== new Date(now).getFullYear() ? "numeric" : undefined });
 }
 
 /** "1 publication", "2 publications". French keeps the singular for zero too ("0 vote"); English does not. */
@@ -99,7 +100,7 @@ export function formatCount(n: number, lang: Lang = "fr") {
 }
 
 export function formatDate(iso: string, lang: Lang = "fr", withTime = false) {
-  const text = new Date(iso).toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", {
+  const text = dateText(iso, lang, {
     day: "numeric",
     month: "long",
     year: "numeric",

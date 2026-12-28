@@ -5,6 +5,7 @@ import { I } from "@/app/components/ui/icons";
 import { useOverlayHistory, useScrollLock } from "@/app/components/ui/sheet";
 import { useToast } from "@/app/components/ui/toast";
 import { searchConversation } from "@/lib/actions";
+import { dateText } from "@/lib/dates";
 import { haptic } from "@/lib/haptics";
 import { t as dict } from "@/lib/i18n";
 import type { FeedPost } from "@/lib/types";
@@ -78,7 +79,7 @@ export function ChatSearch({ conversationId, viewerId, lang, people }: {
   }, [q, open, conversationId]);
 
   const fmt = (iso: string) =>
-    new Date(iso).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
+    dateText(iso, lang, { day: "numeric", month: "short", year: "numeric" });
 
   return (
     <>

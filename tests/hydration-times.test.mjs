@@ -37,6 +37,6 @@ assert.equal((rel.match(/key=\{t \? "c" : "s"\}/g) || []).length, 2, "RelTime an
 for (const f of ["app/(app)/messages/[id]/chat.tsx", "app/(app)/messages/[id]/infos/group-info.tsx"]) {
   const src = readFileSync(f, "utf8");
   assert.match(src, /const timeZone = useReaderZone\(\);/, f);
-  for (const line of src.split("\n").filter((l) => /toLocale(Date|Time)?String\(/.test(l) && /iso/.test(l))) assert.match(line, /timeZone \}\)/, `${f}: ${line.trim()}`);
+  for (const line of src.split("\n").filter((l) => /toLocale(Date|Time)?String\(|dateText\(/.test(l) && /iso/.test(l))) assert.match(line, /timeZone \}\)/, `${f}: ${line.trim()}`);
 }
 console.log("hydration-times: ok,", files.length, "files");

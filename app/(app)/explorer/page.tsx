@@ -13,6 +13,7 @@ import { SmartImg } from "@/app/components/ui/smart-img";
 import { communeById, communes, placeName } from "@/lib/ci-geo";
 import { communePlace, communeSlug, coverTone, photoUrl, showcaseById, showcases } from "@/lib/communes";
 import { fetchByCommune, searchPosts } from "@/lib/data/posts";
+import { type Trend, trendsIn, visitorSuggestions } from "@/lib/data/shared-lists";
 import { searchPharmacies } from "@/lib/data/everyday";
 import { loadCommune } from "@/lib/feed-actions";
 import { plural, t as dict } from "@/lib/i18n";
@@ -266,15 +267,18 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
   }
 
   // --- City view or default -----------------------------------------------------
-  const [trendsRes, cityPosts, officialsRes, suggRes] = await Promise.all([
-    supabase.rpc("trending_hashtags", { cid: cityId, lim: 10 }),
+  const [trends, cityPosts, officialsRes, suggested] = await Promise.all([
+    trendsIn(cityId, 10).catch(() => [] as Trend[]),
     cityId ? fetchByCommune(supabase, cityId, viewer?.id ?? null) : Promise.resolve([]),
     cityId ? supabase.from("officials").select("*").eq("commune_id", cityId).limit(6) : supabase.from("officials").select("*").not("profile_id", "is", null).limit(6),
     // "Who to follow" lives in the right rail on wide screens; phones and tablets get it here.
-    cityId ? Promise.resolve({ data: [] }) : supabase.rpc("suggested_profiles", { lim: 4 }),
+    cityId
+      ? Promise.resolve([] as Profile[])
+      : viewer
+        ? supabase.rpc("suggested_profiles", { lim: 4 }).then((r) => (r.data ?? []) as Profile[])
+        : visitorSuggestions().catch(() => [] as Profile[]),
   ]);
-  const suggestions = ((suggRes.data ?? []) as Profile[]).filter((p) => p.id !== viewer?.id);
-  const trends = (trendsRes.data ?? []) as { tag: string; posts_24h: number; posts_total: number }[];
+  const suggestions = suggested.filter((p) => p.id !== viewer?.id);
   const officials = (officialsRes.data ?? []) as Official[];
   const cityName = cityId ? communeById.get(cityId)?.name : null;
   const show = cityId ? showcaseById.get(cityId) : null;

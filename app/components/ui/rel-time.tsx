@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { dateText } from "@/lib/dates";
 import { timeAgo } from "@/lib/i18n";
 import type { Lang } from "@/lib/content";
 
@@ -54,7 +55,7 @@ export function useReaderZone(): "UTC" | undefined {
 }
 
 const full = (iso: string, lang: Lang) =>
-  new Date(iso).toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { dateStyle: "long", timeStyle: "short" });
+  dateText(iso, lang, { dateStyle: "long", timeStyle: "short" });
 
 export function RelTime({ iso, lang }: { iso: string; lang: Lang }) {
   const t = useNowTick();
