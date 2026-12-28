@@ -150,3 +150,22 @@ test("a video the page cannot send never enters the page, and leaves nothing on 
   // One copy routine for the picker and the downloads: no second loop that leaves half a file.
   assert.equal(java.match(/new FileOutputStream\(out\)/g).length, 3);
 });
+
+test("Android makes a chosen video light before it is sent, says how far it is, and can be stopped", () => {
+  const java = read(ANDROID);
+  // Before the copy of the original, which stays the way out when the phone cannot do it.
+  assert.ok(java.indexOf("lighten(uri, name, maxVideo, dropped)") > 0 && java.indexOf("lighten(uri, name, maxVideo, dropped)") < java.indexOf("copy(in, out, maxVideo)"));
+  assert.match(java, /notifyListeners\("preparing", o\)/);
+  assert.match(java, /public void stopPreparing\(PluginCall call\)/);
+  const light = read("mobile/android/app/src/main/java/com/politiqueci/app/VideoLight.java");
+  // The place where it was filmed never goes out.
+  assert.match(light, /removeIf\(e -> e instanceof Mp4LocationData\)/);
+  const gradle = read("mobile/android/app/build.gradle");
+  const versions = new Set([...gradle.matchAll(/androidx\.media3:media3-\w+:([\d.]+)/g)].map((m) => m[1]));
+  assert.equal(versions.size, 1, "one version for every Media3 library");
+  const lib = read("lib/native-media.ts");
+  assert.match(lib, /addListener\("preparing"/);
+  assert.match(lib, /if \(r\.stopped\) return \[\]/);
+  assert.match(read("app/components/composer.tsx"), /const canPost = !pending && !uploading && !isPreparing &&/);
+  assert.match(read("mobile/android/smoke/emulator-smoke.sh"), /\$PKG\.VideoTest/);
+});

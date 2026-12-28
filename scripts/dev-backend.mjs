@@ -154,6 +154,15 @@ async function rest(tx, req, table, q, body) {
   const t = `${SCHEMA}.${ident(table)}`;
   const params = [];
   const prefer = req.headers.prefer || "";
+  // select("id", { count: "exact", head: true }): how many, without the rows. Refused until 2026-12-28,
+  // which made every reply from a notification fail here (and only here).
+  let range = null;
+  if ((req.method === "GET" || req.method === "HEAD") && /count=(exact|planned|estimated)/.test(prefer)) {
+    const some = [];
+    const n = await tx.query(`select count(*)::int as n from ${t}${whereOf(q, some)}`, some);
+    range = { "content-range": `*/${n.rows[0].n}` };
+  }
+  if (req.method === "HEAD") return { status: 200, body: null, headers: range ?? {} };
   const wantRows = req.method === "GET" || /return=representation/.test(prefer);
   let core;
   if (req.method === "GET") {
@@ -191,7 +200,7 @@ async function rest(tx, req, table, q, body) {
     if (rows.length !== 1) throw httpError(406, "JSON object requested, multiple (or no) rows returned", { code: "PGRST116", details: `The result contains ${rows.length} rows` });
     return { status: 200, body: rows[0] };
   }
-  return { status: req.method === "POST" ? 201 : 200, body: rows };
+  return { status: req.method === "POST" ? 201 : 200, body: rows, headers: range ?? {} };
 }
 
 async function rpc(tx, req, fn, args) {
@@ -297,7 +306,7 @@ export async function startBackend({ port = PORT, quiet = false } = {}) {
     const chunks = [];
     req.on("data", (c) => chunks.push(c));
     req.on("end", () => serial(async () => {
-      const cors = { "access-control-allow-origin": req.headers.origin || "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,POST,PATCH,PUT,DELETE,OPTIONS", "access-control-expose-headers": "*" };
+      const cors = { "access-control-allow-origin": req.headers.origin || "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,HEAD,POST,PATCH,PUT,DELETE,OPTIONS", "access-control-expose-headers": "*" };
       const send = (status, body, extra = {}) => {
         res.writeHead(status, { ...cors, ...(body === null || body === undefined ? {} : { "content-type": "application/json" }), ...extra });
         res.end(body === null || body === undefined ? undefined : JSON.stringify(body));
@@ -331,7 +340,7 @@ export async function startBackend({ port = PORT, quiet = false } = {}) {
             out = { status: 202, body: null };
           } else throw httpError(404, "route");
         }
-        send(out.status, out.body);
+        send(out.status, out.body, out.headers);
       } catch (e) {
         const status = e.status || (/^PT4\d\d$/.test(e.code || "") ? Number(e.code.slice(2)) : e.code === "42501" ? 403 : e.code === "23505" ? 409 : 400);
         if (!quiet && !e.status) console.error(`[dev-backend] ${req.method} ${url.pathname}: ${e.message}`);
