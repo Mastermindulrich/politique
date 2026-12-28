@@ -17,3 +17,12 @@ const OLD = 15_000;
 /** Lists where a line can change while you are one screen further: asked again every time. */
 const LIVELY = /^\/(messages|notifications)$/;
 export const oldAfter = (path: string): number => (LIVELY.test(path) ? 1_000 : OLD);
+
+/**
+ * A page that throws on the server still answers 200: the error travels inside, as a row
+ * `7:E{"digest":"1234"}`. Next's own signals (not found, redirect, client-only) use the same row
+ * with a name in capitals and are normal answers. A part of a page that failed alone is drawn with
+ * <LoadFailed>, whose code is named in the answer (`5:I[…,"LoadFailed"]`) only when it is used.
+ */
+export const holdsServerError = (answer: string): boolean =>
+  /[0-9a-f]:E\{"digest":"(?!NEXT_|BAILOUT_|DYNAMIC_|HANGING_)/.test(answer) || answer.includes(',"LoadFailed"]');

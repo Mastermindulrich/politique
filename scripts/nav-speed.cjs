@@ -15,6 +15,7 @@
 //
 // 200 ms is what Google calls a good answer to a tap (web.dev/articles/inp). A screen already
 // seen must be complete within 250 ms, however long ago that was. Exit code 1 when over a limit.
+// One line a little over can be the machine: run again, and treat a line that repeats as a bug.
 const http = require("http");
 const { chromium } = require("playwright");
 

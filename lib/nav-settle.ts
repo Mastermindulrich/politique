@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { PrefetchKind } from "next/dist/client/components/router-reducer/router-reducer-types";
 import { useCallback, useEffect, useRef } from "react";
+import { holdsServerError } from "./screen-memory";
 
 type Router = ReturnType<typeof useRouter>;
 
@@ -35,6 +36,27 @@ export const onServerAction = (run: () => void) => void actionListeners.add(run)
 const landedListeners = new Set<(key: string) => void>();
 /** Told when everything asked for a screen has fully arrived. */
 export const onScreenLanded = (run: (key: string) => void) => void landedListeners.add(run);
+/** Answers being read for a server error, and the screens whose last answer held one. */
+const reading = new Map<string, number>();
+const broken = new Set<string>();
+const brokenListeners = new Set<(key: string) => void>();
+/** Told when a screen's answer arrived whole but with a failed read inside (lib/must-read.ts). */
+export const onScreenBroken = (run: (key: string) => void) => void brokenListeners.add(run);
+export const lastAnswerBroken = (key: string): boolean => broken.has(key);
+
+function readForErrors(key: string, res: Response) {
+  reading.set(key, (reading.get(key) ?? 0) + 1);
+  const done = (bad: boolean) => {
+    const left = (reading.get(key) ?? 1) - 1;
+    if (left > 0) reading.set(key, left);
+    else reading.delete(key);
+    if (!bad) return void broken.delete(key);
+    broken.add(key);
+    brokenListeners.forEach((f) => f(key));
+  };
+  res.clone().text().then((t) => done(res.status >= 500 || holdsServerError(t)), () => done(true));
+}
+
 /** A request that never reports its end (cut off in mid-air) stops counting after this long. */
 const FLIGHT_MAX = 12_000;
 
@@ -85,7 +107,7 @@ export function quietNow(): boolean {
 
 /** Runs `run` once everything asked for this screen has fully arrived (or stopped counting). */
 export function whenLanded(key: string, run: () => void) {
-  const look = () => (busy(key) ? void window.setTimeout(look, 60) : run());
+  const look = () => (busy(key) || reading.has(key) ? void window.setTimeout(look, 60) : run());
   look();
 }
 
@@ -133,7 +155,7 @@ function hook() {
           flying.set(key, [...(flying.get(key) ?? []), performance.now()]);
           askedListeners.forEach((f) => f(key, !header(init, "next-router-prefetch")));
           // Never left, or cut before any answer: there will be no report of its end.
-          sent.catch(() => land(key));
+          sent.then((r) => readForErrors(key, r), () => land(key));
         }
       }
     } catch {}

@@ -2,9 +2,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { longMemory, oldAfter } from "../lib/screen-memory.ts";
+import { holdsServerError, longMemory, oldAfter } from "../lib/screen-memory.ts";
 import { mergeFeed } from "../lib/merge-feed.ts";
 import { corrected, didNow } from "../lib/server-value.ts";
+
 
 const id = "0b43d176-c2d6-453b-9b0d-93ce8acf9c2d";
 const post = (n: string, at: string, likes = 0) => ({ id: n, created_at: at, like_count: likes }) as never;
@@ -50,4 +51,13 @@ test("every section answers a tap with its outline", () => {
   for (const d of ["ma-commune", "demarches", "bibliotheque", "decouvertes", "elus", "direct", "listes", "messages", "messages/[id]", "notifications", "parametres", "p/[id]", "u/[handle]"]) assert.ok(existsSync(`app/(app)/${d}/loading.tsx`), d);
   // A page with sub-pages of its own answers for them too.
   for (const d of readdirSync("app/(app)/ma-commune", { withFileTypes: true })) if (d.isDirectory() && existsSync(`app/(app)/ma-commune/${d.name}/page.tsx`)) assert.ok(existsSync(`app/(app)/ma-commune/${d.name}/loading.tsx`), d.name);
+});
+
+test("an answer with a failed read inside is told from a normal one", () => {
+  assert.ok(holdsServerError('1:"$Sreact.fragment"\n7:E{"digest":"2338571163"}\n'));
+  assert.ok(holdsServerError('5:I[4617,["1","static/chunks/1.js"],"LoadFailed"]\n'));
+  assert.match(readFileSync("app/components/ui/load-failed.tsx", "utf8"), /"use client"[\s\S]*export function LoadFailed/);
+  assert.ok(!holdsServerError('7:E{"digest":"NEXT_HTTP_ERROR_FALLBACK;404"}\n'));
+  assert.ok(!holdsServerError('7:E{"digest":"NEXT_REDIRECT;replace;/accueil;307;"}\n'));
+  assert.ok(!holdsServerError('7:["$","p",null,{"children":"rien"}]\n'));
 });

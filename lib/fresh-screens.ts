@@ -3,7 +3,7 @@
 import { getCurrentAppRouterState } from "next/dist/client/components/app-router-instance";
 import type { useRouter } from "next/navigation";
 import { backLayers } from "./back";
-import { hrefKey, inFlight, justTouched, onScreenAsked, onScreenLanded, onServerAction, quietNow, warmRoute, whenLanded } from "./nav-settle";
+import { hrefKey, inFlight, justTouched, lastAnswerBroken, onScreenAsked, onScreenBroken, onScreenLanded, onServerAction, quietNow, warmRoute, whenLanded } from "./nav-settle";
 import { longMemory, oldAfter } from "./screen-memory";
 
 /**
@@ -71,6 +71,14 @@ function dropFailures() {
   }
 }
 
+/** Rule 2 again: the page answered, but with a failed read inside it (its error screen). */
+function dropBroken(key: string) {
+  const m = memory();
+  if (!m) return;
+  for (const [k, e] of m) if (hrefKey(e.url.href) === key) m.delete(k);
+  askedAt.delete(key);
+}
+
 /** Rule 1: before each tap, the copies that must not be shown any more are marked as such. */
 function ageShortOnes(now = Date.now()) {
   const m = memory();
@@ -101,6 +109,7 @@ export function startFreshScreens() {
     // The router files the answer a moment after it asks for it.
     window.setTimeout(dropFailures, 0);
   });
+  onScreenBroken(dropBroken);
   onServerAction(() => {
     // Not the calls the page makes by itself: only what follows a tap changes what was shown.
     if (justTouched()) actedAt = Date.now();
@@ -201,6 +210,8 @@ export function refreshQuietly(router: Router, key: string, wait = 350): () => v
         return;
       }
       whenLanded(key, () => {
+        // A screen in place is never replaced by an error screen: it stays, and is asked again later.
+        if (lastAnswerBroken(key)) return back();
         let waits = 0;
         const swap = () => {
           if (stopped) return;
