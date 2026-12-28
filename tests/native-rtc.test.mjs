@@ -186,3 +186,17 @@ test("a native call never leaves a dead call on the phone's screen, nor starts w
   // Android: a late report from an ended connection never touches the next call
   assert.match(read("mobile/android/app/src/main/java/com/politiqueci/app/NativeCallEngine.java"), /if \(o != null && p != null && p == pc\) connectionChanged\(state\);/);
 });
+
+test("Android: a page that loads again does not end the app's own call, and the end does not need the page", () => {
+  const dir = "mobile/android/app/src/main/java/com/politiqueci/app/";
+  const shell = read(dir + "PolitiqueShellPlugin.java");
+  assert.match(shell, /if \(!active && MainActivity\.nativeOwnsCall\(\)\) return true;/);
+  for (const f of ["NativeCallEngine.java", "NativeLive.java"]) assert.match(read(dir + f), /CallService\.stop\(ctx\);\s*MainActivity\.callOver\(\);/, f);
+  // A picture decides, not what the call began as (camera turned on in a voice call, a member of a group).
+  const p = read("app/components/call/call-provider.tsx");
+  assert.match(p, /const callPicture = view\.camOn \|\| view\.remoteCam \|\| Boolean\(view\.group\?\.members\.some\(\(m\) => m\.media\.cam\)\);/);
+  assert.match(p, /callState\(onCall \? \{ active: true, video: callPicture,/);
+  assert.match(read(dir + "NativeCallEngine.java"), /return o != null && \(o\.video \|\| camOn\);/);
+  // The screen's video views are given back with the screen.
+  assert.match(read(dir + "PolitiqueRTCPlugin.java"), /views\.release\(\);\s*views = null;/);
+});

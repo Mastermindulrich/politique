@@ -13,6 +13,11 @@
 -keep,allowobfuscation class com.politiqueci.app.NativeLive* { *; }
 -keep,allowobfuscation class com.politiqueci.app.CallService { *; }
 -keep,allowobfuscation class com.politiqueci.app.CameraPick { *; }
+-keep,allowobfuscation class com.politiqueci.app.CallAudio { *; }
+-keep,allowobfuscation class com.politiqueci.app.NativeCallEngine* { *; }
+-keep,allowobfuscation class com.politiqueci.app.NativeCallViews* { *; }
+-keep,allowobfuscation class com.politiqueci.app.MainActivity { *; }
+-keep,allowobfuscation class com.politiqueci.app.PolitiqueShellPlugin { *; }
 # SignalTest: the ringing notification and the calls' channel.
 -keep,allowobfuscation class com.politiqueci.app.CallNotifier { *; }
 -keep,allowobfuscation class com.politiqueci.app.RealtimeSignal* { *; }

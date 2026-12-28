@@ -32,6 +32,7 @@ const PhotoReview = dynamic(() => import("./media/photo-review").then((m) => m.P
 const MAX = 500;
 const IMAGE_MAX = 15 * 1024 * 1024;
 const VIDEO_MAX = 50 * 1024 * 1024;
+const tooHeavy = (video: boolean, lang: string) => (lang === "fr" ? `Fichier trop lourd (max ${video ? "50" : "15"} Mo).` : `File too large (max ${video ? "50" : "15"} MB).`);
 const URL_RE = /https?:\/\/[^\s<]+[^\s<.,;:!?)"']/i;
 
 type Props = {
@@ -197,11 +198,13 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
    */
   async function pickMedia() {
     let failed = 0;
-    const picked = await pickNative({ limit: Math.max(1, 4 - media.length), hd: true, videos: true, onFailed: (n) => { failed = n; } });
+    let large = null as "video" | "image" | null;
+    const picked = await pickNative({ limit: Math.max(1, 4 - media.length), hd: true, videos: true, max: { video: VIDEO_MAX, image: IMAGE_MAX }, onFailed: (n) => { failed = n; }, onTooLarge: (_, kind) => { large = kind; } });
     if (picked === null) fileRef.current?.click();
     else if (picked.length) pickFiles(picked);
     // After pickFiles, which clears the last message.
-    if (failed) setError(unreadable(failed, lang));
+    if (large) setError(tooHeavy(large === "video", lang));
+    else if (failed) setError(unreadable(failed, lang));
   }
 
   async function onFiles(files: FileList | File[] | null) {
@@ -229,7 +232,7 @@ export function Composer({ lang, parentId, replyTo, quotedId, quotedPreview, aut
         const file: Blob = small?.blob ?? original;
         const type = small?.mime ?? original.type;
         if (file.size > (isVideo ? VIDEO_MAX : IMAGE_MAX)) {
-          setError(lang === "fr" ? `Fichier trop lourd (max ${isVideo ? "50" : "15"} Mo).` : `File too large (max ${isVideo ? "50" : "15"} MB).`);
+          setError(tooHeavy(isVideo, lang));
           continue;
         }
         const ext = small?.ext ?? ((original.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, ""));

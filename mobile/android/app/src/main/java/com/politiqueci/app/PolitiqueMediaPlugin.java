@@ -168,39 +168,77 @@ public class PolitiqueMediaPlugin extends Plugin {
         }
         int limit = Math.max(1, Math.min(call.getInt("limit", 1), 30));
         int edge = call.getBoolean("hd", false) ? 4096 : 2048;
+        // The page's own limits (lib/native-media.ts), 0 when it gives none.
+        long maxVideo = call.getData().optLong("maxVideo", 0);
+        long maxImage = call.getData().optLong("maxImage", 0);
         List<Uri> chosen = uris.subList(0, Math.min(uris.size(), limit));
         work.execute(() -> {
             JSArray list = new JSArray();
+            int tooLarge = 0;
             for (Uri uri : chosen) {
                 try {
-                    JSObject item = prepare(uri, edge);
+                    JSObject item = prepare(uri, edge, maxVideo, maxImage);
                     if (item != null) list.put(item);
+                } catch (TooLarge t) {
+                    tooLarge++;
                 } catch (Throwable t) {
                     android.util.Log.w("PolitiqueMedia", "prepare failed", t);
                 }
             }
             JSObject out = new JSObject();
             out.put("files", list);
-            out.put("failed", chosen.size() - list.length());
+            out.put("failed", chosen.size() - list.length() - tooLarge);
+            out.put("tooLarge", tooLarge);
             call.resolve(out);
         });
     }
 
-    private JSObject prepare(Uri uri, int edge) throws Exception {
+    /** Larger than the page accepts. */
+    static final class TooLarge extends java.io.IOException {}
+
+    /**
+     * Copies to a file, or leaves none: a phone whose storage fills up halfway does not keep half a
+     * video. Stops as soon as the copy passes `max` bytes (0: no limit).
+     */
+    static void copy(InputStream in, File out, long max) throws java.io.IOException {
+        boolean whole = false;
+        try (OutputStream os = new FileOutputStream(out)) {
+            byte[] buf = new byte[256 * 1024];
+            long total = 0;
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                total += n;
+                if (max > 0 && total > max) throw new TooLarge();
+                os.write(buf, 0, n);
+            }
+            whole = true;
+        } finally {
+            if (!whole) out.delete();
+        }
+    }
+
+    /** The size the sharing app announces, 0 when it does not say. */
+    private long announced(Uri uri) {
+        try (Cursor c = getContext().getContentResolver().query(uri, new String[] { OpenableColumns.SIZE }, null, null, null)) {
+            if (c != null && c.moveToFirst() && !c.isNull(0)) return c.getLong(0);
+        } catch (Exception ignored) {}
+        return 0;
+    }
+
+    private JSObject prepare(Uri uri, int edge, long maxVideo, long maxImage) throws Exception {
         ContentResolver cr = getContext().getContentResolver();
         String mime = cr.getType(uri);
         if (mime == null) mime = "";
         String name = displayName(uri);
         if (mime.startsWith("video/")) {
-            // Videos go as they are (Android records MP4); the page checks the size limit.
+            // Videos go as they are (Android records MP4). One the page would refuse is not copied.
+            if (maxVideo > 0 && announced(uri) > maxVideo) throw new TooLarge();
             String ext = mime.contains("webm") ? "webm" : mime.contains("3gpp") ? "3gp" : "mp4";
             String id = UUID.randomUUID().toString();
             File out = new File(folder(), id + "." + ext);
-            try (InputStream in = cr.openInputStream(uri); OutputStream os = new FileOutputStream(out)) {
+            try (InputStream in = cr.openInputStream(uri)) {
                 if (in == null) return null;
-                byte[] buf = new byte[256 * 1024];
-                int n;
-                while ((n = in.read(buf)) > 0) os.write(buf, 0, n);
+                copy(in, out, maxVideo);
             }
             remember(id, out);
             JSObject o = new JSObject();
@@ -215,11 +253,9 @@ public class PolitiqueMediaPlugin extends Plugin {
             // A GIF keeps its animation: copied, not redrawn.
             String id = UUID.randomUUID().toString();
             File out = new File(folder(), id + ".gif");
-            try (InputStream in = cr.openInputStream(uri); OutputStream os = new FileOutputStream(out)) {
+            try (InputStream in = cr.openInputStream(uri)) {
                 if (in == null) return null;
-                byte[] buf = new byte[256 * 1024];
-                int n;
-                while ((n = in.read(buf)) > 0) os.write(buf, 0, n);
+                copy(in, out, maxImage);
             }
             remember(id, out);
             JSObject o = new JSObject();
@@ -234,9 +270,13 @@ public class PolitiqueMediaPlugin extends Plugin {
         if (bmp == null) return null;
         String id = UUID.randomUUID().toString();
         File out = new File(folder(), id + ".jpg");
+        boolean whole = false;
         try (OutputStream os = new FileOutputStream(out)) {
-            bmp.compress(Bitmap.CompressFormat.JPEG, 90, os);
+            whole = bmp.compress(Bitmap.CompressFormat.JPEG, 90, os);
+        } finally {
+            if (!whole) out.delete();
         }
+        if (!whole) return null;
         JSObject o = new JSObject();
         o.put("id", id);
         o.put("mime", "image/jpeg");
@@ -353,10 +393,8 @@ public class PolitiqueMediaPlugin extends Plugin {
         if (url == null || !url.startsWith("https://")) return null;
         try (Response r = http().newCall(new Request.Builder().url(url).build()).execute()) {
             if (!r.isSuccessful() || r.body() == null) return null;
-            try (InputStream in = r.body().byteStream(); OutputStream os = new FileOutputStream(out)) {
-                byte[] buf = new byte[256 * 1024];
-                int n;
-                while ((n = in.read(buf)) > 0) os.write(buf, 0, n);
+            try (InputStream in = r.body().byteStream()) {
+                copy(in, out, 0);
             }
         }
         return out;
