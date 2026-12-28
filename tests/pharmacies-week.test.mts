@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const { keepNewestWeek } = await import("../lib/data/everyday.ts");
+const { keepNewestWeek, pharmaciesNow } = await import("../lib/data/everyday.ts");
 
 const ABJ = "https://www.pharmacies-de-garde.ci/abidjan/";
 const INT = "https://www.pharmacies-de-garde.ci/interieur/";
@@ -25,6 +25,35 @@ test("a search that only matched last week's pharmacy gives nothing", () => {
 test("Saturday before the update: last week's list stays (still in force until 8 AM)", () => {
   const rows = [row("MERMOZ", ABJ, "2026-12-12"), row("BOUAKE", INT, "2026-12-19")];
   assert.deepEqual(keepNewestWeek(rows, rows).map((r) => r.name), ["MERMOZ", "BOUAKE"]);
+});
+
+test("a row stored without its commune still shows in its town, and only there", async () => {
+  const stored = [
+    { ...row("SONGON DAGBE", INT, "2026-12-26"), zone: "KM 17 + SONGON", commune_id: null },
+    { ...row("KATA", INT, "2026-12-26"), zone: "BAYOTA", commune_id: null },
+    { ...row("EDEN", INT, "2026-12-26"), zone: "BONOUA", commune_id: 191 },
+  ];
+  const asked: string[] = [];
+  const db = {
+    from: () => {
+      let rows = stored;
+      const q = {
+        select: () => q, lte: () => q, gte: () => q, order: () => q, limit: () => q,
+        or: (f: string) => {
+          asked.push(f);
+          const id = Number(f.match(/^commune_id\.eq\.(\d+),commune_id\.is\.null$/)![1]);
+          rows = stored.filter((r) => r.commune_id === id || r.commune_id === null);
+          return q;
+        },
+        then: (ok: (v: unknown) => unknown) => Promise.resolve({ data: rows }).then(ok),
+      };
+      return q;
+    },
+  } as never;
+  assert.deepEqual((await pharmaciesNow(db, 13)).map((r) => r.name), ["SONGON DAGBE"]);
+  assert.deepEqual((await pharmaciesNow(db, 191)).map((r) => r.name), ["EDEN"]);
+  assert.equal(asked.length, 2);
+  assert.deepEqual((await pharmaciesNow(db, null)).map((r) => r.commune_id), [13, null, 191]);
 });
 
 test("pharmacies_garde is read for display only through lib/data/everyday.ts", () => {

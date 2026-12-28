@@ -1,5 +1,6 @@
 import type { Db as SupabaseClient } from "@/lib/supabase/schema";
 import type { CommuneAlert, Opportunity, Pharmacy, PriceNotice } from "@/lib/everyday";
+import { zoneCommune } from "@/lib/everyday";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -48,10 +49,14 @@ function pharmacyWeeks(supabase: SupabaseClient) {
  */
 export async function pharmaciesNow(supabase: SupabaseClient, communeId: number | null): Promise<Pharmacy[]> {
   let q = inWindow(supabase.from("pharmacies_garde").select("*"));
-  if (communeId) q = q.eq("commune_id", communeId);
+  // Rows stored without a commune are placed again here: a town the list spelled in a way the
+  // import did not know yet appears as soon as the code knows it, not the week after.
+  if (communeId) q = q.or(`commune_id.eq.${communeId},commune_id.is.null`);
   // A commune with no pharmacy on duty this week must show none, not last week's.
   const [{ data }, w] = await Promise.all([q.order("zone").order("name").limit(600), communeId ? pharmacyWeeks(supabase) : null]);
-  const rows = (data ?? []) as Pharmacy[];
+  const rows = ((data ?? []) as Pharmacy[])
+    .map((r) => (r.commune_id ? r : { ...r, commune_id: zoneCommune(r.zone) }))
+    .filter((r) => !communeId || r.commune_id === communeId);
   return keepNewestWeek(rows, (w?.data ?? rows) as WeekKey[]);
 }
 
