@@ -9,9 +9,14 @@ import static org.junit.Assert.assertTrue;
 import android.Manifest;
 import android.app.Instrumentation;
 import android.app.NotificationManager;
+import android.content.pm.ServiceInfo;
 import android.content.Context;
 import android.service.notification.StatusBarNotification;
+import android.os.Build;
 import android.util.Log;
+import android.view.WindowManager;
+import android.webkit.WebView;
+import android.widget.FrameLayout;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import java.util.ArrayList;
@@ -51,7 +56,129 @@ public class CallsTest {
 
     @After
     public void close() {
-        phone.runOnMainSync(() -> live.stop(false));
+        phone.runOnMainSync(() -> {
+            live.stop(false);
+            NativeCallEngine.get(app).finish("ended", false, "test");
+        });
+    }
+
+    /** Waits until this is true on the main thread, for as long as a slow emulator needs. */
+    private boolean soon(java.util.function.BooleanSupplier what) throws Exception {
+        java.util.concurrent.atomic.AtomicBoolean yes = new java.util.concurrent.atomic.AtomicBoolean();
+        for (int i = 0; i < 200 && !yes.get(); i++) {
+            if (i > 0) Thread.sleep(100);
+            phone.runOnMainSync(() -> yes.set(what.getAsBoolean()));
+        }
+        return yes.get();
+    }
+
+    /** The app on screen, as a member has it when a call or a live starts. */
+    private void openApp() throws Exception {
+        phone.getUiAutomation().executeShellCommand("am start -n " + app.getPackageName() + "/com.politiqueci.app.MainActivity").close();
+        assertTrue("the app is on screen", soon(() -> MainActivity.current() != null && MainActivity.onScreen()));
+    }
+
+    private static boolean awake() {
+        return (MainActivity.current().getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) != 0;
+    }
+
+    private static boolean pageSays(Context app, boolean active, boolean video) {
+        return PolitiqueShellPlugin.callState(app, MainActivity.current(), active, video, "Test", "/messages");
+    }
+
+    /** A voice call to nobody: the signalling address is this phone, where nothing answers. */
+    private void voiceCall() {
+        AtomicReference<String> err = new AtomicReference<>();
+        phone.runOnMainSync(() -> {
+            NativeCallEngine.Options o = new NativeCallEngine.Options();
+            o.callId = "11111111-1111-4111-8111-111111111111";
+            o.role = "callee";
+            o.deviceId = "test-device";
+            o.userId = "22222222-2222-4222-8222-222222222222";
+            o.realtimeUrl = "ws://127.0.0.1:9/";
+            o.anonKey = "test";
+            o.peerName = "Test";
+            o.ice = NOBODY;
+            err.set(NativeCallEngine.get(app).start(o));
+        });
+        assertNull("the call starts", err.get());
+    }
+
+    @Test
+    public void aPageThatLoadsAgainDoesNotEndTheLive() throws Exception {
+        openApp();
+        goLive();
+        assertTrue("on air: the notification that keeps the microphone", soon(CallService::isRunning));
+        phone.runOnMainSync(() -> {
+            // What every page says when it has just loaded, before it knows a live is on.
+            assertTrue(pageSays(app, false, false));
+            assertTrue("the live keeps its microphone", CallService.isRunning());
+            assertTrue("and its sound", CallAudio.active());
+            assertTrue("and goes on", live.isOpen());
+            live.stop(false);
+            assertFalse("over: the notification leaves", CallService.isRunning());
+            assertFalse("and the sound is given back", CallAudio.active());
+        });
+        Log.i(TAG, "a page that loads again during a live: microphone, sound and notification stay");
+    }
+
+    @Test
+    public void aCameraTurnedOnInAVoiceCallBelongsToTheCall() throws Exception {
+        openApp();
+        voiceCall();
+        NativeCallEngine engine = NativeCallEngine.get(app);
+        phone.runOnMainSync(() -> assertTrue(pageSays(app, true, false)));
+        assertTrue("the call keeps the microphone", soon(CallService::isRunning));
+        phone.runOnMainSync(() -> {
+            assertFalse("a voice call", engine.isVideo());
+            assertTrue("the screen stays on", awake());
+            engine.setCamera(true, null);
+            assertTrue("with a picture now", engine.isVideo());
+            pageSays(app, true, true);
+            if (Build.VERSION.SDK_INT >= 30) {
+                int types = CallService.running.getForegroundServiceType();
+                assertTrue("the camera goes on behind other apps: " + types, (types & ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA) != 0 && (types & ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE) != 0);
+            }
+            pageSays(app, false, false);
+            assertTrue("a page that loads again changes nothing", CallService.isRunning() && awake());
+            // Ended by the other person while no page is there to say so.
+            engine.finish("ended", false, "test");
+        });
+        assertTrue("the screen may sleep again", soon(() -> !awake() && !CallService.isRunning() && !CallAudio.active()));
+        Log.i(TAG, "a camera turned on in a voice call: kept behind other apps; the end puts everything away without the page");
+    }
+
+    @Test
+    public void aScreenThatClosesLetsGoOfTheVideo() throws Exception {
+        goLive();
+        phone.runOnMainSync(() -> {
+            NativeCallEngine engine = NativeCallEngine.get(app);
+            NativeCallEngine.Video before = engine.video;
+            FrameLayout host = new FrameLayout(app);
+            WebView web = new WebView(app);
+            host.addView(web);
+            NativeCallViews old = new NativeCallViews(host, web, engine, on -> {});
+            assertNotNull("a screen built during a live gets the streamer's picture", live.localVideo());
+            NativeCallViews.Slot slot = new NativeCallViews.Slot();
+            slot.w = 90;
+            slot.h = 160;
+            old.layout(null, slot, false, 1);
+            assertEquals("page, and a layer under and over it", 3, host.getChildCount());
+            assertEquals("the picture has its view", 1, ((FrameLayout) host.getChildAt(0)).getChildCount());
+            NativeCallViews next = new NativeCallViews(host, web, engine, on -> {});
+            old.release();
+            assertTrue("the next screen keeps the video", engine.video == next);
+            assertEquals(3, host.getChildCount());
+            next.layout(null, slot, false, 1);
+            assertEquals("the next screen shows the picture", 1, ((FrameLayout) host.getChildAt(0)).getChildCount());
+            next.release();
+            assertNull("no screen, no video", engine.video);
+            assertEquals("only the page is left", 1, host.getChildCount());
+            assertTrue("the live goes on", live.isOpen());
+            engine.video = before;
+            web.destroy();
+        });
+        Log.i(TAG, "a screen that closes during a live: its video views are given back, the live goes on");
     }
 
     private void goLive() {

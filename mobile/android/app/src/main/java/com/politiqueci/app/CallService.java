@@ -35,7 +35,7 @@ public class CallService extends Service {
     private static final String CHANNEL = "ongoing_call";
     private static final int ID = 0x70C411;
 
-    private static CallService running;
+    static CallService running;
     /** Between start and stop. Android starts a service a moment later: the call may already be over. */
     private static boolean wanted;
 

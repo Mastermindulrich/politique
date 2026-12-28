@@ -981,17 +981,20 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   // the screen on and lets a video call float in a small window (mobile/android CallService).
   const onCall = view.phase === "outgoing" || view.phase === "connecting" || view.phase === "active";
   const callName = view.group ? view.group.title || "" : view.peer?.display_name ?? "";
+  // A picture is on, whatever the call began as: a camera turned on in a voice call keeps the phone's
+  // camera behind other apps and the floating window, and the screen never goes dark against the ear.
+  const callPicture = view.camOn || view.remoteCam || Boolean(view.group?.members.some((m) => m.media.cam));
   useEffect(() => {
     let stale = false;
     void androidShell().then((a) => {
       if (!a || stale) return;
       const url = view.conversationId ? `/messages/${view.conversationId}` : "/messages";
-      void a.shell.callState(onCall ? { active: true, video: view.video && (view.camOn || view.remoteCam), name: callName, url } : { active: false }).catch(() => {});
+      void a.shell.callState(onCall ? { active: true, video: callPicture, name: callName, url } : { active: false }).catch(() => {});
     });
     return () => {
       stale = true;
     };
-  }, [onCall, view.video, view.camOn, view.remoteCam, view.conversationId, callName]);
+  }, [onCall, callPicture, view.conversationId, callName]);
   // "Raccrocher" on that status-bar notification, pressed while the app is behind another one.
   useEffect(() => {
     const onHangup = () => endRef.current();

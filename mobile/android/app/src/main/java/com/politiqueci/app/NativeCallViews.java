@@ -62,7 +62,10 @@ final class NativeCallViews implements NativeCallEngine.Video {
         }
         engine.video = this;
         remote(engine.remoteVideo());
-        local(engine.localVideo(), engine.frontCamera());
+        // A screen built again during a live shows the streamer's picture too, not only a call's.
+        NativeLive live = NativeLive.peek();
+        if (live != null && live.isOpen()) local(live.localVideo(), live.frontCamera());
+        else local(engine.localVideo(), engine.frontCamera());
     }
 
     private SurfaceViewRenderer renderer(SurfaceViewRenderer[] set, int layer) {
@@ -190,6 +193,26 @@ final class NativeCallViews implements NativeCallEngine.Video {
 
     private void hide(SurfaceViewRenderer[] set) {
         for (SurfaceViewRenderer v : set) if (v != null) v.setVisibility(View.GONE);
+    }
+
+    /**
+     * This screen is gone (closed, or built again after its renderer was taken for memory): every
+     * renderer lets go of its track and of its drawing thread. The call goes on; the next screen
+     * has views of its own.
+     */
+    void release() {
+        if (engine.video == this) engine.video = null;
+        remote(null);
+        local(null, mirrored);
+        for (String device : new java.util.ArrayList<>(groupTracks.keySet())) group(device, null);
+        for (int i = 0; i < 2; i++) {
+            if (remote[i] != null) remote[i].release();
+            if (local[i] != null) local[i].release();
+            remote[i] = null;
+            local[i] = null;
+            layers[i].removeAllViews();
+            host.removeView(layers[i]);
+        }
     }
 
     void hideAll() {

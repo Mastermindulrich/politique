@@ -69,6 +69,10 @@ public class PolitiqueRTCPlugin extends Plugin {
             NativeLive live = NativeLive.get(getContext());
             if (live.events == liveEvents) live.events = null;
         }
+        if (views != null) {
+            views.release();
+            views = null;
+        }
         super.handleOnDestroy();
     }
 

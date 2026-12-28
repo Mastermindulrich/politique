@@ -489,7 +489,18 @@ final class NativeLive {
             CallAudio.end(ctx);
         }
         CallService.stop(ctx);
+        MainActivity.callOver();
         if (tellPage) emit("stopped");
+    }
+
+    /** My picture while on air, for a screen built during the live (null otherwise). */
+    @Nullable
+    VideoTrack localVideo() {
+        return open ? videoTrack : null;
+    }
+
+    boolean frontCamera() {
+        return front;
     }
 
     /** What the page needs to pick the live up again after a reload. */

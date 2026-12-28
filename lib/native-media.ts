@@ -29,7 +29,7 @@ export type NativeNote = { id: string; mime: string; duration: number; peaks: nu
 type Handle = { remove: () => Promise<void> };
 type MediaPlugin = {
   info: () => Promise<{ version?: number; platform?: string }>;
-  pickMedia: (o: { limit: number; hd: boolean; videos: boolean }) => Promise<{ files: PickedFile[]; failed?: number }>;
+  pickMedia: (o: { limit: number; hd: boolean; videos: boolean; maxVideo?: number; maxImage?: number }) => Promise<{ files: PickedFile[]; failed?: number; tooLarge?: number }>;
   readFile: (o: { id: string; offset: number }) => Promise<{ data: string; next: number; total: number; done: boolean }>;
   dropFile: (o: { id: string }) => Promise<void>;
   saveToPhotos: (o: { url?: string; data?: string; mime?: string; name?: string }) => Promise<{ saved: boolean; reason?: string }>;
@@ -95,26 +95,39 @@ async function fetchFile(p: MediaPlugin, f: { id: string; mime: string; name: st
  * Photos (and videos when `videos`) from the phone's own picker, already sized on the phone.
  * null: no app picker here, use the page's <input type=file>. []: the member closed the picker.
  * `onFailed`: how many of the chosen ones could not be read (still in the cloud, damaged file).
+ * `max`: the largest video and photo the page can send, in bytes. A larger one is counted
+ * (`onTooLarge`) and never brought into the page: a one-minute video in high quality is 100 MB and
+ * more, enough for the phone to close the page of a small one. (Newer
+ * Android builds do not even copy it; the size is checked here for every build.)
  */
-export async function pickNative(o: { limit: number; hd?: boolean; videos?: boolean; onFailed?: (count: number) => void }): Promise<File[] | null> {
+export async function pickNative(o: { limit: number; hd?: boolean; videos?: boolean; max?: { video: number; image: number }; onFailed?: (count: number) => void; onTooLarge?: (count: number, kind: "video" | "image") => void }): Promise<File[] | null> {
   const p = (await plugin())?.p;
   if (!p) return null;
   let picked: PickedFile[];
   let failed = 0;
+  const tooLarge = { video: 0, image: 0 };
   try {
-    const r = await p.pickMedia({ limit: Math.max(1, o.limit), hd: Boolean(o.hd), videos: Boolean(o.videos) });
+    const r = await p.pickMedia({ limit: Math.max(1, o.limit), hd: Boolean(o.hd), videos: Boolean(o.videos), maxVideo: o.max?.video, maxImage: o.max?.image });
     picked = r.files ?? [];
     failed = r.failed ?? 0;
+    // Photos are sized down on the phone: what the app refused is a video, or a GIF when only photos were asked for.
+    tooLarge[o.videos ? "video" : "image"] = r.tooLarge ?? 0;
   } catch {
     return null;
   }
   const out: File[] = [];
   for (const f of picked) {
+    if (o.max && f.size > o.max[f.kind]) {
+      tooLarge[f.kind]++;
+      void p.dropFile({ id: f.id }).catch(() => {});
+      continue;
+    }
     const file = await fetchFile(p, f);
     if (file) out.push(file);
     else failed++;
   }
   if (failed) o.onFailed?.(failed);
+  for (const kind of ["image", "video"] as const) if (tooLarge[kind]) o.onTooLarge?.(tooLarge[kind], kind);
   return out;
 }
 
