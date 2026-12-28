@@ -2,6 +2,7 @@ import type { Db as SupabaseClient } from "@/lib/supabase/schema";
 import type { ContextNote, FeedPost, LiveInfo, Poll, Post, PostLabel, Profile } from "@/lib/types";
 import { entitiesOf } from "@/lib/text-entities";
 import { hasMutedWord } from "@/lib/muted-words";
+import { must } from "@/lib/must-read";
 
 export const AUTHOR_COLS = "id, handle, display_name, avatar_url, verified, account_type, is_owner";
 export const PAGE = 25;
@@ -23,7 +24,7 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
   const [quotedRes] = await Promise.all([
     quotedIds.length ? supabase.from("posts").select("*").in("id", quotedIds) : Promise.resolve({ data: [] as Post[] }),
   ]);
-  const quotedRows = (quotedRes.data ?? []) as Post[];
+  const quotedRows = (must(quotedRes, "quoted posts").data ?? []) as Post[];
   const authorIds = Array.from(new Set([...rows.map((r) => r.author_id), ...quotedRows.map((r) => r.author_id)]));
   const allIds = [...ids, ...quotedRows.map((q) => q.id)];
 
@@ -43,6 +44,8 @@ export async function hydratePosts(supabase: SupabaseClient, rows: Post[], viewe
     supabase.rpc("shown_notes", { ids }),
     liveIds.length ? supabase.from("lives").select(LIVE_COLS).in("id", liveIds) : Promise.resolve({ data: [] }),
   ]);
+  // A post whose author could not be read must not be shown as written by nobody.
+  must(authorsRes, "authors");
   const lives = new Map(((livesRes.data ?? []) as LiveInfo[]).map((l) => [l.id, l]));
   const notes = new Map<string, ContextNote>(
     ((notesRes.error ? [] : notesRes.data ?? []) as (ContextNote & { post_id: string })[]).map((n) => [n.post_id, { id: n.id, classification: n.classification, text: n.text, source_url: n.source_url }]),
@@ -108,7 +111,7 @@ export async function fetchForYou(supabase: SupabaseClient, viewerId: string | n
   if (!data?.length) return onAir;
   const skip = new Set(onAir.map((p) => p.id));
   const ranked = (data as { post_id: string; score: number; reason: string }[]).filter((r) => !skip.has(r.post_id));
-  const { data: rows } = await supabase.from("posts").select("*").in("id", ranked.map((r) => r.post_id));
+  const { data: rows } = must(await supabase.from("posts").select("*").in("id", ranked.map((r) => r.post_id)), "feed posts");
   const byId = new Map(((rows ?? []) as Post[]).map((p) => [p.id, p]));
   const ordered = ranked.map((r) => byId.get(r.post_id)).filter((p): p is Post => Boolean(p));
   const hydrated = await hydratePosts(supabase, ordered, viewerId);
@@ -184,7 +187,7 @@ export async function fetchThread(supabase: SupabaseClient, post: Post, viewerId
     ancestors.unshift(data as Post);
     cur = data as Post;
   }
-  const { data: replies } = await supabase.from("posts").select("*").eq("parent_id", post.id).is("deleted_at", null).order("like_count", { ascending: false }).order("created_at", { ascending: true }).limit(100);
+  const { data: replies } = must(await supabase.from("posts").select("*").eq("parent_id", post.id).is("deleted_at", null).order("like_count", { ascending: false }).order("created_at", { ascending: true }).limit(100), "replies");
   const [a, r] = await Promise.all([hydratePosts(supabase, ancestors, viewerId), hydratePosts(supabase, (replies ?? []) as Post[], viewerId)]);
   return { ancestors: a, replies: r };
 }
@@ -213,10 +216,10 @@ export async function fetchProfilePosts(supabase: SupabaseClient, authorId: stri
   // Asked for when not told: an office account that changed hands shows only the current term.
   const archived = hideArchived ?? (tab !== "likes" && (await officeTerms(supabase, authorId)).length > 0);
   if (tab === "likes") {
-    const { data: likes } = await supabase.from("likes").select("post_id, created_at").eq("user_id", authorId).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE);
+    const { data: likes } = must(await supabase.from("likes").select("post_id, created_at").eq("user_id", authorId).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE), "likes");
     const ids = ((likes ?? []) as { post_id: string }[]).map((l) => l.post_id);
     if (!ids.length) return [];
-    const { data } = await supabase.from("posts").select("*").in("id", ids).is("deleted_at", null);
+    const { data } = must(await supabase.from("posts").select("*").in("id", ids).is("deleted_at", null), "liked posts");
     const byId = new Map(((data ?? []) as Post[]).map((p) => [p.id, p]));
     return hydratePosts(supabase, ids.map((i) => byId.get(i)).filter((p): p is Post => Boolean(p)), viewerId);
   }
@@ -226,10 +229,11 @@ export async function fetchProfilePosts(supabase: SupabaseClient, authorId: stri
   if (tab === "media") q = q.neq("media", "[]");
   if (archived) q = q.is("office_term_id", null);
   // The pinned post opens the first page of the profile's own posts.
-  const [{ data }, pinned] = await Promise.all([
+  const [page, pinned] = await Promise.all([
     q,
     tab === "posts" && !before ? supabase.from("posts").select("*").eq("author_id", authorId).eq("is_pinned", true).is("deleted_at", null).limit(1) : Promise.resolve({ data: [] }),
   ]);
+  const { data } = must(page, "profile posts");
   const top = ((pinned.data ?? []) as Post[])[0];
   const rows = (data ?? []) as Post[];
   return hydratePosts(supabase, top ? [top, ...rows.filter((p) => p.id !== top.id)] : rows, viewerId);
@@ -237,33 +241,33 @@ export async function fetchProfilePosts(supabase: SupabaseClient, authorId: stri
 
 export async function fetchHashtag(supabase: SupabaseClient, tag: string, viewerId: string | null, before?: string) {
   const cutoff = before ?? new Date().toISOString();
-  const { data } = await supabase.from("posts").select("*").contains("hashtags", [tag.toLowerCase()]).is("deleted_at", null).eq("is_hidden", false).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE);
+  const { data } = must(await supabase.from("posts").select("*").contains("hashtags", [tag.toLowerCase()]).is("deleted_at", null).eq("is_hidden", false).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE), "hashtag");
   return hydratePosts(supabase, (data ?? []) as Post[], viewerId);
 }
 
 export async function fetchByCommune(supabase: SupabaseClient, communeId: number, viewerId: string | null, before?: string) {
   const cutoff = before ?? new Date().toISOString();
-  const { data } = await supabase.from("posts").select("*").eq("commune_id", communeId).neq("kind", "reply").is("deleted_at", null).eq("is_hidden", false).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE);
+  const { data } = must(await supabase.from("posts").select("*").eq("commune_id", communeId).neq("kind", "reply").is("deleted_at", null).eq("is_hidden", false).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE), "commune posts");
   return hydratePosts(supabase, (data ?? []) as Post[], viewerId);
 }
 
 export async function fetchBookmarks(supabase: SupabaseClient, viewerId: string, before?: string) {
   const cutoff = before ?? new Date().toISOString();
-  const { data: bm } = await supabase.from("bookmarks").select("post_id").eq("user_id", viewerId).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE);
+  const { data: bm } = must(await supabase.from("bookmarks").select("post_id").eq("user_id", viewerId).lt("created_at", cutoff).order("created_at", { ascending: false }).limit(PAGE), "bookmarks");
   const ids = ((bm ?? []) as { post_id: string }[]).map((b) => b.post_id);
   if (!ids.length) return [];
-  const { data } = await supabase.from("posts").select("*").in("id", ids).is("deleted_at", null);
+  const { data } = must(await supabase.from("posts").select("*").in("id", ids).is("deleted_at", null), "bookmarked posts");
   const byId = new Map(((data ?? []) as Post[]).map((p) => [p.id, p]));
   return hydratePosts(supabase, ids.map((i) => byId.get(i)).filter((p): p is Post => Boolean(p)), viewerId);
 }
 
 export async function searchPosts(supabase: SupabaseClient, q: string, viewerId: string | null) {
-  const { data } = await supabase.rpc("search_posts", { q, lim: 30 });
+  const { data } = must(await supabase.rpc("search_posts", { q, lim: 30 }), "search posts");
   return hydratePosts(supabase, (data ?? []) as Post[], viewerId);
 }
 
 /** The posts of an office account's archived term, newest first (public, like an archived X account). */
 export async function fetchArchive(supabase: SupabaseClient, termId: string, viewerId: string | null, before?: string) {
-  const { data } = await supabase.rpc("office_term_posts", { term: termId, before: before ?? null, lim: PAGE });
+  const { data } = must(await supabase.rpc("office_term_posts", { term: termId, before: before ?? null, lim: PAGE }), "archive");
   return hydratePosts(supabase, (data ?? []) as Post[], viewerId);
 }

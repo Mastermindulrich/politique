@@ -7,6 +7,7 @@ import { PageHeader } from "@/app/components/shell/shell";
 import { DOC_LABEL, daysUntil, type DocumentReminder } from "@/lib/everyday";
 import { formatDate } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
+import { must } from "@/lib/must-read";
 
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,7 +22,7 @@ export default async function RemindersPage() {
   const lang = viewer.lang;
   const fr = lang === "fr";
   const supabase = await createClient();
-  const { data } = await supabase.from("document_reminders").select("*").eq("user_id", viewer.id).order("expires_on");
+  const { data } = must(await supabase.from("document_reminders").select("*").eq("user_id", viewer.id).order("expires_on"), "reminders");
   const rows = (data ?? []) as DocumentReminder[];
 
   return (

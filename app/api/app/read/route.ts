@@ -24,7 +24,9 @@ export async function POST(req: NextRequest) {
   if ("status" in body) return NextResponse.json({ error: body.error }, { status: body.status });
   if (!(await withinLimits(["app-read", uid, 60, 60]))) return NextResponse.json({ error: "rate" }, { status: 429 });
 
-  const { data: profile } = await db.from("profiles").select("id").eq("id", uid).maybeSingle();
+  const { data: profile, error } = await db.from("profiles").select("id").eq("id", uid).maybeSingle();
+  // "signed_out" makes the phone forget the account: never the answer to a database that is slow.
+  if (error) return NextResponse.json({ error: "unavailable" }, { status: 503 });
   if (!profile) return NextResponse.json({ error: "signed_out" }, { status: 401 });
   // Only the member's own row is written (the update is filtered on them): no row, not a member.
   if (!(await markReadFor(db, uid, body.cid))) return NextResponse.json({ error: "not_member" }, { status: 403 });

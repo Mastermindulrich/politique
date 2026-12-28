@@ -10,6 +10,7 @@ import { NOTE_TEXT } from "@/lib/context-notes";
 import { hydratePosts } from "@/lib/data/posts";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Post } from "@/lib/types";
+import { must } from "@/lib/must-read";
 
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
@@ -30,6 +31,7 @@ export default async function NotesPage({ searchParams }: { searchParams: Promis
   const supabase = await createClient();
 
   const res = mineTab ? await supabase.rpc("my_notes") : await supabase.rpc("notes_to_rate", { lim: 20 });
+  must(res, "notes");
   const rows = (res.error ? [] : res.data ?? []) as (NoteRow & { post_id: string })[];
   const postIds = Array.from(new Set(rows.map((r) => r.post_id)));
   const { data: postRows } = postIds.length ? await supabase.from("posts").select("*").in("id", postIds).is("deleted_at", null) : { data: [] };

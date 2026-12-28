@@ -17,6 +17,8 @@ import { REPORT_LABEL, REPORT_STATUS, USEFUL_NUMBERS, telHref, type ReportCatego
 import { t as dict, formatDate } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Barometer, Interpellation, Official, Permanence, Proposition } from "@/lib/types";
+import { must, orNull } from "@/lib/must-read";
+import { LoadFailed } from "@/app/components/ui/load-failed";
 
 // The browser tab says the page's name in the reader's language.
 export async function generateMetadata(): Promise<Metadata> {
@@ -48,25 +50,26 @@ export default async function MyCommunePage() {
         : null;
 
   // The match happens inside the database function; nothing about the place leaves this request.
-  const { data: mine } = await supabase.rpc("my_officials");
-  const officials = await attachProfiles(supabase, (mine ?? []) as Official[]);
+  // Each part may fail alone: null means it could not be read, and the page says so.
+  const known = await orNull(supabase.rpc("my_officials").then((r) => attachProfiles(supabase, (must(r, "my officials").data ?? []) as Official[])));
+  const officials = known ?? [];
   const ids = officials.map((o) => o.id);
   const now = new Date().toISOString();
 
   const [alerts, allPharmacies, prices, jobs, interRes, permRes, baroRes, reportsRes] = await Promise.all([
-    activeAlerts(supabase, cid, 5),
-    cid ? pharmaciesNow(supabase, null) : Promise.resolve([]),
-    currentPrices(supabase),
-    openOpportunities(supabase, { communeId: cid, limit: 40 }),
+    orNull(activeAlerts(supabase, cid, 5)),
+    cid ? orNull(pharmaciesNow(supabase, null)).then((r) => r ?? []) : Promise.resolve([]),
+    orNull(currentPrices(supabase)).then((r) => r ?? []),
+    orNull(openOpportunities(supabase, { communeId: cid, limit: 40 })).then((r) => r ?? []),
     ids.length ? supabase.from("interpellations").select("*").in("official_id", ids).eq("status", "ouverte").order("upvotes_count", { ascending: false }).limit(4) : Promise.resolve({ data: [] }),
     ids.length ? supabase.from("permanences").select("*").in("official_id", ids).in("status", ["planifiee", "en_cours"]).order("starts_at").limit(3) : Promise.resolve({ data: [] }),
     supabase.from("barometers").select("*").lte("opens_at", now).gte("closes_at", now).order("month", { ascending: false }).limit(1).maybeSingle(),
-    cid ? supabase.from("propositions").select("*").eq("commune_id", cid).order("created_at", { ascending: false }).limit(4) : Promise.resolve({ data: [] }),
+    cid ? orNull(supabase.from("propositions").select("*").eq("commune_id", cid).order("created_at", { ascending: false }).limit(4).then((r) => must(r, "reports"))) : Promise.resolve({ data: [] }),
   ]);
   const interpellations = (interRes.data ?? []) as Interpellation[];
   const permanences = (permRes.data ?? []) as Permanence[];
   const barometer = baroRes.data as Barometer | null;
-  const reports = (reportsRes.data ?? []) as (Proposition & { kind?: string; category?: ReportCategory | null })[];
+  const reports = (reportsRes?.data ?? []) as (Proposition & { kind?: string; category?: ReportCategory | null })[];
   const byId = new Map(officials.map((o) => [o.id, o]));
   const superPrice = prices.find((p) => p.product === "super");
   const pharmacies = allPharmacies.filter((p) => p.commune_id === cid);
@@ -107,7 +110,9 @@ export default async function MyCommunePage() {
             <WeatherCard communeId={cid} lang={lang} />
           </Suspense>
         )}
-        {alerts.length > 0 ? (
+        {!alerts ? (
+          <LoadFailed lang={lang} className="mt-2" what={{ fr: "Les alertes n'ont pas pu être chargées.", en: "The alerts could not be loaded." }} />
+        ) : alerts.length > 0 ? (
           <div className="mt-3 space-y-2">{alerts.slice(0, 3).map((a) => <AlertCard key={a.id} a={a} lang={lang} compact />)}</div>
         ) : (
           <p className="mt-2 text-[14px] text-muted">{fr ? "Aucune alerte en cours pour votre commune." : "No current alert for your commune."}</p>
@@ -135,7 +140,9 @@ export default async function MyCommunePage() {
           <h2 className="section-title">{t.myOfficials.title}</h2>
           <Link href="/elus" className="text-action text-[14px]">{fr ? "Tous les élus" : "All officials"}</Link>
         </div>
-        {officials.length === 0 ? (
+        {!known ? (
+          <LoadFailed lang={lang} className="px-4 py-3" what={{ fr: "Vos élus n'ont pas pu être chargés.", en: "Your officials could not be loaded." }} />
+        ) : officials.length === 0 ? (
           <p className="px-4 py-4 text-[14px] text-muted">{placeText ? t.myOfficials.none : t.myOfficials.setLocation}</p>
         ) : (
           <>
@@ -174,7 +181,9 @@ export default async function MyCommunePage() {
           <h2 className="section-title">{fr ? "Signalements et idées" : "Reports and ideas"}</h2>
           <Link href={`/idees${q}`} className="text-action text-[14px]">{t.common.showMore}</Link>
         </div>
-        {reports.length === 0 ? (
+        {!reportsRes ? (
+          <LoadFailed lang={lang} className="px-4 py-3" />
+        ) : reports.length === 0 ? (
           <p className="px-4 py-3 text-[14px] text-muted">{fr ? "Rien encore pour votre commune. Signalez un problème ou proposez une idée : le maire le voit." : "Nothing yet for your commune. Report a problem or propose an idea: the mayor sees it."}</p>
         ) : (
           <ul>
@@ -224,7 +233,7 @@ export default async function MyCommunePage() {
         <Link href="/barometre" data-tour="commune-barometer" className="tap-row card p-4">
           <I.chart className="h-6 w-6 text-green-deep" />
           <h2 className="mt-2 font-display text-[17px] font-bold">{t.myOfficials.barometer}</h2>
-          <p className="mt-1 text-[14px] text-muted">{barometer ? barometer.question : t.barometer.none}</p>
+          <p className="mt-1 text-[14px] text-muted">{barometer ? barometer.question : baroRes.error ? t.barometer.intro : t.barometer.none}</p>
         </Link>
         <Link href="/demarches/elections" className="tap-row card p-4">
           <I.ballot className="h-6 w-6 text-green-deep" />

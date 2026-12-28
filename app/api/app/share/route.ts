@@ -44,11 +44,13 @@ export async function POST(req: NextRequest) {
     if (there) return NextResponse.json({ id: mine, url: `/p/${mine}` });
   }
 
-  const [{ data: profile }, suspended, allowed] = await Promise.all([
+  const [{ data: profile, error: unknown }, suspended, allowed] = await Promise.all([
     db.from("profiles").select("id, lang").eq("id", uid).maybeSingle(),
     db.rpc("is_suspended", { uid }),
     db.rpc("feature_allowed", { k: "posting" }),
   ]);
+  // Not known is neither "signed out" nor "allowed": the phone keeps the post and tries again.
+  if (unknown || suspended.error || allowed.error) return NextResponse.json({ error: "unavailable" }, { status: 503 });
   if (!profile) return NextResponse.json({ error: "signed_out" }, { status: 401 });
   if (suspended.data === true) return NextResponse.json({ error: "suspended" }, { status: 403 });
   if (allowed.data === false) return NextResponse.json({ error: "posting_off" }, { status: 403 });

@@ -5,6 +5,7 @@ import { PageHeader } from "@/app/components/shell/shell";
 import { APPLICATION_LABEL, type Opportunity, type OpportunityApplication } from "@/lib/everyday";
 import { formatDate } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { must } from "@/lib/must-read";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import { JobCard } from "../browser";
 
@@ -25,11 +26,14 @@ export default async function MyJobsPage() {
     supabase.from("opportunity_saves").select("opportunity_id, created_at").eq("user_id", viewer.id).order("created_at", { ascending: false }).limit(100),
     supabase.from("opportunities").select("*").eq("author_id", viewer.id).order("created_at", { ascending: false }).limit(100),
   ]);
+  must(appsRes, "my applications");
+  must(savesRes, "my saved offers");
+  must(postedRes, "my offers");
   const apps = (appsRes.data ?? []) as OpportunityApplication[];
   const saveIds = (savesRes.data ?? []).map((r: { opportunity_id: string }) => r.opportunity_id);
   const posted = (postedRes.data ?? []) as Opportunity[];
   const need = [...new Set([...apps.map((a) => a.opportunity_id), ...saveIds])];
-  const { data: offers } = need.length ? await supabase.from("opportunities").select("*").in("id", need) : { data: [] };
+  const { data: offers } = need.length ? must(await supabase.from("opportunities").select("*").in("id", need), "offers") : { data: [] };
   const by = new Map(((offers ?? []) as Opportunity[]).map((o) => [o.id, o]));
   const saved = saveIds.map((id: string) => by.get(id)).filter(Boolean) as Opportunity[];
   const empty = !apps.length && !saved.length && !posted.length;
