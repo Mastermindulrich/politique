@@ -56,6 +56,8 @@ final class Shared {
 
     /** Network and disk work that must not run on the main thread. */
     static final ExecutorService IO = Executors.newCachedThreadPool();
+    /** The faces of a list: a few at a time, so sixty photos are never decoded at once on a 2 GB phone. */
+    static final ExecutorService FACES = Executors.newFixedThreadPool(4);
 
     private Shared() {}
 
@@ -109,11 +111,23 @@ final class Shared {
         return before == null ? token != null && !token.isEmpty() : !before.equals(token);
     }
 
+    /** The stored value last opened, and what it holds. */
+    private static volatile String[] opened;
+
+    /**
+     * Asked for on every letter typed in the share sheet, by every widget and notification. The phone's
+     * keystore takes 10 to 100 ms to answer on an entry-level phone (its secure chip does the work, one
+     * request at a time), so it is asked once per stored value.
+     */
     static String token(Context ctx) {
         String raw = prefs(ctx).getString(KEY_TOKEN, null);
         if (raw == null || raw.isEmpty()) return null;
+        String[] known = opened;
+        if (known != null && known[0].equals(raw)) return known[1];
         String t = open(raw);
-        return t == null || t.isEmpty() ? null : t;
+        if (t == null || t.isEmpty()) return null; // the keystore may answer next time: not remembered
+        opened = new String[] { raw, t };
+        return t;
     }
 
     static boolean signedIn(Context ctx) {

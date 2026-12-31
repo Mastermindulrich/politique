@@ -1006,6 +1006,13 @@ final class NativeCallEngine implements PeerConnection.Observer {
         return remoteVideo;
     }
 
+    /** Group calls: the pictures received now, per member (device id), for a screen built during the call. */
+    Map<String, VideoTrack> groupVideos() {
+        Map<String, VideoTrack> out = new java.util.LinkedHashMap<>();
+        for (GroupLink l : links.values()) if (l.video != null) out.put(l.device, l.video);
+        return out;
+    }
+
     @Nullable
     VideoTrack localVideo() {
         return camOn && capturing ? videoTrack : null;

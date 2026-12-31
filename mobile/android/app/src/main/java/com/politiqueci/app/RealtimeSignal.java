@@ -169,6 +169,18 @@ final class RealtimeSignal {
                 });
             }
 
+            /**
+             * The server closes the channel (it restarts, or moves its connections to another machine):
+             * it will say nothing more. OkHttp only reports onClosed once WE have closed too; left at
+             * that, the call had no signals until the next ping failed, 20 to 40 seconds later.
+             */
+            @Override
+            public void onClosing(WebSocket ws, int code, String reason) {
+                main.post(() -> {
+                    if (ws == socket) dropped();
+                });
+            }
+
             @Override
             public void onClosed(WebSocket ws, int code, String reason) {
                 main.post(() -> {

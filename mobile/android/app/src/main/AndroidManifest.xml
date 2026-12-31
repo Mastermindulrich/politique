@@ -137,6 +137,8 @@
 
         <!-- Sends a reply typed in a notification once the connection is back (ReplyQueue.java). -->
         <service android:name=".ReplyQueue" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- Finishes sending what the share sheet was sending when it was left (ShareQueue.java). -->
+        <service android:name=".ShareQueue" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- Keeps the microphone during a call when the member leaves the app (CallService.java).
              Google Play asks what a "microphone" foreground service is for: voice and video calls. -->

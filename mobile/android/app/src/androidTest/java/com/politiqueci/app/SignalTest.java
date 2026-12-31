@@ -64,6 +64,8 @@ public class SignalTest {
         /** Connections dropped before the join is answered. */
         volatile int refuse;
         volatile long joinDelay;
+        /** Connections the server says goodbye to (a restart) right after their join. */
+        volatile int closing;
 
         Server(long joinDelay, int refuse) throws IOException {
             this.joinDelay = joinDelay;
@@ -123,6 +125,13 @@ public class SignalTest {
                         Thread.sleep(joinDelay);
                         write(out, new JSONObject().put("topic", m.optString("topic")).put("event", "phx_reply").put("ref", m.optString("ref"))
                             .put("payload", new JSONObject().put("status", "ok").put("response", new JSONObject())).toString());
+                        if (closing > 0) {
+                            closing--;
+                            Thread.sleep(300);
+                            // 1012: service restart. The connection itself stays up, as it does on a phone.
+                            out.write(new byte[] {(byte) 0x88, 2, 0x03, (byte) 0xF4});
+                            out.flush();
+                        }
                     } else if ("broadcast".equals(event)) {
                         broadcasts.add(m.getJSONObject("payload").getJSONObject("payload").optString("k"));
                     }
@@ -230,6 +239,30 @@ public class SignalTest {
             assertTrue("at once when the channel is open: " + quick.broadcasts, quick.broadcasts.contains("hangup"));
         }
         Log.i(TAG, "hanging up is heard on a slow network, after a drop, and at once on a good one");
+    }
+
+    /** Supabase restarts during a call: the next word goes with a new connection at once, not after a lost ping. */
+    @Test
+    public void aServerThatRestartsIsLeftAtOnce() throws Exception {
+        assumeTrue(NetworkSecurityPolicy.getInstance().isCleartextTrafficPermitted("127.0.0.1"));
+        try (Server server = new Server(0, 0)) {
+            server.closing = 1;
+            AtomicReference<RealtimeSignal> s = new AtomicReference<>();
+            phone.runOnMainSync(() -> {
+                s.set(new RealtimeSignal(server.url(), "test", "call-test", new RealtimeSignal.Listener() {
+                    @Override public void onMessage(JSONObject sig) {}
+                    @Override public void onJoined() {}
+                    @Override public void onState(String state) {}
+                }));
+                s.get().connect();
+            });
+            Thread.sleep(1200);
+            phone.runOnMainSync(() -> s.get().send(word("media")));
+            waitFor(server.broadcasts, "media", 5000);
+            assertEquals("heard within seconds: " + server.events, Collections.singletonList("media"), server.broadcasts);
+            phone.runOnMainSync(() -> s.get().close());
+        }
+        Log.i(TAG, "a server that restarts during a call: signals go on over a new connection within seconds");
     }
 
     private boolean ringing(String callId) {

@@ -23,6 +23,11 @@ final class ReplyRules {
         return Next.LATER;
     }
 
+    /** The same for what the share sheet sends: "you just posted this" (409) will not change either. */
+    static Next afterShare(int code) {
+        return code == 409 || code < 0 ? Next.REFUSED : after(code);
+    }
+
     static boolean tooOld(long typedAt, long now) {
         return now - typedAt > KEEP_MS;
     }

@@ -26,6 +26,14 @@ public class ReplyRulesTest {
     }
 
     @Test
+    public void aShareAlreadyPostedOrThatThePhoneCouldNotKeepIsNotAskedAgain() {
+        assertEquals(ReplyRules.Next.REFUSED, ReplyRules.afterShare(409));
+        assertEquals(ReplyRules.Next.REFUSED, ReplyRules.afterShare(-1));
+        assertEquals(ReplyRules.Next.SENT, ReplyRules.afterShare(200));
+        for (int code : new int[] { 0, 429, 503 }) assertEquals("code " + code, ReplyRules.Next.LATER, ReplyRules.afterShare(code));
+    }
+
+    @Test
     public void aDayLaterItIsTooOld() {
         long typed = 1_800_000_000_000L;
         assertFalse(ReplyRules.tooOld(typed, typed + 23 * 3_600_000L));
