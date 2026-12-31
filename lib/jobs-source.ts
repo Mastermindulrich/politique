@@ -376,3 +376,39 @@ export function parseAejList(html: string): { jobs: ImportedJob[]; pages: number
 
 /** Same offer posted on two boards: same title and employer, case and accents aside. */
 export const sameOfferKey = (title: string, organisation: string) => `${slugify(title)}|${slugify(organisation)}`;
+
+type RepeatFields = Pick<ImportedJob, "title" | "organisation" | "description" | "place" | "contract" | "education" | "experience" | "published_on" | "deadline">;
+export type OpenAd = RepeatFields & { external_id: string };
+
+/** Employers the boards do not name: two of their ads may be two jobs, so the closing date must match too. */
+const UNNAMED = /^(une|entreprise confidentielle)\b/i;
+
+/** Two ads of one board with this same key read exactly alike: one job, posted twice. */
+export const repeatKey = (j: RepeatFields) =>
+  [j.title, j.organisation, j.place, j.contract, j.education, j.experience, j.description, UNNAMED.test(j.organisation) ? j.deadline : ""].map((v) => slugify(v ?? "")).join("|");
+
+/**
+ * Employers post an ad again to bring it back to the top, or twice by mistake. Like on Indeed, one job
+ * is listed once: a newer copy takes the place of the offer already here (`moved`: same offer, same
+ * saves and applications, new link and dates), any other copy is left out.
+ */
+export function foldRepeats(fresh: ImportedJob[], open: OpenAd[]): { add: ImportedJob[]; moved: { from: string; to: ImportedJob }[] } {
+  const day = (j: { published_on: string | null }) => j.published_on ?? "";
+  const held = new Map<string, OpenAd | null>();
+  for (const o of open) {
+    const k = repeatKey(o);
+    const was = held.get(k);
+    if (!was || day(o) > day(was)) held.set(k, o);
+  }
+  const add: ImportedJob[] = [];
+  const moved: { from: string; to: ImportedJob }[] = [];
+  for (const j of [...fresh].sort((a, b) => day(b).localeCompare(day(a)))) {
+    const k = repeatKey(j);
+    const was = held.get(k);
+    if (was === undefined) add.push(j);
+    else if (was && day(j) > day(was)) moved.push({ from: was.external_id, to: j });
+    else continue;
+    held.set(k, null); // the newest copy is in: every other one is a repeat
+  }
+  return { add, moved };
+}

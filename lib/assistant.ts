@@ -12,6 +12,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { demarches } from "@/lib/demarches";
 import { USEFUL_NUMBERS } from "@/lib/everyday";
 import { articleLabel, library, type Edition } from "@/lib/library";
+import { noticeOver } from "@/lib/price-meta";
 import { fold } from "@/lib/search-static";
 import { createServiceClient } from "@/lib/supabase/server";
 
@@ -67,7 +68,7 @@ async function loadCorpus(): Promise<Passage[]> {
 }
 
 const STOP = new Set("le la les un une des du de d l et ou a au aux en dans sur pour par avec est sont que qui quoi ce cet cette ces il elle ils elles on nous vous je tu se sa son ses leur leurs pas ne plus tout tous the of and to is are in on for vrai faux politique".split(" "));
-/** The official prices in force now, as an extract (fuel prices are a frequent claim). */
+/** The latest official prices, as an extract that says so when their month is over (fuel prices are a frequent claim). */
 async function priceExtract(svc: NonNullable<ReturnType<typeof createServiceClient>>): Promise<string> {
   const today = new Date().toISOString().slice(0, 10);
   const { data } = await svc.from("price_notices").select("product, label, unit, price_fcfa, valid_from, valid_to, source_url").lte("valid_from", today).order("valid_from", { ascending: false }).limit(40);
@@ -76,9 +77,9 @@ async function priceExtract(svc: NonNullable<ReturnType<typeof createServiceClie
   for (const r of (data ?? []) as { product: string; label: string; unit: string; price_fcfa: number; valid_from: string; valid_to: string | null; source_url: string | null }[]) {
     if (seen.has(r.product)) continue;
     seen.add(r.product);
-    lines.push(`${r.label} : ${Number(r.price_fcfa)} FCFA par ${r.unit}, du ${r.valid_from}${r.valid_to ? ` au ${r.valid_to}` : ""}`);
+    lines.push(`${r.label} : ${Number(r.price_fcfa)} FCFA par ${r.unit}, du ${r.valid_from}${r.valid_to ? ` au ${r.valid_to}` : ""}${noticeOver(r, today) ? " (période terminée, nouveaux prix pas encore publiés ici)" : ""}`);
   }
-  return lines.length ? `[Prix officiels plafonds en vigueur, POLITIQUE] (https://www.politique-ci.com/ma-commune/prix)\n${lines.join("\n")}` : "";
+  return lines.length ? `[Derniers prix officiels plafonds publiés, POLITIQUE] (https://www.politique-ci.com/ma-commune/prix)\n${lines.join("\n")}` : "";
 }
 
 /**

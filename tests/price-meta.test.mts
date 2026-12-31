@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { priceMeta, PRICES_PATH } from "@/lib/price-meta";
+import { noticeMonth, noticeOver, priceMeta, PRICES_PATH } from "@/lib/price-meta";
 
 const dec = [
   { product: "super", price_fcfa: 905, valid_from: "2026-12-01" },
@@ -42,4 +42,13 @@ test("the page uses it, with its own canonical address, and the sitemap lists it
   assert.match(page, /canonical: PRICES_PATH/);
   assert.equal(PRICES_PATH, "/ma-commune/prix");
   assert.match(readFileSync("app/sitemap.ts", "utf8"), /page\(PRICES_PATH/);
+});
+
+test("before the new month's notice is out, the last prices are named by their month, never as today's", () => {
+  assert.equal(noticeOver({ valid_to: "2026-12-31" }, "2026-12-31"), false);
+  assert.equal(noticeOver({ valid_to: "2026-12-31" }, "2027-01-01"), true);
+  assert.equal(noticeOver({ valid_to: null }, "2027-01-01"), false);
+  assert.equal(noticeMonth("2026-12-01", true), "décembre 2026");
+  assert.match(readFileSync("app/(app)/ma-commune/page.tsx", "utf8"), /noticeOver\(superPrice\)/);
+  assert.match(readFileSync("lib/assistant.ts", "utf8"), /noticeOver\(r, today\)/);
 });

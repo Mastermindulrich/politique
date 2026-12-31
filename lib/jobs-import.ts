@@ -1,4 +1,4 @@
-import { AEJ, aejUrl, EDUCARRIERE, educarrierePages, educarriereUrl, EMPLOI_CI, caughtUp, emploiCiCards, emploiCiPages, MIN_CARDS, parseAejList, parseEducarriereList, parseEmploiCiList, sameOfferKey, type ImportedJob } from "@/lib/jobs-source";
+import { AEJ, aejUrl, EDUCARRIERE, educarrierePages, educarriereUrl, EMPLOI_CI, caughtUp, emploiCiCards, emploiCiPages, foldRepeats, MIN_CARDS, parseAejList, parseEducarriereList, parseEmploiCiList, sameOfferKey, type ImportedJob, type OpenAd } from "@/lib/jobs-source";
 import { readAll } from "@/lib/supabase/read-all";
 import { createServiceClient } from "@/lib/supabase/server";
 
@@ -29,6 +29,7 @@ export async function storeJobs(jobs: ImportedJob[], source: { label: string; ap
     if (error) return { ok: false as const, error: error.message };
     for (const r of (data ?? []) as unknown as Record<string, unknown>[]) known.set(String(r.external_id), r);
   }
+  const found = known.size;
   // A board we don't read whole every day can't say an offer is gone: those close by their date,
   // so they don't carry a "last seen" for the three-week rule.
   const seen = source.trackSeen === false ? null : now;
@@ -39,14 +40,28 @@ export async function storeJobs(jobs: ImportedJob[], source: { label: string; ap
     .eq("status", "open").not("external_id", "is", null).neq("source_label", source.label).gte("created_at", since).order("id").range(from, to));
   if (othersError) return { ok: false as const, error: othersError.message };
   const dup = new Set(others.map((r) => sameOfferKey(r.title, r.organisation)));
-  const fresh = jobs.filter((j) => !known.has(j.external_id) && !dup.has(sameOfferKey(j.title, j.organisation)));
+  const unknown = jobs.filter((j) => !known.has(j.external_id) && !dup.has(sameOfferKey(j.title, j.organisation)));
+  // Nor is an ad its employer posted twice on this board (foldRepeats).
+  let open: OpenAd[] = [];
+  if (unknown.length) {
+    const own = await readAll<OpenAd>((from, to) => svc.from("opportunities").select("external_id, title, organisation, description, place, contract, education, experience, published_on, deadline")
+      .eq("status", "open").eq("source_label", source.label).not("external_id", "is", null).or(`deadline.is.null,deadline.gte.${now.slice(0, 10)}`).order("id").range(from, to));
+    if (own.error) return { ok: false as const, error: own.error.message };
+    open = own.data;
+  }
+  const { add: fresh, moved } = foldRepeats(unknown, open);
+  for (const { from, to } of moved) {
+    const { error } = await svc.from("opportunities").update({ ...to, last_seen_at: seen }).eq("external_id", from);
+    if (error) return { ok: false as const, error: error.message };
+    known.delete(from);
+  }
   for (const part of chunks(fresh, 200)) {
     const { error } = await svc.from("opportunities").insert(part.map((j) => ({ ...j, source_label: source.label, apply_how: source.applyHow, last_seen_at: seen })));
     if (error) return { ok: false as const, error: error.message };
   }
   // Known offers: still on the board. Only what changed is written (a full board is ~1,000 offers a
   // day). The date moves when the board republishes them; a member's or a moderator's "closed" stays.
-  let refreshed = 0;
+  let refreshed = moved.length;
   for (const j of jobs) {
     const was = known.get(j.external_id);
     if (!was) continue;
@@ -61,7 +76,7 @@ export async function storeJobs(jobs: ImportedJob[], source: { label: string; ap
     await svc.from("opportunities").update(patch).eq("external_id", j.external_id);
     refreshed++;
   }
-  return { ok: true as const, added: fresh.length, seen: known.size, refreshed, duplicates: jobs.length - fresh.length - known.size };
+  return { ok: true as const, added: fresh.length, seen: found, refreshed, duplicates: jobs.length - fresh.length - moved.length - found };
 }
 
 /** Closes indexed offers their board no longer lists, and offers whose date has passed. */
