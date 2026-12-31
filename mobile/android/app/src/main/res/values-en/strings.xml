@@ -9,6 +9,8 @@
     <string name="ch_messages_about">Direct messages</string>
     <string name="ch_general">Activity</string>
     <string name="ch_general_about">Replies, mentions, followed officials</string>
+    <string name="call_incoming">Incoming call</string>
+    <string name="call_connecting">Connecting…</string>
     <string name="call_ongoing_voice">Voice call in progress</string>
     <string name="call_ongoing_video">Video call in progress</string>
     <string name="reply">Reply</string>

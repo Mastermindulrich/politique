@@ -1001,18 +1001,23 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   const callName = view.group ? view.group.title || "" : view.peer?.display_name ?? "";
   // A picture is on, whatever the call began as: a camera turned on in a voice call keeps the phone's
   // camera behind other apps and the floating window, and the screen never goes dark against the ear.
+  const [mini, setMini] = useState(false);
+  const ringing = view.phase === "incoming";
   const callPicture = view.camOn || view.remoteCam || Boolean(view.group?.members.some((m) => m.media.cam));
   useEffect(() => {
     let stale = false;
     void androidShell().then((a) => {
       if (!a || stale) return;
       const url = view.conversationId ? `/messages/${view.conversationId}` : "/messages";
-      void a.shell.callState(onCall ? { active: true, video: callPicture, name: callName, url } : { active: false }).catch(() => {});
+      // `ringing`: this page rings now, so the phone's own ringing hands over to it, and the call
+      // screen stays over the lock screen. `small`: the rest of the app shows, which a locked phone never does.
+      const id = callRef.current?.id ?? groupInfo.current?.id;
+      void a.shell.callState(onCall ? { active: true, video: callPicture, name: callName, url, call: id, small: mini } : { active: false, ringing, call: ringing ? id : undefined }).catch(() => {});
     });
     return () => {
       stale = true;
     };
-  }, [onCall, callPicture, view.conversationId, callName]);
+  }, [onCall, ringing, mini, callPicture, view.conversationId, callName]);
   // "Raccrocher" on that status-bar notification, pressed while the app is behind another one.
   useEffect(() => {
     const onHangup = () => endRef.current();
@@ -1406,6 +1411,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
           lang={lang}
           onAccept={() => void accept()}
           onDecline={decline}
+          onMini={setMini}
           onHangup={hangup}
           onMic={toggleMic}
           onCam={toggleCam}

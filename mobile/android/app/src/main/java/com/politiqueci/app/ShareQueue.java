@@ -91,7 +91,7 @@ public class ShareQueue extends JobService {
             for (int i = 0; i < photos.size(); i++) {
                 Bitmap b = photos.get(i);
                 try (OutputStream out = new FileOutputStream(file(ctx, s.key, "-" + i + ".jpg"))) {
-                    if (!b.compress(Bitmap.CompressFormat.JPEG, 90, out)) throw new IOException("photo");
+                    if (Shared.writePhoto(b, out) == null) throw new IOException("photo");
                 }
                 sizes.put(new JSONArray().put(b.getWidth()).put(b.getHeight()));
             }
@@ -186,8 +186,12 @@ public class ShareQueue extends JobService {
                 for (int i = 0; i < s.sizes.size(); i++) {
                     field(out, boundary, "w" + i, String.valueOf(s.sizes.get(i)[0]));
                     field(out, boundary, "h" + i, String.valueOf(s.sizes.get(i)[1]));
-                    write(out, "--" + boundary + "\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"photo" + i + ".jpg\"\r\nContent-Type: image/jpeg\r\n\r\n");
                     try (InputStream in = new FileInputStream(file(ctx, s.key, "-" + i + ".jpg"))) {
+                        // What Shared.writePhoto wrote: a JPEG, or a WebP ("RIFF...") for a photo with transparent parts.
+                        int first = in.read();
+                        boolean webp = first == 'R';
+                        write(out, "--" + boundary + "\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"photo" + i + (webp ? ".webp" : ".jpg") + "\"\r\nContent-Type: image/" + (webp ? "webp" : "jpeg") + "\r\n\r\n");
+                        if (first >= 0) out.write(first);
                         for (int n; (n = in.read(part)) > 0; ) out.write(part, 0, n);
                     }
                     write(out, "\r\n");
