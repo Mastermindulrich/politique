@@ -27,3 +27,5 @@
 # VideoTest: a chosen video made light.
 -keep,allowobfuscation class com.politiqueci.app.VideoLight* { *; }
 -keep,allowobfuscation class com.politiqueci.app.VideoRules { *; }
+# CallsTest: a page of its own while the phone is locked.
+-keep,allowobfuscation class com.getcapacitor.Bridge { android.webkit.WebView getWebView(); }

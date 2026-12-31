@@ -240,3 +240,11 @@ test("Android: a photo with transparent parts is never sent as a JPEG, which tur
   for (const f of readdirSync(new URL(`../${dir}`, import.meta.url)).filter((n) => n.endsWith(".java")))
     if (f !== "Shared.java") assert.doesNotMatch(read(dir + f), /CompressFormat\.JPEG/, `${f}: use Shared.writePhoto`);
 });
+
+test("Android: in a video call the small picture is always over the big one", () => {
+  const v = read("mobile/android/app/src/main/java/com/politiqueci/app/NativeCallViews.java");
+  // One picture above the others, never two of the same kind (Android then stacks them by age).
+  assert.equal(v.match(/setZOrder\w+\(/g).length, 1);
+  assert.match(v, /in\.removeView\(v\);\s*v\.setZOrderMediaOverlay\(over\);/);
+  assert.match(v, /place\(local, localTrack, l, layer, density, true, mineOver\)/);
+});

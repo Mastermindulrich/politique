@@ -158,7 +158,17 @@ public class CallsTest {
             assertTrue("over: the app is behind the lock screen again", soon(() -> !MainActivity.onScreen()));
             assertTrue(locked());
         } finally {
+            // The code typed as a person does; then no code, and a screen turned off and on is not locked any more.
+            shell("input keyevent KEYCODE_WAKEUP");
+            shell("wm dismiss-keyguard");
+            Thread.sleep(1500);
+            shell("input text 1234");
+            shell("input keyevent KEYCODE_ENTER");
+            Thread.sleep(1500);
             shell("locksettings clear --old 1234");
+            shell("input keyevent KEYCODE_SLEEP");
+            Thread.sleep(1500);
+            shell("input keyevent KEYCODE_WAKEUP");
             shell("wm dismiss-keyguard");
         }
         assertTrue("unlocked for the next test", soon(() -> !locked()));
