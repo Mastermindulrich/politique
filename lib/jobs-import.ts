@@ -1,4 +1,4 @@
-import { AEJ, aejUrl, EDUCARRIERE, educarrierePages, educarriereUrl, EMPLOI_CI, emploiCiPages, parseAejList, parseEducarriereList, parseEmploiCiList, sameOfferKey, type ImportedJob } from "@/lib/jobs-source";
+import { AEJ, aejUrl, EDUCARRIERE, educarrierePages, educarriereUrl, EMPLOI_CI, caughtUp, emploiCiCards, emploiCiPages, MIN_CARDS, parseAejList, parseEducarriereList, parseEmploiCiList, sameOfferKey, type ImportedJob } from "@/lib/jobs-source";
 import { readAll } from "@/lib/supabase/read-all";
 import { createServiceClient } from "@/lib/supabase/server";
 
@@ -154,12 +154,11 @@ export async function importEmploiCi(opts: { newest?: number; turn?: number; day
     const list = parseEmploiCiList(got.html);
     if (!n) {
       total = emploiCiPages(got.html);
-      if (list.length < 5) return { ok: false as const, error: `unreadable (${got.via})` };
+      if (emploiCiCards(got.html) < MIN_CARDS) return { ok: false as const, error: `unreadable (${got.via})` };
     }
     jobs.push(...list);
     read.push(n);
-    const have = await known(list);
-    if (list.every((j) => have.has(j.external_id)) || n + 1 >= total) break;
+    if (n + 1 >= total || caughtUp(list, await known(list))) break;
   }
   const rest = Array.from({ length: Math.max(total - newest, 0) }, (_, i) => i + newest);
   const slice = turn && rest.length ? [...new Set(Array.from({ length: Math.min(turn, rest.length) }, (_, i) => rest[(day * turn + i) % rest.length]))] : [];
