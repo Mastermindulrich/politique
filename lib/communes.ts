@@ -105,14 +105,41 @@ export type TownHallShowcase = {
 
 export const formatPopulation = (n: number, lang: "fr" | "en") => new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-GB").format(n);
 
-/** A photo at one of Wikimedia's standard thumbnail widths (500 for cards, 960 for the cover). */
-export function photoUrl(p: Photo, w: 250 | 500 | 960) {
+/** Widths Wikimedia serves (any other one is refused). */
+type SourceWidth = 250 | 330 | 500 | 960 | 1280;
+
+/**
+ * A photo on the site it comes from, at one of Wikimedia's standard widths. For share cards and
+ * search engines; on screen use photoSrc(), which is lighter.
+ */
+export function photoUrl(p: Photo, w: SourceWidth) {
   // Openverse photos (Flickr and other free sources): its own small thumbnail for cards, the original otherwise.
   if (p.file.startsWith("Openverse:")) return w < 960 ? `https://api.openverse.org/v1/images/${p.file.slice(10)}/thumb/` : p.thumb;
   const clean = p.thumb.split("?")[0]!;
   if (p.width && p.width <= w) return clean;
   return clean.replace(/\/\d+px-/, `/${w}px-`);
 }
+
+/** Widths drawn on screen, each with the width it is made from: small strip, cards, full width. */
+export const SCREEN_WIDTHS = { 330: 330, 640: 960, 1080: 1280 } as const satisfies Record<number, SourceWidth>;
+export type ScreenWidth = keyof typeof SCREEN_WIDTHS;
+
+/** Short name of a photo in our own addresses. It follows the photo, not its place in the list. */
+export function photoKey(p: Photo) {
+  let a = 0x811c9dc5, b = 0x01000193;
+  for (const c of p.thumb.split("?")[0]!) {
+    a = Math.imul(a ^ c.codePointAt(0)!, 0x01000193);
+    b = Math.imul(b ^ c.codePointAt(0)!, 0x5bd1e995);
+  }
+  return (a >>> 0).toString(36) + (b >>> 0).toString(36);
+}
+
+/**
+ * The address to show a photo from: a light WebP copy served by our own site (app/photo). The
+ * photo sites are far from our members, send heavier files, and refuse an address that asks for
+ * too many at once, which a whole mobile network sharing one address does.
+ */
+export const photoSrc = (p: Photo, w: ScreenWidth) => `/photo/${photoKey(p)}-${w}.webp`;
 
 /** Folds accents and case, so "Beoumi" finds "Béoumi". */
 export const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
