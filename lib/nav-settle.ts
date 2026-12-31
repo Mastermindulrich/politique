@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { PrefetchKind } from "next/dist/client/components/router-reducer/router-reducer-types";
 import { useCallback, useEffect, useRef } from "react";
 import { holdsServerError } from "./screen-memory";
+import { guardAnswer } from "./cut-answers";
 
 type Router = ReturnType<typeof useRouter>;
 
@@ -155,7 +156,10 @@ function hook() {
           flying.set(key, [...(flying.get(key) ?? []), performance.now()]);
           askedListeners.forEach((f) => f(key, !header(init, "next-router-prefetch")));
           // Never left, or cut before any answer: there will be no report of its end.
-          sent.then((r) => readForErrors(key, r), () => land(key));
+          sent.then((r) => {
+            readForErrors(key, r);
+            guardAnswer(key, r);
+          }, () => land(key));
         }
       }
     } catch {}

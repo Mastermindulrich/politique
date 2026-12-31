@@ -1,4 +1,4 @@
-import { unstable_cache } from "next/cache";
+import { sharedCache } from "@/lib/shared-cache";
 import { must, orNull } from "@/lib/must-read";
 import { cache } from "react";
 import { createPublicClient, supabaseConfigured } from "@/lib/supabase/server";
@@ -45,10 +45,10 @@ export const SETTINGS_TAG = "site-settings";
  * (revalidateTag); the 30 seconds only cover a change made straight in the database.
  * Missing rows fall back to "on", so a fresh database behaves normally.
  */
-const readSettings = unstable_cache(
+const readSettings = sharedCache(
   async (): Promise<SiteSettings> => {
     // A failed read must not switch back on what the owner switched off: throwing keeps the last
-    // settings read (unstable_cache serves them while it cannot renew them).
+    // settings read (the cache serves them while it cannot renew them).
     const { data } = must(await createPublicClient().from("site_settings").select("key, value"), "site settings");
     const out: SiteSettings = { ...DEFAULTS, announcement: { ...DEFAULTS.announcement }, app_update: { ...DEFAULTS.app_update }, live_limits: { ...DEFAULTS.live_limits } };
     for (const row of (data ?? []) as { key: string; value: unknown }[]) {

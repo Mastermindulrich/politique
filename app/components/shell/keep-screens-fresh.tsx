@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { isOld, keepShown, keepWarm, refreshQuietly, startFreshScreens, watchStuckTaps } from "@/lib/fresh-screens";
+import { mendCutScreens } from "@/lib/cut-answers";
 import { longMemory } from "@/lib/screen-memory";
 
 // Before anything is asked from the server, so that the age of every copy is known.
@@ -51,6 +52,7 @@ export function KeepScreensFresh({ tabs }: { tabs: string[] }) {
     if (watching) return;
     watching = true;
     watchStuckTaps(router);
+    mendCutScreens(router);
   }, [router]);
 
   const list = tabs.join(" ");
