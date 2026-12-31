@@ -12,6 +12,8 @@ import android.app.NotificationManager;
 import android.content.pm.ServiceInfo;
 import android.content.Context;
 import android.service.notification.StatusBarNotification;
+import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.os.Build;
 import android.util.Log;
 import android.view.WindowManager;
@@ -29,7 +31,12 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.webrtc.Camera2Enumerator;
+import org.webrtc.JavaI420Buffer;
 import org.webrtc.PeerConnection;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSource;
+import org.webrtc.VideoTrack;
 
 /**
  * Lives and calls started and ended in a hurry, with the real WebRTC library and camera service of
@@ -233,6 +240,124 @@ public class CallsTest {
             web.destroy();
         });
         Log.i(TAG, "a screen that closes during a live: its video views are given back, the live goes on");
+    }
+
+    /** The colour on the phone's glass, in the middle of a view's slot. */
+    private int seen(FrameLayout host, NativeCallViews.Slot s) {
+        int[] at = new int[2];
+        phone.runOnMainSync(() -> host.getLocationOnScreen(at));
+        Bitmap b = phone.getUiAutomation().takeScreenshot();
+        return b == null ? 0 : b.getPixel(at[0] + Math.round(s.x + s.w / 2), at[1] + Math.round(s.y + s.h / 2));
+    }
+
+    private boolean sees(FrameLayout host, NativeCallViews.Slot s, boolean light) throws Exception {
+        int c = 0;
+        for (int i = 0; i < 50; i++) {
+            c = seen(host, s);
+            // Both pictures are grey: one near white, one near black; the page behind is red.
+            boolean grey = Math.abs(Color.red(c) - Color.blue(c)) < 40;
+            if (grey && (light ? Color.red(c) > 170 : Color.red(c) < 80)) return true;
+            Thread.sleep(200);
+        }
+        Log.i(TAG, "seen instead: " + Integer.toHexString(c));
+        return false;
+    }
+
+    private static void paint(VideoSource to, int light) {
+        JavaI420Buffer b = JavaI420Buffer.allocate(160, 160);
+        for (int i = 0; i < b.getDataY().capacity(); i++) b.getDataY().put(i, (byte) light);
+        for (int i = 0; i < b.getDataU().capacity(); i++) b.getDataU().put(i, (byte) 128);
+        for (int i = 0; i < b.getDataV().capacity(); i++) b.getDataV().put(i, (byte) 128);
+        VideoFrame f = new VideoFrame(b, 0, System.nanoTime());
+        to.getCapturerObserver().onFrameCaptured(f);
+        f.release();
+    }
+
+    @Test
+    public void yourOwnPictureStaysOverTheirs() throws Exception {
+        openApp();
+        goLive(); // the video library is ready
+        PeerConnectionFactory factory = PeerConnectionFactory.builder().createPeerConnectionFactory();
+        VideoSource mine = factory.createVideoSource(false), theirs = factory.createVideoSource(false);
+        VideoTrack me = factory.createVideoTrack("me", mine), them = factory.createVideoTrack("them", theirs);
+        java.util.concurrent.atomic.AtomicBoolean on = new java.util.concurrent.atomic.AtomicBoolean(true);
+        Thread frames = new Thread(() -> {
+            while (on.get()) {
+                paint(mine, 235);
+                paint(theirs, 16);
+                try {
+                    Thread.sleep(60);
+                } catch (InterruptedException e) {
+                    return;
+                }
+            }
+        });
+        NativeCallEngine engine = NativeCallEngine.get(app);
+        NativeCallEngine.Video before = engine.video;
+        AtomicReference<FrameLayout> hostRef = new AtomicReference<>();
+        AtomicReference<NativeCallViews> ref = new AtomicReference<>();
+        NativeCallViews.Slot big = new NativeCallViews.Slot(), small = new NativeCallViews.Slot();
+        big.w = 400;
+        big.h = 600;
+        big.fill = small.fill = true;
+        small.x = 250;
+        small.y = 400;
+        small.w = 120;
+        small.h = 160;
+        // A corner of the big one that the small one leaves free.
+        NativeCallViews.Slot free = new NativeCallViews.Slot();
+        free.w = 200;
+        free.h = 200;
+        free.y = 100;
+        frames.start();
+        try {
+            phone.runOnMainSync(() -> {
+                MainActivity a = MainActivity.current();
+                FrameLayout host = new FrameLayout(a);
+                host.setBackgroundColor(Color.RED);
+                WebView web = new WebView(a);
+                web.setBackgroundColor(Color.TRANSPARENT);
+                host.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+                a.addContentView(host, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+                hostRef.set(host);
+                NativeCallViews v = new NativeCallViews(host, web, engine, x -> {});
+                ref.set(v);
+                // As in every call: your camera first, theirs once they answer.
+                v.local(me, false);
+            });
+            Thread.sleep(500);
+            phone.runOnMainSync(() -> ref.get().layout(null, small, false, 1));
+            assertTrue("your picture shows", sees(hostRef.get(), small, true));
+            phone.runOnMainSync(() -> {
+                ref.get().remote(them);
+                ref.get().layout(big, small, false, 1);
+            });
+            assertTrue("their picture shows", sees(hostRef.get(), free, false));
+            Thread.sleep(700);
+            assertTrue("your picture stays over theirs", sees(hostRef.get(), small, true));
+            // A tap on the small picture swaps the two.
+            phone.runOnMainSync(() -> ref.get().layout(small, big, false, 1));
+            assertTrue("swapped: yours is the big one", sees(hostRef.get(), free, true));
+            assertTrue("swapped: theirs is over it", sees(hostRef.get(), small, false));
+            phone.runOnMainSync(() -> ref.get().layout(big, small, false, 1));
+            assertTrue("and back", sees(hostRef.get(), free, false));
+            assertTrue("with yours over it", sees(hostRef.get(), small, true));
+        } finally {
+            on.set(false);
+            frames.join();
+            phone.runOnMainSync(() -> {
+                if (ref.get() != null) ref.get().release();
+                engine.video = before;
+                FrameLayout host = hostRef.get();
+                if (host != null) ((android.view.ViewGroup) host.getParent()).removeView(host);
+            });
+            me.dispose();
+            them.dispose();
+            mine.dispose();
+            theirs.dispose();
+            factory.dispose();
+        }
+        Log.i(TAG, "two pictures: the small one always over the big one, also after a swap");
     }
 
     private void goLive() {
