@@ -12,6 +12,8 @@ register("data:text/javascript," + encodeURIComponent(`
     if (spec.startsWith(".") && ctx.parentURL?.startsWith(root) && !/\.[cm]?[jt]sx?$|\.json$/.test(spec)) {
       for (const ext of [".ts", ".tsx"]) { try { return await next(spec + ext, ctx); } catch {} }
     }
+    // "next/server", "next/cache": Next's package has no exports map, plain node wants the file.
+    if (/^next\\/[a-z]+$/.test(spec)) return next(spec + ".js", ctx);
     return next(spec, ctx);
   }
 `));

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { communeCoords } from "@/lib/commune-coords";
-import { WEATHER_SOURCE, fetchWeather, symbolIcon, symbolLabel } from "@/lib/weather";
+import { WEATHER_SOURCE, symbolIcon, symbolLabel } from "@/lib/weather";
+import { fetchWeather } from "@/lib/weather-server";
 
 type Lang = "fr" | "en";
 

@@ -1,6 +1,6 @@
+import { cutPage } from "@/lib/cut-page";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import { Suspense } from "react";
 import { NavProgress } from "./components/shell/nav-progress";
 import { site } from "@/lib/content";
@@ -18,10 +18,7 @@ import { NavDepth } from "./components/shell/back-button";
 import { EdgeBack } from "./components/shell/edge-back";
 import { ConfirmProvider } from "./components/ui/sheet";
 import { ToastProvider } from "./components/ui/toast";
-
-// Fonts ship with the site (no request to another server, no flash of fallback text).
-const sans = localFont({ src: "./fonts/inter-latin.woff2", variable: "--font-sans", weight: "100 900", display: "swap" });
-const display = localFont({ src: "./fonts/space-grotesk-latin.woff2", variable: "--font-display", weight: "300 700", display: "swap" });
+import { fontClasses } from "./fonts";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -85,7 +82,7 @@ const supabaseOrigin = (() => {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" data-theme="system" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
+    <html lang="fr" data-theme="system" className={fontClasses} suppressHydrationWarning>
       <head>
         {/* Post photos, avatars and the members' data come from Supabase: open that connection
             while the page is still being read, instead of after the scripts start (saves the DNS,
@@ -95,6 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {supabaseOrigin && <link rel="preconnect" href={supabaseOrigin} crossOrigin="anonymous" />}
         <script dangerouslySetInnerHTML={{ __html: BOOT_PREFS }} />
         <script dangerouslySetInnerHTML={{ __html: domGuard }} />
+        <script dangerouslySetInnerHTML={{ __html: cutPage }} />
       </head>
       <body>
         <Suspense fallback={null}>

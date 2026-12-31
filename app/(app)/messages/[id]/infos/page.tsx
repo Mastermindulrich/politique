@@ -27,7 +27,7 @@ export default async function GroupInfoPage({ params }: { params: Promise<{ id: 
   const title = c.title ?? (others.map((o) => o.profile.display_name).join(", ") || social(viewer.lang).messages.emptyGroup);
   return (
     <>
-      <PageHeader title={g.info} back={`/messages/${id}`} />
+      <PageHeader title={g.info} back={`/messages/${id}`} notHeading />
       <GroupInfo
         lang={viewer.lang}
         viewerId={viewer.id}

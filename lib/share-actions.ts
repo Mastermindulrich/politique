@@ -1,6 +1,6 @@
 "use server";
 
-import { unstable_cache } from "next/cache";
+import { sharedCache } from "@/lib/shared-cache";
 import { z } from "zod";
 import { sendMessage } from "@/lib/actions";
 import { shareTargets, type ShareTarget } from "@/lib/app-messages";
@@ -54,7 +54,7 @@ export async function sendToChats(ids: string[], note: string, shared: string, k
   return { ok: true, sent, failed };
 }
 
-const cachedPreview = unstable_cache(async (url: string) => fetchPreview(url, 3500), ["chat-link-preview"], { revalidate: 6 * 3600 });
+const cachedPreview = sharedCache(async (url: string) => fetchPreview(url, 3500), ["chat-link-preview"], { revalidate: 6 * 3600 });
 
 /**
  * The card under a message that holds a link (a shared post, a page, an article): fetched by the

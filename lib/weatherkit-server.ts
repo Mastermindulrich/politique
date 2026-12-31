@@ -36,7 +36,7 @@ export async function fetchWeatherKit(lat: number, lon: number): Promise<MetFore
   if (!weatherKitConfigured()) return null;
   const url = `https://weatherkit.apple.com/api/v1/weather/fr/${lat.toFixed(3)}/${lon.toFixed(3)}?dataSets=currentWeather,forecastHourly,forecastDaily&timezone=Africa/Abidjan&countryCode=CI`;
   try {
-    const res = await fetch(url, { headers: { authorization: `Bearer ${token()}` }, next: { revalidate: 1800 }, signal: AbortSignal.timeout(4000) });
+    const res = await fetch(url, { headers: { authorization: `Bearer ${token()}` }, cache: "no-store", signal: AbortSignal.timeout(4000) });
     if (!res.ok) {
       console.error("weatherkit", res.status);
       return null;

@@ -1,4 +1,4 @@
-import { unstable_cache } from "next/cache";
+import { sharedCache } from "@/lib/shared-cache";
 
 /** Where people download POLITIQUE. Not the "update" links of the control center (lib/settings.ts), which may point at a test build. */
 export const APP_STORE_URL = "https://apps.apple.com/app/id6842193181";
@@ -14,7 +14,7 @@ export function phoneOs(userAgent: string): PhoneOs {
   return /Android/.test(userAgent) ? "android" : null;
 }
 
-const checkPlay = unstable_cache(
+const checkPlay = sharedCache(
   async (): Promise<boolean> => {
     // As seen from Côte d'Ivoire: Google answers 404 while the app is not published there.
     const r = await fetch(`${PLAY_STORE_URL}&hl=fr&gl=CI`, { signal: AbortSignal.timeout(3000) });

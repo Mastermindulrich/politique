@@ -125,34 +125,3 @@ export function symbolIcon(code: string) {
 export const WEATHER_SOURCE: WeatherSource = { label: "MET Norway", url: "https://api.met.no/", licence: "CC BY 4.0" };
 /** Apple asks for its mark and this link wherever WeatherKit data is shown. */
 export const APPLE_WEATHER_SOURCE: WeatherSource = { label: "Apple Weather", url: "https://developer.apple.com/weatherkit/data-source-attribution/", licence: null };
-
-/**
- * The forecast for a point, kept 30 minutes by Next's fetch cache. Server only.
- * Apple WeatherKit first when its key is set (lib/weatherkit-server.ts), MET Norway otherwise or
- * when Apple does not answer.
- */
-export async function fetchWeather(lat: number, lon: number): Promise<Weather | null> {
-  try {
-    const { fetchWeatherKit } = await import("./weatherkit-server");
-    const f = await fetchWeatherKit(lat, lon);
-    const w = f ? summarize(f) : null;
-    if (w) return { ...w, source: APPLE_WEATHER_SOURCE };
-  } catch {}
-  const w = await fetchMet(lat, lon);
-  return w ? { ...w, source: WEATHER_SOURCE } : null;
-}
-
-async function fetchMet(lat: number, lon: number): Promise<Weather | null> {
-  const url = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat.toFixed(3)}&lon=${lon.toFixed(3)}`;
-  try {
-    const res = await fetch(url, {
-      headers: { "user-agent": "POLITIQUE/1.0 (+https://www.politique-ci.com)" },
-      next: { revalidate: 1800 },
-      signal: AbortSignal.timeout(4000),
-    });
-    if (!res.ok) return null;
-    return summarize((await res.json()) as MetForecast);
-  } catch {
-    return null;
-  }
-}
