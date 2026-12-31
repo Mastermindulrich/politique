@@ -11,10 +11,13 @@ function amount(n: number, fr: boolean) {
 }
 
 /** "décembre 2026" / "December 2026" for a notice that starts on the 1st, else null. */
-function noticeMonth(validFrom: string, fr: boolean) {
+export function noticeMonth(validFrom: string, fr: boolean) {
   if (!/^\d{4}-\d{2}-01$/.test(validFrom)) return null;
   return new Date(`${validFrom}T12:00:00Z`).toLocaleDateString(fr ? "fr-FR" : "en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 }
+
+/** True once a notice's period is over and the next one is not entered yet: its prices are the last known, not today's. */
+export const noticeOver = (p: { valid_to: string | null }, today = new Date().toISOString().slice(0, 10)) => Boolean(p.valid_to && p.valid_to < today);
 
 /**
  * Search title and snippet of the official prices page. People search the month's prices

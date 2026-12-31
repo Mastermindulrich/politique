@@ -12,6 +12,7 @@ import { communeById, communeLabel, departmentById, placeName, regionById } from
 import { nearestCommunes } from "@/lib/commune-coords";
 import { communeSlug } from "@/lib/communes";
 import { activeAlerts, currentPrices, openOpportunities, pharmaciesNow } from "@/lib/data/everyday";
+import { noticeMonth, noticeOver } from "@/lib/price-meta";
 import { attachProfiles, getMyPrivate } from "@/lib/data/people";
 import { REPORT_LABEL, REPORT_STATUS, USEFUL_NUMBERS, telHref, type ReportCategory } from "@/lib/everyday";
 import { t as dict, formatDate } from "@/lib/i18n";
@@ -72,6 +73,8 @@ export default async function MyCommunePage() {
   const reports = (reportsRes?.data ?? []) as (Proposition & { kind?: string; category?: ReportCategory | null })[];
   const byId = new Map(officials.map((o) => [o.id, o]));
   const superPrice = prices.find((p) => p.product === "super");
+  // Before the new month's notice is out, the tile says which month its price is from.
+  const priceOf = superPrice && noticeOver(superPrice) ? noticeMonth(superPrice.valid_from, fr) : null;
   const pharmacies = allPharmacies.filter((p) => p.commune_id === cid);
   // No list for the commune this week: say where the nearest one is.
   const nearest = cid && pharmacies.length === 0 ? nearestCommunes(cid, allPharmacies.map((p) => p.commune_id).filter((x): x is number => x !== null), 1)[0] : undefined;
@@ -119,7 +122,7 @@ export default async function MyCommunePage() {
         )}
         <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           <Tile href={`/ma-commune/pharmacies${q}`} icon="cross" title={fr ? "Pharmacies de garde" : "On-duty pharmacies"} value={cid && pharmacies.length ? String(pharmacies.length) : undefined} hint={cid ? (pharmacies.length ? (fr ? "cette semaine" : "this week") : nearest ? `${communeById.get(nearest.id)?.name} · ${Math.round(nearest.km)} km` : fr ? "Liste de la semaine" : "This week's list") : fr ? "Par commune" : "By commune"} />
-          <Tile href="/ma-commune/prix" icon="fuel" title={fr ? "Prix du mois" : "Prices this month"} value={superPrice ? fcfa(superPrice.price_fcfa, lang) : undefined} hint={superPrice ? (fr ? "le litre de super" : "per litre of super") : undefined} tone="orange" />
+          <Tile href="/ma-commune/prix" icon="fuel" title={priceOf ? (fr ? "Prix officiels" : "Official prices") : fr ? "Prix du mois" : "Prices this month"} value={superPrice ? fcfa(superPrice.price_fcfa, lang) : undefined} hint={superPrice ? (priceOf ? (fr ? `le super en ${priceOf}` : `super, ${priceOf}`) : fr ? "le litre de super" : "per litre of super") : undefined} tone="orange" />
           <Tile href="/ma-commune/numeros" icon="phone" title={fr ? "Numéros utiles" : "Useful numbers"} value="185 · 180 · 170" hint={fr ? "SAMU, pompiers, police" : "Ambulance, fire, police"} tone="ink" />
           <Tile href={`/idees${q}${q ? "&" : "?"}type=signalement`} icon="alert" title={fr ? "Signaler un problème" : "Report a problem"} hint={fr ? "Route, ordures, éclairage…" : "Road, rubbish, lights…"} tone="orange" />
           <Tile href="/demarches/emplois" icon="briefcase" title={fr ? "Emplois et concours" : "Jobs and exams"} value={jobs.length ? String(jobs.length) : undefined} hint={jobs.length === 0 ? (fr ? "Offres et concours" : "Offers and exams") : jobs.length === 1 ? (fr ? "offre ouverte" : "open offer") : fr ? "offres ouvertes" : "open offers"} />

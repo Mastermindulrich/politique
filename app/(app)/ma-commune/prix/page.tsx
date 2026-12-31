@@ -16,7 +16,7 @@ import { PriceForm } from "@/app/components/everyday-forms";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
 import { currentPrices, priceHistory } from "@/lib/data/everyday";
 import { formatDate } from "@/lib/i18n";
-import { priceMeta, PRICES_PATH } from "@/lib/price-meta";
+import { noticeOver, priceMeta, PRICES_PATH } from "@/lib/price-meta";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer } from "@/lib/supabase/server";
 
@@ -52,7 +52,7 @@ export default async function PricesPage() {
   // The notice is monthly. Once its month is over and the next one is not entered yet, say so
   // instead of passing last month's prices off as this month's.
   const today = new Date().toISOString().slice(0, 10);
-  const late = prices.find((p) => p.valid_to && p.valid_to < today);
+  const late = prices.find((p) => noticeOver(p, today));
   // A notice for exactly one calendar month reads as the month ("décembre 2026").
   const wholeMonth = (p: { valid_from: string; valid_to: string | null }) => {
     if (!p.valid_to || !p.valid_from.endsWith("-01") || p.valid_to.slice(0, 7) !== p.valid_from.slice(0, 7)) return false;

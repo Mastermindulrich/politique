@@ -1,7 +1,7 @@
 // Run: node --experimental-strip-types --import ./tests/alias-loader.mjs tests/jobs.test.mts
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { caughtUp, emploiCiCards, MIN_CARDS, cleanExcerpt, isAbroad, educarrierePages, educarriereUrl, aejUrl, emploiCiPages, excerpt, isTalentPool, kindFor, parseAejList, parseEducarriereList, parseEmploiCiList, placeFor, placeInText, sameOfferKey, splitTitle, tidyTitle } from "../lib/jobs-source.ts";
+import { caughtUp, emploiCiCards, MIN_CARDS, cleanExcerpt, isAbroad, educarrierePages, educarriereUrl, aejUrl, emploiCiPages, excerpt, foldRepeats, isTalentPool, kindFor, parseAejList, parseEducarriereList, parseEmploiCiList, placeFor, placeInText, sameOfferKey, splitTitle, tidyTitle } from "../lib/jobs-source.ts";
 import { contactEmail, contactPhone, daysLeft, postedAgo } from "../lib/everyday.ts";
 
 const html = readFileSync(new URL("./fixtures/emploici-list.html", import.meta.url), "utf8");
@@ -180,6 +180,17 @@ ok("CV pools without a real post are left out", () => {
   assert.ok(isTalentPool("Nous recherchons des cadres expérimentés pour des postes de Directeur RSE (H/F), afin d’anticiper les besoins"));
   assert.equal(isTalentPool("Nous recherchons un Consultant SAP ABAP (H/F) pour notre client, une société multinationale"), false);
   assert.equal(isTalentPool("Nous recrutons un Comptable Senior (H/F) pour notre client, une Fintech."), false);
+});
+ok("one job is listed once: copies on the same board are folded", () => {
+  const ad = (id: string, over = {}) => ({ external_id: id, kind: "emploi" as const, title: "Coursier moto", organisation: "Courier CI", source_url: id, url: id, description: "x", education: null, experience: null, contract: null, place: "Abidjan", commune_id: null, areas: null, published_on: "2026-12-10", deadline: "2027-01-10", ...over });
+  const ids = (r: ReturnType<typeof foldRepeats>) => [r.add.map((j) => j.external_id), r.moved.map((m) => `${m.from}>${m.to.external_id}`)];
+  assert.deepEqual(ids(foldRepeats([ad("a"), ad("b")], [])), [["a"], []], "posted twice the same day");
+  assert.deepEqual(ids(foldRepeats([ad("a"), ad("b", { published_on: "2026-12-20" })], [])), [["b"], []], "the newest copy is kept");
+  assert.deepEqual(ids(foldRepeats([ad("b", { published_on: "2026-12-20", deadline: "2027-02-01" })], [ad("a")])), [[], ["a>b"]], "a newer copy takes the offer's place");
+  assert.deepEqual(ids(foldRepeats([ad("a")], [ad("b", { published_on: "2026-12-20" })])), [[], []], "the older copy, still on the board the next day, does not come back");
+  assert.deepEqual(ids(foldRepeats([ad("b", { place: "Bouaké" }), ad("c", { title: "Coursier vélo" })], [ad("a")])), [["b", "c"], []], "another town or title is another job");
+  const u = { organisation: "Une entreprise" };
+  assert.deepEqual(ids(foldRepeats([ad("b", { ...u, deadline: "2027-03-01" })], [ad("a", u)])), [["b"], []], "an unnamed employer with another closing date may be another job");
 });
 console.log(`${n} checks passed`);
 
