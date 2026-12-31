@@ -104,6 +104,45 @@ public class CallsTest {
         assertNull("the call starts", err.get());
     }
 
+    private void shell(String command) throws Exception {
+        try (java.io.InputStream in = new android.os.ParcelFileDescriptor.AutoCloseInputStream(phone.getUiAutomation().executeShellCommand(command))) {
+            while (in.read() >= 0) {
+                // Until the command has ended.
+            }
+        }
+    }
+
+    private boolean locked() {
+        return app.getSystemService(android.app.KeyguardManager.class).isKeyguardLocked();
+    }
+
+    @Test
+    public void aCallOnALockedPhoneStaysOnScreen() throws Exception {
+        openApp();
+        shell("input keyevent KEYCODE_SLEEP");
+        Thread.sleep(1500);
+        shell("input keyevent KEYCODE_WAKEUP");
+        org.junit.Assume.assumeTrue("this phone has a lock screen", soon(this::locked));
+        assertTrue("locked: the app is behind the lock screen", soon(() -> !MainActivity.onScreen()));
+        try {
+            // What Android does with the ringing notification of a locked phone (its full-screen intent).
+            shell("am start -n " + app.getPackageName() + "/com.politiqueci.app.MainActivity -a " + CallNotifier.ACTION_SHOW + " --es call_id 33333333-3333-4333-8333-333333333333 --es url /messages --es caller Test");
+            assertTrue("the call shows over the lock screen", soon(MainActivity::onScreen));
+            Thread.sleep(700);
+            // The test speaks for the page from here on.
+            phone.runOnMainSync(() -> MainActivity.current().getBridge().getWebView().loadUrl("about:blank"));
+            Thread.sleep(1500);
+            // What every page says when it has just loaded, before the caller's next ring reaches it.
+            phone.runOnMainSync(() -> pageSays(app, false, false));
+            Thread.sleep(3000);
+            assertTrue("still locked", locked());
+            assertTrue("the call still shows once the page has loaded", MainActivity.onScreen());
+        } finally {
+            shell("wm dismiss-keyguard");
+        }
+        Log.i(TAG, "a call on a locked phone: on screen while it rings");
+    }
+
     @Test
     public void aPageThatLoadsAgainDoesNotEndTheLive() throws Exception {
         openApp();
