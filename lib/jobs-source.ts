@@ -109,8 +109,13 @@ export function splitTitle(raw: string, where: Pick<ImportedJob, "place" | "comm
   const title = raw.slice(0, cut).trim();
   if (title.length < 5) return { title: raw, ...where };
   const inAbidjan = new Set(ABIDJAN);
-  const named = [...new Set(words.map((w) => BY_SLUG.get(slugify(w) === "yopougoun" ? "yopougon" : slugify(w))).filter((id): id is number => Boolean(id) && inAbidjan.has(id!)))];
   const onlyAbidjan = where.areas?.length === ABIDJAN.length && where.areas.every((id) => inAbidjan.has(id));
+  // "Plombier - Grand Bassam", listed under the Abidjan region: the title names the real town.
+  const whole = BY_SLUG.get(slugify(tail));
+  if (onlyAbidjan && whole) return { title, place: tail, commune_id: whole, areas: null };
+  // Communes named in the tail, two-word ones included ("Port Bouet"). "Port-Bouët 2" is a quarter of Yopougon.
+  const parts = slugify(tail).replace(/port-bouet-2\b/g, "yopougon").replace(/yopougoun/g, "yopougon").split("-").filter(Boolean);
+  const named = [...new Set(parts.flatMap((w, i) => [BY_SLUG.get(w), BY_SLUG.get(`${w}-${parts[i + 1]}`)]).filter((id): id is number => Boolean(id) && inAbidjan.has(id!)))];
   if (onlyAbidjan && named.length === 1) return { title, place: tail.slice(0, 160), commune_id: named[0], areas: null };
   return { title, ...where, place: onlyAbidjan && words.length > 1 ? tail.slice(0, 160) : where.place };
 }
@@ -129,12 +134,31 @@ export function cleanExcerpt(html: string) {
   return t.replace(/^(?:[^{}]{0,80}\{[^}]*\}\s*)+/, "").trim();
 }
 
+const EMPLOI_CI_LINK = /<h3><a href="(https:\/\/www\.emploi\.ci\/offre-emploi-cote-ivoire\/[^"]+-(\d+))"[^>]*>([\s\S]*?)<\/a><\/h3>/;
+const emploiCiCardList = (html: string) => html.split(/<div class="card card-job[^"]*"/).slice(1);
+
+/**
+ * How many offers the page shows, the ones we leave out included. This, not the number we keep, tells
+ * whether the page could be read: on 2026-12-31 the board put 21 CV pools on top of its first page,
+ * four offers were left after our own filter, and the day's reading was wrongly given up.
+ */
+export const emploiCiCards = (html: string) => emploiCiCardList(html).filter((c) => EMPLOI_CI_LINK.test(c)).length;
+
+/** A page with fewer offers than this is not a listing (a full one has 25). */
+export const MIN_CARDS = 5;
+
+/**
+ * Newest-first reading: nothing new can follow a page whose offers we already have. A page our filter
+ * left (nearly) empty proves nothing, so the reading goes on.
+ */
+export const caughtUp = (list: Pick<ImportedJob, "external_id">[], have: Set<string>) =>
+  list.length >= MIN_CARDS && list.every((j) => have.has(j.external_id));
+
 /** Every offer card of an Emploi.ci listing page. */
 export function parseEmploiCiList(html: string): ImportedJob[] {
   const out: ImportedJob[] = [];
-  const cards = html.split(/<div class="card card-job[^"]*"/).slice(1);
-  for (const card of cards) {
-    const link = card.match(/<h3><a href="(https:\/\/www\.emploi\.ci\/offre-emploi-cote-ivoire\/[^"]+-(\d+))"[^>]*>([\s\S]*?)<\/a><\/h3>/);
+  for (const card of emploiCiCardList(html)) {
+    const link = card.match(EMPLOI_CI_LINK);
     if (!link) continue;
     const [, url, id, rawTitle] = link;
     const org = card.match(/class="card-job-company[^"]*"[^>]*>([\s\S]*?)<\/a>/)?.[1];

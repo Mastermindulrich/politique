@@ -1,7 +1,7 @@
 // Run: node --experimental-strip-types --import ./tests/alias-loader.mjs tests/jobs.test.mts
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { cleanExcerpt, isAbroad, educarrierePages, educarriereUrl, aejUrl, emploiCiPages, excerpt, isTalentPool, kindFor, parseAejList, parseEducarriereList, parseEmploiCiList, placeFor, placeInText, sameOfferKey, splitTitle, tidyTitle } from "../lib/jobs-source.ts";
+import { caughtUp, emploiCiCards, MIN_CARDS, cleanExcerpt, isAbroad, educarrierePages, educarriereUrl, aejUrl, emploiCiPages, excerpt, isTalentPool, kindFor, parseAejList, parseEducarriereList, parseEmploiCiList, placeFor, placeInText, sameOfferKey, splitTitle, tidyTitle } from "../lib/jobs-source.ts";
 import { contactEmail, contactPhone, daysLeft, postedAgo } from "../lib/everyday.ts";
 
 const html = readFileSync(new URL("./fixtures/emploici-list.html", import.meta.url), "utf8");
@@ -62,6 +62,36 @@ ok("the town leaves the title, and one commune of Abidjan files the offer there"
   assert.ok(danga.commune_id);
   assert.equal(splitTitle("Commercial Management Trainee - Data Analyst", abj).title, "Commercial Management Trainee - Data Analyst");
   assert.equal(splitTitle("Technicien Fibre Optique (H/F) - Abidjan, Bouaké, Korhogo", placeFor("Abidjan - Bouaké - Korhogo")).areas!.length, 15);
+});
+ok("two-word towns written without hyphen or accent are found too", () => {
+  const abj = placeFor("Abidjan");
+  const bassam = splitTitle("Plombier - Grand Bassam", abj);
+  assert.equal(bassam.commune_id, placeFor("Grand-Bassam").commune_id);
+  assert.ok(bassam.commune_id && bassam.areas === null);
+  const portBouet = placeFor("Port-Bouët").commune_id;
+  assert.ok(portBouet);
+  assert.equal(splitTitle("Commercial Immobilier - Port Bouet", abj).commune_id, portBouet);
+  assert.equal(splitTitle("Commercial Immobilier - Abidjan Port Bouet", abj).commune_id, portBouet);
+  assert.equal(splitTitle("Stagiaire en Logistique - Abidjan, Yopougon – Port-Bouët 2", abj).commune_id, placeFor("Yopougon").commune_id);
+  assert.equal(splitTitle("Vendeur - Abidjan Cocody Marcory", abj).areas!.length, 13);
+});
+ok("a first page full of CV pools is still a page that was read", () => {
+  const card = (id: number, desc: string) => `<div class="card card-job"><h3><a href="https://www.emploi.ci/offre-emploi-cote-ivoire/poste-${id}" title="">Développeur Java ${id}</a></h3><div class="card-job-description"><p>${desc}</p></div></div>`;
+  const pools = Array.from({ length: 21 }, (_, i) => card(100 + i, "We are looking for Java profiles / CVs to share with our clients")).join("");
+  const real = Array.from({ length: 4 }, (_, i) => card(200 + i, "Nous recrutons un développeur.")).join("");
+  const page = pools + real;
+  assert.equal(parseEmploiCiList(page).length, 4);
+  assert.equal(emploiCiCards(page), 25);
+  assert.ok(emploiCiCards("<html>Just a moment...</html>") < MIN_CARDS);
+  assert.ok(emploiCiCards('<div class="card card-job">new layout</div>'.repeat(25)) < MIN_CARDS, "a changed layout is still reported");
+});
+ok("reading stops on a page we already have, not on one our filter emptied", () => {
+  const list = Array.from({ length: 6 }, (_, i) => ({ external_id: `emploi.ci:${i}` }));
+  const have = new Set(list.map((j) => j.external_id));
+  assert.equal(caughtUp(list, have), true);
+  assert.equal(caughtUp([...list, { external_id: "emploi.ci:99" }], have), false);
+  assert.equal(caughtUp([], have), false);
+  assert.equal(caughtUp(list.slice(0, 2), have), false);
 });
 ok("the pager tells how many pages there are", () => assert.equal(emploiCiPages(html), 23));
 ok("excerpts are cut on a word", () => {
