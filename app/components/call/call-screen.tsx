@@ -96,7 +96,6 @@ export type CallScreenProps = {
   lang: "fr" | "en";
   onAccept: () => void;
   onDecline: () => void;
-  onMini: (small: boolean) => void;
   onHangup: () => void;
   onMic: () => void;
   onCam: () => void;
@@ -139,12 +138,6 @@ export function CallScreen(p: CallScreenProps) {
   useEffect(() => setTouch(window.matchMedia("(pointer: coarse)").matches), []);
 
   const [mini, setMini] = useState(false);
-  // The provider tells the Android app when the call is only a small window over the rest of the app.
-  const { onMini } = p;
-  useEffect(() => {
-    onMini(mini);
-    return () => onMini(false);
-  }, [mini, onMini]);
   const [chrome, setChrome] = useState(true);
   const [sheet, setSheet] = useState<null | "more" | "effects" | "quality" | "lock" | "add">(null);
   const [allEmoji, setAllEmoji] = useState(false);

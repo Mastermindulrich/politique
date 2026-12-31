@@ -171,30 +171,14 @@ export function render(src: CanvasImageSource & { width: number; height: number 
   return cur;
 }
 
-/** Parts of the drawn photo are transparent (a logo, a sticker). Looks at a small copy: a 3072 px one is 28 MB. */
-function seeThrough(src: HTMLCanvasElement): boolean {
-  const k = Math.min(1, 256 / Math.max(src.width, src.height));
-  const small = canvas(src.width * k, src.height * k);
-  const ctx = small.getContext("2d");
-  if (!ctx) return false;
-  ctx.drawImage(src, 0, 0, small.width, small.height);
-  const { data } = ctx.getImageData(0, 0, small.width, small.height);
-  for (let i = 3; i < data.length; i += 4) if (data[i] < 250) return true;
-  return false;
-}
-
-/**
- * The edited photo as a file (no hidden metadata: it is drawn, not copied). JPEG, or WebP when parts
- * of it are transparent: JPEG turns those black. (Safari before 17 answers PNG instead of WebP.)
- */
+/** The edited photo as a JPEG file (no hidden metadata: it is drawn, not copied). */
 export async function exportEdited(src: CanvasImageSource & { width: number; height: number }, ops: Op[], name: string): Promise<File | null> {
   const out = render(src, ops, EDIT_MAX);
-  const blob = await new Promise<Blob | null>((ok) => out.toBlob(ok, seeThrough(out) ? "image/webp" : "image/jpeg", 0.92));
+  const blob = await new Promise<Blob | null>((ok) => out.toBlob(ok, "image/jpeg", 0.92));
   out.width = 0;
   if (!blob) return null;
   const base = name.replace(/\.[a-z0-9]+$/i, "") || "photo";
-  const ext = blob.type === "image/webp" ? "webp" : blob.type === "image/png" ? "png" : "jpg";
-  return new File([blob], `${base}.${ext}`, { type: blob.type || "image/jpeg", lastModified: Date.now() });
+  return new File([blob], `${base}.jpg`, { type: "image/jpeg", lastModified: Date.now() });
 }
 
 export type { Canvas };

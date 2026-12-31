@@ -290,18 +290,18 @@ public class PolitiqueMediaPlugin extends Plugin {
         if (bmp == null) return null;
         String id = UUID.randomUUID().toString();
         File out = new File(folder(), id + ".jpg");
-        String written = null;
+        boolean whole = false;
         try (OutputStream os = new FileOutputStream(out)) {
-            written = Shared.writePhoto(bmp, os);
+            whole = bmp.compress(Bitmap.CompressFormat.JPEG, 90, os);
         } finally {
-            if (written == null) out.delete();
+            if (!whole) out.delete();
         }
-        if (written == null) return null;
+        if (!whole) return null;
         JSObject o = new JSObject();
         o.put("id", id);
-        o.put("mime", written);
+        o.put("mime", "image/jpeg");
         String base = name != null ? name.replaceAll("\\.[A-Za-z0-9]{2,5}$", "") : "photo";
-        o.put("name", base.replaceAll("[\\\\/]", "_") + (written.endsWith("webp") ? ".webp" : ".jpg"));
+        o.put("name", base.replaceAll("[\\\\/]", "_") + ".jpg");
         o.put("size", out.length());
         o.put("width", bmp.getWidth());
         o.put("height", bmp.getHeight());
@@ -818,8 +818,6 @@ public class PolitiqueMediaPlugin extends Plugin {
     @Override
     protected void handleOnDestroy() {
         stopRecorder(false);
-        // The page that asked is gone: a long video still being made light would only use the battery.
-        choice.incrementAndGet();
         work.shutdown();
     }
 }

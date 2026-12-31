@@ -333,9 +333,6 @@ public class PolitiqueShellPlugin extends Plugin {
         boolean video = Boolean.TRUE.equals(call.getBoolean("video", false));
         String name = call.getString("name", "");
         String path = call.getString("url", "/messages");
-        boolean ringing = Boolean.TRUE.equals(call.getBoolean("ringing", false));
-        boolean small = Boolean.TRUE.equals(call.getBoolean("small", false));
-        String id = call.getString("call");
         MainActivity a = main();
         if (a != null && a.bubble()) {
             // A bubble shows one conversation; calls belong to the app itself.
@@ -343,11 +340,7 @@ public class PolitiqueShellPlugin extends Plugin {
             return;
         }
         // In the order the page asked (its hang-up goes through the main thread too).
-        bridge.executeOnMainThread(() -> {
-            // This page rings or is in the call: the phone's own ringing hands over to it.
-            if (id != null && (active || ringing)) CallNotifier.cancel(getContext(), id);
-            call.resolve(new JSObject().put("background", callState(getContext(), a, active, ringing, small, video, name, path)));
-        });
+        bridge.executeOnMainThread(() -> call.resolve(new JSObject().put("background", callState(getContext(), a, active, video, name, path))));
     }
 
     /**
@@ -360,9 +353,8 @@ public class PolitiqueShellPlugin extends Plugin {
      * give the microphone back). The engine puts everything away itself when its call ends
      * (MainActivity.callOver).
      */
-    static boolean callState(Context ctx, MainActivity a, boolean active, boolean ringing, boolean small, boolean video, String name, String path) {
+    static boolean callState(Context ctx, MainActivity a, boolean active, boolean video, String name, String path) {
         if (!active && MainActivity.nativeOwnsCall()) return true;
-        if (a != null) a.pageCall(active, ringing, small);
         if (a != null) a.callState(active, video);
         if (active) return CallService.start(ctx, name, video, path);
         CallService.stop(ctx);

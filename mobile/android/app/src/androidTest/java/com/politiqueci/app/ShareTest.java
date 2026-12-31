@@ -13,7 +13,6 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Build;
 import android.service.notification.StatusBarNotification;
@@ -22,7 +21,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
-import java.io.ByteArrayOutputStream;
 import java.util.Collections;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
@@ -91,22 +89,6 @@ public class ShareTest {
             phone.runOnMainSync(sheet::finish);
         }
         Log.i(TAG, "a photo that takes 4 s to open: Send waits for it");
-    }
-
-    @Test
-    public void transparentPartsStayTransparent() throws Exception {
-        Bitmap logo = Bitmap.createBitmap(300, 200, Bitmap.Config.ARGB_8888);
-        for (int x = 100; x < 200; x++) for (int y = 50; y < 150; y++) logo.setPixel(x, y, 0xFFF07C00);
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        assertEquals("image/webp", Shared.writePhoto(logo, out));
-        Bitmap back = BitmapFactory.decodeByteArray(out.toByteArray(), 0, out.size());
-        assertEquals("the corner is still see-through", 0, back.getPixel(2, 2) >>> 24);
-        assertEquals("the logo is still there", 0xFF, back.getPixel(150, 100) >>> 24);
-        // A screenshot: could be transparent, is not. A JPEG, as every photo.
-        logo.eraseColor(0xFF2E7D32);
-        assertTrue(logo.hasAlpha());
-        assertEquals("image/jpeg", Shared.writePhoto(logo, new ByteArrayOutputStream()));
-        Log.i(TAG, "a logo with transparent parts keeps them, a screenshot goes as a JPEG");
     }
 
     private Notification told(String key) {

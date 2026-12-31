@@ -11,22 +11,16 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
-import android.text.TextUtils;
 import android.util.Rational;
-import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.WebView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import androidx.activity.BackEventCompat;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.browser.customtabs.CustomTabsIntent;
-import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.WebSettingsCompat;
@@ -70,10 +64,7 @@ public class MainActivity extends BridgeActivity {
     private boolean ready;
     private OnBackPressedCallback back;
     private boolean videoCall;
-    /** Which call shows over the lock screen, and what the page has said of it. */
-    private final LockCall lock = new LockCall();
-    private final Runnable lockWait = this::lockWaited;
-    private View lockCover;
+    private boolean lockScreenCall;
 
     static MainActivity current() {
         return current.get();
@@ -129,12 +120,6 @@ public class MainActivity extends BridgeActivity {
         if (!bubble()) current = new WeakReference<>(this);
         if (bridge == null) return; // No web view on this phone: Capacitor shows its own message.
         ready = true;
-        // The screen built again (page process lost, app restored): Android remembers that it showed
-        // over the lock screen, this object does not. Only a call that is still on keeps that.
-        if (savedInstanceState != null && !bubble()) {
-            if (nativeOwnsCall()) lock.begin("restored", true);
-            else showOverLock(false);
-        }
 
         WebView web = bridge.getWebView();
         bridge.setWebViewClient(new LoadGuard(bridge, this::pageStarted, this::rendererGone));
@@ -205,7 +190,6 @@ public class MainActivity extends BridgeActivity {
         super.onResume();
         // A native call or live whose camera another app took gets it back now (CameraWatch).
         CameraWatch.resumeAll();
-        if (!locked()) uncover();
         // The people Android offers in its share sheet: this account's latest conversations.
         if (!bubble()) Conversations.syncIfStale(this);
     }
@@ -273,7 +257,7 @@ public class MainActivity extends BridgeActivity {
         String action = intent.getAction();
         if (CallNotifier.ACTION_ANSWER.equals(action) || CallNotifier.ACTION_SHOW.equals(action)) {
             String callId = intent.getStringExtra("call_id");
-            if (callId != null) overLockScreen(callId, CallNotifier.ACTION_ANSWER.equals(action), intent.getStringExtra("caller"));
+            if (callId != null) overLockScreen(callId, CallNotifier.ACTION_ANSWER.equals(action));
         } else if (Intent.ACTION_VIEW.equals(action) && Shared.siteLink(intent.getData()) && browserOnly(intent.getData())) {
             openInBrowser(intent.getData());
         }
@@ -295,7 +279,7 @@ public class MainActivity extends BridgeActivity {
             String callId = intent.getStringExtra("call_id");
             if (callId == null) return;
             boolean answer = CallNotifier.ACTION_ANSWER.equals(action);
-            overLockScreen(callId, answer, intent.getStringExtra("caller"));
+            overLockScreen(callId, answer);
             String target = CallNotifier.target(bridge.getServerUrl(), intent.getStringExtra("url"), callId, answer);
             bridge.getWebView().post(() -> bridge.getWebView().loadUrl(target));
             return;
@@ -539,16 +523,12 @@ public class MainActivity extends BridgeActivity {
      */
     static void callOver() {
         MainActivity a = current();
-        if (a != null) a.runOnUiThread(() -> {
-            a.callState(false, false);
-            a.lockState(false, false);
-        });
+        if (a != null) a.runOnUiThread(() -> a.callState(false, false));
     }
 
     /** The page's call ended without the page saying so (page reloaded, renderer died, app closed). */
     private void callGone() {
         callState(false, false);
-        lockState(false, false);
         CallService.stop(this);
         PolitiqueShellPlugin.releaseAudio(this);
     }
@@ -557,139 +537,41 @@ public class MainActivity extends BridgeActivity {
     // Calls
     // ---------------------------------------------------------------------------------------
 
-    /**
-     * Opened from the ringing notification: show over the lock screen. The page needs a few seconds
-     * to load and to hear the caller's next ring, so until it says that it rings (or is in the call):
-     * - the notification keeps ringing, unless the member already answered on it;
-     * - on a locked phone a plain "incoming call" screen covers the page: whoever holds the phone
-     *   must not read the conversation behind it.
-     * A page that never says so gives the lock screen back after LockCall.WAIT_MS.
-     */
-    private void overLockScreen(String callId, boolean answer, String caller) {
-        lock.begin(callId, false);
-        showOverLock(true);
-        View decor = getWindow().getDecorView();
-        decor.removeCallbacks(lockWait);
-        decor.postDelayed(lockWait, LockCall.WAIT_MS);
-        if (locked()) cover(caller, answer);
-        if (!answer) return;
-        CallNotifier.markDone(callId);
-        CallNotifier.cancel(this, callId);
-        askUnlock();
-    }
-
-    private void showOverLock(boolean on) {
+    /** Opened from the ringing notification: show over the lock screen, the page rings or picks up by itself. */
+    private void overLockScreen(String callId, boolean answer) {
+        lockScreenCall = true;
         if (Build.VERSION.SDK_INT >= 27) {
-            setShowWhenLocked(on);
-            setTurnScreenOn(on);
-            return;
+            setShowWhenLocked(true);
+            setTurnScreenOn(true);
+        } else {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
         }
-        int flags = WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON;
-        if (on) getWindow().addFlags(flags);
-        else getWindow().clearFlags(flags);
-    }
-
-    private boolean locked() {
-        KeyguardManager km = (KeyguardManager) getSystemService(KEYGUARD_SERVICE);
-        return km != null && km.isKeyguardLocked();
-    }
-
-    private void askUnlock() {
-        KeyguardManager km = (KeyguardManager) getSystemService(KEYGUARD_SERVICE);
-        if (Build.VERSION.SDK_INT >= 26 && km != null) km.requestDismissKeyguard(this, null);
-    }
-
-    /** What the page says of its call, first thing (PolitiqueShell.callState): it rings, it is on, it is a small window. */
-    void pageCall(boolean active, boolean ringing, boolean small) {
-        if (bubble()) return;
-        lockState(active, ringing);
-        // The call became a small window over the rest of the app: that needs the phone unlocked.
-        if (active && small && lock.on() && locked()) {
-            askUnlock();
-            lockEnd();
+        if (answer && Build.VERSION.SDK_INT >= 26) {
+            KeyguardManager km = getSystemService(KeyguardManager.class);
+            if (km != null) km.requestDismissKeyguard(this, null);
         }
-    }
-
-    private void lockState(boolean active, boolean ringing) {
-        switch (lock.page(active, ringing)) {
-            case SHOW:
-                uncover();
-                break;
-            case END:
-                lockEnd();
-                break;
-            default:
-                break;
-        }
-    }
-
-    private void lockWaited() {
-        if (lock.waited()) lockEnd();
-    }
-
-    /** The caller gave up, or another phone answered, before this page picked the call up. */
-    static void callOverBeforePickedUp(String callId) {
-        MainActivity a = current();
-        if (a != null) a.runOnUiThread(() -> {
-            if (a.lock.over(callId)) a.lockEnd();
-        });
-    }
-
-    /** A locked phone shows nothing of POLITIQUE again. */
-    private void lockEnd() {
-        lock.end();
-        getWindow().getDecorView().removeCallbacks(lockWait);
-        showOverLock(false);
-        // Still locked: the cover stays while the lock screen comes back (onResume takes it away).
-        if (!locked()) uncover();
-    }
-
-    private void cover(String caller, boolean answer) {
-        uncover();
-        ViewGroup root = findViewById(android.R.id.content);
-        if (root == null) return;
-        LinearLayout v = new LinearLayout(this);
-        v.setOrientation(LinearLayout.VERTICAL);
-        v.setGravity(Gravity.CENTER);
-        v.setBackgroundColor(ContextCompat.getColor(this, R.color.splash_bg));
-        v.setClickable(true); // Nothing reaches the page behind.
-        int pad = Math.round(24 * getResources().getDisplayMetrics().density);
-        v.setPadding(pad, pad, pad, pad);
-        v.addView(coverLine(caller == null || caller.trim().isEmpty() ? "POLITIQUE" : caller.trim(), 28));
-        v.addView(coverLine(Shared.text(this, answer ? R.string.call_connecting : R.string.call_incoming), 17));
-        root.addView(v, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        lockCover = v;
-    }
-
-    private TextView coverLine(String text, int sp) {
-        TextView t = new TextView(this);
-        t.setText(text);
-        t.setTextSize(sp);
-        t.setTextColor(0xFFFFFFFF);
-        t.setGravity(Gravity.CENTER);
-        t.setMaxLines(2);
-        t.setEllipsize(TextUtils.TruncateAt.END);
-        return t;
-    }
-
-    private void uncover() {
-        View v = lockCover;
-        lockCover = null;
-        if (v != null && v.getParent() instanceof ViewGroup) ((ViewGroup) v.getParent()).removeView(v);
-    }
-
-    boolean covered() {
-        return lockCover != null;
+        if (answer) CallNotifier.markDone(callId);
+        CallNotifier.cancel(this, callId);
     }
 
     /**
-     * The page reports the call it is in (PolitiqueShell.callState): screen kept on, floating window.
+     * The page reports the call it is in (PolitiqueShell.callState). When the call is over the app
+     * must stop showing over the lock screen: a locked phone shows nothing of POLITIQUE again.
      */
     void callState(boolean active, boolean video) {
         if (bubble()) return;
         videoCall = active && video;
         if (active) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (!active && lockScreenCall) {
+            lockScreenCall = false;
+            if (Build.VERSION.SDK_INT >= 27) {
+                setShowWhenLocked(false);
+                setTurnScreenOn(false);
+            } else {
+                getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
+            }
+        }
         if (Build.VERSION.SDK_INT >= 26 && canFloat()) {
             try {
                 setPictureInPictureParams(floating(videoCall));
@@ -741,7 +623,6 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onDestroy() {
-        getWindow().getDecorView().removeCallbacks(lockWait);
         if (current.get() == this) current = new WeakReference<>(null);
         // The page is gone, and the call with it (a bubble never holds a call). A call or live
         // run by the app's own engine is not the page's: it goes on, and the next page shows it.

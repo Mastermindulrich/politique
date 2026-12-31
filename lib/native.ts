@@ -369,19 +369,7 @@ export async function setNativeBadge(count: number) {
     shellBadge ??= import("@capacitor/core").then(({ registerPlugin }) => ({ shell: registerPlugin<ShellBadge>("PolitiqueShell") })).catch(() => null);
     await (await shellBadge)?.shell.setBadge({ count: Math.max(0, count) }).catch(() => {});
   }
-  if (count !== 0 || inBubble()) return;
-  const P = (await pushPlugin()).P;
-  if (platform === "android") {
-    // A call ringing in the notifications is not something read: it stays until it is picked up.
-    const all = await P.getDeliveredNotifications().then((r) => r.notifications, () => []);
-    const ring = (n: (typeof all)[number]) => (n.data as { type?: unknown } | undefined)?.type === "call";
-    if (all.some(ring)) {
-      const read = all.filter((n) => !ring(n));
-      if (read.length) await P.removeDeliveredNotifications({ notifications: read }).catch(() => {});
-      return;
-    }
-  }
-  await P.removeAllDeliveredNotifications().catch(() => {});
+  if (count === 0 && !inBubble()) await ((await pushPlugin()).P).removeAllDeliveredNotifications().catch(() => {});
 }
 
 /** Removes the delivered notifications that point at a page now read (a conversation, the list). */

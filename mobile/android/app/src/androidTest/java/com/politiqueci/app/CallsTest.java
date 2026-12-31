@@ -83,7 +83,7 @@ public class CallsTest {
     }
 
     private static boolean pageSays(Context app, boolean active, boolean video) {
-        return PolitiqueShellPlugin.callState(app, MainActivity.current(), active, false, false, video, "Test", "/messages");
+        return PolitiqueShellPlugin.callState(app, MainActivity.current(), active, video, "Test", "/messages");
     }
 
     /** A voice call to nobody: the signalling address is this phone, where nothing answers. */
@@ -119,12 +119,14 @@ public class CallsTest {
     @Test
     public void aCallOnALockedPhoneStaysOnScreen() throws Exception {
         openApp();
-        shell("input keyevent KEYCODE_SLEEP");
-        Thread.sleep(1500);
-        shell("input keyevent KEYCODE_WAKEUP");
-        org.junit.Assume.assumeTrue("this phone has a lock screen", soon(this::locked));
-        assertTrue("locked: the app is behind the lock screen", soon(() -> !MainActivity.onScreen()));
+        // An emulator has no lock screen of its own: with a code it has the real one.
+        shell("locksettings set-pin 1234");
         try {
+            shell("input keyevent KEYCODE_SLEEP");
+            Thread.sleep(1500);
+            shell("input keyevent KEYCODE_WAKEUP");
+            assertTrue("this phone is locked", soon(this::locked));
+            assertTrue("locked: the app is behind the lock screen", soon(() -> !MainActivity.onScreen()));
             // What Android does with the ringing notification of a locked phone (its full-screen intent).
             shell("am start -n " + app.getPackageName() + "/com.politiqueci.app.MainActivity -a " + CallNotifier.ACTION_SHOW + " --es call_id 33333333-3333-4333-8333-333333333333 --es url /messages --es caller Test");
             assertTrue("the call shows over the lock screen", soon(MainActivity::onScreen));
@@ -137,21 +139,12 @@ public class CallsTest {
             Thread.sleep(3000);
             assertTrue("still locked", locked());
             assertTrue("the call still shows once the page has loaded", MainActivity.onScreen());
-            phone.runOnMainSync(() -> {
-                assertTrue("and hides the conversation behind it", MainActivity.current().covered());
-                PolitiqueShellPlugin.callState(app, MainActivity.current(), false, true, false, false, "Test", "/messages");
-                assertFalse("the page rings: its call screen shows", MainActivity.current().covered());
-            });
-            Thread.sleep(1500);
-            assertTrue("on the locked phone", locked() && MainActivity.onScreen());
-            // Declined, given up or hung up.
-            phone.runOnMainSync(() -> pageSays(app, false, false));
-            assertTrue("over: the app is behind the lock screen again", soon(() -> !MainActivity.onScreen()));
-            assertTrue(locked());
         } finally {
+            shell("locksettings clear --old 1234");
             shell("wm dismiss-keyguard");
         }
-        Log.i(TAG, "a call on a locked phone: on screen while it rings, the page behind is hidden, gone when it ends");
+        assertTrue("unlocked for the next test", soon(() -> !locked()));
+        Log.i(TAG, "a call on a locked phone: on screen while it rings");
     }
 
     @Test
