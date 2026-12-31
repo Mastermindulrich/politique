@@ -8,7 +8,7 @@ const files = readdirSync("app", { recursive: true }).filter((f) => f.endsWith("
 const tags = (src, name) => src.match(new RegExp(`<${name}\\b[\\s\\S]*?/>`, "g")) ?? [];
 
 test("a photo from another site always has a fallback", () => {
-  const outside = /src=\{(photoUrl\(|link\.image|card\.image)/;
+  const outside = /src=\{(photoUrl\(|photoSrc\(|link\.image|card\.image)/;
   let seen = 0;
   for (const f of files) {
     const src = readFileSync(f, "utf8");

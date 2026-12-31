@@ -6,7 +6,7 @@ import { PageHeader } from "@/app/components/shell/shell";
 import { ShowcaseForm } from "@/app/components/showcase-form";
 import { I } from "@/app/components/ui/icons";
 import { SmartImg } from "@/app/components/ui/smart-img";
-import { coverTone, formatPopulation, KINDS, photoUrl, showcaseBySlug, type Photo, type TownHallShowcase } from "@/lib/communes";
+import { coverTone, formatPopulation, KINDS, photoSrc, photoUrl, showcaseBySlug, type Photo, type TownHallShowcase } from "@/lib/communes";
 import { site } from "@/lib/content";
 import { attachProfiles } from "@/lib/data/people";
 import { formatDate } from "@/lib/i18n";
@@ -86,7 +86,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
       <div className="relative" style={{ background: coverTone(s.district) }}>
         <div className="relative aspect-[16/10] w-full sm:aspect-[16/9]">
           {cover && !lowData && (
-            <SmartImg src={photoUrl(cover, 960)} fallback={null} alt={cover.caption ?? s.name} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+            <SmartImg src={photoSrc(cover, 1080)} fallback={null} alt={cover.caption ?? s.name} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
           )}
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
           {s.photos.length > 1 && !lowData && (
@@ -109,7 +109,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
           {s.photos.slice(1, 9).map((p) => (
             <li key={p.file} className="flex-none snap-start">
               <JumpLink to="photos" className="block h-[74px] w-[104px] overflow-hidden rounded-xl border border-line">
-                <SmartImg src={photoUrl(p, 250)} fallback={<NoPhoto className="h-full" />} alt={p.caption ?? s.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                <SmartImg src={photoSrc(p, 330)} fallback={<NoPhoto className="h-full" />} alt={p.caption ?? s.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
               </JumpLink>
             </li>
           ))}
@@ -221,7 +221,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
               return (
                 <li key={h.t} className="overflow-hidden rounded-2xl border border-line">
                   {p && !lowData && (
-                    <SmartImg src={photoUrl(p, 960)} fallback={null} alt={p.caption ?? h.t} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
+                    <SmartImg src={photoSrc(p, 1080)} fallback={null} alt={p.caption ?? h.t} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
                   )}
                   <div className="p-3.5">
                     <span className={`chip ${KINDS[h.k].tone}`}>{KINDS[h.k][lang]}</span>
@@ -291,7 +291,7 @@ export default async function CommuneShowcasePage({ params }: { params: Promise<
             {s.photos.map((p) => (
               <li key={p.file} className="min-w-0">
                 <a href={p.page} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl border border-line">
-                  <SmartImg src={photoUrl(p, 500)} fallback={<NoPhoto className="aspect-[4/3]" />} alt={p.caption ?? s.name} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover transition-transform duration-300 hover:scale-[1.03]" />
+                  <SmartImg src={photoSrc(p, 640)} fallback={<NoPhoto className="aspect-[4/3]" />} alt={p.caption ?? s.name} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover transition-transform duration-300 hover:scale-[1.03]" />
                 </a>
                 {p.caption && <p className="mt-1.5 text-[13px] font-medium leading-snug">{p.caption}</p>}
                 <Credit p={p} lang={lang} className="block" />
