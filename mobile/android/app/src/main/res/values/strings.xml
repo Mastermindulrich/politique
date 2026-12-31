@@ -15,6 +15,8 @@
     <string name="ch_messages_about">Messages privés</string>
     <string name="ch_general">Activité</string>
     <string name="ch_general_about">Réponses, mentions, élus suivis</string>
+    <string name="call_incoming">Appel entrant</string>
+    <string name="call_connecting">Connexion…</string>
     <string name="call_ongoing_voice">Appel audio en cours</string>
     <string name="call_ongoing_video">Appel vidéo en cours</string>
     <string name="reply">Répondre</string>

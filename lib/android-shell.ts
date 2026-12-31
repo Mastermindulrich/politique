@@ -28,9 +28,11 @@ export type AndroidShell = {
   /**
    * A call is on (or over). Android then keeps the microphone alive behind other apps, shows the
    * call in the status bar with a hang-up button, and lets a video call float in a small window.
+   * `ringing`: the page shows an incoming call (`call`: which one). `small`: the call is a small
+   * window over the rest of the app, which a locked phone must not show. (Both: later builds.)
    * `background` false: the phone refused, the call only lasts while the app is on screen.
    */
-  callState(o: { active: boolean; video?: boolean; name?: string; url?: string }): Promise<{ background: boolean }>;
+  callState(o: { active: boolean; video?: boolean; name?: string; url?: string; ringing?: boolean; call?: string; small?: boolean }): Promise<{ background: boolean }>;
 };
 
 // Boxed: a Capacitor plugin proxy is "thenable", so a promise must never resolve to it directly.

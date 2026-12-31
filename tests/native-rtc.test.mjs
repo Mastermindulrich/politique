@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 
@@ -212,4 +212,31 @@ test("a voice call that becomes a video call moves to the loudspeaker, unless th
   // The service learns that my camera is on, or Android cuts it behind other apps.
   assert.match(svc, /static void cameraChanged\(\)/);
   assert.match(engine, /CallService\.cameraChanged\(\)/);
+});
+
+test("Android: a call over the lock screen stays there while it rings, and only the call shows", () => {
+  const dir = "mobile/android/app/src/main/java/com/politiqueci/app/";
+  const page = read("app/components/call/call-provider.tsx");
+  const shell = read(dir + "PolitiqueShellPlugin.java");
+  const main = read(dir + "MainActivity.java");
+  // The page says that it rings, which call it means, and when the call is small over the rest of the app.
+  assert.match(page, /\{ active: true, video: callPicture, [^}]*call: id, small: mini \} : \{ active: false, ringing, call:/);
+  for (const k of ["ringing", "small"]) assert.match(shell, new RegExp(`getBoolean\\("${k}"`), k);
+  assert.match(shell, /if \(id != null && \(active \|\| ringing\)\) CallNotifier\.cancel\(getContext\(\), id\);/);
+  assert.match(shell, /a\.pageCall\(active, ringing, small\)/);
+  // A page that has just loaded says "no call": only LockCall decides when the lock screen comes back.
+  assert.doesNotMatch(shell, /setShowWhenLocked|lockEnd/);
+  assert.match(main, /lock\.page\(active, ringing\)/);
+  assert.match(main, /postDelayed\(lockWait, LockCall\.WAIT_MS\)/);
+  // Reading everything never silences a ringing call.
+  assert.match(read(dir + "CallNotifier.java"), /putString\("type", "call"\)/);
+  assert.match(read("lib/native.ts"), /type\?: unknown \} \| undefined\)\?\.type === "call"/);
+});
+
+test("Android: a photo with transparent parts is never sent as a JPEG, which turns them black", () => {
+  const dir = "mobile/android/app/src/main/java/com/politiqueci/app/";
+  assert.match(read(dir + "PolitiqueMediaPlugin.java"), /written = Shared\.writePhoto\(bmp, os\);[\s\S]*o\.put\("mime", written\);/);
+  assert.match(read(dir + "ShareQueue.java"), /Shared\.writePhoto\(b, out\)/);
+  for (const f of readdirSync(new URL(`../${dir}`, import.meta.url)).filter((n) => n.endsWith(".java")))
+    if (f !== "Shared.java") assert.doesNotMatch(read(dir + f), /CompressFormat\.JPEG/, `${f}: use Shared.writePhoto`);
 });

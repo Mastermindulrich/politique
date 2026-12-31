@@ -11,6 +11,7 @@ import android.media.AudioAttributes;
 import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.app.Person;
@@ -87,11 +88,12 @@ public final class CallNotifier {
         return PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
     }
 
-    private static PendingIntent activity(Context ctx, String action, String callId, String url, int req) {
+    private static PendingIntent activity(Context ctx, String action, String callId, String url, String caller, int req) {
         Intent i = new Intent(ctx, MainActivity.class)
             .setAction(action)
             .putExtra("call_id", callId)
             .putExtra("url", url)
+            .putExtra("caller", caller)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         return PendingIntent.getActivity(ctx, req, i, piFlags());
     }
@@ -107,8 +109,8 @@ public final class CallNotifier {
         ensureChannel(ctx);
 
         int id = idFor(callId);
-        PendingIntent answer = activity(ctx, ACTION_ANSWER, callId, url, id);
-        PendingIntent show = activity(ctx, ACTION_SHOW, callId, url, id + 1);
+        PendingIntent answer = activity(ctx, ACTION_ANSWER, callId, url, caller, id);
+        PendingIntent show = activity(ctx, ACTION_SHOW, callId, url, caller, id + 1);
         Intent declineIntent = new Intent(ctx, CallActionReceiver.class).setAction(ACTION_DECLINE).putExtra("call_id", callId).putExtra("url", url);
         PendingIntent decline = PendingIntent.getBroadcast(ctx, id + 2, declineIntent, piFlags());
 
@@ -117,6 +119,9 @@ public final class CallNotifier {
         Bitmap face = Shared.circle(Shared.photo(d.get("avatar"), 256, 2500), 192);
         if (face != null) who.setIcon(IconCompat.createWithBitmap(face));
         Person person = who.build();
+        // The page clears the notifications it has read: this says that a ringing call is not one (lib/native.ts).
+        Bundle kind = new Bundle();
+        kind.putString("type", "call");
         NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_politique)
             .setColor(ContextCompat.getColor(ctx, R.color.notificationAccent))
@@ -133,6 +138,7 @@ public final class CallNotifier {
             .setContentIntent(show)
             .setFullScreenIntent(show, true)
             .addPerson(person)
+            .addExtras(kind)
             .setStyle(NotificationCompat.CallStyle.forIncomingCall(person, decline, answer).setIsVideo(video));
         if (Build.VERSION.SDK_INT < 26) {
             b.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE));
@@ -161,6 +167,7 @@ public final class CallNotifier {
     static void over(Context ctx, String callId) {
         markDone(callId);
         cancel(ctx, callId);
+        MainActivity.callOverBeforePickedUp(callId);
     }
 
     /** The page to open for a call, on the same site the app is showing. */

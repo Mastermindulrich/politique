@@ -83,7 +83,7 @@ public class CallsTest {
     }
 
     private static boolean pageSays(Context app, boolean active, boolean video) {
-        return PolitiqueShellPlugin.callState(app, MainActivity.current(), active, video, "Test", "/messages");
+        return PolitiqueShellPlugin.callState(app, MainActivity.current(), active, false, false, video, "Test", "/messages");
     }
 
     /** A voice call to nobody: the signalling address is this phone, where nothing answers. */
@@ -139,12 +139,23 @@ public class CallsTest {
             Thread.sleep(3000);
             assertTrue("still locked", locked());
             assertTrue("the call still shows once the page has loaded", MainActivity.onScreen());
+            phone.runOnMainSync(() -> {
+                assertTrue("and hides the conversation behind it", MainActivity.current().covered());
+                PolitiqueShellPlugin.callState(app, MainActivity.current(), false, true, false, false, "Test", "/messages");
+                assertFalse("the page rings: its call screen shows", MainActivity.current().covered());
+            });
+            Thread.sleep(1500);
+            assertTrue("on the locked phone", locked() && MainActivity.onScreen());
+            // Declined, given up or hung up.
+            phone.runOnMainSync(() -> pageSays(app, false, false));
+            assertTrue("over: the app is behind the lock screen again", soon(() -> !MainActivity.onScreen()));
+            assertTrue(locked());
         } finally {
             shell("locksettings clear --old 1234");
             shell("wm dismiss-keyguard");
         }
         assertTrue("unlocked for the next test", soon(() -> !locked()));
-        Log.i(TAG, "a call on a locked phone: on screen while it rings");
+        Log.i(TAG, "a call on a locked phone: on screen while it rings, the page behind is hidden, gone when it ends");
     }
 
     @Test
