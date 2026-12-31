@@ -164,7 +164,7 @@ jobs:
           ANDROID_VERSION_CODE: ${{ steps.num.outputs.build }}
           APP_VERSION_NAME: ${{ env.ANDROID_APP_VERSION }}
         run: |
-          if ! ./gradlew :app:assembleR8check :app:assembleR8checkAndroidTest -PtestBuildType=r8check --no-daemon; then
+          if ! ./gradlew :app:assembleR8check :app:assembleR8checkAndroidTest -PtestBuildType=r8check --no-daemon --stacktrace; then
             f=app/build/outputs/mapping/r8check/missing_rules.txt
             [ -f "$f" ] && { echo "R8 asks for these rules:"; cat "$f"; }
             exit 1
@@ -215,7 +215,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           echo "POLITIQUE $APP_VERSION_NAME ($ANDROID_VERSION_CODE)"
-          ./gradlew bundleRelease --no-daemon
+          ./gradlew bundleRelease --no-daemon --stacktrace
           # Google Play product requirement (enforced from 2027-02-15): more than 10 MB of DEX
           # code must be at least 25 % optimized/shrunk (R8). The bundle is; its size is printed to follow it.
           dex=$(unzip -l app/build/outputs/bundle/release/app-release.aab | awk '/\.dex$/ {s+=$1} END {print s+0}')
