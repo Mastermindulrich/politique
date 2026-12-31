@@ -11,6 +11,7 @@ import { t as dict } from "@/lib/i18n";
 import type { FeedPost } from "@/lib/types";
 import { PostCard } from "./post/post-card";
 import { leaving } from "./shell/tabs";
+import { useAfterFirstDraw } from "@/lib/use-after-first-draw";
 import { useSafeTransition } from "@/lib/safe-transition";
 
 type Props = {
@@ -42,6 +43,9 @@ const kept = new Map<string, Kept>();
 
 /** A feed seen again after this long starts over, as X does. */
 const LONG_AWAY = 10 * 60_000;
+
+/** More posts than the tallest phone shows at once. */
+const FIRST_SCREEN = 5;
 
 const L = {
   fr: { retry: "Réessayer", failed: "Impossible de charger la suite." },
@@ -79,6 +83,10 @@ export function Feed({ initial, viewerId, lang, lowData, isModerator, showReason
       kept.set(cacheKey, { ...live.current, at: drawnAt.current, scrollY: leaving.y ?? window.scrollY });
     };
   }, [cacheKey]);
+
+  // The posts that fit on the screen first, the rest right behind; all at once when the reader
+  // comes back further down.
+  const whole = useAfterFirstDraw((restored.current?.scrollY ?? 0) > 0);
 
   // Before the first paint, so a feed that comes back is never seen at the top and then jump.
   useIsoLayout(() => {
@@ -152,7 +160,7 @@ export function Feed({ initial, viewerId, lang, lowData, isModerator, showReason
 
   return (
     <div>
-      {posts.map((p) => (
+      {(whole ? posts : posts.slice(0, FIRST_SCREEN)).map((p) => (
         <PostCard key={p.id} post={p} viewerId={viewerId} lang={lang} lowData={lowData} isModerator={isModerator} showReason={showReason} showPinned={showPinned} />
       ))}
       {pending && (
@@ -167,7 +175,7 @@ export function Feed({ initial, viewerId, lang, lowData, isModerator, showReason
           <button type="button" onClick={() => { setFailed(false); more(true); }} className="btn-ghost btn-sm">{l.retry}</button>
         </div>
       )}
-      {!done && !failed && !pending && (
+      {whole && !done && !failed && !pending && (
         <div ref={sentinel} className="flex justify-center py-6">
           <button type="button" onClick={() => more()} className="btn-ghost btn-sm">{t.feed.loadMore}</button>
         </div>

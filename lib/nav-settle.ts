@@ -99,6 +99,10 @@ function busy(key: string): boolean {
 /** A finger was on the screen in the last seconds: what is sent now is the member's doing. */
 export const justTouched = (): boolean => touchedAt > 0 && performance.now() - touchedAt < 10_000;
 
+/** The last move was a step back (or forward), not a tap: the browser puts the scroll place back. */
+let steppedBack = false;
+export const cameBack = (): boolean => steppedBack;
+
 /** Nothing is on its way to or from the server, and no finger is on the screen or just left it. */
 export function quietNow(): boolean {
   if (actions || performance.now() - touchedAt < 300) return false;
@@ -167,6 +171,8 @@ function hook() {
   } as typeof window.fetch;
   const touch = () => (touchedAt = performance.now());
   for (const e of ["pointerdown", "pointerup", "touchmove"]) window.addEventListener(e, touch, { capture: true, passive: true });
+  window.addEventListener("popstate", () => (steppedBack = true), true);
+  window.addEventListener("click", () => (steppedBack = false), true);
   try {
     new PerformanceObserver((list) => {
       for (const e of list.getEntries()) {

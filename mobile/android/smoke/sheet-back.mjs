@@ -49,6 +49,14 @@ const OPEN = `(function () {
     setter.call(el, value);
     el.dispatchEvent(new Event("input", { bubbles: true }));
   }
+  // The date of birth is three lists, each of which reads the other two: one at a time.
+  function choose(part, value) {
+    var el = document.querySelector('select[autocomplete="bday-' + part + '"]');
+    if (!el) return Promise.resolve();
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(el, value);
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return wait(100);
+  }
   function legalButton() {
     var all = document.querySelectorAll("button");
     for (var i = 0; i < all.length; i++) {
@@ -65,7 +73,7 @@ const OPEN = `(function () {
   put(name, "Test Emulateur");
   put(handle, "emu" + Date.now().toString(36).slice(-8));
   put(mail, "emulateur@example.com");
-  return wait(3000).then(function () {
+  return choose("day", "15").then(function () { return choose("month", "6"); }).then(function () { return choose("year", "1990"); }).then(function () { return wait(3000); }).then(function () {
     if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
     return wait(1500);
   }).then(function () {
