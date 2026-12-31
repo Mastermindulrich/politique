@@ -14,6 +14,7 @@ import android.net.Uri;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.Base64;
+import android.os.Build;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -378,5 +379,33 @@ final class Shared {
         Paint.FontMetrics fm = paint.getFontMetrics();
         canvas.drawText(letter, size / 2f, size / 2f - (fm.ascent + fm.descent) / 2f, paint);
         return out;
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Photos written down to be sent
+    // ---------------------------------------------------------------------------------------
+
+    /**
+     * Writes a photo the way it is sent: JPEG, or WebP when parts of it are transparent (a logo, a
+     * sticker). JPEG has no transparency and turned those parts black; the website keeps them with
+     * WebP as well (lib/image-shrink.ts). Returns the type written, null when it could not be.
+     */
+    @SuppressWarnings("deprecation")
+    static String writePhoto(Bitmap photo, OutputStream out) {
+        if (!seeThrough(photo)) return photo.compress(Bitmap.CompressFormat.JPEG, 90, out) ? "image/jpeg" : null;
+        Bitmap.CompressFormat webp = Build.VERSION.SDK_INT >= 30 ? Bitmap.CompressFormat.WEBP_LOSSY : Bitmap.CompressFormat.WEBP;
+        return photo.compress(webp, 90, out) ? "image/webp" : null;
+    }
+
+    /** Many PNG files say they may be transparent and are not (screenshots): this looks at the picture. */
+    static boolean seeThrough(Bitmap photo) {
+        if (!photo.hasAlpha()) return false;
+        int w = photo.getWidth(), h = photo.getHeight();
+        int[] row = new int[w];
+        for (int y = 0; y < h; y += Math.max(1, h / 256)) {
+            photo.getPixels(row, 0, w, 0, y, w, 1);
+            for (int x = 0; x < w; x += Math.max(1, w / 256)) if ((row[x] >>> 24) < 250) return true;
+        }
+        return false;
     }
 }

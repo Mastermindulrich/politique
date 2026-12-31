@@ -46,3 +46,10 @@ test("chat and composer open the review screen for picked photos (not GIFs/video
   assert.match(review, /data-over-call/);
   assert.match(review, /createImageBitmap/);
 });
+
+test("an edited photo with transparent parts is not saved as a JPEG, which turns them black", () => {
+  const src = readFileSync(new URL("../lib/photo-edit.ts", import.meta.url), "utf8");
+  assert.match(src, /toBlob\(ok, seeThrough\(out\) \? "image\/webp" : "image\/jpeg"/);
+  // the name and the type say what the browser really wrote
+  assert.match(src, /type: blob\.type \|\| "image\/jpeg"/);
+});

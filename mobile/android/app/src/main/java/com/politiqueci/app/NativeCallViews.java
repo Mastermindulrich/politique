@@ -75,8 +75,6 @@ final class NativeCallViews implements NativeCallEngine.Video {
         SurfaceViewRenderer v = new SurfaceViewRenderer(host.getContext());
         v.init(engine.egl().getEglBaseContext(), null);
         v.setEnableHardwareScaler(true);
-        // Over the page: drawn above the window (and its web view), below other apps' overlays.
-        v.setZOrderMediaOverlay(layer == 1);
         v.setVisibility(View.GONE);
         v.setClickable(false);
         v.setFocusable(false);
@@ -140,21 +138,21 @@ final class NativeCallViews implements NativeCallEngine.Video {
 
     void layout(@Nullable Slot r, @Nullable Slot l, java.util.Map<String, Slot> g, boolean top, float density) {
         int layer = top ? 1 : 0;
-        place(remote, remoteTrack, r, layer, density, false);
+        // The smaller picture is the one over the other: yours, or theirs after a swap.
+        boolean mineOver = l != null && (r == null || remoteTrack == null || l.w * l.h <= r.w * r.h);
+        place(remote, remoteTrack, r, layer, density, false, l != null && !mineOver);
         boolean any = (r != null && remoteTrack != null) || (l != null && localTrack != null);
         for (java.util.Map.Entry<String, SurfaceViewRenderer[]> e : groupViews.entrySet()) {
             Slot s = g.get(e.getKey());
             VideoTrack t = groupTracks.get(e.getKey());
-            place(e.getValue(), t, s, layer, density, false);
+            place(e.getValue(), t, s, layer, density, false, false);
             if (s != null && t != null) any = true;
         }
-        place(local, localTrack, l, layer, density, true);
-        // The small tile of yourself sits over the others.
-        if (local[layer] != null && local[layer].getVisibility() == View.VISIBLE) local[layer].bringToFront();
+        place(local, localTrack, l, layer, density, true, mineOver);
         clear.webSeeThrough(!top && any);
     }
 
-    private void place(SurfaceViewRenderer[] set, @Nullable VideoTrack track, @Nullable Slot s, int layer, float density, boolean isLocal) {
+    private void place(SurfaceViewRenderer[] set, @Nullable VideoTrack track, @Nullable Slot s, int layer, float density, boolean isLocal, boolean over) {
         // The other layer's renderer lets go of the track.
         SurfaceViewRenderer other = set[1 - layer];
         if (other != null) {
@@ -169,6 +167,7 @@ final class NativeCallViews implements NativeCallEngine.Video {
             return;
         }
         SurfaceViewRenderer v = renderer(set, layer);
+        raise(v, over);
         v.setScalingType(s.fill ? RendererCommon.ScalingType.SCALE_ASPECT_FILL : RendererCommon.ScalingType.SCALE_ASPECT_FIT);
         if (isLocal) v.setMirror(mirrored);
         int[] webAt = new int[2];
@@ -191,6 +190,21 @@ final class NativeCallViews implements NativeCallEngine.Video {
             v.setVisibility(View.VISIBLE);
             track.addSink(v);
         }
+    }
+
+    /**
+     * Each video is a surface of its own, and Android stacks two of the same kind by which came last,
+     * whatever the order of their views: the other person's picture, always the last to arrive, covered
+     * your own. Only the one marked here is above the others. Android reads the mark when the view joins
+     * the screen, so a swap takes it out for an instant.
+     */
+    private static void raise(SurfaceViewRenderer v, boolean over) {
+        if (Boolean.valueOf(over).equals(v.getTag())) return;
+        v.setTag(over);
+        ViewGroup in = (ViewGroup) v.getParent();
+        if (in != null) in.removeView(v);
+        v.setZOrderMediaOverlay(over);
+        if (in != null) in.addView(v);
     }
 
     private void hide(SurfaceViewRenderer[] set) {

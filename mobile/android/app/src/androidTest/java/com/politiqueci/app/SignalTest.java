@@ -282,12 +282,17 @@ public class SignalTest {
         return d;
     }
 
+    /** A busy emulator can take more than a second to put a notification up. */
+    private boolean ringsSoon(String id) throws Exception {
+        for (int i = 0; i < 100 && !ringing(id); i++) Thread.sleep(100);
+        return ringing(id);
+    }
+
     @Test
     public void aRingAfterTheEndStaysSilent() throws Exception {
         String id = UUID.randomUUID().toString();
         CallNotifier.ring(app, ring(id));
-        Thread.sleep(1000);
-        assertTrue("it rings", ringing(id));
+        assertTrue("it rings", ringsSoon(id));
         CallNotifier.over(app, id);
         Thread.sleep(700);
         assertFalse("the caller gave up: silent", ringing(id));
@@ -297,8 +302,7 @@ public class SignalTest {
         assertFalse("a late ring of a call that is over", ringing(id));
         String next = UUID.randomUUID().toString();
         CallNotifier.ring(app, ring(next));
-        Thread.sleep(1000);
-        assertTrue("the next call rings", ringing(next));
+        assertTrue("the next call rings", ringsSoon(next));
         CallNotifier.over(app, next);
         Log.i(TAG, "a ring that arrives after the end stays silent, the next call rings");
     }
