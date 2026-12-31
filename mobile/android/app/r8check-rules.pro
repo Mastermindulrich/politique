@@ -9,6 +9,9 @@
 -keep class androidx.tracing.Trace { *; }
 -keep class kotlin.Lazy { *; }
 -keep class kotlin.LazyKt { *; }
+# ShareTest: photos that take time to open, a sheet left while sending.
+-keep,allowobfuscation class com.politiqueci.app.ShareQueue* { *; }
+-keep,allowobfuscation class com.politiqueci.app.ReplyRules { *; }
 # Lives and calls ended in a hurry (CallsTest).
 -keep,allowobfuscation class com.politiqueci.app.NativeLive* { *; }
 -keep,allowobfuscation class com.politiqueci.app.CallService { *; }

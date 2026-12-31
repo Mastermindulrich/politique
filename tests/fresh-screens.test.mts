@@ -61,3 +61,14 @@ test("an answer with a failed read inside is told from a normal one", () => {
   assert.ok(!holdsServerError('7:E{"digest":"NEXT_REDIRECT;replace;/accueil;307;"}\n'));
   assert.ok(!holdsServerError('7:["$","p",null,{"children":"rien"}]\n'));
 });
+
+test("home draws its first posts before the rest, except where a place in the list is put back", () => {
+  const feed = readFileSync("app/components/feed.tsx", "utf8");
+  assert.match(feed, /useAfterFirstDraw\(\(restored\.current\?\.scrollY \?\? 0\) > 0\)/);
+  // While only the first posts are there, the end of the list is close: it must not ask for more.
+  assert.match(feed, /\{whole && !done && !failed && !pending && \(\s*<div ref=\{sentinel\}/);
+  // What the server sends is whole: readers without scripts and search engines see every post.
+  // Nor is a screen reached by a step back cut short: the place in it would be lost.
+  assert.match(readFileSync("lib/use-after-first-draw.ts", "utf8"), /useState\(\(\) => now \|\| !byTap \|\| cameBack\(\)\)/);
+  assert.match(readFileSync("lib/use-after-first-draw.ts", "utf8"), /useSyncExternalStore\(never, \(\) => true, \(\) => false\)/);
+});

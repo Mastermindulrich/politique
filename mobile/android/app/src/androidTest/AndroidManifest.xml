@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only in the emulator's test package, never in the app. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Another app's photos, slow to come (ShareTest). -->
+        <provider android:name="com.politiqueci.app.SlowPhotos" android:authorities="test.slowphotos" android:exported="true" />
+    </application>
+</manifest>

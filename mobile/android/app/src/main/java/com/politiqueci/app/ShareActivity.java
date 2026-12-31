@@ -31,11 +31,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.nio.charset.StandardCharsets;
 import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -80,6 +76,8 @@ public class ShareActivity extends Activity {
     private View progress;
     private LinearLayout strip;
     private boolean busy;
+    /** The shared photos are still being opened (a large one, or one the phone has to download first). */
+    private boolean opening;
     /** The conversation this sheet sends into, or null when it publishes a post. */
     private String conversation;
     private int maxText = MAX_TEXT;
@@ -279,7 +277,9 @@ public class ShareActivity extends Activity {
                 }
             }
         );
-        showMessage(text.getString(R.string.share_loading));
+        // The feed can be chosen at once; the chats arrive under it.
+        list.addView(feedRow());
+        list.addView(line(text.getString(R.string.share_loading)));
         loadTargets("");
     }
 
@@ -287,37 +287,60 @@ public class ShareActivity extends Activity {
         final int round = ++searchRound;
         Shared.IO.execute(() -> {
             JSONArray found = null;
+            int code = 0;
             try {
                 String path = "/api/app/conversations?limit=60" + (q.isEmpty() ? "" : "&q=" + URLEncoder.encode(q, "UTF-8"));
                 Shared.Response r = Shared.get(this, path, 10000);
+                code = r.code;
                 if (r.code == 200) found = new JSONObject(r.body).optJSONArray("conversations");
             } catch (Exception ignored) {
-                // Shown as an empty list; posting still works.
+                // Said below; posting still works.
             }
             final JSONArray answer = found;
+            final int status = code;
             main.post(() -> {
                 if (isFinishing() || isDestroyed() || round != searchRound) return;
-                drawTargets(answer, q.isEmpty());
+                drawTargets(answer, status, q);
             });
         });
     }
 
-    private void showMessage(String message) {
-        list.removeAllViews();
+    private View feedRow() {
+        return row(null, text.getString(R.string.share_feed), text.getString(R.string.share_feed_hint), null, false);
+    }
+
+    private TextView line(String message) {
         TextView t = new TextView(this);
         t.setText(message);
         t.setTextColor(getColor(R.color.w_ink2));
         t.setTextSize(14);
         t.setPadding(dp(4), dp(12), dp(4), dp(12));
-        list.addView(t);
+        return t;
     }
 
-    private void drawTargets(JSONArray found, boolean withFeed) {
+    private void drawTargets(JSONArray found, int status, String q) {
+        boolean withFeed = q.isEmpty();
         list.removeAllViews();
         // Posting stays one tap away, above the chats.
-        if (withFeed) list.addView(row(null, text.getString(R.string.share_feed), text.getString(R.string.share_feed_hint), null, false));
+        if (withFeed) list.addView(feedRow());
+        if (found == null) {
+            // No answer is not "no chat": said, and one tap asks again.
+            TextView t = line(text.getString(status == 401 ? R.string.share_sign_in_again : R.string.share_chats_failed));
+            t.setMinHeight(dp(48));
+            t.setGravity(Gravity.CENTER_VERTICAL);
+            if (status != 401) {
+                t.setBackgroundResource(R.drawable.share_row);
+                t.setOnClickListener(v -> {
+                    t.setText(text.getString(R.string.share_loading));
+                    t.setOnClickListener(null);
+                    loadTargets(q);
+                });
+            }
+            list.addView(t);
+            return;
+        }
         int shown = 0;
-        for (int i = 0; found != null && i < found.length(); i++) {
+        for (int i = 0; i < found.length(); i++) {
             JSONObject c = found.optJSONObject(i);
             if (c == null) continue;
             String id = c.optString("id", "");
@@ -332,7 +355,7 @@ public class ShareActivity extends Activity {
             list.addView(row(id, name, sub, c.isNull("avatar") ? null : c.optString("avatar", null), group));
             shown++;
         }
-        if (shown == 0 && !withFeed) showMessage(text.getString(R.string.share_none));
+        if (shown == 0 && !withFeed) list.addView(line(text.getString(R.string.share_none)));
     }
 
     /** One row: a face, a name and what it is, and a round tick at the end (Material list item). */
@@ -357,7 +380,8 @@ public class ShareActivity extends Activity {
             Bitmap known = faces.get(id);
             face.setImageBitmap(known != null ? known : Shared.initial(group ? "#" : name, size, getColor(R.color.w_pill), getColor(R.color.w_on_pill)));
             if (known == null && avatar != null) {
-                Shared.IO.execute(() -> {
+                Shared.FACES.execute(() -> {
+                    if (isDestroyed()) return;
                     final Bitmap b = Shared.circle(Shared.photo(avatar, 160, 6000), size);
                     if (b == null) return;
                     main.post(() -> {
@@ -512,6 +536,8 @@ public class ShareActivity extends Activity {
 
         final List<Uri> uris = streams(intent);
         if (uris.isEmpty()) return;
+        // "Send" waits for them: tapped before, it sent the text alone and left the photos behind.
+        opening = true;
         Shared.IO.execute(() -> {
             final List<Bitmap> loaded = new ArrayList<>();
             int unread = 0;
@@ -526,6 +552,7 @@ public class ShareActivity extends Activity {
             final int skipped = unread;
             main.post(() -> {
                 if (isFinishing() || isDestroyed()) return;
+                opening = false;
                 photos.addAll(loaded);
                 drawPhotos();
                 refresh();
@@ -668,9 +695,10 @@ public class ShareActivity extends Activity {
         count.setText(n + "/" + maxText);
         count.setTextColor(n > maxText ? 0xFFD92D20 : getColor(R.color.w_ink2));
         boolean chosen = !chooser || toFeed || !picked.isEmpty();
-        boolean can = Shared.signedIn(this) ? !busy && chosen && n <= maxText && (input.getText().toString().trim().length() > 0 || !photos.isEmpty()) : true;
+        boolean can = Shared.signedIn(this) ? !busy && !opening && chosen && n <= maxText && (input.getText().toString().trim().length() > 0 || !photos.isEmpty()) : true;
         post.setEnabled(can);
         post.setAlpha(can ? 1f : 0.45f);
+        progress.setVisibility(busy || opening ? View.VISIBLE : View.GONE);
     }
 
     private void close() {
@@ -686,23 +714,22 @@ public class ShareActivity extends Activity {
         if (busy) return;
         busy = true;
         error.setVisibility(View.GONE);
-        progress.setVisibility(View.VISIBLE);
         input.setEnabled(false);
         refresh();
-        final String body = input.getText().toString().trim();
+        final ShareQueue.Share share = share();
         final List<Bitmap> send = new ArrayList<>(photos);
+        final android.content.Context app = getApplicationContext();
         Shared.IO.execute(() -> {
-            final int code = upload(body, send);
-            main.post(() -> done(code));
+            final boolean kept = ShareQueue.keep(app, share, send);
+            if (kept && left) ShareQueue.leave(app, sendKey);
+            final ShareQueue.Result r = kept ? ShareQueue.send(app, sendKey) : new ShareQueue.Result(-1);
+            main.post(() -> {
+                // The sheet is gone: said by a notification, or tried again when there is a connection.
+                if (isFinishing() || isDestroyed()) Shared.IO.execute(() -> ShareQueue.settle(app, sendKey, r));
+                else done(share, r);
+            });
         });
     }
-
-    /**
-     * Chats the site could not deliver to although others got the message (/api/app/send answers 200
-     * with { failed: [{ conversation }] }: a member who blocked them, a group they left, the hourly
-     * limit reached halfway). Filled by upload(), read by done().
-     */
-    private final List<String> missed = new ArrayList<>();
 
     /**
      * One key per share sheet: when the answer got lost on a weak network and the member taps again,
@@ -710,104 +737,59 @@ public class ShareActivity extends Activity {
      */
     private final String sendKey = UUID.randomUUID().toString();
 
-    /** The HTTP status, or 0 when the site could not be reached. */
-    private int upload(String body, List<Bitmap> send) {
-        HttpURLConnection c = null;
-        try {
-            final boolean message = conversation != null || (chooser && !toFeed);
-            c = Shared.request(this, message ? "/api/app/send" : "/api/app/share", "POST", 60000);
-            if (c == null) return 401;
-            String boundary = "pq-" + UUID.randomUUID();
-            c.setDoOutput(true);
-            c.setChunkedStreamingMode(64 * 1024);
-            c.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + boundary);
-            try (OutputStream out = c.getOutputStream()) {
-                if (conversation != null) field(out, boundary, "conversation", conversation);
-                else if (message) for (String id : picked) field(out, boundary, "conversation", id);
-                field(out, boundary, "key", sendKey);
-                field(out, boundary, "text", body.length() > maxText ? body.substring(0, maxText) : body);
-                for (int i = 0; i < send.size(); i++) {
-                    Bitmap b = send.get(i);
-                    ByteArrayOutputStream jpeg = new ByteArrayOutputStream();
-                    if (!b.compress(Bitmap.CompressFormat.JPEG, 90, jpeg)) continue;
-                    field(out, boundary, "w" + i, String.valueOf(b.getWidth()));
-                    field(out, boundary, "h" + i, String.valueOf(b.getHeight()));
-                    out.write(("--" + boundary + "\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"photo" + i + ".jpg\"\r\nContent-Type: image/jpeg\r\n\r\n").getBytes(StandardCharsets.UTF_8));
-                    jpeg.writeTo(out);
-                    out.write("\r\n".getBytes(StandardCharsets.UTF_8));
-                }
-                out.write(("--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));
+    private ShareQueue.Share share() {
+        ShareQueue.Share s = new ShareQueue.Share();
+        s.key = sendKey;
+        s.message = conversation != null || (chooser && !toFeed);
+        String body = input.getText().toString().trim();
+        s.text = body.length() > maxText ? body.substring(0, maxText) : body;
+        if (conversation != null) {
+            s.to.add(conversation);
+            s.names.add("");
+        } else if (s.message) {
+            for (String id : picked) {
+                s.to.add(id);
+                s.names.add(names.get(id) == null ? "" : names.get(id));
             }
-            int code = c.getResponseCode();
-            if (code == 200 && message) readMissed(c);
-            return code;
-        } catch (Exception | OutOfMemoryError e) {
-            return 0;
-        } finally {
-            if (c != null) c.disconnect();
         }
+        return s;
     }
 
-    /** Which of the picked chats did not get it, from the answer's "failed" list; unreadable = none. */
-    private void readMissed(HttpURLConnection c) {
-        final List<String> out = new ArrayList<>();
-        try (InputStream in = c.getInputStream()) {
-            ByteArrayOutputStream b = new ByteArrayOutputStream();
-            byte[] buf = new byte[4096];
-            for (int n; (n = in.read(buf)) > 0 && b.size() < 64 * 1024; ) b.write(buf, 0, n);
-            JSONArray failed = new JSONObject(b.toString("UTF-8")).optJSONArray("failed");
-            for (int i = 0; failed != null && i < failed.length(); i++) {
-                JSONObject f = failed.optJSONObject(i);
-                String id = f == null ? null : f.optString("conversation", null);
-                if (id != null && !out.contains(id)) out.add(id);
-            }
-        } catch (Exception ignored) {
-            // Sent; what went where is only a courtesy.
-        }
-        main.post(() -> {
-            missed.clear();
-            missed.addAll(out);
-        });
+    /** Android closes this sheet once it is left (noHistory): what is still on its way goes on without it. */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (!busy) return;
+        left = true;
+        ShareQueue.leave(getApplicationContext(), sendKey);
     }
 
-    private static void field(OutputStream out, String boundary, String name, String value) throws java.io.IOException {
-        out.write(("--" + boundary + "\r\nContent-Disposition: form-data; name=\"" + name + "\"\r\n\r\n" + value + "\r\n").getBytes(StandardCharsets.UTF_8));
+    /** The member left while it was being sent. */
+    private volatile boolean left;
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        // Sent, or given up on: nothing of it stays on the phone.
+        final android.content.Context app = getApplicationContext();
+        if (!busy) Shared.IO.execute(() -> ShareQueue.forget(app, sendKey));
     }
 
-    private void done(int code) {
-        if (isFinishing() || isDestroyed()) return;
+    private void done(ShareQueue.Share share, ShareQueue.Result r) {
         busy = false;
-        progress.setVisibility(View.GONE);
-        if (code == 200) {
+        // The screen was off and is back on: this sheet says how it went, not the job.
+        left = false;
+        ShareQueue.back(this, sendKey);
+        if (r.code == 200) {
             post.performHapticFeedback(Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY);
-            if (conversation != null) Conversations.used(this, conversation);
-            for (String id : picked) if (!missed.contains(id)) Conversations.used(this, id);
-            String said = picked.size() > 1 ? text.getString(R.string.share_sent_many, picked.size()) : text.getString(conversation != null || !picked.isEmpty() ? R.string.share_sent : R.string.share_done);
-            if (!missed.isEmpty() && picked.size() > 1) {
-                // Some chats did not get it: said by name, not hidden behind "sent to 3 chats".
-                List<String> who = new ArrayList<>();
-                for (String id : missed) {
-                    String n = names.get(id);
-                    if (n != null) who.add(n);
-                }
-                int went = Math.max(1, picked.size() - missed.size());
-                said = text.getString(R.string.share_sent_partial, went, picked.size()) + (who.isEmpty() ? "" : " " + text.getString(R.string.share_not_to, String.join(", ", who)));
-            }
-            Toast.makeText(this, said, missed.isEmpty() ? Toast.LENGTH_SHORT : Toast.LENGTH_LONG).show();
+            ShareQueue.used(this, share, r.missed);
+            // Some chats did not get it: said by name, not hidden behind "sent to 3 chats".
+            Toast.makeText(this, ShareQueue.said(text, share, r.missed), r.missed.isEmpty() ? Toast.LENGTH_SHORT : Toast.LENGTH_LONG).show();
             finish();
             return;
         }
         input.setEnabled(true);
-        boolean message = conversation != null || (chooser && !toFeed);
-        int why = code == 0 ? R.string.share_offline
-            : code == 401 ? R.string.share_sign_in_again
-            : code == 403 ? (message ? R.string.share_msg_refused : R.string.share_refused)
-            : code == 409 ? R.string.share_duplicate
-            : code == 422 ? R.string.share_content
-            : code == 429 ? (message ? R.string.share_msg_rate : R.string.share_rate)
-            : message ? R.string.share_msg_failed
-            : R.string.share_failed;
-        error.setText(text.getString(why));
+        error.setText(text.getString(ShareQueue.why(r.code, share.message)));
         error.setVisibility(View.VISIBLE);
         post.performHapticFeedback(Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.REJECT : HapticFeedbackConstants.LONG_PRESS);
         refresh();

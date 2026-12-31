@@ -66,6 +66,8 @@ final class NativeCallViews implements NativeCallEngine.Video {
         NativeLive live = NativeLive.peek();
         if (live != null && live.isOpen()) local(live.localVideo(), live.frontCamera());
         else local(engine.localVideo(), engine.frontCamera());
+        // And in a group call, everyone's: their connections go on, nothing announces their pictures again.
+        for (java.util.Map.Entry<String, VideoTrack> e : engine.groupVideos().entrySet()) group(e.getKey(), e.getValue());
     }
 
     private SurfaceViewRenderer renderer(SurfaceViewRenderer[] set, int layer) {

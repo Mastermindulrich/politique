@@ -138,6 +138,23 @@ final class Notifier {
         }
     }
 
+    /** What the share sheet was still sending when the member left it did not go, or not to everyone (ShareQueue). */
+    static void shareLost(Context ctx, ShareQueue.Share s, String why) {
+        ensureChannels(ctx);
+        String path = !s.message ? "/accueil" : s.to.size() == 1 ? Conversations.path(s.to.get(0)) : "/messages";
+        String tag = "share-" + s.key;
+        NotificationCompat.Builder b = base(ctx, s.message ? CH_MESSAGES : CH_GENERAL, path, "share", tag)
+            .setContentTitle(why)
+            .setCategory(NotificationCompat.CATEGORY_ERROR);
+        // Their words, so they can be sent again.
+        if (!s.text.isEmpty()) b.setContentText(s.text).setStyle(new NotificationCompat.BigTextStyle().bigText(s.text));
+        try {
+            NotificationManagerCompat.from(ctx).notify(tag, 0, b.build());
+        } catch (SecurityException ignored) {
+            // Notifications are switched off for POLITIQUE on this phone.
+        }
+    }
+
     private static Bitmap face(Context ctx, String avatarUrl, String name) {
         Bitmap photo = Shared.circle(Shared.photo(avatarUrl, 256, 4000), 192);
         return photo != null ? photo : Shared.initial(name, 192, ContextCompat.getColor(ctx, R.color.notificationAccent), 0xFFFFFFFF);

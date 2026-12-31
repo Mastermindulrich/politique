@@ -29,6 +29,7 @@ public class PolitiqueRTCPlugin extends Plugin {
     private NativeCallViews views;
     private NativeCallEngine.Events callEvents;
     private NativeLive.Events liveEvents;
+    private Runnable effectsFail;
 
     /** A conversation's bubble is a second page of the app: the call, its events and its pictures stay with the app's own. */
     private boolean inBubble() {
@@ -47,7 +48,7 @@ public class PolitiqueRTCPlugin extends Plugin {
             if ("stopped".equals(data.optString("state")) && views != null) getActivity().runOnUiThread(views::hideAll);
             notifyListeners("live", toJS(data));
         };
-        VideoEffects.get(getContext()).onFail = () -> notifyListeners("effects", new JSObject().put("state", "failed"));
+        VideoEffects.get(getContext()).onFail = effectsFail = () -> notifyListeners("effects", new JSObject().put("state", "failed"));
         views = new NativeCallViews(
             (android.view.ViewGroup) bridge.getWebView().getParent(),
             bridge.getWebView(),
@@ -68,6 +69,8 @@ public class PolitiqueRTCPlugin extends Plugin {
             if (engine.events == callEvents) engine.events = null;
             NativeLive live = NativeLive.get(getContext());
             if (live.events == liveEvents) live.events = null;
+            VideoEffects effects = VideoEffects.get(getContext());
+            if (effects.onFail == effectsFail) effects.onFail = null;
         }
         if (views != null) {
             views.release();

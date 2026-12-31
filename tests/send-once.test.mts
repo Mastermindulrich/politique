@@ -74,8 +74,8 @@ test("every way to publish carries the key, and a second tap waits for the first
   assert.match(composer, /createPost\(\{ \.\.\.post, key: sendKey\.current\.key \}\)/);
   assert.match(composer, /if \(!canPost \|\| sending\.current\) return;\s*sending\.current = true;/);
   assert.match(read("app/api/app/share/route.ts"), /postIdFor\(uid, form\.get\("key"\)\)/);
-  const share = read("mobile/android/app/src/main/java/com/politiqueci/app/ShareActivity.java");
-  assert.match(share, /\n\s*field\(out, boundary, "key", sendKey\);/);
+  const share = read("mobile/android/app/src/main/java/com/politiqueci/app/ShareQueue.java");
+  assert.match(share, /\n\s*field\(out, boundary, "key", s\.key\);/);
 });
 
 test("what has not left is kept on the phone, leaves from any screen, and goes with the account", () => {

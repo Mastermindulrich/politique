@@ -290,6 +290,7 @@ public class PolitiqueShellPlugin extends Plugin {
             WidgetData.clear(ctx);
             Notifier.clearAll(ctx);
             ReplyQueue.clear(ctx);
+            ShareQueue.clear(ctx);
         }
         if (changed || langChanged) {
             Shortcuts.refresh(ctx);
@@ -300,6 +301,7 @@ public class PolitiqueShellPlugin extends Plugin {
         if (changed && token != null && !token.isEmpty()) Conversations.forget(ctx);
         Conversations.syncIfStale(ctx);
         ReplyQueue.resume(ctx);
+        ShareQueue.resume(ctx);
         call.resolve(new JSObject().put("changed", changed));
     }
 

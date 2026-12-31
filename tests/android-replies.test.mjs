@@ -48,7 +48,8 @@ test("the same key travels at every try, and the site keeps one message", () => 
   assert.match(reply, /mine && error\?\.code === TAKEN\) return NextResponse\.json\(\{ ok: true, id: mine/);
   const share = java("ShareActivity");
   assert.match(share, /private final String sendKey = UUID\.randomUUID\(\)\.toString\(\);/);
-  assert.match(share, /field\(out, boundary, "key", sendKey\)/);
+  assert.match(share, /s\.key = sendKey;/);
+  assert.match(java("ShareQueue"), /field\(out, boundary, "key", s\.key\)/);
   assert.match(read("app/api/app/send/route.ts"), /messageIdFor\(uid, cid, form\.get\("key"\)\)/);
 });
 

@@ -86,6 +86,7 @@
     <string name="share_pick">Choisissez une discussion ou votre fil.</string>
     <string name="share_max">5 discussions au maximum à la fois.</string>
     <string name="share_none">Aucune discussion trouvée.</string>
+    <string name="share_chats_failed">Vos discussions n\'ont pas pu être chargées. Touchez pour réessayer.</string>
     <string name="share_loading">Chargement…</string>
     <string name="share_sent_many">Envoyé dans %1$d discussions</string>
     <string name="share_sent_partial">Envoyé : %1$d/%2$d discussions.</string>
