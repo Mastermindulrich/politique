@@ -257,6 +257,14 @@ final class Notifier {
         return n == null ? null : NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(n);
     }
 
+    /** When the newest message shown for this conversation reached the phone; 0 when that cannot be known. */
+    static long newest(Context ctx, String tag) {
+        NotificationCompat.MessagingStyle style = existing(ctx, tag);
+        long at = 0;
+        if (style != null) for (NotificationCompat.MessagingStyle.Message m : style.getMessages()) at = Math.max(at, m.getTimestamp());
+        return at;
+    }
+
     static Notification active(Context ctx, String tag) {
         if (Build.VERSION.SDK_INT < 23) return null;
         try {

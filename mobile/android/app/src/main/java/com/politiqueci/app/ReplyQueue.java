@@ -22,6 +22,9 @@ import org.json.JSONObject;
  * from that key (lib/app-messages.ts, messageIdFor), so a reply whose answer got lost on the way back
  * and is sent again never appears twice.
  *
+ * "Mark as read" waits the same way, and says how far the member had seen: a message that came in
+ * while the phone had no network stays unread (lib/app-messages.ts, markReadFor).
+ *
  * The texts are encrypted like the device token (Shared.seal), left out of backups, tied to the
  * account that typed them, and erased on sign-out.
  */
@@ -39,7 +42,10 @@ public class ReplyQueue extends JobService {
         String account;
         String conversation;
         String tag;
+        /** What was typed; null for "mark as read". */
         String text;
+        /** When the newest message of the notification reached this phone ("mark as read" only). */
+        long seen;
         long at;
     }
 
@@ -49,6 +55,15 @@ public class ReplyQueue extends JobService {
 
     /** Written down before anything is sent. False when nobody is signed in or it could not be kept. */
     static boolean add(Context ctx, String conversation, String tag, String text) {
+        return keep(ctx, conversation, tag, text.length() > 4000 ? text.substring(0, 4000) : text, 0);
+    }
+
+    /** "Mark as read", up to the message that reached this phone at `seen`. */
+    static boolean addRead(Context ctx, String conversation, String tag, long seen) {
+        return keep(ctx, conversation, tag, null, seen);
+    }
+
+    private static boolean keep(Context ctx, String conversation, String tag, String text, long seen) {
         String account = ReplyRules.account(Shared.token(ctx));
         if (account.isEmpty()) return false;
         try {
@@ -56,7 +71,8 @@ public class ReplyQueue extends JobService {
                 .put("account", account)
                 .put("conversation", conversation)
                 .put("tag", tag)
-                .put("text", text.length() > 4000 ? text.substring(0, 4000) : text)
+                .put("text", text)
+                .put("seen", seen)
                 .put("at", System.currentTimeMillis());
             if (!prefs(ctx).edit().putString(UUID.randomUUID().toString(), Shared.seal(o.toString())).commit()) return false;
         } catch (Exception e) {
@@ -79,7 +95,8 @@ public class ReplyQueue extends JobService {
                 r.account = o.getString("account");
                 r.conversation = o.getString("conversation");
                 r.tag = o.getString("tag");
-                r.text = o.getString("text");
+                r.text = o.has("text") ? o.getString("text") : null;
+                r.seen = o.optLong("seen", 0);
                 r.at = o.getLong("at");
                 out.add(r);
             } catch (Exception e) {
@@ -87,8 +104,14 @@ public class ReplyQueue extends JobService {
                 forget(ctx, key);
             }
         }
-        out.sort((a, b) -> Long.compare(a.at, b.at));
+        // The replies first, in the order they were typed: a mark never holds back somebody's words.
+        out.sort((a, b) -> (a.text == null) != (b.text == null) ? (a.text == null ? 1 : -1) : Long.compare(a.at, b.at));
         return out;
+    }
+
+    /** How many replies and "mark as read" still wait to reach the site. */
+    static int size(Context ctx) {
+        return prefs(ctx).getAll().size();
     }
 
     private static void forget(Context ctx, String key) {
@@ -115,12 +138,22 @@ public class ReplyQueue extends JobService {
                     continue;
                 }
                 ReplyRules.Next next = ReplyRules.Next.REFUSED;
-                if (!ReplyRules.tooOld(r.at, System.currentTimeMillis())) {
-                    String body = "{\"conversation\":\"" + r.conversation + "\",\"key\":\"" + r.key + "\",\"text\":" + JSONObject.quote(r.text) + "}";
-                    next = ReplyRules.after(Shared.postJson(ctx, "/api/app/reply", body, TRY_MS).code);
+                long now = System.currentTimeMillis();
+                if (!ReplyRules.tooOld(r.at, now)) {
+                    next = ReplyRules.after(
+                        r.text == null
+                            ? Shared.postJson(ctx, "/api/app/read", ReplyRules.readBody(r.conversation, r.seen, now), TRY_MS).code
+                            : Shared.postJson(ctx, "/api/app/reply", "{\"conversation\":\"" + r.conversation + "\",\"key\":\"" + r.key + "\",\"text\":" + JSONObject.quote(r.text) + "}", TRY_MS).code
+                    );
                 }
                 // Signed out while it was on its way: the shade was cleared, nothing more to say.
                 if (!prefs(ctx).contains(r.key)) continue;
+                if (r.text == null) {
+                    // Its notification went when the member tapped: nothing to show either way.
+                    if (next == ReplyRules.Next.LATER) return false;
+                    forget(ctx, r.key);
+                    continue;
+                }
                 if (next == ReplyRules.Next.LATER) {
                     NotifyActionReceiver.settle(ctx, r.tag, r.text, next);
                     return false;
