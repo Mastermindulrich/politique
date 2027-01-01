@@ -98,6 +98,7 @@ public class ScreensTest {
         AuthReturn.left(app, "https://accounts.google.com/");
         answer();
         assertTrue("a closed app opens on the end of the sign-in", soon(60, () -> pageHas("erreur=fournisseur")));
+        assertFalse("the one-time code stays in the address", soon(1, () -> pageHas("code=")));
         Log.i(TAG, "closed app: sign-in finished by the site");
 
         // Same with the app there but its page gone (the browser took the memory).
