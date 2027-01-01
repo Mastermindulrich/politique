@@ -112,6 +112,13 @@ public class MainActivity extends BridgeActivity {
         Intent launch = getIntent();
         // Android restoring the app after it was put away: the page it had comes back, not the old link.
         String start = savedInstanceState == null || bubble() ? startPath(launch) : null;
+        // The end of a sign-in on an old web view needs LoadGuard, which takes over only once Capacitor
+        // has begun to load its first page: that first page is then the feed, replaced below.
+        String afterGuard = null;
+        if (start != null && start.startsWith("/auth/") && LoadGuard.followsRedirectsItself()) {
+            afterGuard = start;
+            start = null;
+        }
         // A bubble tells the site what it is (lib/native.ts, inBubble), on every start.
         if (bubble()) config = configStartingAt(start == null ? "/messages" : start, " " + BubbleActivity.USER_AGENT);
         else if (start != null) config = configStartingAt(start, "");
@@ -122,7 +129,7 @@ public class MainActivity extends BridgeActivity {
         EdgeToEdge.enable(this);
         // While Capacitor builds its bridge, the page it will load is already on its way (Start.java).
         // The end of a sign-in carries a code that works once: never fetched ahead.
-        boolean once = start != null && start.startsWith("/auth/");
+        boolean once = afterGuard != null || (start != null && start.startsWith("/auth/"));
         if (!bubble()) Start.ahead(this, savedInstanceState == null && !once ? Shared.SITE + (start == null ? "/accueil" : start) : null);
         super.onCreate(savedInstanceState);
         // Only the R8 test build (res values web_inspect, never in a store build): Capacitor turned
@@ -141,6 +148,7 @@ public class MainActivity extends BridgeActivity {
 
         WebView web = bridge.getWebView();
         bridge.setWebViewClient(new LoadGuard(bridge, this::pageStarted, this::rendererGone));
+        if (afterGuard != null) web.loadUrl(Shared.SITE + afterGuard);
         // The page has its own pull-to-refresh; the stretch of a native list would fight it.
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.getSettings().setTextZoom(textZoom(getResources().getConfiguration()));

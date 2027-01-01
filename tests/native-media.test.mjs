@@ -194,7 +194,9 @@ test("Android: a Google or Apple sign-in is finished even when the phone ended t
   assert.match(main, /start\.startsWith\("\/auth\/"\)/);
   // Old web views: the redirect is theirs to follow, or the spent code stays in the address.
   const guard = read(dir + "LoadGuard.java");
-  assert.match(guard, /startsWith\("\/auth\/"\)[\s\S]{0,120}!WebViewFeature\.isFeatureSupported\(WebViewFeature\.DOCUMENT_START_SCRIPT\)/);
+  assert.match(guard, /startsWith\("\/auth\/"\)[\s\S]{0,120}followsRedirectsItself\(\)/);
+  assert.match(guard, /return !WebViewFeature\.isFeatureSupported\(WebViewFeature\.DOCUMENT_START_SCRIPT\)/);
+  assert.match(main, /new LoadGuard\([^\n]*\n\s*if \(afterGuard != null\) web\.loadUrl\(Shared\.SITE \+ afterGuard\);/);
   assert.match(guard, /setInstanceFollowRedirects\(false\)/);
   assert.match(guard, /jar\.setCookie\(url, cookie\)/);
   // The same page, with the same names, as lib/oauth.ts.

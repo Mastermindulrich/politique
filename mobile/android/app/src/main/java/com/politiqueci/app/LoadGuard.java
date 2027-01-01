@@ -1,6 +1,7 @@
 package com.politiqueci.app;
 
 import android.net.Uri;
+import android.util.Log;
 import android.webkit.CookieManager;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceError;
@@ -66,16 +67,22 @@ final class LoadGuard extends BridgeWebViewClient {
         if (
             request.isForMainFrame() && "GET".equals(request.getMethod()) && Shared.siteLink(url) &&
             url.getPath() != null && url.getPath().startsWith("/auth/") &&
-            !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)
+            followsRedirectsItself()
         ) {
             try {
                 String to = redirect(url.toString(), request.getRequestHeaders());
+                Log.i("LoadGuard", "end of a sign-in: " + (to == null ? "no redirect" : "redirect handed to the web view"));
                 if (to != null) return new WebResourceResponse("text/html", "utf-8", new ByteArrayInputStream(goTo(to).getBytes(StandardCharsets.UTF_8)));
             } catch (IOException e) {
                 // No network: Capacitor's own attempt below fails too, and brings the offline page.
             }
         }
         return super.shouldInterceptRequest(view, request);
+    }
+
+    /** True when Capacitor fetches the pages itself (its rule: no document-start scripts). */
+    static boolean followsRedirectsItself() {
+        return !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT);
     }
 
     /** Where the site sends this address, its cookies kept; null when it answers with a page. */
