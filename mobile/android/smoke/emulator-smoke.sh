@@ -744,6 +744,19 @@ if [ -n "$TEST_APK" ]; then
     head -60 "$OUT/effects.txt"
     grep -E "PolitiqueEffects|PolitiqueCamera|AndroidRuntime|DEBUG  |tflite|mediapipe" "$OUT/effects-logcat.txt" | tail -60
   fi
+  # The video player's screen, and a Google or Apple sign-in coming back to an app the phone had closed.
+  note "== The video player, and a sign-in that comes back to a closed app"
+  adb logcat -c
+  timeout 300 adb shell am instrument -w -e class "$PKG.ScreensTest" "$PKG.test/androidx.test.runner.AndroidJUnitRunner" 2>&1 | tr -d '\r' > "$OUT/screens.txt"
+  adb logcat -d > "$OUT/screens-logcat.txt" 2>&1 || true
+  grep -hE "ScreensTest *: " "$OUT/screens-logcat.txt" | sed -E 's/.*ScreensTest *: //' | tee -a "$OUT/summary.txt"
+  if grep -qE '^OK \([0-9]+ tests\)' "$OUT/screens.txt"; then
+    note "$(grep -E '^OK ' "$OUT/screens.txt")"
+  else
+    fail "the video player or the end of a sign-in is not right (screens.txt)"
+    head -60 "$OUT/screens.txt"
+    grep -E "AndroidRuntime|PolitiqueReconnect|LoadGuard|Capacitor" "$OUT/screens-logcat.txt" | tail -30
+  fi
 fi
 
 note "== $FAILS problem(s)"

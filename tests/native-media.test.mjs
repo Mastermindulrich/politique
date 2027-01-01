@@ -169,3 +169,37 @@ test("Android makes a chosen video light before it is sent, says how far it is, 
   assert.match(read("app/components/composer.tsx"), /const canPost = !pending && !uploading && !isPreparing &&/);
   assert.match(read("mobile/android/smoke/emulator-smoke.sh"), /\$PKG\.VideoTest/);
 });
+
+test("Android video player: screen kept on, controls clear of the phone's bars, a cut connection said and mended", () => {
+  const v = read("mobile/android/app/src/main/java/com/politiqueci/app/VideoActivity.java");
+  assert.match(v, /setKeepScreenOn\(p\.getPlayWhenReady\(\) && /);
+  assert.match(v, /getInsetsIgnoringVisibility\(WindowInsetsCompat\.Type\.systemBars\(\)\)/);
+  assert.match(v, /new Reconnect\(this, this::networkBack\)/);
+  assert.match(v, /state != null \? state\.getLong\("at", 0\)/);
+  for (const f of ["values", "values-en"]) {
+    const s = read(`mobile/android/app/src/main/res/${f}/strings.xml`);
+    for (const k of ["video_offline", "video_failed"]) assert.match(s, new RegExp(`name="${k}"`), `${f} lacks ${k}`);
+  }
+});
+
+test("Android: a Google or Apple sign-in is finished even when the phone ended the app behind the browser", () => {
+  const dir = "mobile/android/app/src/main/java/com/politiqueci/app/";
+  const plugin = read(dir + "PolitiqueAuthPlugin.java");
+  // Written down, and the cookie saved, before the browser opens.
+  assert.match(plugin, /AuthReturn\.left\(getContext\(\), url\);\s*try \{ CookieManager\.getInstance\(\)\.flush\(\);[\s\S]*?launchUrl/);
+  const main = read(dir + "MainActivity.java");
+  assert.match(main, /if \(AuthReturn\.is\(data\)\) return AuthReturn\.path\(this, data\);/);
+  assert.match(main, /AuthReturn\.is\(intent\.getData\(\)\) && !signInWaiting\(\)/);
+  // A code works once: never fetched ahead by the web view.
+  assert.match(main, /start\.startsWith\("\/auth\/"\)/);
+  // The same page, with the same names, as lib/oauth.ts.
+  const site = read("lib/oauth.ts");
+  assert.match(site, /\/auth\/confirm\?via=\$\{mode === "link" \? "link" : "oauth"\}&p=\$\{provider\}&next=/);
+  const ret = read(dir + "AuthReturn.java");
+  assert.match(ret, /"\/auth\/confirm\?via="/);
+  const route = read("app/auth/confirm/route.ts");
+  for (const k of ["next", "code", "error", "error_code", "error_description"]) {
+    assert.match(ret, new RegExp(`"${k}"`));
+    assert.match(route, new RegExp(`get\\("${k}"\\)`));
+  }
+});

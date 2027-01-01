@@ -78,7 +78,7 @@
             android:exported="false"
             android:supportsPictureInPicture="true"
             android:resizeableActivity="true"
-            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode" />
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode|navigation|density|fontScale" />
         <activity
             android:name=".BubbleActivity"
             android:label="@string/title_activity_main"

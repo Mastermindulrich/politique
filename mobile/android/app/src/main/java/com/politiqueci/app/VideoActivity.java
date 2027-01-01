@@ -5,15 +5,26 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Pair;
 import android.util.Rational;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
+import androidx.annotation.NonNull;
 import androidx.annotation.OptIn;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.lifecycle.Lifecycle;
 import androidx.media3.common.AudioAttributes;
 import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
+import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.common.VideoSize;
 import androidx.media3.common.util.UnstableApi;
@@ -31,16 +42,23 @@ import androidx.media3.ui.PlayerView;
  * A media session tells Android what is playing: the floating window then carries play/pause
  * (and skip) buttons drawn by the system, and a headset or car button pauses and resumes the
  * video, as in YouTube. Without it the floating window had no controls at all.
+ *
+ * As in those apps too: the phone does not go to sleep while a video plays, the phone's own bars
+ * come and go with the controls (which stay clear of them and of the camera hole), and a video cut
+ * by the network says so and goes on by itself, where it was, once the connection is back.
  */
 public class VideoActivity extends AppCompatActivity {
     private ExoPlayer player;
     private MediaSession session;
     private PlayerView view;
     private Rational ratio = new Rational(16, 9);
+    private Reconnect reconnect;
 
     @OptIn(markerClass = UnstableApi.class)
     @Override
     protected void onCreate(Bundle state) {
+        // Light icons on black, whatever the phone's theme.
+        EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT));
         super.onCreate(state);
         String url = getIntent().getStringExtra("url");
         if (url == null || !url.startsWith("https://")) {
@@ -54,8 +72,13 @@ public class VideoActivity extends AppCompatActivity {
         view.setShowPreviousButton(false);
         view.setFullscreenButtonState(true);
         view.setFullscreenButtonClickListener((full) -> finish());
+        view.setErrorMessageProvider(e -> Pair.create(0, Shared.text(this, network(e) ? R.string.video_offline : R.string.video_failed)));
+        // Media3 gives its message one line of 32 dp: a sentence wraps on a narrow phone or in large text.
+        View message = view.findViewById(androidx.media3.ui.R.id.exo_error_message);
+        if (message != null) message.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT;
         root.addView(view, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
+        bars();
 
         player = new ExoPlayer.Builder(this)
                 .setAudioAttributes(new AudioAttributes.Builder()
@@ -72,7 +95,8 @@ public class VideoActivity extends AppCompatActivity {
             session = null; // the video still plays, only the floating window's buttons are missing
         }
         player.setMediaItem(MediaItem.fromUri(url));
-        long start = getIntent().getLongExtra("time", 0);
+        // Built again by Android (a setting changed, the app was put away): where it was, not the start.
+        long start = state != null ? state.getLong("at", 0) : getIntent().getLongExtra("time", 0);
         if (start > 0) player.seekTo(start);
         player.addListener(new Player.Listener() {
             @Override
@@ -80,6 +104,13 @@ public class VideoActivity extends AppCompatActivity {
                 // Android 12+ decides from these params alone whether leaving the app opens the
                 // floating window: on while the video plays, off once paused or finished.
                 pipParams();
+            }
+
+            @Override
+            public void onEvents(@NonNull Player p, @NonNull Player.Events events) {
+                // Nobody touches the phone during a video: without this its screen went dark after 30 s.
+                int s = p.getPlaybackState();
+                view.setKeepScreenOn(p.getPlayWhenReady() && (s == Player.STATE_READY || s == Player.STATE_BUFFERING));
             }
 
             @Override
@@ -93,8 +124,54 @@ public class VideoActivity extends AppCompatActivity {
             }
         });
         player.prepare();
-        player.play();
+        if (state == null || state.getBoolean("playing", true)) player.play();
         pipParams();
+        reconnect = new Reconnect(this, this::networkBack);
+    }
+
+    /** The phone's bars show with the controls and leave with them; the controls keep clear of them. */
+    @OptIn(markerClass = UnstableApi.class)
+    private void bars() {
+        WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), view);
+        bars.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        view.setControllerVisibilityListener((PlayerView.ControllerVisibilityListener) shown -> {
+            if (shown == View.VISIBLE) bars.show(WindowInsetsCompat.Type.systemBars());
+            else bars.hide(WindowInsetsCompat.Type.systemBars());
+        });
+        View controls = view.findViewById(androidx.media3.ui.R.id.exo_controller);
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            // The same room whether the bars show or not: the controls never jump.
+            Insets bar = insets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.systemBars());
+            Insets hole = insets.getInsets(WindowInsetsCompat.Type.displayCutout());
+            Insets room = Insets.max(bar, hole);
+            if (controls != null) controls.setPadding(room.left, room.top, room.right, room.bottom);
+            return insets;
+        });
+    }
+
+    private static boolean network(PlaybackException e) {
+        return e.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
+            || e.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT;
+    }
+
+    /** The phone reaches the internet again: a video the network had stopped goes on where it was. */
+    private void networkBack() {
+        if (player == null || player.getPlayerError() == null || !network(player.getPlayerError())) return;
+        player.prepare();
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle out) {
+        super.onSaveInstanceState(out);
+        if (player == null) return;
+        out.putLong("at", player.getCurrentPosition());
+        out.putBoolean("playing", player.getPlayWhenReady());
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (reconnect != null) reconnect.start();
     }
 
     private void pipParams() {
@@ -123,6 +200,7 @@ public class VideoActivity extends AppCompatActivity {
 
     @Override
     protected void onStop() {
+        if (reconnect != null) reconnect.stop();
         super.onStop();
         // Closed from the floating window, or left without it: stop the sound.
         if (player != null && !(Build.VERSION.SDK_INT >= 24 && isInPictureInPictureMode())) player.pause();

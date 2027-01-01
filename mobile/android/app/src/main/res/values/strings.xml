@@ -24,6 +24,8 @@
     <string name="mark_read">Marquer comme lu</string>
     <string name="reply_waiting">En attente de connexion. Envoi automatique dès son retour.</string>
     <string name="reply_failed">Non envoyé. Ouvrez POLITIQUE pour réessayer.</string>
+    <string name="video_offline">Connexion perdue. La vidéo reprendra dès son retour.</string>
+    <string name="video_failed">Cette vidéo ne peut pas être lue. Touchez lecture pour réessayer.</string>
     <string name="sc_post">Publier</string>
     <string name="sc_post_long">Publier sur POLITIQUE</string>
     <string name="sc_messages">Messages</string>

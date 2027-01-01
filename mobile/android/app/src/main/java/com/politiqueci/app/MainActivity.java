@@ -33,6 +33,7 @@ import androidx.webkit.WebSettingsCompat;
 import androidx.webkit.WebViewFeature;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.CapConfig;
+import com.getcapacitor.PluginHandle;
 import java.io.InputStream;
 import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
@@ -120,7 +121,9 @@ public class MainActivity extends BridgeActivity {
         // do this by themselves; this makes earlier versions look the same.
         EdgeToEdge.enable(this);
         // While Capacitor builds its bridge, the page it will load is already on its way (Start.java).
-        if (!bubble()) Start.ahead(this, savedInstanceState == null ? Shared.SITE + (start == null ? "/accueil" : start) : null);
+        // The end of a sign-in carries a code that works once: never fetched ahead.
+        boolean once = start != null && start.startsWith("/auth/");
+        if (!bubble()) Start.ahead(this, savedInstanceState == null && !once ? Shared.SITE + (start == null ? "/accueil" : start) : null);
         super.onCreate(savedInstanceState);
         // Only the R8 test build (res values web_inspect, never in a store build): Capacitor turned
         // remote debugging off in super.onCreate since that build is not debuggable; the emulator
@@ -221,6 +224,8 @@ public class MainActivity extends BridgeActivity {
         }
         if (Intent.ACTION_VIEW.equals(action)) {
             Uri data = intent.getData();
+            // Back from Google or Apple, to an app Android had ended meanwhile.
+            if (AuthReturn.is(data)) return AuthReturn.path(this, data);
             return Shared.siteLink(data) && !browserOnly(data) ? Shared.pathOf(data) : null;
         }
         // A notification shown by the phone itself (old builds' format, or the app was force-stopped).
@@ -315,9 +320,21 @@ public class MainActivity extends BridgeActivity {
                 return;
             }
         }
+        if (AuthReturn.is(intent.getData()) && !signInWaiting()) {
+            // The screen was built again while the browser was in front: its page no longer waits.
+            String path = AuthReturn.path(this, intent.getData());
+            super.onNewIntent(new Intent(Intent.ACTION_MAIN));
+            if (path != null) bridge.getWebView().post(() -> bridge.getWebView().loadUrl(origin() + path));
+            return;
+        }
         // Site links reach the page through the App plugin ("appUrlOpen"), sign-in answers through
         // PolitiqueAuthPlugin, tapped notifications through the push plugin.
         super.onNewIntent(intent);
+    }
+
+    private boolean signInWaiting() {
+        PluginHandle auth = bridge.getPlugin("PolitiqueAuth");
+        return auth != null && auth.getInstance() instanceof PolitiqueAuthPlugin && ((PolitiqueAuthPlugin) auth.getInstance()).waiting();
     }
 
     /** The site this build opens (https://www.politique-ci.com unless a test build points elsewhere). */
