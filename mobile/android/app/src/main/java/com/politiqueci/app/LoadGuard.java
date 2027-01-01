@@ -4,6 +4,8 @@ import android.net.Uri;
 import android.util.Log;
 import android.webkit.CookieManager;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ServiceWorkerClient;
+import android.webkit.ServiceWorkerController;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -63,21 +65,37 @@ final class LoadGuard extends BridgeWebViewClient {
      */
     @Override
     public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-        Uri url = request.getUrl();
-        if (
-            request.isForMainFrame() && "GET".equals(request.getMethod()) && Shared.siteLink(url) &&
-            url.getPath() != null && url.getPath().startsWith("/auth/") &&
-            followsRedirectsItself()
-        ) {
-            try {
-                String to = redirect(url.toString(), request.getRequestHeaders());
-                Log.i("LoadGuard", "end of a sign-in: " + (to == null ? "no redirect" : "redirect handed to the web view"));
-                if (to != null) return new WebResourceResponse("text/html", "utf-8", new ByteArrayInputStream(goTo(to).getBytes(StandardCharsets.UTF_8)));
-            } catch (IOException e) {
-                // No network: Capacitor's own attempt below fails too, and brings the offline page.
+        WebResourceResponse r = endOfSignIn(request);
+        return r != null ? r : super.shouldInterceptRequest(view, request);
+    }
+
+    /**
+     * The same for what the site's service worker asks for: on those web views it may not see that it
+     * runs in the app (public/sw.js, IN_APP), and then it fetches every page opened, these included.
+     */
+    void guardServiceWorker() {
+        if (!followsRedirectsItself()) return;
+        ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebResourceRequest request) {
+                WebResourceResponse r = endOfSignIn(request);
+                return r != null ? r : bridge.getLocalServer().shouldInterceptRequest(request);
             }
+        });
+    }
+
+    private static WebResourceResponse endOfSignIn(WebResourceRequest request) {
+        Uri url = request.getUrl();
+        if (!"GET".equals(request.getMethod()) || !Shared.siteLink(url) || url.getPath() == null || !url.getPath().startsWith("/auth/") || !followsRedirectsItself()) return null;
+        try {
+            String to = redirect(url.toString(), request.getRequestHeaders());
+            Log.i("LoadGuard", "end of a sign-in: " + (to == null ? "no redirect" : "redirect handed to the web view"));
+            return to == null ? null : new WebResourceResponse("text/html", "utf-8", new ByteArrayInputStream(goTo(to).getBytes(StandardCharsets.UTF_8)));
+        } catch (IOException e) {
+            // No network: Capacitor's own attempt fails too, and brings the offline page.
+            Log.i("LoadGuard", "end of a sign-in: " + e.getClass().getSimpleName());
+            return null;
         }
-        return super.shouldInterceptRequest(view, request);
     }
 
     /** True when Capacitor fetches the pages itself (its rule: no document-start scripts). */

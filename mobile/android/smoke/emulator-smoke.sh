@@ -755,7 +755,7 @@ if [ -n "$TEST_APK" ]; then
   else
     fail "the video player or the end of a sign-in is not right (screens.txt)"
     head -60 "$OUT/screens.txt"
-    grep -E "AndroidRuntime|PolitiqueReconnect|LoadGuard|Capacitor" "$OUT/screens-logcat.txt" | tail -30
+    grep -E "AndroidRuntime|PolitiqueReconnect|LoadGuard|Capacitor" "$OUT/screens-logcat.txt" | grep -v "Capacitor/Plugin" | cut -c1-400 | head -120
   fi
 fi
 

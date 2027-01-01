@@ -147,7 +147,9 @@ public class MainActivity extends BridgeActivity {
         }
 
         WebView web = bridge.getWebView();
-        bridge.setWebViewClient(new LoadGuard(bridge, this::pageStarted, this::rendererGone));
+        LoadGuard guard = new LoadGuard(bridge, this::pageStarted, this::rendererGone);
+        bridge.setWebViewClient(guard);
+        guard.guardServiceWorker();
         if (afterGuard != null) web.loadUrl(Shared.SITE + afterGuard);
         // The page has its own pull-to-refresh; the stretch of a native list would fight it.
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
