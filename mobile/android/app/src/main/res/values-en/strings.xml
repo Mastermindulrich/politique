@@ -18,6 +18,8 @@
     <string name="mark_read">Mark as read</string>
     <string name="reply_waiting">Waiting for a connection. It will be sent by itself.</string>
     <string name="reply_failed">Not sent. Open POLITIQUE to try again.</string>
+    <string name="video_offline">Connection lost. The video will go on once it is back.</string>
+    <string name="video_failed">This video cannot be played. Tap play to try again.</string>
     <string name="sc_post">Post</string>
     <string name="sc_post_long">Post on POLITIQUE</string>
     <string name="sc_messages">Messages</string>

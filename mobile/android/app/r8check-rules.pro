@@ -29,3 +29,7 @@
 -keep,allowobfuscation class com.politiqueci.app.VideoRules { *; }
 # CallsTest: a page of its own while the phone is locked.
 -keep,allowobfuscation class com.getcapacitor.Bridge { android.webkit.WebView getWebView(); }
+# ScreensTest: the video player's screen, and a sign-in finished after the app was ended.
+-keep,allowobfuscation class com.politiqueci.app.VideoActivity { *; }
+-keep,allowobfuscation class com.politiqueci.app.AuthReturn { *; }
+-keep class androidx.media3.ui.R$* { *; }

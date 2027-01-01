@@ -1,14 +1,27 @@
 package com.politiqueci.app;
 
 import android.net.Uri;
+import android.util.Log;
+import android.webkit.CookieManager;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ServiceWorkerClient;
+import android.webkit.ServiceWorkerController;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import androidx.webkit.WebViewFeature;
 import com.getcapacitor.Bridge;
 import com.getcapacitor.BridgeWebViewClient;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Map;
+import org.json.JSONObject;
 
 /**
  * Decides when the "no connection" page (mobile/www/offline.html) is shown, in place of Capacitor's
@@ -39,6 +52,85 @@ final class LoadGuard extends BridgeWebViewClient {
         super.onPageStarted(view, url, favicon);
         // A fresh page has not said yet whether it is the first screen: back is the app's until it does.
         onPageStarted.run();
+    }
+
+    /**
+     * The end of a sign-in on a phone whose web view was never updated (Android 11's own, for one).
+     *
+     * There Capacitor fetches each page itself, to put its bridge in it, and follows the site's
+     * redirects on the way: the web view showed the page after the sign-in under the address of the
+     * sign-in, one-time code included. Loading that screen again sent the spent code, and the site
+     * answered "sign-in failed" to a member who was signed in. For /auth/ the redirect is given to
+     * the web view instead, as a browser would see it.
+     */
+    @Override
+    public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+        WebResourceResponse r = endOfSignIn(request);
+        return r != null ? r : super.shouldInterceptRequest(view, request);
+    }
+
+    /**
+     * The same for what the site's service worker asks for: on those web views it may not see that it
+     * runs in the app (public/sw.js, IN_APP), and then it fetches every page opened, these included.
+     */
+    void guardServiceWorker() {
+        if (!followsRedirectsItself()) return;
+        ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebResourceRequest request) {
+                WebResourceResponse r = endOfSignIn(request);
+                return r != null ? r : bridge.getLocalServer().shouldInterceptRequest(request);
+            }
+        });
+    }
+
+    private static WebResourceResponse endOfSignIn(WebResourceRequest request) {
+        Uri url = request.getUrl();
+        if (!"GET".equals(request.getMethod()) || !Shared.siteLink(url) || url.getPath() == null || !url.getPath().startsWith("/auth/") || !followsRedirectsItself()) return null;
+        try {
+            String to = redirect(url.toString(), request.getRequestHeaders());
+            Log.i("LoadGuard", "end of a sign-in: " + (to == null ? "no redirect" : "redirect handed to the web view"));
+            return to == null ? null : new WebResourceResponse("text/html", "utf-8", new ByteArrayInputStream(goTo(to).getBytes(StandardCharsets.UTF_8)));
+        } catch (IOException e) {
+            // No network: Capacitor's own attempt fails too, and brings the offline page.
+            Log.i("LoadGuard", "end of a sign-in: " + e.getClass().getSimpleName());
+            return null;
+        }
+    }
+
+    /** True when Capacitor fetches the pages itself (its rule: no document-start scripts). */
+    static boolean followsRedirectsItself() {
+        return !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT);
+    }
+
+    /** Where the site sends this address, its cookies kept; null when it answers with a page. */
+    private static String redirect(String url, Map<String, String> headers) throws IOException {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        try {
+            c.setInstanceFollowRedirects(false);
+            c.setConnectTimeout(30_000);
+            c.setReadTimeout(30_000);
+            for (Map.Entry<String, String> h : headers.entrySet()) c.setRequestProperty(h.getKey(), h.getValue());
+            CookieManager jar = CookieManager.getInstance();
+            String cookies = jar.getCookie(url);
+            if (cookies != null) c.setRequestProperty("Cookie", cookies);
+            int status = c.getResponseCode();
+            for (Map.Entry<String, List<String>> h : c.getHeaderFields().entrySet()) {
+                if ("Set-Cookie".equalsIgnoreCase(h.getKey())) for (String cookie : h.getValue()) jar.setCookie(url, cookie);
+            }
+            jar.flush();
+            String to = c.getHeaderField("Location");
+            if (status < 300 || status > 399 || to == null) return null;
+            String full = new URL(new URL(url), to).toString();
+            return Shared.siteLink(Uri.parse(full)) ? full : null;
+        } finally {
+            c.disconnect();
+        }
+    }
+
+    /** A page that only goes on, and leaves no trace in "back". JSONObject.quote also escapes "</". */
+    static String goTo(String url) {
+        return "<!doctype html><meta name=\"color-scheme\" content=\"light dark\"><script>location.replace(" + JSONObject.quote(url) + ")</script>";
     }
 
     @Override

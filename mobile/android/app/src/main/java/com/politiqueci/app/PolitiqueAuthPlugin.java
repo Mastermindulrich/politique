@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
+import android.webkit.CookieManager;
 import androidx.browser.customtabs.CustomTabsIntent;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -19,7 +20,8 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  * to this plugin, which opens it in a Chrome Custom Tab (the phone's browser, with its Google
  * accounts). The provider sends the person back to com.politiqueci.app://auth?code=…, which
  * Android delivers to MainActivity (intent filter in AndroidManifest.xml) and so to
- * handleOnNewIntent here; the page then finishes the sign-in on the site.
+ * handleOnNewIntent here; the page then finishes the sign-in on the site. When Android ended the
+ * app meanwhile, AuthReturn finishes it without the page.
  */
 @CapacitorPlugin(name = "PolitiqueAuth")
 public class PolitiqueAuthPlugin extends Plugin {
@@ -44,6 +46,10 @@ public class PolitiqueAuthPlugin extends Plugin {
         getBridge().saveCall(call);
         pendingCallId = call.getCallbackId();
         leftForBrowser = false;
+        // Android may end the app while the browser is in front: the sign-in is written down, and the
+        // cookie that goes with it is on the phone's storage before leaving (the web view waits up to 30 s).
+        AuthReturn.left(getContext(), url);
+        try { CookieManager.getInstance().flush(); } catch (RuntimeException ignored) {}
         try {
             new CustomTabsIntent.Builder().setShowTitle(true).build().launchUrl(getActivity(), Uri.parse(url));
         } catch (ActivityNotFoundException e) {
@@ -55,6 +61,11 @@ public class PolitiqueAuthPlugin extends Plugin {
             }
         }
         leftForBrowser = true;
+    }
+
+    /** True while the page that opened the browser is there to take the answer. */
+    boolean waiting() {
+        return pendingCallId != null;
     }
 
     @Override
@@ -84,6 +95,7 @@ public class PolitiqueAuthPlugin extends Plugin {
         PluginCall call = getBridge().getSavedCall(pendingCallId);
         pendingCallId = null;
         leftForBrowser = false;
+        AuthReturn.over(getContext());
         if (call == null) return;
         if (url != null) {
             JSObject out = new JSObject();
