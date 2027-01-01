@@ -5,6 +5,8 @@ import { z } from "zod";
 import { communeById } from "@/lib/ci-geo";
 import { ALERT_KINDS, ALERT_LEVELS, DOC_TYPES, OPPORTUNITY_KINDS, REPORT_CATEGORIES } from "@/lib/everyday";
 import { fetchPharmacyWeek, storeWeek } from "@/lib/pharmacy-import";
+import { currentPrices } from "@/lib/data/everyday";
+import { monthRange, monthSource } from "@/lib/price-month";
 import { isSiteMedia } from "@/lib/site-media";
 import { createClient, getViewer } from "@/lib/supabase/server";
 
@@ -175,6 +177,36 @@ export async function savePrice(input: z.input<typeof priceSchema>): Promise<Res
     product: d.product, label: d.label, unit: d.unit, price_fcfa: d.price, valid_from: d.validFrom, valid_to: d.validTo ?? null,
     source_label: d.sourceLabel, source_url: d.sourceUrl ?? null,
   }, { onConflict: "product,valid_from" });
+  if (error) return { ok: false, error: error.message };
+  revalidatePath("/ma-commune/prix");
+  revalidatePath("/ma-commune");
+  return { ok: true };
+}
+
+const monthSchema = z.object({
+  month: z.string().regex(/^20\d{2}-(0[1-9]|1[0-2])$/),
+  prices: z.array(z.object({ product: z.string().regex(/^[a-z0-9_]{2,40}$/), price: z.number().positive().max(10_000_000) })).min(1).max(30),
+  media: z.string().trim().min(2).max(24),
+  sourceUrl: z.string().trim().max(500).regex(/^https:\/\//),
+});
+/**
+ * The whole monthly list in one go. One insert for all the products: members are told once, and
+ * the page never shows half of a month. Names and units are the ones already stored.
+ */
+export async function saveMonthPrices(input: z.input<typeof monthSchema>): Promise<Result> {
+  const v = await member();
+  if (!v.is_moderator && !v.is_admin && !v.is_owner) return { ok: false, error: "forbidden" };
+  const p = monthSchema.safeParse(input);
+  if (!p.success) return { ok: false, error: "invalid" };
+  const d = p.data;
+  const supabase = await createClient();
+  const known = new Map((await currentPrices(supabase)).map((x) => [x.product, x]));
+  if (new Set(d.prices.map((x) => x.product)).size !== d.prices.length || d.prices.some((x) => !known.has(x.product))) return { ok: false, error: "invalid" };
+  const { from, to } = monthRange(d.month);
+  const { error } = await supabase.from("price_notices").upsert(d.prices.map((x) => ({
+    product: x.product, label: known.get(x.product)!.label, unit: known.get(x.product)!.unit, price_fcfa: x.price,
+    valid_from: from, valid_to: to, source_label: monthSource(d.media, d.month), source_url: d.sourceUrl,
+  })), { onConflict: "product,valid_from" });
   if (error) return { ok: false, error: error.message };
   revalidatePath("/ma-commune/prix");
   revalidatePath("/ma-commune");
