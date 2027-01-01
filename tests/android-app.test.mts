@@ -266,6 +266,21 @@ test("the settings screen does not read the app flag while it is first drawn", (
   assert.match(settings, /useSyncExternalStore\(noStore, isNativeApp, \(\) => false\)/);
 });
 
+test("mark as read on a notification is never lost, and never covers a message not seen", () => {
+  const dir = "mobile/android/app/src/main/java/com/politiqueci/app";
+  const receiver = read(`${dir}/NotifyActionReceiver.java`);
+  // Written down like a reply, never one try and gone; one way to let the button go in time.
+  assert.doesNotMatch(receiver, /postJson/);
+  assert.match(receiver, /ReplyQueue\.addRead\(ctx, conversation, tag, seen\)/);
+  assert.ok(receiver.indexOf("Notifier.newest(ctx, tag)") < receiver.indexOf(".cancel(tag, 0)"), "asked before the notification goes");
+  assert.equal(receiver.match(/goAsync\(\)/g)?.length, 1);
+  // The phone says how long ago, the site reads it.
+  assert.match(read(`${dir}/ReplyRules.java`), /\\"ago\\":/);
+  assert.match(read("app/api/app/read/route.ts"), /markReadFor\(db, uid, body\.cid, seen\.ago\)/);
+  // The emulator presses the real button with the network cut.
+  assert.match(read("mobile/android/smoke/emulator-smoke.sh"), /\$PKG\.QueueTest/);
+});
+
 test("every address the native code calls is a route of the site, with the method it uses", () => {
   const dir = "mobile/android/app/src/main/java/com/politiqueci/app";
   const java = ["CallActionReceiver", "Conversations", "Notifier", "NotifyActionReceiver", "ReplyQueue", "ShareActivity", "ShareQueue", "WidgetData"].map((f) => read(`${dir}/${f}.java`)).join("\n");

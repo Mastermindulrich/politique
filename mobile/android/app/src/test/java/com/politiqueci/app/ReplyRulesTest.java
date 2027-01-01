@@ -43,6 +43,16 @@ public class ReplyRulesTest {
     }
 
     @Test
+    public void markAsReadSaysHowFarTheMemberHadSeen() {
+        long seen = 1_800_000_000_000L;
+        assertEquals("{\"conversation\":\"c\",\"ago\":3600000}", ReplyRules.readBody("c", seen, seen + 3_600_000L));
+        // The phone's clock was set back meanwhile: now, never a time to come.
+        assertEquals("{\"conversation\":\"c\",\"ago\":0}", ReplyRules.readBody("c", seen, seen - 5));
+        // The notification could not be read back.
+        assertEquals("{\"conversation\":\"c\"}", ReplyRules.readBody("c", 0, seen));
+    }
+
+    @Test
     public void theAccountIsReadFromTheTokenWhateverItsExpiry() {
         String uid = "11111111-1111-4111-8111-111111111111";
         assertEquals(uid, ReplyRules.account("pq1." + uid + ".1800000000.abc"));

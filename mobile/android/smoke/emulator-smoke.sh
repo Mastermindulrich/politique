@@ -744,6 +744,22 @@ if [ -n "$TEST_APK" ]; then
     head -60 "$OUT/effects.txt"
     grep -E "PolitiqueEffects|PolitiqueCamera|AndroidRuntime|DEBUG  |tflite|mediapipe" "$OUT/effects-logcat.txt" | tail -60
   fi
+  # "Mark as read" on a notification with the network cut: on its own, since it takes the connection away.
+  note "== Mark as read on a notification, without a connection"
+  adb logcat -c
+  timeout 240 adb shell am instrument -w -e class "$PKG.QueueTest" "$PKG.test/androidx.test.runner.AndroidJUnitRunner" 2>&1 | tr -d '\r' > "$OUT/queue.txt"
+  adb logcat -d > "$OUT/queue-logcat.txt" 2>&1 || true
+  adb shell svc wifi enable > /dev/null 2>&1 || true
+  adb shell svc data enable > /dev/null 2>&1 || true
+  grep -hE "QueueTest *: " "$OUT/queue-logcat.txt" | sed -E 's/.*QueueTest *: //' | tee -a "$OUT/summary.txt"
+  if grep -qE '^OK \([0-9]+ tests?\)' "$OUT/queue.txt"; then
+    note "$(grep -E '^OK ' "$OUT/queue.txt")"
+  else
+    fail "mark as read was lost without a connection (queue.txt)"
+    head -60 "$OUT/queue.txt"
+    grep -E "AndroidRuntime|QueueTest" "$OUT/queue-logcat.txt" | cut -c1-400 | head -60
+  fi
+
   # The video player's screen, and a Google or Apple sign-in coming back to an app the phone had closed.
   note "== The video player, and a sign-in that comes back to a closed app"
   adb logcat -c

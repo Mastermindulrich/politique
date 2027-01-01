@@ -33,3 +33,6 @@
 -keep,allowobfuscation class com.politiqueci.app.VideoActivity { *; }
 -keep,allowobfuscation class com.politiqueci.app.AuthReturn { *; }
 -keep class androidx.media3.ui.R$* { *; }
+# QueueTest: "Mark as read" without a connection.
+-keep,allowobfuscation class com.politiqueci.app.ReplyQueue* { *; }
+-keep,allowobfuscation class com.politiqueci.app.Notifier { *; }

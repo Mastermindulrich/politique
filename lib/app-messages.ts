@@ -100,23 +100,56 @@ export async function canSend(db: SupabaseClient, uid: string, cid: string): Pro
   return null;
 }
 
+/** Longer than any phone keeps a mark waiting (24 h, ReplyRules.KEEP_MS): an older one means nothing. */
+const MAX_AGO = 30 * 24 * 60 * 60 * 1000;
+
+/**
+ * How long ago the member saw the newest message of the notification they marked as read, in
+ * milliseconds. Measured by the phone (no two clocks to agree). Null when it does not say: now.
+ */
+export function readAgo(body: unknown): { ago: number | null } | Refusal {
+  const ago = (body && typeof body === "object" ? body : {}) as { ago?: unknown };
+  if (ago.ago === undefined || ago.ago === null) return { ago: null };
+  if (typeof ago.ago !== "number" || !Number.isFinite(ago.ago) || ago.ago > MAX_AGO) return { status: 400, error: "invalid" };
+  return { ago: Math.max(0, ago.ago) };
+}
+
 /**
  * The member read the conversation: the same marks as opening it (markRead, lib/data/messages.ts).
  * The read receipt only when the member sends them (profiles.read_receipts, 0017).
+ *
+ * With `ago` the conversation is read up to what the notification showed, as WhatsApp does, and not
+ * up to now: on a weak network the mark arrives later, and a message sent in between was never seen.
+ * It never goes back either: what was read since stays read.
+ *
+ * "unavailable" when the database did not answer: the phone keeps the mark and tries again.
  */
-export async function markReadFor(db: SupabaseClient, uid: string, cid: string): Promise<boolean> {
-  const { data: p } = await db.from("profiles").select("read_receipts").eq("id", uid).maybeSingle();
+export async function markReadFor(db: SupabaseClient, uid: string, cid: string, ago: number | null = null): Promise<"ok" | "not_member" | "unavailable"> {
+  const { data: p, error: unknown } = await db.from("profiles").select("read_receipts").eq("id", uid).maybeSingle();
+  // Not known whether this member sends read receipts: never sent by guess.
+  if (unknown) return "unavailable";
   const receipts = (p as { read_receipts?: boolean } | null)?.read_receipts !== false;
-  const now = new Date().toISOString();
-  const { data, error } = await db
+  const at = new Date(Date.now() - (ago ?? 0)).toISOString();
+  let update = db
     .from("conversation_members")
-    .update(receipts ? { last_read_at: now, marked_unread: false, read_receipt_at: now } : { last_read_at: now, marked_unread: false })
+    .update(receipts ? { last_read_at: at, marked_unread: false, read_receipt_at: at } : { last_read_at: at, marked_unread: false })
     .eq("conversation_id", cid)
-    .eq("user_id", uid)
-    .select("user_id");
-  if (error) console.error("app-read refused", error.code, error.message);
+    .eq("user_id", uid);
+  if (ago !== null) update = update.or(`last_read_at.is.null,last_read_at.lt.${at}`);
+  const { data, error } = await update.select("user_id");
+  if (error) {
+    console.error("app-read refused", error.code, error.message);
+    return "unavailable";
+  }
+  if (!(data ?? []).length) {
+    if (ago === null) return "not_member";
+    // Nothing written: not a member, or already read further than this.
+    const { data: mine, error: unread } = await db.from("conversation_members").select("user_id").eq("conversation_id", cid).eq("user_id", uid).maybeSingle();
+    if (unread) return "unavailable";
+    if (!mine) return "not_member";
+  }
   await db.rpc("mark_delivered", { cid, who: uid });
-  return !error && (data ?? []).length > 0;
+  return "ok";
 }
 
 /**

@@ -15,8 +15,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 /**
  * "Reply" and "Mark as read" on a message notification, without opening the app. Both go to the
  * site with the device token (app/api/app/reply and app/api/app/read), which checks everything the
- * app itself would: still a member of the conversation, not blocked, messages switched on. A reply
- * that cannot go now waits in ReplyQueue and goes by itself when the connection is back.
+ * app itself would: still a member of the conversation, not blocked, messages switched on. What
+ * cannot go now waits in ReplyQueue and goes by itself when the connection is back.
  */
 public class NotifyActionReceiver extends BroadcastReceiver {
 
@@ -29,14 +29,11 @@ public class NotifyActionReceiver extends BroadcastReceiver {
         if (conversation == null || tag == null || !conversation.matches("[0-9a-fA-F-]{36}")) return;
 
         if (Notifier.ACTION_READ.equals(intent.getAction())) {
+            // How far the member had seen, asked before the notification goes.
+            final long seen = Notifier.newest(ctx, tag);
             NotificationManagerCompat.from(ctx).cancel(tag, 0);
-            final PendingResult pending = goAsync();
-            Shared.IO.execute(() -> {
-                try {
-                    Shared.postJson(ctx, "/api/app/read", "{\"conversation\":\"" + conversation + "\"}", 8000);
-                } finally {
-                    pending.finish();
-                }
+            work(() -> {
+                if (ReplyQueue.addRead(ctx, conversation, tag, seen)) ReplyQueue.flush(ctx);
             });
             return;
         }
@@ -48,10 +45,19 @@ public class NotifyActionReceiver extends BroadcastReceiver {
             settle(ctx, tag, null, ReplyRules.Next.REFUSED);
             return;
         }
+        work(() -> {
+            if (ReplyQueue.add(ctx, conversation, tag, text)) ReplyQueue.flush(ctx);
+            else settle(ctx, tag, text, ReplyRules.Next.REFUSED);
+        });
+    }
+
+    /**
+     * Android gives a notification's button about ten seconds. A slow network can take longer (or
+     * another reply is on its way first): the button is let go in time, the sending carries on, and
+     * the job set by ReplyQueue finishes it should Android stop the app.
+     */
+    private void work(Runnable what) {
         final PendingResult pending = goAsync();
-        // Android gives a notification's button about ten seconds. A slow network can take longer (or
-        // another reply is on its way first): the button is let go in time, the sending carries on, and
-        // the job set by ReplyQueue finishes it should Android stop the app.
         final AtomicBoolean finished = new AtomicBoolean();
         final Runnable letGo = () -> {
             if (finished.compareAndSet(false, true)) pending.finish();
@@ -59,8 +65,7 @@ public class NotifyActionReceiver extends BroadcastReceiver {
         new Handler(Looper.getMainLooper()).postDelayed(letGo, 9000);
         Shared.IO.execute(() -> {
             try {
-                if (ReplyQueue.add(ctx, conversation, tag, text)) ReplyQueue.flush(ctx);
-                else settle(ctx, tag, text, ReplyRules.Next.REFUSED);
+                what.run();
             } finally {
                 letGo.run();
             }

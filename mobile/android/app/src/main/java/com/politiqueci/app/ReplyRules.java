@@ -32,6 +32,14 @@ final class ReplyRules {
         return now - typedAt > KEEP_MS;
     }
 
+    /**
+     * "Mark as read" up to the message that reached this phone at `seen`. Said as a length of time, so
+     * the phone's clock need not agree with the site's. 0: not known, the site reads up to now.
+     */
+    static String readBody(String conversation, long seen, long now) {
+        return "{\"conversation\":\"" + conversation + "\"" + (seen > 0 ? ",\"ago\":" + Math.max(0, now - seen) : "") + "}";
+    }
+
     /** The account a device token stands for ("pq1.<user id>.<expiry>.<signature>"), or "". */
     static String account(String token) {
         if (token == null) return "";

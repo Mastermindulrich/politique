@@ -114,7 +114,7 @@ assert.equal(await m.canSend(fake(group("admin", true)), ME, CID), null);
   const db = fake(base({
     conversation_members: (q) => { if (q.op === "update") updates.push(q); return { data: [{ user_id: ME }] }; },
   }));
-  assert.equal(await m.markReadFor(db, ME, CID), true);
+  assert.equal(await m.markReadFor(db, ME, CID), "ok");
   const u = updates[0];
   assert.equal(u.values.marked_unread, false);
   assert.ok(u.values.last_read_at && u.values.read_receipt_at, "receipt written when the member sends them");
@@ -131,7 +131,40 @@ assert.equal(await m.canSend(fake(group("admin", true)), ME, CID), null);
   assert.equal(updates[0].values.read_receipt_at, undefined, "no receipt when they are off");
 }
 // Not a member: nothing updated, refused.
-assert.equal(await m.markReadFor(fake(base({ conversation_members: () => ({ data: [] }) })), ME, CID), false);
+assert.equal(await m.markReadFor(fake(base({ conversation_members: () => ({ data: [] }) })), ME, CID), "not_member");
+// The database did not answer: the phone must try again, not hear "not a member" and forget the mark.
+{
+  const down = { data: null, error: { code: "57014", message: "timeout" } };
+  assert.equal(await m.markReadFor(fake(base({ conversation_members: () => down })), ME, CID), "unavailable");
+  const db = fake(base({ profiles: () => down }));
+  assert.equal(await m.markReadFor(db, ME, CID), "unavailable");
+  assert.ok(!db.log.some((q) => q.op === "update"), "no read receipt by guess when the member's choice is not known");
+}
+
+// ---- mark read later: up to what the notification showed, never further, never back ----
+assert.deepEqual(m.readAgo({ conversation: CID }), { ago: null });
+assert.deepEqual(m.readAgo({ ago: 90_000 }), { ago: 90_000 });
+assert.deepEqual(m.readAgo({ ago: -5 }), { ago: 0 }, "a phone whose clock was set back");
+for (const bad of ["1", {}, [], true, Infinity, 1e15]) assert.deepEqual(m.readAgo({ ago: bad }), { status: 400, error: "invalid" });
+{
+  const updates = [];
+  const db = fake(base({
+    conversation_members: (q) => { if (q.op === "update") updates.push(q); return { data: [{ user_id: ME }] }; },
+  }));
+  const before = Date.now();
+  assert.equal(await m.markReadFor(db, ME, CID, 3_600_000), "ok");
+  const at = Date.parse(updates[0].values.last_read_at);
+  assert.ok(at >= before - 3_600_000 && at <= Date.now() - 3_600_000, "a message sent during that hour stays unread");
+  assert.equal(updates[0].values.read_receipt_at, updates[0].values.last_read_at, "its sender does not see it as read either");
+  const or = updates[0].filters.find((f) => f[0] === "or")[1];
+  assert.equal(or, `last_read_at.is.null,last_read_at.lt.${updates[0].values.last_read_at}`);
+}
+{
+  // Opened in the app since: nothing to write, and that is not a refusal.
+  const since = (mine) => base({ conversation_members: (q) => (q.op === "update" ? { data: [] } : { data: mine }) });
+  assert.equal(await m.markReadFor(fake(since({ user_id: ME })), ME, CID, 60_000), "ok");
+  assert.equal(await m.markReadFor(fake(since(null)), ME, CID, 60_000), "not_member");
+}
 
 // ---- badge ----
 {
