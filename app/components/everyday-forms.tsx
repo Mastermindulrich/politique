@@ -8,7 +8,7 @@ import {
   REPORT_CATEGORIES, REPORT_LABEL, type DocType, type ReportCategory,
 } from "@/lib/everyday";
 import {
-  cancelAlert, createReportOrIdea, deleteReminder, importPharmacies, publishAlert, saveReminder, savePrice,
+  cancelAlert, createReportOrIdea, deleteReminder, importPharmacies, publishAlert, saveMonthPrices, saveReminder, savePrice,
 } from "@/lib/everyday-actions";
 import { prepareImage } from "@/lib/image-shrink";
 import { uploadDisplayCopy } from "@/lib/display-copy";
@@ -215,13 +215,55 @@ export function PharmacyImport({ lang }: { lang: Lang }) {
 }
 
 // --- Official prices (moderators) ------------------------------------------------------------------
+/**
+ * The ministry's monthly list, all products at once. It opens with last month's prices, because
+ * most months change none or one: only what changed is typed, and each change is shown before saving.
+ */
+export function MonthPricesForm({ lang, month, last }: { lang: Lang; month: string; last: { product: string; label: string; price: number }[] }) {
+  const fr = lang === "fr";
+  const { pending, error, run } = useSubmit();
+  const [typed, setTyped] = useState<Record<string, string>>({});
+  const [media, setMedia] = useState("");
+  const [sourceUrl, setSourceUrl] = useState("");
+  const name = new Date(`${month}-01T12:00:00Z`).toLocaleDateString(fr ? "fr-FR" : "en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  const value = (p: { product: string; price: number }) => typed[p.product] ?? String(p.price);
+  const num = (v: string) => Number(v.replace(/\s/g, "").replace(",", "."));
+  return (
+    <Reveal label={fr ? `Saisir les prix de ${name}` : `Enter ${name} prices`} signedIn>
+      {(close) => (
+        <form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); run(() => saveMonthPrices({ month, media, sourceUrl, prices: last.map((p) => ({ product: p.product, price: num(value(p)) })) }), close); }}>
+          <p className="text-[13px] leading-relaxed text-muted">{fr ? `Les derniers prix connus sont déjà remplis. Corrigez seulement ce qui change en ${name}.` : `The last known prices are filled in. Only correct what changes in ${name}.`}</p>
+          <ul className="grid gap-2">
+            {last.map((p) => {
+              const diff = num(value(p)) - p.price;
+              return (
+                <li key={p.product}>
+                  <label className="flex items-center gap-3">
+                    <span className="min-w-0 flex-1 text-[14.5px] font-semibold">{p.label}</span>
+                    <span aria-live="polite" className={`text-[12.5px] font-semibold tabular-nums ${diff ? "text-orange" : "text-muted"}`}>{diff ? `${diff > 0 ? "+" : "−"}${Math.abs(diff).toLocaleString(fr ? "fr-FR" : "en-US")}` : fr ? "inchangé" : "unchanged"}</span>
+                    <input className="input !w-28 flex-none text-right tabular-nums" required inputMode="decimal" pattern="[0-9\s]+([.,][0-9]+)?" value={value(p)} onChange={(e) => setTyped({ ...typed, [p.product]: e.target.value })} />
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+          <label><span className="label">{fr ? "Média qui publie la liste" : "Outlet that published the list"}</span><input className="input" required minLength={2} maxLength={24} value={media} onChange={(e) => setMedia(e.target.value)} placeholder="Fratmat, AIP, Koaci" /></label>
+          <label><span className="label">{fr ? "Lien de l'article" : "Link to the article"}</span><input className="input" type="url" required pattern="https://.*" value={sourceUrl} onChange={(e) => setSourceUrl(e.target.value)} /></label>
+          <FormActions pending={pending} error={error} submit={fr ? `Publier ${last.length} prix` : `Publish ${last.length} prices`} onCancel={close} lang={lang} />
+        </form>
+      )}
+    </Reveal>
+  );
+}
+
+/** One price alone: a new product, or a correction. */
 export function PriceForm({ lang }: { lang: Lang }) {
   const fr = lang === "fr";
   const { pending, error, run } = useSubmit();
   const [f, setF] = useState({ product: "super", label: "Super sans plomb", unit: "litre", price: "", validFrom: "", validTo: "", sourceLabel: "", sourceUrl: "" });
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
   return (
-    <Reveal label={fr ? "Saisir un prix officiel" : "Enter an official price"} signedIn>
+    <Reveal label={fr ? "Ajouter ou corriger un seul prix" : "Add or correct a single price"} signedIn>
       {(close) => (
         <form className="grid gap-2 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); run(() => savePrice({ ...f, price: Number(f.price.replace(",", ".")) }), close); }}>
           <label><span className="label">{fr ? "Code produit" : "Product code"}</span><input className="input" required pattern="[a-z0-9_]{2,40}" value={f.product} onChange={set("product")} /></label>

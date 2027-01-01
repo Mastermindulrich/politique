@@ -1,22 +1,13 @@
 import type { Metadata } from "next";
 import { cache } from "react";
 import { SourceNote, fcfa } from "@/app/components/everyday";
-
-const MONTHS: Record<string, string> = { janvier: "January", "février": "February", mars: "March", avril: "April", mai: "May", juin: "June", juillet: "July", "août": "August", septembre: "September", octobre: "October", novembre: "November", "décembre": "December" };
-
-/** "Arrêté du ministère des Mines, du Pétrole et de l'Énergie, 30 novembre 2026", for English readers. */
-function priceSource(label: string, lang: "fr" | "en") {
-  if (lang !== "en" || !label) return label;
-  return label
-    .replace(/^Arrêtés? (?:interministériels? )?du ministère des Mines, du Pétrole et de l'Énergie/, "Order of the Ministry of Mines, Petroleum and Energy")
-    .replace(/(\d{1,2})(?:er)? (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) (\d{4})/g, (_, d, m, y) => `${d} ${MONTHS[m]} ${y}`);
-}
 import { PriceTrend, priceSteps } from "@/app/components/price-trend";
-import { PriceForm } from "@/app/components/everyday-forms";
+import { MonthPricesForm, PriceForm } from "@/app/components/everyday-forms";
 import { Empty, PageHeader } from "@/app/components/shell/shell";
 import { currentPrices, priceHistory } from "@/lib/data/everyday";
 import { formatDate } from "@/lib/i18n";
 import { noticeOver, priceMeta, PRICES_PATH } from "@/lib/price-meta";
+import { monthIsDue, monthToEnter, priceSource } from "@/lib/price-month";
 import { getLang } from "@/lib/lang";
 import { createClient, getViewer } from "@/lib/supabase/server";
 
@@ -52,6 +43,7 @@ export default async function PricesPage() {
   // The notice is monthly. Once its month is over and the next one is not entered yet, say so
   // instead of passing last month's prices off as this month's.
   const today = new Date().toISOString().slice(0, 10);
+  const month = monthToEnter(history, today);
   const late = prices.find((p) => noticeOver(p, today));
   // A notice for exactly one calendar month reads as the month ("décembre 2026").
   const wholeMonth = (p: { valid_from: string; valid_to: string | null }) => {
@@ -120,7 +112,14 @@ export default async function PricesPage() {
           {prices[0].source_url ? <a href={prices[0].source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-green-deep hover:underline">{priceSource(prices[0].source_label, lang)}</a> : priceSource(prices[0].source_label, lang)}
         </SourceNote>
       )}
-      {mod && <div className="border-t border-line px-4 py-4"><PriceForm lang={lang} /></div>}
+      {mod && (
+        <div className="space-y-3 border-t border-line px-4 py-4">
+          {prices.length > 0 && monthIsDue(month, today) && (
+            <MonthPricesForm key={month} lang={lang} month={month} last={prices.map((p) => ({ product: p.product, label: fr ? p.label : EN_PRODUCT[p.product] ?? p.label, price: p.price_fcfa }))} />
+          )}
+          <PriceForm lang={lang} />
+        </div>
+      )}
     </>
   );
 }
