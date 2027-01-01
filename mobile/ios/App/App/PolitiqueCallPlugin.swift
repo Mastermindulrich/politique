@@ -17,6 +17,7 @@ public class PolitiqueCallPlugin: CAPPlugin, CAPBridgedPlugin {
         let manager = CallManager.shared
         manager.onToken = { [weak self] token in self?.notifyListeners("voipToken", data: ["token": token]) }
         manager.onAnswer = { [weak self] info in self?.notifyListeners("callAnswered", data: info) }
+        manager.onPush = { [weak self] id in self?.notifyListeners("callPush", data: ["call_id": id]) }
         manager.onEnd = { [weak self] id in self?.notifyListeners("callEnded", data: ["call_id": id]) }
     }
 

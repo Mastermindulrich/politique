@@ -66,6 +66,7 @@ final class NativeCallEngine: NSObject {
     }
 
     static let groupMax = 8
+    static let connectTimeout: TimeInterval = 30
 
     enum Phase: String { case idle, connecting, active, reconnecting, ended }
 
@@ -95,6 +96,15 @@ final class NativeCallEngine: NSObject {
     private var capturer: RTCCameraVideoCapturer?
     /// Video effects, between the camera and `videoSource`.
     private var effects: RTCVideoCapturerDelegate?
+    /// Brings the camera back when iOS or another app took it, and tells the other side meanwhile.
+    private lazy var camWatch = CameraWatch(
+        wanted: { [weak self] in self.map { $0.active && $0.camOn && $0.capturer != nil } ?? false },
+        allowed: { [weak self] in self?.cameraKeepsRunning == true || UIApplication.shared.applicationState != .background },
+        restart: { [weak self] in self?.restartCamera() },
+        changed: { [weak self] in self?.sendMedia() })
+    /// The caller's offer we already answered, and the answer: a repeated offer gets the same one back.
+    private var answered: (offer: String, answer: RTCSessionDescription)?
+    private var healedAt = Date.distantPast
     private(set) var remoteVideo: RTCVideoTrack?
     private var audioTx: RTCRtpTransceiver?
     private var videoTx: RTCRtpTransceiver?
@@ -118,6 +128,7 @@ final class NativeCallEngine: NSObject {
     /// The camera size this phone can carry at its present heat.
     private lazy var heat = CaptureHeat { [weak self] in self?.heatChanged() }
     private var isGroup: Bool { options?.group == true }
+    fileprivate var cameraDown: Bool { camWatch.down }
     /// Group calls: each member's picture (device id, track or nil when it goes).
     var onGroupVideo: ((String, RTCVideoTrack?) -> Void)?
 
@@ -225,6 +236,12 @@ final class NativeCallEngine: NSObject {
                 self.resend()
             }
         }
+        // Whatever happens, "connecting" ends: a callee that had heard the caller once had no limit.
+        repeatEvery(NativeCallEngine.connectTimeout) { [weak self] t in
+            t.invalidate()
+            guard let self = self, self.options?.callId == o.callId, self.phase == .connecting else { return }
+            self.finish(reason: "failed", sendHangup: true, site: "connect-timeout")
+        }
         return nil
     }
 
@@ -251,7 +268,8 @@ final class NativeCallEngine: NSObject {
         videoTrack = factory.videoTrack(with: src, trackId: "v0")
         let through = VideoEffects.shared.link(to: src)
         effects = through
-        capturer = RTCCameraVideoCapturer(delegate: through)
+        camWatch.next = through
+        capturer = RTCCameraVideoCapturer(delegate: camWatch)
         if video { startCamera() }
     }
 
@@ -320,12 +338,50 @@ final class NativeCallEngine: NSObject {
                 cameraKeepsRunning = true
             }
         }
-        cap.startCapture(with: device, format: fmt, fps: fps) { [weak self] _ in
+        camWatch.begin(cap.captureSession)
+        cap.startCapture(with: device, format: fmt, fps: fps) { [weak self] error in
             DispatchQueue.main.async {
-                guard let self = self else { return }
+                guard let self = self, self.capturer === cap, self.camOn else { return }
+                if error != nil { self.camWatch.lost("start-failed") }
                 self.onLocalVideo?(self.videoTrack, self.facing == .front)
             }
         }
+    }
+
+    /// The camera stopped giving pictures (CameraWatch): closed for good, then opened again.
+    private func restartCamera() {
+        guard let cap = capturer else { return }
+        cap.stopCapture { [weak self] in
+            DispatchQueue.main.async {
+                guard let self = self, self.active, self.camOn, self.capturer === cap else { return }
+                self.startCamera()
+            }
+        }
+    }
+
+    /// The other phone receives no picture from me although my camera is on (lib/call-watch.ts);
+    /// `n` is how many times it has asked. First what is most likely, then more.
+    private func pictureAsked(_ n: Int) {
+        guard active, camOn, Date().timeIntervalSince(healedAt) > 5 else { return }
+        healedAt = Date()
+        if !camWatch.alive { camWatch.retryNow(); return }
+        // The camera works: its sender starts over, with a full picture first.
+        if let s = videoTx?.sender {
+            if s.track == nil { s.track = videoTrack }
+            setSending(s, false)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+                self?.setSending(s, true)
+                self?.tuneSenders()
+            }
+        }
+        if n == 2 { restartCamera() }
+        if n >= 3 { restart() }
+    }
+
+    private func setSending(_ s: RTCRtpSender, _ on: Bool) {
+        let p = s.parameters
+        p.encodings.forEach { $0.isActive = on }
+        s.parameters = p
     }
 
     /// The phone heated up or cooled down: same camera, new size.
@@ -335,6 +391,7 @@ final class NativeCallEngine: NSObject {
     }
 
     private func stopCamera() {
+        camWatch.end()
         capturer?.stopCapture()
         onLocalVideo?(nil, false)
     }
@@ -367,7 +424,7 @@ final class NativeCallEngine: NSObject {
     /// Leaving the app: the other side sees "video paused" while the camera is not sending.
     func setAway(_ away: Bool) {
         guard active else { return }
-        var d: [String: Any] = ["mic": micOn, "cam": camOn && !away]
+        var d: [String: Any] = ["mic": micOn, "cam": camOn && !camWatch.down && !away]
         if away { d["away"] = true }
         send("media", d)
     }
@@ -387,7 +444,15 @@ final class NativeCallEngine: NSObject {
 
     /// Mic/camera state as the web engine sends it (`media {mic, cam, screen}`).
     private func sendMedia() {
-        send("media", ["mic": micOn, "cam": camOn])
+        // A camera that stopped is said to be off: "camera off" is true, a still picture is not.
+        send("media", ["mic": micOn, "cam": camOn && !camWatch.down])
+    }
+
+    /// A signal the page sends itself (reactions, the switch to a group call, "stall").
+    func sendFromPage(_ k: String, _ d: [String: Any]?) {
+        send(k, d)
+        // Asked three times for the other person's picture in vain: look for a new path too.
+        if k == "media", ((d?["stall"] as? NSNumber)?.intValue ?? 0) >= 3 { restart() }
     }
 
     private func received(_ sig: [String: Any]) {
@@ -424,6 +489,7 @@ final class NativeCallEngine: NSObject {
             remoteMic = (d["mic"] as? Bool) != false
             remoteCam = (d["cam"] as? Bool) == true
             remoteAway = (d["away"] as? Bool) == true
+            if let n = (d["stall"] as? NSNumber)?.intValue, n > 0 { pictureAsked(n) }
             emit("signal", sig)
             emitState()
         default:
@@ -444,6 +510,12 @@ final class NativeCallEngine: NSObject {
         let collision = type == .offer && (makingOffer || p.signalingState != .stable)
         ignoreOffer = !polite && collision
         if ignoreOffer { return }
+        // The same offer again: the caller missed our answer. Making another one would only confuse it.
+        if type == .offer, let a = answered, a.offer == sdp {
+            send("desc", describe(a.answer))
+            for c in sentCandidates { send("cand", c) }
+            return
+        }
         p.setRemoteDescription(RTCSessionDescription(type: type, sdp: sdp)) { [weak self] err in
             DispatchQueue.main.async {
                 guard let self = self, err == nil, let p = self.pc else { return }
@@ -454,8 +526,10 @@ final class NativeCallEngine: NSObject {
                 p.answer(for: RTCMediaConstraints(mandatoryConstraints: nil, optionalConstraints: nil)) { answer, _ in
                     guard let answer = answer else { return }
                     let tuned = RTCSessionDescription(type: answer.type, sdp: NativeCallEngine.tuneOpus(answer.sdp))
-                    p.setLocalDescription(tuned) { _ in
+                    p.setLocalDescription(tuned) { err in
                         DispatchQueue.main.async {
+                            guard err == nil, p === self.pc else { return }
+                            self.answered = (sdp, tuned)
                             self.send("desc", self.describe(tuned))
                             // A repeated offer means the caller may have missed our earlier messages.
                             for c in self.sentCandidates { self.send("cand", c) }
@@ -554,6 +628,8 @@ final class NativeCallEngine: NSObject {
             sendMedia()
             emitState()
         case .disconnected, .failed:
+            // Before the first connection too, a path that failed is looked for again.
+            if phase == .connecting, state == .failed { restart() }
             guard phase == .active || phase == .reconnecting else { return }
             phase = .reconnecting
             emitState()
@@ -601,13 +677,12 @@ final class NativeCallEngine: NSObject {
     func finish(reason: String, sendHangup: Bool, site: String = "") {
         dispatchPrecondition(condition: .onQueue(.main))
         guard let o = options, phase != .ended, phase != .idle else { return }
-        if sendHangup { send(o.group ? "bye" : "hangup") }
         let duration = startedAt.map { Date().timeIntervalSince($0) } ?? 0
         phase = .ended
         emit("ended", ["reason": reason, "site": site, "duration": duration, "callId": o.callId])
         CallManager.shared.nativeCallEnded(callId: o.callId, remote: !sendHangup)
-        let s = signal
-        DispatchQueue.main.asyncAfter(deadline: .now() + (sendHangup ? 0.5 : 0)) { s?.close() }
+        // The goodbye leaves even when the channel is not open right now (RealtimeSignal.leave).
+        if sendHangup { signal?.leave(["k": o.group ? "bye" : "hangup", "f": o.deviceId, "u": o.userId]) } else { signal?.close() }
         signal = nil
         teardown()
     }
@@ -628,6 +703,10 @@ final class NativeCallEngine: NSObject {
         giveUpTimer?.invalidate(); giveUpTimer = nil
         restartedAt = nil
         heat.stop()
+        camWatch.end()
+        camWatch.next = nil
+        answered = nil
+        healedAt = .distantPast
         capturer?.stopCapture()
         pc?.close()
         pc = nil
@@ -804,7 +883,13 @@ final class NativeCallEngine: NSObject {
             return
         }
         guard let p = pc else { done([:]); return }
-        NativeCallEngine.read(p, done)
+        let down = camWatch.down, restarts = camWatch.restarts
+        NativeCallEngine.read(p) { r in
+            var r = r
+            if down { r["camDown"] = 1 }
+            if restarts > 0 { r["camRestarts"] = restarts }
+            done(r)
+        }
     }
 
     /// Calls `done` on the main queue.
@@ -825,7 +910,12 @@ final class NativeCallEngine: NSObject {
                         if let w = v["frameWidth"] as? NSNumber { out["width"] = w.intValue }
                         if let h = v["frameHeight"] as? NSNumber { out["height"] = h.intValue }
                         if let f = v["framesPerSecond"] as? NSNumber { out["fps"] = Int(f.doubleValue.rounded()) }
+                        if let f = v["framesDecoded"] as? NSNumber { out["frames"] = f.intValue }
+                        if let f = v["freezeCount"] as? NSNumber { out["freezes"] = f.intValue }
                     }
+                } else if s.type == "outbound-rtp", (v["kind"] as? String) == "video" {
+                    if let f = v["framesPerSecond"] as? NSNumber { out["outFps"] = Int(f.doubleValue.rounded()) }
+                    if let w = v["frameWidth"] as? NSNumber { out["outWidth"] = w.intValue }
                 }
             }
             out["lost"] = lost
@@ -930,10 +1020,161 @@ final class CaptureHeat {
     }
 }
 
+/// Brings the camera of a native call or live back by itself. WebRTC's capturer only logs when iOS
+/// interrupts the camera (another app, the web page that has not let go of it yet, heat, a phone call)
+/// and tries once after an error: the other side then kept the last picture, or none, until the end of
+/// the call. This watch sees the pictures pass: none for 2.5 s means the camera is down, whatever the
+/// reason; it is opened again after 1, 2, 4, 8, then every 10 s, and at once when iOS gives it back or
+/// the app returns to the screen. Android twin: CameraWatch.java. Main thread only, `capturer` aside.
+final class CameraWatch: NSObject, RTCVideoCapturerDelegate {
+    static let silence: TimeInterval = 2.5
+    /// A camera that is opening gets a little longer before its first picture.
+    static let firstPicture: TimeInterval = 4
+
+    /// Where the pictures go: the effects, then the call.
+    var next: RTCVideoCapturerDelegate? {
+        get { lock.lock(); defer { lock.unlock() }; return target }
+        set { lock.lock(); target = newValue; lock.unlock() }
+    }
+
+    private let wanted: () -> Bool
+    private let allowed: () -> Bool
+    private let restart: () -> Void
+    private let changed: () -> Void
+
+    private let lock = NSLock()
+    private var target: RTCVideoCapturerDelegate?
+    private var seenAt: TimeInterval = 0
+
+    private var timer: Timer?
+    private var observers: [NSObjectProtocol] = []
+    private var session: AVCaptureSession?
+    /// When the camera is given up as silent: pictures after `openedAt` show that it works.
+    private var openedAt: TimeInterval = 0
+    private var tries = 0
+    private var retryAt: TimeInterval = 0
+    private(set) var down = false
+    /// For the call's record (lib/call-trace.ts).
+    private(set) var restarts = 0
+
+    /// - wanted: the owner still sends this camera
+    /// - allowed: iOS lets the camera run now (not in the background, unless it may there)
+    /// - changed: the camera went down, or came back
+    init(wanted: @escaping () -> Bool, allowed: @escaping () -> Bool, restart: @escaping () -> Void, changed: @escaping () -> Void) {
+        self.wanted = wanted
+        self.allowed = allowed
+        self.restart = restart
+        self.changed = changed
+    }
+
+    private static var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
+    private var lastSeen: TimeInterval { lock.lock(); defer { lock.unlock() }; return seenAt }
+
+    /// A picture passed in the last moments.
+    var alive: Bool { !down && CameraWatch.now - lastSeen < CameraWatch.silence }
+
+    func capturer(_ capturer: RTCVideoCapturer, didCapture frame: RTCVideoFrame) {
+        lock.lock()
+        seenAt = CameraWatch.now
+        let to = target
+        lock.unlock()
+        to?.capturer(capturer, didCapture: frame)
+    }
+
+    /// The camera is being opened (also for another camera, or another size).
+    func begin(_ s: AVCaptureSession) {
+        openedAt = CameraWatch.now
+        if timer == nil {
+            tries = 0
+            restarts = 0
+            let t = Timer(timeInterval: 1, repeats: true) { [weak self] _ in self?.look() }
+            RunLoop.main.add(t, forMode: .common)
+            timer = t
+        }
+        guard session !== s else { return }
+        forget()
+        session = s
+        let nc = NotificationCenter.default
+        func on(_ name: Notification.Name, _ object: Any?, _ body: @escaping () -> Void) {
+            observers.append(nc.addObserver(forName: name, object: object, queue: .main) { _ in body() })
+        }
+        on(Notification.Name("AVCaptureSessionRuntimeErrorNotification"), s) { [weak self] in self?.lost("runtime-error") }
+        on(Notification.Name("AVCaptureSessionInterruptionEndedNotification"), s) { [weak self] in self?.sooner() }
+        on(UIApplication.didBecomeActiveNotification, nil) { [weak self] in self?.sooner() }
+    }
+
+    /// The camera is off on purpose, or the call is over.
+    func end() {
+        timer?.invalidate()
+        timer = nil
+        forget()
+        session = nil
+        down = false
+        tries = 0
+    }
+
+    private func forget() {
+        observers.forEach { NotificationCenter.default.removeObserver($0) }
+        observers.removeAll()
+    }
+
+    private func look() {
+        guard wanted() else { end(); return }
+        let now = CameraWatch.now
+        // In the background without the right to film: nothing to expect, and nothing to repair.
+        guard allowed() else { openedAt = now; return }
+        let seen = lastSeen
+        if seen > openedAt, now - seen < CameraWatch.silence {
+            tries = 0
+            if down { down = false; changed() }
+            return
+        }
+        if !down {
+            if now - max(seen, openedAt) < (seen > openedAt ? CameraWatch.silence : CameraWatch.firstPicture) { return }
+            lost("silent")
+            return
+        }
+        if now >= retryAt { attempt() }
+    }
+
+    /// The camera gives nothing any more.
+    func lost(_ why: String) {
+        guard wanted(), !down else { return }
+        NSLog("[native-call] camera lost: %@", why)
+        down = true
+        retryAt = CameraWatch.now + (tries == 0 ? 0 : wait())
+        changed()
+    }
+
+    private func wait() -> TimeInterval { min(10, pow(2, Double(max(0, tries - 1)))) }
+
+    private func attempt() {
+        tries += 1
+        restarts += 1
+        retryAt = CameraWatch.now + max(2, wait())
+        restart()
+    }
+
+    /// iOS gives the camera back: now, not at the next step.
+    private func sooner() {
+        guard down else { return }
+        tries = 0
+        // WebRTC's own capturer and iOS may start it by themselves: a moment for them first.
+        retryAt = min(retryAt, CameraWatch.now + 0.7)
+    }
+
+    /// The other side says it gets no picture.
+    func retryNow() {
+        guard wanted(), allowed() else { return }
+        if !down { lost("asked") }
+        if CameraWatch.now - openedAt > 2 { attempt() }
+    }
+}
+
 // MARK: group calls
 
 extension NativeCallEngine {
-    private var groupMedia: [String: Any] { ["mic": micOn, "cam": camOn] }
+    private var groupMedia: [String: Any] { ["mic": micOn, "cam": camOn && !cameraDown] }
 
     fileprivate func sendHello(to: String?) {
         send("hello", groupMedia, to: to)

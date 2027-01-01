@@ -142,7 +142,8 @@ test("every camera of the apps goes through the effects, and the end of a call d
   for (const f of ["NativeCallEngine", "NativeLive"]) {
     assert.match(android(`${f}.java`), /setVideoProcessor\(VideoEffects\.get\(ctx\)\.processor\(\)\)/);
     assert.match(android(`${f}.java`), /VideoEffects\.get\(ctx\)\.clear\(\)/);
-    assert.match(ios(`${f}.swift`), /RTCCameraVideoCapturer\(delegate: through\)/);
+    // Camera, then the watch that brings it back (CameraWatch), then the effects.
+    assert.match(ios(`${f}.swift`), /camWatch\.next = through\s+capturer = RTCCameraVideoCapturer\(delegate: camWatch\)/);
     assert.match(ios(`${f}.swift`), /VideoEffects\.shared\.clear\(\)/);
     // The camera holds its delegate weakly: without this the picture would stop at once.
     assert.match(ios(`${f}.swift`), /effects = through/);

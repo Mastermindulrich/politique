@@ -57,7 +57,7 @@ public class PolitiqueRTCPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func info(_ call: CAPPluginCall) {
-        call.resolve(["version": NativeCallEngine.version, "pip": AVPictureInPictureSupport.supported, "live": true, "effects": 1])
+        call.resolve(["version": NativeCallEngine.version, "pip": AVPictureInPictureSupport.supported, "live": true, "effects": 1, "heals": 1])
     }
 
     @objc func start(_ call: CAPPluginCall) {
@@ -144,7 +144,7 @@ public class PolitiqueRTCPlugin: CAPPlugin, CAPBridgedPlugin {
             return
         }
         let d = call.getObject("d")
-        DispatchQueue.main.async { NativeCallEngine.shared.send(k, d); call.resolve() }
+        DispatchQueue.main.async { NativeCallEngine.shared.sendFromPage(k, d.map { $0 as [String: Any] }); call.resolve() }
     }
 
     /// Where the call screen wants the pictures: {remote, local: {x, y, w, h, r, fill}, top}.

@@ -83,7 +83,8 @@ export type Slot = { x: number; y: number; w: number; h: number; r: number; fill
 type Handle = { remove: () => Promise<void> };
 export type RtcPlugin = {
   /** `effects`: the app draws video effects itself (builds older than January 2027 do not). */
-  info: () => Promise<{ version?: number; pip?: boolean; live?: boolean; effects?: number }>;
+  /** `heals`: the app answers "stall" (lib/call-watch.ts) itself and keeps the smaller picture on top. */
+  info: () => Promise<{ version?: number; pip?: boolean; live?: boolean; effects?: number; heals?: number }>;
   start: (o: Record<string, unknown>) => Promise<NativeSnapshot>;
   current: () => Promise<NativeSnapshot>;
   hangup: (o: { reason?: string; site?: string }) => Promise<void>;
@@ -109,7 +110,7 @@ export type RtcPlugin = {
 };
 
 // Boxed: a Capacitor plugin is a thenable Proxy (see lib/native-call.ts).
-type Box = { p: RtcPlugin; live: boolean; effects: boolean };
+type Box = { p: RtcPlugin; live: boolean; effects: boolean; heals: boolean };
 let cached: Promise<Box | null> | null = null;
 
 function plugin(): Promise<Box | null> {
@@ -121,7 +122,7 @@ function plugin(): Promise<Box | null> {
       if (!Capacitor.isPluginAvailable("PolitiqueRTC")) return null;
       const p = registerPlugin<RtcPlugin>("PolitiqueRTC");
       const info = await p.info().catch(() => null);
-      return info && (info.version ?? 0) >= NATIVE_RTC_VERSION ? { p, live: info.live === true, effects: (info.effects ?? 0) >= 1 } : null;
+      return info && (info.version ?? 0) >= NATIVE_RTC_VERSION ? { p, live: info.live === true, effects: (info.effects ?? 0) >= 1, heals: (info.heals ?? 0) >= 1 } : null;
     })
     .catch(() => null);
   return cached;
@@ -135,6 +136,11 @@ export async function nativeRtcAvailable() {
 /** True when the app draws the effects of its own calls and lives (older builds do not: no button). */
 export async function nativeEffectsAvailable() {
   return Boolean((await plugin())?.effects);
+}
+
+/** True when the app itself restarts its camera on "stall" (older builds: the page does it). */
+export async function nativeHeals() {
+  return Boolean((await plugin())?.heals);
 }
 
 /** Shows a look on the picture the app sends. Resolves true once it is ready to show, false when it could not. */

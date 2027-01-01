@@ -44,6 +44,8 @@ final class NativeCallViews implements NativeCallEngine.Video {
     private final java.util.Map<String, SurfaceViewRenderer[]> groupViews = new java.util.HashMap<>();
     private final java.util.Map<String, VideoTrack> groupTracks = new java.util.HashMap<>();
     private boolean mirrored = true;
+    /** Places the last layout again (its rects are kept in it); null before the first and after hideAll. */
+    @Nullable private Runnable again;
 
     NativeCallViews(ViewGroup host, WebView web, NativeCallEngine engine, Clear clear) {
         this.host = host;
@@ -88,8 +90,14 @@ final class NativeCallViews implements NativeCallEngine.Video {
         if (remoteTrack == track) return;
         for (SurfaceViewRenderer v : remote) if (v != null && remoteTrack != null) remoteTrack.removeSink(v);
         remoteTrack = track;
-        // Hidden until the next layout, which hands the new track to the renderer.
+        // The renderer gets the new track from the layout, said again now: the page may not speak again
+        // for a while, and the call stayed without pictures until something on its screen moved.
         hide(remote);
+        placeAgain();
+    }
+
+    private void placeAgain() {
+        if (again != null) again.run();
     }
 
     @Override
@@ -100,6 +108,7 @@ final class NativeCallViews implements NativeCallEngine.Video {
         for (SurfaceViewRenderer v : local) if (v != null && localTrack != null) localTrack.removeSink(v);
         localTrack = track;
         hide(local);
+        placeAgain();
     }
 
     @Override
@@ -129,6 +138,7 @@ final class NativeCallViews implements NativeCallEngine.Video {
             groupTracks.put(device, track);
             if (set == null) groupViews.put(device, new SurfaceViewRenderer[2]);
         }
+        placeAgain();
     }
 
     /** Rects in CSS pixels of the page; `density` turns them into screen pixels. */
@@ -137,6 +147,7 @@ final class NativeCallViews implements NativeCallEngine.Video {
     }
 
     void layout(@Nullable Slot r, @Nullable Slot l, java.util.Map<String, Slot> g, boolean top, float density) {
+        again = () -> layout(r, l, g, top, density);
         int layer = top ? 1 : 0;
         // The smaller picture is the one over the other: yours, or theirs after a swap.
         boolean mineOver = l != null && (r == null || remoteTrack == null || l.w * l.h <= r.w * r.h);
@@ -177,7 +188,12 @@ final class NativeCallViews implements NativeCallEngine.Video {
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(Math.round(s.w * density), Math.round(s.h * density));
         lp.leftMargin = webAt[0] - hostAt[0] + Math.round(s.x * density);
         lp.topMargin = webAt[1] - hostAt[1] + Math.round(s.y * density);
-        v.setLayoutParams(lp);
+        // The page repeats itself; the same place again is no work for the screen.
+        ViewGroup.LayoutParams was = v.getLayoutParams();
+        if (!(was instanceof FrameLayout.LayoutParams) || was.width != lp.width || was.height != lp.height
+            || ((FrameLayout.LayoutParams) was).leftMargin != lp.leftMargin || ((FrameLayout.LayoutParams) was).topMargin != lp.topMargin) {
+            v.setLayoutParams(lp);
+        }
         final float radius = s.r * density;
         v.setOutlineProvider(new ViewOutlineProvider() {
             @Override
@@ -218,6 +234,7 @@ final class NativeCallViews implements NativeCallEngine.Video {
      */
     void release() {
         if (engine.video == this) engine.video = null;
+        again = null;
         remote(null);
         local(null, mirrored);
         for (String device : new java.util.ArrayList<>(groupTracks.keySet())) group(device, null);
@@ -232,6 +249,7 @@ final class NativeCallViews implements NativeCallEngine.Video {
     }
 
     void hideAll() {
+        again = null;
         hide(remote);
         hide(local);
         for (SurfaceViewRenderer[] set : groupViews.values()) hide(set);

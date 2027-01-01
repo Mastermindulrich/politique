@@ -105,7 +105,7 @@ test("group calls run in the apps' engine too, same protocol as lib/group-call.t
   assert.match(ios, /polite: o\.deviceId > device/);
   assert.match(android, /o\.deviceId\.compareTo\(device\) > 0/);
   // goodbye instead of hangup, and the same upload sharing
-  assert.match(ios, /send\(o\.group \? "bye" : "hangup"\)/);
+  assert.match(ios, /signal\?\.leave\(\["k": o\.group \? "bye" : "hangup"/);
   assert.match(android, /message\(o\.group \? "bye" : "hangup", null, null\)/);
   // The goodbye still leaves when the channel is not open at that moment (slow 3G, Wi-Fi to mobile data).
   assert.match(android, /if \(s != null && goodbye != null\) s\.leave\(goodbye\);/);

@@ -31,6 +31,12 @@ final class NativeLive: NSObject, RTCPeerConnectionDelegate {
     private var capturer: RTCCameraVideoCapturer?
     /// Video effects, between the camera and `videoSource`.
     private var effects: RTCVideoCapturerDelegate?
+    /// Brings the camera back when iOS or another app took it.
+    private lazy var camWatch = CameraWatch(
+        wanted: { [weak self] in self.map { $0.open && $0.capturer != nil } ?? false },
+        allowed: { UIApplication.shared.applicationState != .background },
+        restart: { [weak self] in self?.restartCamera() },
+        changed: {})
     private var pc: RTCPeerConnection?
     private var videoTx: RTCRtpTransceiver?
     private var audioTx: RTCRtpTransceiver?
@@ -74,7 +80,8 @@ final class NativeLive: NSObject, RTCPeerConnectionDelegate {
         videoTrack = factory.videoTrack(with: src, trackId: "lv0")
         let through = VideoEffects.shared.link(to: src)
         effects = through
-        capturer = RTCCameraVideoCapturer(delegate: through)
+        camWatch.next = through
+        capturer = RTCCameraVideoCapturer(delegate: camWatch)
         open = true
         UIApplication.shared.isIdleTimerDisabled = true
         startCamera()
@@ -94,9 +101,11 @@ final class NativeLive: NSObject, RTCPeerConnectionDelegate {
         let format = fit.min(by: { abs(Int(dims($0).width) - tw) + abs(Int(dims($0).height) - th) < abs(Int(dims($1).width) - tw) + abs(Int(dims($1).height) - th) }) ?? formats.last
         guard let fmt = format else { return }
         let maxFps = fmt.videoSupportedFrameRateRanges.map { $0.maxFrameRate }.max() ?? 30
-        cap.startCapture(with: device, format: fmt, fps: Int(min(Double(size.fps), maxFps))) { [weak self] _ in
+        camWatch.begin(cap.captureSession)
+        cap.startCapture(with: device, format: fmt, fps: Int(min(Double(size.fps), maxFps))) { [weak self] error in
             DispatchQueue.main.async {
                 guard let self = self, self.open else { return }
+                if error != nil { self.camWatch.lost("start-failed") }
                 NativeCallEngine.shared.onLocalVideo?(self.videoTrack, self.front)
             }
         }
@@ -106,10 +115,14 @@ final class NativeLive: NSObject, RTCPeerConnectionDelegate {
     func flip(front: Bool) -> Bool {
         guard open, front != self.front else { return self.front }
         self.front = front
-        capturer?.stopCapture { [weak self] in
-            DispatchQueue.main.async { self?.startCamera() }
-        }
+        restartCamera()
         return front
+    }
+
+    private func restartCamera() {
+        capturer?.stopCapture { [weak self] in
+            DispatchQueue.main.async { if self?.open == true { self?.startCamera() } }
+        }
     }
 
     func setMic(_ on: Bool) {
@@ -274,6 +287,8 @@ final class NativeLive: NSObject, RTCPeerConnectionDelegate {
         guard open else { return }
         dropConnection()
         heat.stop()
+        camWatch.end()
+        camWatch.next = nil
         capturer?.stopCapture()
         capturer = nil
         effects = nil

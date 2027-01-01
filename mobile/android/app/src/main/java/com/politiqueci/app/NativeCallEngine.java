@@ -127,7 +127,12 @@ final class NativeCallEngine implements PeerConnection.Observer {
     private CameraVideoCapturer capturer;
     private SurfaceTextureHelper textures;
     /** Brings the camera back when another app or the phone took it (CameraWatch). */
-    private final CameraWatch camWatch = new CameraWatch("call", () -> o != null && camOn && capturer != null, this::restartCamera);
+    private final CameraWatch camWatch = new CameraWatch("call", () -> o != null && camOn && capturer != null, this::restartCamera, this::sendMedia);
+    /** The caller's offer we already answered, and the answer: a repeated offer gets the same one back. */
+    @Nullable private String answeredOffer;
+    @Nullable private SessionDescription answer;
+    private long healedAt;
+    static final long CONNECT_TIMEOUT_MS = 30_000;
     private boolean capturing;
     /** The size the camera captures at, for this phone and its heat (CaptureSize). */
     private final CaptureSize size;
@@ -268,6 +273,11 @@ final class NativeCallEngine implements PeerConnection.Observer {
                 return true;
             }, id);
         }
+        // Whatever happens, "connecting" ends: a callee that had heard the caller once had no limit.
+        repeat(CONNECT_TIMEOUT_MS, new int[] {0}, (n) -> {
+            if ("connecting".equals(phase)) finish("failed", true, "connect-timeout");
+            return false;
+        }, id);
         return null;
     }
 
@@ -475,7 +485,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
     void setAway(boolean away) {
         if (!active()) return;
         JSONObject d = obj("mic", micOn);
-        put(d, "cam", camOn && !away);
+        put(d, "cam", camOn && !camWatch.down() && !away);
         if (away) put(d, "away", true);
         send("media", d, null);
     }
@@ -509,8 +519,46 @@ final class NativeCallEngine implements PeerConnection.Observer {
 
     private void sendMedia() {
         JSONObject d = obj("mic", micOn);
-        put(d, "cam", camOn);
+        // A camera that stopped is said to be off: "camera off" is true, a still picture is not.
+        put(d, "cam", camOn && !camWatch.down());
         send("media", d, null);
+    }
+
+    /** A signal the page sends itself (reactions, the switch to a group call, "stall"). */
+    void sendFromPage(String k, @Nullable JSONObject d) {
+        send(k, d, null);
+        // Asked three times for the other person's picture in vain: look for a new path too.
+        if ("media".equals(k) && d != null && d.optInt("stall", 0) >= 3) restart();
+    }
+
+    /**
+     * The other phone receives no picture from me although my camera is on (lib/call-watch.ts);
+     * `n` is how many times it has asked. First what is most likely, then more.
+     */
+    private void pictureAsked(int n) {
+        long now = System.currentTimeMillis();
+        if (o == null || !camOn || !"active".equals(phase) || now - healedAt < 5000) return;
+        healedAt = now;
+        if (camWatch.retryNow()) return;
+        // The camera works: its sender starts over, with a full picture first.
+        if (videoTx != null) {
+            if (videoTx.getSender().track() == null) videoTx.getSender().setTrack(videoTrack, false);
+            setSending(false);
+            main.postDelayed(() -> {
+                setSending(true);
+                tuneSenders();
+            }, 200);
+        }
+        if (n == 2) restartCamera();
+        if (n >= 3) restart();
+    }
+
+    private void setSending(boolean on) {
+        if (pc == null || videoTx == null) return;
+        org.webrtc.RtpParameters p = videoTx.getSender().getParameters();
+        if (p == null) return;
+        for (org.webrtc.RtpParameters.Encoding e : p.encodings) e.active = on;
+        videoTx.getSender().setParameters(p);
     }
 
     private void received(JSONObject sig) {
@@ -568,6 +616,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
                 remoteMic = d.optBoolean("mic", true);
                 remoteCam = d.optBoolean("cam", false);
                 remoteAway = d.optBoolean("away", false);
+                if (d.optInt("stall", 0) > 0) pictureAsked(d.optInt("stall", 0));
                 emit("signal", sig);
                 emitState();
                 break;
@@ -593,6 +642,12 @@ final class NativeCallEngine implements PeerConnection.Observer {
         final boolean polite = "callee".equals(o.role);
         boolean collision = type == SessionDescription.Type.OFFER && (makingOffer || pc.signalingState() != PeerConnection.SignalingState.STABLE);
         if (!polite && collision) return;
+        // The same offer again: the caller missed our answer. Making another one would only confuse it.
+        if (type == SessionDescription.Type.OFFER && answer != null && sdp.equals(answeredOffer)) {
+            send("desc", describe(answer), null);
+            for (JSONObject c : sentCandidates) send("cand", c, null);
+            return;
+        }
         final PeerConnection p = pc;
         p.setRemoteDescription(new Sdp() {
             @Override
@@ -612,6 +667,8 @@ final class NativeCallEngine implements PeerConnection.Observer {
                                 public void onSetSuccess() {
                                     main.post(() -> {
                                         if (p != pc) return; // this call ended meanwhile
+                                        answeredOffer = sdp;
+                                        NativeCallEngine.this.answer = tuned;
                                         send("desc", describe(tuned), null);
                                         // A repeated offer means the caller may have missed our earlier messages.
                                         for (JSONObject c : sentCandidates) send("cand", c, null);
@@ -749,6 +806,8 @@ final class NativeCallEngine implements PeerConnection.Observer {
                 break;
             case DISCONNECTED:
             case FAILED:
+                // Before the first connection too, a path that failed is looked for again.
+                if ("connecting".equals(phase) && state == PeerConnection.PeerConnectionState.FAILED) restart();
                 if (!"active".equals(phase) && !"reconnecting".equals(phase)) return;
                 phase = "reconnecting";
                 emitState();
@@ -848,6 +907,9 @@ final class NativeCallEngine implements PeerConnection.Observer {
         cancel(giveUpTimer);
         giveUpTimer = null;
         restartedAt = 0;
+        answeredOffer = null;
+        answer = null;
+        healedAt = 0;
         stopCamera();
         if (pc != null) {
             pc.dispose();
@@ -961,7 +1023,13 @@ final class NativeCallEngine implements PeerConnection.Observer {
             done.done(new JSONObject());
             return;
         }
-        read(pc, done);
+        boolean down = camWatch.down();
+        int restarts = camWatch.restarts();
+        read(pc, (r) -> {
+            if (down) put(r, "camDown", 1);
+            if (restarts > 0) put(r, "camRestarts", restarts);
+            done.done(r);
+        });
     }
 
     /** Answers on the main thread. */
@@ -990,7 +1058,12 @@ final class NativeCallEngine implements PeerConnection.Observer {
                         if (w instanceof Number) put(out, "width", ((Number) w).intValue());
                         if (h instanceof Number) put(out, "height", ((Number) h).intValue());
                         if (fps instanceof Number) put(out, "fps", Math.round(((Number) fps).doubleValue()));
+                        if (v.get("framesDecoded") instanceof Number) put(out, "frames", ((Number) v.get("framesDecoded")).longValue());
+                        if (v.get("freezeCount") instanceof Number) put(out, "freezes", ((Number) v.get("freezeCount")).longValue());
                     }
+                } else if ("outbound-rtp".equals(s.getType()) && "video".equals(String.valueOf(v.get("kind")))) {
+                    if (v.get("framesPerSecond") instanceof Number) put(out, "outFps", Math.round(((Number) v.get("framesPerSecond")).doubleValue()));
+                    if (v.get("frameWidth") instanceof Number) put(out, "outWidth", ((Number) v.get("frameWidth")).intValue());
                 }
             }
             put(out, "lost", lost);
@@ -1184,7 +1257,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
 
     private void sendHello(@Nullable String to) {
         JSONObject d = obj("mic", micOn);
-        put(d, "cam", camOn);
+        put(d, "cam", camOn && !camWatch.down());
         send("hello", d, to);
     }
 
