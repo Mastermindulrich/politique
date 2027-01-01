@@ -75,7 +75,7 @@ export const library: LibraryEntry[] = [
     short: "Loi sur la CEI",
     category: "elections",
     reference: "Loi n° 2001-634 du 9 octobre 2001 portant composition, organisation, attributions et fonctionnement de la CEI, modifiée",
-    summary: "Ce qu'est la CEI, ses missions, qui la compose au niveau central et local, comment elle fonctionne et se finance.",
+    summary: "Texte historique : la CEI a été dissoute le 6 mai 2026. Ce qu'était la CEI, ses missions, qui la composait au niveau central et local, comment elle fonctionnait et se finançait.",
     officialUrl: "https://www.cei.ci/textes-de-loi/",
     officialLabel: "Commission électorale indépendante",
     edition: { version: "Compilation de la CEI à jour en 2020, sans la loi modificative n° 2022-886 du 23 novembre 2022" },

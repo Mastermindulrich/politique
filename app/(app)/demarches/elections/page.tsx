@@ -19,11 +19,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Where elections stand and what a voter can do now. Checked 2 December 2026: the CEI was
- * dissolved on 6 May 2026 and the revision of the electoral list waits for the new body.
- * Update this page when the new body publishes its calendar.
+ * Where elections stand and what a voter can do now. Checked 1 January 2027: the CEI was
+ * dissolved on 6 May 2026, the government adopted a draft Electoral Code on 16 December 2026 and
+ * the President announced on 31 December that it goes to Parliament in 2027.
+ * Update this page when Parliament votes, then when a review of the list is announced.
  */
-const STATUS_SOURCE = "https://connectionivoirienne.net/2026/10/31/cote-divoire-la-revision-de-la-liste-electorale-suspendue-a-lapres-cei/";
+const STATUS_SOURCES = [
+  { u: "https://www.presidence.ci/communiques-ministres/communique-du-conseil-des-ministres-du-mercredi-16-decembre-2026/", fr: "Communiqué du Conseil des ministres, 16 décembre 2026", en: "Council of Ministers statement, 16 December 2026" },
+  { u: "https://aip.ci/cote-divoire-aip-le-nouveau-code-electoral-confie-le-recensement-des-votes-a-des-commissions-presidees-par-des-magistrats-conseil-des-ministres", fr: "AIP : ce que prévoit le projet", en: "AIP: what the draft provides (in French)" },
+  { u: "https://news.abidjan.net/articles/750658/cote-divoire-le-projet-de-reforme-du-dispositif-electoral-sera-soumis-au-parlement-en-2027-alassane-ouattara", fr: "Abidjan.net, 31 décembre 2026", en: "Abidjan.net, 31 December 2026 (in French)" },
+];
 
 export default async function ElectionsPage() {
   const viewer = await getViewer();
@@ -38,10 +43,22 @@ export default async function ElectionsPage() {
       <section className="border-b border-line px-4 py-4">
         <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-orange">{fr ? "Où en est-on ?" : "Where things stand"}</p>
         <div className="mt-2 rounded-2xl border border-orange/40 bg-orange/5 p-3.5 text-[14px] leading-relaxed">
-          {fr
-            ? "La Commission électorale indépendante (CEI) a été dissoute le 6 mai 2026. La révision de la liste électorale est suspendue jusqu'à l'installation du nouvel organe chargé des élections. Nous publierons ici son calendrier dès qu'il sera officiel."
-            : "The Independent Electoral Commission (CEI) was dissolved on 6 May 2026. The revision of the electoral list is on hold until the new electoral body is in place. We will publish its calendar here as soon as it is official."}
-          <a href={STATUS_SOURCE} target="_blank" rel="noopener noreferrer" className="mt-1 block text-[12px] font-semibold text-green-deep hover:underline">{fr ? "Source, 31 octobre 2026" : "Source, 31 October 2026"} ↗</a>
+          <p>
+            {fr
+              ? "La Commission électorale indépendante (CEI) a été dissoute le 6 mai 2026. Le 16 décembre, le gouvernement a adopté un projet de Code électoral, qui doit être soumis au Parlement en 2027."
+              : "The Independent Electoral Commission (CEI) was dissolved on 6 May 2026. On 16 December the government adopted a draft Electoral Code, due before Parliament in 2027."}
+          </p>
+          <p className="mt-2">{fr ? "S'il est voté tel quel :" : "If it is passed as it stands:"}</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5">
+            <li>{fr ? "une administration chargée des élections, rattachée au ministère de l'Intérieur, préparera les scrutins et la liste électorale ;" : "an administration in charge of elections, under the Ministry of the Interior, will prepare the polls and the electoral list;"}</li>
+            <li>{fr ? "une Commission nationale de recensement des votes, présidée par des magistrats, comptera et proclamera les résultats ;" : "a National Vote Counting Commission, chaired by magistrates, will compile and announce the results;"}</li>
+            <li>{fr ? "le droit de vote et les modes de scrutin ne changent pas." : "the right to vote and the voting systems do not change."}</li>
+          </ul>
+          <p className="mt-2">{fr ? "Aucune date de révision de la liste électorale n'est annoncée. Nous la publierons ici dès qu'elle sera officielle." : "No date has been announced for the revision of the electoral list. We will publish it here as soon as it is official."}</p>
+          <p className="mt-2 text-[12px] text-muted">{fr ? "Vérifié le 1er janvier 2027. Sources :" : "Checked on 1 January 2027. Sources:"}</p>
+          {STATUS_SOURCES.map((s) => (
+            <a key={s.u} href={s.u} target="_blank" rel="noopener noreferrer" className="block py-1 text-[12px] font-semibold text-green-deep hover:underline">{fr ? s.fr : s.en} ↗</a>
+          ))}
         </div>
       </section>
       <section className="border-b border-line px-4 py-4">
@@ -50,7 +67,7 @@ export default async function ElectionsPage() {
           <li>
             <a href="https://www.cei.ci/liste-electorale-definitive-2025/" target="_blank" rel="noopener noreferrer" className="tap-row card flex items-center gap-3 p-3.5">
               <I.ballot className="h-5 w-5 flex-none text-green-deep" />
-              <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold">{fr ? "Vérifier mon inscription" : "Check my registration"} ↗</span><span className="block text-[13px] text-muted">{fr ? "Liste électorale définitive 2025, sur le site de la CEI" : "Final 2025 electoral list, on the CEI site"}</span></span>
+              <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold">{fr ? "Vérifier mon inscription" : "Check my registration"} ↗</span><span className="block text-[13px] text-muted">{fr ? "Liste électorale définitive 2025, sur le site de l'ancienne CEI" : "Final 2025 electoral list, on the former CEI's site"}</span></span>
             </a>
           </li>
           <li>
