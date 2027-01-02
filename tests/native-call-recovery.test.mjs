@@ -64,3 +64,13 @@ test("the iPhone's goodbye leaves on a weak network, and declining tells the cal
   assert.match(part(read(IOS + "NativeCallEngine.swift"), "func finish(reason", "func detach()"), /signal\?\.leave\(/);
   assert.match(part(read(IOS + "CallManager.swift"), "perform action: CXEndCallAction", "action.fulfill()"), /info\?\["answered"\] == nil \{ tellDeclined/);
 });
+
+test("the watch gets the count of decoded pictures, and each call counts its own camera restarts", () => {
+  for (const f of [IOS + "NativeCallEngine.swift", DROID + "NativeCallEngine.java"]) assert.match(read(f), /"frames"/, f);
+  const page = read("app/components/call/call-provider.tsx");
+  assert.match(page, /frames: n\.frames \?\? null/);
+  assert.match(page, /frames: s\.frames/);
+  // Asking for their picture must not say that my lost camera is on.
+  assert.match(page, /cam: \(v\.camOn && !s\.app\?\.camDown\) \|\| v\.sharing/);
+  assert.match(part(read(DROID + "NativeCallEngine.java"), "String start(Options opts)", "phase ="), /camWatch\.begin\(\)/);
+});

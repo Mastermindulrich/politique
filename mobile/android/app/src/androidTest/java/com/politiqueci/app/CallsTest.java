@@ -34,6 +34,9 @@ import org.webrtc.Camera2Enumerator;
 import org.webrtc.JavaI420Buffer;
 import org.webrtc.PeerConnection;
 import org.webrtc.PeerConnectionFactory;
+import org.webrtc.MediaConstraints;
+import org.webrtc.SdpObserver;
+import org.webrtc.SessionDescription;
 import org.webrtc.VideoFrame;
 import org.webrtc.VideoSource;
 import org.webrtc.VideoTrack;
@@ -95,6 +98,10 @@ public class CallsTest {
 
     /** A voice call to nobody: the signalling address is this phone, where nothing answers. */
     private void voiceCall() {
+        call(false);
+    }
+
+    private void call(boolean group) {
         AtomicReference<String> err = new AtomicReference<>();
         phone.runOnMainSync(() -> {
             NativeCallEngine.Options o = new NativeCallEngine.Options();
@@ -105,6 +112,7 @@ public class CallsTest {
             o.realtimeUrl = "ws://127.0.0.1:9/";
             o.anonKey = "test";
             o.peerName = "Test";
+            o.group = group;
             o.ice = NOBODY;
             err.set(NativeCallEngine.get(app).start(o));
         });
@@ -368,6 +376,154 @@ public class CallsTest {
             factory.dispose();
         }
         Log.i(TAG, "two pictures: the small one always over the big one, also after a swap");
+    }
+
+    @Test
+    public void aPictureThatComesAfterItsPlaceIsShown() throws Exception {
+        openApp();
+        goLive(); // the video library is ready
+        PeerConnectionFactory factory = PeerConnectionFactory.builder().createPeerConnectionFactory();
+        VideoSource light = factory.createVideoSource(false), dark = factory.createVideoSource(false);
+        VideoTrack them = factory.createVideoTrack("them", light), friend = factory.createVideoTrack("friend", dark);
+        java.util.concurrent.atomic.AtomicBoolean on = new java.util.concurrent.atomic.AtomicBoolean(true);
+        Thread frames = new Thread(() -> {
+            while (on.get()) {
+                paint(light, 235);
+                paint(dark, 16);
+                try {
+                    Thread.sleep(60);
+                } catch (InterruptedException e) {
+                    return;
+                }
+            }
+        });
+        NativeCallEngine engine = NativeCallEngine.get(app);
+        NativeCallEngine.Video before = engine.video;
+        AtomicReference<FrameLayout> hostRef = new AtomicReference<>();
+        AtomicReference<NativeCallViews> ref = new AtomicReference<>();
+        NativeCallViews.Slot up = new NativeCallViews.Slot(), down = new NativeCallViews.Slot();
+        up.w = down.w = 300;
+        up.h = down.h = 200;
+        up.y = 80;
+        down.y = 320;
+        up.fill = down.fill = true;
+        frames.start();
+        try {
+            phone.runOnMainSync(() -> {
+                MainActivity a = MainActivity.current();
+                FrameLayout host = new FrameLayout(a);
+                host.setBackgroundColor(Color.RED);
+                WebView web = new WebView(a);
+                web.setBackgroundColor(Color.TRANSPARENT);
+                host.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+                a.addContentView(host, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+                hostRef.set(host);
+                ref.set(new NativeCallViews(host, web, engine, x -> {}));
+                // The page says where the pictures go once, before anybody's picture is there.
+                ref.get().layout(up, null, Collections.singletonMap("friend", down), false, 1);
+            });
+            Thread.sleep(400);
+            phone.runOnMainSync(() -> {
+                ref.get().remote(them);
+                ref.get().group("friend", friend);
+            });
+            assertTrue("their picture shows without another word from the page", sees(hostRef.get(), up, true));
+            assertTrue("and a group member's", sees(hostRef.get(), down, false));
+        } finally {
+            on.set(false);
+            frames.join();
+            phone.runOnMainSync(() -> {
+                if (ref.get() != null) ref.get().release();
+                engine.video = before;
+                FrameLayout host = hostRef.get();
+                if (host != null) ((android.view.ViewGroup) host.getParent()).removeView(host);
+            });
+            them.dispose();
+            friend.dispose();
+            light.dispose();
+            dark.dispose();
+            factory.dispose();
+        }
+        Log.i(TAG, "pictures that come after their place: shown at once, for two and in a group");
+    }
+
+    /** What a friend's phone would send to open its link: an offer with a voice and a picture. */
+    private static String friendsOffer(PeerConnection pc) throws Exception {
+        pc.addTransceiver(org.webrtc.MediaStreamTrack.MediaType.MEDIA_TYPE_AUDIO);
+        pc.addTransceiver(org.webrtc.MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO);
+        java.util.concurrent.LinkedBlockingQueue<String> out = new java.util.concurrent.LinkedBlockingQueue<>();
+        pc.createOffer(new SdpObserver() {
+            @Override public void onCreateSuccess(SessionDescription d) { out.add(d.description); }
+            @Override public void onCreateFailure(String e) { out.add(""); }
+            @Override public void onSetSuccess() {}
+            @Override public void onSetFailure(String e) {}
+        }, new MediaConstraints());
+        String sdp = out.poll(20, java.util.concurrent.TimeUnit.SECONDS);
+        assertTrue("the friend's offer", sdp != null && sdp.contains("m=video"));
+        return sdp;
+    }
+
+    @Test
+    public void aScreenBuiltAgainKeepsTheGroupsPictures() throws Exception {
+        openApp();
+        call(true);
+        NativeCallEngine engine = NativeCallEngine.get(app);
+        PeerConnectionFactory factory = PeerConnectionFactory.builder().createPeerConnectionFactory();
+        PeerConnection friend = factory.createPeerConnection(new PeerConnection.RTCConfiguration(NOBODY), new Quiet());
+        assertNotNull(friend);
+        try {
+            // "a-friend" comes before "test-device": the friend makes the offer, this phone answers.
+            org.json.JSONObject hello = new org.json.JSONObject("{\"k\":\"desc\",\"f\":\"a-friend\",\"u\":\"44444444-4444-4444-8444-444444444444\",\"t\":\"test-device\",\"p\":{\"id\":\"44444444-4444-4444-8444-444444444444\",\"display_name\":\"Ami\"}}");
+            hello.put("d", new org.json.JSONObject().put("type", "offer").put("sdp", friendsOffer(friend)));
+            phone.runOnMainSync(() -> engine.received(hello));
+            assertTrue("the friend's picture is known", soon(() -> engine.groupVideos().containsKey("a-friend")));
+            phone.runOnMainSync(() -> {
+                NativeCallEngine.Video before = engine.video;
+                FrameLayout host = new FrameLayout(app);
+                WebView web = new WebView(app);
+                host.addView(web);
+                // Built in the middle of the call (Android took the page for memory): nothing is announced again.
+                NativeCallViews again = new NativeCallViews(host, web, engine, x -> {});
+                NativeCallViews.Slot slot = new NativeCallViews.Slot();
+                slot.w = 90;
+                slot.h = 160;
+                FrameLayout under = (FrameLayout) host.getChildAt(0);
+                assertEquals(0, under.getChildCount());
+                again.layout(null, null, Collections.singletonMap("a-friend", slot), false, 1);
+                assertEquals("the friend's picture has its view", 1, under.getChildCount());
+                assertEquals("and shows", android.view.View.VISIBLE, under.getChildAt(0).getVisibility());
+                // The friend leaves: the view goes with them.
+                try {
+                    engine.received(new org.json.JSONObject("{\"k\":\"bye\",\"f\":\"a-friend\",\"u\":\"44444444-4444-4444-8444-444444444444\"}"));
+                } catch (org.json.JSONException e) {
+                    throw new AssertionError(e);
+                }
+                assertEquals("gone with the friend", 0, under.getChildCount());
+                again.release();
+                engine.video = before;
+                web.destroy();
+            });
+        } finally {
+            phone.runOnMainSync(() -> engine.finish("ended", false, "test"));
+            friend.dispose();
+            factory.dispose();
+        }
+        Log.i(TAG, "a screen built again during a group call: everyone's picture is there, and leaves with them");
+    }
+
+    /** A connection nobody listens to. */
+    private static final class Quiet implements PeerConnection.Observer {
+        @Override public void onSignalingChange(PeerConnection.SignalingState s) {}
+        @Override public void onIceConnectionChange(PeerConnection.IceConnectionState s) {}
+        @Override public void onIceConnectionReceivingChange(boolean b) {}
+        @Override public void onIceGatheringChange(PeerConnection.IceGatheringState s) {}
+        @Override public void onIceCandidate(org.webrtc.IceCandidate c) {}
+        @Override public void onIceCandidatesRemoved(org.webrtc.IceCandidate[] c) {}
+        @Override public void onAddStream(org.webrtc.MediaStream s) {}
+        @Override public void onRemoveStream(org.webrtc.MediaStream s) {}
+        @Override public void onDataChannel(org.webrtc.DataChannel c) {}
+        @Override public void onRenegotiationNeeded() {}
+        @Override public void onAddTrack(org.webrtc.RtpReceiver r, org.webrtc.MediaStream[] s) {}
     }
 
     private void goLive() {

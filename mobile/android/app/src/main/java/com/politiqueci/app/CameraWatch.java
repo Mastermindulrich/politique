@@ -69,6 +69,12 @@ final class CameraWatch implements CameraVideoCapturer.CameraEventsHandler {
         return restarts;
     }
 
+    /** A new call: its record counts its own restarts. */
+    void begin() {
+        reset();
+        restarts = 0;
+    }
+
     /** The other side says it gets no picture: a camera known to be lost is tried again now. */
     boolean retryNow() {
         if (!broken) return false;

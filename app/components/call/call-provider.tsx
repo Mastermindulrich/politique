@@ -1102,7 +1102,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   const readStats = useCallback(async (): Promise<CallStats | null> => {
     if (nativeOn.current) {
       const n = await nativeRtc.stats();
-      return n ? { rtt: n.rtt ?? null, lost: n.lost ?? 0, received: n.received ?? 0, outKbps: n.outKbps ?? null, inKbps: null, width: n.width ?? null, height: n.height ?? null, fps: n.fps ?? null, inBytes: n.inBytes ?? 0, at: n.at ?? Date.now(), app: { outFps: n.outFps, outWidth: n.outWidth, camDown: n.camDown, camRestarts: n.camRestarts, freezes: n.freezes } } : null;
+      return n ? { rtt: n.rtt ?? null, lost: n.lost ?? 0, received: n.received ?? 0, outKbps: n.outKbps ?? null, inKbps: null, width: n.width ?? null, height: n.height ?? null, fps: n.fps ?? null, frames: n.frames ?? null, inBytes: n.inBytes ?? 0, at: n.at ?? Date.now(), app: { outFps: n.outFps, outWidth: n.outWidth, camDown: n.camDown, camRestarts: n.camRestarts, freezes: n.freezes } } : null;
     }
     return group.current ? await group.current.stats() : (await session.current?.stats()) ?? null;
   }, []);
@@ -1156,11 +1156,12 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       const v = viewRef.current;
       if (!s || v.phase !== "active" || callRef.current?.id !== id) return;
       const expect = v.remoteCam && !v.remoteAway && !v.remoteScreen && !v.reconnecting && document.visibilityState === "visible";
-      const r = watch.beat({ at: s.at, expect, fps: s.fps, inBytes: s.inBytes, width: s.width });
+      const r = watch.beat({ at: s.at, expect, fps: s.fps, frames: s.frames, inBytes: s.inBytes, width: s.width });
       if (r.frozen !== v.remoteFrozen) patch({ remoteFrozen: r.frozen });
       if (r.nudge) {
         trace(id, "stall", { n: r.nudge, w: s.width, fps: s.fps });
-        const d = { mic: v.micOn, cam: v.camOn || v.sharing, screen: v.sharing, stall: r.nudge };
+        // My own camera may be lost at the same moment: asking for theirs must not say mine is on.
+        const d = { mic: v.micOn, cam: (v.camOn && !s.app?.camDown) || v.sharing, screen: v.sharing, stall: r.nudge };
         if (nativeOn.current) nativeRtc.send("media", d);
         else {
           session.current?.send("media", d, session.current.peerDevice);

@@ -14,6 +14,8 @@ export type WatchBeat = {
   /** A moving picture should be arriving: call connected, their camera on, page on screen. */
   expect: boolean;
   fps: number | null;
+  /** Pictures decoded since the start (apps from January 2027 on, and browsers). */
+  frames?: number | null;
   /** Everything received so far, voice included. */
   inBytes: number;
   /** A first picture has been decoded (its size is known). */
@@ -45,8 +47,11 @@ export class FreezeWatch {
     this.last = b;
     if (!b.expect || !p || !p.expect || b.at - p.at > GAP || b.at <= p.at) return this.fresh(b.at);
     const kbps = ((b.inBytes - p.inBytes) * 8) / (b.at - p.at);
-    // Some phones leave `fps` out: a size and enough data then count as a picture.
-    const moving = (b.fps ?? 0) > 0 || (b.fps === null && b.width !== null && kbps > VIDEO_KBPS);
+    // WebRTC leaves `fps` out when it is zero, so a missing one says nothing. The count of pictures does:
+    // a decoder that gave up (some phones' video chips) goes on receiving data without drawing any.
+    // Builds without the count: a size and enough data stand for a picture.
+    const counted = typeof b.frames === "number" && typeof p.frames === "number";
+    const moving = counted ? b.frames !== p.frames : (b.fps ?? 0) > 0 || (b.fps === null && b.width !== null && kbps > VIDEO_KBPS);
     if (moving) return this.fresh(b.at);
     const still = b.at - this.since;
     let nudge = 0;
