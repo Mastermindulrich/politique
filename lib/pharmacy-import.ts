@@ -1,4 +1,4 @@
-import { PHARMACY_SOURCES, parsePharmacyList, zoneCommune } from "@/lib/everyday";
+import { PHARMACY_SOURCES, dutyOver, parsePharmacyList, zoneCommune } from "@/lib/everyday";
 import { createServiceClient } from "@/lib/supabase/server";
 
 // Server-only: writes with the service key. Callers check who is asking
@@ -33,6 +33,9 @@ export async function fetchPharmacyList(source: Source) {
   if (!res.ok) return { ok: false as const, error: `http ${res.status}` };
   const list = parsePharmacyList(await res.text());
   if (!list) return { ok: false as const, error: "unreadable" };
+  // The site is late (2 January 2027: still last week's list hours after the change). Storing that
+  // list again would wipe its rows and write them back as if they were news.
+  if (dutyOver(list.ends_on)) return { ok: false as const, error: `new week not out yet (${list.starts_on} → ${list.ends_on})` };
   return storeWeek(list, { label: source.label, url: source.url });
 }
 

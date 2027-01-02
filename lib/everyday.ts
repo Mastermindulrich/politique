@@ -230,6 +230,14 @@ export const USEFUL_NUMBERS: UsefulNumber[] = [
 ];
 
 // --- On-duty pharmacies -------------------------------------------------------------------
+/**
+ * True once a week's pharmacies are no longer on duty. A list published "Saturday to Friday" runs
+ * until the next Saturday, 8 AM in Abidjan (= UTC). `ends_on` is that Friday.
+ */
+export function dutyOver(endsOn: string, now = Date.now()): boolean {
+  return now >= Date.parse(`${endsOn}T00:00:00Z`) + 32 * 3_600_000;
+}
+
 export type Pharmacy = { id: string; commune_id: number | null; zone: string; name: string; phone: string | null; place: string | null; starts_on: string; ends_on: string; source_label: string; source_url: string | null };
 
 const ABIDJAN_ZONES: [RegExp, string][] = [

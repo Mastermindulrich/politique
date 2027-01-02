@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { appTokenUser } from "@/lib/app-token";
 import { communeLabel } from "@/lib/ci-geo";
 import { activeAlerts, currentPrices, pharmaciesNow } from "@/lib/data/everyday";
-import { pharmacyName } from "@/lib/everyday";
+import { dutyOver, pharmacyName } from "@/lib/everyday";
 import { ALERT_LABEL, DOC_LABEL, daysUntil, type DocType } from "@/lib/everyday";
 import { createServiceClient } from "@/lib/supabase/server";
 import { orNull } from "@/lib/must-read";
@@ -86,7 +86,7 @@ export async function GET(req: NextRequest) {
       lang,
       commune: place && cid ? { id: cid, name: place.commune } : null,
       alerts: alerts.map((a) => ({ title: a.title, level: a.level, kind: a.kind, emoji: ALERT_LABEL[a.kind]?.emoji ?? "ℹ️", url: "/ma-commune/alertes", ends: a.ends_at })),
-      pharmacies: pharmacies.slice(0, 6).map((p) => ({ name: pharmacyName(p.name), phone: p.phone, zone: p.zone, place: p.place, until: p.ends_on })),
+      pharmacies: pharmacies.filter((p) => !dutyOver(p.ends_on)).slice(0, 6).map((p) => ({ name: pharmacyName(p.name), phone: p.phone, zone: p.zone, place: p.place, until: p.ends_on })),
       prices: prices.slice(0, 5).map((p) => ({ product: p.product, label: p.label, price: p.price_fcfa, unit: p.unit })),
       reminder,
       unread: { messages: unreadConvs.length, notifications: notifRes.count ?? 0, senders },

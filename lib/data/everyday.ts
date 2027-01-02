@@ -1,6 +1,6 @@
 import type { Db as SupabaseClient } from "@/lib/supabase/schema";
 import type { CommuneAlert, Opportunity, Pharmacy, PriceNotice } from "@/lib/everyday";
-import { zoneCommune } from "@/lib/everyday";
+import { dutyOver, zoneCommune } from "@/lib/everyday";
 import { must } from "@/lib/must-read";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -45,8 +45,8 @@ function pharmacyWeeks(supabase: SupabaseClient) {
 /**
  * The on-duty pharmacies in force now, for one commune or all. A week's list runs Saturday 8 AM
  * to the next Saturday 8 AM but is published as "Saturday to Friday"; until the new list is in,
- * last week's stays (it is still the one in force on Saturday morning, and the best there is
- * after). Of each list (Abidjan, interior) only its newest week is kept.
+ * last week's stays for that Saturday. It is over at 8 AM: whoever shows these rows as "on duty"
+ * must check dutyOver() first. Of each list (Abidjan, interior) only its newest week is kept.
  */
 export async function pharmaciesNow(supabase: SupabaseClient, communeId: number | null): Promise<Pharmacy[]> {
   let q = inWindow(supabase.from("pharmacies_garde").select("*"));
@@ -70,7 +70,7 @@ export async function pharmaciesNow(supabase: SupabaseClient, communeId: number 
  */
 export async function searchPharmacies(supabase: SupabaseClient, like: string, limit = 6) {
   const [res, w] = await Promise.all([
-    inWindow(supabase.from("pharmacies_garde").select("id, name, zone, phone, commune_id, source_url, source_label, starts_on"))
+    inWindow(supabase.from("pharmacies_garde").select("id, name, zone, phone, commune_id, source_url, source_label, starts_on, ends_on"))
       .or(`name.ilike.%${like}%,zone.ilike.%${like}%`)
       .order("starts_on", { ascending: false })
       .limit(limit * 4),
@@ -78,8 +78,9 @@ export async function searchPharmacies(supabase: SupabaseClient, like: string, l
   ]);
   const { data } = must(res, "pharmacy search");
   must(w, "pharmacy weeks");
-  type Hit = WeekKey & { id: string; name: string; zone: string; phone: string | null; commune_id: number | null };
-  return keepNewestWeek((data ?? []) as Hit[], (w.data ?? []) as WeekKey[]).slice(0, limit);
+  type Hit = WeekKey & { id: string; name: string; zone: string; phone: string | null; commune_id: number | null; ends_on: string };
+  // Shown as "on duty this week": nothing is better than last week's names after Saturday 8 AM.
+  return keepNewestWeek((data ?? []) as Hit[], (w.data ?? []) as WeekKey[]).filter((r) => !dutyOver(r.ends_on)).slice(0, limit);
 }
 
 /** Which communes have an on-duty pharmacy in force now (for "nearest town with one"). */

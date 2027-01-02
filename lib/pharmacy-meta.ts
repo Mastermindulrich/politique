@@ -29,9 +29,10 @@ export type PharmacyMeta = {
 
 /**
  * `town` is the asked town (id + name) or null for the national page; `count` is how many of its
- * pharmacies are on duty now (0 = it falls back to the nearest towns).
+ * pharmacies are listed now (0 = it falls back to the nearest towns). `over`: that list is last
+ * week's, off duty since Saturday 8 AM. The page keeps its address but does not claim a count.
  */
-export function pharmacyMeta(town: { id: number; name: string } | null, count: number, fr: boolean): PharmacyMeta {
+export function pharmacyMeta(town: { id: number; name: string } | null, count: number, fr: boolean, over = false): PharmacyMeta {
   if (!town || count === 0) {
     return {
       title: fr ? "Pharmacies de garde" : "On-duty pharmacies",
@@ -48,7 +49,11 @@ export function pharmacyMeta(town: { id: number; name: string } | null, count: n
   return {
     title: fr ? `Pharmacies de garde à ${town.name}` : `On-duty pharmacies in ${town.name}`,
     description: clipDescription(
-      fr
+      over
+        ? fr
+          ? `Pharmacies de garde à ${town.name}, avec le quartier et le numéro à appeler. Garde du samedi 8 h au samedi suivant, nouvelle liste attendue.`
+          : `On-duty pharmacies in ${town.name}, with the area and the number to call. Duty runs Saturday 8 AM to the next Saturday, new list expected.`
+        : fr
         ? `${n} à ${town.name} cette semaine, avec le quartier et le numéro à appeler. Garde du samedi 8 h au samedi suivant, liste relue chaque jour.`
         : `${n} in ${town.name} this week, with the area and the number to call. Duty runs Saturday 8 AM to the next Saturday, list read every day.`,
     ),

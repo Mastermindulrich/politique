@@ -14,7 +14,7 @@ import { communeSlug } from "@/lib/communes";
 import { activeAlerts, currentPrices, openOpportunities, pharmaciesNow } from "@/lib/data/everyday";
 import { noticeMonth, noticeOver } from "@/lib/price-meta";
 import { attachProfiles, getMyPrivate } from "@/lib/data/people";
-import { REPORT_LABEL, REPORT_STATUS, USEFUL_NUMBERS, telHref, type ReportCategory } from "@/lib/everyday";
+import { REPORT_LABEL, REPORT_STATUS, USEFUL_NUMBERS, dutyOver, telHref, type ReportCategory } from "@/lib/everyday";
 import { t as dict, formatDate } from "@/lib/i18n";
 import { createClient, getViewer } from "@/lib/supabase/server";
 import type { Barometer, Interpellation, Official, Permanence, Proposition } from "@/lib/types";
@@ -75,9 +75,11 @@ export default async function MyCommunePage() {
   const superPrice = prices.find((p) => p.product === "super");
   // Before the new month's notice is out, the tile says which month its price is from.
   const priceOf = superPrice && noticeOver(superPrice) ? noticeMonth(superPrice.valid_from, fr) : null;
-  const pharmacies = allPharmacies.filter((p) => p.commune_id === cid);
+  // Saturday after 8 AM with the new list not out yet: last week's pharmacies are off duty.
+  const onDuty = allPharmacies.filter((p) => !dutyOver(p.ends_on));
+  const pharmacies = onDuty.filter((p) => p.commune_id === cid);
   // No list for the commune this week: say where the nearest one is.
-  const nearest = cid && pharmacies.length === 0 ? nearestCommunes(cid, allPharmacies.map((p) => p.commune_id).filter((x): x is number => x !== null), 1)[0] : undefined;
+  const nearest = cid && pharmacies.length === 0 ? nearestCommunes(cid, onDuty.map((p) => p.commune_id).filter((x): x is number => x !== null), 1)[0] : undefined;
   const emergency = USEFUL_NUMBERS.filter((n) => n.group === "urgence").slice(0, 3);
   const q = cid ? `?commune=${cid}` : "";
 
@@ -121,7 +123,7 @@ export default async function MyCommunePage() {
           <p className="mt-2 text-[14px] text-muted">{fr ? "Aucune alerte en cours pour votre commune." : "No current alert for your commune."}</p>
         )}
         <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-          <Tile href={`/ma-commune/pharmacies${q}`} icon="cross" title={fr ? "Pharmacies de garde" : "On-duty pharmacies"} value={cid && pharmacies.length ? String(pharmacies.length) : undefined} hint={cid ? (pharmacies.length ? (fr ? "cette semaine" : "this week") : nearest ? `${communeById.get(nearest.id)?.name} · ${Math.round(nearest.km)} km` : fr ? "Liste de la semaine" : "This week's list") : fr ? "Par commune" : "By commune"} />
+          <Tile href={`/ma-commune/pharmacies${q}`} icon="cross" title={fr ? "Pharmacies de garde" : "On-duty pharmacies"} value={cid && pharmacies.length ? String(pharmacies.length) : undefined} hint={cid ? (pharmacies.length ? (fr ? "cette semaine" : "this week") : nearest ? `${communeById.get(nearest.id)?.name} · ${Math.round(nearest.km)} km` : onDuty.length === 0 ? (fr ? "Nouvelle liste attendue" : "New list expected") : fr ? "Liste de la semaine" : "This week's list") : fr ? "Par commune" : "By commune"} />
           <Tile href="/ma-commune/prix" icon="fuel" title={priceOf ? (fr ? "Prix officiels" : "Official prices") : fr ? "Prix du mois" : "Prices this month"} value={superPrice ? fcfa(superPrice.price_fcfa, lang) : undefined} hint={superPrice ? (priceOf ? (fr ? `le super en ${priceOf}` : `super, ${priceOf}`) : fr ? "le litre de super" : "per litre of super") : undefined} tone="orange" />
           <Tile href="/ma-commune/numeros" icon="phone" title={fr ? "Numéros utiles" : "Useful numbers"} value="185 · 180 · 170" hint={fr ? "SAMU, pompiers, police" : "Ambulance, fire, police"} tone="ink" />
           <Tile href={`/idees${q}${q ? "&" : "?"}type=signalement`} icon="alert" title={fr ? "Signaler un problème" : "Report a problem"} hint={fr ? "Route, ordures, éclairage…" : "Road, rubbish, lights…"} tone="orange" />
