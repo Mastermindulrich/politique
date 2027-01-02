@@ -2,7 +2,7 @@
 // town is, names, distances. Run:
 // node --experimental-strip-types --import ./tests/alias-loader.mjs tests/pharmacies.test.mts
 import { readFileSync } from "node:fs";
-const { parsePharmacyList, zoneCommune, pharmacyName, directionsHref } = await import("../lib/everyday.ts");
+const { PHARMACY_SOURCES, dutyOver, parsePharmacyList, zoneCommune, pharmacyName, directionsHref } = await import("../lib/everyday.ts");
 const { communeById } = await import("../lib/ci-geo.ts");
 const { distanceKm, nearestCommunes } = await import("../lib/commune-coords.ts");
 
@@ -50,5 +50,26 @@ const near = nearestCommunes(id("Bingerville"), [id("Bouaké"), id("Cocody"), id
 eq(near[0].id, id("Cocody"), "nearest to Bingerville is Cocody");
 eq(near.length, 2, "max respected");
 ok(nearestCommunes(id("Cocody"), [id("Cocody")]).length === 0, "a commune is not its own neighbour");
+
+// A week ends on Saturday at 8 AM, not at midnight on the Friday it is published with.
+const at = (s: string) => Date.parse(s);
+eq(dutyOver("2027-01-01", at("2027-01-01T23:59:00Z")), false, "Friday night: still on duty");
+eq(dutyOver("2027-01-01", at("2027-01-02T07:59:59Z")), false, "Saturday before 8 AM: still on duty");
+eq(dutyOver("2027-01-01", at("2027-01-02T08:00:00Z")), true, "Saturday 8 AM: off duty");
+
+// The site is late: last week's list is refused before anything is written.
+const { fetchPharmacyList } = await import("../lib/pharmacy-import.ts");
+const realFetch = globalThis.fetch;
+let calls = 0;
+globalThis.fetch = (async () => { calls++; return new Response(html); }) as typeof fetch;
+const late = await fetchPharmacyList(PHARMACY_SOURCES[1]);
+globalThis.fetch = realFetch;
+ok(!late.ok && /not out yet/.test(late.error), `a past week is not stored again (${JSON.stringify(late)})`);
+eq(calls, 1, "only the page was read, the database was not touched");
+
+// The weekend is when people need it: the lists are looked for every hour until they are in.
+const crons = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8")).crons as { path: string; schedule: string }[];
+ok(crons.some((c) => c.path.startsWith("/api/cron/pharmacies") && c.schedule === "30 8-23 * * 6"), "every hour on Saturday");
+ok(crons.some((c) => c.path.startsWith("/api/cron/pharmacies") && c.schedule === "30 * * * 0"), "every hour on Sunday");
 
 console.log(`pharmacies: ${passed} checks passed`);
