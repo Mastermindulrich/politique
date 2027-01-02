@@ -82,7 +82,7 @@ export default async function PharmaciesPage({ searchParams }: { searchParams: P
       )}
       <PageHeader title={fr ? "Pharmacies de garde" : "On-duty pharmacies"} subtitle={name} back="/ma-commune" />
       <div className="space-y-3 border-b border-line px-4 py-3.5">
-        <p className="text-[14px] leading-relaxed text-muted">
+        <p className={`text-[14px] leading-relaxed ${over ? "font-semibold text-ink" : "text-muted"}`}>
           {week
             ? over
               ? fr ? `Attention : la liste de la nouvelle semaine n'est pas encore publiée. Les pharmacies ci-dessous étaient de garde du ${formatDate(week.starts_on, lang)} à ce samedi 8 h et ne le sont plus. Appelez avant de vous déplacer.` : `Please note: the new week's list is not out yet. The pharmacies below were on duty from ${formatDate(week.starts_on, lang)} to 8 AM this Saturday and no longer are. Call before you go.`
