@@ -2,12 +2,13 @@
 
 import { onAir } from "@/lib/live-busy";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { answerIce, endGroupRing, endRing, groupIce, inviteToCall, reportCallEnd, ringAgain, ringGroupAgain, startCall, startGroupCall, stopMyPhones, stopOtherPhones, type GroupRing, type Peer } from "@/lib/call-actions";
+import { answerIce, callOver, endGroupRing, endRing, groupIce, inviteToCall, reportCallEnd, ringAgain, ringGroupAgain, startCall, startGroupCall, stopMyPhones, stopOtherPhones, type GroupRing, type Peer } from "@/lib/call-actions";
 import { GroupSession, GROUP_MAX, type Member } from "@/lib/group-call";
 import { callText } from "@/lib/call-i18n";
 import { AUDIO_CONSTRAINTS, CallSession, VIDEO_CONSTRAINTS, callsSupported, newDeviceId, type CallStats, type Sig } from "@/lib/call-session";
 import { NativeEffects } from "@/lib/native-effects";
-import { currentNativeCall, listenNativeCall, nativeRtc, nativeRtcAvailable, startNativeCall, type NativeSnapshot } from "@/lib/native-rtc";
+import { FreezeWatch, planRing } from "@/lib/call-watch";
+import { currentNativeCall, listenNativeCall, nativeHeals, nativeRtc, nativeRtcAvailable, startNativeCall, type NativeSnapshot } from "@/lib/native-rtc";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { flushTrace, trace } from "@/lib/call-trace";
 import { endNativeCall, endStrayNativeCalls, initNativeCalls, pageRunsCall, rememberNativeCall, takePendingAnswer } from "@/lib/native-call";
@@ -52,6 +53,8 @@ export type CallView = {
   remoteScreen: boolean;
   /** The other person left the app (iPhone stops the camera of a page in the background). */
   remoteAway: boolean;
+  /** Their picture stopped arriving although their camera is on; it is being asked for again (lib/call-watch.ts). */
+  remoteFrozen: boolean;
   /** A group call: its name (group conversation title) and who is in it. */
   group: GroupView | null;
   /** iPhone and Android apps: the call runs in the app's own engine (lib/native-rtc.ts); the page draws the screen only. */
@@ -69,7 +72,11 @@ export { useCalls };
 
 const RING_TIMEOUT = 45_000;
 const RING_EVERY = 4_000;
-const IDLE: CallView = { phase: "idle", peer: null, video: false, role: "caller", startedAt: null, reason: null, micOn: true, camOn: false, facing: "user", remoteCam: false, remoteMic: true, reconnecting: false, conversationId: null, sharing: false, remoteScreen: false, remoteAway: false, group: null, native: false };
+/** No ring heard for this long: ask the server whether the call is still on. */
+const RING_SILENCE = 11_000;
+/** An accepted call that has not connected by then never will. */
+const CONNECT_TIMEOUT = 35_000;
+const IDLE: CallView = { phase: "idle", peer: null, video: false, role: "caller", startedAt: null, reason: null, micOn: true, camOn: false, facing: "user", remoteCam: false, remoteMic: true, reconnecting: false, conversationId: null, sharing: false, remoteScreen: false, remoteAway: false, remoteFrozen: false, group: null, native: false };
 
 function mediaError(e: unknown): EndReason {
   const name = (e as { name?: string })?.name;
@@ -118,6 +125,11 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   const stopSound = useRef<(() => void) | null>(null);
   const timers = useRef<number[]>([]);
   const seen = useRef<Set<string>>(new Set());
+  /** Rings heard per call: the first ones may have to wait (planRing). */
+  const rings = useRef<Map<string, { n: number; at: number }>>(new Map());
+  const wakeRef = useRef<() => void>(() => {});
+  const helpTimer = useRef<number | null>(null);
+  const helpedAt = useRef(0);
   const wakeLock = useRef<{ release: () => Promise<void> } | null>(null);
   const failTimer = useRef<number | null>(null);
   const giveUpTimer = useRef<number | null>(null);
@@ -272,7 +284,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       return;
     }
     if (reason !== "answeredElsewhere") playHangupTone();
-    apply((v) => ({ ...v, phase: "ended", reason, reconnecting: false }));
+    apply((v) => ({ ...v, phase: "ended", reason, reconnecting: false, remoteFrozen: false }));
     window.setTimeout(() => apply((v) => (v.phase === "ended" ? IDLE : v)), 2200);
   }, [apply, clearTimers, silence]);
 
@@ -585,8 +597,9 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       }
       if (sig.k === "hangup") finish("ended", false);
       else if (sig.k === "media") {
-        const d = sig.d as { mic?: boolean; cam?: boolean; screen?: boolean; away?: boolean };
+        const d = sig.d as { mic?: boolean; cam?: boolean; screen?: boolean; away?: boolean; stall?: number };
         patch({ remoteMic: d.mic !== false, remoteCam: Boolean(d.cam), remoteScreen: Boolean(d.screen), remoteAway: Boolean(d.away) });
+        helpRef.current(d);
       } else if (sig.k === "upgrade") {
         const gid = String((sig.d as { gid?: unknown })?.gid ?? "");
         if (/^[0-9a-f-]{36}$/i.test(gid)) void groupIce().then((r) => r && r.ok && moveToGroupRef.current(gid, r.ice)).catch(() => undefined);
@@ -625,7 +638,8 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     if (phase() !== "outgoing") {
       // Hung up while we were setting up.
       stream.getTracks().forEach((t) => t.stop());
-      void endRing(r.callId, conversationId, true).catch(() => undefined);
+      // Another call took its place (we were calling each other): that is not a missed call.
+      void endRing(r.callId, conversationId, !callRef.current).catch(() => undefined);
       return;
     }
     callRef.current = { id: r.callId, conversationId, video, role: "caller", ice: r.ice };
@@ -641,9 +655,9 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     s.send("media", { mic: true, cam: video });
     stopSound.current = startRingback();
     // Ring again every 4 s; every 8 s the notification is sent again too, so a locked phone keeps buzzing.
-    let rings = 0;
+    let rang = 0;
     every(() => {
-      if (!s.peerDevice && session.current === s) void ringAgain(r.callId, conversationId, video, ++rings % 2 === 0).catch(() => undefined);
+      if (!s.peerDevice && session.current === s) void ringAgain(r.callId, conversationId, video, ++rang % 2 === 0).catch(() => undefined);
     }, RING_EVERY);
     later(() => {
       if (session.current === s && !s.peerDevice) {
@@ -664,16 +678,38 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       .channel(inbox, { config: { broadcast: { self: false } } })
       .on("broadcast", { event: "ring" }, ({ payload }: { payload: Ring }) => {
         if (!payload?.call_id || payload.from?.id === viewerId) return;
+        const heard = rings.current.get(payload.call_id) ?? { n: 0, at: 0 };
+        heard.n++;
+        heard.at = Date.now();
+        rings.current.set(payload.call_id, heard);
         if (seen.current.has(payload.call_id)) return;
-        seen.current.add(payload.call_id);
+        const now = viewRef.current;
+        const plan = onAir.value || !callsSupported() ? "busy" : planRing({ phase: now.phase, peerId: now.peer?.id ?? null, reconnecting: now.reconnecting, group: Boolean(now.group || payload.group), viewerId, fromId: payload.from.id, rings: heard.n });
+        if (!payload.group) trace(payload.call_id, `ring:${plan}`, { phase: now.phase, n: heard.n }, "callee");
+        // Waiting, or busy: this call is not "seen", so its next ring (4 s later) is looked at again.
+        if (plan === "wait" || plan === "ignore") return;
+        if (plan === "yield") {
+          // We are calling each other: mine stops, theirs is answered at once (or rings, when one of
+          // the two is a video call and the other is not: nobody's camera comes on unasked).
+          if (now.video === Boolean(payload.video)) pendingAnswer.current = payload.call_id;
+          const own = callRef.current;
+          session.current?.send("cancel");
+          if (own) void endRing(own.id, own.conversationId, false).catch(() => undefined);
+          finish(null, false, "glare");
+        }
+        if (plan === "replace") finish(null, now.phase !== "incoming", "called-again");
+        if (plan !== "busy") seen.current.add(payload.call_id);
         // Already on a call: say so, without disturbing the current one.
-        if ((viewRef.current.phase !== "idle" || onAir.value || !callsSupported()) && !payload.group) {
+        if (plan === "busy" && !payload.group) {
           const busy = new CallSession(payload.call_id, viewerId, deviceId.current, { onSignal: () => {}, onRemoteTrack: () => {}, onConnection: () => {} });
-          void busy.join().then(() => busy.send("busy")).catch(() => {}).finally(() => window.setTimeout(() => busy.close(false), 600));
+          void busy.join().then(() => busy.send("busy")).catch(() => {}).finally(() => window.setTimeout(() => {
+            busy.close(false);
+            flushTrace(payload.call_id);
+          }, 600));
           return;
         }
         if (payload.group) {
-          if (viewRef.current.phase !== "idle" || onAir.value || !callsSupported()) return; // busy: they simply keep ringing elsewhere
+          if (plan === "busy") return; // they simply keep ringing elsewhere
           groupInfo.current = { id: payload.call_id, conversationId: payload.conversation_id, title: payload.group.title, invited: [], video: Boolean(payload.video), caller: false };
           apply({ ...IDLE, phase: "incoming", peer: payload.from, video: Boolean(payload.video), role: "callee", camOn: Boolean(payload.video), remoteCam: Boolean(payload.video), conversationId: payload.conversation_id, group: { title: payload.group.title, members: [], invited: [] } });
           // Listen on the call's channel now: if I answer on my other phone, this one stops ringing.
@@ -708,18 +744,48 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
         later(() => {
           if (session.current === s && viewRef.current.phase === "incoming") finish(null, false);
         }, RING_TIMEOUT + 5000);
+        // The caller rings again every 4 s. Silence can mean that "cancel" got lost: ask.
+        every(() => {
+          if (Date.now() - heard.at < RING_SILENCE) return;
+          heard.at = Date.now() - RING_SILENCE + 6_000;
+          stillRinging(payload.call_id);
+        }, 2_000);
       })
       .on("broadcast", { event: "cancel" }, ({ payload }: { payload: { call_id?: string } }) => {
         if (payload?.call_id && (callRef.current?.id ?? groupInfo.current?.id) === payload.call_id && viewRef.current.phase === "incoming") finish(null, false);
         if (payload?.call_id) seen.current.add(payload.call_id);
       })
-      .subscribe();
+      .subscribe((status: string) => {
+        // Joined again after a drop: what was said meanwhile is lost, a "cancel" included.
+        if (status === "SUBSCRIBED" && viewRef.current.phase === "incoming" && callRef.current) stillRinging(callRef.current.id);
+      });
+    function stillRinging(id: string) {
+      void callOver(id).then((over) => {
+        if (!over || callRef.current?.id !== id || viewRef.current.phase !== "incoming") return;
+        finish(null, false, "ring-over");
+      }).catch(() => undefined);
+    }
+    // Back on screen or back online: a socket that died while the phone slept looks fine for up to
+    // 50 s, and calls do not ring meanwhile. Ask it for a sign of life; without one it reconnects.
+    let check = 0;
+    const wake = () => {
+      if (document.visibilityState !== "visible") return;
+      void supabase.realtime.sendHeartbeat();
+      window.clearTimeout(check);
+      check = window.setTimeout(() => void supabase.realtime.sendHeartbeat(), 4_000);
+    };
+    wakeRef.current = wake;
+    document.addEventListener("visibilitychange", wake);
+    window.addEventListener("online", wake);
     return () => {
+      window.clearTimeout(check);
+      document.removeEventListener("visibilitychange", wake);
+      window.removeEventListener("online", wake);
       void supabase.removeChannel(ch);
     };
     // groupHandlers and me only read refs and the viewer's own profile
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [apply, enabled, finish, handlers, inbox, later, viewerId]);
+  }, [apply, enabled, every, finish, handlers, inbox, later, viewerId]);
 
   const accept = useCallback(async () => {
     if (groupInfo.current && group.current && viewRef.current.phase === "incoming") return acceptGroup();
@@ -734,7 +800,8 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     if (nativeCapable.current || (nativePlatform() && (await nativeRtcAvailable()))) {
       if (session.current !== s) return;
       trace(call.id, "answer-tapped", { native: true });
-      const r = await answerIce(call.conversationId).catch(() => null);
+      const r = await answerIce(call.conversationId, call.id).catch(() => null);
+      if (r && !r.ok && r.error === "over") return finish("ended", false, "already-over");
       if (!r || !r.ok) {
         s.send("decline");
         return finish("unavailable", false);
@@ -752,7 +819,8 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
       return finish(mediaError(e), false);
     }
     trace(call.id, "answer-tapped");
-    const r = await answerIce(call.conversationId).catch(() => null);
+    const r = await answerIce(call.conversationId, call.id).catch(() => null);
+    if (r && !r.ok && r.error === "over") return finish("ended", false, "already-over");
     if (!r || !r.ok) {
       s.send("decline");
       return finish("unavailable", false);
@@ -832,6 +900,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
     });
     void initNativeCalls({
       answer: answered,
+      push: () => wakeRef.current(),
       end: (id) => {
         if ((callRef.current?.id ?? groupInfo.current?.id) === id) endRef.current();
         if (pendingAnswer.current === id) pendingAnswer.current = null;
@@ -876,6 +945,11 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
           if (sig.k === "react") {
             const e = String((sig.d as { e?: unknown })?.e ?? "").slice(0, 16);
             if (e) showReaction(e, false);
+          } else if (sig.k === "media") {
+            // The app keeps mic, camera and "away"; a shared screen and a stopped picture are ours.
+            const d = (sig.d ?? {}) as { screen?: boolean; stall?: number };
+            if (!group.current) patch({ remoteScreen: Boolean(d.screen) });
+            helpRef.current(d);
           } else if (sig.k === "upgrade") {
             const gid = String((sig.d as { gid?: unknown })?.gid ?? "");
             if (/^[0-9a-f-]{36}$/i.test(gid)) {
@@ -944,6 +1018,7 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
 
   const setCamera = useCallback(async (on: boolean, facing: "user" | "environment" = viewRef.current.facing) => {
     if (nativeOn.current) {
+      if (helpTimer.current) window.clearTimeout(helpTimer.current);
       patch({ camOn: on, facing });
       nativeRtc.setCamera(on, facing);
       return;
@@ -1027,10 +1102,90 @@ export function CallProvider({ viewerId, me: selfPeer, inbox, enabled, lang, chi
   const readStats = useCallback(async (): Promise<CallStats | null> => {
     if (nativeOn.current) {
       const n = await nativeRtc.stats();
-      return n ? { rtt: n.rtt ?? null, lost: n.lost ?? 0, received: n.received ?? 0, outKbps: n.outKbps ?? null, inKbps: null, width: n.width ?? null, height: n.height ?? null, fps: n.fps ?? null, inBytes: n.inBytes ?? 0, at: n.at ?? Date.now() } : null;
+      return n ? { rtt: n.rtt ?? null, lost: n.lost ?? 0, received: n.received ?? 0, outKbps: n.outKbps ?? null, inKbps: null, width: n.width ?? null, height: n.height ?? null, fps: n.fps ?? null, inBytes: n.inBytes ?? 0, at: n.at ?? Date.now(), app: { outFps: n.outFps, outWidth: n.outWidth, camDown: n.camDown, camRestarts: n.camRestarts, freezes: n.freezes } } : null;
     }
     return group.current ? await group.current.stats() : (await session.current?.stats()) ?? null;
   }, []);
+
+  /** The other phone says my picture stopped (`stall`: how many times it has asked): start my camera again. */
+  async function helpCamera(d: { stall?: number }) {
+    const n = Number(d.stall) || 0;
+    const v = viewRef.current;
+    if (n < 1 || !v.camOn || v.sharing || v.phase !== "active" || Date.now() - helpedAt.current < 5_000) return;
+    helpedAt.current = Date.now();
+    trace(callRef.current?.id, "stall-rx", { n, native: nativeOn.current });
+    if (nativeOn.current) {
+      // Newer builds look at their own camera and sender (NativeCallEngine, "stall").
+      if (await nativeHeals()) return;
+      if (n === 1) return nativeRtc.setCamera(true, v.facing);
+      // Off and on: the picture's sender starts over too, not only the camera.
+      nativeRtc.setCamera(false);
+      if (helpTimer.current) window.clearTimeout(helpTimer.current);
+      helpTimer.current = window.setTimeout(() => {
+        helpTimer.current = null;
+        if (nativeOn.current) nativeRtc.setCamera(true, v.facing);
+      }, 400);
+      return;
+    }
+    const s = session.current;
+    const cam = rawCam.current;
+    const sent = local.current?.getVideoTracks()[0] ?? null;
+    if (n === 1 && cam?.readyState === "live" && !cam.muted && sent) {
+      await s?.setVideoTrack(null);
+      await s?.setVideoTrack(sent);
+    } else await setCamera(true, v.facing);
+    if (n >= 3) s?.restart();
+  }
+  const helpRef = useRef<(d: { stall?: number }) => void>(() => {});
+  helpRef.current = (d) => void helpCamera(d);
+
+  // While a call between two is on: watch their picture, ask for it again when it stops, and keep a
+  // short record of how the call goes (lib/call-trace.ts), or a bad call on a real phone stays a mystery.
+  useEffect(() => {
+    if (view.phase !== "active" || view.group) return;
+    const watch = new FreezeWatch();
+    const id = callRef.current?.id;
+    let n = 0;
+    let busy = false;
+    let before: CallStats | null = null;
+    const tick = async () => {
+      if (busy) return;
+      busy = true;
+      const s = await readStats().catch(() => null);
+      busy = false;
+      const v = viewRef.current;
+      if (!s || v.phase !== "active" || callRef.current?.id !== id) return;
+      const expect = v.remoteCam && !v.remoteAway && !v.remoteScreen && !v.reconnecting && document.visibilityState === "visible";
+      const r = watch.beat({ at: s.at, expect, fps: s.fps, inBytes: s.inBytes, width: s.width });
+      if (r.frozen !== v.remoteFrozen) patch({ remoteFrozen: r.frozen });
+      if (r.nudge) {
+        trace(id, "stall", { n: r.nudge, w: s.width, fps: s.fps });
+        const d = { mic: v.micOn, cam: v.camOn || v.sharing, screen: v.sharing, stall: r.nudge };
+        if (nativeOn.current) nativeRtc.send("media", d);
+        else {
+          session.current?.send("media", d, session.current.peerDevice);
+          if (r.nudge >= 3) session.current?.restart();
+        }
+      }
+      if (n++ % 5 === 0 || r.nudge) {
+        const kbps = before && s.at > before.at ? Math.round(((s.inBytes - before.inBytes) * 8) / (s.at - before.at)) : null;
+        before = s;
+        trace(id, "h", { fps: s.fps, w: s.width, kbps, rtt: s.rtt, lost: s.lost, cam: v.camOn, rcam: v.remoteCam, ...(v.reconnecting ? { rec: 1 } : {}), ...s.app });
+      }
+      // Sent every two minutes: the record survives an app that closes mid-call.
+      if (n % 60 === 0) flushTrace(id, false);
+    };
+    const timer = window.setInterval(() => void tick(), 2000);
+    return () => window.clearInterval(timer);
+  }, [view.phase, view.group, patch, readStats]);
+
+  // An accepted call that never connects must say so: the one who answered had no limit once the
+  // other phone had been heard from, and stayed on "connecting".
+  useEffect(() => {
+    if (view.phase !== "connecting" || view.group) return;
+    const t = window.setTimeout(() => finish("failed", true, "connect-timeout"), CONNECT_TIMEOUT);
+    return () => window.clearTimeout(t);
+  }, [view.phase, view.group, finish]);
 
   const toggleCam = useCallback(() => void setCamera(!viewRef.current.camOn), [setCamera]);
   const flip = useCallback(() => void setCamera(true, viewRef.current.facing === "user" ? "environment" : "user"), [setCamera]);

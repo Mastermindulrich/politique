@@ -9,7 +9,7 @@ import { withinLimits } from "@/lib/rate-limit";
 import { allowed, getSettings } from "@/lib/settings";
 import { createClient, createServiceClient, getViewerNotActing as getViewer } from "@/lib/supabase/server";
 
-type Fail = { ok: false; error: "unauthenticated" | "unavailable" | "forbidden" | "blocked" | "notFollowed" | "invalid" };
+type Fail = { ok: false; error: "unauthenticated" | "unavailable" | "forbidden" | "blocked" | "notFollowed" | "invalid" | "over" };
 export type Peer = { id: string; display_name: string; handle: string; avatar_url: string | null };
 export type StartedCall = { ok: true; callId: string; ice: RTCIceServer[]; peer: Peer };
 
@@ -178,12 +178,27 @@ export async function stopMyPhones(callId: string, declined: boolean) {
 }
 
 /** Relay credentials for the person answering. */
-export async function answerIce(conversationId: string): Promise<{ ok: true; ice: RTCIceServer[] } | Fail> {
+export async function answerIce(conversationId: string, callId?: string): Promise<{ ok: true; ice: RTCIceServer[] } | Fail> {
   const c = await check(conversationId);
   if (!c.ok) return c;
-  const ice = await iceServers();
+  const [ice, over] = await Promise.all([iceServers(), callId ? callOver(callId) : false]);
+  // The caller has already gone: say so at once instead of "connecting" to nobody.
+  if (over) return { ok: false, error: "over" };
   if (!ice) return { ok: false, error: "unavailable" };
   return { ok: true, ice };
+}
+
+/**
+ * Has this call ended? "Cancel" is a single broadcast: a phone that was off the network at that moment
+ * rang on, and answering led nowhere. The phone that still rings asks here. Unknown counts as "no".
+ */
+export async function callOver(callId: string): Promise<boolean> {
+  if (typeof callId !== "string" || !UUID.test(callId)) return false;
+  const viewer = await getViewer();
+  const svc = createServiceClient();
+  if (!viewer || !svc) return false;
+  const { data } = await svc.from("call_stats").select("ended_at").eq("id", callId).maybeSingle();
+  return Boolean((data as { ended_at: string | null } | null)?.ended_at);
 }
 
 async function recordCallStart(callId: string, video: boolean) {

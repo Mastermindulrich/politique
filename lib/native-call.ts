@@ -94,12 +94,14 @@ export async function takePendingAnswer(): Promise<string | null> {
  * iPhone: keeps the VoIP token saved for the signed-in member, and hears what happens on the
  * CallKit screen. Returns a cleanup function.
  */
-export async function initNativeCalls(on: { answer: (callId: string) => void; end: (callId: string) => void }) {
+export async function initNativeCalls(on: { answer: (callId: string) => void; end: (callId: string) => void; push?: () => void }) {
   const p = (await plugin())?.p;
   if (!p) return () => {};
   const handles: Promise<Handle>[] = [
     p.addListener("voipToken", (d) => d.token && void saveVoip(d.token)),
     p.addListener("callAnswered", (d) => d.call_id && on.answer(d.call_id)),
+    // A call rang while the app is on screen: CallKit leaves it to the page, which must be reachable.
+    p.addListener("callPush", () => on.push?.()),
     p.addListener("callEnded", (d) => d.call_id && on.end(d.call_id)),
   ];
   try {

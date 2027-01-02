@@ -20,7 +20,7 @@ test("Android native calls and lives bring their camera back when another app to
     const src = read(DIR + f);
     assert.match(src, /cams\.createCapturer\(pick, camWatch\)/, f);
     assert.doesNotMatch(src, /createCapturer\(pick, null\)/, f);
-    assert.match(src, /new CameraWatch\("\w+", \(\) -> [^,]+, this::restartCamera\)/, f);
+    assert.match(src, /new CameraWatch\("\w+", \(\) -> [^,]+, this::restartCamera[,)]/, f);
     assert.match(src, /private void restartCamera\(\) \{[\s\S]*?capturer\.stopCapture\(\);[\s\S]*?startCamera\(\);/, f);
   }
   // coming back to the app retries at once

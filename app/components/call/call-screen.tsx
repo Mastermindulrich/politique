@@ -18,7 +18,7 @@ import { EffectsPanel } from "./effects-panel";
 import { useEffectsOffered } from "@/lib/native-effects";
 import { useMediaEl } from "./use-media-el";
 import { FitVideo } from "./fit-video";
-import { useNativeSlots } from "./native-slots";
+import { useNativeSlots, useNativeSwap } from "./native-slots";
 import { AddPersonSheet, GroupGrid } from "./group-parts";
 import type { Peer } from "@/lib/call-actions";
 
@@ -240,8 +240,9 @@ export function CallScreen(p: CallScreenProps) {
     setPoke((n) => n + 1);
   };
 
+  const canSwap = useNativeSwap(nat);
   const tileRef = useDragToCorner(setTileCorner, () => {
-    if (showRemoteVideo && showLocalVideo) setSwapped((s) => !s);
+    if (showRemoteVideo && showLocalVideo && canSwap) setSwapped((s) => !s);
   }, !mini && (smallLocal || smallRemote));
   const miniRef = useDragToCorner(setMiniCorner, () => setMini(false), mini);
   const setPanelRef = useCallback((el: HTMLDivElement | null) => {
@@ -265,7 +266,7 @@ export function CallScreen(p: CallScreenProps) {
   const mirrorLocal = view.facing === "user" && !view.sharing;
   const fxOn = hasEffects(p.effects);
   const fxOffered = useEffectsOffered(nat);
-  const shown = chrome || !videoMode || view.phase !== "active";
+  const shown = chrome || !videoMode || view.phase !== "active" || view.remoteFrozen;
 
   // ---------- layout classes (the same elements move between layouts, so streams never restart) ----------
   // Native video sits under the page: everything over it must let it show through.
@@ -570,9 +571,9 @@ export function CallScreen(p: CallScreenProps) {
             <Bars level={quality.level} />
           </button>
         )}
-        {view.phase === "active" && (!view.remoteMic || (view.video && !view.remoteCam)) && (
+        {view.phase === "active" && (!view.remoteMic || view.remoteFrozen || (view.video && !view.remoteCam)) && (
           <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 text-[12px]">
-            {view.video && view.remoteAway ? <><CallIcons.videoOff className="h-3.5 w-3.5" />{t.awayRemote}</> : !view.remoteMic ? <><CallIcons.micOff className="h-3.5 w-3.5" />{t.mutedRemote}</> : <><CallIcons.videoOff className="h-3.5 w-3.5" />{t.camOffRemote}</>}
+            {view.video && view.remoteAway ? <><CallIcons.videoOff className="h-3.5 w-3.5" />{t.awayRemote}</> : view.remoteFrozen ? <><CallIcons.videoOff className="h-3.5 w-3.5" />{t.frozenRemote}</> : !view.remoteMic ? <><CallIcons.micOff className="h-3.5 w-3.5" />{t.mutedRemote}</> : <><CallIcons.videoOff className="h-3.5 w-3.5" />{t.camOffRemote}</>}
           </span>
         )}
       </p>

@@ -29,6 +29,8 @@ final class CallManager: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
     var onToken: ((String) -> Void)?
     var onAnswer: (([String: Any]) -> Void)?
     var onEnd: ((String) -> Void)?
+    /// A call rang while the app was on screen: the page rings, and checks that it can hear the caller.
+    var onPush: ((String) -> Void)?
 
     override init() {
         let config: CXProviderConfiguration
@@ -113,6 +115,7 @@ final class CallManager: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
         if UIApplication.shared.applicationState == .active {
             calls[uuid] = nil
             reportAndEnd(uuid, update, completion)
+            onPush?(callId)
             return
         }
 
@@ -171,8 +174,12 @@ final class CallManager: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
     }
 
     func provider(_ provider: CXProvider, perform action: CXEndCallAction) {
-        let id = calls[action.callUUID]?["call_id"] as? String
+        let info = calls[action.callUUID]
+        let id = info?["call_id"] as? String
         calls[action.callUUID] = nil
+        // Refused on the ringing screen: the caller hears it now, page or no page (on a locked phone
+        // there is none, and the caller rang on for 45 s).
+        if let id = id, info?["reported"] != nil, info?["answered"] == nil { tellDeclined(id, url: info?["url"] as? String) }
         // Ended from the system (Dynamic Island, lock screen, headset button, another call taking
         // over): the native engine hangs up itself, the page only hears about it.
         let engine = NativeCallEngine.shared
@@ -181,6 +188,31 @@ final class CallManager: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
         }
         if let id = id { onEnd?(id) }
         action.fulfill()
+    }
+
+    /// POST /api/app/decline {call, conversation} with the device token (Android: CallActionReceiver.java).
+    /// Hearing it twice, from here and from the page, changes nothing for the caller.
+    private func tellDeclined(_ callId: String, url: String?, tries: Int = 3) {
+        guard let path = url?.split(separator: "?").first, path.hasPrefix("/messages/"),
+              let conversation = path.split(separator: "/").last.map({ String($0) }), UUID(uuidString: conversation) != nil,
+              var req = PolitiqueShared.request("/api/app/decline", method: "POST") else { return }
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: ["call": callId, "conversation": conversation])
+        var task: UIBackgroundTaskIdentifier = .invalid
+        let over = {
+            if task != .invalid { UIApplication.shared.endBackgroundTask(task); task = .invalid }
+        }
+        task = UIApplication.shared.beginBackgroundTask(withName: "politique-decline") { over() }
+        URLSession.shared.dataTask(with: req) { [weak self] _, res, _ in
+            let code = (res as? HTTPURLResponse)?.statusCode ?? 0
+            DispatchQueue.main.async {
+                guard code == 0 || code >= 500, tries > 1 else { over(); return }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                    self?.tellDeclined(callId, url: url, tries: tries - 1)
+                    over()
+                }
+            }
+        }.resume()
     }
 
     /// Our own outgoing calls (and calls answered inside the app) are started through CallKit too.

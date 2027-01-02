@@ -19,7 +19,10 @@ import { AUDIO_MAX_BITRATE, tuneOpus } from "@/lib/call-sdp";
 export type SigKind = "accept" | "taken" | "decline" | "busy" | "cancel" | "hangup" | "desc" | "cand" | "media" | "react" | "upgrade";
 
 /** A snapshot of how the call is doing, for the signal bars and the "call quality" sheet. */
-export type CallStats = { rtt: number | null; lost: number; received: number; outKbps: number | null; inKbps: number | null; width: number | null; height: number | null; fps: number | null; inBytes: number; at: number };
+export type CallStats = { rtt: number | null; lost: number; received: number; outKbps: number | null; inKbps: number | null; width: number | null; height: number | null; fps: number | null; inBytes: number; at: number;
+  /** From the apps' engine, for the call's record: what I send, my camera lost or reopened, freezes counted. */
+  app?: { outFps?: number; outWidth?: number; camDown?: number; camRestarts?: number; freezes?: number };
+};
 export type Sig = { k: SigKind; f: string; t?: string; u: string; d?: unknown };
 
 /**

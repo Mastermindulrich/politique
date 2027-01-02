@@ -31,6 +31,10 @@ final class NativeCallViews: NSObject, AVPictureInPictureControllerDelegate {
     private var remoteTrack: RTCVideoTrack?
     private var localTrack: RTCVideoTrack?
     private var mirrored = true
+    /// The last place the page gave. A picture that arrives later (the camera opens, the other person
+    /// connects, a member joins) is shown there at once: waiting for the page to speak again left the
+    /// call without pictures, since the page only spoke when something moved.
+    private var placed: (remote: Slot?, local: Slot?, group: [String: Slot], top: Bool, zoom: CGFloat)?
 
     /// Group calls: one view per member (device id).
     private var groupViews: [String: RTCMTLVideoView] = [:]
@@ -75,7 +79,7 @@ final class NativeCallViews: NSObject, AVPictureInPictureControllerDelegate {
         remoteTrack?.remove(remote)
         remoteTrack = track
         track?.add(remote)
-        if track == nil && groupTracks.isEmpty { hideAll() }
+        if track == nil && groupTracks.isEmpty { hideAll() } else { placeAgain() }
         updatePip()
     }
 
@@ -101,7 +105,7 @@ final class NativeCallViews: NSObject, AVPictureInPictureControllerDelegate {
             view.removeFromSuperview()
             groupViews.removeValue(forKey: device)
         }
-        if remoteTrack == nil && groupTracks.isEmpty && localTrack == nil { hideAll() }
+        if remoteTrack == nil && groupTracks.isEmpty && localTrack == nil { hideAll() } else { placeAgain() }
         updatePip()
     }
 
@@ -114,11 +118,18 @@ final class NativeCallViews: NSObject, AVPictureInPictureControllerDelegate {
         self.mirrored = mirrored
         local.transform = mirrored ? CGAffineTransform(scaleX: -1, y: 1) : .identity
         if track == nil { local.isHidden = true }
+        placeAgain()
+    }
+
+    private func placeAgain() {
+        guard let p = placed else { return }
+        layout(remote: p.remote, local: p.local, group: p.group, top: p.top, zoom: p.zoom)
     }
 
     /// The page's call screen moved or changed: rects in CSS pixels from the top left of the web
     /// view; `zoom` is the web view's pageZoom (Larger Text), `top` true for the minimised tile.
     func layout(remote r: Slot?, local l: Slot?, group g: [String: Slot] = [:], top: Bool, zoom: CGFloat) {
+        placed = (r, l, g, top, zoom)
         guard let web = web else { return }
         let parent = top ? above : below
         let origin = web.frame.origin
@@ -136,8 +147,10 @@ final class NativeCallViews: NSObject, AVPictureInPictureControllerDelegate {
         place(remote, r, remoteTrack != nil)
         for (device, view) in groupViews { place(view, g[device], groupTracks[device] != nil) }
         place(local, l, localTrack != nil)
-        // The small tile of yourself always sits over the other person.
-        local.superview?.bringSubviewToFront(local)
+        // The smaller picture is the one over the other: yours, or theirs after a swap.
+        func area(_ s: Slot?) -> CGFloat { s.map { $0.frame.width * $0.frame.height } ?? 0 }
+        let theirsOver = !remote.isHidden && !local.isHidden && area(r) < area(l)
+        if theirsOver { remote.superview?.bringSubviewToFront(remote) } else { local.superview?.bringSubviewToFront(local) }
         CATransaction.commit()
         let nothing = remote.isHidden && local.isHidden && groupViews.values.allSatisfy { $0.isHidden }
         below.isHidden = top || nothing
@@ -147,6 +160,7 @@ final class NativeCallViews: NSObject, AVPictureInPictureControllerDelegate {
     }
 
     func hideAll() {
+        placed = nil
         remote.isHidden = true
         local.isHidden = true
         groupViews.values.forEach { $0.isHidden = true }

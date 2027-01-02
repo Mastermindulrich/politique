@@ -36,6 +36,8 @@ final class CameraWatch implements CameraVideoCapturer.CameraEventsHandler {
 
     private boolean broken;
     private int tries;
+    private int restarts;
+    private final Runnable changed;
     @Nullable private Runnable pending;
 
     /**
@@ -43,12 +45,35 @@ final class CameraWatch implements CameraVideoCapturer.CameraEventsHandler {
      * @param restart stops and starts the owner's capture again (called on the main thread)
      */
     CameraWatch(String name, BooleanSupplier wanted, Runnable restart) {
+        this(name, wanted, restart, () -> {});
+    }
+
+    /** @param changed the camera went down, or came back: the other side is told (main thread) */
+    CameraWatch(String name, BooleanSupplier wanted, Runnable restart, Runnable changed) {
+        this.changed = changed;
         this.name = name;
         this.wanted = wanted;
         this.restart = restart;
         synchronized (all) {
             all.add(this);
         }
+    }
+
+    /** True while the camera gives nothing although it is wanted. */
+    boolean down() {
+        return broken;
+    }
+
+    /** For the call's record (lib/call-trace.ts). */
+    int restarts() {
+        return restarts;
+    }
+
+    /** The other side says it gets no picture: a camera known to be lost is tried again now. */
+    boolean retryNow() {
+        if (!broken) return false;
+        nudge();
+        return true;
     }
 
     /** A fresh capture: nothing to bring back. */
@@ -84,7 +109,9 @@ final class CameraWatch implements CameraVideoCapturer.CameraEventsHandler {
     private void lost(String why) {
         if (!wanted.getAsBoolean()) return;
         if (!broken) Log.w(TAG, name + " camera lost: " + why);
+        boolean news = !broken;
         broken = true;
+        if (news) changed.run();
         schedule();
     }
 
@@ -106,6 +133,7 @@ final class CameraWatch implements CameraVideoCapturer.CameraEventsHandler {
             return;
         }
         try {
+            restarts++;
             restart.run();
         } catch (RuntimeException e) {
             Log.w(TAG, name + " camera restart failed", e);
@@ -134,8 +162,10 @@ final class CameraWatch implements CameraVideoCapturer.CameraEventsHandler {
     @Override
     public void onFirstFrameAvailable() {
         main.post(() -> {
-            if (broken) Log.i(TAG, name + " camera back");
+            boolean news = broken;
+            if (news) Log.i(TAG, name + " camera back");
             reset();
+            if (news) changed.run();
         });
     }
 

@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect } from "react";
-import { nativeRtc, slotOf, type Slot } from "@/lib/native-rtc";
+import { useEffect, useState } from "react";
+import { nativePlatform } from "@/lib/native";
+import { nativeHeals, nativeRtc, slotOf, type Slot } from "@/lib/native-rtc";
 
 /**
  * Tells the app where to draw the native pictures (calls and lives run by the app's own engine):
  * every [data-native-video] slot of the page ("remote", "local", "g:<device id>"), read each frame
  * and sent when it moved. `under`: the full screen is showing, so the page turns see-through
  * (html.native-call-under: only [data-call-root] stays visible). `mini`: the small floating tile.
+ *
+ * Said again all along, even when nothing moved: the apps up to January 2027 only show a picture that
+ * is already there when they hear its place. Said once, before the camera had started, the call stayed
+ * without pictures until something on the screen moved.
  */
 export function useNativeSlots(nat: boolean, mini: boolean, under: boolean) {
   useEffect(() => {
@@ -18,6 +23,8 @@ export function useNativeSlots(nat: boolean, mini: boolean, under: boolean) {
   useEffect(() => {
     if (!nat) return;
     let last = "";
+    let sentAt = 0;
+    const from = performance.now();
     let raf = 0;
     const read = () => {
       const pick = (who: string): Slot | null => {
@@ -35,8 +42,10 @@ export function useNativeSlots(nat: boolean, mini: boolean, under: boolean) {
         if (s) group[(el.getAttribute("data-native-video") ?? "").slice(2)] = s;
       });
       const key = JSON.stringify([remote, local, mini, group]);
-      if (key !== last) {
+      const now = performance.now();
+      if (key !== last || now - sentAt >= (now - from < 15_000 ? 300 : 1000)) {
         last = key;
+        sentAt = now;
         nativeRtc.layout(remote, local, mini, group);
       }
       raf = requestAnimationFrame(read);
@@ -47,4 +56,22 @@ export function useNativeSlots(nat: boolean, mini: boolean, under: boolean) {
       nativeRtc.layout(null, null, false);
     };
   }, [nat, mini]);
+}
+
+/**
+ * May a tap swap the two pictures? iPhone builds before `heals` always draw mine over theirs: once
+ * swapped, mine filled the screen and theirs was hidden behind it.
+ */
+export function useNativeSwap(nat: boolean) {
+  const [ok, setOk] = useState(false);
+  useEffect(() => {
+    if (!nat) return;
+    if (nativePlatform() !== "ios") return setOk(true);
+    let gone = false;
+    void nativeHeals().then((h) => !gone && setOk(h));
+    return () => {
+      gone = true;
+    };
+  }, [nat]);
+  return !nat || ok;
 }

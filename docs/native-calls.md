@@ -127,6 +127,31 @@ app. Only a new style or a new face drawing does.
 - A second call during a call or a live run by the app: no ringtone; the caller hears "busy" and the
   member gets a missed call (`CallRules.onRing`, `/api/app/decline` with `busy`).
 
+## When the picture is missing or stops (January 2027)
+
+Three video calls in a row had no picture, one rang on after the caller had gone, one never rang. The rules since:
+
+- **The place of a picture and the picture come in any order.** The page gives the place once the call
+  starts; the camera and the other person arrive later. Both apps keep the last place and show a picture
+  there when it arrives (`placeAgain`), and the page repeats the places, which repairs older builds.
+- **Each phone watches its own camera.** `CameraWatch` (Java, and Swift in NativeCallEngine.swift) sees that
+  no picture comes out, opens the camera again (at once, then 1, 2, 4, 8, 10 s) and says `cam: false`
+  meanwhile: "camera off" is true, a still picture is not.
+- **Each page watches the other person's picture** (`lib/call-watch.ts`, every 2 s). Nothing for 4 s while
+  their camera is on: it sends `media {mic, cam, stall: n}`, again after 10, 18, 32 and 52 s, and the
+  screen says "Video interrupted". The phone that hears `stall` restarts its camera, then its sender,
+  then (from the third time) the caller looks for a new path. Builds whose `info()` has `heals: 1` do it in
+  the engine; for older ones the page does it with `setCamera`.
+- **A ring is only "seen" once it was taken** (`planRing`). Calling back while "Call ended" still shows
+  rings; the same person calling during the call waits one ring; two people calling each other keep one call.
+- **Ringing and connecting always end.** No ring heard for 11 s, or the connection to Realtime lost: the
+  page asks the server if the call is over (`callOver`), and so does answering. Connecting stops after 30 s
+  in the apps, 35 s in the page.
+- **The record of a call** (`call-trace` in the server log) has a line every 10 s: `h {fps, w, kbps, rtt,
+  lost, cam, rcam, outFps, camDown, camRestarts, freezes}`, and `stall` / `stall-rx` when a picture stopped.
+
+Not covered yet: in a group call each camera is watched, but not each received picture.
+
 ## Photos (same change, WhatsApp's model)
 
 - Sending: photos are resized on the phone before upload (standard: 2048 px long side, JPEG/WebP

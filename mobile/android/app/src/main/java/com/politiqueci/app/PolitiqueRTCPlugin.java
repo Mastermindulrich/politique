@@ -103,6 +103,8 @@ public class PolitiqueRTCPlugin extends Plugin {
         r.put("live", true);
         // Filters, backgrounds and face effects drawn by the app (VideoEffects): the page shows their button.
         r.put("effects", 1);
+        // Answers "stall" itself (NativeCallEngine.pictureAsked).
+        r.put("heals", 1);
         call.resolve(r);
     }
 
@@ -236,7 +238,7 @@ public class PolitiqueRTCPlugin extends Plugin {
         }
         JSObject d = call.getObject("d");
         getActivity().runOnUiThread(() -> {
-            engine().send(k, d, null);
+            engine().sendFromPage(k, d);
             call.resolve();
         });
     }

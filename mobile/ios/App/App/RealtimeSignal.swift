@@ -29,6 +29,12 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
     private var joinRef: String?
     private var joined = false
     private var closed = false
+    /// The call is over here: only the goodbye still has to leave (leave()).
+    private var leaving = false
+    /// How long a goodbye may look for a way out; the other phone gives up by itself after 25 s.
+    static let goodbyeTime: TimeInterval = 20
+    /// Time for a message handed to an open socket to leave before the socket closes.
+    static let flushTime: TimeInterval = 0.5
     private var heartbeat: Timer?
     private var retries = 0
     static let joinTimeout: TimeInterval = 10
@@ -77,7 +83,21 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
         join()
     }
 
+    /// The call ended here: `goodbye` ("hangup" or "bye") is the last word, then the channel closes.
+    /// While the channel is not joined (weak 3G, Wi-Fi to mobile data) closing it threw the goodbye
+    /// away and the other phone stayed on "Reconnecting" for up to 25 s: it keeps trying for 20 s,
+    /// silently. Android twin: RealtimeSignal.leave().
+    func leave(_ goodbye: [String: Any]) {
+        guard !closed, !leaving else { return }
+        leaving = true
+        queue.removeAll()
+        send(goodbye)
+        // `self` is held on purpose: nobody else keeps this channel once the call is over.
+        DispatchQueue.main.asyncAfter(deadline: .now() + (joined ? RealtimeSignal.flushTime : RealtimeSignal.goodbyeTime)) { self.close() }
+    }
+
     func close() {
+        guard !closed else { return }
         closed = true
         stopTimers()
         monitor?.cancel()
@@ -233,7 +253,11 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
                 let pending = queue
                 queue.removeAll()
                 pending.forEach { push($0) }
-                onJoined?()
+                if leaving {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + RealtimeSignal.flushTime) { self.close() }
+                } else {
+                    onJoined?()
+                }
             } else {
                 onState?("join-error")
                 dropped()
@@ -246,7 +270,7 @@ final class RealtimeSignal: NSObject, URLSessionWebSocketDelegate {
         }
         guard frameEvent == "broadcast", (m["topic"] as? String) == topic,
               let p = m["payload"] as? [String: Any], (p["event"] as? String) == self.event,
-              let sig = p["payload"] as? [String: Any] else { return }
+              let sig = p["payload"] as? [String: Any], !leaving else { return }
         onMessage?(sig)
     }
 
