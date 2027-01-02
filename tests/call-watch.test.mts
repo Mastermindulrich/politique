@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { FreezeWatch, FROZEN_AFTER, NUDGES, planRing } from "../lib/call-watch.ts";
 
 /** Feeds a beat every 2 s and lists when the picture was asked for. */
-function run(beats: { fps: number | null; kbps?: number; expect?: boolean; width?: number | null; gap?: number }[]) {
+function run(beats: { fps: number | null; frames?: number; kbps?: number; expect?: boolean; width?: number | null; gap?: number }[]) {
   const w = new FreezeWatch();
   let at = 1_000_000;
   let bytes = 0;
@@ -12,7 +12,7 @@ function run(beats: { fps: number | null; kbps?: number; expect?: boolean; width
     const step = b.gap ?? 2000;
     at += step;
     bytes += ((b.kbps ?? 30) * step) / 8;
-    return { at, ...w.beat({ at, expect: b.expect ?? true, fps: b.fps, inBytes: bytes, width: b.width === undefined ? 720 : b.width }) };
+    return { at, ...w.beat({ at, expect: b.expect ?? true, fps: b.fps, frames: b.frames, inBytes: bytes, width: b.width === undefined ? 720 : b.width }) };
   });
 }
 const many = <T,>(n: number, x: T) => Array.from({ length: n }, () => x);
@@ -31,6 +31,15 @@ test("a stopped picture is asked for quickly, then again, a limited number of ti
   assert.ok(asked[0].at - stop <= NUDGES[0] + 2000);
   assert.ok(r.find((x) => x.frozen)!.at - stop <= FROZEN_AFTER + 2000);
   assert.ok(r.at(-1)!.frozen);
+});
+
+test("a decoder that gave up while data keeps arriving is noticed", () => {
+  // WebRTC leaves `fps` out at zero; only the count of decoded pictures tells this from a phone that reports no rate.
+  const r = run([...Array.from({ length: 5 }, (_, i) => ({ fps: 30, frames: 60 * (i + 1), kbps: 1500 })), ...many(8, { fps: null, frames: 300, kbps: 1500 })]);
+  assert.equal(r.find((x) => x.nudge)?.nudge, 1);
+  assert.ok(r.at(-1)!.frozen);
+  // A new connection counts from zero again: that is a picture too.
+  assert.equal(run([...many(2, { fps: 30, frames: 900 }), { fps: null, frames: 12 }])[2].frozen, false);
 });
 
 test("never a first picture: asked for too", () => {

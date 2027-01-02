@@ -205,6 +205,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
         if (active()) return o != null && o.callId.equals(opts.callId) ? null : "busy";
         ensureFactory();
         reset();
+        camWatch.begin();
         o = opts;
         phase = "connecting";
         micOn = true;
@@ -561,7 +562,7 @@ final class NativeCallEngine implements PeerConnection.Observer {
         videoTx.getSender().setParameters(p);
     }
 
-    private void received(JSONObject sig) {
+    void received(JSONObject sig) {
         if (o == null) return;
         String k = sig.optString("k", "");
         String f = sig.optString("f", "");

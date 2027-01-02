@@ -20,6 +20,8 @@ export type SigKind = "accept" | "taken" | "decline" | "busy" | "cancel" | "hang
 
 /** A snapshot of how the call is doing, for the signal bars and the "call quality" sheet. */
 export type CallStats = { rtt: number | null; lost: number; received: number; outKbps: number | null; inKbps: number | null; width: number | null; height: number | null; fps: number | null; inBytes: number; at: number;
+  /** Pictures decoded since the start; left out by older apps. */
+  frames?: number | null;
   /** From the apps' engine, for the call's record: what I send, my camera lost or reopened, freezes counted. */
   app?: { outFps?: number; outWidth?: number; camDown?: number; camRestarts?: number; freezes?: number };
 };
@@ -318,6 +320,7 @@ export class CallSession {
             out.width = (x.frameWidth as number) ?? null;
             out.height = (x.frameHeight as number) ?? null;
             out.fps = typeof x.framesPerSecond === "number" ? Math.round(x.framesPerSecond) : null;
+            out.frames = typeof x.framesDecoded === "number" ? x.framesDecoded : null;
           }
         }
       });
