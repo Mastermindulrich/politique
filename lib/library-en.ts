@@ -34,7 +34,7 @@ const EN: Record<string, En> = {
     reference: "Law no. 2001-634 of 9 October 2001 on the composition, organisation, powers and functioning of the CEI, as amended",
     title: "Law on the Independent Electoral Commission",
     short: "Electoral Commission law",
-    summary: "What the CEI is, its tasks, who sits on it nationally and locally, and how it works and is funded.",
+    summary: "Historical text: the CEI was dissolved on 6 May 2026. What the CEI was, its tasks, who sat on it nationally and locally, and how it worked and was funded.",
     version: "CEI compilation as of 2020, without amending law no. 2022-886 of 23 November 2022",
   },
   "code-penal": {
